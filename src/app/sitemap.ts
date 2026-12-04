@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next';
 import { locales } from '@/i18n/locales';
+import { TOOLS } from '@/config/tools';
 
 // 定义所有路由
-const routes = ['', '/about', '/legal', '/legal/terms', '/legal/privacy'];
+const toolRoutes = TOOLS.map((tool) => `/${tool.slug}`);
+const routes = ['', '/tools', ...toolRoutes, '/about', '/legal', '/legal/terms', '/legal/privacy'];
 
 // 定义更新频率类型
 type ChangeFrequency =
@@ -17,6 +19,8 @@ type ChangeFrequency =
 // 定义路由配置
 const routeConfigs: Record<string, { priority: number; changeFrequency: ChangeFrequency }> = {
   '': { priority: 1.0, changeFrequency: 'daily' },
+  '/tools': { priority: 0.9, changeFrequency: 'weekly' },
+  ...Object.fromEntries(toolRoutes.map((route) => [route, { priority: 0.9, changeFrequency: 'weekly' as const }])),
   '/about': { priority: 0.8, changeFrequency: 'monthly' },
   '/legal': { priority: 0.7, changeFrequency: 'monthly' },
   '/legal/terms': { priority: 0.6, changeFrequency: 'monthly' },

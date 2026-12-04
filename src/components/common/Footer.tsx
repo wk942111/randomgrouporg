@@ -4,6 +4,8 @@ import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { locales } from '@/i18n/locales';
+import { ALL_TOOLS, getToolPath } from '@/config/tools';
+import { LocalizedLink } from '@/components/common/LocalizedLink';
 
 export const Footer = () => {
   const t = useTranslations('common');
@@ -80,6 +82,25 @@ export const Footer = () => {
               </svg>
             </button>
           </div>
+
+          {/* Tool Links */}
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {ALL_TOOLS.map((tool) => (
+              <LocalizedLink
+                key={tool.id}
+                href={getToolPath(tool)}
+                className="text-gray-600 hover:text-gray-900"
+              >
+                {t(`toolNames.${tool.id}`)}
+              </LocalizedLink>
+            ))}
+            <LocalizedLink
+              href="/tools"
+              className="text-gray-600 hover:text-gray-900"
+            >
+              {t('nav.allTools')}
+            </LocalizedLink>
+          </nav>
 
           {/* Essential Links */}
           <nav className="flex space-x-6">

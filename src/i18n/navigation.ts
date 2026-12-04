@@ -1,10 +1,16 @@
-import { createLocalizedPathnamesNavigation } from 'next-intl/navigation';
+import { createLocalizedPathnamesNavigation, type Pathnames } from 'next-intl/navigation';
 import { locales } from './locales';
+import { TOOLS } from '@/config/tools';
 
 export const defaultLocale = 'en' as const;
 export type Locale = keyof typeof locales;
 
-export const pathnames = {
+// 工具页在所有语言下使用相同路径，从工具注册表自动生成
+const toolPathnames: Record<string, string> = Object.fromEntries(
+  ['/tools', ...TOOLS.map((tool) => `/${tool.slug}`)].map((path) => [path, path])
+);
+
+const staticPathnames = {
   '/': '/',
   '/about': {
     en: '/about',
@@ -83,6 +89,9 @@ export const pathnames = {
     th: '/legal/privacy'
   }
 } as const;
+
+// 显式声明为宽类型，使 Link 的 href 可接受工具注册表中动态生成的路径
+export const pathnames: Pathnames<Locale[]> = { ...toolPathnames, ...staticPathnames };
 
 export const { Link, redirect, usePathname, useRouter } = createLocalizedPathnamesNavigation({
   locales: Object.keys(locales) as Locale[],

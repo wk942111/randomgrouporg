@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { LocalizedLink } from '@/components/common/LocalizedLink';
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -35,6 +36,12 @@ export const Header = () => {
               >
                 {t('nav.home')}
               </Link>
+              <LocalizedLink
+                href="/tools"
+                className="text-gray-600 hover:text-primary transition-colors"
+              >
+                {t('nav.tools')}
+              </LocalizedLink>
               <Link
                 href="/about"
                 className="text-gray-600 hover:text-primary transition-colors"
@@ -107,6 +114,13 @@ export const Header = () => {
               >
                 {t('nav.home')}
               </Link>
+              <LocalizedLink
+                href="/tools"
+                className="text-gray-600 hover:text-primary transition-colors px-4"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('nav.tools')}
+              </LocalizedLink>
               <Link
                 href="/about"
                 className="text-gray-600 hover:text-primary transition-colors px-4"
