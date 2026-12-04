@@ -7,8 +7,6 @@ import { locales } from '@/i18n/locales';
 import type { Metadata, Viewport } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
-import { CanonicalUrl } from '@/components/common/CanonicalUrl';
-import { AlternateLinks } from '@/components/common/AlternateLinks';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import './globals.css';
 import Script from 'next/script';
@@ -97,8 +95,6 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <CanonicalUrl />
-        <AlternateLinks />
         {/* 添加调试信息 */}
         {process.env.NODE_ENV === 'production' && (
           <>

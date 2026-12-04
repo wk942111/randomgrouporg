@@ -13,14 +13,25 @@ export function localizedPath(locale: string, path: string): string {
   return `/${locale}${cleanPath}`;
 }
 
+/** 绝对地址；英文首页为 https://randomgroup.org/（与原先 canonical 保持一致） */
 export function localizedUrl(locale: string, path: string): string {
-  const localized = localizedPath(locale, path);
-  return `${getBaseUrl()}${localized === '/' ? '' : localized}`;
+  return `${getBaseUrl()}${localizedPath(locale, path)}`;
 }
 
-/** 所有语言版本的绝对地址，用于 hreflang */
+/** 所有语言版本的绝对地址，用于 hreflang；x-default 指向英文版 */
 export function languageAlternates(path: string): Record<string, string> {
-  return Object.fromEntries(
-    Object.keys(locales).map((locale) => [locale, localizedUrl(locale, path)])
-  );
+  return {
+    ...Object.fromEntries(
+      Object.keys(locales).map((locale) => [locale, localizedUrl(locale, path)])
+    ),
+    'x-default': localizedUrl(DEFAULT_LOCALE, path),
+  };
+}
+
+/** 页面 metadata 的 alternates：canonical + hreflang，在服务端输出到首屏 HTML */
+export function pageAlternates(locale: string, path: string) {
+  return {
+    canonical: localizedUrl(locale, path),
+    languages: languageAlternates(path),
+  };
 }

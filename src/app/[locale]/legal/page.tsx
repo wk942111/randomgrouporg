@@ -1,27 +1,20 @@
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'metadata.legal' });
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://randomgroup.org';
 
   return {
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
+    alternates: pageAlternates(locale, '/legal'),
     openGraph: {
       title: t('ogTitle'),
-      description: t('ogDescription'),
-      images: [
-        {
-          url: `${baseUrl}/legal-og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: t('ogImageAlt'),
-        }
-      ],
+      description: t('ogDescription')
     }
   };
 }
@@ -39,12 +32,12 @@ export default function Legal() {
           <p className="mb-4 text-gray-600">
             {t('privacy.description')}
           </p>
-          <Link
+          <LocalizedLink
             href="/legal/privacy"
             className="text-blue-600 hover:text-blue-700"
           >
             {t('privacy.readMore')} →
-          </Link>
+          </LocalizedLink>
         </div>
 
         <div className="rounded-lg border border-gray-200 p-6">
@@ -52,12 +45,12 @@ export default function Legal() {
           <p className="mb-4 text-gray-600">
             {t('terms.description')}
           </p>
-          <Link
+          <LocalizedLink
             href="/legal/terms"
             className="text-blue-600 hover:text-blue-700"
           >
             {t('terms.readMore')} →
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
     </div>

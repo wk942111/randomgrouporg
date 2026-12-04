@@ -6,6 +6,7 @@ import { getRelatedTools, getToolById, getToolPath } from '@/config/tools';
 import { pickMessages } from '@/i18n/messages';
 import { localizedUrl } from '@/lib/site';
 import { ToolCard } from './ToolCard';
+import { MoreToolsStrip } from './MoreToolsStrip';
 
 interface Step {
   title: string;
@@ -125,6 +126,7 @@ export async function ToolPage({ toolId, locale, children }: ToolPageProps) {
           >
             {children}
           </NextIntlClientProvider>
+          <MoreToolsStrip excludeId={toolId} />
         </div>
       </section>
 

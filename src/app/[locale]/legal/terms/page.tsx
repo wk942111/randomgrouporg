@@ -1,26 +1,19 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
+import { pageAlternates } from '@/lib/site';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'metadata.terms' });
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://randomgroup.org';
 
   return {
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
+    alternates: pageAlternates(locale, '/legal/terms'),
     openGraph: {
       title: t('ogTitle'),
-      description: t('ogDescription'),
-      images: [
-        {
-          url: `${baseUrl}/terms-og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: t('ogImageAlt'),
-        }
-      ],
+      description: t('ogDescription')
     }
   };
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { languageAlternates, localizedUrl } from '@/lib/site';
+import { localizedUrl, pageAlternates } from '@/lib/site';
 
 interface PageMetadataOptions {
   locale: string;
@@ -27,10 +27,7 @@ export async function buildPageMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(path),
-    },
+    alternates: pageAlternates(locale, path),
     openGraph: {
       title,
       description,

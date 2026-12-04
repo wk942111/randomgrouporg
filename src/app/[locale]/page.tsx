@@ -1,6 +1,14 @@
 import { GroupGenerator } from '@/components/generator/GroupGenerator';
 import { useTranslations } from 'next-intl';
 import { AdContainer } from '@/components/ads/AdContainer';
+import { MoreToolsStrip } from '@/components/tools/MoreToolsStrip';
+import type { Metadata } from 'next';
+import { pageAlternates } from '@/lib/site';
+
+// 标题、描述等沿用 layout 中的首页 metadata，这里只补充服务端输出的 canonical 与 hreflang
+export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
+  return { alternates: pageAlternates(locale, '/') };
+}
 
 export default function Home() {
   const t = useTranslations('home');
@@ -31,6 +39,7 @@ export default function Home() {
       <section className="section bg-neutral-50">
         <div className="container">
           <GroupGenerator />
+          <MoreToolsStrip excludeId="groupGenerator" />
         </div>
       </section>
 

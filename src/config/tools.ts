@@ -6,7 +6,8 @@
  * 1. 在 TOOLS 中添加一项（id 与 src/messages/tools/*.json 中的 tools.<id> 对应）
  * 2. 新建 src/app/[locale]/<slug>/page.tsx
  * 3. 在 src/messages/tools/<locale>.json 中补充 tools.<id> 文案
- * 4. 在 src/messages/<locale>.json 的 common.toolNames 中补充短名称
+ * 4. 运行 python3 scripts/sync-tool-names.py，把工具名和分类名同步到
+ *    src/messages/<locale>.json 的 common.toolNames / common.toolCategories
  */
 
 export type ToolCategory = 'grouping' | 'random' | 'classroom' | 'games';
@@ -22,6 +23,8 @@ export interface ToolConfig {
   icon: ToolIconName;
   /** 相关工具 id，用于页面底部互链 */
   related: string[];
+  /** 是否在顶部导航中直接显示工具名（建议不超过 3 个） */
+  featured?: boolean;
 }
 
 /** 首页的随机分组工具，只用于目录页和相关推荐，不生成新路由 */
@@ -31,6 +34,7 @@ export const HOME_TOOL: ToolConfig = {
   category: 'grouping',
   icon: 'group',
   related: [],
+  featured: true,
 };
 
 /** 独立工具页（不含首页） */
@@ -41,12 +45,23 @@ export const TOOLS: ToolConfig[] = [
     category: 'grouping',
     icon: 'pair',
     related: ['groupGenerator'],
+    featured: true,
   },
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = ['grouping', 'random', 'classroom', 'games'];
 
 export const ALL_TOOLS: ToolConfig[] = [HOME_TOOL, ...TOOLS];
+
+export const FEATURED_TOOLS: ToolConfig[] = ALL_TOOLS.filter((tool) => tool.featured);
+
+/** 按分类分组，只返回有工具的分类 */
+export function getToolsByCategory(): { category: ToolCategory; tools: ToolConfig[] }[] {
+  return TOOL_CATEGORIES.map((category) => ({
+    category,
+    tools: ALL_TOOLS.filter((tool) => tool.category === category),
+  })).filter((group) => group.tools.length > 0);
+}
 
 export function getToolById(id: string): ToolConfig | undefined {
   return ALL_TOOLS.find((tool) => tool.id === id);

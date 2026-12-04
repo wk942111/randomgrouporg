@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-把 src/messages/tools/<locale>.json 中各工具的 name 同步到
-src/messages/<locale>.json 的 common.toolNames（页眉、页脚等客户端组件使用）。
+把 src/messages/tools/<locale>.json 中各工具的 name 与分类名同步到
+src/messages/<locale>.json 的 common.toolNames / common.toolCategories
+（页眉、页脚等客户端组件使用）。
 
 只做文本级插入/替换，不重新格式化原文件，避免产生无关 diff。
 用法：python3 scripts/sync-tool-names.py
@@ -28,10 +29,28 @@ def tool_names(locale: str) -> dict:
     }
 
 
-def render_block(names: dict, indent: str, newline: str) -> str:
+def category_names(locale: str) -> dict:
+    english = load(MESSAGES / 'tools' / 'en.json')['toolsIndex']['categories']
+    localized_path = MESSAGES / 'tools' / f'{locale}.json'
+    localized = load(localized_path).get('toolsIndex', {}).get('categories', {}) if localized_path.exists() else {}
+    return {key: localized.get(key, value) for key, value in english.items()}
+
+
+def render_block(key: str, names: dict, indent: str, newline: str) -> str:
     inner = indent + '  '
     lines = [f'{inner}{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in names.items()]
-    return f'{indent}"toolNames": {{{newline}' + f',{newline}'.join(lines) + f'{newline}{indent}}}'
+    return f'{indent}"{key}": {{{newline}' + f',{newline}'.join(lines) + f'{newline}{indent}}}'
+
+
+def upsert(text: str, key: str, names: dict, newline: str, path: Path) -> str:
+    existing = re.search(rf'^([ \t]*)"{key}": \{{[^{{}}]*\}}', text, re.M)
+    if existing:
+        return text[: existing.start()] + render_block(key, names, existing.group(1), newline) + text[existing.end():]
+    # 插入到 common.nav 块之后
+    nav = re.search(r'("common": \{\s*\n)([ \t]*)"nav": \{[^{}]*\}', text)
+    if not nav:
+        raise SystemExit(f'{path.name}: common.nav not found')
+    return text[: nav.end()] + ',' + newline + render_block(key, names, nav.group(2), newline) + text[nav.end():]
 
 
 def sync(path: Path) -> None:
@@ -41,16 +60,9 @@ def sync(path: Path) -> None:
     newline = '\r\n' if '\r\n' in text else '\n'
     names = tool_names(locale)
 
-    existing = re.search(r'^([ \t]*)"toolNames": \{[^{}]*\}', text, re.M)
-    if existing:
-        text = text[: existing.start()] + render_block(names, existing.group(1), newline) + text[existing.end():]
-    else:
-        # 插入到 common.nav 块之后
-        nav = re.search(r'("common": \{\s*\n)([ \t]*)"nav": \{[^{}]*\}', text)
-        if not nav:
-            raise SystemExit(f'{path.name}: common.nav not found')
-        indent = nav.group(2)
-        text = text[: nav.end()] + ',' + newline + render_block(names, indent, newline) + text[nav.end():]
+    # 先处理分类名再处理工具名：新插入时 toolNames 会排在 toolCategories 前面
+    text = upsert(text, 'toolCategories', category_names(locale), newline, path)
+    text = upsert(text, 'toolNames', names, newline, path)
 
     json.loads(text)  # 校验
     path.write_bytes(text.encode('utf-8'))
