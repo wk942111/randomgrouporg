@@ -1,21 +1,21 @@
 'use client';
 
-import { useRouter, usePathname } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { locales } from '@/i18n/locales';
 import { useLocale, useTranslations } from 'next-intl';
-import { useTransition } from 'react';
+import { useState } from 'react';
+import { localizedPath } from '@/lib/site';
 
 export function LanguageSwitcher() {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
   const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations('common');
 
   const handleLocaleChange = (nextLocale: string) => {
-    startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
-    });
+    // 整页跳转而不是客户端路由：避免 RSC 导航数据被 Cloudflare 当成页面缓存
+    setIsPending(true);
+    window.location.assign(localizedPath(nextLocale, pathname));
   };
 
   return (

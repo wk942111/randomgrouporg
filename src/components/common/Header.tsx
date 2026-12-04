@@ -1,36 +1,119 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { ToolIcon } from '@/components/tools/ToolIcon';
-import { FEATURED_TOOLS, getToolPath, getToolsByCategory } from '@/config/tools';
-import { localizedPath } from '@/lib/site';
+import { getToolPath, getToolsByCategory, type ToolConfig } from '@/config/tools';
 
-// 下拉面板宽度随分类数量变化（最多 4 列）
-const MENU_WIDTH_CLASSES = ['w-72', 'w-72', 'w-[34rem]', 'w-[48rem]', 'w-[60rem]'];
+// 合并菜单（1280px 以下）的面板宽度随分类数量变化，最多 4 列
+const MEGA_MENU_WIDTH_CLASSES = ['w-72', 'w-72', 'w-[34rem]', 'w-[48rem]', 'w-[60rem]'];
+
+const PANEL_POSITION_CLASSES = {
+  left: 'left-0',
+  right: 'right-0',
+  // 相对 <header> 定位，在页眉内容区居中展开，避免多列面板超出屏幕
+  full: 'inset-x-0 flex justify-center px-4',
+};
+
+interface NavDropdownProps {
+  id: string;
+  label: ReactNode;
+  openId: string | null;
+  onOpenChange: (id: string | null) => void;
+  buttonClassName: string;
+  /** 面板对齐方式：靠左、靠右，或撑满整个页眉宽度（用于多列合并菜单） */
+  align?: 'left' | 'right' | 'full';
+  children: ReactNode;
+}
+
+/**
+ * 导航下拉菜单：悬停或点击展开。
+ * 面板内的链接始终输出在 HTML 中（只切换可见性），便于搜索引擎抓取。
+ */
+function NavDropdown({
+  id,
+  label,
+  openId,
+  onOpenChange,
+  buttonClassName,
+  align = 'left',
+  children,
+}: NavDropdownProps) {
+  const isOpen = openId === id;
+
+  return (
+    <div
+      className={`group ${align === 'full' ? '' : 'relative'}`}
+      onMouseLeave={() => onOpenChange(null)}
+    >
+      <button
+        type="button"
+        onClick={() => onOpenChange(isOpen ? null : id)}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        className={buttonClassName}
+      >
+        {label}
+        <svg
+          className={`h-4 w-4 transition-transform group-hover:rotate-180 ${isOpen ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div
+        className={`absolute top-full z-50 pt-2 ${PANEL_POSITION_CLASSES[align]} ${
+          isOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        } group-hover:visible group-hover:opacity-100 transition-opacity`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+interface ToolMenuLinkProps {
+  tool: ToolConfig;
+  name: string;
+  onClick?: () => void;
+}
+
+function ToolMenuLink({ tool, name, onClick }: ToolMenuLinkProps) {
+  return (
+    <LocalizedLink
+      href={getToolPath(tool)}
+      onClick={onClick}
+      className="flex items-center gap-3 rounded-lg px-2 py-2 text-neutral-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+    >
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
+        <ToolIcon name={tool.icon} className="h-5 w-5" />
+      </span>
+      <span className="text-sm font-medium">{name}</span>
+    </LocalizedLink>
+  );
+}
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isToolsOpen, setIsToolsOpen] = useState(false);
-  const toolsMenuRef = useRef<HTMLDivElement>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const t = useTranslations('common');
-  const locale = useLocale();
-  const pathname = usePathname();
   const toolGroups = getToolsByCategory();
+  const closeDropdown = () => setOpenDropdown(null);
 
-  const isActive = (path: string) => pathname === localizedPath(locale, path);
-
-  // 点击菜单外部或按 Esc 时关闭工具下拉菜单
+  // 点击导航外部或按 Esc 时关闭下拉菜单
   useEffect(() => {
-    if (!isToolsOpen) return;
+    if (!openDropdown) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (!toolsMenuRef.current?.contains(event.target as Node)) setIsToolsOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) setOpenDropdown(null);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsToolsOpen(false);
+      if (event.key === 'Escape') setOpenDropdown(null);
     };
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
@@ -38,10 +121,13 @@ export const Header = () => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isToolsOpen]);
+  }, [openDropdown]);
+
+  const categoryButtonClass =
+    'inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-primary-50 hover:text-primary-700 transition-colors';
 
   return (
-    <header className="bg-white border-b border-gray-200">
+    <header className="relative bg-white border-b border-gray-200">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
@@ -57,67 +143,65 @@ export const Header = () => {
             <span className="text-xl font-bold hidden sm:inline">Random Group</span>
           </LocalizedLink>
 
-          <div className="flex items-center gap-4 lg:gap-6">
+          <div className="flex items-center gap-3 lg:gap-4">
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-              {/* 宽屏直接显示常用工具名；窄屏只保留首页 */}
+            <nav ref={navRef} className="hidden md:flex items-center gap-1">
               <LocalizedLink
                 href="/"
-                className="xl:hidden px-3 py-2 text-gray-600 hover:text-primary transition-colors"
+                className="whitespace-nowrap px-3 py-2 text-gray-600 hover:text-primary transition-colors"
               >
                 {t('nav.home')}
               </LocalizedLink>
-              {FEATURED_TOOLS.map((tool) => (
-                <LocalizedLink
-                  key={tool.id}
-                  href={getToolPath(tool)}
-                  aria-current={isActive(getToolPath(tool)) ? 'page' : undefined}
-                  className={`hidden xl:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium transition-colors ${
-                    isActive(getToolPath(tool))
-                      ? 'bg-primary-50 text-primary-700'
-                      : 'text-neutral-700 hover:bg-neutral-50 hover:text-primary-700'
-                  }`}
-                >
-                  <ToolIcon name={tool.icon} className="h-4 w-4 text-primary-600" />
-                  {t(`toolNames.${tool.id}`)}
-                </LocalizedLink>
+
+              {/* 1280px 以上：每个分类一个下拉菜单，工具再多也只占分类数量的位置 */}
+              {toolGroups.map((group) => (
+                <div key={group.category} className="hidden xl:block">
+                  <NavDropdown
+                    id={group.category}
+                    label={t(`toolCategoriesNav.${group.category}`)}
+                    openId={openDropdown}
+                    onOpenChange={setOpenDropdown}
+                    buttonClassName={categoryButtonClass}
+                  >
+                    <div className="w-72 rounded-xl border border-neutral-200 bg-white shadow-lg">
+                      <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                        {t(`toolCategories.${group.category}`)}
+                      </p>
+                      <div className="px-2 pb-2">
+                        {group.tools.map((tool) => (
+                          <ToolMenuLink
+                            key={tool.id}
+                            tool={tool}
+                            name={t(`toolNames.${tool.id}`)}
+                            onClick={closeDropdown}
+                          />
+                        ))}
+                      </div>
+                      <LocalizedLink
+                        href="/tools"
+                        onClick={closeDropdown}
+                        className="flex items-center justify-between rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-4 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50"
+                      >
+                        {t('nav.allTools')}
+                        <span aria-hidden="true">→</span>
+                      </LocalizedLink>
+                    </div>
+                  </NavDropdown>
+                </div>
               ))}
 
-              {/* 全部工具：按分类展示的下拉菜单；链接始终输出在 HTML 中，便于搜索引擎抓取 */}
-              <div
-                ref={toolsMenuRef}
-                className="relative group"
-                onMouseLeave={() => setIsToolsOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => setIsToolsOpen((open) => !open)}
-                  aria-expanded={isToolsOpen}
-                  aria-haspopup="true"
-                  className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors"
-                >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v4H4zM14 16h6v4h-6z" />
-                  </svg>
-                  {t('nav.allTools')}
-                  <svg
-                    className={`h-4 w-4 transition-transform group-hover:rotate-180 ${isToolsOpen ? 'rotate-180' : ''}`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-
-                <div
-                  className={`absolute right-0 top-full z-50 pt-2 ${
-                    isToolsOpen ? 'visible opacity-100' : 'invisible opacity-0'
-                  } group-hover:visible group-hover:opacity-100 transition-opacity`}
+              {/* 1280px 以下：所有分类合并到一个醒目的下拉菜单 */}
+              <div className="xl:hidden">
+                <NavDropdown
+                  id="all"
+                  label={t('nav.tools')}
+                  openId={openDropdown}
+                  onOpenChange={setOpenDropdown}
+                  buttonClassName="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors"
+                  align="full"
                 >
                   <div
-                    className={`${MENU_WIDTH_CLASSES[Math.min(toolGroups.length, 4)]} max-w-[90vw] rounded-xl border border-neutral-200 bg-white shadow-lg`}
+                    className={`${MEGA_MENU_WIDTH_CLASSES[Math.min(toolGroups.length, 4)]} max-w-full rounded-xl border border-neutral-200 bg-white shadow-lg`}
                   >
                     <div
                       className="grid gap-4 p-4"
@@ -129,36 +213,42 @@ export const Header = () => {
                             {t(`toolCategories.${group.category}`)}
                           </p>
                           {group.tools.map((tool) => (
-                            <LocalizedLink
+                            <ToolMenuLink
                               key={tool.id}
-                              href={getToolPath(tool)}
-                              onClick={() => setIsToolsOpen(false)}
-                              className="flex items-center gap-3 rounded-lg px-2 py-2 text-neutral-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                            >
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
-                                <ToolIcon name={tool.icon} className="h-5 w-5" />
-                              </span>
-                              <span className="text-sm font-medium">{t(`toolNames.${tool.id}`)}</span>
-                            </LocalizedLink>
+                              tool={tool}
+                              name={t(`toolNames.${tool.id}`)}
+                              onClick={closeDropdown}
+                            />
                           ))}
                         </div>
                       ))}
                     </div>
                     <LocalizedLink
                       href="/tools"
-                      onClick={() => setIsToolsOpen(false)}
+                      onClick={closeDropdown}
                       className="flex items-center justify-between rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-6 py-3 text-sm font-semibold text-primary-600 hover:bg-primary-50"
                     >
                       {t('nav.allTools')}
                       <span aria-hidden="true">→</span>
                     </LocalizedLink>
                   </div>
-                </div>
+                </NavDropdown>
               </div>
+
+              {/* 全部工具：醒目的入口按钮（1280px 以上显示） */}
+              <LocalizedLink
+                href="/tools"
+                className="ml-1 hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v4H4zM14 16h6v4h-6z" />
+                </svg>
+                {t('nav.allTools')}
+              </LocalizedLink>
 
               <LocalizedLink
                 href="/about"
-                className="px-3 py-2 text-gray-600 hover:text-primary transition-colors"
+                className="whitespace-nowrap px-3 py-2 text-gray-600 hover:text-primary transition-colors"
               >
                 {t('nav.about')}
               </LocalizedLink>

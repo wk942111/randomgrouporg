@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 把 src/messages/tools/<locale>.json 中各工具的 name 与分类名同步到
-src/messages/<locale>.json 的 common.toolNames / common.toolCategories
+src/messages/<locale>.json 的 common.toolNames / common.toolCategories / common.toolCategoriesNav
 （页眉、页脚等客户端组件使用）。
 
 只做文本级插入/替换，不重新格式化原文件，避免产生无关 diff。
@@ -29,10 +29,11 @@ def tool_names(locale: str) -> dict:
     }
 
 
-def category_names(locale: str) -> dict:
-    english = load(MESSAGES / 'tools' / 'en.json')['toolsIndex']['categories']
+def category_names(locale: str, field: str = 'categories') -> dict:
+    """field: categories（完整分类名）或 categoriesNav（顶部导航用的短名称）"""
+    english = load(MESSAGES / 'tools' / 'en.json')['toolsIndex'][field]
     localized_path = MESSAGES / 'tools' / f'{locale}.json'
-    localized = load(localized_path).get('toolsIndex', {}).get('categories', {}) if localized_path.exists() else {}
+    localized = load(localized_path).get('toolsIndex', {}).get(field, {}) if localized_path.exists() else {}
     return {key: localized.get(key, value) for key, value in english.items()}
 
 
@@ -61,6 +62,7 @@ def sync(path: Path) -> None:
     names = tool_names(locale)
 
     # 先处理分类名再处理工具名：新插入时 toolNames 会排在 toolCategories 前面
+    text = upsert(text, 'toolCategoriesNav', category_names(locale, 'categoriesNav'), newline, path)
     text = upsert(text, 'toolCategories', category_names(locale), newline, path)
     text = upsert(text, 'toolNames', names, newline, path)
 
