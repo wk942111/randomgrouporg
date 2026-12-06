@@ -25,7 +25,16 @@ export type ToolIconName =
   | 'cube'
   | 'timer'
   | 'seat'
-  | 'ball';
+  | 'ball'
+  | 'wheel'
+  | 'coin'
+  | 'dice'
+  | 'palette'
+  | 'bracket'
+  | 'pick'
+  | 'split'
+  | 'chat'
+  | 'gift';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -44,7 +53,15 @@ export const HOME_TOOL: ToolConfig = {
   slug: '',
   category: 'grouping',
   icon: 'group',
-  related: ['teamGenerator', 'pairGenerator', 'seatingChart', 'numberGenerator', 'classroomTimer'],
+  related: [
+    'teamGenerator',
+    'pairGenerator',
+    'namePicker',
+    'seatingChart',
+    'secretSanta',
+    'classroomTimer',
+    'numberGenerator',
+  ],
 };
 
 /** 独立工具页（不含首页） */
@@ -61,7 +78,21 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-team-generator',
     category: 'grouping',
     icon: 'team',
-    related: ['groupGenerator', 'pairGenerator', 'nflTeamGenerator'],
+    related: ['groupGenerator', 'pairGenerator', 'bracketGenerator'],
+  },
+  {
+    id: 'bracketGenerator',
+    slug: 'bracket-generator',
+    category: 'grouping',
+    icon: 'bracket',
+    related: ['teamGenerator', 'pairGenerator', 'nflTeamGenerator'],
+  },
+  {
+    id: 'secretSanta',
+    slug: 'secret-santa-generator',
+    category: 'grouping',
+    icon: 'gift',
+    related: ['namePicker', 'pairGenerator', 'groupGenerator'],
   },
   {
     id: 'numberGenerator',
@@ -99,6 +130,13 @@ export const TOOLS: ToolConfig[] = [
     related: ['animalGenerator', 'letterGenerator', 'countryGenerator'],
   },
   {
+    id: 'colorGenerator',
+    slug: 'random-color-generator',
+    category: 'random',
+    icon: 'palette',
+    related: ['letterGenerator', 'numberGenerator', 'objectGenerator'],
+  },
+  {
     id: 'nflTeamGenerator',
     slug: 'random-nfl-team-generator',
     category: 'random',
@@ -120,11 +158,18 @@ export const TOOLS: ToolConfig[] = [
     related: ['nflTeamGenerator', 'nbaTeamGenerator', 'teamGenerator'],
   },
   {
+    id: 'namePicker',
+    slug: 'random-name-picker',
+    category: 'classroom',
+    icon: 'pick',
+    related: ['groupGenerator', 'seatingChart', 'classroomTimer'],
+  },
+  {
     id: 'classroomTimer',
     slug: 'classroom-timer',
     category: 'classroom',
     icon: 'timer',
-    related: ['seatingChart', 'groupGenerator', 'numberGenerator'],
+    related: ['namePicker', 'seatingChart', 'groupGenerator'],
   },
   {
     id: 'seatingChart',
@@ -132,6 +177,41 @@ export const TOOLS: ToolConfig[] = [
     category: 'classroom',
     icon: 'seat',
     related: ['groupGenerator', 'pairGenerator', 'classroomTimer'],
+  },
+  {
+    id: 'yesNoWheel',
+    slug: 'yes-or-no-wheel',
+    category: 'games',
+    icon: 'wheel',
+    related: ['coinFlip', 'diceRoller', 'namePicker'],
+  },
+  {
+    id: 'coinFlip',
+    slug: 'flip-a-coin',
+    category: 'games',
+    icon: 'coin',
+    related: ['yesNoWheel', 'diceRoller', 'numberGenerator'],
+  },
+  {
+    id: 'diceRoller',
+    slug: 'dice-roller',
+    category: 'games',
+    icon: 'dice',
+    related: ['coinFlip', 'numberGenerator', 'yesNoWheel'],
+  },
+  {
+    id: 'wouldYouRather',
+    slug: 'would-you-rather-questions',
+    category: 'games',
+    icon: 'split',
+    related: ['truthOrDare', 'yesNoWheel', 'namePicker'],
+  },
+  {
+    id: 'truthOrDare',
+    slug: 'truth-or-dare-questions',
+    category: 'games',
+    icon: 'chat',
+    related: ['wouldYouRather', 'namePicker', 'diceRoller'],
   },
 ];
 
