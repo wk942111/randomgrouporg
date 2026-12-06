@@ -1,4 +1,5 @@
 import type { AbstractIntlMessages } from 'next-intl';
+import { TOOLS } from '@/config/tools';
 
 type Messages = AbstractIntlMessages;
 
@@ -19,16 +20,27 @@ export function deepMerge(base: Messages, override: Messages): Messages {
   return result;
 }
 
-async function importToolMessages(locale: string): Promise<Messages> {
+async function importToolJson(path: string): Promise<Messages> {
   try {
-    return (await import(`../messages/tools/${locale}.json`)).default;
+    return (await import(`../messages/tools/${path}.json`)).default;
   } catch {
     return {};
   }
 }
 
+/** 共享工具文案 + 每个工具独立的文案文件（tools/<id>/<locale>.json → tools.<id>） */
+async function importToolMessages(locale: string): Promise<Messages> {
+  const shared = await importToolJson(locale);
+  const perTool = await Promise.all(
+    TOOLS.map(async (tool) => [tool.id, await importToolJson(`${tool.id}/${locale}`)] as const)
+  );
+  const tools = Object.fromEntries(perTool.filter(([, messages]) => Object.keys(messages).length));
+  return deepMerge(shared, { tools } as Messages);
+}
+
 /**
- * 工具页文案（src/messages/tools/<locale>.json）。
+ * 工具页文案：src/messages/tools/<locale>.json（共享部分）
+ * 与 src/messages/tools/<toolId>/<locale>.json（各工具）。
  * 缺失的 key 回退到英文，保证新工具上线时即使翻译未完成也不会报错。
  */
 export async function loadToolMessages(locale: string): Promise<Messages> {

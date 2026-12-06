@@ -2,10 +2,10 @@
  * 工具注册表：所有工具页的唯一数据源。
  * 路由注册、sitemap、工具目录页、相关工具推荐、页脚链接都从这里生成。
  *
- * 新增工具的步骤：
- * 1. 在 TOOLS 中添加一项（id 与 src/messages/tools/*.json 中的 tools.<id> 对应）
- * 2. 新建 src/app/[locale]/<slug>/page.tsx
- * 3. 在 src/messages/tools/<locale>.json 中补充 tools.<id> 文案
+ * 新增工具的步骤（详见 docs/新增工具开发规范.md）：
+ * 1. 在 TOOLS 中添加一项，并在 ToolIcon 中准备图标
+ * 2. 新建 src/app/[locale]/<slug>/page.tsx 与 src/components/tools/<slug>/ 组件
+ * 3. 新建 src/messages/tools/<id>/<locale>.json（17 种语言），内容合并到 tools.<id>
  * 4. 运行 python3 scripts/sync-tool-names.py，把工具名和分类名同步到
  *    src/messages/<locale>.json 的 common.toolNames / toolCategories / toolCategoriesNav
  * 5. 新增分类时，同时在 src/messages/tools/*.json 的 toolsIndex.categories 与
@@ -14,7 +14,18 @@
 
 export type ToolCategory = 'grouping' | 'random' | 'classroom' | 'games';
 
-export type ToolIconName = 'group' | 'pair';
+export type ToolIconName =
+  | 'group'
+  | 'pair'
+  | 'team'
+  | 'number'
+  | 'letter'
+  | 'globe'
+  | 'paw'
+  | 'cube'
+  | 'timer'
+  | 'seat'
+  | 'ball';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -33,7 +44,7 @@ export const HOME_TOOL: ToolConfig = {
   slug: '',
   category: 'grouping',
   icon: 'group',
-  related: [],
+  related: ['teamGenerator', 'pairGenerator', 'seatingChart', 'numberGenerator', 'classroomTimer'],
 };
 
 /** 独立工具页（不含首页） */
@@ -43,9 +54,105 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-pair-generator',
     category: 'grouping',
     icon: 'pair',
-    related: ['groupGenerator'],
+    related: ['groupGenerator', 'teamGenerator', 'seatingChart'],
+  },
+  {
+    id: 'teamGenerator',
+    slug: 'random-team-generator',
+    category: 'grouping',
+    icon: 'team',
+    related: ['groupGenerator', 'pairGenerator', 'nflTeamGenerator'],
+  },
+  {
+    id: 'numberGenerator',
+    slug: 'random-number-generator',
+    category: 'random',
+    icon: 'number',
+    related: ['letterGenerator', 'teamGenerator', 'classroomTimer'],
+  },
+  {
+    id: 'letterGenerator',
+    slug: 'random-letter-generator',
+    category: 'random',
+    icon: 'letter',
+    related: ['numberGenerator', 'objectGenerator', 'animalGenerator'],
+  },
+  {
+    id: 'countryGenerator',
+    slug: 'random-country-generator',
+    category: 'random',
+    icon: 'globe',
+    related: ['animalGenerator', 'objectGenerator', 'letterGenerator'],
+  },
+  {
+    id: 'animalGenerator',
+    slug: 'random-animal-generator',
+    category: 'random',
+    icon: 'paw',
+    related: ['objectGenerator', 'countryGenerator', 'letterGenerator'],
+  },
+  {
+    id: 'objectGenerator',
+    slug: 'random-object-generator',
+    category: 'random',
+    icon: 'cube',
+    related: ['animalGenerator', 'letterGenerator', 'countryGenerator'],
+  },
+  {
+    id: 'nflTeamGenerator',
+    slug: 'random-nfl-team-generator',
+    category: 'random',
+    icon: 'ball',
+    related: ['nbaTeamGenerator', 'mlbTeamGenerator', 'teamGenerator'],
+  },
+  {
+    id: 'nbaTeamGenerator',
+    slug: 'random-nba-team-generator',
+    category: 'random',
+    icon: 'ball',
+    related: ['nflTeamGenerator', 'mlbTeamGenerator', 'teamGenerator'],
+  },
+  {
+    id: 'mlbTeamGenerator',
+    slug: 'random-mlb-team-generator',
+    category: 'random',
+    icon: 'ball',
+    related: ['nflTeamGenerator', 'nbaTeamGenerator', 'teamGenerator'],
+  },
+  {
+    id: 'classroomTimer',
+    slug: 'classroom-timer',
+    category: 'classroom',
+    icon: 'timer',
+    related: ['seatingChart', 'groupGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'seatingChart',
+    slug: 'seating-chart-generator',
+    category: 'classroom',
+    icon: 'seat',
+    related: ['groupGenerator', 'pairGenerator', 'classroomTimer'],
   },
 ];
+
+/**
+ * 随机数生成器的预设范围页，如 /random-number-generator/1-100。
+ * 只出现在随机数页面的快捷入口和 sitemap 中，不进导航。
+ */
+export const NUMBER_PRESETS: { min: number; max: number }[] = [
+  { min: 1, max: 3 },
+  { min: 1, max: 4 },
+  { min: 1, max: 6 },
+  { min: 1, max: 10 },
+  { min: 1, max: 100 },
+];
+
+export function getNumberPresetPath(preset: { min: number; max: number }): string {
+  return `/random-number-generator/${preset.min}-${preset.max}`;
+}
+
+/** 除工具页外，其他需要注册路由和写入 sitemap 的子页面 */
+export const EXTRA_TOOL_PATHS: string[] = NUMBER_PRESETS.map(getNumberPresetPath);
 
 export const TOOL_CATEGORIES: ToolCategory[] = ['grouping', 'random', 'classroom', 'games'];
 

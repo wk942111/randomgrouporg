@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next';
 import { locales } from '@/i18n/locales';
-import { TOOLS } from '@/config/tools';
+import { EXTRA_TOOL_PATHS, TOOLS } from '@/config/tools';
 
 // 定义所有路由
-const toolRoutes = TOOLS.map((tool) => `/${tool.slug}`);
+const toolRoutes = [...TOOLS.map((tool) => `/${tool.slug}`), ...EXTRA_TOOL_PATHS];
 const routes = ['', '/tools', ...toolRoutes, '/about', '/legal', '/legal/terms', '/legal/privacy'];
 
 // 定义更新频率类型

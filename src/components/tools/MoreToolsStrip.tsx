@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
-import { ALL_TOOLS, getToolPath } from '@/config/tools';
+import { ALL_TOOLS, getRelatedTools, getToolPath } from '@/config/tools';
 import { ToolIcon } from './ToolIcon';
 
 interface MoreToolsStripProps {
@@ -8,12 +8,18 @@ interface MoreToolsStripProps {
   excludeId?: string;
 }
 
-/** 紧凑的“更多工具”入口条，用于首页工具区下方 */
+/** 最多显示的工具数量，其余通过“全部工具”进入 */
+const MAX_TOOLS = 8;
+
+/** 紧凑的“更多工具”入口条，用于首页工具区和各工具页的工具下方 */
 export async function MoreToolsStrip({ excludeId }: MoreToolsStripProps) {
   const locale = await getLocale();
   const tPage = await getTranslations({ locale, namespace: 'toolPage' });
   const tCommon = await getTranslations({ locale, namespace: 'common' });
-  const tools = ALL_TOOLS.filter((tool) => tool.id !== excludeId);
+  // 优先显示相关工具（配置的 related → 同分类 → 其他）
+  const tools = excludeId
+    ? getRelatedTools(excludeId, MAX_TOOLS)
+    : ALL_TOOLS.slice(0, MAX_TOOLS);
 
   if (tools.length === 0) return null;
 
@@ -38,7 +44,7 @@ export async function MoreToolsStrip({ excludeId }: MoreToolsStripProps) {
       </ul>
       <LocalizedLink
         href="/tools"
-        className="text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ml-auto"
+        className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ml-auto"
       >
         {tCommon('nav.allTools')} →
       </LocalizedLink>

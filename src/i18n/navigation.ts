@@ -1,13 +1,13 @@
 import { createLocalizedPathnamesNavigation, type Pathnames } from 'next-intl/navigation';
 import { locales } from './locales';
-import { TOOLS } from '@/config/tools';
+import { EXTRA_TOOL_PATHS, TOOLS } from '@/config/tools';
 
 export const defaultLocale = 'en' as const;
 export type Locale = keyof typeof locales;
 
 // 工具页在所有语言下使用相同路径，从工具注册表自动生成
 const toolPathnames: Record<string, string> = Object.fromEntries(
-  ['/tools', ...TOOLS.map((tool) => `/${tool.slug}`)].map((path) => [path, path])
+  ['/tools', ...TOOLS.map((tool) => `/${tool.slug}`), ...EXTRA_TOOL_PATHS].map((path) => [path, path])
 );
 
 const staticPathnames = {

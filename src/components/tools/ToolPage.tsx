@@ -18,9 +18,21 @@ interface FaqItem {
   answer: string;
 }
 
+/** 工具的子页面（如随机数预设页 /random-number-generator/1-100）覆盖的标题信息 */
+export interface ToolPageVariant {
+  /** 站内路径，用于结构化数据与面包屑 */
+  path: string;
+  /** 面包屑与结构化数据中的名称 */
+  name: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
 interface ToolPageProps {
   toolId: string;
   locale: string;
+  variant?: ToolPageVariant;
   /** 工具的交互组件（客户端组件），可使用 tools.<toolId>.ui 文案 */
   children: ReactNode;
 }
@@ -30,7 +42,7 @@ interface ToolPageProps {
  * 面包屑 → H1 与简介 → 工具区 → 使用步骤 → 使用场景 → FAQ → 相关工具，
  * 并输出 WebApplication / BreadcrumbList / FAQPage 结构化数据。
  */
-export async function ToolPage({ toolId, locale, children }: ToolPageProps) {
+export async function ToolPage({ toolId, locale, variant, children }: ToolPageProps) {
   const tool = getToolById(toolId);
   if (!tool) throw new Error(`Unknown tool: ${toolId}`);
 
@@ -43,14 +55,19 @@ export async function ToolPage({ toolId, locale, children }: ToolPageProps) {
   const useCases = t.raw('useCases') as Step[];
   const faq = t.raw('faq') as FaqItem[];
   const relatedTools = getRelatedTools(toolId);
-  const pageUrl = localizedUrl(locale, getToolPath(tool));
+  const toolUrl = localizedUrl(locale, getToolPath(tool));
+  const pageUrl = variant ? localizedUrl(locale, variant.path) : toolUrl;
+  const pageName = variant?.name ?? t('name');
+  const pageTitle = variant?.title ?? t('title');
+  const pageSubtitle = variant?.subtitle ?? t('subtitle');
+  const pageDescription = variant?.description ?? t('meta.description');
 
   const structuredData = [
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: t('name'),
-      description: t('meta.description'),
+      name: pageName,
+      description: pageDescription,
       url: pageUrl,
       inLanguage: locale,
       applicationCategory: 'UtilitiesApplication',
@@ -65,7 +82,8 @@ export async function ToolPage({ toolId, locale, children }: ToolPageProps) {
       itemListElement: [
         { name: tPage('breadcrumbHome'), item: localizedUrl(locale, '/') },
         { name: tPage('breadcrumbTools'), item: localizedUrl(locale, '/tools') },
-        { name: t('name'), item: pageUrl },
+        ...(variant ? [{ name: t('name'), item: toolUrl }] : []),
+        { name: pageName, item: pageUrl },
       ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
     },
     {
@@ -103,16 +121,26 @@ export async function ToolPage({ toolId, locale, children }: ToolPageProps) {
                 </LocalizedLink>
               </li>
               <li aria-hidden="true">/</li>
+              {variant && (
+                <>
+                  <li>
+                    <LocalizedLink href={getToolPath(tool)} className="hover:text-primary-600">
+                      {t('name')}
+                    </LocalizedLink>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                </>
+              )}
               <li className="text-neutral-700" aria-current="page">
-                {t('name')}
+                {pageName}
               </li>
             </ol>
           </nav>
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4">
-              {t('title')}
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto">
+              {pageTitle}
             </h1>
-            <p className="text-lg sm:text-xl text-neutral-600">{t('subtitle')}</p>
+            <p className="text-lg sm:text-xl text-neutral-600">{pageSubtitle}</p>
           </div>
         </div>
       </section>

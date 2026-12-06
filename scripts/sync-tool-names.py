@@ -19,14 +19,26 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def tool_name(tool_id: str, locale: str) -> str | None:
+    """优先读工具独立文案 tools/<id>/<locale>.json，其次读共享文案 tools/<locale>.json"""
+    own = MESSAGES / 'tools' / tool_id / f'{locale}.json'
+    if own.exists():
+        return load(own).get('name')
+    shared = MESSAGES / 'tools' / f'{locale}.json'
+    if shared.exists():
+        return load(shared).get('tools', {}).get(tool_id, {}).get('name')
+    return None
+
+
 def tool_names(locale: str) -> dict:
-    english = load(MESSAGES / 'tools' / 'en.json')['tools']
-    localized_path = MESSAGES / 'tools' / f'{locale}.json'
-    localized = load(localized_path)['tools'] if localized_path.exists() else {}
-    return {
-        tool_id: localized.get(tool_id, {}).get('name', value['name'])
-        for tool_id, value in english.items()
-    }
+    shared_ids = list(load(MESSAGES / 'tools' / 'en.json')['tools'].keys())
+    own_ids = sorted(p.name for p in (MESSAGES / 'tools').iterdir() if p.is_dir())
+    names = {}
+    for tool_id in shared_ids + own_ids:
+        name = tool_name(tool_id, locale) or tool_name(tool_id, 'en')
+        if name:
+            names[tool_id] = name
+    return names
 
 
 def category_names(locale: str, field: str = 'categories') -> dict:

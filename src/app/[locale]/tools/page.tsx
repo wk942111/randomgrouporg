@@ -43,7 +43,7 @@ export default async function ToolsIndexPage({ params: { locale } }: Props) {
 
       <section className="bg-gradient-to-b from-primary-50 to-white pt-12 pb-12 sm:pt-16">
         <div className="container text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto">
             {t('title')}
           </h1>
           <p className="text-lg sm:text-xl text-neutral-600">{t('subtitle')}</p>

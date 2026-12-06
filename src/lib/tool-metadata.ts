@@ -10,9 +10,32 @@ interface PageMetadataOptions {
   namespace: string;
 }
 
+interface CustomMetadataOptions {
+  locale: string;
+  path: string;
+  title: string;
+  description: string;
+}
+
+/** 用给定的标题和描述生成 metadata（canonical 与 hreflang 在服务端输出） */
+export function buildCustomMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: CustomMetadataOptions): Metadata {
+  const url = localizedUrl(locale, path);
+  return {
+    title,
+    description,
+    alternates: pageAlternates(locale, path),
+    openGraph: { title, description, url, type: 'website' },
+    twitter: { card: 'summary_large_image', title, description },
+  };
+}
+
 /**
- * 新增页面（工具页、工具目录页）的 metadata。
- * canonical 与 hreflang 在服务端输出，保证首次 HTML 中即可被搜索引擎读取。
+ * 新增页面（工具页、工具目录页）的 metadata：从 <namespace>.meta.title / meta.description 读取。
  */
 export async function buildPageMetadata({
   locale,
@@ -20,24 +43,10 @@ export async function buildPageMetadata({
   namespace,
 }: PageMetadataOptions): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace });
-  const title = t('meta.title');
-  const description = t('meta.description');
-  const url = localizedUrl(locale, path);
-
-  return {
-    title,
-    description,
-    alternates: pageAlternates(locale, path),
-    openGraph: {
-      title,
-      description,
-      url,
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-  };
+  return buildCustomMetadata({
+    locale,
+    path,
+    title: t('meta.title'),
+    description: t('meta.description'),
+  });
 }
