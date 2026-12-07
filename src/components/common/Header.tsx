@@ -10,6 +10,9 @@ import { getToolPath, getToolsByCategory, type ToolConfig } from '@/config/tools
 // 合并菜单（1280px 以下）的面板宽度随分类数量变化，最多 4 列
 const MEGA_MENU_WIDTH_CLASSES = ['w-72', 'w-72', 'w-[34rem]', 'w-[48rem]', 'w-[60rem]'];
 
+// 分类下的工具超过这个数量时，下拉面板改为两列，避免超出屏幕高度
+const TWO_COLUMN_THRESHOLD = 8;
+
 const PANEL_POSITION_CLASSES = {
   left: 'left-0',
   right: 'right-0',
@@ -154,7 +157,7 @@ export const Header = () => {
               </LocalizedLink>
 
               {/* 1280px 以上：每个分类一个下拉菜单，工具再多也只占分类数量的位置 */}
-              {toolGroups.map((group) => (
+              {toolGroups.map((group, index) => (
                 <div key={group.category} className="hidden xl:block">
                   <NavDropdown
                     id={group.category}
@@ -162,12 +165,26 @@ export const Header = () => {
                     openId={openDropdown}
                     onOpenChange={setOpenDropdown}
                     buttonClassName={categoryButtonClass}
+                    // 两列面板较宽，靠后的分类向左展开，避免超出屏幕右侧
+                    align={
+                      group.tools.length > TWO_COLUMN_THRESHOLD && index >= toolGroups.length / 2
+                        ? 'right'
+                        : 'left'
+                    }
                   >
-                    <div className="w-72 rounded-xl border border-neutral-200 bg-white shadow-lg">
+                    <div
+                      className={`${
+                        group.tools.length > TWO_COLUMN_THRESHOLD ? 'w-[34rem]' : 'w-72'
+                      } rounded-xl border border-neutral-200 bg-white shadow-lg`}
+                    >
                       <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">
                         {t(`toolCategories.${group.category}`)}
                       </p>
-                      <div className="px-2 pb-2">
+                      <div
+                        className={`px-2 pb-2 ${
+                          group.tools.length > TWO_COLUMN_THRESHOLD ? 'grid grid-cols-2 gap-x-2' : ''
+                        }`}
+                      >
                         {group.tools.map((tool) => (
                           <ToolMenuLink
                             key={tool.id}
@@ -204,7 +221,7 @@ export const Header = () => {
                     className={`${MEGA_MENU_WIDTH_CLASSES[Math.min(toolGroups.length, 4)]} max-w-full rounded-xl border border-neutral-200 bg-white shadow-lg`}
                   >
                     <div
-                      className="grid gap-4 p-4"
+                      className="grid max-h-[calc(100vh-9rem)] gap-4 overflow-y-auto p-4"
                       style={{ gridTemplateColumns: `repeat(${Math.min(toolGroups.length, 4)}, minmax(0, 1fr))` }}
                     >
                       {toolGroups.map((group) => (

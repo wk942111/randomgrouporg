@@ -34,7 +34,16 @@ export type ToolIconName =
   | 'pick'
   | 'split'
   | 'chat'
-  | 'gift';
+  | 'gift'
+  | 'spin'
+  | 'cards'
+  | 'mask'
+  | 'pencil'
+  | 'idCard'
+  | 'film'
+  | 'character'
+  | 'calendar'
+  | 'shuffle';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -99,7 +108,7 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-number-generator',
     category: 'random',
     icon: 'number',
-    related: ['letterGenerator', 'teamGenerator', 'classroomTimer'],
+    related: ['letterGenerator', 'dateGenerator', 'teamGenerator', 'classroomTimer'],
   },
   {
     id: 'letterGenerator',
@@ -120,14 +129,14 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-animal-generator',
     category: 'random',
     icon: 'paw',
-    related: ['objectGenerator', 'countryGenerator', 'letterGenerator'],
+    related: ['objectGenerator', 'characterGenerator', 'countryGenerator', 'letterGenerator'],
   },
   {
     id: 'objectGenerator',
     slug: 'random-object-generator',
     category: 'random',
     icon: 'cube',
-    related: ['animalGenerator', 'letterGenerator', 'countryGenerator'],
+    related: ['animalGenerator', 'pictionaryWords', 'letterGenerator', 'countryGenerator'],
   },
   {
     id: 'colorGenerator',
@@ -135,6 +144,41 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'palette',
     related: ['letterGenerator', 'numberGenerator', 'objectGenerator'],
+  },
+  {
+    id: 'nameGenerator',
+    slug: 'random-name-generator',
+    category: 'random',
+    icon: 'idCard',
+    related: ['characterGenerator', 'namePicker', 'letterGenerator'],
+  },
+  {
+    id: 'movieGenerator',
+    slug: 'random-movie-generator',
+    category: 'random',
+    icon: 'film',
+    related: ['characterGenerator', 'spinWheel', 'charadesGenerator'],
+  },
+  {
+    id: 'characterGenerator',
+    slug: 'random-character-generator',
+    category: 'random',
+    icon: 'character',
+    related: ['nameGenerator', 'animalGenerator', 'diceRoller'],
+  },
+  {
+    id: 'dateGenerator',
+    slug: 'random-date-generator',
+    category: 'random',
+    icon: 'calendar',
+    related: ['numberGenerator', 'nameGenerator', 'listRandomizer'],
+  },
+  {
+    id: 'listRandomizer',
+    slug: 'list-randomizer',
+    category: 'random',
+    icon: 'shuffle',
+    related: ['namePicker', 'groupGenerator', 'spinWheel'],
   },
   {
     id: 'nflTeamGenerator',
@@ -162,7 +206,7 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-name-picker',
     category: 'classroom',
     icon: 'pick',
-    related: ['groupGenerator', 'seatingChart', 'classroomTimer'],
+    related: ['groupGenerator', 'spinWheel', 'listRandomizer', 'seatingChart', 'classroomTimer'],
   },
   {
     id: 'classroomTimer',
@@ -179,39 +223,67 @@ export const TOOLS: ToolConfig[] = [
     related: ['groupGenerator', 'pairGenerator', 'classroomTimer'],
   },
   {
+    id: 'spinWheel',
+    slug: 'spin-the-wheel',
+    category: 'games',
+    icon: 'spin',
+    related: ['yesNoWheel', 'namePicker', 'listRandomizer'],
+  },
+  {
     id: 'yesNoWheel',
     slug: 'yes-or-no-wheel',
     category: 'games',
     icon: 'wheel',
-    related: ['coinFlip', 'diceRoller', 'namePicker'],
+    related: ['spinWheel', 'coinFlip', 'diceRoller', 'namePicker'],
   },
   {
     id: 'coinFlip',
     slug: 'flip-a-coin',
     category: 'games',
     icon: 'coin',
-    related: ['yesNoWheel', 'diceRoller', 'numberGenerator'],
+    related: ['yesNoWheel', 'diceRoller', 'cardGenerator', 'numberGenerator'],
   },
   {
     id: 'diceRoller',
     slug: 'dice-roller',
     category: 'games',
     icon: 'dice',
-    related: ['coinFlip', 'numberGenerator', 'yesNoWheel'],
+    related: ['coinFlip', 'cardGenerator', 'numberGenerator', 'yesNoWheel'],
+  },
+  {
+    id: 'cardGenerator',
+    slug: 'random-card-generator',
+    category: 'games',
+    icon: 'cards',
+    related: ['diceRoller', 'coinFlip', 'numberGenerator'],
   },
   {
     id: 'wouldYouRather',
     slug: 'would-you-rather-questions',
     category: 'games',
     icon: 'split',
-    related: ['truthOrDare', 'yesNoWheel', 'namePicker'],
+    related: ['truthOrDare', 'charadesGenerator', 'yesNoWheel', 'namePicker'],
   },
   {
     id: 'truthOrDare',
     slug: 'truth-or-dare-questions',
     category: 'games',
     icon: 'chat',
-    related: ['wouldYouRather', 'namePicker', 'diceRoller'],
+    related: ['wouldYouRather', 'charadesGenerator', 'pictionaryWords', 'namePicker'],
+  },
+  {
+    id: 'charadesGenerator',
+    slug: 'charades-generator',
+    category: 'games',
+    icon: 'mask',
+    related: ['pictionaryWords', 'truthOrDare', 'teamGenerator'],
+  },
+  {
+    id: 'pictionaryWords',
+    slug: 'pictionary-word-generator',
+    category: 'games',
+    icon: 'pencil',
+    related: ['charadesGenerator', 'objectGenerator', 'teamGenerator'],
   },
 ];
 

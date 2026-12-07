@@ -1,0 +1,592 @@
+{
+  "name": "Generador de personajes",
+  "summary": "Crea personajes originales con nombre, ocupación, personalidad, aspecto, meta, miedo y secreto. Bloquea lo que te guste y cambia el resto.",
+  "meta": {
+    "title": "Generador de personajes aleatorios | Ideas para OC y rol",
+    "description": "Generador de personajes aleatorios gratis para escribir, dibujar o jugar a rol. Crea un OC con nombre, personalidad, meta, miedo y secreto, y cambia cada dato."
+  },
+  "title": "Generador de personajes aleatorios",
+  "subtitle": "Ideas de personajes originales para cuentos, dibujos, partidas de rol y clases de escritura creativa. Elige un género, genera una ficha completa, bloquea los detalles que te gusten y cambia el resto.",
+  "howTo": [
+    {
+      "title": "Elige género y cantidad",
+      "description": "Escoge Vida moderna, Fantasía, Ciencia ficción, Cuento de hadas o Aventura histórica, o deja Cualquier género. Después decide si quieres 1, 3 o 6 personajes a la vez."
+    },
+    {
+      "title": "Genera tus personajes",
+      "description": "Haz clic en «Generar personajes». Cada ficha incluye nombre, ocupación, edad, lugar, personalidad, aspecto, meta, miedo, secreto, objeto y una idea para la escena inicial."
+    },
+    {
+      "title": "Bloquea, cambia y guarda",
+      "description": "El icono de flechas cambia un solo dato y el candado lo conserva al volver a generar. Haz clic en «Guardar» para añadir el personaje a tus favoritos, o copia y exporta las fichas en TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cuentos y novelas",
+      "description": "Supera la página en blanco con un protagonista, un rival o un personaje secundario ya planteado. La meta, el miedo y el secreto crean conflicto, y la escena inicial pone la historia en marcha."
+    },
+    {
+      "title": "Dibujo y diseño de OC",
+      "description": "Usa el aspecto, la ocupación y el objeto como punto de partida para tu próximo personaje original. Genera seis fichas para dibujar un grupo o una al día como reto de dibujo."
+    },
+    {
+      "title": "Juegos de rol de mesa",
+      "description": "Encuentra rápido un concepto para tu nuevo personaje jugador o da personalidad a posaderos, mercaderes y viajeros misteriosos. Añade las estadísticas y reglas del sistema que uses."
+    },
+    {
+      "title": "Escritura creativa en clase",
+      "description": "Reparte un personaje distinto a cada estudiante y pide una página de diario, un diálogo o una escena breve. Todo el contenido es apto para cualquier edad."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Qué crea el generador de personajes?",
+      "answer": "Crea una ficha escrita: nombre, ocupación, etapa de la vida, lugar, dos virtudes, un defecto, dos rasgos físicos o de estilo, una meta, un miedo, un secreto o manía, un objeto y una idea para la escena inicial. Los personajes de fantasía, ciencia ficción y cuento de hadas también tienen especie."
+    },
+    {
+      "question": "¿Puedo conservar algunos datos y cambiar los demás?",
+      "answer": "Sí. Haz clic en el candado de un dato y después en «Generar personajes» o «Otro personaje». Lo bloqueado se queda y lo demás cambia. Para cambiar un solo dato, usa el icono de flechas que tiene al lado. Si la nueva edad no encaja con la ocupación, esta también cambia, salvo que esté bloqueada."
+    },
+    {
+      "question": "¿Sirve para D&D u otros juegos de rol?",
+      "answer": "Sí, es una buena fuente de ideas para personajes de cualquier juego de rol de mesa. Solo usa palabras generales de fantasía y no incluye clases, razas, estadísticas ni reglas oficiales, así que puedes adaptar cada idea a tu partida."
+    },
+    {
+      "question": "¿Este creador de OC genera imágenes?",
+      "answer": "No. Solo crea descripciones en texto. Puedes usarlas como tema para dibujar: el aspecto, la ocupación y el objeto te dan un punto de partida, y el diseño es totalmente tuyo."
+    },
+    {
+      "question": "¿Puedo usar los personajes en mis obras?",
+      "answer": "Sí. Tómalos como punto de partida para cuentos, cómics, dibujos, juegos o clases, y cambia lo que quieras. Los nombres y detalles se combinan al azar, así que cualquier parecido con una persona real es casualidad."
+    },
+    {
+      "question": "¿Dónde se guardan mis personajes?",
+      "answer": "Solo en este navegador y en tu dispositivo. Puedes guardar hasta 20, pero desaparecen si borras los datos del navegador, así que exporta en TXT los importantes. Todo se genera de forma local con números aleatorios seguros y no se sube nada."
+    }
+  ],
+  "ui": {
+    "themeLabel": "Género",
+    "themes": {
+      "any": "Cualquier género",
+      "modern": "Vida moderna",
+      "fantasy": "Fantasía",
+      "scifi": "Ciencia ficción",
+      "fairytale": "Cuento de hadas",
+      "historical": "Aventura histórica"
+    },
+    "countLabel": "Número de personajes",
+    "generateButton": "Generar personajes",
+    "lockHint": "Los datos bloqueados no cambian al volver a generar. Si bloqueas la ocupación, la especie, el lugar o el objeto, la ficha también conserva su género.",
+    "resultsTitle": "Tus personajes",
+    "empty": "Tu personaje aparecerá aquí.",
+    "copyAll": "Copiar todo",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "line": "{label}: {value}",
+    "fields": {
+      "name": "Nombre",
+      "role": "Ocupación",
+      "age": "Etapa de la vida",
+      "species": "Especie",
+      "place": "Lugar",
+      "strengths": "Virtudes",
+      "flaw": "Defecto",
+      "looks": "Aspecto",
+      "goal": "Meta",
+      "fear": "Miedo",
+      "secret": "Secreto o manía",
+      "item": "Siempre lleva",
+      "prompt": "Escena inicial"
+    },
+    "ages": {
+      "child": "Infancia",
+      "teen": "Adolescencia",
+      "adult": "Edad adulta",
+      "elder": "Tercera edad"
+    },
+    "lockField": "Bloquear: {field}",
+    "rerollField": "Cambiar: {field}",
+    "rerollCard": "Otro personaje",
+    "copyCard": "Copiar",
+    "saveCard": "Guardar",
+    "saved": "Guardado",
+    "favoritesTitle": "Personajes guardados",
+    "favoritesEmpty": "Aún no has guardado nada. Puedes conservar hasta {max} personajes en este navegador.",
+    "favoritesFull": "Ya tienes {max} personajes guardados. Elimina uno más abajo para hacer sitio.",
+    "removeFavorite": "Eliminar",
+    "ideasTitle": "Ideas de personajes por género",
+    "ideasIntro": "¿Buscas inspiración rápida? Explora las ocupaciones que usa el generador y combina una con una escena inicial para tu próximo cuento, dibujo o partida.",
+    "ideasPromptsTitle": "Ideas para la escena inicial",
+    "bank": {
+      "names": {
+        "real": [
+          "Lucía",
+          "Mateo",
+          "Valentina",
+          "Santiago",
+          "Camila",
+          "Diego",
+          "Martina",
+          "Andrés",
+          "Alex",
+          "Paula",
+          "Javier",
+          "Renata",
+          "Hugo",
+          "Carmen",
+          "Emilio",
+          "Noa",
+          "Tomás",
+          "Inés",
+          "Gabriel",
+          "Ximena",
+          "Adrián",
+          "Elena",
+          "Joaquín",
+          "Ariel"
+        ],
+        "fantasy": [
+          "Aldarín",
+          "Brisel",
+          "Cindara",
+          "Dorimel",
+          "Elunara",
+          "Faroel",
+          "Galenor",
+          "Hesper",
+          "Ilvaria",
+          "Jorandil",
+          "Kaelis",
+          "Lunabel",
+          "Mirandor",
+          "Nivaria",
+          "Orsolán",
+          "Pirael",
+          "Rovendil",
+          "Silvael",
+          "Tarsenia",
+          "Zefirán"
+        ]
+      },
+      "themes": {
+        "modern": {
+          "roles": [
+            "Atiende una librería de segunda mano",
+            "Conduce el autobús nocturno",
+            "Trabaja en enfermería en el turno de noche",
+            "Da clases de música",
+            "Repara bicicletas",
+            "Cocina en un food truck",
+            "Escribe para el periódico local",
+            "Cura animales en un pueblo pequeño",
+            "Diseña y cuida jardines",
+            "Crea videojuegos",
+            "Vigila las salas de un museo",
+            "Protege un parque natural"
+          ],
+          "youngRoles": [
+            "Dirige el periódico del colegio",
+            "Acaba de llegar a una escuela nueva",
+            "Pasa las tardes en el skatepark",
+            "Participa en el club de robótica",
+            "Gana todos los torneos del club de ajedrez",
+            "Defiende la portería del equipo del barrio"
+          ],
+          "places": [
+            "Pequeño piso encima de una panadería",
+            "Pueblo tranquilo junto al mar",
+            "Barrio animado de una gran ciudad",
+            "Campus universitario",
+            "Pueblo al final de la línea de tren",
+            "Huerto comunitario entre edificios altos",
+            "Antiguo cine convertido en centro vecinal",
+            "Casa flotante en un canal"
+          ],
+          "items": [
+            "Cuaderno lleno de bocetos",
+            "Vieja cámara de carrete",
+            "Paraguas con el mango doblado",
+            "Enorme manojo de llaves",
+            "Auriculares arreglados con cinta",
+            "Termo cubierto de pegatinas",
+            "Billete de autobús de hace años",
+            "Labor de punto a medio terminar",
+            "Postal sin remitente",
+            "Linterna pequeña"
+          ]
+        },
+        "fantasy": {
+          "roles": [
+            "Recorre los caminos curando a la gente",
+            "Dibuja mapas para la corona",
+            "Prepara pociones",
+            "Cuida dragones",
+            "Talla runas",
+            "Custodia una biblioteca mágica",
+            "Canta historias de pueblo en pueblo",
+            "Guía a viajeros por el bosque",
+            "Domina la magia del clima",
+            "Forja herramientas encantadas",
+            "Regenta la posada de una encrucijada",
+            "Lleva mensajes a lomos de un grifo"
+          ],
+          "youngRoles": [
+            "Aprende magia con un viejo hechicero",
+            "Cuida una cría de dragón",
+            "Recoge hierbas medicinales",
+            "Estudia en una escuela de magia",
+            "Entrena para la orden de caballería",
+            "Colecciona mapas del tesoro"
+          ],
+          "places": [
+            "Ciudad flotante sobre las nubes",
+            "Aldea en las copas de árboles gigantes",
+            "Puerto con un faro de llamas azules",
+            "Ciudad subterránea de cristal",
+            "Mercado que solo aparece con luna llena",
+            "Torre al borde del desierto",
+            "Valle helado con aguas termales",
+            "Castillo en ruinas cubierto de hiedra"
+          ],
+          "items": [
+            "Mapa que se redibuja solo",
+            "Brújula que señala las cosas perdidas",
+            "Frasco de líquido luminoso",
+            "Broche de capa en forma de hoja",
+            "Piedrecita que canta",
+            "Bastón de madera retorcida",
+            "Bolsita de polvo de estrellas",
+            "Libro que se escribe solo",
+            "Flauta de madera que calma a los animales",
+            "Farol que nunca se apaga"
+          ],
+          "species": [
+            "Humanos",
+            "Elfos",
+            "Enanos de las montañas",
+            "Gnomos",
+            "Espíritus del bosque",
+            "Gente del mar",
+            "Gente zorro",
+            "Gente alada",
+            "Gólems de piedra",
+            "Dragones pequeños"
+          ]
+        },
+        "scifi": {
+          "roles": [
+            "Pilota una nave estelar",
+            "Repara una estación espacial",
+            "Investiga formas de vida alienígenas",
+            "Reparte paquetes entre las estrellas",
+            "Ofrece terapia a robots",
+            "Convierte planetas áridos en zonas verdes",
+            "Extrae minerales de asteroides",
+            "Traduce lenguas alienígenas",
+            "Cocina a bordo de una nave",
+            "Conserva los archivos de la antigua Tierra",
+            "Traza rutas por el espacio desconocido",
+            "Ejerce la medicina en una nave colonial"
+          ],
+          "youngRoles": [
+            "Estudia en la academia espacial",
+            "Construye sus propios robots",
+            "Viaja a escondidas en una nave de carga",
+            "Juega a la pelota en gravedad cero",
+            "Ayuda en un invernadero espacial",
+            "Busca señales misteriosas por radio"
+          ],
+          "places": [
+            "Estación espacial al borde de la galaxia",
+            "Ciudad bajo una cúpula en Marte",
+            "Nave que lleva generaciones viajando",
+            "Base de investigación submarina",
+            "Colonia lunar con un enorme invernadero",
+            "Puerto comercial en un asteroide",
+            "Ciudad de neones encendidos día y noche",
+            "Observatorio abandonado en un planeta helado"
+          ],
+          "items": [
+            "Multiherramienta a la que le falta una pieza",
+            "Dron de reparación de bolsillo",
+            "Chip con un archivo desconocido",
+            "Foto familiar holográfica",
+            "Sobre de semillas de la Tierra",
+            "Viejo libro de papel",
+            "Traductor que a veces se equivoca",
+            "Manómetro roto que da suerte",
+            "Fragmento de meteorito luminoso",
+            "Pulsera con un mapa estelar"
+          ],
+          "species": [
+            "Humanos",
+            "Androides",
+            "Cíborgs",
+            "Seres de cristal",
+            "Alienígenas acuáticos",
+            "Alienígenas vegetales",
+            "Seres cambiaformas",
+            "Seres de energía pura"
+          ]
+        },
+        "fairytale": {
+          "roles": [
+            "Hornea pasteles encantados",
+            "Cuida los jardines reales",
+            "Repara los relojes del palacio",
+            "Corta leña en el bosque encantado",
+            "Cose con hilos de luna",
+            "Cruza viajeros por un río de niebla",
+            "Custodia el pozo de los deseos",
+            "Pastorea nubes",
+            "Cuenta historias en la corte",
+            "Fabrica marionetas",
+            "Enciende las estrellas cada noche",
+            "Muele trigo en un molino que habla"
+          ],
+          "youngRoles": [
+            "Heredará un reino diminuto",
+            "Creció con seis hermanos mayores",
+            "Cuida gansos",
+            "Hace recados en el palacio real",
+            "Cultiva una planta de habichuelas mágicas",
+            "Recoge bayas en el bosque encantado"
+          ],
+          "places": [
+            "Cabaña al borde del bosque encantado",
+            "Castillo de cien escaleras",
+            "Aldea donde siempre nieva",
+            "Casita de jengibre",
+            "Molino junto a un arroyo que canta",
+            "Rosaleda bajo un hechizo de sueño",
+            "Isla con forma de tortuga",
+            "Puente vigilado por un trol muy educado"
+          ],
+          "items": [
+            "Tres habichuelas mágicas",
+            "Espejo que da consejos",
+            "Dedal de oro",
+            "Llave de una puerta olvidada",
+            "Cesta de pan que nunca se vacía",
+            "Capa roja con capucha",
+            "Campanilla de plata que llama a un amigo",
+            "Bolsa de migas de pan",
+            "Pluma de pájaro de fuego",
+            "Botas de siete leguas"
+          ],
+          "species": [
+            "Humanos",
+            "Hadas",
+            "Gatos parlantes",
+            "Osos parlantes",
+            "Gnomos de jardín",
+            "Ogros bondadosos",
+            "Marionetas vivientes",
+            "Cisnes encantados"
+          ]
+        },
+        "historical": {
+          "roles": [
+            "Fija el rumbo de un velero",
+            "Comercia en la Ruta de la Seda",
+            "Imprime libros en un pequeño taller",
+            "Mantiene encendido un faro",
+            "Observa las estrellas para la corte",
+            "Lleva el correo a caballo",
+            "Explora tierras lejanas y dibuja mapas",
+            "Prepara su primera excavación arqueológica",
+            "Actúa en una compañía ambulante",
+            "Encuaderna libros",
+            "Busca plantas raras por el mundo",
+            "Vuela en los primeros globos aerostáticos"
+          ],
+          "youngRoles": [
+            "Hace su primer viaje en un velero",
+            "Aprende pintura en un taller",
+            "Lleva recados por la ciudad",
+            "Estudia astronomía",
+            "Ayuda en un teatro ambulante",
+            "Cuida los caballos de un establo"
+          ],
+          "places": [
+            "Puerto lleno de veleros",
+            "Parada de caravanas en el desierto",
+            "Ciudad medieval amurallada",
+            "Biblioteca de un monasterio",
+            "Tren de vapor que cruza el continente",
+            "Isla que no sale en ningún mapa",
+            "Plaza del mercado de una ciudad comercial",
+            "Paso de montaña con una vieja posada"
+          ],
+          "items": [
+            "Brújula de latón",
+            "Carta lacrada",
+            "Diario de cuero gastado",
+            "Reloj de bolsillo que atrasa",
+            "Catalejo con la lente rayada",
+            "Media hoja de un mapa del tesoro",
+            "Pluma y tintero",
+            "Moneda de un país lejano",
+            "Lámpara de aceite",
+            "Flor seca entre dos páginas"
+          ]
+        }
+      },
+      "strengths": [
+        "Valentía",
+        "Paciencia",
+        "Curiosidad",
+        "Amabilidad",
+        "Sentido del humor",
+        "Honestidad",
+        "Creatividad",
+        "Lealtad",
+        "Calma bajo presión",
+        "Atención al detalle",
+        "Optimismo",
+        "Generosidad",
+        "Rapidez mental",
+        "Perseverancia",
+        "Capacidad de escucha",
+        "Modestia",
+        "Sentido de la justicia",
+        "Habilidad manual",
+        "Memoria excelente",
+        "Capacidad de adaptación",
+        "Responsabilidad",
+        "Empatía",
+        "Ganas de aprender",
+        "Espíritu de equipo"
+      ],
+      "flaws": [
+        "Impaciencia",
+        "Terquedad",
+        "Mala memoria",
+        "Perfeccionismo",
+        "Timidez extrema",
+        "Impuntualidad",
+        "Desorden",
+        "Dificultad para pedir ayuda",
+        "Exceso de confianza",
+        "Indecisión",
+        "Preocupación constante",
+        "Mal genio",
+        "Afición al cotilleo",
+        "Costumbre de interrumpir",
+        "Tendencia a exagerar",
+        "Incapacidad para decir que no",
+        "Desconfianza ante los desconocidos",
+        "Costumbre de dejarlo todo para mañana",
+        "Mal perder",
+        "Torpeza"
+      ],
+      "looks": [
+        "Pelo corto y rizado",
+        "Trenza larga con una cinta",
+        "Pelo siempre alborotado",
+        "Mechón plateado en el pelo",
+        "Pelo recogido con un palillo de madera",
+        "Flequillo que cae sobre los ojos",
+        "Abrigo largo de retales",
+        "Chaqueta con demasiados bolsillos",
+        "Capa de color amarillo vivo",
+        "Ropa siempre impecable",
+        "Sombrero de ala ancha",
+        "Gorro tejido a mano",
+        "Gafas redondas",
+        "Pecas en la nariz",
+        "Hoyuelos al sonreír",
+        "Dedos manchados de pintura",
+        "Mirada viva y curiosa",
+        "Calcetines desparejados",
+        "Botas muy gastadas",
+        "Bufanda larga de rayas",
+        "Pulsera de colores hecha por una amistad",
+        "Voz grave y tranquilizadora",
+        "Andar rápido y saltarín",
+        "Risa fuerte y contagiosa"
+      ],
+      "goals": [
+        "Encontrar a una amistad perdida hace años",
+        "Abrir un lugar donde todo el mundo se sienta bien",
+        "Subir la montaña más alta de la región",
+        "Descubrir la verdad sobre el pasado familiar",
+        "Escribir un libro inolvidable",
+        "Ganar un concurso que parece imposible",
+        "Devolver un viejo favor",
+        "Salvar del cierre un lugar muy querido",
+        "Inventar algo realmente útil",
+        "Dibujar el mapa de lugares sin explorar",
+        "Aprender un oficio olvidado",
+        "Ganarse la confianza de un antiguo rival",
+        "Encontrar un verdadero hogar",
+        "Resolver un misterio que a nadie más le importa",
+        "Actuar ante un público enorme",
+        "Reconciliar a dos grupos enfrentados",
+        "Cumplir una promesa de hace mucho tiempo",
+        "Cultivar una planta rarísima",
+        "Demostrar que una vieja leyenda es cierta",
+        "Ser alguien en quien los demás puedan confiar"
+      ],
+      "fears": [
+        "Las aguas profundas",
+        "Las alturas",
+        "Las tormentas",
+        "Caer en el olvido",
+        "Decepcionar a sus amistades",
+        "Hablar en público",
+        "La oscuridad total",
+        "Perderse",
+        "Los espacios estrechos",
+        "Los insectos que zumban",
+        "Tomar la decisión equivocada",
+        "Perder un recuerdo valioso",
+        "No encontrar nunca su lugar",
+        "Las burlas",
+        "El silencio absoluto",
+        "Las despedidas"
+      ],
+      "secrets": [
+        "Habla con las plantas cuando nadie mira",
+        "Colecciona un botón de cada lugar que visita",
+        "No sabe leer mapas, pero jamás lo admite",
+        "Tararea siempre la misma melodía en los momentos de nervios",
+        "Escribe cartas que nunca envía",
+        "Publica poemas con un nombre falso",
+        "Cuenta siempre los escalones",
+        "Conoce un pasadizo que nadie más ha descubierto",
+        "Nunca se come el último bocado",
+        "Solo puede dormir con una luz encendida",
+        "Guarda una llave sin saber qué abre",
+        "Pone nombre a los objetos cotidianos",
+        "Dice que odia los dulces, pero esconde una buena reserva",
+        "Recuerda cada sueño con todo detalle",
+        "Deja regalos anónimos a sus vecinos",
+        "Viene de una familia famosa y lo oculta",
+        "Imita el canto de casi cualquier pájaro",
+        "Nunca pisa las grietas del suelo",
+        "Ensaya los discursos importantes ante el espejo",
+        "Lanza una moneda antes de cada gran decisión"
+      ],
+      "prompts": [
+        "Llega una carta escrita hace cien años.",
+        "Aparece una puerta donde ayer solo había una pared.",
+        "Todos los relojes se detienen en el mismo instante.",
+        "Alguien desconocido devuelve un objeto que nunca se perdió.",
+        "El día de la gran fiesta, el primer premio desaparece.",
+        "Una tormenta obliga a dos rivales a compartir refugio.",
+        "Aparece un animalito con un mensaje atado al cuello.",
+        "Un viejo mapa muestra un lugar del que nadie ha oído hablar.",
+        "Suena una melodía de la infancia donde nadie debería conocerla.",
+        "Se intercambian dos bolsas idénticas y el contenido lo cambia todo.",
+        "Alguien con exactamente el mismo nombre está causando problemas.",
+        "Una noche se encienden las luces de un edificio abandonado.",
+        "Una vieja amistad pide ayuda, pero se niega a decir por qué.",
+        "De pronto hay que cumplir una promesa hecha en broma.",
+        "Hay huellas que entran en la habitación, pero ninguna que salga.",
+        "Solo queda un día y falta la pieza más importante."
+      ]
+    }
+  }
+}
