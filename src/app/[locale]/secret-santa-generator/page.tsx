@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { SecretSantaGenerator } from '@/components/tools/secret-santa-generator/SecretSantaGenerator';
+import { revealHash } from '@/components/tools/secret-santa-generator/secretSanta';
 import { buildPageMetadata } from '@/lib/tool-metadata';
 
 const TOOL_ID = 'secretSanta';
@@ -17,8 +18,12 @@ export default function SecretSantaGeneratorPage({ params: { locale } }: Props) 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
-      <SecretSantaGenerator />
-    </ToolPage>
+    <>
+      {/* 在统计脚本执行前把揭晓链接的片段从地址栏取走，避免抽签结果被上报 */}
+      <script dangerouslySetInnerHTML={{ __html: revealHash.captureScript }} />
+      <ToolPage toolId={TOOL_ID} locale={locale}>
+        <SecretSantaGenerator />
+      </ToolPage>
+    </>
   );
 }

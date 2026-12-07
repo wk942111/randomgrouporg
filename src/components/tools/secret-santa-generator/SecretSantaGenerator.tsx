@@ -14,6 +14,7 @@ import {
   drawSecretSanta,
   encodeReveal,
   isRuleActive,
+  revealHash,
   type Assignment,
   type ExclusionRule,
   type RevealPayload,
@@ -44,11 +45,12 @@ interface DrawSnapshot {
   baseUrl: string;
 }
 
-/** 读取当前地址的 #reveal= 部分 */
-function readRevealFromHash(): RevealState {
-  const { hash } = window.location;
-  if (!hash.startsWith(REVEAL_HASH_PREFIX)) return { mode: 'organizer' };
-  return { mode: 'reveal', payload: decodeReveal(hash.slice(REVEAL_HASH_PREFIX.length)) };
+/** 读取揭晓链接携带的信息，并记在历史记录中以便刷新后还原 */
+function readReveal(): RevealState {
+  const token = revealHash.read();
+  if (token === null) return { mode: 'organizer' };
+  revealHash.remember(token);
+  return { mode: 'reveal', payload: decodeReveal(token) };
 }
 
 function snapshotKey(names: string[], rules: ExclusionRule[]): string {
@@ -83,12 +85,16 @@ export function SecretSantaGenerator() {
   const currentKey = snapshotKey(names, rules);
   const isStale = draw !== null && draw.key !== currentKey;
 
-  // 挂载时（绘制前）检查是否通过揭晓链接打开，并监听 hash 变化
+  // 挂载时（绘制前）检查是否通过揭晓链接打开；打开后再粘贴链接、前进后退时同样处理
   useIsomorphicLayoutEffect(() => {
-    setRevealState(readRevealFromHash());
-    const handleHashChange = () => setRevealState(readRevealFromHash());
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const updateReveal = () => setRevealState(readReveal());
+    updateReveal();
+    window.addEventListener('hashchange', updateReveal);
+    window.addEventListener('popstate', updateReveal);
+    return () => {
+      window.removeEventListener('hashchange', updateReveal);
+      window.removeEventListener('popstate', updateReveal);
+    };
   }, []);
 
   // 读取本地保存的设置（不保存抽签结果）
@@ -135,11 +141,7 @@ export function SecretSantaGenerator() {
   );
 
   const handleOrganize = () => {
-    try {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-    } catch {
-      window.location.hash = '';
-    }
+    revealHash.forget();
     setRevealState({ mode: 'organizer' });
     window.scrollTo({ top: 0 });
   };

@@ -1,4 +1,5 @@
 /** 神秘圣诞老人抽签：纯逻辑（配对算法、揭晓链接编码） */
+import { createPrivateHash } from '@/utils/privateHash';
 import { shuffle } from '@/utils/random';
 
 export interface ExclusionRule {
@@ -134,6 +135,9 @@ export interface RevealPayload {
 }
 
 export const REVEAL_HASH_PREFIX = '#reveal=';
+
+/** 揭晓信息不能被统计脚本上报，打开链接后立即从地址栏取走 */
+export const revealHash = createPrivateHash(REVEAL_HASH_PREFIX, 'secretSantaReveal');
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text);
