@@ -1,0 +1,432 @@
+{
+  "name": "Losowanie stanu USA",
+  "summary": "Wylosuj stan USA na mapie i poznaj jego stolicę, największe miasto i przydomek albo sprawdź się w quizie ze stolic.",
+  "meta": {
+    "title": "Losowanie Stanu USA | Losowy Stan na Mapie i Quiz Stolic",
+    "description": "Losuj stany USA na interaktywnej mapie. Wybierz region, wylosuj od 1 do 50 stanów, poznaj ich stolice i przydomki albo rozwiąż quiz. Za darmo, bez konta."
+  },
+  "title": "Losowanie stanu USA na mapie",
+  "subtitle": "Wylosuj stan USA i zobacz, jak podświetla się na mapie. Poznaj jego stolicę, największe miasto i przydomek, wylosuj kilka stanów naraz albo sprawdź, ile stolic pamiętasz.",
+  "howTo": [
+    {
+      "title": "Wybierz regiony",
+      "description": "Domyślnie w losowaniu bierze udział wszystkich 50 stanów. Stuknij Północny Wschód, Środkowy Zachód, Południe lub Zachód, aby zawęzić wybór, ustaw liczbę stanów i w razie potrzeby dodaj Waszyngton (D.C.)."
+    },
+    {
+      "title": "Wylosuj stan",
+      "description": "Kliknij „Losuj”, a podświetlenie zacznie skakać po mapie, aż zatrzyma się na wylosowanym stanie. Jeden stan pojawi się jako karta z informacjami, kilka stanów jako lista."
+    },
+    {
+      "title": "Poznawaj, zgaduj lub zapisz",
+      "description": "Stuknij dowolne pole na mapie, aby przeczytać o danym stanie, przełącz na „Zgadnij stolicę”, aby zacząć szybki quiz, albo skopiuj wynik i wyeksportuj go do TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Lekcje geografii i quizy",
+      "description": "Wylosuj stan i zapytaj klasę o jego stolicę, położenie lub region. W trybie „Zgadnij stan” pytanie się odwraca: punktem wyjścia jest stolica."
+    },
+    {
+      "title": "Podróże i wyprawy samochodowe",
+      "description": "Niech los wybierze cel Twojej następnej podróży po USA. Ogranicz się do jednego regionu, aby trasa była realna, albo losuj spośród wszystkich 50 stanów."
+    },
+    {
+      "title": "Referaty i projekty",
+      "description": "Przydziel każdemu uczniowi inny stan do opracowania. Wylosuj tyle stanów, ilu jest uczniów, a nikt nie dostanie tego samego."
+    },
+    {
+      "title": "Gry, wyzwania i opowiadania",
+      "description": "Wykorzystaj wylosowany stan w wieczorze quizowym, na kolacji tematycznej, jako miejsce akcji opowiadania albo w rundzie, w której każdy podaje miasto z tego stanu."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Ile stanów obejmuje losowanie?",
+      "answer": "Losowanie obejmuje wszystkie stany USA, czyli 50. Waszyngton (D.C.) to dystrykt federalny, a nie stan, dlatego domyślnie nie bierze udziału w losowaniu, ale możesz go dodać jednym kliknięciem. Terytoria takie jak Portoryko i Guam nie są uwzględnione."
+    },
+    {
+      "question": "Jak stany są podzielone na regiony?",
+      "answer": "Korzystamy z czterech regionów amerykańskiego biura spisu ludności (Census Bureau): Północny Wschód (9 stanów), Środkowy Zachód (12), Południe (16) i Zachód (13). Dlatego Delaware i Maryland należą do Południa, podobnie jak Waszyngton (D.C.)."
+    },
+    {
+      "question": "Czy ten sam stan może wypaść dwa razy?",
+      "answer": "Nigdy w jednym losowaniu. Aby uniknąć powtórek także w kolejnych losowaniach, włącz „Nie powtarzaj wylosowanych stanów”. Będą one przekreślone na mapie, dopóki nie klikniesz „Przywróć wszystkie”."
+    },
+    {
+      "question": "Jak działa quiz ze stolic?",
+      "answer": "Wybierz „Zgadnij stolicę”, aby widzieć tylko nazwę stanu, albo „Zgadnij stan”, aby widzieć tylko stolicę. Podaj odpowiedź, a potem kliknij „Pokaż odpowiedź”, aby ją sprawdzić i przeczytać pozostałe informacje."
+    },
+    {
+      "question": "Co oznaczają rok i największe miasto?",
+      "answer": "Rok to data przystąpienia stanu do Unii. W przypadku 13 pierwszych stanów jest to rok ratyfikacji konstytucji. Największe miasto to to, które według spisu z 2020 roku miało najwięcej mieszkańców w granicach administracyjnych."
+    },
+    {
+      "question": "Czy losowanie jest naprawdę losowe i czy coś jest wysyłane?",
+      "answer": "Każdy stan w puli ma taką samą szansę dzięki bezpiecznemu generatorowi liczb losowych w przeglądarce. Wszystko odbywa się w przeglądarce, nic nie jest wysyłane, a historia znika po opuszczeniu strony."
+    }
+  ],
+  "ui": {
+    "regionsLabel": "Regiony",
+    "allRegions": "Wszystkie regiony",
+    "regions": {
+      "northeast": "Północny Wschód",
+      "midwest": "Środkowy Zachód",
+      "south": "Południe",
+      "west": "Zachód"
+    },
+    "countLabel": "Liczba stanów",
+    "generateButton": "Losuj",
+    "regenerateButton": "Losuj ponownie",
+    "clearButton": "Wyczyść",
+    "excludeLabel": "Nie powtarzaj wylosowanych stanów",
+    "includeDcLabel": "Uwzględnij Waszyngton (D.C.)",
+    "includeDcHint": "Należy do regionu Południe. W quizie nie występuje, bo nie ma stolicy stanowej.",
+    "poolCount": "W puli: {count}",
+    "resetDrawnButton": "Przywróć wszystkie",
+    "modeLabel": "Tryb",
+    "modeFacts": "Pokaż informacje",
+    "modeCapital": "Zgadnij stolicę",
+    "modeState": "Zgadnij stan",
+    "resultsTitle": "Twój losowy stan",
+    "empty": "Kliknij „Losuj”, aby wylosować stan USA.",
+    "questionCapital": "Jakie miasto jest stolicą?",
+    "questionState": "Którego stanu to stolica?",
+    "revealButton": "Pokaż odpowiedź",
+    "hideButton": "Ukryj odpowiedź",
+    "revealAllButton": "Pokaż wszystkie odpowiedzi",
+    "mapTitle": "Mapa stanów USA",
+    "mapHint": "Stuknij pole, aby zobaczyć informacje o stanie. Na klawiaturze naciśnij Tab, aby przejść do mapy, a potem użyj strzałek i klawisza Enter.",
+    "tilePicked": "{name} ({code}), wylosowano",
+    "tileDrawn": "{name} ({code}), wylosowano wcześniej",
+    "stateLabel": "Stan",
+    "codeLabel": "Skrót",
+    "capitalLabel": "Stolica",
+    "largestCityLabel": "Największe miasto",
+    "regionLabel": "Region",
+    "joinedLabel": "Przystąpienie do Unii",
+    "joinedValue": "{year} ({order}. stan)",
+    "nicknameLabel": "Przydomek",
+    "csvYear": "Rok przystąpienia",
+    "csvOrder": "Kolejność",
+    "dcNote": "Dystrykt federalny i stolica USA, nie jest stanem.",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "historyTitle": "Ostatnie losowania",
+    "historyEmpty": "Tutaj pojawi się {max} ostatnich losowań.",
+    "clearHistory": "Wyczyść historię",
+    "tableTitle": "Lista wszystkich {total} stanów USA i ich stolic",
+    "tableIntro": "Wszystkie stany z losowania wraz ze skrótem pocztowym, stolicą, regionem według Census Bureau i rokiem przystąpienia do Unii. Waszyngton (D.C.) jest na końcu.",
+    "tableNote": "W przypadku 13 pierwszych stanów podano rok ratyfikacji konstytucji USA.",
+    "errorNoRegion": "Wybierz co najmniej jeden region.",
+    "errorNoneLeft": "Wszystkie stany z wybranych regionów zostały już wylosowane. Kliknij „Przywróć wszystkie”, aby zacząć od nowa.",
+    "errorTooMany": "Stany, które zostały w puli: {available}. Wybierz mniejszą liczbę, dodaj regiony lub przywróć wylosowane stany.",
+    "states": {
+      "AL": {
+        "name": "Alabama",
+        "capital": "Montgomery",
+        "largestCity": "Huntsville",
+        "nickname": "Stan Dzięcioła"
+      },
+      "AK": {
+        "name": "Alaska",
+        "capital": "Juneau",
+        "largestCity": "Anchorage",
+        "nickname": "Ostatnia Granica"
+      },
+      "AZ": {
+        "name": "Arizona",
+        "capital": "Phoenix",
+        "largestCity": "Phoenix",
+        "nickname": "Stan Wielkiego Kanionu"
+      },
+      "AR": {
+        "name": "Arkansas",
+        "capital": "Little Rock",
+        "largestCity": "Little Rock",
+        "nickname": "Stan Natury"
+      },
+      "CA": {
+        "name": "Kalifornia",
+        "capital": "Sacramento",
+        "largestCity": "Los Angeles",
+        "nickname": "Złoty Stan"
+      },
+      "CO": {
+        "name": "Kolorado",
+        "capital": "Denver",
+        "largestCity": "Denver",
+        "nickname": "Stan Stulecia"
+      },
+      "CT": {
+        "name": "Connecticut",
+        "capital": "Hartford",
+        "largestCity": "Bridgeport",
+        "nickname": "Stan Konstytucji"
+      },
+      "DE": {
+        "name": "Delaware",
+        "capital": "Dover",
+        "largestCity": "Wilmington",
+        "nickname": "Pierwszy Stan"
+      },
+      "FL": {
+        "name": "Floryda",
+        "capital": "Tallahassee",
+        "largestCity": "Jacksonville",
+        "nickname": "Słoneczny Stan"
+      },
+      "GA": {
+        "name": "Georgia",
+        "capital": "Atlanta",
+        "largestCity": "Atlanta",
+        "nickname": "Brzoskwiniowy Stan"
+      },
+      "HI": {
+        "name": "Hawaje",
+        "capital": "Honolulu",
+        "largestCity": "Honolulu",
+        "nickname": "Stan Aloha"
+      },
+      "ID": {
+        "name": "Idaho",
+        "capital": "Boise",
+        "largestCity": "Boise",
+        "nickname": "Stan Klejnotów"
+      },
+      "IL": {
+        "name": "Illinois",
+        "capital": "Springfield",
+        "largestCity": "Chicago",
+        "nickname": "Stan Prerii"
+      },
+      "IN": {
+        "name": "Indiana",
+        "capital": "Indianapolis",
+        "largestCity": "Indianapolis",
+        "nickname": "Hoosier State"
+      },
+      "IA": {
+        "name": "Iowa",
+        "capital": "Des Moines",
+        "largestCity": "Des Moines",
+        "nickname": "Hawkeye State"
+      },
+      "KS": {
+        "name": "Kansas",
+        "capital": "Topeka",
+        "largestCity": "Wichita",
+        "nickname": "Stan Słonecznika"
+      },
+      "KY": {
+        "name": "Kentucky",
+        "capital": "Frankfort",
+        "largestCity": "Louisville",
+        "nickname": "Stan Niebieskiej Trawy"
+      },
+      "LA": {
+        "name": "Luizjana",
+        "capital": "Baton Rouge",
+        "largestCity": "Nowy Orlean",
+        "nickname": "Stan Pelikana"
+      },
+      "ME": {
+        "name": "Maine",
+        "capital": "Augusta",
+        "largestCity": "Portland",
+        "nickname": "Stan Sosny"
+      },
+      "MD": {
+        "name": "Maryland",
+        "capital": "Annapolis",
+        "largestCity": "Baltimore",
+        "nickname": "Old Line State"
+      },
+      "MA": {
+        "name": "Massachusetts",
+        "capital": "Boston",
+        "largestCity": "Boston",
+        "nickname": "Stan Zatoki"
+      },
+      "MI": {
+        "name": "Michigan",
+        "capital": "Lansing",
+        "largestCity": "Detroit",
+        "nickname": "Stan Wielkich Jezior"
+      },
+      "MN": {
+        "name": "Minnesota",
+        "capital": "Saint Paul",
+        "largestCity": "Minneapolis",
+        "nickname": "Stan Gwiazdy Północnej"
+      },
+      "MS": {
+        "name": "Missisipi",
+        "capital": "Jackson",
+        "largestCity": "Jackson",
+        "nickname": "Stan Magnolii"
+      },
+      "MO": {
+        "name": "Missouri",
+        "capital": "Jefferson City",
+        "largestCity": "Kansas City",
+        "nickname": "Show Me State"
+      },
+      "MT": {
+        "name": "Montana",
+        "capital": "Helena",
+        "largestCity": "Billings",
+        "nickname": "Stan Skarbów"
+      },
+      "NE": {
+        "name": "Nebraska",
+        "capital": "Lincoln",
+        "largestCity": "Omaha",
+        "nickname": "Cornhusker State"
+      },
+      "NV": {
+        "name": "Nevada",
+        "capital": "Carson City",
+        "largestCity": "Las Vegas",
+        "nickname": "Srebrny Stan"
+      },
+      "NH": {
+        "name": "New Hampshire",
+        "capital": "Concord",
+        "largestCity": "Manchester",
+        "nickname": "Granitowy Stan"
+      },
+      "NJ": {
+        "name": "New Jersey",
+        "capital": "Trenton",
+        "largestCity": "Newark",
+        "nickname": "Stan Ogród"
+      },
+      "NM": {
+        "name": "Nowy Meksyk",
+        "capital": "Santa Fe",
+        "largestCity": "Albuquerque",
+        "nickname": "Kraina Oczarowania"
+      },
+      "NY": {
+        "name": "Nowy Jork",
+        "capital": "Albany",
+        "largestCity": "Nowy Jork",
+        "nickname": "Stan Imperium"
+      },
+      "NC": {
+        "name": "Karolina Północna",
+        "capital": "Raleigh",
+        "largestCity": "Charlotte",
+        "nickname": "Tar Heel State"
+      },
+      "ND": {
+        "name": "Dakota Północna",
+        "capital": "Bismarck",
+        "largestCity": "Fargo",
+        "nickname": "Stan Ogrodu Pokoju"
+      },
+      "OH": {
+        "name": "Ohio",
+        "capital": "Columbus",
+        "largestCity": "Columbus",
+        "nickname": "Buckeye State"
+      },
+      "OK": {
+        "name": "Oklahoma",
+        "capital": "Oklahoma City",
+        "largestCity": "Oklahoma City",
+        "nickname": "Sooner State"
+      },
+      "OR": {
+        "name": "Oregon",
+        "capital": "Salem",
+        "largestCity": "Portland",
+        "nickname": "Stan Bobra"
+      },
+      "PA": {
+        "name": "Pensylwania",
+        "capital": "Harrisburg",
+        "largestCity": "Filadelfia",
+        "nickname": "Stan Zwornika"
+      },
+      "RI": {
+        "name": "Rhode Island",
+        "capital": "Providence",
+        "largestCity": "Providence",
+        "nickname": "Stan Oceanu"
+      },
+      "SC": {
+        "name": "Karolina Południowa",
+        "capital": "Columbia",
+        "largestCity": "Charleston",
+        "nickname": "Stan Palmy Palmetto"
+      },
+      "SD": {
+        "name": "Dakota Południowa",
+        "capital": "Pierre",
+        "largestCity": "Sioux Falls",
+        "nickname": "Stan Góry Rushmore"
+      },
+      "TN": {
+        "name": "Tennessee",
+        "capital": "Nashville",
+        "largestCity": "Nashville",
+        "nickname": "Stan Ochotników"
+      },
+      "TX": {
+        "name": "Teksas",
+        "capital": "Austin",
+        "largestCity": "Houston",
+        "nickname": "Stan Samotnej Gwiazdy"
+      },
+      "UT": {
+        "name": "Utah",
+        "capital": "Salt Lake City",
+        "largestCity": "Salt Lake City",
+        "nickname": "Stan Ula"
+      },
+      "VT": {
+        "name": "Vermont",
+        "capital": "Montpelier",
+        "largestCity": "Burlington",
+        "nickname": "Stan Zielonych Gór"
+      },
+      "VA": {
+        "name": "Wirginia",
+        "capital": "Richmond",
+        "largestCity": "Virginia Beach",
+        "nickname": "Stare Dominium"
+      },
+      "WA": {
+        "name": "Waszyngton",
+        "capital": "Olympia",
+        "largestCity": "Seattle",
+        "nickname": "Wiecznie Zielony Stan"
+      },
+      "WV": {
+        "name": "Wirginia Zachodnia",
+        "capital": "Charleston",
+        "largestCity": "Charleston",
+        "nickname": "Górski Stan"
+      },
+      "WI": {
+        "name": "Wisconsin",
+        "capital": "Madison",
+        "largestCity": "Milwaukee",
+        "nickname": "Stan Borsuka"
+      },
+      "WY": {
+        "name": "Wyoming",
+        "capital": "Cheyenne",
+        "largestCity": "Cheyenne",
+        "nickname": "Stan Równości"
+      },
+      "DC": {
+        "name": "Waszyngton (D.C.)",
+        "nickname": "The District"
+      }
+    }
+  }
+}

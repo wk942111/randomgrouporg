@@ -47,10 +47,20 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-export function DiceRoller() {
+interface DiceRollerProps {
+  /** 默认选中的骰子种类，用于 d20 等子页面 */
+  initialSides?: DiceSides;
+  /** 把掷骰按钮放在设置上方（设置项较多的子页面使用） */
+  actionsFirst?: boolean;
+}
+
+export function DiceRoller({
+  initialSides = DEFAULT_CONFIG.sides,
+  actionsFirst = false,
+}: DiceRollerProps) {
   const t = useTranslations('tools.diceRoller.ui');
 
-  const [sides, setSides] = useState<DiceSides>(DEFAULT_CONFIG.sides);
+  const [sides, setSides] = useState<DiceSides>(initialSides);
   const [count, setCount] = useState(DEFAULT_CONFIG.count);
   const [modifier, setModifier] = useState(DEFAULT_CONFIG.modifier);
   const [mode, setMode] = useState<RollMode>(DEFAULT_CONFIG.mode);
@@ -134,7 +144,7 @@ export function DiceRoller() {
     setResult(null);
     setHistory([]);
     setIsCopied(false);
-    setSides(DEFAULT_CONFIG.sides);
+    setSides(initialSides);
     setCount(DEFAULT_CONFIG.count);
     setModifier(DEFAULT_CONFIG.modifier);
     setMode(DEFAULT_CONFIG.mode);
@@ -171,11 +181,33 @@ export function DiceRoller() {
   const sideOptions = DICE_SIDES.map((value) => ({ value, label: `d${value}` }));
   const modeOptions = ROLL_MODES.map((value) => ({ value, label: modeLabel(value) }));
 
+  const actions = (
+    <div className="flex flex-wrap gap-3">
+      <button
+        type="button"
+        onClick={handleRoll}
+        disabled={isRolling}
+        className="btn btn-primary flex-1 sm:flex-none disabled:opacity-70"
+      >
+        {isRolling ? t('rolling') : result ? t('rollAgainButton') : t('rollButton')}
+      </button>
+      <button
+        type="button"
+        onClick={handleReset}
+        className="btn btn-secondary flex-1 sm:flex-none hover:text-red-600"
+      >
+        {t('resetButton')}
+      </button>
+    </div>
+  );
+
   return (
     <div className="card p-6 bg-white">
       <div className="flex flex-col lg:flex-row gap-8">
         {/* 设置 */}
         <div className="lg:w-2/5 space-y-6 min-w-0">
+          {actionsFirst && actions}
+
           <div className="space-y-2">
             <p className="block text-sm font-medium text-neutral-700">{t('presetsLabel')}</p>
             <div className="flex flex-wrap gap-2">
@@ -232,23 +264,7 @@ export function DiceRoller() {
               <p className="text-sm text-neutral-500">{t('modeUnavailable')}</p>
             ))}
 
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={handleRoll}
-              disabled={isRolling}
-              className="btn btn-primary flex-1 sm:flex-none disabled:opacity-70"
-            >
-              {isRolling ? t('rolling') : result ? t('rollAgainButton') : t('rollButton')}
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="btn btn-secondary flex-1 sm:flex-none hover:text-red-600"
-            >
-              {t('resetButton')}
-            </button>
-          </div>
+          {!actionsFirst && actions}
         </div>
 
         {/* 结果 */}

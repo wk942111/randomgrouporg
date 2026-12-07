@@ -27,6 +27,8 @@ export interface ToolPageVariant {
   title: string;
   subtitle: string;
   description: string;
+  /** 子页面自己的 FAQ，不传则使用主工具的 FAQ */
+  faq?: FaqItem[];
 }
 
 interface ToolPageProps {
@@ -53,7 +55,7 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
 
   const howTo = t.raw('howTo') as Step[];
   const useCases = t.raw('useCases') as Step[];
-  const faq = t.raw('faq') as FaqItem[];
+  const faq = variant?.faq ?? (t.raw('faq') as FaqItem[]);
   const relatedTools = getRelatedTools(toolId);
   const toolUrl = localizedUrl(locale, getToolPath(tool));
   const pageUrl = variant ? localizedUrl(locale, variant.path) : toolUrl;
@@ -137,10 +139,15 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
             </ol>
           </nav>
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto">
+            <h1
+              dir="auto"
+              className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto"
+            >
               {pageTitle}
             </h1>
-            <p className="text-lg sm:text-xl text-neutral-600">{pageSubtitle}</p>
+            <p dir="auto" className="text-lg sm:text-xl text-neutral-600">
+              {pageSubtitle}
+            </p>
           </div>
         </div>
       </section>

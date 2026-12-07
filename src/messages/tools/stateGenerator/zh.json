@@ -1,0 +1,432 @@
+{
+  "name": "随机美国州生成器",
+  "summary": "在地图上随机抽取美国的州，附首府、最大城市和别名，可按区域筛选，也能切换成首府小测验。",
+  "meta": {
+    "title": "随机美国州生成器 | 在线抽取美国 50 州，附地图和首府",
+    "description": "在线随机抽取美国的州，地图实时高亮。支持按东北部、中西部、南部、西部筛选，一次抽 1 到 50 个，显示首府、最大城市和加入联邦的年份，还能做首府小测验，免费免注册。"
+  },
+  "title": "随机美国州生成器",
+  "subtitle": "点一下就能随机抽出一个美国的州，并在地图上高亮显示。可以查看首府、最大城市和别名，一次抽多个州，或者考考自己记住了多少个州的首府。",
+  "howTo": [
+    {
+      "title": "选择区域和数量",
+      "description": "默认包含全部 50 个州。点选东北部、中西部、南部或西部可以调整范围，再设置要抽几个州，需要时还可以加入华盛顿特区。"
+    },
+    {
+      "title": "随机抽取",
+      "description": "点击“开始抽取”，高亮会在地图上快速跳动，最后停在抽中的州上。抽 1 个时显示资料卡片，抽多个时显示列表。"
+    },
+    {
+      "title": "查看、测验或保存",
+      "description": "点击地图上的任意方格可以查看该州资料，切换到“猜首府”即可开始小测验，结果可以复制，也可以导出为 TXT 或 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "地理课和知识问答",
+      "description": "随机抽一个州，让学生说出它的首府、位置或所属区域。切换到“猜州名”，就能反过来由首府猜州名。"
+    },
+    {
+      "title": "自驾和旅行灵感",
+      "description": "不知道去美国哪里玩？让随机抽取帮你决定。只选一个区域，路线更现实；选全部 50 州，则更有惊喜。"
+    },
+    {
+      "title": "分配研究课题",
+      "description": "给每位学生分配一个不同的州做介绍或调研。有几位学生就抽几个州，谁也不会重复。"
+    },
+    {
+      "title": "游戏、挑战和创作",
+      "description": "用抽到的州来玩知识竞赛、做一顿当地风味的晚餐、设定故事背景，或者和朋友轮流说出这个州的城市。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "包含哪些州？",
+      "answer": "包含美国全部 50 个州。华盛顿特区是联邦直辖区，不是州，所以默认不参与抽取，勾选后即可加入。波多黎各、关岛等海外领地不在其中。"
+    },
+    {
+      "question": "四个区域是怎么划分的？",
+      "answer": "按照美国人口普查局的四大区域划分：东北部 9 个州、中西部 12 个州、南部 16 个州、西部 13 个州。因此特拉华州和马里兰州算在南部，华盛顿特区也属于南部。"
+    },
+    {
+      "question": "同一个州会被抽中两次吗？",
+      "answer": "同一次抽取中不会重复。如果希望多次抽取之间也不重复，请打开“抽中的州不再出现”，抽过的州会在地图上划掉，直到你点击“全部放回”。"
+    },
+    {
+      "question": "首府小测验怎么玩？",
+      "answer": "选择“猜首府”只显示州名，选择“猜州名”只显示首府。先说出你的答案，再点击“显示答案”核对，同时可以看到该州的其他资料。"
+    },
+    {
+      "question": "年份和最大城市是按什么标准？",
+      "answer": "年份是该州加入联邦的年份，其中最早的 13 个州以批准美国宪法的年份为准。最大城市按 2020 年人口普查的市区范围内人口计算。"
+    },
+    {
+      "question": "抽取真的随机吗？数据会上传吗？",
+      "answer": "范围内每个州被抽中的概率相同，随机数来自浏览器的安全随机数生成器。所有操作都在浏览器本地完成，不会上传任何数据，离开页面后抽取记录也会消失。"
+    }
+  ],
+  "ui": {
+    "regionsLabel": "区域",
+    "allRegions": "全部区域",
+    "regions": {
+      "northeast": "东北部",
+      "midwest": "中西部",
+      "south": "南部",
+      "west": "西部"
+    },
+    "countLabel": "抽取数量",
+    "generateButton": "开始抽取",
+    "regenerateButton": "再抽一次",
+    "clearButton": "清空",
+    "excludeLabel": "抽中的州不再出现",
+    "includeDcLabel": "包含华盛顿特区",
+    "includeDcHint": "华盛顿特区属于南部。它没有首府，所以测验模式下不参与抽取。",
+    "poolCount": "可抽取：{count} 个",
+    "resetDrawnButton": "全部放回",
+    "modeLabel": "模式",
+    "modeFacts": "显示资料",
+    "modeCapital": "猜首府",
+    "modeState": "猜州名",
+    "resultsTitle": "抽取结果",
+    "empty": "点击“开始抽取”，随机抽出一个美国的州。",
+    "questionCapital": "它的首府是哪里？",
+    "questionState": "这是哪个州的首府？",
+    "revealButton": "显示答案",
+    "hideButton": "隐藏答案",
+    "revealAllButton": "显示全部答案",
+    "mapTitle": "美国各州地图",
+    "mapHint": "点击方格可查看该州资料。使用键盘时，按 Tab 键进入地图，再用方向键移动、回车键选择。",
+    "tilePicked": "{name}（{code}），已抽中",
+    "tileDrawn": "{name}（{code}），之前抽过",
+    "stateLabel": "州",
+    "codeLabel": "缩写",
+    "capitalLabel": "首府",
+    "largestCityLabel": "最大城市",
+    "regionLabel": "区域",
+    "joinedLabel": "加入联邦",
+    "joinedValue": "{year} 年（第 {order} 个州）",
+    "nicknameLabel": "别名",
+    "csvYear": "加入年份",
+    "csvOrder": "加入次序",
+    "dcNote": "美国首都，联邦直辖区，不是州。",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "historyTitle": "最近抽取",
+    "historyEmpty": "最近 {max} 次抽取结果会显示在这里。",
+    "clearHistory": "清除记录",
+    "tableTitle": "美国 {total} 个州及首府一览表",
+    "tableIntro": "下表列出全部州的邮政缩写、首府、所属的人口普查局区域，以及加入联邦的年份和次序。华盛顿特区列在最后。",
+    "tableNote": "最早的 13 个州以批准美国宪法的年份为准。",
+    "errorNoRegion": "请至少选择一个区域。",
+    "errorNoneLeft": "所选区域的州已经全部抽完。点击“全部放回”可以重新开始。",
+    "errorTooMany": "目前只剩 {available} 个州可抽。请减少数量、增加区域，或把抽过的州放回。",
+    "states": {
+      "AL": {
+        "name": "亚拉巴马州",
+        "capital": "蒙哥马利",
+        "largestCity": "亨茨维尔",
+        "nickname": "黄锤啄木鸟之州"
+      },
+      "AK": {
+        "name": "阿拉斯加州",
+        "capital": "朱诺",
+        "largestCity": "安克雷奇",
+        "nickname": "最后的边疆"
+      },
+      "AZ": {
+        "name": "亚利桑那州",
+        "capital": "菲尼克斯",
+        "largestCity": "菲尼克斯",
+        "nickname": "大峡谷之州"
+      },
+      "AR": {
+        "name": "阿肯色州",
+        "capital": "小石城",
+        "largestCity": "小石城",
+        "nickname": "自然之州"
+      },
+      "CA": {
+        "name": "加利福尼亚州",
+        "capital": "萨克拉门托",
+        "largestCity": "洛杉矶",
+        "nickname": "黄金之州"
+      },
+      "CO": {
+        "name": "科罗拉多州",
+        "capital": "丹佛",
+        "largestCity": "丹佛",
+        "nickname": "百年之州"
+      },
+      "CT": {
+        "name": "康涅狄格州",
+        "capital": "哈特福德",
+        "largestCity": "布里奇波特",
+        "nickname": "宪法之州"
+      },
+      "DE": {
+        "name": "特拉华州",
+        "capital": "多佛",
+        "largestCity": "威尔明顿",
+        "nickname": "第一州"
+      },
+      "FL": {
+        "name": "佛罗里达州",
+        "capital": "塔拉哈西",
+        "largestCity": "杰克逊维尔",
+        "nickname": "阳光之州"
+      },
+      "GA": {
+        "name": "佐治亚州",
+        "capital": "亚特兰大",
+        "largestCity": "亚特兰大",
+        "nickname": "桃子之州"
+      },
+      "HI": {
+        "name": "夏威夷州",
+        "capital": "火奴鲁鲁（檀香山）",
+        "largestCity": "火奴鲁鲁（檀香山）",
+        "nickname": "阿罗哈之州"
+      },
+      "ID": {
+        "name": "爱达荷州",
+        "capital": "博伊西",
+        "largestCity": "博伊西",
+        "nickname": "宝石之州"
+      },
+      "IL": {
+        "name": "伊利诺伊州",
+        "capital": "斯普林菲尔德",
+        "largestCity": "芝加哥",
+        "nickname": "草原之州"
+      },
+      "IN": {
+        "name": "印第安纳州",
+        "capital": "印第安纳波利斯",
+        "largestCity": "印第安纳波利斯",
+        "nickname": "胡希尔之州"
+      },
+      "IA": {
+        "name": "艾奥瓦州",
+        "capital": "得梅因",
+        "largestCity": "得梅因",
+        "nickname": "鹰眼之州"
+      },
+      "KS": {
+        "name": "堪萨斯州",
+        "capital": "托皮卡",
+        "largestCity": "威奇托",
+        "nickname": "向日葵之州"
+      },
+      "KY": {
+        "name": "肯塔基州",
+        "capital": "法兰克福",
+        "largestCity": "路易斯维尔",
+        "nickname": "蓝草之州"
+      },
+      "LA": {
+        "name": "路易斯安那州",
+        "capital": "巴吞鲁日",
+        "largestCity": "新奥尔良",
+        "nickname": "鹈鹕之州"
+      },
+      "ME": {
+        "name": "缅因州",
+        "capital": "奥古斯塔",
+        "largestCity": "波特兰",
+        "nickname": "松树之州"
+      },
+      "MD": {
+        "name": "马里兰州",
+        "capital": "安纳波利斯",
+        "largestCity": "巴尔的摩",
+        "nickname": "老战线之州"
+      },
+      "MA": {
+        "name": "马萨诸塞州",
+        "capital": "波士顿",
+        "largestCity": "波士顿",
+        "nickname": "海湾之州"
+      },
+      "MI": {
+        "name": "密歇根州",
+        "capital": "兰辛",
+        "largestCity": "底特律",
+        "nickname": "大湖之州"
+      },
+      "MN": {
+        "name": "明尼苏达州",
+        "capital": "圣保罗",
+        "largestCity": "明尼阿波利斯",
+        "nickname": "北极星之州"
+      },
+      "MS": {
+        "name": "密西西比州",
+        "capital": "杰克逊",
+        "largestCity": "杰克逊",
+        "nickname": "木兰之州"
+      },
+      "MO": {
+        "name": "密苏里州",
+        "capital": "杰斐逊城",
+        "largestCity": "堪萨斯城",
+        "nickname": "眼见为实之州"
+      },
+      "MT": {
+        "name": "蒙大拿州",
+        "capital": "海伦娜",
+        "largestCity": "比灵斯",
+        "nickname": "宝藏之州"
+      },
+      "NE": {
+        "name": "内布拉斯加州",
+        "capital": "林肯",
+        "largestCity": "奥马哈",
+        "nickname": "剥玉米人之州"
+      },
+      "NV": {
+        "name": "内华达州",
+        "capital": "卡森城",
+        "largestCity": "拉斯维加斯",
+        "nickname": "白银之州"
+      },
+      "NH": {
+        "name": "新罕布什尔州",
+        "capital": "康科德",
+        "largestCity": "曼彻斯特",
+        "nickname": "花岗岩之州"
+      },
+      "NJ": {
+        "name": "新泽西州",
+        "capital": "特伦顿",
+        "largestCity": "纽瓦克",
+        "nickname": "花园之州"
+      },
+      "NM": {
+        "name": "新墨西哥州",
+        "capital": "圣菲",
+        "largestCity": "阿尔伯克基",
+        "nickname": "迷人之地"
+      },
+      "NY": {
+        "name": "纽约州",
+        "capital": "奥尔巴尼",
+        "largestCity": "纽约市",
+        "nickname": "帝国之州"
+      },
+      "NC": {
+        "name": "北卡罗来纳州",
+        "capital": "罗利",
+        "largestCity": "夏洛特",
+        "nickname": "焦油脚跟之州"
+      },
+      "ND": {
+        "name": "北达科他州",
+        "capital": "俾斯麦",
+        "largestCity": "法戈",
+        "nickname": "和平花园之州"
+      },
+      "OH": {
+        "name": "俄亥俄州",
+        "capital": "哥伦布",
+        "largestCity": "哥伦布",
+        "nickname": "七叶树之州"
+      },
+      "OK": {
+        "name": "俄克拉何马州",
+        "capital": "俄克拉何马城",
+        "largestCity": "俄克拉何马城",
+        "nickname": "捷足者之州"
+      },
+      "OR": {
+        "name": "俄勒冈州",
+        "capital": "塞勒姆",
+        "largestCity": "波特兰",
+        "nickname": "海狸之州"
+      },
+      "PA": {
+        "name": "宾夕法尼亚州",
+        "capital": "哈里斯堡",
+        "largestCity": "费城",
+        "nickname": "拱心石之州"
+      },
+      "RI": {
+        "name": "罗得岛州",
+        "capital": "普罗维登斯",
+        "largestCity": "普罗维登斯",
+        "nickname": "海洋之州"
+      },
+      "SC": {
+        "name": "南卡罗来纳州",
+        "capital": "哥伦比亚",
+        "largestCity": "查尔斯顿",
+        "nickname": "棕榈之州"
+      },
+      "SD": {
+        "name": "南达科他州",
+        "capital": "皮尔",
+        "largestCity": "苏福尔斯",
+        "nickname": "拉什莫尔山之州"
+      },
+      "TN": {
+        "name": "田纳西州",
+        "capital": "纳什维尔",
+        "largestCity": "纳什维尔",
+        "nickname": "志愿者之州"
+      },
+      "TX": {
+        "name": "得克萨斯州",
+        "capital": "奥斯汀",
+        "largestCity": "休斯敦",
+        "nickname": "孤星之州"
+      },
+      "UT": {
+        "name": "犹他州",
+        "capital": "盐湖城",
+        "largestCity": "盐湖城",
+        "nickname": "蜂巢之州"
+      },
+      "VT": {
+        "name": "佛蒙特州",
+        "capital": "蒙彼利埃",
+        "largestCity": "伯灵顿",
+        "nickname": "绿山之州"
+      },
+      "VA": {
+        "name": "弗吉尼亚州",
+        "capital": "里士满",
+        "largestCity": "弗吉尼亚海滩",
+        "nickname": "老自治领"
+      },
+      "WA": {
+        "name": "华盛顿州",
+        "capital": "奥林匹亚",
+        "largestCity": "西雅图",
+        "nickname": "常青之州"
+      },
+      "WV": {
+        "name": "西弗吉尼亚州",
+        "capital": "查尔斯顿",
+        "largestCity": "查尔斯顿",
+        "nickname": "山岳之州"
+      },
+      "WI": {
+        "name": "威斯康星州",
+        "capital": "麦迪逊",
+        "largestCity": "密尔沃基",
+        "nickname": "獾之州"
+      },
+      "WY": {
+        "name": "怀俄明州",
+        "capital": "夏延",
+        "largestCity": "夏延",
+        "nickname": "平等之州"
+      },
+      "DC": {
+        "name": "华盛顿特区",
+        "nickname": "The District"
+      }
+    }
+  }
+}

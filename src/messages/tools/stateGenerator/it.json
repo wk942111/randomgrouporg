@@ -1,0 +1,432 @@
+{
+  "name": "Generatore di stati USA casuali",
+  "summary": "Estrai uno stato americano a caso sulla mappa, con capitale, città più grande e soprannome, o gioca al quiz.",
+  "meta": {
+    "title": "Generatore di Stati USA Casuali | Mappa e Quiz Capitali",
+    "description": "Estrai stati americani a caso su una mappa interattiva. Filtra per regione, estrai da 1 a 50 stati, scopri le capitali o mettiti alla prova con il quiz."
+  },
+  "title": "Generatore di Stati USA Casuali",
+  "subtitle": "Estrai a caso uno stato degli Stati Uniti e guardalo accendersi sulla mappa. Scopri la capitale, la città più grande e il soprannome, estrai più stati insieme o verifica quante capitali conosci.",
+  "howTo": [
+    {
+      "title": "Scegli le regioni",
+      "description": "All’inizio partecipano tutti i 50 stati. Tocca Nord-est, Midwest, Sud o Ovest per restringere l’estrazione, indica quanti stati vuoi e, se serve, aggiungi Washington, D.C."
+    },
+    {
+      "title": "Estrai uno stato",
+      "description": "Clicca su “Estrai”: la casella illuminata salta da uno stato all’altro e si ferma su quello estratto. Un solo stato appare come scheda, più stati come elenco."
+    },
+    {
+      "title": "Esplora, gioca o salva",
+      "description": "Tocca una casella della mappa per leggere la scheda di quello stato, passa a “Indovina la capitale” per un quiz veloce, oppure copia il risultato ed esportalo in TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Lezioni di geografia e quiz",
+      "description": "Estrai uno stato e chiedi alla classe la capitale, la posizione o la regione. Con “Indovina lo stato” la domanda si ribalta e si parte dalla capitale."
+    },
+    {
+      "title": "Viaggi e itinerari on the road",
+      "description": "Lascia che sia il caso a scegliere il tuo prossimo viaggio negli Stati Uniti. Limitati a una regione per un itinerario realistico o gioca con tutti i 50 stati."
+    },
+    {
+      "title": "Ricerche e presentazioni",
+      "description": "Assegna a ogni studente uno stato diverso da approfondire. Estrai tanti stati quanti sono gli studenti e nessuno avrà lo stesso."
+    },
+    {
+      "title": "Giochi, sfide e racconti",
+      "description": "Usa lo stato estratto per una serata quiz, una cena a tema, l’ambientazione di un racconto o un giro in cui ognuno nomina una città di quello stato."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Quali stati sono inclusi?",
+      "answer": "Tutti i 50 stati degli Stati Uniti. Washington, D.C. è un distretto federale, non uno stato: all’inizio è escluso, ma puoi aggiungerlo con una casella. I territori come Porto Rico e Guam non sono compresi."
+    },
+    {
+      "question": "Come sono suddivisi gli stati per regione?",
+      "answer": "Seguiamo le quattro regioni dell’Ufficio del censimento degli Stati Uniti: Nord-est (9 stati), Midwest (12), Sud (16) e Ovest (13). Per questo il Delaware e il Maryland risultano nel Sud, come Washington, D.C."
+    },
+    {
+      "question": "Lo stesso stato può uscire due volte?",
+      "answer": "Mai nella stessa estrazione. Per evitare ripetizioni anche tra un’estrazione e l’altra, attiva “Escludi gli stati già estratti”. Restano barrati sulla mappa finché non clicchi su “Rimetti tutti in gioco”."
+    },
+    {
+      "question": "Come funziona il quiz sulle capitali?",
+      "answer": "Scegli “Indovina la capitale” per vedere solo il nome dello stato, oppure “Indovina lo stato” per vedere solo la capitale. Dai la tua risposta, poi clicca su “Mostra risposta” per controllarla e leggere gli altri dati."
+    },
+    {
+      "question": "A che cosa si riferiscono l’anno e la città più grande?",
+      "answer": "L’anno è quello di ingresso dello stato nell’Unione. Per i 13 stati originari è l’anno in cui ratificarono la Costituzione. La città più grande è quella con più abitanti entro i confini comunali nel censimento del 2020."
+    },
+    {
+      "question": "L’estrazione è davvero casuale? Vengono inviati dati?",
+      "answer": "Tutti gli stati in gioco hanno la stessa probabilità, grazie al generatore di numeri casuali sicuro del browser. Tutto avviene nel browser, non viene inviato nulla e la cronologia sparisce quando lasci la pagina."
+    }
+  ],
+  "ui": {
+    "regionsLabel": "Regioni",
+    "allRegions": "Tutte le regioni",
+    "regions": {
+      "northeast": "Nord-est",
+      "midwest": "Midwest",
+      "south": "Sud",
+      "west": "Ovest"
+    },
+    "countLabel": "Quanti stati",
+    "generateButton": "Estrai",
+    "regenerateButton": "Estrai di nuovo",
+    "clearButton": "Cancella",
+    "excludeLabel": "Escludi gli stati già estratti",
+    "includeDcLabel": "Includi Washington, D.C.",
+    "includeDcHint": "Fa parte della regione Sud. Nelle modalità quiz non compare perché non ha una capitale statale.",
+    "poolCount": "In gioco: {count}",
+    "resetDrawnButton": "Rimetti tutti in gioco",
+    "modeLabel": "Modalità",
+    "modeFacts": "Mostra scheda",
+    "modeCapital": "Indovina la capitale",
+    "modeState": "Indovina lo stato",
+    "resultsTitle": "Il tuo stato casuale",
+    "empty": "Clicca su “Estrai” per ottenere uno stato americano a caso.",
+    "questionCapital": "Qual è la capitale?",
+    "questionState": "Di quale stato è la capitale?",
+    "revealButton": "Mostra risposta",
+    "hideButton": "Nascondi risposta",
+    "revealAllButton": "Mostra tutte le risposte",
+    "mapTitle": "Mappa degli stati USA",
+    "mapHint": "Tocca una casella per leggere la scheda di quello stato. Da tastiera, premi Tab per entrare nella mappa, poi usa le frecce e Invio.",
+    "tilePicked": "{name} ({code}), estratto",
+    "tileDrawn": "{name} ({code}), già uscito",
+    "stateLabel": "Stato",
+    "codeLabel": "Sigla",
+    "capitalLabel": "Capitale",
+    "largestCityLabel": "Città più grande",
+    "regionLabel": "Regione",
+    "joinedLabel": "Ingresso nell’Unione",
+    "joinedValue": "{year} ({order}º stato)",
+    "nicknameLabel": "Soprannome",
+    "csvYear": "Anno di ingresso",
+    "csvOrder": "Ordine",
+    "dcNote": "Distretto federale e capitale degli Stati Uniti, non è uno stato.",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "historyTitle": "Estrazioni recenti",
+    "historyEmpty": "Qui compariranno le tue ultime {max} estrazioni.",
+    "clearHistory": "Cancella cronologia",
+    "tableTitle": "Elenco dei {total} stati USA con le capitali",
+    "tableIntro": "Tutti gli stati del generatore con sigla postale, capitale, regione secondo l’Ufficio del censimento e anno di ingresso nell’Unione. Washington, D.C. è in fondo.",
+    "tableNote": "Per i 13 stati originari l’anno è quello della ratifica della Costituzione degli Stati Uniti.",
+    "errorNoRegion": "Seleziona almeno una regione.",
+    "errorNoneLeft": "Tutti gli stati delle regioni scelte sono già usciti. Clicca su “Rimetti tutti in gioco” per ricominciare.",
+    "errorTooMany": "Stati ancora in gioco: {available}. Scegli un numero più piccolo, aggiungi regioni o rimetti in gioco quelli già usciti.",
+    "states": {
+      "AL": {
+        "name": "Alabama",
+        "capital": "Montgomery",
+        "largestCity": "Huntsville",
+        "nickname": "Stato del picchio dorato"
+      },
+      "AK": {
+        "name": "Alaska",
+        "capital": "Juneau",
+        "largestCity": "Anchorage",
+        "nickname": "L’ultima frontiera"
+      },
+      "AZ": {
+        "name": "Arizona",
+        "capital": "Phoenix",
+        "largestCity": "Phoenix",
+        "nickname": "Stato del Grand Canyon"
+      },
+      "AR": {
+        "name": "Arkansas",
+        "capital": "Little Rock",
+        "largestCity": "Little Rock",
+        "nickname": "Stato naturale"
+      },
+      "CA": {
+        "name": "California",
+        "capital": "Sacramento",
+        "largestCity": "Los Angeles",
+        "nickname": "Stato dorato"
+      },
+      "CO": {
+        "name": "Colorado",
+        "capital": "Denver",
+        "largestCity": "Denver",
+        "nickname": "Stato del centenario"
+      },
+      "CT": {
+        "name": "Connecticut",
+        "capital": "Hartford",
+        "largestCity": "Bridgeport",
+        "nickname": "Stato della Costituzione"
+      },
+      "DE": {
+        "name": "Delaware",
+        "capital": "Dover",
+        "largestCity": "Wilmington",
+        "nickname": "Primo stato"
+      },
+      "FL": {
+        "name": "Florida",
+        "capital": "Tallahassee",
+        "largestCity": "Jacksonville",
+        "nickname": "Stato del sole"
+      },
+      "GA": {
+        "name": "Georgia",
+        "capital": "Atlanta",
+        "largestCity": "Atlanta",
+        "nickname": "Stato della pesca"
+      },
+      "HI": {
+        "name": "Hawaii",
+        "capital": "Honolulu",
+        "largestCity": "Honolulu",
+        "nickname": "Stato dell’aloha"
+      },
+      "ID": {
+        "name": "Idaho",
+        "capital": "Boise",
+        "largestCity": "Boise",
+        "nickname": "Stato delle gemme"
+      },
+      "IL": {
+        "name": "Illinois",
+        "capital": "Springfield",
+        "largestCity": "Chicago",
+        "nickname": "Stato della prateria"
+      },
+      "IN": {
+        "name": "Indiana",
+        "capital": "Indianapolis",
+        "largestCity": "Indianapolis",
+        "nickname": "Hoosier State"
+      },
+      "IA": {
+        "name": "Iowa",
+        "capital": "Des Moines",
+        "largestCity": "Des Moines",
+        "nickname": "Hawkeye State"
+      },
+      "KS": {
+        "name": "Kansas",
+        "capital": "Topeka",
+        "largestCity": "Wichita",
+        "nickname": "Stato del girasole"
+      },
+      "KY": {
+        "name": "Kentucky",
+        "capital": "Frankfort",
+        "largestCity": "Louisville",
+        "nickname": "Stato dell’erba blu"
+      },
+      "LA": {
+        "name": "Luisiana",
+        "capital": "Baton Rouge",
+        "largestCity": "New Orleans",
+        "nickname": "Stato del pellicano"
+      },
+      "ME": {
+        "name": "Maine",
+        "capital": "Augusta",
+        "largestCity": "Portland",
+        "nickname": "Stato del pino"
+      },
+      "MD": {
+        "name": "Maryland",
+        "capital": "Annapolis",
+        "largestCity": "Baltimore",
+        "nickname": "Old Line State"
+      },
+      "MA": {
+        "name": "Massachusetts",
+        "capital": "Boston",
+        "largestCity": "Boston",
+        "nickname": "Stato della baia"
+      },
+      "MI": {
+        "name": "Michigan",
+        "capital": "Lansing",
+        "largestCity": "Detroit",
+        "nickname": "Stato dei Grandi Laghi"
+      },
+      "MN": {
+        "name": "Minnesota",
+        "capital": "Saint Paul",
+        "largestCity": "Minneapolis",
+        "nickname": "Stato della stella polare"
+      },
+      "MS": {
+        "name": "Mississippi",
+        "capital": "Jackson",
+        "largestCity": "Jackson",
+        "nickname": "Stato della magnolia"
+      },
+      "MO": {
+        "name": "Missouri",
+        "capital": "Jefferson City",
+        "largestCity": "Kansas City",
+        "nickname": "Show Me State"
+      },
+      "MT": {
+        "name": "Montana",
+        "capital": "Helena",
+        "largestCity": "Billings",
+        "nickname": "Stato del tesoro"
+      },
+      "NE": {
+        "name": "Nebraska",
+        "capital": "Lincoln",
+        "largestCity": "Omaha",
+        "nickname": "Cornhusker State"
+      },
+      "NV": {
+        "name": "Nevada",
+        "capital": "Carson City",
+        "largestCity": "Las Vegas",
+        "nickname": "Stato dell’argento"
+      },
+      "NH": {
+        "name": "New Hampshire",
+        "capital": "Concord",
+        "largestCity": "Manchester",
+        "nickname": "Stato del granito"
+      },
+      "NJ": {
+        "name": "New Jersey",
+        "capital": "Trenton",
+        "largestCity": "Newark",
+        "nickname": "Stato giardino"
+      },
+      "NM": {
+        "name": "Nuovo Messico",
+        "capital": "Santa Fe",
+        "largestCity": "Albuquerque",
+        "nickname": "Terra dell’incanto"
+      },
+      "NY": {
+        "name": "New York",
+        "capital": "Albany",
+        "largestCity": "New York",
+        "nickname": "Stato impero"
+      },
+      "NC": {
+        "name": "Carolina del Nord",
+        "capital": "Raleigh",
+        "largestCity": "Charlotte",
+        "nickname": "Tar Heel State"
+      },
+      "ND": {
+        "name": "Dakota del Nord",
+        "capital": "Bismarck",
+        "largestCity": "Fargo",
+        "nickname": "Stato del giardino della pace"
+      },
+      "OH": {
+        "name": "Ohio",
+        "capital": "Columbus",
+        "largestCity": "Columbus",
+        "nickname": "Buckeye State"
+      },
+      "OK": {
+        "name": "Oklahoma",
+        "capital": "Oklahoma City",
+        "largestCity": "Oklahoma City",
+        "nickname": "Sooner State"
+      },
+      "OR": {
+        "name": "Oregon",
+        "capital": "Salem",
+        "largestCity": "Portland",
+        "nickname": "Stato del castoro"
+      },
+      "PA": {
+        "name": "Pennsylvania",
+        "capital": "Harrisburg",
+        "largestCity": "Filadelfia",
+        "nickname": "Stato della chiave di volta"
+      },
+      "RI": {
+        "name": "Rhode Island",
+        "capital": "Providence",
+        "largestCity": "Providence",
+        "nickname": "Stato dell’oceano"
+      },
+      "SC": {
+        "name": "Carolina del Sud",
+        "capital": "Columbia",
+        "largestCity": "Charleston",
+        "nickname": "Stato del palmetto"
+      },
+      "SD": {
+        "name": "Dakota del Sud",
+        "capital": "Pierre",
+        "largestCity": "Sioux Falls",
+        "nickname": "Stato del monte Rushmore"
+      },
+      "TN": {
+        "name": "Tennessee",
+        "capital": "Nashville",
+        "largestCity": "Nashville",
+        "nickname": "Stato dei volontari"
+      },
+      "TX": {
+        "name": "Texas",
+        "capital": "Austin",
+        "largestCity": "Houston",
+        "nickname": "Stato della stella solitaria"
+      },
+      "UT": {
+        "name": "Utah",
+        "capital": "Salt Lake City",
+        "largestCity": "Salt Lake City",
+        "nickname": "Stato dell’alveare"
+      },
+      "VT": {
+        "name": "Vermont",
+        "capital": "Montpelier",
+        "largestCity": "Burlington",
+        "nickname": "Stato delle montagne verdi"
+      },
+      "VA": {
+        "name": "Virginia",
+        "capital": "Richmond",
+        "largestCity": "Virginia Beach",
+        "nickname": "Antico Dominio"
+      },
+      "WA": {
+        "name": "Washington",
+        "capital": "Olympia",
+        "largestCity": "Seattle",
+        "nickname": "Stato sempreverde"
+      },
+      "WV": {
+        "name": "Virginia Occidentale",
+        "capital": "Charleston",
+        "largestCity": "Charleston",
+        "nickname": "Stato delle montagne"
+      },
+      "WI": {
+        "name": "Wisconsin",
+        "capital": "Madison",
+        "largestCity": "Milwaukee",
+        "nickname": "Stato del tasso"
+      },
+      "WY": {
+        "name": "Wyoming",
+        "capital": "Cheyenne",
+        "largestCity": "Cheyenne",
+        "nickname": "Stato dell’uguaglianza"
+      },
+      "DC": {
+        "name": "Washington, D.C.",
+        "nickname": "The District"
+      }
+    }
+  }
+}

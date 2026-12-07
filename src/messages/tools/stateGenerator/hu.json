@@ -1,0 +1,432 @@
+{
+  "name": "Véletlen USA-állam generátor",
+  "summary": "Sorsolj egy véletlen amerikai államot a térképen, nézd meg a fővárosát és a becenevét, vagy játssz fővároskvízt.",
+  "meta": {
+    "title": "Véletlen USA-állam generátor | Térkép és fővároskvíz",
+    "description": "Sorsolj véletlen amerikai államokat interaktív térképen. Szűrj régió szerint, húzz 1–50 államot, nézd meg a fővárosokat, vagy gyakorolj a kvízzel. Ingyenes."
+  },
+  "title": "Véletlen USA-állam generátor térképpel",
+  "subtitle": "Sorsolj ki egy véletlen amerikai államot, és nézd, ahogy felvillan a térképen. Ismerd meg a fővárosát, a legnagyobb városát és a becenevét, sorsolj több államot egyszerre, vagy teszteld, hány fővárost tudsz.",
+  "howTo": [
+    {
+      "title": "Válaszd ki a régiókat",
+      "description": "Alapból mind az 50 állam részt vesz. Koppints az Északkelet, a Középnyugat, a Dél vagy a Nyugat gombra a szűkítéshez, add meg, hány államot szeretnél, és ha kell, vedd hozzá Washington, D.C.-t is."
+    },
+    {
+      "title": "Sorsolj egy államot",
+      "description": "Kattints a „Sorsolás” gombra: a kiemelés végigugrál a térképen, majd megáll a kisorsolt államon. Egy állam adatlapként, több állam listaként jelenik meg."
+    },
+    {
+      "title": "Fedezd fel, játssz vagy mentsd el",
+      "description": "Koppints a térkép bármelyik mezőjére az adott állam adataiért, válts a „Találd ki a fővárost” módra egy gyors kvízhez, vagy másold ki az eredményt, és exportáld TXT vagy CSV formátumban."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Földrajzóra és kvíz",
+      "description": "Sorsolj egy államot, és kérdezd meg az osztálytól a fővárosát, a helyét vagy a régióját. A „Találd ki az államot” módban megfordul a kérdés: a fővárosból kell kitalálni az államot."
+    },
+    {
+      "title": "Utazás és autós túra",
+      "description": "Bízd a véletlenre a következő amerikai utad célját. Egyetlen régióval reális marad az útvonal, mind az 50 állammal pedig bárhol kiköthetsz."
+    },
+    {
+      "title": "Kiselőadások és projektek",
+      "description": "Adj minden diáknak más államot kutatási témának. Sorsolj annyi államot, ahány diák van, így senki sem kapja ugyanazt."
+    },
+    {
+      "title": "Játékok, kihívások és történetek",
+      "description": "Használd a kisorsolt államot kvízesthez, tematikus vacsorához, egy történet helyszíneként vagy olyan körhöz, amelyben mindenki mond egy várost az államból."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mely államok szerepelnek a sorsolásban?",
+      "answer": "Az Egyesült Államok mind az 50 állama. Washington, D.C. szövetségi kerület, nem állam, ezért alapból kimarad, de egy jelölőnégyzettel hozzáadhatod. Az olyan területek, mint Puerto Rico és Guam, nem szerepelnek."
+    },
+    {
+      "question": "Hogyan oszlanak az államok régiókra?",
+      "answer": "Az amerikai népszámlálási hivatal (Census Bureau) négy régióját követjük: Északkelet (9 állam), Középnyugat (12), Dél (16) és Nyugat (13). Ezért tartozik Delaware és Maryland a Délhez, akárcsak Washington, D.C."
+    },
+    {
+      "question": "Kijöhet kétszer ugyanaz az állam?",
+      "answer": "Egy sorsoláson belül soha. Ha több sorsolás között sem szeretnél ismétlődést, kapcsold be az „A kisorsolt államok ne ismétlődjenek” beállítást. Ezek áthúzva látszanak a térképen, amíg a „Mind vissza” gombra nem kattintasz."
+    },
+    {
+      "question": "Hogyan működik a fővároskvíz?",
+      "answer": "A „Találd ki a fővárost” módban csak az állam neve látszik, a „Találd ki az államot” módban csak a főváros. Mondd ki a választ, majd kattints a „Válasz mutatása” gombra, hogy ellenőrizd, és elolvasd a többi adatot."
+    },
+    {
+      "question": "Mit jelent az évszám és a legnagyobb város?",
+      "answer": "Az évszám azt mutatja, mikor csatlakozott az állam az Unióhoz. A 13 alapító államnál ez az alkotmány ratifikálásának éve. A legnagyobb város az, amelynek a 2020-as népszámláláskor a legtöbb lakosa volt a városhatáron belül."
+    },
+    {
+      "question": "Valóban véletlen a sorsolás? Elküldtök bármilyen adatot?",
+      "answer": "Minden részt vevő államnak egyforma az esélye, erről a böngésződ biztonságos véletlenszám-generátora gondoskodik. Minden a böngészőben történik, semmilyen adat nem kerül elküldésre, az előzmények pedig eltűnnek, amikor elhagyod az oldalt."
+    }
+  ],
+  "ui": {
+    "regionsLabel": "Régiók",
+    "allRegions": "Minden régió",
+    "regions": {
+      "northeast": "Északkelet",
+      "midwest": "Középnyugat",
+      "south": "Dél",
+      "west": "Nyugat"
+    },
+    "countLabel": "Államok száma",
+    "generateButton": "Sorsolás",
+    "regenerateButton": "Új sorsolás",
+    "clearButton": "Törlés",
+    "excludeLabel": "A kisorsolt államok ne ismétlődjenek",
+    "includeDcLabel": "Washington, D.C. is szerepeljen",
+    "includeDcHint": "A Dél régióhoz tartozik. A kvízben nem szerepel, mert nincs állami fővárosa.",
+    "poolCount": "Sorsolható: {count}",
+    "resetDrawnButton": "Mind vissza",
+    "modeLabel": "Mód",
+    "modeFacts": "Adatok mutatása",
+    "modeCapital": "Találd ki a fővárost",
+    "modeState": "Találd ki az államot",
+    "resultsTitle": "A kisorsolt állam",
+    "empty": "Kattints a „Sorsolás” gombra egy véletlen amerikai államért.",
+    "questionCapital": "Mi a fővárosa?",
+    "questionState": "Melyik állam fővárosa?",
+    "revealButton": "Válasz mutatása",
+    "hideButton": "Válasz elrejtése",
+    "revealAllButton": "Minden válasz mutatása",
+    "mapTitle": "Az USA államainak térképe",
+    "mapHint": "Koppints egy mezőre az állam adataiért. Billentyűzettel a Tab visz a térképre, utána a nyilakkal és az Enterrel választhatsz.",
+    "tilePicked": "{name} ({code}), kisorsolva",
+    "tileDrawn": "{name} ({code}), korábban kisorsolva",
+    "stateLabel": "Állam",
+    "codeLabel": "Rövidítés",
+    "capitalLabel": "Főváros",
+    "largestCityLabel": "Legnagyobb város",
+    "regionLabel": "Régió",
+    "joinedLabel": "Csatlakozás az Unióhoz",
+    "joinedValue": "{year} ({order}. állam)",
+    "nicknameLabel": "Becenév",
+    "csvYear": "Csatlakozás éve",
+    "csvOrder": "Sorrend",
+    "dcNote": "Szövetségi kerület és az USA fővárosa, nem állam.",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "Exportálás TXT-be",
+    "exportCsv": "Exportálás CSV-be",
+    "historyTitle": "Legutóbbi sorsolások",
+    "historyEmpty": "Itt jelenik meg az utolsó {max} sorsolásod.",
+    "clearHistory": "Előzmények törlése",
+    "tableTitle": "Az USA {total} állama és fővárosaik listája",
+    "tableIntro": "A generátor összes állama a postai rövidítéssel, a fővárossal, a népszámlálási hivatal szerinti régióval és az Unióhoz való csatlakozás évével. Washington, D.C. a lista végén áll.",
+    "tableNote": "A 13 alapító államnál az évszám az Egyesült Államok alkotmányának ratifikálását jelöli.",
+    "errorNoRegion": "Válassz ki legalább egy régiót.",
+    "errorNoneLeft": "A kiválasztott régiók összes államát kisorsoltad már. Az újrakezdéshez kattints a „Mind vissza” gombra.",
+    "errorTooMany": "Még sorsolható államok száma: {available}. Válassz kisebb számot, adj hozzá régiókat, vagy tedd vissza a kisorsolt államokat.",
+    "states": {
+      "AL": {
+        "name": "Alabama",
+        "capital": "Montgomery",
+        "largestCity": "Huntsville",
+        "nickname": "Az aranyküllő állama"
+      },
+      "AK": {
+        "name": "Alaska",
+        "capital": "Juneau",
+        "largestCity": "Anchorage",
+        "nickname": "Az utolsó határvidék"
+      },
+      "AZ": {
+        "name": "Arizona",
+        "capital": "Phoenix",
+        "largestCity": "Phoenix",
+        "nickname": "A Grand Canyon állama"
+      },
+      "AR": {
+        "name": "Arkansas",
+        "capital": "Little Rock",
+        "largestCity": "Little Rock",
+        "nickname": "A természet állama"
+      },
+      "CA": {
+        "name": "Kalifornia",
+        "capital": "Sacramento",
+        "largestCity": "Los Angeles",
+        "nickname": "Az arany állam"
+      },
+      "CO": {
+        "name": "Colorado",
+        "capital": "Denver",
+        "largestCity": "Denver",
+        "nickname": "A centenárium állama"
+      },
+      "CT": {
+        "name": "Connecticut",
+        "capital": "Hartford",
+        "largestCity": "Bridgeport",
+        "nickname": "Az alkotmány állama"
+      },
+      "DE": {
+        "name": "Delaware",
+        "capital": "Dover",
+        "largestCity": "Wilmington",
+        "nickname": "Az első állam"
+      },
+      "FL": {
+        "name": "Florida",
+        "capital": "Tallahassee",
+        "largestCity": "Jacksonville",
+        "nickname": "A napfény állama"
+      },
+      "GA": {
+        "name": "Georgia",
+        "capital": "Atlanta",
+        "largestCity": "Atlanta",
+        "nickname": "Az őszibarack állama"
+      },
+      "HI": {
+        "name": "Hawaii",
+        "capital": "Honolulu",
+        "largestCity": "Honolulu",
+        "nickname": "Az aloha állama"
+      },
+      "ID": {
+        "name": "Idaho",
+        "capital": "Boise",
+        "largestCity": "Boise",
+        "nickname": "A drágakövek állama"
+      },
+      "IL": {
+        "name": "Illinois",
+        "capital": "Springfield",
+        "largestCity": "Chicago",
+        "nickname": "A préri állama"
+      },
+      "IN": {
+        "name": "Indiana",
+        "capital": "Indianapolis",
+        "largestCity": "Indianapolis",
+        "nickname": "Hoosier State"
+      },
+      "IA": {
+        "name": "Iowa",
+        "capital": "Des Moines",
+        "largestCity": "Des Moines",
+        "nickname": "Hawkeye State"
+      },
+      "KS": {
+        "name": "Kansas",
+        "capital": "Topeka",
+        "largestCity": "Wichita",
+        "nickname": "A napraforgó állama"
+      },
+      "KY": {
+        "name": "Kentucky",
+        "capital": "Frankfort",
+        "largestCity": "Louisville",
+        "nickname": "A kékfű állama"
+      },
+      "LA": {
+        "name": "Louisiana",
+        "capital": "Baton Rouge",
+        "largestCity": "New Orleans",
+        "nickname": "A pelikán állama"
+      },
+      "ME": {
+        "name": "Maine",
+        "capital": "Augusta",
+        "largestCity": "Portland",
+        "nickname": "A fenyő állama"
+      },
+      "MD": {
+        "name": "Maryland",
+        "capital": "Annapolis",
+        "largestCity": "Baltimore",
+        "nickname": "Old Line State"
+      },
+      "MA": {
+        "name": "Massachusetts",
+        "capital": "Boston",
+        "largestCity": "Boston",
+        "nickname": "Az öböl állama"
+      },
+      "MI": {
+        "name": "Michigan",
+        "capital": "Lansing",
+        "largestCity": "Detroit",
+        "nickname": "A Nagy-tavak állama"
+      },
+      "MN": {
+        "name": "Minnesota",
+        "capital": "Saint Paul",
+        "largestCity": "Minneapolis",
+        "nickname": "Az északi csillag állama"
+      },
+      "MS": {
+        "name": "Mississippi",
+        "capital": "Jackson",
+        "largestCity": "Jackson",
+        "nickname": "A magnólia állama"
+      },
+      "MO": {
+        "name": "Missouri",
+        "capital": "Jefferson City",
+        "largestCity": "Kansas City",
+        "nickname": "Show Me State"
+      },
+      "MT": {
+        "name": "Montana",
+        "capital": "Helena",
+        "largestCity": "Billings",
+        "nickname": "A kincsek állama"
+      },
+      "NE": {
+        "name": "Nebraska",
+        "capital": "Lincoln",
+        "largestCity": "Omaha",
+        "nickname": "Cornhusker State"
+      },
+      "NV": {
+        "name": "Nevada",
+        "capital": "Carson City",
+        "largestCity": "Las Vegas",
+        "nickname": "Az ezüst állam"
+      },
+      "NH": {
+        "name": "New Hampshire",
+        "capital": "Concord",
+        "largestCity": "Manchester",
+        "nickname": "A gránit állam"
+      },
+      "NJ": {
+        "name": "New Jersey",
+        "capital": "Trenton",
+        "largestCity": "Newark",
+        "nickname": "A kertek állama"
+      },
+      "NM": {
+        "name": "Új-Mexikó",
+        "capital": "Santa Fe",
+        "largestCity": "Albuquerque",
+        "nickname": "Az elvarázsolt föld"
+      },
+      "NY": {
+        "name": "New York",
+        "capital": "Albany",
+        "largestCity": "New York",
+        "nickname": "A birodalmi állam"
+      },
+      "NC": {
+        "name": "Észak-Karolina",
+        "capital": "Raleigh",
+        "largestCity": "Charlotte",
+        "nickname": "Tar Heel State"
+      },
+      "ND": {
+        "name": "Észak-Dakota",
+        "capital": "Bismarck",
+        "largestCity": "Fargo",
+        "nickname": "A békekert állama"
+      },
+      "OH": {
+        "name": "Ohio",
+        "capital": "Columbus",
+        "largestCity": "Columbus",
+        "nickname": "Buckeye State"
+      },
+      "OK": {
+        "name": "Oklahoma",
+        "capital": "Oklahoma City",
+        "largestCity": "Oklahoma City",
+        "nickname": "Sooner State"
+      },
+      "OR": {
+        "name": "Oregon",
+        "capital": "Salem",
+        "largestCity": "Portland",
+        "nickname": "A hód állama"
+      },
+      "PA": {
+        "name": "Pennsylvania",
+        "capital": "Harrisburg",
+        "largestCity": "Philadelphia",
+        "nickname": "A zárókő állama"
+      },
+      "RI": {
+        "name": "Rhode Island",
+        "capital": "Providence",
+        "largestCity": "Providence",
+        "nickname": "Az óceán állama"
+      },
+      "SC": {
+        "name": "Dél-Karolina",
+        "capital": "Columbia",
+        "largestCity": "Charleston",
+        "nickname": "A palmettopálma állama"
+      },
+      "SD": {
+        "name": "Dél-Dakota",
+        "capital": "Pierre",
+        "largestCity": "Sioux Falls",
+        "nickname": "A Rushmore-hegy állama"
+      },
+      "TN": {
+        "name": "Tennessee",
+        "capital": "Nashville",
+        "largestCity": "Nashville",
+        "nickname": "Az önkéntesek állama"
+      },
+      "TX": {
+        "name": "Texas",
+        "capital": "Austin",
+        "largestCity": "Houston",
+        "nickname": "A magányos csillag állama"
+      },
+      "UT": {
+        "name": "Utah",
+        "capital": "Salt Lake City",
+        "largestCity": "Salt Lake City",
+        "nickname": "A méhkas állama"
+      },
+      "VT": {
+        "name": "Vermont",
+        "capital": "Montpelier",
+        "largestCity": "Burlington",
+        "nickname": "A zöld hegyek állama"
+      },
+      "VA": {
+        "name": "Virginia",
+        "capital": "Richmond",
+        "largestCity": "Virginia Beach",
+        "nickname": "Old Dominion"
+      },
+      "WA": {
+        "name": "Washington",
+        "capital": "Olympia",
+        "largestCity": "Seattle",
+        "nickname": "Az örökzöld állam"
+      },
+      "WV": {
+        "name": "Nyugat-Virginia",
+        "capital": "Charleston",
+        "largestCity": "Charleston",
+        "nickname": "A hegyek állama"
+      },
+      "WI": {
+        "name": "Wisconsin",
+        "capital": "Madison",
+        "largestCity": "Milwaukee",
+        "nickname": "A borz állama"
+      },
+      "WY": {
+        "name": "Wyoming",
+        "capital": "Cheyenne",
+        "largestCity": "Cheyenne",
+        "nickname": "Az egyenlőség állama"
+      },
+      "DC": {
+        "name": "Washington, D.C.",
+        "nickname": "The District"
+      }
+    }
+  }
+}
