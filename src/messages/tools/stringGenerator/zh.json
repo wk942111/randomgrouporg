@@ -1,0 +1,138 @@
+{
+  "name": "随机字符串生成器",
+  "summary": "在线生成随机字符串和随机码：字母数字、十六进制、Base64url、优惠码、UUID v4，一次最多 500 个。",
+  "meta": {
+    "title": "随机字符串生成器 - 在线生成随机码、十六进制、UUID",
+    "description": "免费在线随机字符串生成器，可自定义长度和字符集，批量生成字母数字随机码、十六进制字符串、优惠码和 UUID v4，支持复制以及导出 TXT、CSV、JSON。"
+  },
+  "title": "随机字符串生成器",
+  "subtitle": "按你需要的长度和字符生成随机字符串、随机码和 token。可以直接用预设，也可以自己设规则，并能看到一共有多少种可能。",
+  "howTo": [
+    {
+      "title": "选择预设或设定长度",
+      "description": "可以从“字母数字”“十六进制”“优惠码”等预设开始，也可以自己设定长度（最多 256 位）和数量（最多 500 个）。"
+    },
+    {
+      "title": "选择字符",
+      "description": "勾选大写字母、小写字母、数字或符号，也可以加入自定义字符、排除易混字符。前缀、分组和不重复规则在“更多设置”里。"
+    },
+    {
+      "title": "复制或导出",
+      "description": "修改设置后结果会自动更新，点击“生成”可以换一批。可以复制单个或全部，也可以导出 TXT、CSV、JSON。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "优惠码、兑换码和邀请码",
+      "description": "生成 K7PM-3XRA-9TQW 这样不含易混字符的代码，可加上 SPRING- 之类的前缀，再导出 CSV 用于店铺或活动。"
+    },
+    {
+      "title": "开发测试数据",
+      "description": "用固定长度的字母数字、十六进制或 Base64url 随机值填充数据库、表单和接口请求，并可导出为 JSON。"
+    },
+    {
+      "title": "编号和文件名",
+      "description": "不想用容易看出规律的流水号时，可以为记录、文件夹、上传文件和标签生成 UUID v4 或较短的随机编号。"
+    },
+    {
+      "title": "游戏和课堂",
+      "description": "用指定的字符生成房间码、抽奖券号、待破译的密文或打字练习内容。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "生成的字符串有多随机？",
+      "answer": "每个字符都由浏览器的加密级安全随机数（Web Crypto）选出，并消除了取模偏差。全部过程在你的设备上完成，字符串不会上传，也不会保存，刷新页面后就没有了。"
+    },
+    {
+      "question": "信息熵（bit）是什么意思？",
+      "answer": "它表示字符串有多难猜中。用大小写字母和数字组成的 16 位字符串有 62¹⁶ 种可能，约 4.77 × 10²⁸ 种，相当于约 95.3 bit。每增加 1 bit，可能数就翻一倍。工具计算时会把你选的规则也算进去。"
+    },
+    {
+      "question": "怎么批量生成优惠码或兑换码？",
+      "answer": "选择预设“优惠码”，就会用大写字母和数字生成 XXXX-XXXX-XXXX 格式的代码，并去掉 0、O、1、I。在“更多设置”里可以加前缀或修改分组。"
+    },
+    {
+      "question": "会出现重复的字符串吗？",
+      "answer": "勾选“结果不重复”时，同一批结果里不会重复。不同批次之间不会互相比对，如果分几次生成，请在表格或数据库里再查一遍重复。"
+    },
+    {
+      "question": "UUID 一定不会重复吗？",
+      "answer": "不能绝对保证。UUID v4 有 122 个随机位，重复的可能性极小，但不是零。如果重复会造成损失，请在数据库里再加上唯一约束。"
+    },
+    {
+      "question": "可以当密码或 API 密钥用吗？",
+      "answer": "重要账号建议使用密码管理器，它既能生成密码，也能安全保存。正式环境的密钥和 token 应该在你自己的服务器上用安全库生成。这个工具更适合生成代码、编号和测试数据。"
+    }
+  ],
+  "ui": {
+    "presetsLabel": "预设",
+    "presets": {
+      "alphanumeric": "字母数字",
+      "hex": "十六进制",
+      "base64url": "Base64url",
+      "coupon": "优惠码",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "长度（1–{max}）",
+    "countLabel": "数量（1–{max}）",
+    "generateButton": "生成",
+    "charsetLabel": "字符类型",
+    "types": {
+      "upper": "大写字母",
+      "lower": "小写字母",
+      "digits": "数字",
+      "symbols": "符号"
+    },
+    "customLabel": "自定义字符",
+    "customHint": "会加入上面选中的类型，空格和重复的字符会被忽略。",
+    "excludeAmbiguous": "排除易混字符",
+    "moreOptions": "更多设置",
+    "uniqueStrings": "结果不重复",
+    "atLeastOne": "每种选中的类型至少出现一个",
+    "uniqueChars": "同一串内字符不重复",
+    "prefixLabel": "前缀",
+    "suffixLabel": "后缀",
+    "groupLabel": "每组字符数",
+    "groupHint": "0 表示不分组",
+    "separatorLabel": "分隔符",
+    "extraLengthHint": "前缀、后缀和分隔符不计入长度。",
+    "resultsTitle": "随机字符串",
+    "empty": "点击“生成”生成随机字符串。",
+    "copyOne": "复制",
+    "copyItemLabel": "复制第 {number} 个字符串",
+    "copyAll": "复制全部",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "exportJson": "导出 JSON",
+    "csvIndex": "序号",
+    "csvString": "字符串",
+    "statEntropy": "每串信息熵",
+    "statCombinations": "可能的组合数",
+    "statCharset": "字符集大小",
+    "bits": "{bits} bit",
+    "statsNote": "按当前的字符、长度和规则计算。前缀、后缀和分隔符不增加随机性。",
+    "uuidNote": "UUID v4 由 32 个十六进制字符组成，格式为 8-4-4-4-12。128 位中有 122 位是随机的，其余 6 位用来标记版本和变体。",
+    "errorNoChars": "请至少选择一种字符类型，或填写自定义字符。",
+    "errorTooShort": "选择“{option}”时，长度至少为 {min}。",
+    "errorTooLong": "选择“{option}”时，当前字符集最多只能生成 {size} 位。请缩短长度（现在是 {length}）或增加字符。",
+    "errorNotEnough": "按当前设置，不同的字符串只有 {size} 个。请减少数量、增加长度，或取消勾选“{option}”。",
+    "reference": {
+      "title": "不同字符集和长度的组合数",
+      "intro": "可能的字符串数量等于字符集大小的“长度”次方。每格第二行是信息熵，也就是这个数量以 2 为底的对数。",
+      "colCharset": "字符集",
+      "colLength": "{length} 位",
+      "rows": {
+        "digits": "纯数字",
+        "hex": "十六进制",
+        "lower": "小写字母",
+        "coupon": "大写字母和数字（不含易混字符）",
+        "alphanumeric": "大小写字母和数字",
+        "base64url": "Base64url",
+        "all": "字母、数字和符号"
+      },
+      "note": "表中假设每个字符都独立抽取。“每种选中的类型至少出现一个”等规则会减少组合数，上方工具显示的数值已经把这些规则算在内。"
+    }
+  }
+}

@@ -1,0 +1,933 @@
+{
+  "name": "Generador de famosos",
+  "summary": "Elige un famoso al azar entre 200 celebridades y personajes históricos o juega a «¿Quién soy?» con pistas y tiempo.",
+  "meta": {
+    "title": "Generador de Famosos al Azar: 200 Nombres y ¿Quién Soy?",
+    "description": "Saca un famoso al azar entre 200 nombres de la música, el cine, el deporte, la ciencia, la historia y el arte. Filtra por campo o época y juega a ¿Quién soy?"
+  },
+  "title": "Generador de famosos al azar",
+  "subtitle": "Dale la vuelta a una carta y descubre a una persona famosa al azar, de Mozart a Taylor Swift. Filtra por campo y época o cambia a «¿Quién soy?» para adivinar con pistas y contra el reloj.",
+  "howTo": [
+    {
+      "title": "Elige cómo jugar",
+      "description": "Selecciona «Famosos al azar» para sacar 1, 3, 5 o 10 personas, o «¿Quién soy?» para un juego de adivinanzas contra el reloj."
+    },
+    {
+      "title": "Reduce la lista si quieres",
+      "description": "Deja a las 200 personas o elige campos como música, deporte o ciencia. También puedes quedarte solo con figuras modernas o históricas."
+    },
+    {
+      "title": "Saca una carta o empieza la ronda",
+      "description": "Pulsa «Sacar un famoso» y la carta se gira para mostrar el nombre, el país o región y por qué se conoce a esa persona. En el juego, pulsa «Empezar ronda» y cuenta los aciertos."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Nombres de famosos para mímica",
+      "description": "Saca a una persona famosa para imitarla o describirla. La breve presentación ayuda cuando alguien no reconoce el nombre."
+    },
+    {
+      "title": "¿Quién soy? y juegos de la frente",
+      "description": "Enseña el nombre al equipo mientras una persona hace preguntas de sí o no, o deja que quien adivina resuelva solo tres pistas."
+    },
+    {
+      "title": "Trabajos y exposiciones en clase",
+      "description": "Asigna al azar a cada estudiante alguien de la ciencia, la literatura, el deporte o la exploración para investigar y después compartir lo aprendido."
+    },
+    {
+      "title": "Ideas para escribir y dibujar",
+      "description": "Saca a tres personas e imagina su conversación durante una cena, o usa un nombre como tema de un dibujo o un quiz."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo se eligió a las personas de la lista?",
+      "answer": "Hicimos la lista a mano. Incluye a 200 personas de muchas partes del mundo, con cifras parecidas de mujeres y hombres y de figuras modernas e históricas. Todas son muy conocidas por su trabajo público o su lugar en la historia. Dejamos fuera a políticos actuales y recientes, fundadores de religiones, dictadores y personas conocidas sobre todo por escándalos. No es una clasificación."
+    },
+    {
+      "question": "¿La herramienta tiene relación con los famosos o cuenta con su apoyo?",
+      "answer": "No. No tenemos relación con ninguna persona de la lista, y ninguna respalda, recomienda ni patrocina esta página. Los nombres solo sirven para identificar a las personas en el juego, junto con un dato neutral sobre su trabajo. No usamos fotos."
+    },
+    {
+      "question": "¿Cómo se juega a «¿Quién soy?» con este generador?",
+      "answer": "Elige «¿Quién soy?» y después uno de los dos estilos. En «Adivinar con pistas», quien adivina ve el campo, luego el país o región y por último por qué se conoce a la persona. En «El equipo ve el nombre», el equipo mira la pantalla y quien adivina hace preguntas. Pulsa «Acertado» para sumar un punto o «Pasar» para seguir. Las rondas duran 30, 60 o 90 segundos."
+    },
+    {
+      "question": "¿Puede salir dos veces la misma persona?",
+      "answer": "No hasta que hayas visto a todas las que cumplen tus filtros. Entonces la lista vuelve a empezar. La página también indica cuántas personas no han salido todavía. Si recargas la página, la cuenta se reinicia."
+    },
+    {
+      "question": "¿Sirve como generador de personas al azar?",
+      "answer": "Sí, si buscas personas reales y conocidas. Cada resultado es alguien famoso de la música, el cine y la televisión, el deporte, la ciencia, la historia o el arte. Si necesitas una persona inventada, te convienen más los generadores de nombres y de personajes de este sitio."
+    },
+    {
+      "question": "¿Qué significan «Moderna» e «Histórica»?",
+      "answer": "«Moderna» reúne a personas conocidas sobre todo por lo que hicieron desde 1950, e «Histórica», por lo que hicieron antes de 1950. Algunas carreras abarcan ambos periodos, así que la división es aproximada."
+    }
+  ],
+  "ui": {
+    "modeLabel": "¿Qué quieres hacer?",
+    "modeDraw": "Famosos al azar",
+    "modeGame": "¿Quién soy?",
+    "countLabel": "Cuántas personas",
+    "drawButton": "Sacar un famoso",
+    "drawManyButton": "Sacar varios famosos",
+    "resultsTitle": "Tu famoso al azar",
+    "empty": "¿Quién será? Pulsa el botón para girar la carta.",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "categoryLabel": "Campo",
+    "all": "Todo",
+    "noCategory": "Elige al menos un campo.",
+    "eraLabel": "Época",
+    "eraModern": "Moderna",
+    "eraHistorical": "Histórica",
+    "eraHint": "Moderna: conocida sobre todo por lo hecho desde 1950. Histórica: principalmente antes de 1950.",
+    "remaining": "Aún no han salido: {count} de {total}",
+    "tooFew": "Personas que cumplen tus filtros: {count}. Se muestran todas.",
+    "restarted": "Ya has visto a todas las personas que cumplen tus filtros, así que la lista ha vuelto a empezar.",
+    "styleLabel": "Cómo jugar",
+    "styleClues": "Adivinar con pistas",
+    "styleName": "El equipo ve el nombre",
+    "styleCluesHint": "Quien adivina mira la pantalla. El nombre queda oculto y aparecen hasta tres pistas, una por una.",
+    "styleNameHint": "Gira la pantalla hacia el equipo. Solo quien adivina no mira y hace preguntas de sí o no.",
+    "secondsLabel": "Duración de la ronda",
+    "seconds": "{count} s",
+    "startButton": "Empezar ronda",
+    "endRoundButton": "Terminar ronda",
+    "gameTitle": "¿Quién soy?",
+    "clueCategory": "Campo:",
+    "clueRegion": "País o región:",
+    "clueKnown": "Por qué se le conoce:",
+    "clueHidden": "Pista {number}",
+    "nextClueButton": "Siguiente pista",
+    "showNameButton": "Mostrar el nombre",
+    "guessedButton": "Acertado",
+    "skipButton": "Pasar",
+    "timeLabel": "Tiempo restante",
+    "guessedCount": "Acertados: {count}",
+    "skippedCount": "Pasados: {count}",
+    "emptyList": "Ninguno",
+    "lastPerson": "Sin adivinar al final: {name}",
+    "timesUp": "¡Se acabó el tiempo!",
+    "roundOver": "Fin de la ronda",
+    "roundsTitle": "Puntos por ronda",
+    "roundScore": "Ronda {number}: {count}",
+    "clearRounds": "Borrar puntos",
+    "soundOn": "Sonido: sí",
+    "soundOff": "Sonido: no",
+    "listTitle": "Lista completa: {total} personas famosas",
+    "listIntro": "Esta es la lista completa por campo, con una nota breve sobre por qué se conoce a cada persona. Úsala para preparar tarjetas con nombres, quizzes o trabajos de clase. Las personas de la lista no tienen relación con este sitio.",
+    "categories": {
+      "music": "Música",
+      "screen": "Cine y TV",
+      "sports": "Deporte",
+      "science": "Ciencia e inventos",
+      "history": "Historia y exploración",
+      "arts": "Arte y literatura"
+    },
+    "people": {
+      "bach": {
+        "name": "Johann Sebastian Bach",
+        "known": "Compositor barroco de los Conciertos de Brandeburgo y las Variaciones Goldberg"
+      },
+      "mozart": {
+        "name": "Wolfgang Amadeus Mozart",
+        "known": "Compositor clásico de La flauta mágica y la Pequeña serenata nocturna"
+      },
+      "beethoven": {
+        "name": "Ludwig van Beethoven",
+        "known": "Compositor de la sonata Claro de luna y de la sinfonía con la «Oda a la Alegría»"
+      },
+      "chopin": {
+        "name": "Frédéric Chopin",
+        "known": "Compositor y pianista romántico conocido por sus nocturnos, valses y polonesas"
+      },
+      "tchaikovsky": {
+        "name": "Piotr Ilich Chaikovski",
+        "known": "Compositor de los ballets El lago de los cisnes y El cascanueces"
+      },
+      "vivaldi": {
+        "name": "Antonio Vivaldi",
+        "known": "Compositor y violinista barroco, autor de Las cuatro estaciones"
+      },
+      "claraSchumann": {
+        "name": "Clara Schumann",
+        "known": "Compositora y una de las grandes pianistas de concierto del siglo XIX"
+      },
+      "liszt": {
+        "name": "Franz Liszt",
+        "known": "Pianista virtuoso y compositor de las Rapsodias húngaras"
+      },
+      "louisArmstrong": {
+        "name": "Louis Armstrong",
+        "known": "Trompetista y cantante que ayudó a dar forma al primer jazz"
+      },
+      "edithPiaf": {
+        "name": "Édith Piaf",
+        "known": "Cantante conocida por «La Vie en rose»"
+      },
+      "ummKulthum": {
+        "name": "Umm Kulthum",
+        "known": "Cantante cuyos conciertos por radio se seguían en todo el mundo árabe"
+      },
+      "ellaFitzgerald": {
+        "name": "Ella Fitzgerald",
+        "known": "Cantante de jazz conocida por el scat y sus álbumes «Song Book»"
+      },
+      "arethaFranklin": {
+        "name": "Aretha Franklin",
+        "known": "Cantante de soul conocida por «Respect» y «Think»"
+      },
+      "freddieMercury": {
+        "name": "Freddie Mercury",
+        "known": "Vocalista de Queen y autor de «Bohemian Rhapsody»"
+      },
+      "paulMcCartney": {
+        "name": "Paul McCartney",
+        "known": "Cantante, bajista y compositor de los Beatles y de Wings"
+      },
+      "bobMarley": {
+        "name": "Bob Marley",
+        "known": "Cantautor de reggae conocido por «One Love» y «Three Little Birds»"
+      },
+      "stevieWonder": {
+        "name": "Stevie Wonder",
+        "known": "Cantante de soul y multiinstrumentista conocido por «Superstition»"
+      },
+      "eltonJohn": {
+        "name": "Elton John",
+        "known": "Cantante y pianista conocido por «Your Song» y «Rocket Man»"
+      },
+      "dollyParton": {
+        "name": "Dolly Parton",
+        "known": "Cantautora de country conocida por «Jolene» y «9 to 5»"
+      },
+      "celineDion": {
+        "name": "Céline Dion",
+        "known": "Cantante conocida por «My Heart Will Go On», de la película Titanic"
+      },
+      "beyonce": {
+        "name": "Beyoncé",
+        "known": "Cantante conocida por Destiny’s Child, «Halo» y «Single Ladies»"
+      },
+      "taylorSwift": {
+        "name": "Taylor Swift",
+        "known": "Cantautora conocida por los álbumes Fearless, 1989 y Folklore"
+      },
+      "adele": {
+        "name": "Adele",
+        "known": "Cantante conocida por «Rolling in the Deep» y «Hello»"
+      },
+      "edSheeran": {
+        "name": "Ed Sheeran",
+        "known": "Cantautor conocido por «Shape of You» y «Perfect»"
+      },
+      "ladyGaga": {
+        "name": "Lady Gaga",
+        "known": "Cantante conocida por «Poker Face» y la película Ha nacido una estrella"
+      },
+      "rihanna": {
+        "name": "Rihanna",
+        "known": "Cantante conocida por «Umbrella» y «Diamonds»"
+      },
+      "mariaCallas": {
+        "name": "Maria Callas",
+        "known": "Soprano de ópera aclamada en papeles como Norma y Tosca"
+      },
+      "andreaBocelli": {
+        "name": "Andrea Bocelli",
+        "known": "Tenor conocido por «Con te partirò» («Time to Say Goodbye»)"
+      },
+      "yoYoMa": {
+        "name": "Yo-Yo Ma",
+        "known": "Violonchelista conocido por sus grabaciones de Bach y el Silkroad Ensemble"
+      },
+      "bjork": {
+        "name": "Björk",
+        "known": "Cantante y compositora de pop experimental, conocida por el álbum Homogenic"
+      },
+      "miriamMakeba": {
+        "name": "Miriam Makeba",
+        "known": "Cantante de «Pata Pata» que llevó la música africana al público mundial"
+      },
+      "celiaCruz": {
+        "name": "Celia Cruz",
+        "known": "Cantante de salsa conocida por «La vida es un carnaval»"
+      },
+      "teresaTeng": {
+        "name": "Teresa Teng",
+        "known": "Cantante de pop en mandarín conocida por «The Moon Represents My Heart»"
+      },
+      "jayChou": {
+        "name": "Jay Chou",
+        "known": "Cantautor de pop en mandarín conocido por «Blue and White Porcelain»"
+      },
+      "lisa": {
+        "name": "Lisa (Lalisa Manobal)",
+        "known": "Rapera, cantante y bailarina conocida por el grupo de K-pop BLACKPINK"
+      },
+      "arRahman": {
+        "name": "A. R. Rahman",
+        "known": "Compositor de cine conocido por Slumdog Millionaire y la canción «Jai Ho»"
+      },
+      "busterKeaton": {
+        "name": "Buster Keaton",
+        "known": "Cómico y director del cine mudo conocido por El maquinista de La General"
+      },
+      "fredAstaire": {
+        "name": "Fred Astaire",
+        "known": "Bailarín y estrella de musicales como Sombrero de copa"
+      },
+      "waltDisney": {
+        "name": "Walt Disney",
+        "known": "Productor que cocreó a Mickey Mouse e hizo Blancanieves y los siete enanitos"
+      },
+      "orsonWelles": {
+        "name": "Orson Welles",
+        "known": "Director y protagonista de Ciudadano Kane"
+      },
+      "gretaGarbo": {
+        "name": "Greta Garbo",
+        "known": "Estrella de Gran Hotel, Margarita Gautier y Ninotchka"
+      },
+      "marleneDietrich": {
+        "name": "Marlene Dietrich",
+        "known": "Actriz y cantante conocida por El ángel azul"
+      },
+      "ingridBergman": {
+        "name": "Ingrid Bergman",
+        "known": "Actriz conocida por Casablanca y Luz que agoniza"
+      },
+      "hedyLamarr": {
+        "name": "Hedy Lamarr",
+        "known": "Estrella de cine que coinventó un sistema de radio por salto de frecuencia"
+      },
+      "judyGarland": {
+        "name": "Judy Garland",
+        "known": "Cantante y actriz que interpretó a Dorothy en El mago de Oz"
+      },
+      "annaMayWong": {
+        "name": "Anna May Wong",
+        "known": "Estrella del primer Hollywood conocida por El expreso de Shanghái"
+      },
+      "audreyHepburn": {
+        "name": "Audrey Hepburn",
+        "known": "Actriz conocida por Vacaciones en Roma y Desayuno con diamantes"
+      },
+      "akiraKurosawa": {
+        "name": "Akira Kurosawa",
+        "known": "Director de Rashomon y Los siete samuráis"
+      },
+      "bruceLee": {
+        "name": "Bruce Lee",
+        "known": "Artista marcial y protagonista de Operación Dragón"
+      },
+      "michelleYeoh": {
+        "name": "Michelle Yeoh",
+        "known": "Actriz conocida por Tigre y dragón y Todo a la vez en todas partes"
+      },
+      "tonyLeung": {
+        "name": "Tony Leung Chiu-wai",
+        "known": "Actor conocido por Deseando amar e Infernal Affairs"
+      },
+      "hayaoMiyazaki": {
+        "name": "Hayao Miyazaki",
+        "known": "Director de las películas de animación Mi vecino Totoro y El viaje de Chihiro"
+      },
+      "stevenSpielberg": {
+        "name": "Steven Spielberg",
+        "known": "Director de Tiburón, E.T. y Parque Jurásico"
+      },
+      "tomHanks": {
+        "name": "Tom Hanks",
+        "known": "Actor conocido por Forrest Gump y por la voz original de Woody en Toy Story"
+      },
+      "merylStreep": {
+        "name": "Meryl Streep",
+        "known": "Actriz conocida por La decisión de Sophie y El diablo viste de Prada"
+      },
+      "leonardoDiCaprio": {
+        "name": "Leonardo DiCaprio",
+        "known": "Actor conocido por Titanic y Origen"
+      },
+      "emmaWatson": {
+        "name": "Emma Watson",
+        "known": "Actriz que interpretó a Hermione en las películas de Harry Potter"
+      },
+      "harrisonFord": {
+        "name": "Harrison Ford",
+        "known": "Actor que interpretó a Han Solo y a Indiana Jones"
+      },
+      "keanuReeves": {
+        "name": "Keanu Reeves",
+        "known": "Actor que interpretó a Neo en Matrix y a John Wick"
+      },
+      "rowanAtkinson": {
+        "name": "Rowan Atkinson",
+        "known": "Actor cómico que interpretó a Mr. Bean"
+      },
+      "penelopeCruz": {
+        "name": "Penélope Cruz",
+        "known": "Actriz conocida por Volver y Vicky Cristina Barcelona"
+      },
+      "shahRukhKhan": {
+        "name": "Shah Rukh Khan",
+        "known": "Actor de Bollywood conocido por Dilwale Dulhania Le Jayenge"
+      },
+      "nicoleKidman": {
+        "name": "Nicole Kidman",
+        "known": "Actriz conocida por Moulin Rouge y Las horas"
+      },
+      "cateBlanchett": {
+        "name": "Cate Blanchett",
+        "known": "Actriz conocida por Blue Jasmine y como Galadriel en El Señor de los Anillos"
+      },
+      "bongJoonHo": {
+        "name": "Bong Joon-ho",
+        "known": "Director de Parásitos y Snowpiercer"
+      },
+      "davidAttenborough": {
+        "name": "David Attenborough",
+        "known": "Presentador conocido por series de naturaleza como Planeta Tierra"
+      },
+      "oprahWinfrey": {
+        "name": "Oprah Winfrey",
+        "known": "Productora y presentadora de un programa diurno de entrevistas de larga trayectoria"
+      },
+      "fernandaMontenegro": {
+        "name": "Fernanda Montenegro",
+        "known": "Actriz de teatro y cine conocida por Estación Central de Brasil"
+      },
+      "lupitaNyongo": {
+        "name": "Lupita Nyong’o",
+        "known": "Actriz conocida por 12 años de esclavitud y Pantera Negra"
+      },
+      "violaDavis": {
+        "name": "Viola Davis",
+        "known": "Actriz conocida por Fences y How to Get Away with Murder"
+      },
+      "jesseOwens": {
+        "name": "Jesse Owens",
+        "known": "Velocista y saltador que ganó cuatro oros en los Juegos Olímpicos de 1936"
+      },
+      "suzanneLenglen": {
+        "name": "Suzanne Lenglen",
+        "known": "Campeona de tenis que dominó Wimbledon a principios de los años veinte"
+      },
+      "donBradman": {
+        "name": "Don Bradman",
+        "known": "Jugador de críquet con un promedio de bateo de 99,94 en partidos Test"
+      },
+      "gertrudeEderle": {
+        "name": "Gertrude Ederle",
+        "known": "Primera mujer en cruzar a nado el canal de la Mancha"
+      },
+      "babeDidrikson": {
+        "name": "Babe Didrikson Zaharias",
+        "known": "Campeona de golf que también ganó el oro olímpico en atletismo en 1932"
+      },
+      "fannyBlankersKoen": {
+        "name": "Fanny Blankers-Koen",
+        "known": "Velocista que ganó cuatro oros en los Juegos Olímpicos de 1948"
+      },
+      "dukeKahanamoku": {
+        "name": "Duke Kahanamoku",
+        "known": "Nadador olímpico que popularizó el surf en todo el mundo"
+      },
+      "paavoNurmi": {
+        "name": "Paavo Nurmi",
+        "known": "Corredor de fondo y campeón olímpico en los años veinte"
+      },
+      "jackieRobinson": {
+        "name": "Jackie Robinson",
+        "known": "Beisbolista que rompió la barrera racial de las Grandes Ligas en 1947"
+      },
+      "pele": {
+        "name": "Pelé",
+        "known": "Futbolista que ganó tres Mundiales con Brasil"
+      },
+      "marta": {
+        "name": "Marta Vieira da Silva",
+        "known": "Delantera de fútbol que marcó en cinco Mundiales con Brasil"
+      },
+      "ferencPuskas": {
+        "name": "Ferenc Puskás",
+        "known": "Delantero del «Equipo de Oro» de Hungría y del Real Madrid"
+      },
+      "davidBeckham": {
+        "name": "David Beckham",
+        "known": "Centrocampista conocido por sus tiros libres con el Manchester United e Inglaterra"
+      },
+      "mohamedSalah": {
+        "name": "Mohamed Salah",
+        "known": "Delantero conocido por sus goles con el Liverpool y la selección de Egipto"
+      },
+      "muhammadAli": {
+        "name": "Muhammad Ali",
+        "known": "Campeón de boxeo de los pesos pesados apodado «El más grande»"
+      },
+      "michaelJordan": {
+        "name": "Michael Jordan",
+        "known": "Baloncestista que ganó seis títulos de la NBA con los Chicago Bulls"
+      },
+      "yaoMing": {
+        "name": "Yao Ming",
+        "known": "Pívot de baloncesto que jugó en los Houston Rockets"
+      },
+      "serenaWilliams": {
+        "name": "Serena Williams",
+        "known": "Campeona de tenis conocida por su potente saque y sus títulos de Grand Slam"
+      },
+      "billieJeanKing": {
+        "name": "Billie Jean King",
+        "known": "Campeona de tenis que ganó la «Batalla de los sexos» de 1973"
+      },
+      "steffiGraf": {
+        "name": "Steffi Graf",
+        "known": "Tenista que ganó los cuatro Grand Slams y el oro olímpico en 1988"
+      },
+      "rogerFederer": {
+        "name": "Roger Federer",
+        "known": "Tenista conocido por su revés a una mano y sus títulos de Wimbledon"
+      },
+      "naomiOsaka": {
+        "name": "Naomi Osaka",
+        "known": "Tenista que ganó el Abierto de EE. UU. y el de Australia"
+      },
+      "liNa": {
+        "name": "Li Na",
+        "known": "Tenista que ganó Roland Garros en 2011"
+      },
+      "onsJabeur": {
+        "name": "Ons Jabeur",
+        "known": "Tenista que llegó a las finales de Wimbledon de 2022 y 2023"
+      },
+      "usainBolt": {
+        "name": "Usain Bolt",
+        "known": "Velocista que batió los récords mundiales de 100 y 200 metros"
+      },
+      "cathyFreeman": {
+        "name": "Cathy Freeman",
+        "known": "Velocista que ganó el oro olímpico de 400 metros en Sídney en 2000"
+      },
+      "simoneBiles": {
+        "name": "Simone Biles",
+        "known": "Gimnasta campeona olímpica con varios elementos que llevan su nombre"
+      },
+      "nadiaComaneci": {
+        "name": "Nadia Comăneci",
+        "known": "Gimnasta que logró el primer 10 perfecto en unos Juegos Olímpicos, en 1976"
+      },
+      "katieLedecky": {
+        "name": "Katie Ledecky",
+        "known": "Nadadora campeona olímpica en las pruebas largas de estilo libre"
+      },
+      "yunaKim": {
+        "name": "Kim Yuna",
+        "known": "Patinadora artística que ganó el oro olímpico en Vancouver en 2010"
+      },
+      "annikaSorenstam": {
+        "name": "Annika Sörenstam",
+        "known": "Golfista que firmó una vuelta de 59 golpes en el LPGA Tour"
+      },
+      "shoheiOhtani": {
+        "name": "Shohei Ohtani",
+        "known": "Beisbolista conocido por destacar como lanzador y como bateador"
+      },
+      "sachinTendulkar": {
+        "name": "Sachin Tendulkar",
+        "known": "Jugador de críquet que logró 100 centenas internacionales"
+      },
+      "ayrtonSenna": {
+        "name": "Ayrton Senna",
+        "known": "Campeón de Fórmula 1 en 1988, 1990 y 1991"
+      },
+      "galileo": {
+        "name": "Galileo Galilei",
+        "known": "Astrónomo que descubrió las cuatro lunas más grandes de Júpiter"
+      },
+      "newton": {
+        "name": "Isaac Newton",
+        "known": "Físico que describió la gravedad y las leyes del movimiento"
+      },
+      "copernicus": {
+        "name": "Nicolás Copérnico",
+        "known": "Astrónomo que situó en el centro al Sol y no a la Tierra"
+      },
+      "darwin": {
+        "name": "Charles Darwin",
+        "known": "Naturalista que explicó la evolución por selección natural"
+      },
+      "einstein": {
+        "name": "Albert Einstein",
+        "known": "Físico que desarrolló la teoría de la relatividad"
+      },
+      "tesla": {
+        "name": "Nikola Tesla",
+        "known": "Inventor conocido por su trabajo con la corriente alterna y los motores eléctricos"
+      },
+      "edison": {
+        "name": "Thomas Edison",
+        "known": "Inventor del fonógrafo que también desarrolló una bombilla práctica"
+      },
+      "pasteur": {
+        "name": "Louis Pasteur",
+        "known": "Científico que vinculó los microbios con la fermentación y creó una vacuna antirrábica"
+      },
+      "archimedes": {
+        "name": "Arquímedes",
+        "known": "Matemático antiguo conocido por la palanca, la flotabilidad y «¡Eureka!»"
+      },
+      "ibnSina": {
+        "name": "Avicena (Ibn Sina)",
+        "known": "Médico y filósofo, autor de El canon de medicina"
+      },
+      "gutenberg": {
+        "name": "Johannes Gutenberg",
+        "known": "Impresor que introdujo en Europa los tipos móviles de metal"
+      },
+      "turing": {
+        "name": "Alan Turing",
+        "known": "Matemático que sentó las bases de la informática"
+      },
+      "ramanujan": {
+        "name": "Srinivasa Ramanujan",
+        "known": "Matemático en gran parte autodidacta, conocido por la teoría de números"
+      },
+      "nobel": {
+        "name": "Alfred Nobel",
+        "known": "Inventor de la dinamita que fundó unos famosos premios anuales"
+      },
+      "marieCurie": {
+        "name": "Marie Curie",
+        "known": "Científica que descubrió el polonio y el radio"
+      },
+      "adaLovelace": {
+        "name": "Ada Lovelace",
+        "known": "Matemática que publicó uno de los primeros algoritmos, para la máquina de Babbage"
+      },
+      "hypatia": {
+        "name": "Hipatia",
+        "known": "Matemática, astrónoma y maestra en la antigua Alejandría"
+      },
+      "maryAnning": {
+        "name": "Mary Anning",
+        "known": "Buscadora de fósiles que halló esqueletos de ictiosaurios y plesiosaurios"
+      },
+      "carolineHerschel": {
+        "name": "Caroline Herschel",
+        "known": "Astrónoma que descubrió varios cometas"
+      },
+      "emmyNoether": {
+        "name": "Emmy Noether",
+        "known": "Matemática cuyo teorema une las simetrías y las leyes de conservación"
+      },
+      "liseMeitner": {
+        "name": "Lise Meitner",
+        "known": "Física que ayudó a explicar la fisión nuclear"
+      },
+      "sofiaKovalevskaya": {
+        "name": "Sofía Kovalévskaya",
+        "known": "Matemática y profesora universitaria pionera en Estocolmo"
+      },
+      "merian": {
+        "name": "Maria Sibylla Merian",
+        "known": "Naturalista e ilustradora que documentó la metamorfosis de los insectos"
+      },
+      "hawking": {
+        "name": "Stephen Hawking",
+        "known": "Físico conocido por sus estudios de los agujeros negros y por Historia del tiempo"
+      },
+      "bernersLee": {
+        "name": "Tim Berners-Lee",
+        "known": "Informático que inventó la World Wide Web"
+      },
+      "rubik": {
+        "name": "Ernő Rubik",
+        "known": "Arquitecto que inventó un colorido rompecabezas giratorio en forma de cubo"
+      },
+      "graceHopper": {
+        "name": "Grace Hopper",
+        "known": "Informática que creó uno de los primeros compiladores e influyó en COBOL"
+      },
+      "katherineJohnson": {
+        "name": "Katherine Johnson",
+        "known": "Matemática que calculó trayectorias de misiones espaciales de la NASA"
+      },
+      "rosalindFranklin": {
+        "name": "Rosalind Franklin",
+        "known": "Química cuyas imágenes de rayos X ayudaron a revelar la estructura del ADN"
+      },
+      "janeGoodall": {
+        "name": "Jane Goodall",
+        "known": "Primatóloga conocida por estudiar chimpancés salvajes en Tanzania"
+      },
+      "maryamMirzakhani": {
+        "name": "Maryam Mirzajani",
+        "known": "Matemática y primera mujer en ganar la Medalla Fields"
+      },
+      "tuYouyou": {
+        "name": "Tu Youyou",
+        "known": "Científica que descubrió la artemisinina, usada contra la malaria"
+      },
+      "katalinKariko": {
+        "name": "Katalin Karikó",
+        "known": "Bioquímica cuya investigación ayudó a hacer posibles las vacunas de ARNm"
+      },
+      "rachelCarson": {
+        "name": "Rachel Carson",
+        "known": "Bióloga marina y autora de Primavera silenciosa"
+      },
+      "cleopatra": {
+        "name": "Cleopatra",
+        "known": "Última gobernante efectiva de la dinastía ptolemaica de Egipto"
+      },
+      "nefertiti": {
+        "name": "Nefertiti",
+        "known": "Reina del antiguo Egipto conocida por un busto policromado que está en Berlín"
+      },
+      "socrates": {
+        "name": "Sócrates",
+        "known": "Filósofo antiguo conocido por enseñar mediante preguntas"
+      },
+      "sunTzu": {
+        "name": "Sun Tzu",
+        "known": "Estratega al que se atribuye El arte de la guerra"
+      },
+      "wuZetian": {
+        "name": "Wu Zetian",
+        "known": "Única mujer que gobernó China como emperatriz en nombre propio"
+      },
+      "marcoPolo": {
+        "name": "Marco Polo",
+        "known": "Viajero veneciano cuyo libro describió Asia a los lectores europeos"
+      },
+      "mansaMusa": {
+        "name": "Mansa Musa",
+        "known": "Gobernante del Imperio de Malí que apoyó el saber en Tombuctú"
+      },
+      "ibnBattuta": {
+        "name": "Ibn Battuta",
+        "known": "Viajero que recorrió gran parte de África y Asia en el siglo XIV"
+      },
+      "zhengHe": {
+        "name": "Zheng He",
+        "known": "Almirante que dirigió siete grandes viajes por el océano Índico"
+      },
+      "sejong": {
+        "name": "Sejong el Grande",
+        "known": "Rey bajo cuyo mandato se creó el alfabeto coreano, el hangul"
+      },
+      "joanOfArc": {
+        "name": "Juana de Arco",
+        "known": "Heroína que ayudó a levantar el sitio de Orleans en 1429"
+      },
+      "magellan": {
+        "name": "Fernando de Magallanes",
+        "known": "Navegante que inició la primera vuelta al mundo"
+      },
+      "elizabethI": {
+        "name": "Isabel I de Inglaterra",
+        "known": "Reina de 1558 a 1603, en la época de Shakespeare"
+      },
+      "mariaTheresa": {
+        "name": "María Teresa de Austria",
+        "known": "Soberana de los Habsburgo que introdujo la enseñanza obligatoria"
+      },
+      "sacagawea": {
+        "name": "Sacagawea",
+        "known": "Intérprete shoshone de la expedición de Lewis y Clark"
+      },
+      "lincoln": {
+        "name": "Abraham Lincoln",
+        "known": "Presidente de EE. UU. que emitió la Proclamación de Emancipación"
+      },
+      "frederickDouglass": {
+        "name": "Frederick Douglass",
+        "known": "Escritor y orador que luchó por abolir la esclavitud"
+      },
+      "harrietTubman": {
+        "name": "Harriet Tubman",
+        "known": "Guía del «ferrocarril subterráneo» que sacó a personas de la esclavitud"
+      },
+      "queenVictoria": {
+        "name": "Reina Victoria",
+        "known": "Monarca del Reino Unido de 1837 a 1901"
+      },
+      "florenceNightingale": {
+        "name": "Florence Nightingale",
+        "known": "Fundadora de la enfermería moderna"
+      },
+      "nellieBly": {
+        "name": "Nellie Bly",
+        "known": "Periodista que dio la vuelta al mundo en 72 días"
+      },
+      "roaldAmundsen": {
+        "name": "Roald Amundsen",
+        "known": "Explorador que dirigió la primera expedición en llegar al Polo Sur"
+      },
+      "ameliaEarhart": {
+        "name": "Amelia Earhart",
+        "known": "Primera mujer en cruzar el Atlántico en un vuelo en solitario"
+      },
+      "edmundHillary": {
+        "name": "Edmund Hillary",
+        "known": "Montañista neozelandés de la primera ascensión al Everest, en 1953"
+      },
+      "tenzingNorgay": {
+        "name": "Tenzing Norgay",
+        "known": "Montañista sherpa de la primera ascensión al Everest, en 1953"
+      },
+      "rosaParks": {
+        "name": "Rosa Parks",
+        "known": "Activista por los derechos civiles que motivó el boicot a los autobuses de Montgomery"
+      },
+      "martinLutherKing": {
+        "name": "Martin Luther King",
+        "known": "Líder de los derechos civiles que pronunció el discurso «Tengo un sueño»"
+      },
+      "yuriGagarin": {
+        "name": "Yuri Gagarin",
+        "known": "Primer ser humano en viajar al espacio"
+      },
+      "neilArmstrong": {
+        "name": "Neil Armstrong",
+        "known": "Primera persona en caminar sobre la Luna"
+      },
+      "junkoTabei": {
+        "name": "Junko Tabei",
+        "known": "Primera mujer en llegar a la cima del Everest"
+      },
+      "murasakiShikibu": {
+        "name": "Murasaki Shikibu",
+        "known": "Escritora de la corte, autora de La historia de Genji"
+      },
+      "leonardoDaVinci": {
+        "name": "Leonardo da Vinci",
+        "known": "Artista e inventor que pintó la Mona Lisa"
+      },
+      "michelangelo": {
+        "name": "Miguel Ángel",
+        "known": "Escultor del David y pintor del techo de la Capilla Sixtina"
+      },
+      "cervantes": {
+        "name": "Miguel de Cervantes",
+        "known": "Autor de Don Quijote de la Mancha"
+      },
+      "shakespeare": {
+        "name": "William Shakespeare",
+        "known": "Dramaturgo que escribió Hamlet y Romeo y Julieta"
+      },
+      "artemisiaGentileschi": {
+        "name": "Artemisia Gentileschi",
+        "known": "Pintora barroca del Autorretrato como alegoría de la pintura"
+      },
+      "rembrandt": {
+        "name": "Rembrandt",
+        "known": "Pintor de La ronda de noche y de muchos autorretratos"
+      },
+      "hokusai": {
+        "name": "Hokusai",
+        "known": "Artista del grabado que creó La gran ola de Kanagawa"
+      },
+      "janeAusten": {
+        "name": "Jane Austen",
+        "known": "Novelista que escribió Orgullo y prejuicio y Emma"
+      },
+      "maryShelley": {
+        "name": "Mary Shelley",
+        "known": "Autora de Frankenstein"
+      },
+      "andersen": {
+        "name": "Hans Christian Andersen",
+        "known": "Autor de La sirenita y El patito feo"
+      },
+      "julesVerne": {
+        "name": "Julio Verne",
+        "known": "Autor de Veinte mil leguas de viaje submarino"
+      },
+      "tolstoy": {
+        "name": "León Tolstói",
+        "known": "Autor de Guerra y paz y Ana Karenina"
+      },
+      "monet": {
+        "name": "Claude Monet",
+        "known": "Pintor impresionista de la serie Nenúfares"
+      },
+      "gaudi": {
+        "name": "Antoni Gaudí",
+        "known": "Arquitecto de la Sagrada Familia de Barcelona"
+      },
+      "vanGogh": {
+        "name": "Vincent van Gogh",
+        "known": "Pintor de La noche estrellada y Los girasoles"
+      },
+      "tagore": {
+        "name": "Rabindranath Tagore",
+        "known": "Poeta que escribió Gitanjali"
+      },
+      "beatrixPotter": {
+        "name": "Beatrix Potter",
+        "known": "Autora e ilustradora de El cuento de Perico el conejo"
+      },
+      "annaPavlova": {
+        "name": "Anna Pávlova",
+        "known": "Bailarina conocida por La muerte del cisne"
+      },
+      "georgiaOKeeffe": {
+        "name": "Georgia O’Keeffe",
+        "known": "Pintora de grandes flores y paisajes de Nuevo México"
+      },
+      "agathaChristie": {
+        "name": "Agatha Christie",
+        "known": "Escritora de novela policíaca que creó a Hércules Poirot y Miss Marple"
+      },
+      "saintExupery": {
+        "name": "Antoine de Saint-Exupéry",
+        "known": "Piloto y autor de El principito"
+      },
+      "fridaKahlo": {
+        "name": "Frida Kahlo",
+        "known": "Pintora conocida por sus autorretratos y los motivos populares mexicanos"
+      },
+      "astridLindgren": {
+        "name": "Astrid Lindgren",
+        "known": "Autora de Pippi Calzaslargas"
+      },
+      "tolkien": {
+        "name": "J. R. R. Tolkien",
+        "known": "Autor de El hobbit y El Señor de los Anillos"
+      },
+      "toveJansson": {
+        "name": "Tove Jansson",
+        "known": "Escritora y artista que creó a los Mumin"
+      },
+      "garciaMarquez": {
+        "name": "Gabriel García Márquez",
+        "known": "Autor de Cien años de soledad"
+      },
+      "wislawaSzymborska": {
+        "name": "Wisława Szymborska",
+        "known": "Poeta que ganó el Premio Nobel de Literatura en 1996"
+      },
+      "toniMorrison": {
+        "name": "Toni Morrison",
+        "known": "Autora de Beloved y La canción de Salomón"
+      },
+      "mayaAngelou": {
+        "name": "Maya Angelou",
+        "known": "Poeta y autora de Yo sé por qué canta el pájaro enjaulado"
+      },
+      "yayoiKusama": {
+        "name": "Yayoi Kusama",
+        "known": "Artista conocida por los lunares, las calabazas y las salas de espejos"
+      },
+      "zahaHadid": {
+        "name": "Zaha Hadid",
+        "known": "Arquitecta conocida por edificios de curvas fluidas"
+      }
+    }
+  }
+}

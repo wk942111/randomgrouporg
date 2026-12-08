@@ -1,0 +1,933 @@
+{
+  "name": "随机名人生成器",
+  "summary": "从 200 位中外名人和历史人物中随机抽取，也可以玩限时“我是谁”猜人游戏，附三条递进线索。",
+  "meta": {
+    "title": "随机名人生成器：200 位中外名人随机抽取，可玩“我是谁”",
+    "description": "免费的随机名人生成器，收录音乐、影视、体育、科学、历史、文艺六个领域的 200 位名人。可按领域和时代筛选，一次抽 1 到 10 位，还能玩带线索和计时的“我是谁”猜人游戏。"
+  },
+  "title": "随机名人生成器",
+  "subtitle": "翻开一张牌，随机遇见一位名人，从莫扎特到泰勒·斯威夫特。可以按领域和时代筛选，也可以切换到“我是谁”，玩一局限时猜人游戏。",
+  "howTo": [
+    {
+      "title": "选择玩法",
+      "description": "选“随机抽名人”可以一次抽 1、3、5 或 10 位；选“我是谁”则开始一局限时猜人游戏。"
+    },
+    {
+      "title": "按需缩小范围",
+      "description": "可以保留全部 200 人，也可以只选音乐、体育、科学等领域，还能限定为当代或历史人物。"
+    },
+    {
+      "title": "抽取或开始游戏",
+      "description": "点击“抽一位名人”，牌面翻开后会显示姓名、国家或地区，以及因何闻名。玩游戏时点击“开始一局”，看看能猜中几位。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "你比划我猜的人名题",
+      "description": "随机抽一位名人来表演或描述。万一有人不认识，还有一句简介可以参考。"
+    },
+    {
+      "title": "“我是谁”和贴额头猜人",
+      "description": "让全队看姓名、一个人提问来猜，或者让猜的人自己根据三条线索作答。"
+    },
+    {
+      "title": "课堂作业和演讲",
+      "description": "给每位同学随机分配一位科学家、作家、运动员或探险家去查资料，再互相分享。"
+    },
+    {
+      "title": "写作和绘画灵感",
+      "description": "抽三位名人，想象他们坐在一起吃饭会聊什么；也可以用抽到的人作为画画或小测验的主题。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "名单上的人是怎么选的？",
+      "answer": "名单由我们人工整理，共 200 人，来自世界各地，男女人数大致相当，当代与历史人物也大致各占一半。他们都因公开的职业成就或历史贡献而广为人知。我们没有收录现任和近期的政治人物、宗教创始人、独裁者，以及主要因丑闻出名的人。名单不是排名。"
+    },
+    {
+      "question": "这个工具和名单上的名人有关系吗？",
+      "answer": "没有。我们与名单上的任何人都没有关联，也没有得到他们的认可、代言或赞助。姓名只用于在游戏中指代人物，并附一句关于其成就的中性介绍。页面不使用任何照片。"
+    },
+    {
+      "question": "怎么用它玩“我是谁”？",
+      "answer": "先选“我是谁”，再选一种玩法。选“看线索猜”时，猜的人依次看到领域、国家或地区、因何闻名；选“队友看姓名”时，队友看屏幕，猜的人提问。猜对点“猜中了”得一分，想换人就点“跳过”。每局可选 30、60 或 90 秒。"
+    },
+    {
+      "question": "会重复抽到同一个人吗？",
+      "answer": "符合筛选条件的人全部出现过之前不会重复，看完一轮才会重新开始。页面上会显示还有多少人没出现过。刷新页面后会重新计算。"
+    },
+    {
+      "question": "可以当作随机人物生成器用吗？",
+      "answer": "如果你要的是真实存在的知名人物，可以。每个结果都是音乐、影视、体育、科学、历史或文艺领域的名人。如果需要虚构的人物，本站的随机姓名和随机角色工具更合适。"
+    },
+    {
+      "question": "“当代”和“历史”是怎么划分的？",
+      "answer": "“当代”指代表成就主要在 1950 年及以后的人，“历史”指代表成就主要在 1950 年以前的人。有些人的事业横跨两个时期，所以这只是大致的划分。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "想怎么玩？",
+    "modeDraw": "随机抽名人",
+    "modeGame": "我是谁",
+    "countLabel": "一次抽几位",
+    "drawButton": "抽一位名人",
+    "drawManyButton": "抽取名人",
+    "resultsTitle": "抽到的名人",
+    "empty": "会是谁呢？点击按钮翻开这张牌。",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "categoryLabel": "领域",
+    "all": "全部",
+    "noCategory": "请至少选择一个领域。",
+    "eraLabel": "时代",
+    "eraModern": "当代",
+    "eraHistorical": "历史",
+    "eraHint": "当代：代表成就主要在 1950 年及以后。历史：主要在 1950 年以前。",
+    "remaining": "还没出现过：{count} / {total} 人",
+    "tooFew": "符合条件的只有 {count} 人，已全部显示。",
+    "restarted": "符合条件的人都已出现过，名单重新开始。",
+    "styleLabel": "猜法",
+    "styleClues": "看线索猜",
+    "styleName": "队友看姓名",
+    "styleCluesHint": "由猜的人看屏幕。姓名先隐藏，最多三条线索会逐条出现。",
+    "styleNameHint": "把屏幕朝向队友，只有猜的人不看，用“是不是”来提问。",
+    "secondsLabel": "每局时长",
+    "seconds": "{count} 秒",
+    "startButton": "开始一局",
+    "endRoundButton": "结束本局",
+    "gameTitle": "我是谁？",
+    "clueCategory": "领域：",
+    "clueRegion": "国家或地区：",
+    "clueKnown": "因何闻名：",
+    "clueHidden": "线索 {number}",
+    "nextClueButton": "下一条线索",
+    "showNameButton": "显示姓名",
+    "guessedButton": "猜中了",
+    "skipButton": "跳过",
+    "timeLabel": "剩余时间",
+    "guessedCount": "猜中：{count}",
+    "skippedCount": "跳过：{count}",
+    "emptyList": "无",
+    "lastPerson": "结束时还没猜出：{name}",
+    "timesUp": "时间到！",
+    "roundOver": "本局结束",
+    "roundsTitle": "各局得分",
+    "roundScore": "第 {number} 局：{count} 分",
+    "clearRounds": "清空得分",
+    "soundOn": "声音：开",
+    "soundOff": "声音：关",
+    "listTitle": "生成器收录的全部 {total} 位名人",
+    "listIntro": "下面按领域列出完整名单，并用一句话说明每个人因何闻名，可以用来制作人名卡片、出题或布置课堂作业。名单上的人与本站没有任何关联。",
+    "categories": {
+      "music": "音乐",
+      "screen": "影视",
+      "sports": "体育",
+      "science": "科学与发明",
+      "history": "历史与探险",
+      "arts": "文学与艺术"
+    },
+    "people": {
+      "bach": {
+        "name": "约翰·塞巴斯蒂安·巴赫",
+        "known": "巴洛克作曲家，作有《勃兰登堡协奏曲》和《哥德堡变奏曲》"
+      },
+      "mozart": {
+        "name": "沃尔夫冈·阿马德乌斯·莫扎特",
+        "known": "古典主义作曲家，作有《魔笛》和《G 大调弦乐小夜曲》"
+      },
+      "beethoven": {
+        "name": "路德维希·凡·贝多芬",
+        "known": "作曲家，作有《月光奏鸣曲》和包含《欢乐颂》的交响曲"
+      },
+      "chopin": {
+        "name": "弗雷德里克·肖邦",
+        "known": "浪漫主义作曲家、钢琴家，以夜曲、圆舞曲和波兰舞曲闻名"
+      },
+      "tchaikovsky": {
+        "name": "彼得·伊里奇·柴可夫斯基",
+        "known": "作曲家，作有芭蕾舞剧《天鹅湖》和《胡桃夹子》"
+      },
+      "vivaldi": {
+        "name": "安东尼奥·维瓦尔第",
+        "known": "巴洛克作曲家、小提琴家，作有《四季》"
+      },
+      "claraSchumann": {
+        "name": "克拉拉·舒曼",
+        "known": "作曲家，19 世纪最重要的钢琴演奏家之一"
+      },
+      "liszt": {
+        "name": "弗朗茨·李斯特",
+        "known": "钢琴大师、作曲家，作有《匈牙利狂想曲》"
+      },
+      "louisArmstrong": {
+        "name": "路易斯·阿姆斯特朗",
+        "known": "小号手、歌手，对早期爵士乐的发展影响深远"
+      },
+      "edithPiaf": {
+        "name": "伊迪丝·琵雅芙",
+        "known": "以《玫瑰人生》闻名的歌手"
+      },
+      "ummKulthum": {
+        "name": "乌姆·库勒苏姆",
+        "known": "歌手，她的电台音乐会曾风靡整个阿拉伯世界"
+      },
+      "ellaFitzgerald": {
+        "name": "埃拉·菲茨杰拉德",
+        "known": "爵士歌手，以拟声吟唱和“歌曲集”系列专辑闻名"
+      },
+      "arethaFranklin": {
+        "name": "艾瑞莎·弗兰克林",
+        "known": "灵魂乐歌手，代表作有《Respect》和《Think》"
+      },
+      "freddieMercury": {
+        "name": "弗雷迪·默丘里",
+        "known": "皇后乐队主唱，创作了《波西米亚狂想曲》"
+      },
+      "paulMcCartney": {
+        "name": "保罗·麦卡特尼",
+        "known": "披头士乐队和羽翼乐队的歌手、贝斯手兼词曲作者"
+      },
+      "bobMarley": {
+        "name": "鲍勃·马利",
+        "known": "雷鬼创作歌手，代表作有《One Love》和《Three Little Birds》"
+      },
+      "stevieWonder": {
+        "name": "史蒂维·旺德",
+        "known": "灵魂乐歌手，会演奏多种乐器，代表作有《Superstition》"
+      },
+      "eltonJohn": {
+        "name": "埃尔顿·约翰",
+        "known": "歌手兼钢琴手，代表作有《Your Song》和《Rocket Man》"
+      },
+      "dollyParton": {
+        "name": "多莉·帕顿",
+        "known": "乡村创作歌手，代表作有《Jolene》和《9 to 5》"
+      },
+      "celineDion": {
+        "name": "席琳·迪翁",
+        "known": "歌手，演唱了电影《泰坦尼克号》主题曲《我心永恒》"
+      },
+      "beyonce": {
+        "name": "碧昂丝",
+        "known": "歌手，因天命真女组合、《Halo》和《Single Ladies》闻名"
+      },
+      "taylorSwift": {
+        "name": "泰勒·斯威夫特",
+        "known": "创作歌手，专辑有《Fearless》《1989》和《Folklore》"
+      },
+      "adele": {
+        "name": "阿黛尔",
+        "known": "歌手，代表作有《Rolling in the Deep》和《Hello》"
+      },
+      "edSheeran": {
+        "name": "艾德·希兰",
+        "known": "创作歌手，代表作有《Shape of You》和《Perfect》"
+      },
+      "ladyGaga": {
+        "name": "Lady Gaga",
+        "known": "歌手，因《Poker Face》和电影《一个明星的诞生》闻名"
+      },
+      "rihanna": {
+        "name": "蕾哈娜",
+        "known": "歌手，代表作有《Umbrella》和《Diamonds》"
+      },
+      "mariaCallas": {
+        "name": "玛丽亚·卡拉斯",
+        "known": "歌剧女高音，以诺尔玛、托斯卡等角色著称"
+      },
+      "andreaBocelli": {
+        "name": "安德烈·波切利",
+        "known": "男高音，代表作有《告别时刻》（Con te partirò）"
+      },
+      "yoYoMa": {
+        "name": "马友友",
+        "known": "大提琴家，以巴赫作品录音和“丝绸之路乐团”闻名"
+      },
+      "bjork": {
+        "name": "比约克",
+        "known": "实验流行歌手、作曲人，代表专辑有《Homogenic》"
+      },
+      "miriamMakeba": {
+        "name": "米里亚姆·马凯巴",
+        "known": "歌手，以《Pata Pata》闻名，让全世界听到非洲音乐"
+      },
+      "celiaCruz": {
+        "name": "塞莉亚·克鲁兹",
+        "known": "萨尔萨歌手，代表作有《La vida es un carnaval》"
+      },
+      "teresaTeng": {
+        "name": "邓丽君",
+        "known": "华语流行歌手，代表作有《月亮代表我的心》"
+      },
+      "jayChou": {
+        "name": "周杰伦",
+        "known": "华语流行创作歌手，代表作有《青花瓷》"
+      },
+      "lisa": {
+        "name": "Lisa（拉丽莎·马诺班）",
+        "known": "说唱歌手、歌手兼舞者，因韩流女团 BLACKPINK 闻名"
+      },
+      "arRahman": {
+        "name": "A·R·拉赫曼",
+        "known": "电影配乐作曲家，以《贫民窟的百万富翁》和歌曲《Jai Ho》闻名"
+      },
+      "busterKeaton": {
+        "name": "巴斯特·基顿",
+        "known": "默片喜剧演员、导演，代表作有《将军号》"
+      },
+      "fredAstaire": {
+        "name": "弗雷德·阿斯泰尔",
+        "known": "舞蹈家，主演过《礼帽》等歌舞片"
+      },
+      "waltDisney": {
+        "name": "华特·迪士尼",
+        "known": "制片人，参与创造米老鼠，制作了《白雪公主和七个小矮人》"
+      },
+      "orsonWelles": {
+        "name": "奥逊·威尔斯",
+        "known": "《公民凯恩》的导演兼主演"
+      },
+      "gretaGarbo": {
+        "name": "葛丽泰·嘉宝",
+        "known": "影星，代表作有《大饭店》《茶花女》和《异国鸳鸯》"
+      },
+      "marleneDietrich": {
+        "name": "玛琳·黛德丽",
+        "known": "演员、歌手，代表作有《蓝天使》"
+      },
+      "ingridBergman": {
+        "name": "英格丽·褒曼",
+        "known": "演员，代表作有《卡萨布兰卡》和《煤气灯下》"
+      },
+      "hedyLamarr": {
+        "name": "海蒂·拉玛",
+        "known": "影星，也是一项跳频无线电技术的共同发明人"
+      },
+      "judyGarland": {
+        "name": "朱迪·加兰",
+        "known": "歌手、演员，在《绿野仙踪》中饰演多萝西"
+      },
+      "annaMayWong": {
+        "name": "黄柳霜",
+        "known": "早期好莱坞影星，代表作有《上海快车》"
+      },
+      "audreyHepburn": {
+        "name": "奥黛丽·赫本",
+        "known": "演员，代表作有《罗马假日》和《蒂凡尼的早餐》"
+      },
+      "akiraKurosawa": {
+        "name": "黑泽明",
+        "known": "《罗生门》和《七武士》的导演"
+      },
+      "bruceLee": {
+        "name": "李小龙",
+        "known": "武术家，《龙争虎斗》的主演"
+      },
+      "michelleYeoh": {
+        "name": "杨紫琼",
+        "known": "演员，代表作有《卧虎藏龙》和《瞬息全宇宙》"
+      },
+      "tonyLeung": {
+        "name": "梁朝伟",
+        "known": "演员，代表作有《花样年华》和《无间道》"
+      },
+      "hayaoMiyazaki": {
+        "name": "宫崎骏",
+        "known": "动画电影《龙猫》和《千与千寻》的导演"
+      },
+      "stevenSpielberg": {
+        "name": "史蒂文·斯皮尔伯格",
+        "known": "《大白鲨》《E.T. 外星人》和《侏罗纪公园》的导演"
+      },
+      "tomHanks": {
+        "name": "汤姆·汉克斯",
+        "known": "演员，主演《阿甘正传》，并为《玩具总动员》的胡迪配音"
+      },
+      "merylStreep": {
+        "name": "梅丽尔·斯特里普",
+        "known": "演员，代表作有《苏菲的抉择》和《穿普拉达的女王》"
+      },
+      "leonardoDiCaprio": {
+        "name": "莱昂纳多·迪卡普里奥",
+        "known": "演员，代表作有《泰坦尼克号》和《盗梦空间》"
+      },
+      "emmaWatson": {
+        "name": "艾玛·沃森",
+        "known": "演员，在《哈利·波特》系列电影中饰演赫敏"
+      },
+      "harrisonFord": {
+        "name": "哈里森·福特",
+        "known": "演员，饰演过汉·索罗和印第安纳·琼斯"
+      },
+      "keanuReeves": {
+        "name": "基努·里维斯",
+        "known": "演员，饰演过《黑客帝国》的尼奥和约翰·威克"
+      },
+      "rowanAtkinson": {
+        "name": "罗温·艾金森",
+        "known": "喜剧演员，饰演憨豆先生"
+      },
+      "penelopeCruz": {
+        "name": "佩内洛普·克鲁兹",
+        "known": "演员，代表作有《回归》和《午夜巴塞罗那》"
+      },
+      "shahRukhKhan": {
+        "name": "沙鲁克·汗",
+        "known": "宝莱坞演员，代表作有《勇夺芳心》"
+      },
+      "nicoleKidman": {
+        "name": "妮可·基德曼",
+        "known": "演员，代表作有《红磨坊》和《时时刻刻》"
+      },
+      "cateBlanchett": {
+        "name": "凯特·布兰切特",
+        "known": "演员，主演《蓝色茉莉》，在《指环王》中饰演精灵女王"
+      },
+      "bongJoonHo": {
+        "name": "奉俊昊",
+        "known": "《寄生虫》和《雪国列车》的导演"
+      },
+      "davidAttenborough": {
+        "name": "大卫·爱登堡",
+        "known": "主持人、解说者，以《地球脉动》等自然纪录片闻名"
+      },
+      "oprahWinfrey": {
+        "name": "奥普拉·温弗瑞",
+        "known": "制作人，主持过一档播出多年的日间脱口秀"
+      },
+      "fernandaMontenegro": {
+        "name": "费尔南达·蒙特内格罗",
+        "known": "舞台与影视演员，代表作有《中央车站》"
+      },
+      "lupitaNyongo": {
+        "name": "露皮塔·尼永奥",
+        "known": "演员，代表作有《为奴十二年》和《黑豹》"
+      },
+      "violaDavis": {
+        "name": "维奥拉·戴维斯",
+        "known": "演员，代表作有《藩篱》和《逍遥法外》"
+      },
+      "jesseOwens": {
+        "name": "杰西·欧文斯",
+        "known": "短跑和跳远选手，在 1936 年奥运会上夺得四枚金牌"
+      },
+      "suzanneLenglen": {
+        "name": "苏珊·朗格伦",
+        "known": "网球冠军，20 世纪 20 年代初称霸温网"
+      },
+      "donBradman": {
+        "name": "唐·布拉德曼",
+        "known": "板球运动员，测试赛击球平均分高达 99.94"
+      },
+      "gertrudeEderle": {
+        "name": "格特鲁德·埃德尔",
+        "known": "第一位游泳横渡英吉利海峡的女性"
+      },
+      "babeDidrikson": {
+        "name": "贝比·迪德里克森",
+        "known": "高尔夫冠军，还在 1932 年奥运会上夺得田径金牌"
+      },
+      "fannyBlankersKoen": {
+        "name": "范妮·布兰克尔斯-科恩",
+        "known": "短跑选手，在 1948 年奥运会上夺得四枚金牌"
+      },
+      "dukeKahanamoku": {
+        "name": "杜克·卡哈纳莫库",
+        "known": "奥运会游泳选手，把冲浪运动推广到世界各地"
+      },
+      "paavoNurmi": {
+        "name": "帕沃·努尔米",
+        "known": "长跑选手，20 世纪 20 年代的奥运冠军"
+      },
+      "jackieRobinson": {
+        "name": "杰基·罗宾森",
+        "known": "棒球运动员，1947 年打破美国职棒大联盟的种族隔阂"
+      },
+      "pele": {
+        "name": "贝利",
+        "known": "足球运动员，随巴西队三次夺得世界杯"
+      },
+      "marta": {
+        "name": "玛塔",
+        "known": "足球前锋，代表巴西队在五届世界杯上进球"
+      },
+      "ferencPuskas": {
+        "name": "费伦茨·普斯卡什",
+        "known": "足球前锋，效力过匈牙利“黄金之队”和皇家马德里"
+      },
+      "davidBeckham": {
+        "name": "大卫·贝克汉姆",
+        "known": "足球中场，以在曼联和英格兰队的任意球闻名"
+      },
+      "mohamedSalah": {
+        "name": "穆罕默德·萨拉赫",
+        "known": "足球前锋，以在利物浦和埃及队的进球闻名"
+      },
+      "muhammadAli": {
+        "name": "穆罕默德·阿里",
+        "known": "重量级拳王，绰号“最伟大的”"
+      },
+      "michaelJordan": {
+        "name": "迈克尔·乔丹",
+        "known": "篮球运动员，随芝加哥公牛队六次夺得 NBA 总冠军"
+      },
+      "yaoMing": {
+        "name": "姚明",
+        "known": "篮球中锋，曾效力于休斯敦火箭队"
+      },
+      "serenaWilliams": {
+        "name": "塞雷娜·威廉姆斯",
+        "known": "网球冠军，以强劲发球和多个大满贯冠军闻名"
+      },
+      "billieJeanKing": {
+        "name": "比利·简·金",
+        "known": "网球冠军，1973 年赢下著名的“性别大战”"
+      },
+      "steffiGraf": {
+        "name": "施特菲·格拉芙",
+        "known": "网球冠军，1988 年包揽四大满贯和奥运金牌"
+      },
+      "rogerFederer": {
+        "name": "罗杰·费德勒",
+        "known": "网球冠军，以单手反拍和温网冠军闻名"
+      },
+      "naomiOsaka": {
+        "name": "大坂直美",
+        "known": "网球运动员，曾夺得美网和澳网冠军"
+      },
+      "liNa": {
+        "name": "李娜",
+        "known": "网球运动员，2011 年法网冠军"
+      },
+      "onsJabeur": {
+        "name": "昂丝·贾贝尔",
+        "known": "网球运动员，2022 年和 2023 年闯入温网决赛"
+      },
+      "usainBolt": {
+        "name": "尤塞恩·博尔特",
+        "known": "短跑选手，创造了 100 米和 200 米世界纪录"
+      },
+      "cathyFreeman": {
+        "name": "凯茜·弗里曼",
+        "known": "短跑选手，2000 年悉尼奥运会 400 米冠军"
+      },
+      "simoneBiles": {
+        "name": "西蒙·拜尔斯",
+        "known": "奥运冠军体操运动员，有多个动作以她命名"
+      },
+      "nadiaComaneci": {
+        "name": "纳迪娅·科马内奇",
+        "known": "体操运动员，1976 年拿到奥运史上第一个满分 10 分"
+      },
+      "katieLedecky": {
+        "name": "凯蒂·莱德基",
+        "known": "长距离自由泳奥运冠军"
+      },
+      "yunaKim": {
+        "name": "金妍儿",
+        "known": "花样滑冰运动员，2010 年温哥华冬奥会冠军"
+      },
+      "annikaSorenstam": {
+        "name": "安妮卡·索伦斯坦",
+        "known": "高尔夫球手，曾在 LPGA 巡回赛打出单轮 59 杆"
+      },
+      "shoheiOhtani": {
+        "name": "大谷翔平",
+        "known": "棒球运动员，以投打“二刀流”闻名"
+      },
+      "sachinTendulkar": {
+        "name": "萨钦·滕杜尔卡尔",
+        "known": "板球运动员，在国际比赛中 100 次单局得分过百"
+      },
+      "ayrtonSenna": {
+        "name": "埃尔顿·塞纳",
+        "known": "1988、1990 和 1991 年 F1 世界冠军"
+      },
+      "galileo": {
+        "name": "伽利略·伽利莱",
+        "known": "天文学家，发现了木星最大的四颗卫星"
+      },
+      "newton": {
+        "name": "艾萨克·牛顿",
+        "known": "物理学家，提出万有引力和运动定律"
+      },
+      "copernicus": {
+        "name": "尼古拉·哥白尼",
+        "known": "天文学家，提出太阳而非地球位于中心"
+      },
+      "darwin": {
+        "name": "查尔斯·达尔文",
+        "known": "博物学家，用自然选择解释生物进化"
+      },
+      "einstein": {
+        "name": "阿尔伯特·爱因斯坦",
+        "known": "物理学家，提出相对论"
+      },
+      "tesla": {
+        "name": "尼古拉·特斯拉",
+        "known": "发明家，以交流电和电动机方面的成就闻名"
+      },
+      "edison": {
+        "name": "托马斯·爱迪生",
+        "known": "留声机的发明者，还研制出实用的电灯泡"
+      },
+      "pasteur": {
+        "name": "路易·巴斯德",
+        "known": "科学家，证明微生物引起发酵，并研制出狂犬病疫苗"
+      },
+      "archimedes": {
+        "name": "阿基米德",
+        "known": "古代数学家，以杠杆、浮力和一声“尤里卡”闻名"
+      },
+      "ibnSina": {
+        "name": "伊本·西那（阿维森纳）",
+        "known": "医学家、哲学家，著有《医典》"
+      },
+      "gutenberg": {
+        "name": "约翰内斯·古腾堡",
+        "known": "印刷商，在欧洲首创金属活字印刷"
+      },
+      "turing": {
+        "name": "艾伦·图灵",
+        "known": "数学家，为计算机科学奠定了基础"
+      },
+      "ramanujan": {
+        "name": "斯里尼瓦瑟·拉马努金",
+        "known": "基本靠自学成才的数学家，以数论研究闻名"
+      },
+      "nobel": {
+        "name": "阿尔弗雷德·诺贝尔",
+        "known": "炸药的发明者，设立了一组举世闻名的年度奖项"
+      },
+      "marieCurie": {
+        "name": "玛丽·居里（居里夫人）",
+        "known": "发现钋和镭的科学家"
+      },
+      "adaLovelace": {
+        "name": "阿达·洛芙莱斯",
+        "known": "数学家，为巴贝奇的分析机发表了早期算法"
+      },
+      "hypatia": {
+        "name": "希帕提娅",
+        "known": "古代亚历山大城的数学家、天文学家和教师"
+      },
+      "maryAnning": {
+        "name": "玛丽·安宁",
+        "known": "化石采集者，发现了鱼龙和蛇颈龙骨架"
+      },
+      "carolineHerschel": {
+        "name": "卡罗琳·赫歇尔",
+        "known": "发现多颗彗星的天文学家"
+      },
+      "emmyNoether": {
+        "name": "埃米·诺特",
+        "known": "数学家，她的定理把对称性与守恒定律联系起来"
+      },
+      "liseMeitner": {
+        "name": "莉泽·迈特纳",
+        "known": "物理学家，为解释核裂变作出重要贡献"
+      },
+      "sofiaKovalevskaya": {
+        "name": "索菲娅·柯瓦列夫斯卡娅",
+        "known": "数学家，在斯德哥尔摩任教的女教授先驱"
+      },
+      "merian": {
+        "name": "玛丽亚·西比拉·梅里安",
+        "known": "博物学家、插画家，记录了昆虫的变态过程"
+      },
+      "hawking": {
+        "name": "斯蒂芬·霍金",
+        "known": "物理学家，以黑洞研究和《时间简史》闻名"
+      },
+      "bernersLee": {
+        "name": "蒂姆·伯纳斯-李",
+        "known": "计算机科学家，万维网的发明者"
+      },
+      "rubik": {
+        "name": "厄尔诺·鲁比克",
+        "known": "建筑师，发明了一种可转动的彩色立方体玩具"
+      },
+      "graceHopper": {
+        "name": "格蕾丝·霍珀",
+        "known": "计算机科学家，研制早期编译器并影响了 COBOL 语言"
+      },
+      "katherineJohnson": {
+        "name": "凯瑟琳·约翰逊",
+        "known": "数学家，为 NASA 的太空任务计算飞行轨道"
+      },
+      "rosalindFranklin": {
+        "name": "罗莎琳德·富兰克林",
+        "known": "化学家，她的 X 射线图像帮助揭示了 DNA 结构"
+      },
+      "janeGoodall": {
+        "name": "珍·古道尔",
+        "known": "灵长类动物学家，以在坦桑尼亚研究野生黑猩猩闻名"
+      },
+      "maryamMirzakhani": {
+        "name": "玛丽亚姆·米尔扎哈尼",
+        "known": "数学家，第一位获得菲尔兹奖的女性"
+      },
+      "tuYouyou": {
+        "name": "屠呦呦",
+        "known": "科学家，发现抗疟药物青蒿素"
+      },
+      "katalinKariko": {
+        "name": "卡塔琳·考里科",
+        "known": "生物化学家，她的研究为 mRNA 疫苗奠定了基础"
+      },
+      "rachelCarson": {
+        "name": "蕾切尔·卡森",
+        "known": "海洋生物学家，《寂静的春天》的作者"
+      },
+      "cleopatra": {
+        "name": "克利奥帕特拉（埃及艳后）",
+        "known": "托勒密王朝最后一位实际掌权的统治者"
+      },
+      "nefertiti": {
+        "name": "娜芙蒂蒂",
+        "known": "古埃及王后，因柏林收藏的彩绘半身像闻名"
+      },
+      "socrates": {
+        "name": "苏格拉底",
+        "known": "古代哲学家，以提问的方式启发学生"
+      },
+      "sunTzu": {
+        "name": "孙武（孙子）",
+        "known": "军事家，相传著有一部十三篇的兵书"
+      },
+      "wuZetian": {
+        "name": "武则天",
+        "known": "中国历史上唯一的正统女皇帝"
+      },
+      "marcoPolo": {
+        "name": "马可·波罗",
+        "known": "威尼斯旅行家，他的游记让欧洲读者认识亚洲"
+      },
+      "mansaMusa": {
+        "name": "曼萨·穆萨",
+        "known": "马里帝国统治者，支持廷巴克图的学术发展"
+      },
+      "ibnBattuta": {
+        "name": "伊本·白图泰",
+        "known": "旅行家，14 世纪走遍非洲和亚洲的许多地方"
+      },
+      "zhengHe": {
+        "name": "郑和",
+        "known": "率领船队七次远航印度洋的航海家"
+      },
+      "sejong": {
+        "name": "世宗大王",
+        "known": "国王，朝鲜文字“训民正音”在其主持下创制"
+      },
+      "joanOfArc": {
+        "name": "圣女贞德",
+        "known": "女英雄，1429 年帮助解除奥尔良之围"
+      },
+      "magellan": {
+        "name": "费迪南德·麦哲伦",
+        "known": "航海家，开启了人类首次环球航行"
+      },
+      "elizabethI": {
+        "name": "伊丽莎白一世",
+        "known": "1558 至 1603 年的英格兰女王，与莎士比亚同时代"
+      },
+      "mariaTheresa": {
+        "name": "玛丽亚·特蕾莎",
+        "known": "哈布斯堡君主，在奥地利推行义务教育"
+      },
+      "sacagawea": {
+        "name": "萨卡加维亚",
+        "known": "刘易斯与克拉克远征队的肖肖尼族翻译"
+      },
+      "lincoln": {
+        "name": "亚伯拉罕·林肯",
+        "known": "颁布《解放奴隶宣言》的美国总统"
+      },
+      "frederickDouglass": {
+        "name": "弗雷德里克·道格拉斯",
+        "known": "致力于废除奴隶制的作家、演说家"
+      },
+      "harrietTubman": {
+        "name": "哈丽特·塔布曼",
+        "known": "“地下铁路”向导，带领许多人逃离奴役"
+      },
+      "queenVictoria": {
+        "name": "维多利亚女王",
+        "known": "1837 至 1901 年在位的英国君主"
+      },
+      "florenceNightingale": {
+        "name": "弗洛伦斯·南丁格尔",
+        "known": "现代护理学的创始人"
+      },
+      "nellieBly": {
+        "name": "娜丽·布莱",
+        "known": "用 72 天环游世界的记者"
+      },
+      "roaldAmundsen": {
+        "name": "罗阿尔·阿蒙森",
+        "known": "探险家，率队首次到达南极点"
+      },
+      "ameliaEarhart": {
+        "name": "阿梅莉亚·埃尔哈特",
+        "known": "第一位独自飞越大西洋的女性"
+      },
+      "edmundHillary": {
+        "name": "埃德蒙·希拉里",
+        "known": "新西兰登山家，1953 年人类首次登顶珠峰的两人之一"
+      },
+      "tenzingNorgay": {
+        "name": "丹增·诺尔盖",
+        "known": "夏尔巴登山家，1953 年人类首次登顶珠峰的两人之一"
+      },
+      "rosaParks": {
+        "name": "罗莎·帕克斯",
+        "known": "民权活动家，她的抗议引发了蒙哥马利公交车抵制运动"
+      },
+      "martinLutherKing": {
+        "name": "马丁·路德·金",
+        "known": "民权领袖，发表过演讲《我有一个梦想》"
+      },
+      "yuriGagarin": {
+        "name": "尤里·加加林",
+        "known": "第一个进入太空的人"
+      },
+      "neilArmstrong": {
+        "name": "尼尔·阿姆斯特朗",
+        "known": "第一个在月球上行走的人"
+      },
+      "junkoTabei": {
+        "name": "田部井淳子",
+        "known": "第一位登上珠峰峰顶的女性"
+      },
+      "murasakiShikibu": {
+        "name": "紫式部",
+        "known": "《源氏物语》的作者，曾在宫廷任职"
+      },
+      "leonardoDaVinci": {
+        "name": "列奥纳多·达·芬奇",
+        "known": "画出《蒙娜丽莎》的艺术家、发明家"
+      },
+      "michelangelo": {
+        "name": "米开朗基罗",
+        "known": "雕塑《大卫》的作者，绘制了西斯廷礼拜堂天顶画"
+      },
+      "cervantes": {
+        "name": "米格尔·德·塞万提斯",
+        "known": "《堂吉诃德》的作者"
+      },
+      "shakespeare": {
+        "name": "威廉·莎士比亚",
+        "known": "剧作家，作品有《哈姆雷特》和《罗密欧与朱丽叶》"
+      },
+      "artemisiaGentileschi": {
+        "name": "阿尔泰米西娅·真蒂莱斯基",
+        "known": "巴洛克画家，作品有《作为绘画寓意的自画像》"
+      },
+      "rembrandt": {
+        "name": "伦勃朗",
+        "known": "画家，作品有《夜巡》和大量自画像"
+      },
+      "hokusai": {
+        "name": "葛饰北斋",
+        "known": "浮世绘画家，作品有《神奈川冲浪里》"
+      },
+      "janeAusten": {
+        "name": "简·奥斯汀",
+        "known": "小说家，著有《傲慢与偏见》和《爱玛》"
+      },
+      "maryShelley": {
+        "name": "玛丽·雪莱",
+        "known": "《弗兰肯斯坦》的作者"
+      },
+      "andersen": {
+        "name": "汉斯·克里斯蒂安·安徒生",
+        "known": "《海的女儿》和《丑小鸭》的作者"
+      },
+      "julesVerne": {
+        "name": "儒勒·凡尔纳",
+        "known": "《海底两万里》的作者"
+      },
+      "tolstoy": {
+        "name": "列夫·托尔斯泰",
+        "known": "《战争与和平》和《安娜·卡列尼娜》的作者"
+      },
+      "monet": {
+        "name": "克劳德·莫奈",
+        "known": "创作《睡莲》系列的印象派画家"
+      },
+      "gaudi": {
+        "name": "安东尼·高迪",
+        "known": "建筑师，设计了巴塞罗那的圣家堂"
+      },
+      "vanGogh": {
+        "name": "文森特·梵高",
+        "known": "画家，作品有《星月夜》和《向日葵》"
+      },
+      "tagore": {
+        "name": "罗宾德拉纳特·泰戈尔",
+        "known": "诗人，著有《吉檀迦利》"
+      },
+      "beatrixPotter": {
+        "name": "毕翠克丝·波特",
+        "known": "作家、插画家，创作了《彼得兔的故事》"
+      },
+      "annaPavlova": {
+        "name": "安娜·巴甫洛娃",
+        "known": "芭蕾舞演员，以《天鹅之死》闻名"
+      },
+      "georgiaOKeeffe": {
+        "name": "乔治亚·欧姬芙",
+        "known": "画家，以巨幅花卉和新墨西哥州风景闻名"
+      },
+      "agathaChristie": {
+        "name": "阿加莎·克里斯蒂",
+        "known": "推理作家，创造了波洛和马普尔小姐"
+      },
+      "saintExupery": {
+        "name": "安托万·德·圣-埃克苏佩里",
+        "known": "飞行员，《小王子》的作者"
+      },
+      "fridaKahlo": {
+        "name": "弗里达·卡罗",
+        "known": "画家，以自画像和墨西哥民间元素闻名"
+      },
+      "astridLindgren": {
+        "name": "阿斯特丽德·林格伦",
+        "known": "《长袜子皮皮》的作者"
+      },
+      "tolkien": {
+        "name": "J. R. R. 托尔金",
+        "known": "《霍比特人》和《魔戒》的作者"
+      },
+      "toveJansson": {
+        "name": "托芙·扬松",
+        "known": "作家、画家，创造了姆明一族"
+      },
+      "garciaMarquez": {
+        "name": "加西亚·马尔克斯",
+        "known": "《百年孤独》的作者"
+      },
+      "wislawaSzymborska": {
+        "name": "维斯瓦娃·辛波斯卡",
+        "known": "诗人，1996 年诺贝尔文学奖得主"
+      },
+      "toniMorrison": {
+        "name": "托妮·莫里森",
+        "known": "《宠儿》和《所罗门之歌》的作者"
+      },
+      "mayaAngelou": {
+        "name": "玛雅·安吉洛",
+        "known": "诗人，《我知道笼中鸟为何歌唱》的作者"
+      },
+      "yayoiKusama": {
+        "name": "草间弥生",
+        "known": "艺术家，以波点、南瓜和镜屋闻名"
+      },
+      "zahaHadid": {
+        "name": "扎哈·哈迪德",
+        "known": "以流动曲线建筑闻名的建筑师"
+      }
+    }
+  }
+}

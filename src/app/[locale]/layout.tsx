@@ -8,6 +8,8 @@ import type { Metadata, Viewport } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
+import { AdSenseScript } from '@/components/ads/AdSenseScript';
+import { ADSENSE_CLIENT } from '@/config/ads';
 import './globals.css';
 import Script from 'next/script';
 
@@ -95,6 +97,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {ADSENSE_CLIENT && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
         {/* 添加调试信息 */}
         {process.env.NODE_ENV === 'production' && (
           <>
@@ -118,6 +121,9 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
             <Footer />
           </div>
         </NextIntlClientProvider>
+        {process.env.NODE_ENV === 'production' && ADSENSE_CLIENT && (
+          <AdSenseScript client={ADSENSE_CLIENT} />
+        )}
         {process.env.NODE_ENV === 'production' && (
           <>
             {/* 在生产环境中输出调试信息到控制台 */}

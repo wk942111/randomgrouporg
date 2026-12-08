@@ -1,0 +1,138 @@
+{
+  "name": "隨機字串產生器",
+  "summary": "線上產生隨機字串與隨機代碼：英數字、十六進位、Base64url、優惠碼、UUID v4，一次最多 500 組。",
+  "meta": {
+    "title": "隨機字串產生器 - 線上產生亂數代碼、十六進位、UUID",
+    "description": "免費線上隨機字串產生器，可自訂長度與字元，批次產生英數字亂碼、十六進位字串、優惠碼和 UUID v4，並可複製或匯出成 TXT、CSV、JSON 檔案。"
+  },
+  "title": "隨機字串產生器",
+  "subtitle": "依照你要的長度和字元產生隨機字串、代碼與 token。可以直接套用預設，也可以自訂規則，還能看到總共有多少種可能。",
+  "howTo": [
+    {
+      "title": "選擇預設或設定長度",
+      "description": "可以從「英數字」、「十六進位」、「優惠碼」等預設開始，也可以自行設定長度（最多 256 個字元）和數量（最多 500 組）。"
+    },
+    {
+      "title": "選擇字元",
+      "description": "勾選大寫、小寫、數字或符號，也能加入自訂字元、排除容易看錯的字元。前綴、分組和不重複規則都在「更多設定」裡。"
+    },
+    {
+      "title": "複製或匯出",
+      "description": "更改設定後結果會自動更新，點選「產生」就能換一批。可以複製單組或全部，也可以匯出 TXT、CSV 或 JSON。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "優惠碼、兌換碼與邀請碼",
+      "description": "產生像 K7PM-3XRA-9TQW 這樣不含易混淆字元的代碼，可加上 SPRING- 之類的前綴，再匯出 CSV 給商店或活動使用。"
+    },
+    {
+      "title": "開發用測試資料",
+      "description": "用固定長度的英數字、十六進位或 Base64url 隨機值填入資料庫、表單和 API 請求，還能匯出成 JSON。"
+    },
+    {
+      "title": "編號與檔名",
+      "description": "不想用一看就知道順序的流水號時，可以替紀錄、資料夾、上傳檔案和標籤產生 UUID v4 或較短的隨機編號。"
+    },
+    {
+      "title": "遊戲與課堂",
+      "description": "用指定的字元產生房間代碼、摸彩券號碼、待破解的密文，或是打字練習內容。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "產生的字串有多隨機？",
+      "answer": "每個字元都由瀏覽器的加密等級安全亂數（Web Crypto）選出，並避免了取餘數造成的偏差。整個過程都在你的裝置上完成，字串不會上傳，也不會儲存，重新整理頁面後就會消失。"
+    },
+    {
+      "question": "熵（位元）是什麼意思？",
+      "answer": "它代表一個字串有多難猜中。由大小寫英文字母和數字組成的 16 字元字串有 62¹⁶ 種可能，約 4.77 × 10²⁸ 種，相當於約 95.3 位元。每多 1 位元，可能數就加倍。工具計算時也會納入你選的規則。"
+    },
+    {
+      "question": "要怎麼批次產生優惠碼或兌換碼？",
+      "answer": "選擇「優惠碼」預設，就會用大寫字母和數字產生 XXXX-XXXX-XXXX 格式的代碼，並去掉 0、O、1、I。在「更多設定」裡可以加上前綴或調整分組。"
+    },
+    {
+      "question": "會出現重複的字串嗎？",
+      "answer": "勾選「結果不重複」時，同一批結果裡不會重複。不同批次之間不會互相比對，如果分好幾次產生，請在試算表或資料庫裡再檢查一次。"
+    },
+    {
+      "question": "UUID 保證不會重複嗎？",
+      "answer": "無法百分之百保證。UUID v4 有 122 個隨機位元，重複的機率極低，但不是零。如果重複會造成損失，請在資料庫另外加上唯一限制。"
+    },
+    {
+      "question": "可以當成密碼或 API 金鑰嗎？",
+      "answer": "重要帳號建議使用密碼管理工具，它不但能產生密碼，也能安全保存。正式環境的金鑰和 token 應該在你自己的伺服器上用安全函式庫產生。這個工具比較適合產生代碼、編號和測試資料。"
+    }
+  ],
+  "ui": {
+    "presetsLabel": "預設",
+    "presets": {
+      "alphanumeric": "英數字",
+      "hex": "十六進位",
+      "base64url": "Base64url",
+      "coupon": "優惠碼",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "長度（1–{max}）",
+    "countLabel": "數量（1–{max}）",
+    "generateButton": "產生",
+    "charsetLabel": "字元類型",
+    "types": {
+      "upper": "大寫字母",
+      "lower": "小寫字母",
+      "digits": "數字",
+      "symbols": "符號"
+    },
+    "customLabel": "自訂字元",
+    "customHint": "會加到上面勾選的類型裡，空格和重複的字元會略過。",
+    "excludeAmbiguous": "排除容易混淆的字元",
+    "moreOptions": "更多設定",
+    "uniqueStrings": "結果不重複",
+    "atLeastOne": "每種勾選的類型至少出現一個",
+    "uniqueChars": "同一字串內字元不重複",
+    "prefixLabel": "前綴",
+    "suffixLabel": "後綴",
+    "groupLabel": "每組字元數",
+    "groupHint": "0 表示不分組",
+    "separatorLabel": "分隔符號",
+    "extraLengthHint": "前綴、後綴和分隔符號不計入長度。",
+    "resultsTitle": "隨機字串",
+    "empty": "點選「產生」來產生隨機字串。",
+    "copyOne": "複製",
+    "copyItemLabel": "複製第 {number} 組字串",
+    "copyAll": "全部複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "exportJson": "匯出 JSON",
+    "csvIndex": "編號",
+    "csvString": "字串",
+    "statEntropy": "每組字串的熵",
+    "statCombinations": "可能的組合數",
+    "statCharset": "可用字元數",
+    "bits": "{bits} 位元",
+    "statsNote": "依目前的字元、長度和規則計算。前綴、後綴和分隔符號不會增加隨機性。",
+    "uuidNote": "UUID v4 由 32 個十六進位字元組成，格式為 8-4-4-4-12。128 位元中有 122 位元是隨機的，其餘 6 位元用來標示版本與變體。",
+    "errorNoChars": "請至少選擇一種字元類型，或輸入自訂字元。",
+    "errorTooShort": "勾選「{option}」時，長度至少要 {min}。",
+    "errorTooLong": "勾選「{option}」時，目前的字元最多只能組成 {size} 個字元的字串。請縮短長度（目前是 {length}）或增加字元。",
+    "errorNotEnough": "依目前的設定，不同的字串只有 {size} 組。請減少數量、增加長度，或取消勾選「{option}」。",
+    "reference": {
+      "title": "不同字元集與長度的組合數",
+      "intro": "可能的字串數量等於字元數的「長度」次方。每格第二行是熵，也就是這個數量以 2 為底的對數。",
+      "colCharset": "字元集",
+      "colLength": "長度 {length}",
+      "rows": {
+        "digits": "純數字",
+        "hex": "十六進位",
+        "lower": "小寫字母",
+        "coupon": "大寫字母和數字（不含易混淆字元）",
+        "alphanumeric": "大小寫字母和數字",
+        "base64url": "Base64url",
+        "all": "字母、數字和符號"
+      },
+      "note": "表中假設每個字元都是獨立抽出。「每種勾選的類型至少出現一個」等規則會讓組合數變少，上方工具顯示的數值已經把這些規則算進去。"
+    }
+  }
+}

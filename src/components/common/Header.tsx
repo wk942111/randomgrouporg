@@ -12,10 +12,21 @@ const MEGA_MENU_WIDTH_CLASSES = ['w-72', 'w-72', 'w-[34rem]', 'w-[48rem]', 'w-[6
 
 // 分类下的工具超过这个数量时，下拉面板改为两列，避免超出屏幕高度
 const TWO_COLUMN_THRESHOLD = 8;
+// 再多时改为三列
+const THREE_COLUMN_THRESHOLD = 18;
+
+/** 分类下拉面板的宽度与列数 */
+function getPanelLayout(toolCount: number): { width: string; grid: string } {
+  if (toolCount > THREE_COLUMN_THRESHOLD) return { width: 'w-[48rem]', grid: 'grid grid-cols-3 gap-x-2' };
+  if (toolCount > TWO_COLUMN_THRESHOLD) return { width: 'w-[34rem]', grid: 'grid grid-cols-2 gap-x-2' };
+  return { width: 'w-72', grid: '' };
+}
 
 const PANEL_POSITION_CLASSES = {
   left: 'left-0',
   right: 'right-0',
+  // 三列面板：从按钮左侧开始展开，避免超出屏幕右侧
+  wide: '-left-48',
   // 相对 <header> 定位，在页眉内容区居中展开，避免多列面板超出屏幕
   full: 'inset-x-0 flex justify-center px-4',
 };
@@ -26,8 +37,8 @@ interface NavDropdownProps {
   openId: string | null;
   onOpenChange: (id: string | null) => void;
   buttonClassName: string;
-  /** 面板对齐方式：靠左、靠右，或撑满整个页眉宽度（用于多列合并菜单） */
-  align?: 'left' | 'right' | 'full';
+  /** 面板对齐方式：靠左、靠右、三列面板左移，或撑满整个页眉宽度（用于多列合并菜单） */
+  align?: 'left' | 'right' | 'wide' | 'full';
   children: ReactNode;
 }
 
@@ -167,24 +178,20 @@ export const Header = () => {
                     buttonClassName={categoryButtonClass}
                     // 两列面板较宽，靠后的分类向左展开，避免超出屏幕右侧
                     align={
-                      group.tools.length > TWO_COLUMN_THRESHOLD && index >= toolGroups.length / 2
-                        ? 'right'
-                        : 'left'
+                      group.tools.length > THREE_COLUMN_THRESHOLD
+                        ? 'wide'
+                        : group.tools.length > TWO_COLUMN_THRESHOLD && index >= toolGroups.length / 2
+                          ? 'right'
+                          : 'left'
                     }
                   >
                     <div
-                      className={`${
-                        group.tools.length > TWO_COLUMN_THRESHOLD ? 'w-[34rem]' : 'w-72'
-                      } rounded-xl border border-neutral-200 bg-white shadow-lg`}
+                      className={`${getPanelLayout(group.tools.length).width} rounded-xl border border-neutral-200 bg-white shadow-lg`}
                     >
                       <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">
                         {t(`toolCategories.${group.category}`)}
                       </p>
-                      <div
-                        className={`px-2 pb-2 ${
-                          group.tools.length > TWO_COLUMN_THRESHOLD ? 'grid grid-cols-2 gap-x-2' : ''
-                        }`}
-                      >
+                      <div className={`px-2 pb-2 ${getPanelLayout(group.tools.length).grid}`}>
                         {group.tools.map((tool) => (
                           <ToolMenuLink
                             key={tool.id}

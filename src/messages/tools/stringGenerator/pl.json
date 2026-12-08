@@ -1,0 +1,138 @@
+{
+  "name": "Generator losowych znaków",
+  "summary": "Twórz losowe ciągi znaków i kody: alfanumeryczne, hex, Base64url, kody rabatowe i UUID v4, do 500 naraz.",
+  "meta": {
+    "title": "Generator Losowych Znaków | Losowe Kody, Hex, UUID",
+    "description": "Darmowy generator losowych ciągów znaków: kody alfanumeryczne, ciągi hex, kody rabatowe i UUID v4. Wybierz długość i znaki, a potem skopiuj lub wyeksportuj."
+  },
+  "title": "Generator Losowych Ciągów Znaków",
+  "subtitle": "Twórz losowe ciągi znaków, kody i tokeny o potrzebnej długości i z wybranych znaków. Zacznij od szablonu albo ustaw własne reguły i sprawdź, ile jest możliwych kombinacji.",
+  "howTo": [
+    {
+      "title": "Wybierz szablon lub długość",
+      "description": "Zacznij od szablonu, na przykład „Alfanumeryczny”, „Hex” lub „Kod rabatowy”, albo ustaw długość (do 256 znaków) i liczbę ciągów (do 500)."
+    },
+    {
+      "title": "Wybierz znaki",
+      "description": "Zaznacz wielkie litery, małe litery, cyfry lub symbole, dodaj własne znaki i pomiń te, które łatwo pomylić. Prefiks, grupy i reguły bez powtórzeń znajdziesz w sekcji „Więcej opcji”."
+    },
+    {
+      "title": "Skopiuj lub wyeksportuj",
+      "description": "Lista zmienia się razem z ustawieniami. Kliknij „Generuj”, aby otrzymać nową, a potem skopiuj jeden ciąg lub wszystkie albo wyeksportuj je do pliku TXT, CSV lub JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kody rabatowe, vouchery i zaproszenia",
+      "description": "Twórz kody w rodzaju K7PM-3XRA-9TQW bez znaków, które łatwo pomylić, dodaj prefiks, na przykład LATO-, i wyeksportuj listę do CSV dla sklepu lub wydarzenia."
+    },
+    {
+      "title": "Dane testowe dla programistów",
+      "description": "Wypełniaj bazy danych, formularze i zapytania API wartościami alfanumerycznymi, hex lub Base64url o stałej długości, a listę zapisz jako JSON."
+    },
+    {
+      "title": "Identyfikatory i nazwy plików",
+      "description": "Generuj UUID v4 lub krótkie losowe identyfikatory dla rekordów, folderów, przesyłanych plików i etykiet, gdy kolejny numer zdradzałby zbyt wiele."
+    },
+    {
+      "title": "Gry i lekcje",
+      "description": "Przygotuj kody pokojów, numery losów, tajne wiadomości do rozszyfrowania albo ćwiczenia z pisania na klawiaturze z wybranych przez siebie znaków."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak bardzo losowe są ciągi?",
+      "answer": "Każdy znak wybiera kryptograficznie bezpieczny generator liczb losowych Twojej przeglądarki (Web Crypto), bez faworyzowania któregokolwiek z nich. Wszystko dzieje się na Twoim urządzeniu: ciągi nie są przesyłane ani zapisywane i znikają po odświeżeniu strony."
+    },
+    {
+      "question": "Co oznacza entropia w bitach?",
+      "answer": "Pokazuje, jak trudno odgadnąć dany ciąg. Ciąg 16 znaków złożony z liter i cyfr ma 62¹⁶ możliwości, czyli około 4,77 × 10²⁸, co odpowiada mniej więcej 95,3 bitu. Każdy dodatkowy bit podwaja liczbę możliwości. Obliczenia uwzględniają wybrane reguły."
+    },
+    {
+      "question": "Jak wygenerować kody rabatowe?",
+      "answer": "Wybierz szablon „Kod rabatowy”. Tworzy on kody w formacie XXXX-XXXX-XXXX z wielkich liter i cyfr, bez 0, O, 1 i I. W sekcji „Więcej opcji” możesz dodać prefiks lub zmienić grupy."
+    },
+    {
+      "question": "Czy ten sam ciąg może pojawić się dwa razy?",
+      "answer": "Nie na jednej liście, o ile zaznaczono „Bez powtarzających się ciągów”. Osobno utworzone listy nie są ze sobą porównywane, więc jeśli generujesz kody w kilku partiach, sprawdź powtórzenia w arkuszu lub bazie danych."
+    },
+    {
+      "question": "Czy UUID zawsze jest unikalny?",
+      "answer": "Nie ma na to całkowitej gwarancji. UUID v4 ma 122 losowe bity, więc powtórzenie jest skrajnie mało prawdopodobne, ale nie niemożliwe. Jeśli powtórzenie mogłoby wyrządzić szkodę, ustaw też ograniczenie unikalności w bazie danych."
+    },
+    {
+      "question": "Czy mogę używać ciągów jako haseł lub kluczy API?",
+      "answer": "Do ważnych kont lepiej używać menedżera haseł, który tworzy hasło i bezpiecznie je przechowuje. Klucze i tokeny do systemów produkcyjnych generuj na własnym serwerze, za pomocą biblioteki bezpieczeństwa. To narzędzie służy do tworzenia kodów, identyfikatorów, danych testowych i podobnych zadań."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Szablony",
+    "presets": {
+      "alphanumeric": "Alfanumeryczny",
+      "hex": "Hex",
+      "base64url": "Base64url",
+      "coupon": "Kod rabatowy",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Długość (1–{max})",
+    "countLabel": "Liczba ciągów (1–{max})",
+    "generateButton": "Generuj",
+    "charsetLabel": "Znaki",
+    "types": {
+      "upper": "Wielkie litery",
+      "lower": "Małe litery",
+      "digits": "Cyfry",
+      "symbols": "Symbole"
+    },
+    "customLabel": "Własne znaki",
+    "customHint": "Zostaną dodane do rodzajów zaznaczonych wyżej. Spacje i powtórzone znaki są pomijane.",
+    "excludeAmbiguous": "Pomiń znaki łatwe do pomylenia",
+    "moreOptions": "Więcej opcji",
+    "uniqueStrings": "Bez powtarzających się ciągów",
+    "atLeastOne": "Co najmniej jeden znak każdego zaznaczonego rodzaju",
+    "uniqueChars": "Bez powtórzeń znaków w jednym ciągu",
+    "prefixLabel": "Prefiks",
+    "suffixLabel": "Sufiks",
+    "groupLabel": "Znaki w grupie",
+    "groupHint": "0 = bez grup",
+    "separatorLabel": "Separator",
+    "extraLengthHint": "Prefiks, sufiks i separatory nie wliczają się do długości.",
+    "resultsTitle": "Losowe ciągi",
+    "empty": "Kliknij „Generuj”, aby utworzyć losowe ciągi znaków.",
+    "copyOne": "Kopiuj",
+    "copyItemLabel": "Kopiuj ciąg nr {number}",
+    "copyAll": "Kopiuj wszystko",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "exportJson": "Eksportuj JSON",
+    "csvIndex": "Nr",
+    "csvString": "Ciąg",
+    "statEntropy": "Entropia ciągu",
+    "statCombinations": "Możliwe ciągi",
+    "statCharset": "Dostępne znaki",
+    "bits": "{bits} bit",
+    "statsNote": "Obliczono dla bieżących znaków, długości i reguł. Prefiks, sufiks i separatory nie zwiększają losowości.",
+    "uuidNote": "UUID v4 to 32 cyfry szesnastkowe w układzie 8-4-4-4-12. Ze 128 bitów losowe są 122, a pozostałe 6 oznacza wersję i wariant.",
+    "errorNoChars": "Zaznacz co najmniej jeden rodzaj znaków lub wpisz własne znaki.",
+    "errorTooShort": "Przy opcji „{option}” długość musi wynosić co najmniej {min}.",
+    "errorTooLong": "Przy opcji „{option}” maksymalna długość dla tych znaków to {size}. Zmniejsz długość (teraz {length}) lub dodaj znaki.",
+    "errorNotEnough": "Liczba różnych ciągów przy tych ustawieniach to tylko {size}. Zmniejsz liczbę ciągów, zwiększ długość lub odznacz „{option}”.",
+    "reference": {
+      "title": "Liczba kombinacji według znaków i długości",
+      "intro": "Liczba możliwych ciągów to liczba dostępnych znaków podniesiona do potęgi równej długości. Drugi wiersz w każdej komórce to entropia w bitach, czyli logarytm tej liczby o podstawie 2.",
+      "colCharset": "Zestaw znaków",
+      "colLength": "Długość {length}",
+      "rows": {
+        "digits": "Same cyfry",
+        "hex": "Szesnastkowy (hex)",
+        "lower": "Małe litery",
+        "coupon": "Wielkie litery i cyfry bez łatwych do pomylenia",
+        "alphanumeric": "Litery i cyfry",
+        "base64url": "Base64url",
+        "all": "Litery, cyfry i symbole"
+      },
+      "note": "Tabela zakłada, że każdy znak jest losowany niezależnie. Reguły takie jak „Co najmniej jeden znak każdego zaznaczonego rodzaju” zmniejszają tę liczbę, a wartości podane w narzędziu powyżej już je uwzględniają."
+    }
+  }
+}

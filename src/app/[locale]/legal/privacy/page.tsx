@@ -3,6 +3,13 @@ import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pageAlternates } from '@/lib/site';
 
+/** AdSense 要求在隐私政策中提供的说明和退出链接 */
+const AD_PRIVACY_LINKS = [
+  { key: 'adsSettings', href: 'https://adssettings.google.com/' },
+  { key: 'partnerSites', href: 'https://policies.google.com/technologies/partner-sites' },
+  { key: 'optOut', href: 'https://www.aboutads.info/choices/' },
+] as const;
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'metadata.privacy' });
 
@@ -59,6 +66,32 @@ export default function Privacy() {
           <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-600">
             {t('sections.technical.list').split('|').map((item, index) => (
               <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="text-2xl font-semibold text-gray-900">{t('sections.ads.title')}</h2>
+          <p className="mt-4 text-gray-600">
+            {t('sections.ads.content')}
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-600">
+            {t('sections.ads.list').split('|').map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+          <ul className="mt-4 space-y-2">
+            {AD_PRIVACY_LINKS.map(({ key, href }) => (
+              <li key={key}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-600 underline hover:text-primary-700"
+                >
+                  {t(`sections.ads.${key}`)}
+                </a>
+              </li>
             ))}
           </ul>
         </section>

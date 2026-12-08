@@ -1,6 +1,5 @@
 import { GroupGenerator } from '@/components/generator/GroupGenerator';
 import { useTranslations } from 'next-intl';
-import { AdContainer } from '@/components/ads/AdContainer';
 import { MoreToolsStrip } from '@/components/tools/MoreToolsStrip';
 import type { Metadata } from 'next';
 import { pageAlternates } from '@/lib/site';

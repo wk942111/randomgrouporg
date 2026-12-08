@@ -54,7 +54,18 @@ export type ToolIconName =
   | 'd20'
   | 'flag'
   | 'question'
-  | 'food';
+  | 'food'
+  | 'sparkle'
+  | 'at'
+  | 'music'
+  | 'mic'
+  | 'quote'
+  | 'text'
+  | 'key'
+  | 'cake'
+  | 'star'
+  | 'heart'
+  | 'checks';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -65,6 +76,8 @@ export interface ToolConfig {
   icon: ToolIconName;
   /** 相关工具 id，用于页面底部互链 */
   related: string[];
+  /** 内容面向儿童：广告按儿童内容处理，不投放个性化广告 */
+  childDirected?: boolean;
 }
 
 /** 首页的随机分组工具，只用于目录页和相关推荐，不生成新路由 */
@@ -119,14 +132,26 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-number-generator',
     category: 'random',
     icon: 'number',
-    related: ['numberWheel', 'letterGenerator', 'dateGenerator', 'teamGenerator', 'classroomTimer'],
+    related: [
+      'stringGenerator',
+      'numberWheel',
+      'letterGenerator',
+      'dateGenerator',
+      'teamGenerator',
+    ],
   },
   {
     id: 'letterGenerator',
     slug: 'random-letter-generator',
     category: 'random',
     icon: 'letter',
-    related: ['wordGenerator', 'numberGenerator', 'objectGenerator', 'animalGenerator'],
+    related: [
+      'stringGenerator',
+      'wordGenerator',
+      'numberGenerator',
+      'objectGenerator',
+      'animalGenerator',
+    ],
   },
   {
     id: 'countryGenerator',
@@ -147,7 +172,27 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-word-generator',
     category: 'random',
     icon: 'word',
-    related: ['letterGenerator', 'objectGenerator', 'pictionaryWords', 'charadesGenerator'],
+    related: [
+      'sentenceGenerator',
+      'letterGenerator',
+      'objectGenerator',
+      'pictionaryWords',
+      'charadesGenerator',
+    ],
+  },
+  {
+    id: 'factGenerator',
+    slug: 'random-fact-generator',
+    category: 'random',
+    icon: 'sparkle',
+    related: ['triviaGenerator', 'quoteGenerator', 'questionGenerator', 'animalGenerator'],
+  },
+  {
+    id: 'quoteGenerator',
+    slug: 'random-quote-generator',
+    category: 'random',
+    icon: 'quote',
+    related: ['factGenerator', 'topicGenerator', 'sentenceGenerator', 'wordGenerator'],
   },
   {
     id: 'animalGenerator',
@@ -195,14 +240,35 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-name-generator',
     category: 'random',
     icon: 'idCard',
-    related: ['characterGenerator', 'namePicker', 'letterGenerator'],
+    related: ['usernameGenerator', 'characterGenerator', 'namePicker', 'letterGenerator'],
+  },
+  {
+    id: 'usernameGenerator',
+    slug: 'random-username-generator',
+    category: 'random',
+    icon: 'at',
+    related: ['nameGenerator', 'stringGenerator', 'teamNameGenerator', 'characterGenerator'],
+  },
+  {
+    id: 'celebrityGenerator',
+    slug: 'random-celebrity-generator',
+    category: 'random',
+    icon: 'star',
+    related: ['charadesGenerator', 'movieGenerator', 'songGenerator', 'birthdayGenerator'],
   },
   {
     id: 'movieGenerator',
     slug: 'random-movie-generator',
     category: 'random',
     icon: 'film',
-    related: ['characterGenerator', 'spinWheel', 'charadesGenerator'],
+    related: ['songGenerator', 'characterGenerator', 'spinWheel', 'charadesGenerator'],
+  },
+  {
+    id: 'songGenerator',
+    slug: 'random-song-generator',
+    category: 'random',
+    icon: 'music',
+    related: ['movieGenerator', 'celebrityGenerator', 'charadesGenerator', 'spinWheel'],
   },
   {
     id: 'characterGenerator',
@@ -222,7 +288,21 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-date-generator',
     category: 'random',
     icon: 'calendar',
-    related: ['numberGenerator', 'nameGenerator', 'listRandomizer'],
+    related: ['birthdayGenerator', 'numberGenerator', 'nameGenerator', 'listRandomizer'],
+  },
+  {
+    id: 'birthdayGenerator',
+    slug: 'random-birthday-generator',
+    category: 'random',
+    icon: 'cake',
+    related: ['dateGenerator', 'nameGenerator', 'celebrityGenerator', 'characterGenerator'],
+  },
+  {
+    id: 'stringGenerator',
+    slug: 'random-string-generator',
+    category: 'random',
+    icon: 'key',
+    related: ['numberGenerator', 'letterGenerator', 'usernameGenerator', 'listRandomizer'],
   },
   {
     id: 'listRandomizer',
@@ -285,7 +365,27 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-question-generator',
     category: 'classroom',
     icon: 'question',
-    related: ['namePicker', 'wouldYouRather', 'triviaGenerator', 'groupGenerator'],
+    related: [
+      'topicGenerator',
+      'namePicker',
+      'wouldYouRather',
+      'triviaGenerator',
+      'groupGenerator',
+    ],
+  },
+  {
+    id: 'topicGenerator',
+    slug: 'random-topic-generator',
+    category: 'classroom',
+    icon: 'mic',
+    related: ['questionGenerator', 'namePicker', 'classroomTimer', 'sentenceGenerator'],
+  },
+  {
+    id: 'sentenceGenerator',
+    slug: 'random-sentence-generator',
+    category: 'classroom',
+    icon: 'text',
+    related: ['wordGenerator', 'topicGenerator', 'quoteGenerator', 'pictionaryWords'],
   },
   {
     id: 'spinWheel',
@@ -306,14 +406,14 @@ export const TOOLS: ToolConfig[] = [
     slug: 'yes-or-no-wheel',
     category: 'games',
     icon: 'wheel',
-    related: ['yesNoButton', 'spinWheel', 'coinFlip', 'diceRoller', 'namePicker'],
+    related: ['yesNoQuestions', 'yesNoButton', 'spinWheel', 'coinFlip', 'diceRoller'],
   },
   {
     id: 'yesNoButton',
     slug: 'yes-or-no-button',
     category: 'games',
     icon: 'button',
-    related: ['yesNoWheel', 'coinFlip', 'spinWheel', 'diceRoller'],
+    related: ['yesNoQuestions', 'yesNoWheel', 'coinFlip', 'spinWheel', 'diceRoller'],
   },
   {
     id: 'coinFlip',
@@ -349,19 +449,34 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'split',
     related: [
+      'wouldYouRatherCouples',
       'wouldYouRatherKids',
       'questionGenerator',
       'truthOrDare',
-      'charadesGenerator',
       'yesNoWheel',
     ],
   },
   {
     id: 'wouldYouRatherKids',
     slug: 'would-you-rather-questions-for-kids',
+    childDirected: true,
     category: 'games',
     icon: 'smile',
     related: ['wouldYouRather', 'charadesGenerator', 'triviaGenerator', 'questionGenerator'],
+  },
+  {
+    id: 'wouldYouRatherCouples',
+    slug: 'would-you-rather-questions-for-couples',
+    category: 'games',
+    icon: 'heart',
+    related: ['wouldYouRather', 'questionGenerator', 'truthOrDare', 'yesNoQuestions'],
+  },
+  {
+    id: 'yesNoQuestions',
+    slug: 'yes-or-no-questions',
+    category: 'games',
+    icon: 'checks',
+    related: ['yesNoButton', 'yesNoWheel', 'questionGenerator', 'wouldYouRather'],
   },
   {
     id: 'truthOrDare',
@@ -369,11 +484,11 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'chat',
     related: [
+      'wouldYouRatherCouples',
       'triviaGenerator',
       'questionGenerator',
       'wouldYouRather',
       'charadesGenerator',
-      'pictionaryWords',
     ],
   },
   {
@@ -381,14 +496,26 @@ export const TOOLS: ToolConfig[] = [
     slug: 'charades-generator',
     category: 'games',
     icon: 'mask',
-    related: ['triviaGenerator', 'pictionaryWords', 'truthOrDare', 'teamGenerator'],
+    related: [
+      'celebrityGenerator',
+      'triviaGenerator',
+      'pictionaryWords',
+      'truthOrDare',
+      'teamGenerator',
+    ],
   },
   {
     id: 'triviaGenerator',
     slug: 'random-trivia-generator',
     category: 'games',
     icon: 'bulb',
-    related: ['questionGenerator', 'wouldYouRatherKids', 'charadesGenerator', 'teamGenerator'],
+    related: [
+      'factGenerator',
+      'questionGenerator',
+      'wouldYouRatherKids',
+      'charadesGenerator',
+      'teamGenerator',
+    ],
   },
   {
     id: 'pictionaryWords',
@@ -406,8 +533,12 @@ export const TOOLS: ToolConfig[] = [
 export const NUMBER_PRESETS: { min: number; max: number }[] = [
   { min: 1, max: 3 },
   { min: 1, max: 4 },
+  { min: 1, max: 5 },
   { min: 1, max: 6 },
+  { min: 1, max: 8 },
   { min: 1, max: 10 },
+  { min: 1, max: 20 },
+  { min: 1, max: 30 },
   { min: 1, max: 100 },
 ];
 
@@ -415,11 +546,18 @@ export function getNumberPresetPath(preset: { min: number; max: number }): strin
   return `/random-number-generator/${preset.min}-${preset.max}`;
 }
 
+/** 随机数工具的 4 位数子页面（含前导零），从随机数页和字符串页进入，不进导航 */
+export const FOUR_DIGIT_PATH = '/random-number-generator/4-digit';
+
 /** 骰子工具的 d20 子页面，从骰子页和 DnD 骰子页进入，不进导航 */
 export const D20_PATH = '/dice-roller/d20';
 
 /** 除工具页外，其他需要注册路由和写入 sitemap 的子页面 */
-export const EXTRA_TOOL_PATHS: string[] = [...NUMBER_PRESETS.map(getNumberPresetPath), D20_PATH];
+export const EXTRA_TOOL_PATHS: string[] = [
+  ...NUMBER_PRESETS.map(getNumberPresetPath),
+  FOUR_DIGIT_PATH,
+  D20_PATH,
+];
 
 export const TOOL_CATEGORIES: ToolCategory[] = ['grouping', 'random', 'classroom', 'games'];
 

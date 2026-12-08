@@ -1,0 +1,138 @@
+{
+  "name": "Generador de códigos aleatorios",
+  "summary": "Genera cadenas y códigos aleatorios: alfanuméricos, hexadecimales, Base64url, cupones y UUID v4, hasta 500 a la vez.",
+  "meta": {
+    "title": "Generador de Cadenas y Códigos Aleatorios | Hex, UUID",
+    "description": "Generador gratis de cadenas aleatorias. Crea códigos alfanuméricos, hexadecimales, cupones o UUID v4, elige la longitud y los caracteres, y copia o exporta."
+  },
+  "title": "Generador de Cadenas y Códigos Aleatorios",
+  "subtitle": "Crea cadenas, códigos y tokens aleatorios con la longitud y los caracteres que necesites. Empieza con un formato predefinido o pon tus propias reglas y mira cuántas combinaciones hay.",
+  "howTo": [
+    {
+      "title": "Elige un formato o una longitud",
+      "description": "Empieza con un formato como “Alfanumérico”, “Hexadecimal” o “Cupón”, o fija la longitud (hasta 256 caracteres) y la cantidad (hasta 500 cadenas)."
+    },
+    {
+      "title": "Elige los caracteres",
+      "description": "Marca mayúsculas, minúsculas, números o símbolos, añade tus propios caracteres y excluye los que se confunden. En “Más opciones” están el prefijo, los grupos y las reglas contra repeticiones."
+    },
+    {
+      "title": "Copia o exporta",
+      "description": "La lista se actualiza al cambiar los ajustes. Haz clic en “Generar” para crear otra y copia una cadena o todas, o expórtalas en TXT, CSV o JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cupones, vales e invitaciones",
+      "description": "Crea códigos como K7PM-3XRA-9TQW, sin caracteres que se confundan, añade un prefijo como PROMO- y exporta la lista en CSV para tu tienda o evento."
+    },
+    {
+      "title": "Datos de prueba para desarrollo",
+      "description": "Rellena bases de datos, formularios y peticiones a una API con valores alfanuméricos, hexadecimales o Base64url de longitud fija y guarda la lista en JSON."
+    },
+    {
+      "title": "Identificadores y nombres de archivo",
+      "description": "Genera UUID v4 o identificadores cortos para registros, carpetas, archivos subidos y etiquetas cuando una numeración correlativa daría demasiadas pistas."
+    },
+    {
+      "title": "Juegos y clases",
+      "description": "Prepara códigos de sala, números de rifa, mensajes secretos para descifrar o ejercicios de mecanografía con los caracteres que elijas."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Hasta qué punto son aleatorias las cadenas?",
+      "answer": "Cada carácter se elige con el generador de números aleatorios criptográficamente seguro del navegador (Web Crypto), sin favorecer a ninguno. Todo ocurre en tu dispositivo: las cadenas no se suben ni se guardan, y desaparecen al recargar la página."
+    },
+    {
+      "question": "¿Qué significa la entropía en bits?",
+      "answer": "Indica lo difícil que es adivinar una cadena. Una de 16 caracteres con letras y números tiene 62¹⁶ posibilidades, unas 4,77 × 10²⁸, lo que equivale a unos 95,3 bits. Cada bit más duplica las posibilidades. El cálculo incluye las reglas que elijas."
+    },
+    {
+      "question": "¿Cómo genero códigos de cupón?",
+      "answer": "Elige el formato “Cupón”. Crea códigos del tipo XXXX-XXXX-XXXX con mayúsculas y números, sin 0, O, 1 ni I. En “Más opciones” puedes añadir un prefijo o cambiar los grupos."
+    },
+    {
+      "question": "¿Puede salir dos veces la misma cadena?",
+      "answer": "No en la misma lista si está marcado “Sin cadenas repetidas”. Las listas distintas no se comparan entre sí, así que, si generas códigos en varias tandas, comprueba los duplicados en tu hoja de cálculo o base de datos."
+    },
+    {
+      "question": "¿Un UUID es siempre único?",
+      "answer": "No hay garantía absoluta. Un UUID v4 tiene 122 bits aleatorios, por lo que un duplicado es extremadamente improbable, pero no imposible. Si un duplicado pudiera causar problemas, añade también una restricción de unicidad en la base de datos."
+    },
+    {
+      "question": "¿Puedo usarlas como contraseñas o claves de API?",
+      "answer": "Para cuentas importantes, usa un gestor de contraseñas: crea la contraseña y además la guarda de forma segura. Genera las claves y los tokens de producción en tu propio servidor con una biblioteca de seguridad. Esta herramienta está pensada para códigos, identificadores, datos de prueba y tareas similares."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Formatos",
+    "presets": {
+      "alphanumeric": "Alfanumérico",
+      "hex": "Hexadecimal",
+      "base64url": "Base64url",
+      "coupon": "Cupón",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Longitud (1–{max})",
+    "countLabel": "Cantidad (1–{max})",
+    "generateButton": "Generar",
+    "charsetLabel": "Caracteres",
+    "types": {
+      "upper": "Mayúsculas",
+      "lower": "Minúsculas",
+      "digits": "Números",
+      "symbols": "Símbolos"
+    },
+    "customLabel": "Caracteres propios",
+    "customHint": "Se suman a los tipos de arriba. Se ignoran los espacios y los caracteres repetidos.",
+    "excludeAmbiguous": "Excluir caracteres que se confunden",
+    "moreOptions": "Más opciones",
+    "uniqueStrings": "Sin cadenas repetidas",
+    "atLeastOne": "Al menos uno de cada tipo marcado",
+    "uniqueChars": "Sin caracteres repetidos en una misma cadena",
+    "prefixLabel": "Prefijo",
+    "suffixLabel": "Sufijo",
+    "groupLabel": "Caracteres por grupo",
+    "groupHint": "0 = sin grupos",
+    "separatorLabel": "Separador",
+    "extraLengthHint": "El prefijo, el sufijo y los separadores no cuentan en la longitud.",
+    "resultsTitle": "Cadenas aleatorias",
+    "empty": "Haz clic en “Generar” para crear cadenas aleatorias.",
+    "copyOne": "Copiar",
+    "copyItemLabel": "Copiar la cadena {number}",
+    "copyAll": "Copiar todo",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "exportJson": "Exportar JSON",
+    "csvIndex": "N.º",
+    "csvString": "Cadena",
+    "statEntropy": "Entropía por cadena",
+    "statCombinations": "Cadenas posibles",
+    "statCharset": "Caracteres disponibles",
+    "bits": "{bits} bits",
+    "statsNote": "Calculado con los caracteres, la longitud y las reglas actuales. El prefijo, el sufijo y los separadores no aportan aleatoriedad.",
+    "uuidNote": "Un UUID v4 tiene 32 dígitos hexadecimales con el formato 8-4-4-4-12. De sus 128 bits, 122 son aleatorios; los otros 6 indican la versión y la variante.",
+    "errorNoChars": "Marca al menos un tipo de carácter o escribe caracteres propios.",
+    "errorTooShort": "Con “{option}”, la longitud debe ser de al menos {min}.",
+    "errorTooLong": "Con “{option}”, la longitud máxima para estos caracteres es {size}. Reduce la longitud (ahora {length}) o añade caracteres.",
+    "errorNotEnough": "Con estos ajustes, el total de cadenas distintas es de solo {size}. Reduce la cantidad, aumenta la longitud o desmarca “{option}”.",
+    "reference": {
+      "title": "Combinaciones según los caracteres y la longitud",
+      "intro": "El número de cadenas posibles es la cantidad de caracteres disponibles elevada a la longitud. La segunda línea de cada celda es la entropía, es decir, el logaritmo en base 2 de ese número.",
+      "colCharset": "Caracteres",
+      "colLength": "Longitud {length}",
+      "rows": {
+        "digits": "Solo números",
+        "hex": "Hexadecimal",
+        "lower": "Letras minúsculas",
+        "coupon": "Mayúsculas y números, sin los que se confunden",
+        "alphanumeric": "Letras y números",
+        "base64url": "Base64url",
+        "all": "Letras, números y símbolos"
+      },
+      "note": "La tabla supone que cada carácter se elige de forma independiente. Reglas como “Al menos uno de cada tipo marcado” reducen el total; las cifras de la herramienta de arriba ya las tienen en cuenta."
+    }
+  }
+}

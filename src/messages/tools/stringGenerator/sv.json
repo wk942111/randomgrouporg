@@ -1,0 +1,138 @@
+{
+  "name": "Slumpa tecken och koder",
+  "summary": "Skapa slumpade teckensträngar och koder: alfanumeriska, hex, rabattkoder och UUID v4, upp till 500 åt gången.",
+  "meta": {
+    "title": "Slumpa Teckensträng | Slumpkoder, Hex, Rabattkoder, UUID",
+    "description": "Slumpa teckensträngar gratis: koder med bokstäver och siffror, hexsträngar, rabattkoder eller UUID v4. Välj längd och tecken och kopiera eller exportera listan."
+  },
+  "title": "Slumpa Teckensträngar och Koder",
+  "subtitle": "Skapa slumpade strängar, koder och tokens med precis den längd och de tecken du behöver. Utgå från en mall eller ställ in egna regler och se hur många kombinationer som finns.",
+  "howTo": [
+    {
+      "title": "Välj mall eller längd",
+      "description": "Börja med en mall som ”Bokstäver och siffror”, ”Hex” eller ”Rabattkod”, eller ställ in längd (upp till 256 tecken) och antal (upp till 500 strängar) själv."
+    },
+    {
+      "title": "Välj tecken",
+      "description": "Kryssa i versaler, gemener, siffror eller symboler, lägg till egna tecken och uteslut sådana som är lätta att förväxla. Prefix, grupper och regler mot upprepning finns under ”Fler alternativ”."
+    },
+    {
+      "title": "Kopiera eller exportera",
+      "description": "Listan uppdateras när du ändrar inställningarna. Klicka på ”Slumpa” för en ny lista och kopiera sedan en sträng eller alla, eller exportera som TXT, CSV eller JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rabattkoder, värdebevis och inbjudningar",
+      "description": "Skapa koder som K7PM-3XRA-9TQW utan tecken som är lätta att förväxla, lägg till ett prefix som SOMMAR- och exportera listan som CSV till din butik eller ditt evenemang."
+    },
+    {
+      "title": "Testdata för utvecklare",
+      "description": "Fyll databaser, formulär och API-anrop med värden av fast längd i alfanumeriskt format, hex eller Base64url och spara listan som JSON."
+    },
+    {
+      "title": "ID och filnamn",
+      "description": "Skapa UUID v4 eller korta slumpade ID:n för poster, mappar, uppladdningar och etiketter när ett löpnummer skulle avslöja för mycket."
+    },
+    {
+      "title": "Spel och klassrum",
+      "description": "Gör rumskoder, lottnummer, hemliga meddelanden att knäcka eller skrivövningar med de tecken du väljer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur slumpmässiga är strängarna?",
+      "answer": "Varje tecken väljs med webbläsarens kryptografiskt säkra slumptalsgenerator (Web Crypto), utan att något tecken gynnas. Allt sker på din enhet: strängarna laddas inte upp och sparas inte, och de försvinner när du laddar om sidan."
+    },
+    {
+      "question": "Vad betyder entropi i bitar?",
+      "answer": "Den visar hur svår en sträng är att gissa. En sträng på 16 tecken med bokstäver och siffror har 62¹⁶ möjligheter, ungefär 4,77 × 10²⁸, vilket motsvarar cirka 95,3 bitar. Varje extra bit fördubblar antalet möjligheter. Reglerna du väljer räknas med."
+    },
+    {
+      "question": "Hur skapar jag rabattkoder?",
+      "answer": "Välj mallen ”Rabattkod”. Den skapar koder i formatet XXXX-XXXX-XXXX av versaler och siffror, utan 0, O, 1 och I. Under ”Fler alternativ” kan du lägga till ett prefix eller ändra grupperna."
+    },
+    {
+      "question": "Kan samma sträng komma två gånger?",
+      "answer": "Inte i samma lista så länge ”Inga dubbletter av strängar” är ikryssat. Listor som skapas var för sig jämförs inte med varandra, så om du skapar koder i flera omgångar bör du leta efter dubbletter i ditt kalkylark eller din databas."
+    },
+    {
+      "question": "Är ett UUID garanterat unikt?",
+      "answer": "Nej. Ett UUID v4 har 122 slumpade bitar, så en dubblett är ytterst osannolik men inte omöjlig. Om en dubblett skulle ställa till skada bör du också ha ett unikhetsvillkor i databasen."
+    },
+    {
+      "question": "Kan jag använda strängarna som lösenord eller API-nycklar?",
+      "answer": "För viktiga konton är en lösenordshanterare bättre: den skapar lösenordet och förvarar det säkert. Skapa nycklar och tokens för skarp drift på din egen server med ett säkerhetsbibliotek. Det här verktyget är tänkt för koder, ID:n, testdata och liknande."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Mallar",
+    "presets": {
+      "alphanumeric": "Bokstäver och siffror",
+      "hex": "Hex",
+      "base64url": "Base64url",
+      "coupon": "Rabattkod",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Längd (1–{max})",
+    "countLabel": "Antal (1–{max})",
+    "generateButton": "Slumpa",
+    "charsetLabel": "Tecken",
+    "types": {
+      "upper": "Versaler",
+      "lower": "Gemener",
+      "digits": "Siffror",
+      "symbols": "Symboler"
+    },
+    "customLabel": "Egna tecken",
+    "customHint": "Läggs till i typerna ovan. Mellanslag och upprepade tecken ignoreras.",
+    "excludeAmbiguous": "Uteslut tecken som är lätta att förväxla",
+    "moreOptions": "Fler alternativ",
+    "uniqueStrings": "Inga dubbletter av strängar",
+    "atLeastOne": "Minst ett tecken av varje vald typ",
+    "uniqueChars": "Inga upprepade tecken i samma sträng",
+    "prefixLabel": "Prefix",
+    "suffixLabel": "Suffix",
+    "groupLabel": "Tecken per grupp",
+    "groupHint": "0 = inga grupper",
+    "separatorLabel": "Avgränsare",
+    "extraLengthHint": "Prefix, suffix och avgränsare räknas inte in i längden.",
+    "resultsTitle": "Slumpade strängar",
+    "empty": "Klicka på ”Slumpa” för att skapa slumpade strängar.",
+    "copyOne": "Kopiera",
+    "copyItemLabel": "Kopiera sträng {number}",
+    "copyAll": "Kopiera alla",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportJson": "Exportera JSON",
+    "csvIndex": "Nr",
+    "csvString": "Sträng",
+    "statEntropy": "Entropi per sträng",
+    "statCombinations": "Möjliga strängar",
+    "statCharset": "Tillgängliga tecken",
+    "bits": "{bits} bitar",
+    "statsNote": "Beräknat för dina tecken, din längd och dina regler. Prefix, suffix och avgränsare gör inte strängen mer slumpmässig.",
+    "uuidNote": "Ett UUID v4 har 32 hexadecimala siffror i mönstret 8-4-4-4-12. Av de 128 bitarna är 122 slumpade och de övriga 6 anger version och variant.",
+    "errorNoChars": "Välj minst en teckentyp eller skriv in egna tecken.",
+    "errorTooShort": "Med ”{option}” måste längden vara minst {min}.",
+    "errorTooLong": "Med ”{option}” är den största möjliga längden för de här tecknen {size}. Minska längden (nu {length}) eller lägg till tecken.",
+    "errorNotEnough": "Antalet olika strängar med de här inställningarna är bara {size}. Minska antalet, öka längden eller kryssa ur ”{option}”.",
+    "reference": {
+      "title": "Kombinationer efter tecken och längd",
+      "intro": "Antalet möjliga strängar är antalet tillgängliga tecken upphöjt till längden. Den andra raden i varje cell är entropin, alltså tvålogaritmen av det antalet.",
+      "colCharset": "Tecken",
+      "colLength": "Längd {length}",
+      "rows": {
+        "digits": "Bara siffror",
+        "hex": "Hexadecimalt",
+        "lower": "Gemener",
+        "coupon": "Versaler och siffror som inte går att förväxla",
+        "alphanumeric": "Bokstäver och siffror",
+        "base64url": "Base64url",
+        "all": "Bokstäver, siffror och symboler"
+      },
+      "note": "Tabellen förutsätter att varje tecken väljs oberoende av de andra. Regler som ”Minst ett tecken av varje vald typ” gör antalet mindre, och siffrorna i verktyget ovan tar redan hänsyn till det."
+    }
+  }
+}

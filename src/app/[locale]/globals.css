@@ -80,19 +80,12 @@
   .faq-answer {
     @apply mt-2 text-neutral-600;
   }
+}
 
-  /* 广告容器样式 */
-  .ad-container {
-    @apply my-8 p-4 bg-white rounded-lg shadow-sm;
-  }
-
-  .ad-container-horizontal {
-    @apply max-w-screen-xl mx-auto;
-  }
-
-  .ad-container-vertical {
-    @apply w-full max-w-xs;
-  }
+/* 广告没有填充或脚本被拦截时，连同“广告”标签一起收起 */
+.ad-slot:has(ins.adsbygoogle[data-ad-status='unfilled']),
+[data-ads-blocked] .ad-slot {
+  display: none;
 }
 
 /* RTL 支持 */

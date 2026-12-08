@@ -1,0 +1,138 @@
+{
+  "name": "Tạo chuỗi ngẫu nhiên",
+  "summary": "Tạo chuỗi và mã ngẫu nhiên: chữ và số, hex, Base64url, mã giảm giá, UUID v4, tối đa 500 chuỗi mỗi lần.",
+  "meta": {
+    "title": "Tạo Chuỗi Ngẫu Nhiên | Random Mã Chữ Và Số, Hex, UUID",
+    "description": "Công cụ tạo chuỗi ngẫu nhiên miễn phí: random mã gồm chữ và số, chuỗi hex, mã giảm giá, UUID v4. Tự chọn độ dài và ký tự, rồi sao chép hoặc xuất file."
+  },
+  "title": "Tạo Chuỗi Ký Tự Ngẫu Nhiên",
+  "subtitle": "Tạo chuỗi, mã và token ngẫu nhiên với đúng độ dài và ký tự bạn cần. Bắt đầu từ mẫu có sẵn hoặc tự đặt quy tắc, và xem có tất cả bao nhiêu tổ hợp.",
+  "howTo": [
+    {
+      "title": "Chọn mẫu hoặc độ dài",
+      "description": "Bắt đầu với mẫu có sẵn như “Chữ và số”, “Hex” hoặc “Mã giảm giá”, hay tự đặt độ dài (tối đa 256 ký tự) và số lượng (tối đa 500 chuỗi)."
+    },
+    {
+      "title": "Chọn ký tự",
+      "description": "Đánh dấu chữ hoa, chữ thường, chữ số hoặc ký hiệu, thêm ký tự riêng và loại các ký tự dễ nhầm. Tiền tố, chia nhóm và quy tắc không lặp nằm trong “Tùy chọn khác”."
+    },
+    {
+      "title": "Sao chép hoặc xuất file",
+      "description": "Danh sách tự cập nhật khi bạn đổi cài đặt. Nhấp “Tạo chuỗi” để lấy danh sách mới, sau đó sao chép từng chuỗi hoặc tất cả, hay xuất TXT, CSV, JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Mã giảm giá, voucher và mã mời",
+      "description": "Tạo mã như K7PM-3XRA-9TQW không có ký tự dễ nhầm, thêm tiền tố như SALE- rồi xuất CSV để dùng cho cửa hàng hoặc sự kiện."
+    },
+    {
+      "title": "Dữ liệu thử nghiệm cho lập trình viên",
+      "description": "Điền cơ sở dữ liệu, biểu mẫu và yêu cầu API bằng các giá trị chữ và số, hex hoặc Base64url có độ dài cố định, rồi lưu danh sách dưới dạng JSON."
+    },
+    {
+      "title": "Mã định danh và tên file",
+      "description": "Tạo UUID v4 hoặc mã ngắn ngẫu nhiên cho bản ghi, thư mục, file tải lên và nhãn dán khi không muốn để lộ số thứ tự."
+    },
+    {
+      "title": "Trò chơi và lớp học",
+      "description": "Tạo mã phòng, số vé bốc thăm, mật thư để giải hoặc bài luyện gõ phím từ những ký tự bạn chọn."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Các chuỗi có thật sự ngẫu nhiên không?",
+      "answer": "Mỗi ký tự được chọn bằng bộ tạo số ngẫu nhiên an toàn về mật mã của trình duyệt (Web Crypto), không ưu tiên ký tự nào. Mọi thứ diễn ra trên thiết bị của bạn: các chuỗi không được tải lên hay lưu lại và sẽ mất khi bạn tải lại trang."
+    },
+    {
+      "question": "Entropy tính bằng bit nghĩa là gì?",
+      "answer": "Nó cho biết một chuỗi khó đoán đến mức nào. Chuỗi 16 ký tự gồm chữ và số có 62¹⁶ khả năng, khoảng 4,77 × 10²⁸, tương đương khoảng 95,3 bit. Thêm mỗi bit thì số khả năng tăng gấp đôi. Các quy tắc bạn chọn cũng được đưa vào phép tính."
+    },
+    {
+      "question": "Làm sao để tạo mã giảm giá?",
+      "answer": "Chọn mẫu “Mã giảm giá”. Công cụ sẽ tạo mã dạng XXXX-XXXX-XXXX từ chữ hoa và chữ số, không có 0, O, 1 và I. Trong “Tùy chọn khác”, bạn có thể thêm tiền tố hoặc đổi cách chia nhóm."
+    },
+    {
+      "question": "Có khi nào một chuỗi xuất hiện hai lần không?",
+      "answer": "Trong cùng một danh sách thì không, nếu “Không có chuỗi trùng” được đánh dấu. Các danh sách tạo riêng không được so sánh với nhau, nên nếu tạo mã nhiều đợt, hãy kiểm tra trùng trong bảng tính hoặc cơ sở dữ liệu."
+    },
+    {
+      "question": "UUID có chắc chắn không bao giờ trùng không?",
+      "answer": "Không thể đảm bảo tuyệt đối. UUID v4 có 122 bit ngẫu nhiên nên khả năng trùng là cực kỳ thấp, nhưng không phải bằng 0. Nếu việc trùng có thể gây hậu quả, hãy thêm ràng buộc duy nhất trong cơ sở dữ liệu."
+    },
+    {
+      "question": "Có thể dùng làm mật khẩu hoặc khóa API không?",
+      "answer": "Với tài khoản quan trọng, bạn nên dùng trình quản lý mật khẩu vì nó vừa tạo vừa lưu mật khẩu an toàn. Khóa và token dùng trong hệ thống thật nên được tạo trên máy chủ của bạn bằng thư viện bảo mật. Công cụ này dành cho mã, ID, dữ liệu thử nghiệm và những việc tương tự."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Mẫu có sẵn",
+    "presets": {
+      "alphanumeric": "Chữ và số",
+      "hex": "Hex",
+      "base64url": "Base64url",
+      "coupon": "Mã giảm giá",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Độ dài (1–{max})",
+    "countLabel": "Số lượng (1–{max})",
+    "generateButton": "Tạo chuỗi",
+    "charsetLabel": "Loại ký tự",
+    "types": {
+      "upper": "Chữ hoa",
+      "lower": "Chữ thường",
+      "digits": "Chữ số",
+      "symbols": "Ký hiệu"
+    },
+    "customLabel": "Ký tự tự chọn",
+    "customHint": "Được thêm vào các loại ở trên. Khoảng trắng và ký tự lặp lại sẽ bị bỏ qua.",
+    "excludeAmbiguous": "Loại ký tự dễ nhầm",
+    "moreOptions": "Tùy chọn khác",
+    "uniqueStrings": "Không có chuỗi trùng",
+    "atLeastOne": "Có ít nhất một ký tự mỗi loại đã chọn",
+    "uniqueChars": "Không lặp ký tự trong cùng một chuỗi",
+    "prefixLabel": "Tiền tố",
+    "suffixLabel": "Hậu tố",
+    "groupLabel": "Số ký tự mỗi nhóm",
+    "groupHint": "0 = không chia nhóm",
+    "separatorLabel": "Dấu phân cách",
+    "extraLengthHint": "Tiền tố, hậu tố và dấu phân cách không tính vào độ dài.",
+    "resultsTitle": "Chuỗi ngẫu nhiên",
+    "empty": "Nhấp “Tạo chuỗi” để tạo chuỗi ngẫu nhiên.",
+    "copyOne": "Sao chép",
+    "copyItemLabel": "Sao chép chuỗi {number}",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "exportJson": "Xuất JSON",
+    "csvIndex": "STT",
+    "csvString": "Chuỗi",
+    "statEntropy": "Entropy mỗi chuỗi",
+    "statCombinations": "Số chuỗi có thể có",
+    "statCharset": "Số ký tự được dùng",
+    "bits": "{bits} bit",
+    "statsNote": "Tính theo ký tự, độ dài và quy tắc hiện tại. Tiền tố, hậu tố và dấu phân cách không làm tăng tính ngẫu nhiên.",
+    "uuidNote": "UUID v4 gồm 32 chữ số hex theo dạng 8-4-4-4-12. Trong 128 bit có 122 bit ngẫu nhiên, 6 bit còn lại cho biết phiên bản và biến thể.",
+    "errorNoChars": "Hãy chọn ít nhất một loại ký tự hoặc nhập ký tự tự chọn.",
+    "errorTooShort": "Khi chọn “{option}”, độ dài phải từ {min} trở lên.",
+    "errorTooLong": "Khi chọn “{option}”, độ dài tối đa với bộ ký tự này là {size}. Hãy giảm độ dài (hiện là {length}) hoặc thêm ký tự.",
+    "errorNotEnough": "Với cài đặt này chỉ có {size} chuỗi khác nhau. Hãy giảm số lượng, tăng độ dài hoặc bỏ đánh dấu “{option}”.",
+    "reference": {
+      "title": "Số tổ hợp theo bộ ký tự và độ dài",
+      "intro": "Số chuỗi có thể có bằng số ký tự được dùng lũy thừa với độ dài. Dòng thứ hai trong mỗi ô là entropy, tức logarit cơ số 2 của con số đó.",
+      "colCharset": "Bộ ký tự",
+      "colLength": "Độ dài {length}",
+      "rows": {
+        "digits": "Chỉ chữ số",
+        "hex": "Hex (thập lục phân)",
+        "lower": "Chữ thường",
+        "coupon": "Chữ hoa và chữ số, không có ký tự dễ nhầm",
+        "alphanumeric": "Chữ cái và chữ số",
+        "base64url": "Base64url",
+        "all": "Chữ cái, chữ số và ký hiệu"
+      },
+      "note": "Bảng giả định mỗi ký tự được chọn độc lập. Những quy tắc như “Có ít nhất một ký tự mỗi loại đã chọn” làm giảm số tổ hợp; con số trong công cụ ở trên đã tính cả các quy tắc này."
+    }
+  }
+}

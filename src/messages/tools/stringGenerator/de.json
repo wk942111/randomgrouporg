@@ -1,0 +1,138 @@
+{
+  "name": "Zufallsstring-Generator",
+  "summary": "Zufällige Zeichenfolgen und Codes erzeugen: alphanumerisch, Hex, Gutscheincodes, UUID v4, bis zu 500 auf einmal.",
+  "meta": {
+    "title": "Zufallsstring-Generator | Zufallscodes, Hex und UUID",
+    "description": "Kostenloser Zufallsstring-Generator: Erstelle alphanumerische Codes, Hex-Strings, Gutscheincodes oder UUID v4, wähle Länge und Zeichen und exportiere die Liste."
+  },
+  "title": "Zufallsstring-Generator",
+  "subtitle": "Erstelle zufällige Zeichenfolgen, Codes und Tokens mit genau der Länge und den Zeichen, die du brauchst. Starte mit einer Vorlage oder lege eigene Regeln fest und sieh, wie viele Kombinationen möglich sind.",
+  "howTo": [
+    {
+      "title": "Vorlage oder Länge wählen",
+      "description": "Starte mit einer Vorlage wie „Alphanumerisch“, „Hex“ oder „Gutscheincode“ oder lege Länge (bis 256 Zeichen) und Anzahl (bis 500 Strings) selbst fest."
+    },
+    {
+      "title": "Zeichen auswählen",
+      "description": "Aktiviere Großbuchstaben, Kleinbuchstaben, Ziffern oder Sonderzeichen, ergänze eigene Zeichen und schließe leicht verwechselbare aus. Präfix, Gruppen und Regeln gegen Wiederholungen findest du unter „Weitere Optionen“."
+    },
+    {
+      "title": "Kopieren oder exportieren",
+      "description": "Die Liste passt sich deinen Einstellungen sofort an. Mit „Erzeugen“ bekommst du neue Strings. Kopiere einzelne oder alle, oder exportiere sie als TXT, CSV oder JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Gutschein-, Rabatt- und Einladungscodes",
+      "description": "Erstelle Codes wie K7PM-3XRA-9TQW ohne verwechselbare Zeichen, setze ein Präfix wie SOMMER- davor und exportiere die Liste als CSV für deinen Shop oder dein Event."
+    },
+    {
+      "title": "Testdaten für die Entwicklung",
+      "description": "Fülle Datenbanken, Formulare und API-Anfragen mit alphanumerischen, hexadezimalen oder Base64url-Werten fester Länge und speichere die Liste als JSON."
+    },
+    {
+      "title": "IDs und Dateinamen",
+      "description": "Erzeuge UUID v4 oder kurze Zufalls-IDs für Datensätze, Ordner, Uploads und Etiketten, wenn eine fortlaufende Nummer zu viel verraten würde."
+    },
+    {
+      "title": "Spiele und Unterricht",
+      "description": "Erstelle Raumcodes, Losnummern, Geheimbotschaften zum Entschlüsseln oder Tippübungen aus genau den Zeichen, die du auswählst."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie zufällig sind die Zeichenfolgen?",
+      "answer": "Jedes Zeichen wird mit dem kryptografisch sicheren Zufallsgenerator deines Browsers (Web Crypto) gezogen, ohne ein Zeichen zu bevorzugen. Alles passiert auf deinem Gerät: Die Strings werden weder hochgeladen noch gespeichert und sind nach dem Neuladen der Seite weg."
+    },
+    {
+      "question": "Was bedeutet die Entropie in Bit?",
+      "answer": "Sie zeigt, wie schwer ein String zu erraten ist. Ein String mit 16 Zeichen aus Buchstaben und Ziffern hat 62¹⁶ Möglichkeiten, also rund 4,77 × 10²⁸. Das entspricht etwa 95,3 Bit. Jedes weitere Bit verdoppelt die Zahl der Möglichkeiten. Deine gewählten Regeln werden mitgerechnet."
+    },
+    {
+      "question": "Wie erstelle ich Gutscheincodes?",
+      "answer": "Wähle die Vorlage „Gutscheincode“. Sie erzeugt Codes im Format XXXX-XXXX-XXXX aus Großbuchstaben und Ziffern, ohne 0, O, 1 und I. Unter „Weitere Optionen“ kannst du ein Präfix ergänzen oder die Gruppen ändern."
+    },
+    {
+      "question": "Kann derselbe String zweimal vorkommen?",
+      "answer": "Innerhalb einer Liste nicht, solange „Keine doppelten Strings“ aktiviert ist. Getrennt erzeugte Listen werden nicht miteinander verglichen. Wenn du Codes in mehreren Durchgängen erstellst, prüfe sie in deiner Tabelle oder Datenbank auf Duplikate."
+    },
+    {
+      "question": "Ist eine UUID garantiert einmalig?",
+      "answer": "Nein. Eine UUID v4 enthält 122 zufällige Bit. Ein Duplikat ist damit extrem unwahrscheinlich, aber nicht ausgeschlossen. Wenn ein Duplikat Schaden anrichten würde, lege in der Datenbank zusätzlich einen Unique-Constraint an."
+    },
+    {
+      "question": "Kann ich die Strings als Passwort oder API-Schlüssel verwenden?",
+      "answer": "Nimm für wichtige Konten lieber einen Passwortmanager: Er erzeugt das Passwort und bewahrt es auch sicher auf. Schlüssel und Tokens für den Produktivbetrieb solltest du auf deinem eigenen Server mit einer Sicherheitsbibliothek erzeugen. Dieses Tool ist für Codes, IDs, Testdaten und Ähnliches gedacht."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Vorlagen",
+    "presets": {
+      "alphanumeric": "Alphanumerisch",
+      "hex": "Hex",
+      "base64url": "Base64url",
+      "coupon": "Gutscheincode",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Länge (1–{max})",
+    "countLabel": "Anzahl (1–{max})",
+    "generateButton": "Erzeugen",
+    "charsetLabel": "Zeichen",
+    "types": {
+      "upper": "Großbuchstaben",
+      "lower": "Kleinbuchstaben",
+      "digits": "Ziffern",
+      "symbols": "Sonderzeichen"
+    },
+    "customLabel": "Eigene Zeichen",
+    "customHint": "Kommen zu den oben gewählten Arten hinzu. Leerzeichen und doppelte Zeichen werden ignoriert.",
+    "excludeAmbiguous": "Leicht verwechselbare Zeichen ausschließen",
+    "moreOptions": "Weitere Optionen",
+    "uniqueStrings": "Keine doppelten Strings",
+    "atLeastOne": "Mindestens ein Zeichen jeder gewählten Art",
+    "uniqueChars": "Kein Zeichen mehrfach im selben String",
+    "prefixLabel": "Präfix",
+    "suffixLabel": "Suffix",
+    "groupLabel": "Zeichen pro Gruppe",
+    "groupHint": "0 = keine Gruppen",
+    "separatorLabel": "Trennzeichen",
+    "extraLengthHint": "Präfix, Suffix und Trennzeichen zählen nicht zur Länge.",
+    "resultsTitle": "Zufällige Strings",
+    "empty": "Klicke auf „Erzeugen“, um zufällige Strings zu erstellen.",
+    "copyOne": "Kopieren",
+    "copyItemLabel": "String {number} kopieren",
+    "copyAll": "Alle kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "Als TXT exportieren",
+    "exportCsv": "Als CSV exportieren",
+    "exportJson": "Als JSON exportieren",
+    "csvIndex": "Nr.",
+    "csvString": "String",
+    "statEntropy": "Entropie pro String",
+    "statCombinations": "Mögliche Strings",
+    "statCharset": "Verfügbare Zeichen",
+    "bits": "{bits} Bit",
+    "statsNote": "Berechnet für deine Zeichen, Länge und Regeln. Präfix, Suffix und Trennzeichen machen den String nicht zufälliger.",
+    "uuidNote": "Eine UUID v4 besteht aus 32 Hex-Ziffern im Muster 8-4-4-4-12. Von den 128 Bit sind 122 zufällig, die übrigen 6 kennzeichnen Version und Variante.",
+    "errorNoChars": "Wähle mindestens eine Zeichenart oder gib eigene Zeichen ein.",
+    "errorTooShort": "Für „{option}“ muss die Länge mindestens {min} betragen.",
+    "errorTooLong": "Mit „{option}“ ist bei diesem Zeichenvorrat höchstens die Länge {size} möglich. Verringere die Länge (jetzt {length}) oder ergänze Zeichen.",
+    "errorNotEnough": "Mit diesen Einstellungen beträgt die Zahl verschiedener Strings nur {size}. Verringere die Anzahl, erhöhe die Länge oder deaktiviere „{option}“.",
+    "reference": {
+      "title": "Kombinationen nach Zeichenvorrat und Länge",
+      "intro": "Die Zahl der möglichen Strings ist die Größe des Zeichenvorrats hoch der Länge. Die zweite Zeile jeder Zelle zeigt die Entropie, also den Zweierlogarithmus dieser Zahl.",
+      "colCharset": "Zeichenvorrat",
+      "colLength": "Länge {length}",
+      "rows": {
+        "digits": "Nur Ziffern",
+        "hex": "Hexadezimal",
+        "lower": "Kleinbuchstaben",
+        "coupon": "Großbuchstaben und Ziffern ohne verwechselbare Zeichen",
+        "alphanumeric": "Buchstaben und Ziffern",
+        "base64url": "Base64url",
+        "all": "Buchstaben, Ziffern und Sonderzeichen"
+      },
+      "note": "Die Tabelle geht davon aus, dass jedes Zeichen unabhängig gezogen wird. Regeln wie „Mindestens ein Zeichen jeder gewählten Art“ verringern die Zahl; die Werte im Tool oben berücksichtigen das bereits."
+    }
+  }
+}

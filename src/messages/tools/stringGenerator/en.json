@@ -1,0 +1,138 @@
+{
+  "name": "Random String Generator",
+  "summary": "Generate random strings and codes: alphanumeric, hex, Base64url, coupon codes and UUID v4, up to 500 at once.",
+  "meta": {
+    "title": "Random String Generator | Codes, Hex, Alphanumeric, UUID",
+    "description": "Free random string generator. Create random alphanumeric codes, hex strings, coupon codes or UUID v4, choose length and characters, then copy or export them."
+  },
+  "title": "Random String Generator",
+  "subtitle": "Create random strings, codes and tokens with the exact length and characters you need. Start from a preset or set your own rules, and see how many combinations are possible.",
+  "howTo": [
+    {
+      "title": "Pick a preset or a length",
+      "description": "Start with a preset such as “Alphanumeric”, “Hex” or “Coupon code”, or set your own length (up to 256 characters) and quantity (up to 500 strings)."
+    },
+    {
+      "title": "Choose the characters",
+      "description": "Tick uppercase, lowercase, digits or symbols, add your own characters and leave out look-alikes. Open “More options” for prefixes, groups and no-repeat rules."
+    },
+    {
+      "title": "Copy or export",
+      "description": "The list updates as you change settings. Click “Generate” for a fresh set, then copy one string or all of them, or export as TXT, CSV or JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Coupon, voucher and invite codes",
+      "description": "Create codes like K7PM-3XRA-9TQW without look-alike characters, add a prefix such as SPRING- and export the list as CSV for your shop or event."
+    },
+    {
+      "title": "Test data for developers",
+      "description": "Fill databases, forms and API requests with random alphanumeric, hex or Base64url values of a fixed length, and take the list with you as JSON."
+    },
+    {
+      "title": "IDs and file names",
+      "description": "Generate UUID v4 values or short random IDs for records, folders, uploads and labels when a running number would give too much away."
+    },
+    {
+      "title": "Games and classrooms",
+      "description": "Make room codes, raffle tickets, secret messages to decode or typing exercises with random characters from a set you choose."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How random are the strings?",
+      "answer": "Every character is picked with your browser's cryptographically secure random number generator (Web Crypto), without modulo bias. Everything happens on your device: the strings are not uploaded or stored, and they are gone when you reload the page."
+    },
+    {
+      "question": "What does entropy in bits mean?",
+      "answer": "It shows how hard a string is to guess. A 16-character string from letters and digits has 62¹⁶ possibilities, about 4.77 × 10²⁸, which equals about 95.3 bits. Each extra bit doubles the number of possibilities. The tool includes the rules you select in the calculation."
+    },
+    {
+      "question": "How do I generate coupon or voucher codes?",
+      "answer": "Choose the preset “Coupon code”. It creates codes in the form XXXX-XXXX-XXXX from uppercase letters and digits, without 0, O, 1 and I. Under “More options” you can add a prefix or change the groups."
+    },
+    {
+      "question": "Can the same string appear twice?",
+      "answer": "Not within one list while “No duplicate strings” is ticked. Separate lists are not compared with each other, so if you create codes in several batches, check them for duplicates in your spreadsheet or database."
+    },
+    {
+      "question": "Is a UUID guaranteed to be unique?",
+      "answer": "No. A UUID v4 has 122 random bits, so a duplicate is extremely unlikely, but it is not impossible. If a duplicate would cause damage, also add a unique constraint in your database."
+    },
+    {
+      "question": "Can I use these strings as passwords or API keys?",
+      "answer": "For important accounts, use a password manager: it creates a password and also stores it safely. Create production keys and tokens on your own server with its security library. This tool is made for codes, IDs, test data and similar tasks."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Presets",
+    "presets": {
+      "alphanumeric": "Alphanumeric",
+      "hex": "Hex",
+      "base64url": "Base64url",
+      "coupon": "Coupon code",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Length (1–{max})",
+    "countLabel": "Quantity (1–{max})",
+    "generateButton": "Generate",
+    "charsetLabel": "Characters",
+    "types": {
+      "upper": "Uppercase",
+      "lower": "Lowercase",
+      "digits": "Digits",
+      "symbols": "Symbols"
+    },
+    "customLabel": "Custom characters",
+    "customHint": "Added to the types above. Spaces and repeated characters are ignored.",
+    "excludeAmbiguous": "Exclude look-alike characters",
+    "moreOptions": "More options",
+    "uniqueStrings": "No duplicate strings",
+    "atLeastOne": "At least one of each selected type",
+    "uniqueChars": "No repeated characters within a string",
+    "prefixLabel": "Prefix",
+    "suffixLabel": "Suffix",
+    "groupLabel": "Characters per group",
+    "groupHint": "0 = no groups",
+    "separatorLabel": "Separator",
+    "extraLengthHint": "Prefix, suffix and separators are added on top of the length.",
+    "resultsTitle": "Random strings",
+    "empty": "Click “Generate” to create random strings.",
+    "copyOne": "Copy",
+    "copyItemLabel": "Copy string {number}",
+    "copyAll": "Copy all",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "csvIndex": "#",
+    "csvString": "String",
+    "statEntropy": "Entropy per string",
+    "statCombinations": "Possible strings",
+    "statCharset": "Characters in the set",
+    "bits": "{bits} bits",
+    "statsNote": "Calculated for your characters, length and rules. Prefix, suffix and separators add no randomness.",
+    "uuidNote": "A UUID v4 has 32 hex digits in the pattern 8-4-4-4-12. Of its 128 bits, 122 are random; the other 6 mark the version and variant.",
+    "errorNoChars": "Select at least one character type or enter custom characters.",
+    "errorTooShort": "“{option}” needs a length of at least {min}.",
+    "errorTooLong": "“{option}” allows a maximum length of {size} with this character set. Reduce the length (now {length}) or add more characters.",
+    "errorNotEnough": "The number of different strings with these settings is only {size}. Lower the quantity, increase the length or untick “{option}”.",
+    "reference": {
+      "title": "Combinations by character set and length",
+      "intro": "The number of possible strings is the size of the character set raised to the power of the length. The second line in each cell is the entropy, the base-2 logarithm of that number.",
+      "colCharset": "Character set",
+      "colLength": "Length {length}",
+      "rows": {
+        "digits": "Digits only",
+        "hex": "Hexadecimal",
+        "lower": "Lowercase letters",
+        "coupon": "Uppercase and digits without look-alikes",
+        "alphanumeric": "Letters and digits",
+        "base64url": "Base64url",
+        "all": "Letters, digits and symbols"
+      },
+      "note": "The table assumes that every character is picked independently. Rules such as “At least one of each selected type” lower the number; the figures in the tool above take them into account."
+    }
+  }
+}

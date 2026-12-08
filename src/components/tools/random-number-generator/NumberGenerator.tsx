@@ -2,11 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { LocalizedLink } from '@/components/common/LocalizedLink';
-import { NUMBER_PRESETS, getNumberPresetPath } from '@/config/tools';
+import { getNumberPresetPath } from '@/config/tools';
 import { NumberStepper } from '../shared/NumberStepper';
 import { OptionToggle } from '../shared/OptionToggle';
 import { ResultToolbar } from '../shared/ResultToolbar';
+import { NumberRangeNav } from './NumberRangeNav';
 import { csvCell } from '@/utils/download';
 import {
   MAX_COUNT,
@@ -18,7 +18,6 @@ import {
   type SortOrder,
 } from '@/utils/numberGenerator';
 
-const TOOL_PATH = '/random-number-generator';
 const HISTORY_SIZE = 10;
 /** 滚动动画：每 50ms 换一次数字，共 12 次 */
 const ROLL_INTERVAL = 50;
@@ -302,43 +301,11 @@ export function NumberGenerator({ initialMin, initialMax }: NumberGeneratorProps
         </div>
       </div>
 
-      {/* 常用范围快捷入口 */}
-      <nav aria-label={t('presetsLabel')} className="mt-8 pt-6 border-t border-neutral-100">
-        <p className="text-sm font-medium text-neutral-700 mb-3">{t('presetsLabel')}</p>
-        <ul className="flex flex-wrap gap-2">
-          {NUMBER_PRESETS.map((preset) => {
-            const isCurrent = isPresetPage && preset.min === initialMin && preset.max === initialMax;
-            return (
-              <li key={`${preset.min}-${preset.max}`}>
-                <LocalizedLink
-                  href={getNumberPresetPath(preset)}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                    isCurrent
-                      ? 'border-primary-600 bg-primary-600 text-white'
-                      : 'border-neutral-200 text-neutral-700 hover:border-primary-300 hover:text-primary-700'
-                  }`}
-                >
-                  {t('presetLink', { min: preset.min, max: preset.max })}
-                </LocalizedLink>
-              </li>
-            );
-          })}
-          <li>
-            <LocalizedLink
-              href={TOOL_PATH}
-              aria-current={isPresetPage ? undefined : 'page'}
-              className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                isPresetPage
-                  ? 'border-neutral-200 text-neutral-700 hover:border-primary-300 hover:text-primary-700'
-                  : 'border-primary-600 bg-primary-600 text-white'
-              }`}
-            >
-              {t('customLink')}
-            </LocalizedLink>
-          </li>
-        </ul>
-      </nav>
+      <NumberRangeNav
+        currentPath={
+          isPresetPage ? getNumberPresetPath({ min: initialMin, max: initialMax }) : undefined
+        }
+      />
     </div>
   );
 }

@@ -1,0 +1,138 @@
+{
+  "name": "Véletlen karakterlánc generátor",
+  "summary": "Véletlen karakterláncok és kódok: alfanumerikus, hex, Base64url, kuponkód és UUID v4, egyszerre akár 500 darab.",
+  "meta": {
+    "title": "Véletlen karakterlánc generátor | Kód, hex, UUID",
+    "description": "Ingyenes véletlen karakterlánc generátor: alfanumerikus kódok, hexa karakterláncok, kuponkódok és UUID v4. Állítsd be a hosszt és a karaktereket, majd exportálj."
+  },
+  "title": "Véletlen karakterlánc és kód generátor",
+  "subtitle": "Készíts véletlen karakterláncokat, kódokat és tokeneket pontosan a kívánt hosszal és karakterekkel. Indulj ki egy sablonból, vagy adj meg saját szabályokat, és nézd meg, hány kombináció lehetséges.",
+  "howTo": [
+    {
+      "title": "Válassz sablont vagy hosszt",
+      "description": "Indulj ki egy sablonból, például: „Alfanumerikus”, „Hexa” vagy „Kuponkód”, vagy állítsd be a hosszt (legfeljebb 256 karakter) és a darabszámot (legfeljebb 500)."
+    },
+    {
+      "title": "Válaszd ki a karaktereket",
+      "description": "Jelöld be a nagybetűket, kisbetűket, számjegyeket vagy szimbólumokat, adj hozzá saját karaktereket, és hagyd ki az összetéveszthetőket. Az előtag, a csoportosítás és az ismétlődés tiltása a „További beállítások” alatt található."
+    },
+    {
+      "title": "Másolás vagy exportálás",
+      "description": "A lista a beállítások módosításakor azonnal frissül. Új listához kattints a „Generálás” gombra, majd másolj ki egyet vagy az összeset, vagy exportáld TXT, CSV vagy JSON fájlba."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kuponkódok, utalványok, meghívókódok",
+      "description": "Készíts K7PM-3XRA-9TQW jellegű kódokat összetéveszthető karakterek nélkül, tegyél eléjük előtagot (például NYAR-), és exportáld a listát CSV-be a webáruházadhoz vagy rendezvényedhez."
+    },
+    {
+      "title": "Tesztadatok fejlesztőknek",
+      "description": "Tölts fel adatbázisokat, űrlapokat és API-kéréseket azonos hosszúságú alfanumerikus, hexa vagy Base64url értékekkel, a listát pedig mentsd el JSON-ban."
+    },
+    {
+      "title": "Azonosítók és fájlnevek",
+      "description": "Generálj UUID v4 értékeket vagy rövid véletlen azonosítókat rekordokhoz, mappákhoz, feltöltésekhez és címkékhez, ha a folyamatos sorszám túl sokat árulna el."
+    },
+    {
+      "title": "Játék és iskola",
+      "description": "Készíts szobakódokat, tombolaszámokat, megfejtendő titkos üzeneteket vagy gépelési gyakorlatokat az általad választott karakterekből."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mennyire véletlenszerűek a karakterláncok?",
+      "answer": "Minden karaktert a böngésződ kriptográfiailag biztonságos véletlenszám-generátora (Web Crypto) választ ki, egyik karaktert sem részesítve előnyben. Minden a saját eszközödön történik: a karakterláncokat nem töltjük fel és nem tároljuk, az oldal újratöltésekor eltűnnek."
+    },
+    {
+      "question": "Mit jelent a bitben megadott entrópia?",
+      "answer": "Azt mutatja meg, milyen nehéz kitalálni egy karakterláncot. Egy 16 karakteres, betűkből és számjegyekből álló karakterlánc 62¹⁶-féle lehet, ez körülbelül 4,77 × 10²⁸, vagyis nagyjából 95,3 bit. Minden további bit megduplázza a lehetőségek számát. A számítás a kiválasztott szabályokat is figyelembe veszi."
+    },
+    {
+      "question": "Hogyan készíthetek kuponkódokat?",
+      "answer": "Válaszd a „Kuponkód” sablont. XXXX-XXXX-XXXX formátumú kódokat készít nagybetűkből és számjegyekből, 0, O, 1 és I nélkül. A „További beállítások” alatt előtagot adhatsz hozzá, vagy módosíthatod a csoportokat."
+    },
+    {
+      "question": "Előfordulhat kétszer ugyanaz a karakterlánc?",
+      "answer": "Egy listán belül nem, ha a „Nincs ismétlődő karakterlánc” be van jelölve. A külön generált listákat az eszköz nem hasonlítja össze, ezért ha több részletben készítesz kódokat, ellenőrizd az ismétlődéseket a táblázatodban vagy az adatbázisodban."
+    },
+    {
+      "question": "Garantáltan egyedi egy UUID?",
+      "answer": "Teljes garancia nincs rá. Egy UUID v4 122 véletlen bitet tartalmaz, így az egyezés rendkívül valószínűtlen, de nem lehetetlen. Ha egy ismétlődés kárt okozna, állíts be egyediségi megszorítást is az adatbázisban."
+    },
+    {
+      "question": "Használhatom jelszónak vagy API-kulcsnak?",
+      "answer": "Fontos fiókokhoz inkább jelszókezelőt használj: az létrehozza és biztonságosan el is tárolja a jelszót. Az éles rendszerek kulcsait és tokenjeit a saját szervereden, biztonsági programkönyvtárral állítsd elő. Ez az eszköz kódokhoz, azonosítókhoz, tesztadatokhoz és hasonló feladatokhoz készült."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Sablonok",
+    "presets": {
+      "alphanumeric": "Alfanumerikus",
+      "hex": "Hexa",
+      "base64url": "Base64url",
+      "coupon": "Kuponkód",
+      "uuid": "UUID v4"
+    },
+    "lengthLabel": "Hossz (1–{max})",
+    "countLabel": "Darabszám (1–{max})",
+    "generateButton": "Generálás",
+    "charsetLabel": "Karakterek",
+    "types": {
+      "upper": "Nagybetűk",
+      "lower": "Kisbetűk",
+      "digits": "Számjegyek",
+      "symbols": "Szimbólumok"
+    },
+    "customLabel": "Saját karakterek",
+    "customHint": "A fent bejelölt típusokhoz adódnak hozzá. A szóközöket és az ismétlődő karaktereket figyelmen kívül hagyjuk.",
+    "excludeAmbiguous": "Összetéveszthető karakterek kihagyása",
+    "moreOptions": "További beállítások",
+    "uniqueStrings": "Nincs ismétlődő karakterlánc",
+    "atLeastOne": "Legalább egy karakter minden bejelölt típusból",
+    "uniqueChars": "Egy karakterláncon belül nincs ismétlődő karakter",
+    "prefixLabel": "Előtag",
+    "suffixLabel": "Utótag",
+    "groupLabel": "Karakterek csoportonként",
+    "groupHint": "0 = nincs csoportosítás",
+    "separatorLabel": "Elválasztó",
+    "extraLengthHint": "Az előtag, az utótag és az elválasztók nem számítanak bele a hosszba.",
+    "resultsTitle": "Véletlen karakterláncok",
+    "empty": "Kattints a „Generálás” gombra véletlen karakterláncok készítéséhez.",
+    "copyOne": "Másolás",
+    "copyItemLabel": "{number}. karakterlánc másolása",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "exportTxt": "TXT exportálása",
+    "exportCsv": "CSV exportálása",
+    "exportJson": "JSON exportálása",
+    "csvIndex": "Sorszám",
+    "csvString": "Karakterlánc",
+    "statEntropy": "Entrópia karakterlánconként",
+    "statCombinations": "Lehetséges karakterláncok",
+    "statCharset": "Használható karakterek",
+    "bits": "{bits} bit",
+    "statsNote": "Az aktuális karakterek, hossz és szabályok alapján számolva. Az előtag, az utótag és az elválasztók nem növelik a véletlenszerűséget.",
+    "uuidNote": "Egy UUID v4 32 hexadecimális számjegyből áll, 8-4-4-4-12 tagolással. A 128 bitből 122 véletlen, a maradék 6 a verziót és a változatot jelöli.",
+    "errorNoChars": "Jelölj be legalább egy karaktertípust, vagy adj meg saját karaktereket.",
+    "errorTooShort": "A(z) „{option}” beállításhoz a hossz legalább {min} legyen.",
+    "errorTooLong": "A(z) „{option}” beállítással ebből a karakterkészletből legfeljebb {size} hosszú karakterlánc készíthető. Csökkentsd a hosszt (most {length}), vagy adj hozzá karaktereket.",
+    "errorNotEnough": "Ezekkel a beállításokkal csak {size} különböző karakterlánc lehetséges. Csökkentsd a darabszámot, növeld a hosszt, vagy vedd ki a pipát innen: „{option}”.",
+    "reference": {
+      "title": "Kombinációk karakterkészlet és hossz szerint",
+      "intro": "A lehetséges karakterláncok száma a karakterkészlet mérete a hossznak megfelelő hatványra emelve. A cellák második sora az entrópia, vagyis ennek a számnak a kettes alapú logaritmusa.",
+      "colCharset": "Karakterkészlet",
+      "colLength": "Hossz: {length}",
+      "rows": {
+        "digits": "Csak számjegyek",
+        "hex": "Hexadecimális",
+        "lower": "Kisbetűk",
+        "coupon": "Nagybetűk és számjegyek, összetéveszthetők nélkül",
+        "alphanumeric": "Betűk és számjegyek",
+        "base64url": "Base64url",
+        "all": "Betűk, számjegyek és szimbólumok"
+      },
+      "note": "A táblázat azt feltételezi, hogy minden karaktert egymástól függetlenül választunk. Az olyan szabályok, mint a „Legalább egy karakter minden bejelölt típusból”, csökkentik ezt a számot; a fenti eszközben látható értékek már ezekkel számolnak."
+    }
+  }
+}

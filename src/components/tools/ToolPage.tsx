@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { getRelatedTools, getToolById, getToolPath } from '@/config/tools';
 import { pickMessages } from '@/i18n/messages';
@@ -29,6 +30,8 @@ export interface ToolPageVariant {
   description: string;
   /** 子页面自己的 FAQ，不传则使用主工具的 FAQ */
   faq?: FaqItem[];
+  /** 子页面自己的使用步骤，不传则使用主工具的步骤 */
+  howTo?: Step[];
 }
 
 interface ToolPageProps {
@@ -42,6 +45,7 @@ interface ToolPageProps {
 /**
  * 所有工具页共用的页面模板：
  * 面包屑 → H1 与简介 → 工具区 → 使用步骤 → 使用场景 → FAQ → 相关工具，
+ * 中间有 4 个固定广告位（在 config/ads.ts 中开启），
  * 并输出 WebApplication / BreadcrumbList / FAQPage 结构化数据。
  */
 export async function ToolPage({ toolId, locale, variant, children }: ToolPageProps) {
@@ -53,7 +57,7 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
   const tTools = await getTranslations({ locale, namespace: 'tools' });
   const messages = await getMessages({ locale });
 
-  const howTo = t.raw('howTo') as Step[];
+  const howTo = variant?.howTo ?? (t.raw('howTo') as Step[]);
   const useCases = t.raw('useCases') as Step[];
   const faq = variant?.faq ?? (t.raw('faq') as FaqItem[]);
   const relatedTools = getRelatedTools(toolId);
@@ -152,6 +156,13 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
         </div>
       </section>
 
+      <AdSlot
+        position="top"
+        locale={locale}
+        childDirected={tool.childDirected}
+        className="pt-4 pb-10"
+      />
+
       {/* Tool */}
       <section className="pb-12 sm:pb-16">
         <div className="container">
@@ -164,6 +175,13 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
           <MoreToolsStrip excludeId={toolId} />
         </div>
       </section>
+
+      <AdSlot
+        position="belowTool"
+        locale={locale}
+        childDirected={tool.childDirected}
+        className="pb-12 sm:pb-16"
+      />
 
       {/* How to use */}
       <section className="section bg-white">
@@ -182,6 +200,13 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
           </ol>
         </div>
       </section>
+
+      <AdSlot
+        position="inContent"
+        locale={locale}
+        childDirected={tool.childDirected}
+        className="py-10"
+      />
 
       {/* Use cases */}
       <section className="section bg-neutral-50">
@@ -212,6 +237,13 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
           </div>
         </div>
       </section>
+
+      <AdSlot
+        position="bottom"
+        locale={locale}
+        childDirected={tool.childDirected}
+        className="py-10"
+      />
 
       {/* Related tools */}
       {relatedTools.length > 0 && (
