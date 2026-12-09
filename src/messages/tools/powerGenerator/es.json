@@ -1,0 +1,775 @@
+{
+  "name": "Generador de superpoderes",
+  "summary": "Consigue superpoderes al azar con descripción, nivel y debilidad, o reparte un poder distinto a cada persona del grupo.",
+  "meta": {
+    "title": "Generador de superpoderes aleatorios | Poderes al azar",
+    "description": "Generador de superpoderes gratis con 140 poderes de 7 tipos. Consigue su descripción, nivel y debilidad, o reparte un poder distinto a cada jugador."
+  },
+  "title": "Generador de superpoderes aleatorios",
+  "subtitle": "Saca poderes originales para héroes, historias, personajes de rol y juegos de fiesta. Cada uno trae una breve descripción, y puedes añadirle un nivel de poder y una debilidad que tenga sentido.",
+  "howTo": [
+    {
+      "title": "Elige los tipos de poder",
+      "description": "Deja “Todos los tipos” o marca uno o varios, como Elementos, Mente o Graciosos e inútiles. Después indica cuántos poderes quieres, de 1 a 6."
+    },
+    {
+      "title": "Genera tus poderes",
+      "description": "Pulsa “Generar poderes”. Marca “Nivel de poder” y “Debilidad” para verlos en cada tarjeta, o desmárcalos si solo quieres el superpoder."
+    },
+    {
+      "title": "Bloquea, cambia y guarda",
+      "description": "Conserva tu favorito con el candado y vuelve a generar, o cambia un solo poder o una sola debilidad con el icono de actualizar. Copia la tarjeta o pulsa la estrella para guardarla."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Personajes de cuentos y cómics",
+      "description": "Un poder es una idea; un poder con una debilidad ya es una trama. Piensa en los dos a la vez: qué resuelve tu héroe sin esfuerzo y qué lo meterá en un lío."
+    },
+    {
+      "title": "Juegos de rol",
+      "description": "Dale un don poco común a un nuevo héroe, a un objeto mágico o a un aldeano misterioso. El nivel indica cuánto lo controla, y tú decides cómo encaja en las reglas."
+    },
+    {
+      "title": "Escritura creativa en clase",
+      "description": "Reparte un poder distinto a cada estudiante y pide una página de diario: «La primera mañana que lo noté». La debilidad será el problema que hay que resolver antes del final."
+    },
+    {
+      "title": "Fiestas y dinámicas para romper el hielo",
+      "description": "Cada persona recibe un superpoder y tiene un minuto para explicar cómo mejoraría un martes cualquiera. Si buscas risas, elige solo Graciosos e inútiles."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Qué hace este generador de superpoderes?",
+      "answer": "Elige superpoderes al azar. Cada resultado tiene un nombre, una descripción de una frase y un tipo. También puedes mostrar un nivel de poder del 1 al 5 y una debilidad, así que sirve como punto de partida para crear un personaje."
+    },
+    {
+      "question": "¿Cuántos superpoderes hay?",
+      "answer": "Hay 140 poderes de 7 tipos, 20 de cada uno, y 41 debilidades para combinarlos. La lista completa está debajo del generador, por si prefieres leerla y elegir."
+    },
+    {
+      "question": "¿Las debilidades encajan con los poderes?",
+      "answer": "Sí. Algunas sirven para cualquier poder y otras solo salen con un tipo concreto. Límites como “Solo puedes usarlo tres veces al día” nunca tocan a poderes que siempre están activos, como la visión nocturna."
+    },
+    {
+      "question": "¿Qué significa el nivel de poder?",
+      "answer": "Indica cuánto controla el poder quien lo tiene. En el nivel 1 acaba de descubrirlo y en el 5 lo domina por completo. El nivel sale al azar y no cambia la descripción."
+    },
+    {
+      "question": "¿Puedo dar un poder distinto a cada persona de un grupo?",
+      "answer": "Sí. Cambia a “Uno por persona”, escribe un nombre por línea y pulsa “Repartir poderes”. Ningún poder se repite y puedes exportar el resultado en TXT o CSV. Los nombres nunca se suben a internet."
+    },
+    {
+      "question": "¿Es apto para niños? ¿Puedo usar los poderes en mis obras?",
+      "answer": "Sí a las dos cosas. Son poderes para todas las edades y no se basan en personajes de cómics o películas. Úsalos en cuentos, dibujos, juegos y clases, y cámbialos como quieras."
+    }
+  ],
+  "ui": {
+    "typeLabel": "Tipos de poder",
+    "types": {
+      "any": "Todos los tipos",
+      "elements": "Elementos",
+      "body": "Cuerpo",
+      "mind": "Mente",
+      "spacetime": "Espacio y tiempo",
+      "shape": "Transformación",
+      "tech": "Tecnología",
+      "silly": "Graciosos e inútiles"
+    },
+    "modeLabel": "¿Para quién?",
+    "modes": {
+      "ideas": "Solo ideas",
+      "players": "Uno por persona"
+    },
+    "countLabel": "Número de poderes",
+    "namesCount": "Nombres: {count}",
+    "extrasLabel": "Mostrar en cada tarjeta",
+    "levelLabel": "Nivel de poder",
+    "limitLabel": "Debilidad",
+    "generateButton": "Generar poderes",
+    "assignButton": "Repartir poderes",
+    "resultsTitle": "Tus superpoderes",
+    "playersTitle": "El poder de cada persona",
+    "empty": "Tus superpoderes aparecerán aquí.",
+    "emptyPlayers": "Escribe los nombres y pulsa “Repartir poderes”. Cada persona recibirá un superpoder distinto.",
+    "needNames": "Escribe al menos un nombre.",
+    "tooManyNames": "Hay {names} nombres, pero solo {powers} poderes disponibles en los tipos elegidos. Añade más tipos o acorta la lista.",
+    "levels": [
+      "Recién descubierto",
+      "En prácticas",
+      "Buen control",
+      "Gran control",
+      "Dominio total"
+    ],
+    "levelValue": "{level}/5 · {name}",
+    "nameWithType": "{name} ({type})",
+    "lockPower": "Bloquear: {name}",
+    "rerollPower": "Cambiar: {name}",
+    "rerollLimit": "Nueva debilidad: {name}",
+    "copyPower": "Copiar: {name}",
+    "savePower": "Guardar: {name}",
+    "lockHint": "Las tarjetas bloqueadas no cambian al generar de nuevo. El icono de actualizar junto a la debilidad cambia solo la debilidad.",
+    "columns": {
+      "player": "Nombre",
+      "power": "Superpoder",
+      "type": "Tipo",
+      "description": "Descripción"
+    },
+    "favoritesTitle": "Poderes guardados",
+    "favoritesEmpty": "Aún no has guardado nada. Pulsa la estrella de una tarjeta para conservarla en este navegador.",
+    "favoritesFull": "Ya tienes {max} poderes guardados. Elimina uno más abajo para hacer sitio.",
+    "removeFavorite": "Eliminar: {name}",
+    "characterText": "¿Te falta alguien que tenga ese poder? Prueba esta herramienta:",
+    "listTitle": "Lista de superpoderes por tipo",
+    "listIntro": "Aquí tienes los {total} superpoderes del generador y, al final, las {limits} debilidades. Elige el que más te guste o déjalo en manos del azar.",
+    "limitsTitle": "Debilidades y límites",
+    "namesLabel": "Nombres",
+    "namesPlaceholder": "Escribe un nombre por línea",
+    "sampleButton": "Probar con nombres de ejemplo",
+    "sampleNames": "Sofía\nMateo\nValentina\nSantiago\nIsabella\nSebastián",
+    "copyAll": "Copiar todo",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "line": "{label}: {value}",
+    "characterLink": "Generador de personajes",
+    "powers": {
+      "elements": [
+        {
+          "name": "Chispa en los dedos",
+          "text": "Enciendes velas y fogatas con un chasquido."
+        },
+        {
+          "name": "Camino de hielo",
+          "text": "Congelas un sendero sobre cualquier lago y lo cruzas patinando."
+        },
+        {
+          "name": "Agua moldeable",
+          "text": "Das a ríos, lluvia y charcos la forma que quieras."
+        },
+        {
+          "name": "Llamada del viento",
+          "text": "Invocas desde una brisa suave hasta el viento ideal para volar cometas."
+        },
+        {
+          "name": "Rocas ligeras",
+          "text": "Empujas rocas enormes como si no pesaran nada."
+        },
+        {
+          "name": "Rayo en un frasco",
+          "text": "Atrapas un rayo en un frasco y lo guardas para después."
+        },
+        {
+          "name": "Jardín instantáneo",
+          "text": "Conviertes una semilla en árbol en unos segundos."
+        },
+        {
+          "name": "Tejedor de luz",
+          "text": "Tejes rayos de sol para hacer cuerdas y puentes brillantes."
+        },
+        {
+          "name": "Sombras plegables",
+          "text": "Doblas las sombras para hacer tiendas, capas y escondites."
+        },
+        {
+          "name": "Nieve a la carta",
+          "text": "Haces que nieve donde quieras, incluso en pleno verano."
+        },
+        {
+          "name": "Arquitectura de arena",
+          "text": "Levantas castillos de arena tan firmes como la piedra."
+        },
+        {
+          "name": "Metal blando",
+          "text": "Moldeas el metal con las manos como si fuera plastilina."
+        },
+        {
+          "name": "Fábrica de niebla",
+          "text": "Llenas una calle entera de niebla espesa e inofensiva."
+        },
+        {
+          "name": "Pastoreo de nubes",
+          "text": "Empujas las nubes y decides dónde llueve."
+        },
+        {
+          "name": "Puente de arcoíris",
+          "text": "Vuelves el arcoíris tan firme que se puede caminar sobre él."
+        },
+        {
+          "name": "Magnetismo",
+          "text": "Atraes objetos de metal que están a cien pasos."
+        },
+        {
+          "name": "Cultivo de cristales",
+          "text": "Haces brotar cristales relucientes de la roca desnuda."
+        },
+        {
+          "name": "Calma volcanes",
+          "text": "Duermes de nuevo a un volcán en erupción."
+        },
+        {
+          "name": "Control de mareas",
+          "text": "Subes o bajas la marea cuando te apetece."
+        },
+        {
+          "name": "Pintura de auroras",
+          "text": "Pintas el cielo nocturno de verde y violeta brillantes."
+        }
+      ],
+      "body": [
+        {
+          "name": "Superfuerza",
+          "text": "Levantas un autobús como si fuera una mochila."
+        },
+        {
+          "name": "Supervelocidad",
+          "text": "Cruzas una ciudad entera en menos de un minuto."
+        },
+        {
+          "name": "Vuelo",
+          "text": "Vuelas adonde quieras, sin necesidad de alas."
+        },
+        {
+          "name": "Invisibilidad",
+          "text": "Te vuelves totalmente invisible, ropa incluida."
+        },
+        {
+          "name": "Respiración submarina",
+          "text": "Respiras bajo el agua como un pez."
+        },
+        {
+          "name": "Paseo por las paredes",
+          "text": "Subes por las paredes y cruzas los techos."
+        },
+        {
+          "name": "Supersalto",
+          "text": "Saltas por encima de una casa de un solo brinco."
+        },
+        {
+          "name": "Vista de águila",
+          "text": "Ves una moneda en el suelo desde la cima de una montaña."
+        },
+        {
+          "name": "Superoído",
+          "text": "Oyes caer un alfiler en la otra punta de la ciudad."
+        },
+        {
+          "name": "Visión nocturna",
+          "text": "Ves en plena oscuridad tan bien como a mediodía."
+        },
+        {
+          "name": "Curación rápida",
+          "text": "Tus raspones y moretones desaparecen en segundos."
+        },
+        {
+          "name": "Piel irrompible",
+          "text": "Nada puede arañarte, quemarte ni picarte."
+        },
+        {
+          "name": "Brazos y piernas de goma",
+          "text": "Estiras brazos y piernas tanto como necesites."
+        },
+        {
+          "name": "Ecolocalización",
+          "text": "Te orientas por el sonido, igual que un murciélago."
+        },
+        {
+          "name": "Energía sin fin",
+          "text": "Corres, trepas y bailas todo el día sin cansarte."
+        },
+        {
+          "name": "Equilibrio perfecto",
+          "text": "Cruzas la cuerda floja en plena tormenta sin tambalearte."
+        },
+        {
+          "name": "Cuerpo todoterreno",
+          "text": "No pasas frío en una ventisca ni calor en el desierto."
+        },
+        {
+          "name": "Superolfato",
+          "text": "Sigues el rastro de un olor de hace una semana."
+        },
+        {
+          "name": "Imitación de voces",
+          "text": "Imitas cualquier voz o sonido que hayas oído."
+        },
+        {
+          "name": "Cuerpo luminoso",
+          "text": "Iluminas una cueva oscura con tu propia piel."
+        }
+      ],
+      "mind": [
+        {
+          "name": "Telepatía",
+          "text": "Intercambias pensamientos con un amigo siempre que ambos quieran."
+        },
+        {
+          "name": "Telequinesis",
+          "text": "Mueves objetos solo con pensarlo."
+        },
+        {
+          "name": "Memoria perfecta",
+          "text": "Nunca olvidas una página, una cara ni la lista de la compra."
+        },
+        {
+          "name": "Idiomas al instante",
+          "text": "Entiendes y hablas cualquier idioma que oigas."
+        },
+        {
+          "name": "Charla animal",
+          "text": "Conversas con gatos, cuervos y hasta peces de colores."
+        },
+        {
+          "name": "Visita a los sueños",
+          "text": "Entras en el sueño de un amigo cuando te invita."
+        },
+        {
+          "name": "Campanita de las mentiras",
+          "text": "Oyes una campanita cuando alguien dice una mentirita."
+        },
+        {
+          "name": "Aprendizaje relámpago",
+          "text": "Dominas cualquier habilidad con verla una sola vez."
+        },
+        {
+          "name": "Pintura mental",
+          "text": "Haces aparecer en el papel las imágenes de tu cabeza."
+        },
+        {
+          "name": "Presencia tranquila",
+          "text": "El ambiente más tenso se relaja en cuanto entras."
+        },
+        {
+          "name": "Memoria de los objetos",
+          "text": "Tocas un objeto antiguo y ves dónde ha estado."
+        },
+        {
+          "name": "Susurro de árboles",
+          "text": "Preguntas a los árboles qué han visto y oído."
+        },
+        {
+          "name": "Aviso temprano",
+          "text": "Te pican los dedos de los pies justo antes de que algo salga mal."
+        },
+        {
+          "name": "Ojo para los enigmas",
+          "text": "Ves de un vistazo la salida de cualquier laberinto o acertijo."
+        },
+        {
+          "name": "Colores del ánimo",
+          "text": "Ves el humor de la gente como colores a su alrededor."
+        },
+        {
+          "name": "Ilusiones vivas",
+          "text": "Creas ilusiones inofensivas que parecen y suenan reales."
+        },
+        {
+          "name": "Biblioteca mental",
+          "text": "Abres en tu cabeza cualquier libro que hayas tocado."
+        },
+        {
+          "name": "Superconcentración",
+          "text": "Apagas todas las distracciones con una respiración profunda."
+        },
+        {
+          "name": "Buscador de cosas perdidas",
+          "text": "Percibes dónde se esconde cualquier objeto perdido."
+        },
+        {
+          "name": "Préstamo de talento",
+          "text": "Prestas uno de tus talentos a un amigo durante un rato."
+        }
+      ],
+      "spacetime": [
+        {
+          "name": "Teletransporte",
+          "text": "Saltas al instante a cualquier lugar donde hayas estado."
+        },
+        {
+          "name": "Pausa del tiempo",
+          "text": "Detienes el mundo para todos menos para ti."
+        },
+        {
+          "name": "Rebobinado rápido",
+          "text": "Retrocedes diez segundos y lo intentas de nuevo."
+        },
+        {
+          "name": "Cámara lenta",
+          "text": "Frenas el tiempo hasta que un segundo parece un minuto."
+        },
+        {
+          "name": "Avance rápido",
+          "text": "Te saltas una hora aburrida en un abrir y cerrar de ojos."
+        },
+        {
+          "name": "Puertas conectadas",
+          "text": "Entras por una puerta y sales por otra muy lejana."
+        },
+        {
+          "name": "Bolsillo infinito",
+          "text": "Guardas en el bolsillo todo lo que cabe en una habitación."
+        },
+        {
+          "name": "Viaje por foto",
+          "text": "Entras en una foto y llegas al lugar donde se tomó."
+        },
+        {
+          "name": "Interruptor de gravedad",
+          "text": "Haces que las cosas pesen más, pesen menos o floten."
+        },
+        {
+          "name": "Vistazo al mañana",
+          "text": "Cada mañana ves un minuto del día siguiente."
+        },
+        {
+          "name": "Ecos del pasado",
+          "text": "Ves lo que ocurrió en una habitación hace cien años."
+        },
+        {
+          "name": "Mapa plegable",
+          "text": "Doblas un mapa y una hora de camino se convierte en un paso."
+        },
+        {
+          "name": "Habitación elástica",
+          "text": "Estiras el interior de un armario hasta que cabe un salón de baile."
+        },
+        {
+          "name": "Llamada de objetos",
+          "text": "Haces volver a tu mano cualquiera de tus cosas."
+        },
+        {
+          "name": "Cambio de sitio",
+          "text": "Cambias de lugar con cualquier objeto que veas."
+        },
+        {
+          "name": "Portal de tiza",
+          "text": "Dibujas un círculo en la pared y sales por otro lugar."
+        },
+        {
+          "name": "Hora extra",
+          "text": "Añades una hora número 25 al día que quieras."
+        },
+        {
+          "name": "Puntualidad perfecta",
+          "text": "Siempre llegas en el momento justo."
+        },
+        {
+          "name": "Brújula interior",
+          "text": "Nunca te pierdes, ni siquiera en el espacio."
+        },
+        {
+          "name": "Nota para ayer",
+          "text": "Mandas una nota breve a tu yo de ayer."
+        }
+      ],
+      "shape": [
+        {
+          "name": "Forma animal",
+          "text": "Te conviertes en cualquier animal que hayas visto de cerca."
+        },
+        {
+          "name": "Tamaño gigante",
+          "text": "Creces hasta la altura de un edificio de diez pisos."
+        },
+        {
+          "name": "Tamaño caja de fósforos",
+          "text": "Encoges hasta caber en una caja de fósforos."
+        },
+        {
+          "name": "Piel de camaleón",
+          "text": "Cambias de color para confundirte con cualquier fondo."
+        },
+        {
+          "name": "Forma de charco",
+          "text": "Te vuelves un charco y te deslizas bajo las puertas."
+        },
+        {
+          "name": "Forma de niebla",
+          "text": "Te vuelves neblina y pasas por el ojo de la cerradura."
+        },
+        {
+          "name": "Alas a demanda",
+          "text": "Te salen alas con plumas cuando las necesitas."
+        },
+        {
+          "name": "Cola de pez",
+          "text": "Tus piernas se vuelven cola en cuanto te zambulles."
+        },
+        {
+          "name": "Forma de estatua",
+          "text": "Te conviertes en una estatua de piedra que nadie puede mover."
+        },
+        {
+          "name": "Disfraz instantáneo",
+          "text": "Cambias toda tu ropa con una vuelta."
+        },
+        {
+          "name": "Dibujo viviente",
+          "text": "Te vuelves un dibujo plano y entras en cualquier cuadro."
+        },
+        {
+          "name": "Brazos extra",
+          "text": "Te salen dos, cuatro o seis brazos más."
+        },
+        {
+          "name": "Multiplicación",
+          "text": "Te divides en varias copias de ti que ayudan a la vez."
+        },
+        {
+          "name": "Cambio de edad",
+          "text": "Aparentas la edad que quieras, de cinco a noventa y cinco años."
+        },
+        {
+          "name": "Disfraz de sillón",
+          "text": "Te transformas en un sillón muy convincente."
+        },
+        {
+          "name": "Forma de árbol",
+          "text": "Te vuelves un árbol alto con pájaros en las ramas."
+        },
+        {
+          "name": "Cambio de objetos",
+          "text": "Conviertes un objeto en otro del mismo tamaño."
+        },
+        {
+          "name": "Intercambio de tamaños",
+          "text": "Intercambias el tamaño de dos cosas, como un guisante y una calabaza."
+        },
+        {
+          "name": "Forma de sombra",
+          "text": "Te vuelves una sombra y te deslizas por las paredes."
+        },
+        {
+          "name": "Dragón a media jornada",
+          "text": "Te conviertes en un dragón pequeño y simpático que hace anillos de humo."
+        }
+      ],
+      "tech": [
+        {
+          "name": "Charla con máquinas",
+          "text": "Conversas con computadoras, robots y máquinas expendedoras."
+        },
+        {
+          "name": "Reparación instantánea",
+          "text": "Arreglas cualquier aparato roto con dos toquecitos."
+        },
+        {
+          "name": "Batería viviente",
+          "text": "Cargas teléfonos y autos con solo tocarlos."
+        },
+        {
+          "name": "Inventos caseros",
+          "text": "Construyes aparatos útiles con clips y cuerda."
+        },
+        {
+          "name": "Ayudantes robot",
+          "text": "Llamas a un enjambre de robots diminutos para que te ayuden."
+        },
+        {
+          "name": "Manos holográficas",
+          "text": "Proyectas imágenes 3D en movimiento desde las palmas."
+        },
+        {
+          "name": "Visión de señales",
+          "text": "Ves las ondas de radio como cintas brillantes en el aire."
+        },
+        {
+          "name": "Entrada al juego",
+          "text": "Te metes en cualquier videojuego y juegas desde dentro."
+        },
+        {
+          "name": "Dedos impresora",
+          "text": "Imprimes en 3D objetos pequeños con la punta de los dedos."
+        },
+        {
+          "name": "Interruptor de parpadeo",
+          "text": "Enciendes o apagas cualquier aparato con un parpadeo."
+        },
+        {
+          "name": "Viaje por cable",
+          "text": "Entras en una pantalla y sales por otra."
+        },
+        {
+          "name": "Escudo de energía",
+          "text": "Te rodeas de una burbuja protectora transparente."
+        },
+        {
+          "name": "Explorador volador",
+          "text": "Envías una pequeña cámara voladora a revisar el camino."
+        },
+        {
+          "name": "Traje inteligente",
+          "text": "Tu traje se adapta a cualquier clima, deporte o fiesta."
+        },
+        {
+          "name": "Visión de planos",
+          "text": "Miras una máquina y ves cómo funciona cada pieza."
+        },
+        {
+          "name": "Despertar de juguetes",
+          "text": "Das vida a los juguetes y juegas con ellos."
+        },
+        {
+          "name": "Botas flotantes",
+          "text": "Haces aparecer botas que se deslizan sobre el suelo."
+        },
+        {
+          "name": "Toque de mejora",
+          "text": "Dejas cualquier aparato viejo mejor que nuevo."
+        },
+        {
+          "name": "Dedo llave",
+          "text": "Abres cualquier cerradura con el dedo, si el dueño te deja."
+        },
+        {
+          "name": "Mochila cohete",
+          "text": "Despliegas un cohete de tu mochila y sales volando hacia el cielo."
+        }
+      ],
+      "silly": [
+        {
+          "name": "Profecía de la tostada",
+          "text": "Sabes un segundo antes cuándo saltará la tostada."
+        },
+        {
+          "name": "Parejas de calcetines",
+          "text": "Encuentras el calcetín que falta de cualquier par."
+        },
+        {
+          "name": "Vuelo de un centímetro",
+          "text": "Flotas exactamente a un centímetro del suelo."
+        },
+        {
+          "name": "Radar de plátanos",
+          "text": "Percibes todos los plátanos en cien metros a la redonda."
+        },
+        {
+          "name": "Toque tibio",
+          "text": "Dejas cualquier bebida perfectamente tibia."
+        },
+        {
+          "name": "Invisibilidad tímida",
+          "text": "Te vuelves invisible, pero solo cuando nadie mira."
+        },
+        {
+          "name": "Fama entre palomas",
+          "text": "Todas las palomas de la ciudad te adoran."
+        },
+        {
+          "name": "Invocación de cucharas",
+          "text": "Haces aparecer una cuchara, pero nunca del tamaño que necesitas."
+        },
+        {
+          "name": "Brisa dramática",
+          "text": "Un viento suave te mueve el pelo en los momentos importantes."
+        },
+        {
+          "name": "Estornudo de confeti",
+          "text": "Cada estornudo tuyo lanza una lluvia de confeti."
+        },
+        {
+          "name": "Mitades perfectas",
+          "text": "Cortas cualquier sándwich en dos mitades idénticas."
+        },
+        {
+          "name": "Viaje temporal constante",
+          "text": "Viajas un segundo hacia el futuro, cada segundo."
+        },
+        {
+          "name": "Banda sonora propia",
+          "text": "Suena música suave cada vez que entras en una habitación."
+        },
+        {
+          "name": "Orden a los cordones",
+          "text": "Haces que tus cordones se aten solos."
+        },
+        {
+          "name": "Charla con verduras",
+          "text": "Hablas con las verduras, aunque casi nunca tienen mucho que decir."
+        },
+        {
+          "name": "Bigote instantáneo",
+          "text": "Te crece un bigote espléndido en dos segundos."
+        },
+        {
+          "name": "Suerte de ascensor",
+          "text": "El ascensor siempre está ya esperándote."
+        },
+        {
+          "name": "Guisante volador",
+          "text": "Haces flotar un solo guisante sobre el plato."
+        },
+        {
+          "name": "Burbujas infinitas",
+          "text": "Sacas plástico de burbujas de cualquier bolsillo."
+        },
+        {
+          "name": "Intuición tardía",
+          "text": "Sabes qué fila es la más lenta, pero solo después de ponerte en ella."
+        }
+      ]
+    },
+    "limits": {
+      "any": [
+        "Deja de funcionar cuando tienes hipo.",
+        "Se apaga una hora cada día, a mediodía.",
+        "Solo funciona los días que llevas calcetines desparejados.",
+        "Nunca funciona si te apunta una cámara.",
+        "Se debilita cuanto más lejos estás de casa.",
+        "Deja de funcionar un día entero si presumes de él.",
+        "Se debilita con el hambre y vuelve después de comer.",
+        "Si dices una mentira, desaparece hasta la mañana siguiente.",
+        "Solo alcanza toda su fuerza cuando ayudas a alguien.",
+        "El olor a palomitas recién hechas lo apaga."
+      ],
+      "active": [
+        "Necesita una hora de recarga después de cada uso.",
+        "Solo puedes usarlo tres veces al día.",
+        "Cada uso te deja con hambre para diez panqueques.",
+        "Estornudas diez veces después de cada uso.",
+        "Tienes que pararte en un solo pie para activarlo.",
+        "Antes tienes que contar en voz alta del diez al uno.",
+        "Necesitas una siestecita después de cada uso.",
+        "El pelo te cambia de color cada vez que lo usas.",
+        "Solo se activa si dices “por favor” en voz alta.",
+        "No puedes usarlo dos días seguidos."
+      ],
+      "elements": [
+        "Solo funciona al aire libre.",
+        "Después se te quedan las manos heladas durante una hora.",
+        "Siempre viene acompañado de un trueno enorme."
+      ],
+      "body": [
+        "Necesitas dormir bien para que funcione como debe.",
+        "Te rugen las tripas mientras funciona.",
+        "Hueles muchísimo a menta mientras funciona."
+      ],
+      "mind": [
+        "Se bloquea cuando tienes una canción pegadiza en la cabeza.",
+        "Los ruidos fuertes lo cortan al instante.",
+        "Solo funciona cuando estás de buen humor."
+      ],
+      "spacetime": [
+        "Todos los relojes cercanos se atrasan cinco minutos.",
+        "Nunca funciona los lunes.",
+        "Cada día se te pierde un calcetín en el tiempo."
+      ],
+      "shape": [
+        "Siempre hay un detalle que sale rosa chillón.",
+        "El efecto se acaba a medianoche.",
+        "El efecto se acaba en cuanto alguien dice tu nombre."
+      ],
+      "tech": [
+        "Tiene que cargarse al sol dos horas al día.",
+        "Zumba como una nevera vieja todo el tiempo.",
+        "Se detiene para actualizarse en el peor momento posible."
+      ],
+      "silly": [
+        "Solo funciona mientras haces un bailecito.",
+        "Solo funciona cuando nadie lo necesita.",
+        "No puedes evitar gritar “¡Tachán!” cada vez que funciona."
+      ]
+    }
+  }
+}

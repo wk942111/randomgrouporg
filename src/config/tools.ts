@@ -65,7 +65,19 @@ export type ToolIconName =
   | 'cake'
   | 'star'
   | 'heart'
-  | 'checks';
+  | 'checks'
+  | 'book'
+  | 'tarot'
+  | 'moon'
+  | 'laugh'
+  | 'scale'
+  | 'tag'
+  | 'crest'
+  | 'bolt'
+  | 'trophy'
+  | 'dareWheel'
+  | 'hearts'
+  | 'tiles';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -146,11 +158,11 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'letter',
     related: [
+      'fiveLetterWord',
       'stringGenerator',
       'wordGenerator',
       'numberGenerator',
       'objectGenerator',
-      'animalGenerator',
     ],
   },
   {
@@ -173,12 +185,26 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'word',
     related: [
+      'nounGenerator',
+      'fiveLetterWord',
       'sentenceGenerator',
       'letterGenerator',
       'objectGenerator',
-      'pictionaryWords',
-      'charadesGenerator',
     ],
+  },
+  {
+    id: 'nounGenerator',
+    slug: 'random-noun-generator',
+    category: 'random',
+    icon: 'tag',
+    related: ['wordGenerator', 'fiveLetterWord', 'objectGenerator', 'pictionaryWords'],
+  },
+  {
+    id: 'fiveLetterWord',
+    slug: '5-letter-word-generator',
+    category: 'random',
+    icon: 'tiles',
+    related: ['wordGenerator', 'nounGenerator', 'letterGenerator', 'stringGenerator'],
   },
   {
     id: 'factGenerator',
@@ -192,7 +218,20 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-quote-generator',
     category: 'random',
     icon: 'quote',
-    related: ['factGenerator', 'topicGenerator', 'sentenceGenerator', 'wordGenerator'],
+    related: [
+      'bibleVerse',
+      'factGenerator',
+      'topicGenerator',
+      'sentenceGenerator',
+      'wordGenerator',
+    ],
+  },
+  {
+    id: 'bibleVerse',
+    slug: 'random-bible-verse-generator',
+    category: 'random',
+    icon: 'book',
+    related: ['quoteGenerator', 'topicGenerator', 'questionGenerator', 'factGenerator'],
   },
   {
     id: 'animalGenerator',
@@ -240,7 +279,20 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-name-generator',
     category: 'random',
     icon: 'idCard',
-    related: ['usernameGenerator', 'characterGenerator', 'namePicker', 'letterGenerator'],
+    related: [
+      'lastNameGenerator',
+      'usernameGenerator',
+      'characterGenerator',
+      'namePicker',
+      'letterGenerator',
+    ],
+  },
+  {
+    id: 'lastNameGenerator',
+    slug: 'random-last-name-generator',
+    category: 'random',
+    icon: 'crest',
+    related: ['nameGenerator', 'characterGenerator', 'usernameGenerator', 'birthdayGenerator'],
   },
   {
     id: 'usernameGenerator',
@@ -276,12 +328,19 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'character',
     related: [
+      'powerGenerator',
       'dndDiceRoller',
       'drawingGenerator',
       'nameGenerator',
       'animalGenerator',
-      'diceRoller',
     ],
+  },
+  {
+    id: 'powerGenerator',
+    slug: 'random-power-generator',
+    category: 'random',
+    icon: 'bolt',
+    related: ['characterGenerator', 'drawingGenerator', 'dndDiceRoller', 'nameGenerator'],
   },
   {
     id: 'dateGenerator',
@@ -316,7 +375,7 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-nfl-team-generator',
     category: 'random',
     icon: 'ball',
-    related: ['nbaTeamGenerator', 'mlbTeamGenerator', 'teamGenerator'],
+    related: ['fantasyTeamName', 'nbaTeamGenerator', 'mlbTeamGenerator', 'teamGenerator'],
   },
   {
     id: 'nbaTeamGenerator',
@@ -337,7 +396,20 @@ export const TOOLS: ToolConfig[] = [
     slug: 'team-name-generator',
     category: 'grouping',
     icon: 'flag',
-    related: ['teamGenerator', 'groupGenerator', 'bracketGenerator', 'nameGenerator'],
+    related: [
+      'fantasyTeamName',
+      'teamGenerator',
+      'groupGenerator',
+      'bracketGenerator',
+      'nameGenerator',
+    ],
+  },
+  {
+    id: 'fantasyTeamName',
+    slug: 'fantasy-football-team-name-generator',
+    category: 'grouping',
+    icon: 'trophy',
+    related: ['teamNameGenerator', 'nflTeamGenerator', 'bracketGenerator', 'usernameGenerator'],
   },
   {
     id: 'namePicker',
@@ -392,7 +464,7 @@ export const TOOLS: ToolConfig[] = [
     slug: 'spin-the-wheel',
     category: 'games',
     icon: 'spin',
-    related: ['numberWheel', 'yesNoWheel', 'namePicker', 'listRandomizer'],
+    related: ['truthOrDareWheel', 'numberWheel', 'yesNoWheel', 'namePicker', 'listRandomizer'],
   },
   {
     id: 'numberWheel',
@@ -406,14 +478,14 @@ export const TOOLS: ToolConfig[] = [
     slug: 'yes-or-no-wheel',
     category: 'games',
     icon: 'wheel',
-    related: ['yesNoQuestions', 'yesNoButton', 'spinWheel', 'coinFlip', 'diceRoller'],
+    related: ['yesNoTarot', 'yesNoQuestions', 'yesNoButton', 'spinWheel', 'coinFlip'],
   },
   {
     id: 'yesNoButton',
     slug: 'yes-or-no-button',
     category: 'games',
     icon: 'button',
-    related: ['yesNoQuestions', 'yesNoWheel', 'coinFlip', 'spinWheel', 'diceRoller'],
+    related: ['yesNoTarot', 'yesNoQuestions', 'yesNoWheel', 'coinFlip', 'spinWheel'],
   },
   {
     id: 'coinFlip',
@@ -441,7 +513,14 @@ export const TOOLS: ToolConfig[] = [
     slug: 'random-card-generator',
     category: 'games',
     icon: 'cards',
-    related: ['diceRoller', 'coinFlip', 'numberGenerator'],
+    related: ['tarotCard', 'diceRoller', 'coinFlip', 'numberGenerator'],
+  },
+  {
+    id: 'tarotCard',
+    slug: 'random-tarot-card-generator',
+    category: 'games',
+    icon: 'tarot',
+    related: ['yesNoTarot', 'cardGenerator', 'diceRoller', 'quoteGenerator'],
   },
   {
     id: 'wouldYouRather',
@@ -449,11 +528,30 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'split',
     related: [
+      'wouldYouRatherFunny',
+      'wouldYouRatherHard',
       'wouldYouRatherCouples',
       'wouldYouRatherKids',
       'questionGenerator',
-      'truthOrDare',
-      'yesNoWheel',
+    ],
+  },
+  {
+    id: 'wouldYouRatherFunny',
+    slug: 'funny-would-you-rather-questions',
+    category: 'games',
+    icon: 'laugh',
+    related: ['wouldYouRather', 'wouldYouRatherHard', 'wouldYouRatherKids', 'truthOrDare'],
+  },
+  {
+    id: 'wouldYouRatherHard',
+    slug: 'hard-would-you-rather-questions',
+    category: 'games',
+    icon: 'scale',
+    related: [
+      'wouldYouRather',
+      'wouldYouRatherFunny',
+      'questionGenerator',
+      'wouldYouRatherCouples',
     ],
   },
   {
@@ -462,14 +560,26 @@ export const TOOLS: ToolConfig[] = [
     childDirected: true,
     category: 'games',
     icon: 'smile',
-    related: ['wouldYouRather', 'charadesGenerator', 'triviaGenerator', 'questionGenerator'],
+    related: [
+      'wouldYouRatherFunny',
+      'wouldYouRather',
+      'charadesGenerator',
+      'triviaGenerator',
+      'questionGenerator',
+    ],
   },
   {
     id: 'wouldYouRatherCouples',
     slug: 'would-you-rather-questions-for-couples',
     category: 'games',
     icon: 'heart',
-    related: ['wouldYouRather', 'questionGenerator', 'truthOrDare', 'yesNoQuestions'],
+    related: [
+      'truthOrDareCouples',
+      'wouldYouRather',
+      'questionGenerator',
+      'truthOrDare',
+      'yesNoQuestions',
+    ],
   },
   {
     id: 'yesNoQuestions',
@@ -479,17 +589,38 @@ export const TOOLS: ToolConfig[] = [
     related: ['yesNoButton', 'yesNoWheel', 'questionGenerator', 'wouldYouRather'],
   },
   {
+    id: 'yesNoTarot',
+    slug: 'yes-or-no-tarot',
+    category: 'games',
+    icon: 'moon',
+    related: ['tarotCard', 'yesNoWheel', 'yesNoButton', 'coinFlip'],
+  },
+  {
     id: 'truthOrDare',
     slug: 'truth-or-dare-questions',
     category: 'games',
     icon: 'chat',
     related: [
+      'truthOrDareWheel',
+      'truthOrDareCouples',
       'wouldYouRatherCouples',
       'triviaGenerator',
       'questionGenerator',
-      'wouldYouRather',
-      'charadesGenerator',
     ],
+  },
+  {
+    id: 'truthOrDareWheel',
+    slug: 'truth-or-dare-wheel',
+    category: 'games',
+    icon: 'dareWheel',
+    related: ['truthOrDare', 'truthOrDareCouples', 'spinWheel', 'yesNoWheel'],
+  },
+  {
+    id: 'truthOrDareCouples',
+    slug: 'truth-or-dare-questions-for-couples',
+    category: 'games',
+    icon: 'hearts',
+    related: ['wouldYouRatherCouples', 'truthOrDare', 'truthOrDareWheel', 'questionGenerator'],
   },
   {
     id: 'charadesGenerator',
@@ -536,6 +667,7 @@ export const NUMBER_PRESETS: { min: number; max: number }[] = [
   { min: 1, max: 5 },
   { min: 1, max: 6 },
   { min: 1, max: 8 },
+  { min: 1, max: 9 },
   { min: 1, max: 10 },
   { min: 1, max: 20 },
   { min: 1, max: 30 },
@@ -552,11 +684,19 @@ export const FOUR_DIGIT_PATH = '/random-number-generator/4-digit';
 /** 骰子工具的 d20 子页面，从骰子页和 DnD 骰子页进入，不进导航 */
 export const D20_PATH = '/dice-roller/d20';
 
+/** 抛硬币工具的固定次数子页面，从抛硬币页进入，不进导航 */
+export const COIN_FLIP_PRESETS = [3, 100] as const;
+
+export function getCoinPresetPath(times: number): string {
+  return `/flip-a-coin/${times}-times`;
+}
+
 /** 除工具页外，其他需要注册路由和写入 sitemap 的子页面 */
 export const EXTRA_TOOL_PATHS: string[] = [
   ...NUMBER_PRESETS.map(getNumberPresetPath),
   FOUR_DIGIT_PATH,
   D20_PATH,
+  ...COIN_FLIP_PRESETS.map(getCoinPresetPath),
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = ['grouping', 'random', 'classroom', 'games'];

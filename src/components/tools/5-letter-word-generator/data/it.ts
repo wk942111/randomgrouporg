@@ -1,0 +1,53 @@
+/** 意大利语：5 个字母的常用词，空格分隔 */
+export default `
+  abete abile abito acari acero aceto acido acqua acque acuto addio afoso agave agile agire aglio
+  aiuto album alghe alibi alone altra altre altri altro amaca amare amaro amato ambra amica amici
+  amico amido amore ampia ampio anche anice anima animo ansia apice arido arnia aroma ascia asilo
+  asino astro atomo atrio audio aureo avaro avena avere avvio azoto babbo bacca bacio baffo bagno
+  baita balia balle ballo bambù banca banco banda bando barba barca barra bassa basso bazar beato
+  becco beige bella belle bello biada bidet bilia bimba bimbo bingo blusa bocca bocce bolla bollo
+  bontà bordo borgo borsa bosco botte bozza brace brano brava bravo breve brina brodo bruco bruno
+  bucce buchi buffo buona buono burro busta buste cacao caffè calce calda caldo calma calmo calza
+  campo canna canoa canto capra carne carro carta carte casco causa cauto cavia cedro cella cento
+  cerca cervo cesta cesto chela ciclo cielo cifra cigno cinta cinto circa circo città clero clima
+  clone cloro clown cocco colla colle collo colmo colpo conca conte conto copia coppa corda corno
+  corpo corsa corso corte corto corvo costa costo cotta cotto cozza crema crepa creta croce crudo
+  cuoco cuoio cuore curva daino danno danza dardo dente desto detto dieci dieta disco ditta dogma
+  dolce dolci donna donne dorso dosso dotto drago duomo ebano edera edile elica email epoca erica
+  esame esche esile esito estro etica etico etnia extra falce falco falda falso fango fante farro
+  farsa fasce fasto fatti fatto fauna felce felpa ferie fermo ferro festa fetta fiaba fiato fibra
+  fiera finto fiore fiori firma fisso fiume flora folla folto fondo fonte forma forno forse forte
+  forza fossa fosso frana frase freno fungo fuoco fuori furbo furto fusto galla gallo gamba gambo
+  garza gatta gatto gelso gemma genio gente gergo gesso gesto getto ghiro ghisa giada giara gioco
+  gioia gnomo golfo gomma gonna grado grana grano grata grato greto grido guado guaio guida gusto
+  hobby hotel icona idolo igloo invio irato iride isola istmo jolly kayak koala lacca lacci ladro
+  lampo lapis larga largo larva lasso latte lauro leale legge legno lenta lente lenti lento lenza
+  leone lepre lesto letto liceo lieto lieve lilla limbo lince linea linfa lisca lisce lista litro
+  lotta lotto lucro lunga lungo luogo lusso madre magia magma magro malto mango mania manto marca
+  marea marmo marzo massa mazza mazzo media medio melma mensa menta mente mento merce merlo messa
+  mesto metro mezza mezzo miele mille mirto mista misto molla molle molta molti molto mondo monte
+  monti morsa morso mosca mossa motel mucca muffa multa museo mutuo nanna nervo nesso netto ninfa
+  ninja nocca nonna nonni nonno norma notte notti nozze nulla nuora nuoto nuova nuove nuovi nuovo
+  oblio odore ogiva oliva olivo oltre ombra ombre onere onore opaco opale opera opere orafo ormai
+  osare ostro ovale ovest ovile ovino ovvio ozono pacco padre paese palco palio palla palma panca
+  panda panna panno pappa parco parte passi passo pasta paste pasto patio patto pausa pegno pelle
+  penna perla pesca pesce pesci petto pezza pezzo piano piede piedi piena pieno pigna pigra pigro
+  pinna pinza pista pizza plico podio poema poeta pollo polpa polpo polso pompa ponte porta porte
+  porto posta posto pozzo prato prete prima primo prole prosa prova pugno pulce punta punto puzza
+  quale quali quasi quota radar radio ragno rampa rango ratto razza razzo reale regno relax renna
+  resto retta retto ricco rione ritmo robot rocca rodeo rollo rombo ronda rospo rossa rosso rotta
+  rotto rozzo rublo rugby rullo rumba ruolo ruota ruote sacco sacra sacro sagra saldo salmo salsa
+  salto salvo santo sassi sasso sauna scafo scala scale scalo scavo scena scopa scopo scudo scuro
+  scusa secca secco sedia sedie segno sella selva senso senza seria serie serio serpe serra sesto
+  sette sfera sfida sfogo siepe siero sigla silos soave socio sogni sogno solco soldi soldo sonda
+  sonno sopra sorba sorta sorte sosia sosta sotto spada spago spesa spese spiga spina spine spola
+  spora sport sposa sposo stare stati stato stelo stile stima stiva stola stufa stufo succo suolo
+  suoni suono suora sushi svago tacco talco talpa tango tanto tappa tappo tasca tassa tasse tasso
+  tasti tasto tazza tempi tempo tenda tende tenue terra terzo testa testo tetro tetti tetto tigre
+  tinta toast tonfo tonno torba torre torri torso torta torte torto tosse tosto totem trama treni
+  treno tribù trono trota tuffo tuoni tuono turbo turno tutor tutta tutte tutti tutto udire udito
+  ulivo umano umido umile umore unico unire unità usare usato uscio usura utile valle valli vampa
+  vanga varco varie vario vasca vasto venti vento verbo verde verdi verme verso verza vespa veste
+  vetro vetta viale video vigna villa viola viole virus vista visto volpe volta volte volto vuoto
+  yacht zaino zampa zampe zanna zebra zebre zenit zinco zitto zolfo zolla zucca zuppa
+`;

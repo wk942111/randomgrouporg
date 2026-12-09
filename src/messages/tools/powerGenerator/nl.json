@@ -1,0 +1,775 @@
+{
+  "name": "Superkrachten generator",
+  "summary": "Trek willekeurige superkrachten met uitleg, krachtniveau en zwakte, of geef iedereen in de groep een andere kracht.",
+  "meta": {
+    "title": "Superkrachten Generator | Willekeurige superkracht & ideeën",
+    "description": "Gratis superkrachten generator met 140 krachten in 7 soorten. Bekijk de uitleg, het krachtniveau en de zwakte, of geef elke speler een andere superkracht."
+  },
+  "title": "Willekeurige superkrachten generator",
+  "subtitle": "Trek originele superkrachten voor helden, verhalen, RPG-personages en feestspelletjes. Elke kracht heeft een korte uitleg, en je kunt er een krachtniveau en een passende zwakte aan toevoegen.",
+  "howTo": [
+    {
+      "title": "Kies de soorten krachten",
+      "description": "Laat “Alle soorten” staan of kies er een of meer, zoals Elementen, Geest of Grappig en nutteloos. Bepaal daarna hoeveel krachten je wilt, van 1 tot 6."
+    },
+    {
+      "title": "Trek je superkrachten",
+      "description": "Klik op “Superkrachten trekken”. Vink “Krachtniveau” en “Zwakte” aan om ze op elke kaart te zien, of vink ze uit als je alleen de superkracht zelf wilt."
+    },
+    {
+      "title": "Vergrendel, vervang en bewaar",
+      "description": "Houd je favoriet vast met het slotje en trek opnieuw, of vervang één kracht of één zwakte met het vernieuwicoon. Kopieer een kaart of klik op de ster om hem te bewaren."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Personages voor verhalen en strips",
+      "description": "Een kracht is een idee, een kracht met een zwakte is al een plot. Denk over allebei na: wat lost je held zo op, en wat brengt hem of haar in de problemen?"
+    },
+    {
+      "title": "Tabletop-RPG’s",
+      "description": "Geef een nieuwe held, een magisch voorwerp of een vreemde dorpsbewoner een bijzondere gave. Het niveau laat zien hoe goed die wordt beheerst; hoe het in de regels past, bepaal jij."
+    },
+    {
+      "title": "Creatief schrijven in de klas",
+      "description": "Geef elke leerling een andere kracht en vraag om een dagboekpagina: “De eerste ochtend dat ik het merkte”. De zwakte is het probleem dat voor het einde opgelost moet worden."
+    },
+    {
+      "title": "Feestjes en kennismakingsspellen",
+      "description": "Iedere gast krijgt een superkracht en één minuut om uit te leggen hoe die een gewone dinsdag leuker maakt. Wil je vooral lachen? Kies dan alleen Grappig en nutteloos."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wat doet deze superkrachten generator?",
+      "answer": "Hij kiest willekeurig superkrachten. Elk resultaat heeft een naam, een uitleg van één zin en een soort. Je kunt ook een krachtniveau van 1 tot 5 en een zwakte tonen, een goed begin voor een personage."
+    },
+    {
+      "question": "Hoeveel superkrachten zijn er?",
+      "answer": "Er zijn 140 krachten in 7 soorten, 20 per soort, en 41 zwaktes om ze mee te combineren. De volledige lijst staat onder de generator, dus je kunt ook zelf bladeren en kiezen."
+    },
+    {
+      "question": "Passen de zwaktes bij de krachten?",
+      "answer": "Ja. Sommige zwaktes passen bij elke kracht, andere komen alleen bij één soort voor. Beperkingen zoals “Je kunt hem maar drie keer per dag gebruiken” krijg je nooit bij krachten die altijd werken, zoals nachtzicht."
+    },
+    {
+      "question": "Wat betekent het krachtniveau?",
+      "answer": "Het laat zien hoe goed iemand de kracht beheerst. Op niveau 1 is hij net ontdekt, op niveau 5 wordt hij volledig beheerst. Het niveau wordt geloot en verandert niets aan de uitleg."
+    },
+    {
+      "question": "Kan ik iedereen in een groep een andere kracht geven?",
+      "answer": "Ja. Kies “Eén per persoon”, typ één naam per regel en klik op “Krachten verdelen”. Geen enkele kracht komt twee keer voor en je kunt het resultaat als TXT of CSV exporteren. De namen worden nooit geüpload."
+    },
+    {
+      "question": "Is het geschikt voor kinderen en mag ik de krachten zelf gebruiken?",
+      "answer": "Ja, allebei. De krachten zijn geschikt voor alle leeftijden en niet gebaseerd op personages uit strips of films. Gebruik ze in verhalen, tekeningen, spellen en lessen, en pas ze aan zoals je wilt."
+    }
+  ],
+  "ui": {
+    "typeLabel": "Soorten krachten",
+    "types": {
+      "any": "Alle soorten",
+      "elements": "Elementen",
+      "body": "Lichaam",
+      "mind": "Geest",
+      "spacetime": "Ruimte en tijd",
+      "shape": "Gedaanteverandering",
+      "tech": "Techniek",
+      "silly": "Grappig en nutteloos"
+    },
+    "modeLabel": "Voor wie?",
+    "modes": {
+      "ideas": "Alleen ideeën",
+      "players": "Eén per persoon"
+    },
+    "countLabel": "Aantal krachten",
+    "namesCount": "Namen: {count}",
+    "extrasLabel": "Tonen op elke kaart",
+    "levelLabel": "Krachtniveau",
+    "limitLabel": "Zwakte",
+    "generateButton": "Superkrachten trekken",
+    "assignButton": "Krachten verdelen",
+    "resultsTitle": "Jouw superkrachten",
+    "playersTitle": "Wie kreeg welke kracht",
+    "empty": "Hier verschijnen je superkrachten.",
+    "emptyPlayers": "Vul de namen in en klik op “Krachten verdelen”. Iedereen krijgt een andere superkracht.",
+    "needNames": "Vul eerst minstens één naam in.",
+    "tooManyNames": "Je hebt {names} namen ingevuld, maar er zijn maar {powers} krachten beschikbaar in de gekozen soorten. Kies meer soorten of maak de lijst korter.",
+    "levels": [
+      "Net ontdekt",
+      "Aan het oefenen",
+      "Goed beheerst",
+      "Heel goed beheerst",
+      "Volledig beheerst"
+    ],
+    "levelValue": "{level}/5 · {name}",
+    "nameWithType": "{name} ({type})",
+    "lockPower": "Vergrendelen: {name}",
+    "rerollPower": "Vervangen: {name}",
+    "rerollLimit": "Nieuwe zwakte: {name}",
+    "copyPower": "Kopiëren: {name}",
+    "savePower": "Bewaren: {name}",
+    "lockHint": "Vergrendelde kaarten blijven hetzelfde als je opnieuw trekt. Het vernieuwicoon naast de zwakte verandert alleen de zwakte.",
+    "columns": {
+      "player": "Naam",
+      "power": "Superkracht",
+      "type": "Soort",
+      "description": "Uitleg"
+    },
+    "favoritesTitle": "Bewaarde krachten",
+    "favoritesEmpty": "Nog niets bewaard. Klik op de ster van een kaart om hem in deze browser te bewaren.",
+    "favoritesFull": "Je hebt al {max} krachten bewaard. Verwijder er hieronder een om ruimte te maken.",
+    "removeFavorite": "Verwijderen: {name}",
+    "characterText": "Zoek je nog iemand met deze kracht? Probeer dan:",
+    "listTitle": "Lijst met superkrachten per soort",
+    "listIntro": "Dit zijn alle {total} superkrachten uit de generator, met onderaan de {limits} zwaktes. Kies er zelf een of laat het toeval beslissen.",
+    "limitsTitle": "Zwaktes en beperkingen",
+    "namesLabel": "Namen",
+    "namesPlaceholder": "Voer één naam per regel in",
+    "sampleButton": "Probeer voorbeeldnamen",
+    "sampleNames": "Emma\nNoah\nJulia\nLiam\nMila\nLucas",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "TXT exporteren",
+    "exportCsv": "CSV exporteren",
+    "line": "{label}: {value}",
+    "characterLink": "Personage generator",
+    "powers": {
+      "elements": [
+        {
+          "name": "Vingervonk",
+          "text": "Je steekt kaarsen en kampvuren aan met een knip van je vingers."
+        },
+        {
+          "name": "IJspad",
+          "text": "Je bevriest een pad over elk meer en schaatst eroverheen."
+        },
+        {
+          "name": "Watervormen",
+          "text": "Je geeft rivieren, regen en plassen elke vorm die je wilt."
+        },
+        {
+          "name": "Windroep",
+          "text": "Je roept alles op, van een zacht briesje tot de perfecte vliegerwind."
+        },
+        {
+          "name": "Rotsschuiven",
+          "text": "Je duwt enorme rotsblokken weg alsof ze niets wegen."
+        },
+        {
+          "name": "Bliksem in een pot",
+          "text": "Je vangt een bliksemflits in een pot en bewaart hem voor later."
+        },
+        {
+          "name": "Directe tuin",
+          "text": "Je laat een zaadje in een paar seconden uitgroeien tot een boom."
+        },
+        {
+          "name": "Lichtweven",
+          "text": "Je weeft zonnestralen tot lichtgevende touwen en bruggen."
+        },
+        {
+          "name": "Schaduwvouwen",
+          "text": "Je vouwt schaduwen tot tenten, mantels en schuilplaatsen."
+        },
+        {
+          "name": "Sneeuw op verzoek",
+          "text": "Je laat het overal sneeuwen, zelfs midden in de zomer."
+        },
+        {
+          "name": "Zandbouwkunst",
+          "text": "Je bouwt zandkastelen die zo stevig zijn als steen."
+        },
+        {
+          "name": "Zacht metaal",
+          "text": "Je kneedt metaal met je blote handen alsof het klei is."
+        },
+        {
+          "name": "Mistbrouwen",
+          "text": "Je vult een hele straat met dikke, onschuldige mist."
+        },
+        {
+          "name": "Wolkensturen",
+          "text": "Je duwt wolken rond en bepaalt waar het regent."
+        },
+        {
+          "name": "Regenboogbrug",
+          "text": "Je maakt regenbogen stevig genoeg om op te lopen."
+        },
+        {
+          "name": "Magnetisme",
+          "text": "Je trekt metalen voorwerpen aan vanaf honderd stappen afstand."
+        },
+        {
+          "name": "Kristalkweken",
+          "text": "Je laat fonkelende kristallen uit kale rots groeien."
+        },
+        {
+          "name": "Vulkaansussen",
+          "text": "Je brengt een uitbarstende vulkaan weer in slaap."
+        },
+        {
+          "name": "Getijdenregie",
+          "text": "Je maakt het eb of vloed wanneer je maar wilt."
+        },
+        {
+          "name": "Noorderlicht schilderen",
+          "text": "Je kleurt de nachthemel met stralend groen en paars."
+        }
+      ],
+      "body": [
+        {
+          "name": "Superkrachtige spieren",
+          "text": "Je tilt een bus net zo makkelijk op als een rugzak."
+        },
+        {
+          "name": "Supersnelheid",
+          "text": "Je rent in minder dan een minuut door een hele stad."
+        },
+        {
+          "name": "Vliegen",
+          "text": "Je vliegt waarheen je wilt, zonder vleugels."
+        },
+        {
+          "name": "Onzichtbaarheid",
+          "text": "Je wordt helemaal onzichtbaar, met kleren en al."
+        },
+        {
+          "name": "Onderwaterademhaling",
+          "text": "Je ademt onder water zo makkelijk als een vis."
+        },
+        {
+          "name": "Muurwandelen",
+          "text": "Je loopt tegen muren op en over plafonds."
+        },
+        {
+          "name": "Supersprong",
+          "text": "Je springt in één keer over een huis."
+        },
+        {
+          "name": "Adelaarsogen",
+          "text": "Je ziet vanaf een bergtop een muntje op de grond liggen."
+        },
+        {
+          "name": "Supergehoor",
+          "text": "Je hoort aan de andere kant van de stad een speld vallen."
+        },
+        {
+          "name": "Nachtzicht",
+          "text": "Je ziet in het pikkedonker net zo goed als midden op de dag."
+        },
+        {
+          "name": "Snel herstel",
+          "text": "Je schrammen en blauwe plekken verdwijnen in een paar seconden."
+        },
+        {
+          "name": "Onbreekbare huid",
+          "text": "Niets kan je krassen, branden of prikken."
+        },
+        {
+          "name": "Rubberen ledematen",
+          "text": "Je rekt je armen en benen zo ver uit als nodig is."
+        },
+        {
+          "name": "Echolocatie",
+          "text": "Je vindt de weg met geluid, net als een vleermuis."
+        },
+        {
+          "name": "Eindeloze energie",
+          "text": "Je rent, klimt en danst de hele dag zonder moe te worden."
+        },
+        {
+          "name": "Perfect evenwicht",
+          "text": "Je loopt in een storm over een koord zonder te wankelen."
+        },
+        {
+          "name": "Weerbestendig lichaam",
+          "text": "Je hebt het nooit koud in een sneeuwstorm en nooit te warm in de woestijn."
+        },
+        {
+          "name": "Superneus",
+          "text": "Je volgt een geurspoor van een week oud."
+        },
+        {
+          "name": "Stemmen nadoen",
+          "text": "Je doet elke stem en elk geluid na dat je ooit hebt gehoord."
+        },
+        {
+          "name": "Lichtgevend lichaam",
+          "text": "Je verlicht een donkere grot met je eigen huid."
+        }
+      ],
+      "mind": [
+        {
+          "name": "Telepathie",
+          "text": "Je wisselt gedachten uit met een vriend, als jullie het allebei willen."
+        },
+        {
+          "name": "Telekinese",
+          "text": "Je verplaatst voorwerpen door er alleen maar aan te denken."
+        },
+        {
+          "name": "Perfect geheugen",
+          "text": "Je vergeet nooit een bladzijde, gezicht of boodschappenlijstje."
+        },
+        {
+          "name": "Directe talenkennis",
+          "text": "Je verstaat en spreekt elke taal die je hoort."
+        },
+        {
+          "name": "Dierenpraat",
+          "text": "Je kletst met katten, kraaien en zelfs goudvissen."
+        },
+        {
+          "name": "Droombezoek",
+          "text": "Je stapt in de droom van een vriend als je wordt uitgenodigd."
+        },
+        {
+          "name": "Jokbelletje",
+          "text": "Je hoort een belletje zodra iemand jokt."
+        },
+        {
+          "name": "Bliksemsnel leren",
+          "text": "Je beheerst elke vaardigheid nadat je die één keer hebt gezien."
+        },
+        {
+          "name": "Gedachteschilderen",
+          "text": "Je laat de beelden in je hoofd op papier verschijnen."
+        },
+        {
+          "name": "Rustgevende uitstraling",
+          "text": "Een gespannen sfeer ontspant zodra jij binnenkomt."
+        },
+        {
+          "name": "Geheugen van dingen",
+          "text": "Je raakt een oud voorwerp aan en ziet waar het is geweest."
+        },
+        {
+          "name": "Boomfluisteren",
+          "text": "Je vraagt bomen wat ze hebben gezien en gehoord."
+        },
+        {
+          "name": "Vroege waarschuwing",
+          "text": "Je tenen jeuken vlak voordat er iets misgaat."
+        },
+        {
+          "name": "Puzzelblik",
+          "text": "Je ziet in één oogopslag de uitweg uit elk doolhof en raadsel."
+        },
+        {
+          "name": "Gevoelskleuren",
+          "text": "Je ziet iemands stemming als kleuren om die persoon heen."
+        },
+        {
+          "name": "Levende illusies",
+          "text": "Je maakt onschuldige illusies die er echt uitzien en echt klinken."
+        },
+        {
+          "name": "Bibliotheek in je hoofd",
+          "text": "Je opent in gedachten elk boek dat je ooit hebt aangeraakt."
+        },
+        {
+          "name": "Superfocus",
+          "text": "Je sluit met één diepe ademhaling alle afleiding buiten."
+        },
+        {
+          "name": "Zoekinstinct",
+          "text": "Je voelt waar een verloren voorwerp zich verstopt."
+        },
+        {
+          "name": "Talent uitlenen",
+          "text": "Je leent een van je talenten een tijdje uit aan een vriend."
+        }
+      ],
+      "spacetime": [
+        {
+          "name": "Teleportatie",
+          "text": "Je springt meteen naar elke plek waar je al eens bent geweest."
+        },
+        {
+          "name": "Tijd stilzetten",
+          "text": "Je zet de wereld stil voor iedereen behalve jezelf."
+        },
+        {
+          "name": "Snel terugspoelen",
+          "text": "Je gaat tien seconden terug en probeert het opnieuw."
+        },
+        {
+          "name": "Slow motion",
+          "text": "Je vertraagt de tijd tot een seconde als een minuut voelt."
+        },
+        {
+          "name": "Vooruitspoelen",
+          "text": "Je slaat een saai uur over in een oogwenk."
+        },
+        {
+          "name": "Deuren verbinden",
+          "text": "Je loopt door een deur en komt ver weg uit een andere."
+        },
+        {
+          "name": "Zakdimensie",
+          "text": "Je bewaart een hele kamer vol spullen in je broekzak."
+        },
+        {
+          "name": "Fotoreizen",
+          "text": "Je stapt in een foto en belandt op de plek waar die is gemaakt."
+        },
+        {
+          "name": "Zwaartekrachtknop",
+          "text": "Je maakt dingen zwaarder of lichter, of laat ze zweven."
+        },
+        {
+          "name": "Glimp van morgen",
+          "text": "Elke ochtend zie je één minuut van de volgende dag."
+        },
+        {
+          "name": "Echo’s van vroeger",
+          "text": "Je ziet wat er honderd jaar geleden in een kamer gebeurde."
+        },
+        {
+          "name": "Kaartvouwen",
+          "text": "Je vouwt een landkaart en maakt van een uur lopen één stap."
+        },
+        {
+          "name": "Kamers oprekken",
+          "text": "Je rekt een kast van binnen op tot er een balzaal in past."
+        },
+        {
+          "name": "Spullen terugroepen",
+          "text": "Je roept al je eigen spullen terug naar je hand."
+        },
+        {
+          "name": "Plaatsruil",
+          "text": "Je ruilt van plek met elk voorwerp dat je ziet."
+        },
+        {
+          "name": "Krijtportaal",
+          "text": "Je tekent een cirkel op de muur en klimt erdoor naar elders."
+        },
+        {
+          "name": "Extra uur",
+          "text": "Je voegt aan elke dag die je wilt een 25e uur toe."
+        },
+        {
+          "name": "Perfecte timing",
+          "text": "Je komt altijd op precies het juiste moment aan."
+        },
+        {
+          "name": "Innerlijk kompas",
+          "text": "Je verdwaalt nooit, zelfs niet in de ruimte."
+        },
+        {
+          "name": "Briefje aan gisteren",
+          "text": "Je stuurt jezelf een kort briefje, één dag terug in de tijd."
+        }
+      ],
+      "shape": [
+        {
+          "name": "Dierengedaante",
+          "text": "Je verandert in elk dier dat je van dichtbij hebt gezien."
+        },
+        {
+          "name": "Reuzengroei",
+          "text": "Je groeit tot de hoogte van een flat met tien verdiepingen."
+        },
+        {
+          "name": "Luciferdoosjesformaat",
+          "text": "Je krimpt tot je in een luciferdoosje past."
+        },
+        {
+          "name": "Kameleonhuid",
+          "text": "Je verandert van kleur zodat je bij elke achtergrond past."
+        },
+        {
+          "name": "Plasgedaante",
+          "text": "Je wordt een plas water en stroomt onder deuren door."
+        },
+        {
+          "name": "Mistgedaante",
+          "text": "Je wordt mist en zweeft door sleutelgaten."
+        },
+        {
+          "name": "Vleugels op afroep",
+          "text": "Je krijgt gevederde vleugels wanneer je ze nodig hebt."
+        },
+        {
+          "name": "Vissenstaart",
+          "text": "Je benen worden een staart zodra je het water in duikt."
+        },
+        {
+          "name": "Standbeeldgedaante",
+          "text": "Je wordt een stenen beeld dat niemand kan verplaatsen."
+        },
+        {
+          "name": "Snelle verkleedpartij",
+          "text": "Je wisselt met één draai je hele outfit."
+        },
+        {
+          "name": "Levende tekening",
+          "text": "Je wordt een platte tekening en wandelt elk schilderij in."
+        },
+        {
+          "name": "Extra armen",
+          "text": "Je krijgt er twee, vier of zes armen bij."
+        },
+        {
+          "name": "Zelfverdubbeling",
+          "text": "Je splitst je in meerdere kopieën die allemaal meehelpen."
+        },
+        {
+          "name": "Leeftijdswissel",
+          "text": "Je ziet er zo oud uit als je wilt, van vijf tot vijfennegentig."
+        },
+        {
+          "name": "Fauteuilvermomming",
+          "text": "Je verandert in een heel overtuigende fauteuil."
+        },
+        {
+          "name": "Boomgedaante",
+          "text": "Je wordt een hoge boom met vogels in je takken."
+        },
+        {
+          "name": "Voorwerpen veranderen",
+          "text": "Je verandert een voorwerp in een ander van dezelfde grootte."
+        },
+        {
+          "name": "Formaatruil",
+          "text": "Je verwisselt de grootte van twee dingen, zoals een erwt en een pompoen."
+        },
+        {
+          "name": "Schaduwgedaante",
+          "text": "Je wordt een schaduw en glijdt langs de muren."
+        },
+        {
+          "name": "Parttime draak",
+          "text": "Je wordt een kleine, vriendelijke draak die rookkringen blaast."
+        }
+      ],
+      "tech": [
+        {
+          "name": "Machinepraat",
+          "text": "Je kletst met computers, robots en snoepautomaten."
+        },
+        {
+          "name": "Directe reparatie",
+          "text": "Je maakt elk kapot apparaat met twee tikjes."
+        },
+        {
+          "name": "Levende batterij",
+          "text": "Je laadt telefoons en auto’s op door ze aan te raken."
+        },
+        {
+          "name": "Gadgets knutselen",
+          "text": "Je bouwt handige apparaatjes van paperclips en touw."
+        },
+        {
+          "name": "Robothulpjes",
+          "text": "Je roept een zwerm piepkleine robots op om te helpen."
+        },
+        {
+          "name": "Hologramhanden",
+          "text": "Je projecteert bewegende 3D-beelden vanuit je handpalmen."
+        },
+        {
+          "name": "Signaalzicht",
+          "text": "Je ziet radiogolven als lichtgevende linten in de lucht."
+        },
+        {
+          "name": "In het spel stappen",
+          "text": "Je stapt in elke videogame en speelt van binnenuit."
+        },
+        {
+          "name": "Printervingers",
+          "text": "Je print kleine voorwerpen in 3D met je vingertoppen."
+        },
+        {
+          "name": "Knipperschakelaar",
+          "text": "Je zet elk apparaat aan of uit door met je ogen te knipperen."
+        },
+        {
+          "name": "Kabelreizen",
+          "text": "Je glipt een scherm in en stapt uit een ander."
+        },
+        {
+          "name": "Energieschild",
+          "text": "Je omringt jezelf met een doorzichtige beschermende bel."
+        },
+        {
+          "name": "Vliegende verkenner",
+          "text": "Je stuurt een kleine vliegende camera vooruit om de weg te bekijken."
+        },
+        {
+          "name": "Slim pak",
+          "text": "Je pak past zich aan elk weertype, elke sport en elk feest aan."
+        },
+        {
+          "name": "Bouwtekeningblik",
+          "text": "Je kijkt naar een machine en ziet hoe elk onderdeel werkt."
+        },
+        {
+          "name": "Speelgoed wekken",
+          "text": "Je brengt speelgoed tot leven en speelt ermee."
+        },
+        {
+          "name": "Zweeflaarzen",
+          "text": "Je roept laarzen op die vlak boven de grond glijden."
+        },
+        {
+          "name": "Upgrade-aanraking",
+          "text": "Je maakt elk oud apparaat beter dan nieuw."
+        },
+        {
+          "name": "Sleutelvinger",
+          "text": "Je opent elk slot met je vinger, als de eigenaar het goedvindt."
+        },
+        {
+          "name": "Raketrugzak",
+          "text": "Je klapt een raket uit je rugzak en schiet de lucht in."
+        }
+      ],
+      "silly": [
+        {
+          "name": "Toastvoorspelling",
+          "text": "Je weet één seconde eerder wanneer de toast omhoogspringt."
+        },
+        {
+          "name": "Sokken matchen",
+          "text": "Je vindt de verdwenen helft van elk paar sokken."
+        },
+        {
+          "name": "Eencentimetervlucht",
+          "text": "Je zweeft precies één centimeter boven de vloer."
+        },
+        {
+          "name": "Bananenradar",
+          "text": "Je voelt elke banaan binnen honderd meter."
+        },
+        {
+          "name": "Lauwe aanraking",
+          "text": "Je maakt elk drankje perfect lauw."
+        },
+        {
+          "name": "Verlegen onzichtbaarheid",
+          "text": "Je wordt onzichtbaar, maar alleen als niemand kijkt."
+        },
+        {
+          "name": "Duivenroem",
+          "text": "Alle duiven in de stad vinden je geweldig."
+        },
+        {
+          "name": "Lepels oproepen",
+          "text": "Je laat een lepel verschijnen, maar nooit in de juiste maat."
+        },
+        {
+          "name": "Dramatisch briesje",
+          "text": "Op belangrijke momenten waait er een zacht windje door je haar."
+        },
+        {
+          "name": "Confettinies",
+          "text": "Bij elke nies vliegt er confetti in het rond."
+        },
+        {
+          "name": "Perfecte helften",
+          "text": "Je snijdt elke boterham in twee precies gelijke helften."
+        },
+        {
+          "name": "Gestaag tijdreizen",
+          "text": "Je reist elke seconde één seconde de toekomst in."
+        },
+        {
+          "name": "Eigen intromuziek",
+          "text": "Er klinkt zachte muziek zodra je een kamer binnenkomt."
+        },
+        {
+          "name": "Veterbevel",
+          "text": "Je laat je veters zichzelf strikken."
+        },
+        {
+          "name": "Groentepraat",
+          "text": "Je praat met groenten, al hebben ze zelden veel te zeggen."
+        },
+        {
+          "name": "Directe snor",
+          "text": "Je laat in twee seconden een prachtige snor groeien."
+        },
+        {
+          "name": "Liftgeluk",
+          "text": "De lift staat altijd al op je te wachten."
+        },
+        {
+          "name": "Erwtenzweven",
+          "text": "Je laat één erwt boven je bord zweven."
+        },
+        {
+          "name": "Eindeloos bubbeltjesplastic",
+          "text": "Je haalt uit elke zak bubbeltjesplastic tevoorschijn."
+        },
+        {
+          "name": "Laat rijgevoel",
+          "text": "Je weet welke rij het traagst is, maar pas als je erin staat."
+        }
+      ]
+    },
+    "limits": {
+      "any": [
+        "Hij werkt niet zolang je de hik hebt.",
+        "Hij valt elke dag om twaalf uur ’s middags een uur uit.",
+        "Hij werkt alleen op dagen dat je twee verschillende sokken draagt.",
+        "Hij werkt nooit als er een camera op je gericht is.",
+        "Hij wordt zwakker naarmate je verder van huis bent.",
+        "Hij valt een dag uit als je erover opschept.",
+        "Hij verzwakt als je honger hebt en komt terug na het eten.",
+        "Als je liegt, is hij weg tot de volgende ochtend.",
+        "Hij is alleen op volle sterkte als je iemand helpt.",
+        "De geur van verse popcorn schakelt hem uit."
+      ],
+      "active": [
+        "Hij moet na elk gebruik een uur opladen.",
+        "Je kunt hem maar drie keer per dag gebruiken.",
+        "Na elk gebruik heb je trek in tien pannenkoeken.",
+        "Je niest tien keer na elk gebruik.",
+        "Je moet op één been staan om hem te starten.",
+        "Je moet eerst hardop aftellen vanaf tien.",
+        "Je hebt na elk gebruik een dutje nodig.",
+        "Je haar verandert bij elk gebruik van kleur.",
+        "Hij start alleen als je hardop “alsjeblieft” zegt.",
+        "Je kunt hem geen twee dagen achter elkaar gebruiken."
+      ],
+      "elements": [
+        "Hij werkt alleen buiten.",
+        "Je handen blijven daarna een uur ijskoud.",
+        "Er klinkt altijd een harde donderslag bij."
+      ],
+      "body": [
+        "Hij werkt alleen goed als je lekker geslapen hebt.",
+        "Je maag knort luid zolang hij werkt.",
+        "Je ruikt sterk naar pepermunt zolang hij werkt."
+      ],
+      "mind": [
+        "Hij hapert als je een liedje in je hoofd hebt.",
+        "Hard lawaai onderbreekt hem meteen.",
+        "Hij werkt alleen als je een goed humeur hebt."
+      ],
+      "spacetime": [
+        "Alle klokken in je buurt lopen vijf minuten achter.",
+        "Hij werkt nooit op maandag.",
+        "Elke dag raakt een van je sokken kwijt in de tijd."
+      ],
+      "shape": [
+        "Eén detail wordt altijd knalroze.",
+        "Om middernacht is hij uitgewerkt.",
+        "Hij is uitgewerkt zodra iemand je naam zegt."
+      ],
+      "tech": [
+        "Hij moet elke dag twee uur opladen in de zon.",
+        "Hij zoemt de hele tijd als een oude koelkast.",
+        "Hij stopt voor een update op het slechtst denkbare moment."
+      ],
+      "silly": [
+        "Hij werkt alleen zolang je een dansje doet.",
+        "Hij werkt alleen als niemand hem nodig heeft.",
+        "Je roept vanzelf “Tadaa!” zodra hij werkt."
+      ]
+    }
+  }
+}

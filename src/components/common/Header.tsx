@@ -22,11 +22,19 @@ function getPanelLayout(toolCount: number): { width: string; grid: string } {
   return { width: 'w-72', grid: '' };
 }
 
+/** 分类下拉面板的对齐方式，isLate 表示该分类位于导航后半段 */
+function getPanelAlign(toolCount: number, isLate: boolean): keyof typeof PANEL_POSITION_CLASSES {
+  if (toolCount > THREE_COLUMN_THRESHOLD) return isLate ? 'wideRight' : 'wide';
+  return toolCount > TWO_COLUMN_THRESHOLD && isLate ? 'right' : 'left';
+}
+
 const PANEL_POSITION_CLASSES = {
   left: 'left-0',
   right: 'right-0',
   // 三列面板：从按钮左侧开始展开，避免超出屏幕右侧
   wide: '-left-48',
+  // 靠后分类的三列面板：向左展开并略微右移，避免超出屏幕任意一侧
+  wideRight: '-right-24',
   // 相对 <header> 定位，在页眉内容区居中展开，避免多列面板超出屏幕
   full: 'inset-x-0 flex justify-center px-4',
 };
@@ -38,7 +46,7 @@ interface NavDropdownProps {
   onOpenChange: (id: string | null) => void;
   buttonClassName: string;
   /** 面板对齐方式：靠左、靠右、三列面板左移，或撑满整个页眉宽度（用于多列合并菜单） */
-  align?: 'left' | 'right' | 'wide' | 'full';
+  align?: 'left' | 'right' | 'wide' | 'wideRight' | 'full';
   children: ReactNode;
 }
 
@@ -176,14 +184,8 @@ export const Header = () => {
                     openId={openDropdown}
                     onOpenChange={setOpenDropdown}
                     buttonClassName={categoryButtonClass}
-                    // 两列面板较宽，靠后的分类向左展开，避免超出屏幕右侧
-                    align={
-                      group.tools.length > THREE_COLUMN_THRESHOLD
-                        ? 'wide'
-                        : group.tools.length > TWO_COLUMN_THRESHOLD && index >= toolGroups.length / 2
-                          ? 'right'
-                          : 'left'
-                    }
+                    // 多列面板较宽，靠后的分类向左展开，避免超出屏幕右侧
+                    align={getPanelAlign(group.tools.length, index >= toolGroups.length / 2)}
                   >
                     <div
                       className={`${getPanelLayout(group.tools.length).width} rounded-xl border border-neutral-200 bg-white shadow-lg`}

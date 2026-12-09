@@ -1,0 +1,56 @@
+/** 荷兰语（ij 按两个字符计）：5 个字母的常用词，空格分隔 */
+export default `
+  aarde actie acuut adder afval agent akker alarm album alert allee allen alles alsof ander angel
+  anjer anker apart appel appen april arena arend asiel aster atlas audio avond azijn baard baars
+  baken balie banen banjo barok basis baten bazen beeld begin beide beits beker beleg beren besef
+  beste beton beurs beurt bever bezem bezig bidon bijen bizar blaar blaas blauw blije blind bloed
+  bloei bloem bloes blond bloot bocht bodem boete bomen bonen bonje bonte bonus boord boost boren
+  borst boten boter botte boven boxer braaf brand brave brede breed brein breuk brief bries broed
+  broei broek broer brons brood bruid bruin bruis buren buurt cacao cello chaos check chips circa
+  clown cobra cocon combi comic conus crème dader dagen dalen dames datum deels degen deken delen
+  delta demon denim derde deugd dieet dikke diner disco donor donut doorn dosis dozen draad draai
+  draak drama drift droge droog droom druif dunne duren duwen dwaas dwang dwars dweil dwerg echte
+  edele eerst eigen eiken einde eisen eland elite email emmer emoji engel enige enkel enorm erker
+  erven essay etage ethos euvel extra ezels fabel facet falen fauna feest feite ferry fiets fijne
+  files firma fjord flair flank flauw flink flits flora fluit focus folie forel forum foute foyer
+  frame frees friet front fruit fusie galop games garen gebak gebed gebit gebod gedoe geest geeuw
+  gelei geluk gemak gemis genie genre gerst geval gevel gever gewei gezin gilde giraf glans goede
+  graad graaf graag graan grens griep grijs grill grind groei groen groep groet grond groot grote
+  gulle gunst haard haast hagel haken hallo halte halve hamer harde haren harig haven haver hazen
+  heden heide hekje heler helft hemel heren hevig hinde hitte hobby hoest hoeve hoezo holte hoofd
+  horen hotel huize hulde hulst humor huren hutje huwen hyena idool ieder ijsje ijver ijzer ijzig
+  inbox index inham intro inval inzet ivoor jacht jager jaren jarig jasje jeugd joker jonge juist
+  kaars kaart kabel kader kajak kaken kalme kamer kanon kapot karaf kassa kater kegel keren kerst
+  ketel keuze kever kilte kiosk klaar klank klant klauw kleed klein klets kleur kliek klier klomp
+  kloof kluis kluns knaap knoop koala koers koets kogel koken komen komma koord kopen koper kopie
+  kopje korst korte koude kraag kraai kraak kraam kraan krans krant kreet krent krijt krimp kring
+  kroon kruid kruik kruim kruin kruis kubus kudde kunst kuras kwaad kwaal kwart kwast kwiek kwijt
+  laars label laden lagen lager laken lange laser lasso laten later leden leest leeuw legen leger
+  lelie lemen lente lepel leuke leven lever lezen lezer licht lieve lijst linde links lipje liter
+  loket loods lopen loper lotus lucht luier lunch maand maart macht magie magma major maken malen
+  manen manga mango manie markt maten matig matte media meeuw merel meten meter metro milde minst
+  minus mixer mocht model modem modus molen mooie moois motel motie motor motto muren musje muzen
+  naald naast nacho nacht nadat nader nagel namen natie natte navel negen nemen netel nevel nicht
+  niets nieuw nodig nooit noord noten nylon oever offer olijf onder onwel onzin opera oprit optie
+  orden orgel otter ouder ovaal ovens paard paars paden pakje panda parel pasta paste patat pauze
+  pegel peper peren piano pilot pinda piste pixel pizza plaag plaat plank plant plein ploeg plons
+  plooi plots pluim pluis podia poema poets polis polka poort porie poten praat prent prijs prima
+  prins proef prooi proza pruim puber pupil puree quasi quilt quota radar raden radio rails raken
+  raket rally ramen ratel rauwe raven razen recht reden reeks regel regen regie relax rente retro
+  reuze riant rijke rijst ritme robot roede roest rogge roman ronde rotor route rozen rugby ruige
+  ruime ruzie saldo salon salto samen sauna scène schat schep schil schip score scout serie serre
+  sfeer shirt sinas sinds sjaal sjouw slaan slaap slang slank sleep sleuf sloep sloom sloot sluis
+  smaak smeer smelt smoes snaar snede snoek snoep snoer snoet snuit sober soort spaak speer speld
+  spier spijt spint spits spoed spoel spons spook spoor sport sprot staaf staal staan staat stand
+  stank start steeg steek steel steen sterk steun stift stijl stoel stoep stoer stola stoom stoot
+  storm stout strak strik strop stuit stuur suède taart tafel taken talen talie tamme tango tante
+  tarwe teder tegel tegen teken tekst teler tempo tenen tenor terug thema thuis titel toast tobbe
+  tocht toets tonen toren tosti total totem traag traan trage trede trein trend trits troep tronk
+  troon trots trouw tweed twijg twist types uilen uiten uitje uniek vaart vader varen vaste vazen
+  velen verre verse verte veter video villa viool virus vlees vlieg vliet vloed vloer vocht vogel
+  volle vorig vorst vraag vrede vrees vroeg vroom vrouw vuist vurig waard wafel wagen waren warme
+  water wazig wegen weide welke weten weven wezel wezen wiens wijde wijze wilde witte woede woest
+  wonen woord worst wraak wrede wreed zacht zadel zaden zagen zebra zeden zegel zegen zeker zenuw
+  zetel zeven zicht zijde zoals zomer zonen zones zucht zulke zusje zwaan zwaar zware zwart zweep
+  zweet zwerm zwier
+`;

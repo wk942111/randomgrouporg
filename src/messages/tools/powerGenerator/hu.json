@@ -1,0 +1,775 @@
+{
+  "name": "Szupererő-generátor",
+  "summary": "Húzz véletlenszerű szupererőket leírással, szinttel és gyengeséggel, vagy adj mindenkinek más erőt a csapatban.",
+  "meta": {
+    "title": "Szupererő-generátor | Véletlenszerű szuperképességek",
+    "description": "Ingyenes szupererő-generátor 140 képességgel, 7 típusban. Nézd meg a leírást, az erőszintet és a gyengeséget, vagy adj minden játékosnak más szupererőt."
+  },
+  "title": "Szupererő-generátor: véletlenszerű szuperképességek",
+  "subtitle": "Húzz eredeti szupererőket hősökhöz, történetekhez, szerepjátékos karakterekhez és társasjátékokhoz. Mindegyikhez rövid leírás tartozik, és adhatsz hozzá erőszintet meg egy hozzá illő gyengeséget.",
+  "howTo": [
+    {
+      "title": "Válaszd ki a típusokat",
+      "description": "Hagyd a „Minden típus” beállítást, vagy jelölj ki egyet vagy többet, például: Elemek, Elme vagy Vicces és haszontalan. Aztán add meg, hány erőt szeretnél, 1 és 6 között."
+    },
+    {
+      "title": "Húzz szupererőket",
+      "description": "Kattints a „Szupererők húzása” gombra. Pipáld be az „Erőszint” és a „Gyengeség” mezőt, hogy megjelenjenek a kártyákon, vagy vedd ki a pipát, ha csak maga az erő érdekel."
+    },
+    {
+      "title": "Zárolj, cserélj, ments",
+      "description": "A kedvencedet tartsd meg a lakat ikonnal, és húzz újra, vagy a frissítés ikonnal cserélj le egyetlen erőt vagy gyengeséget. Másold ki a kártyát, vagy mentsd el a csillaggal."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Történetek és képregények szereplői",
+      "description": "Egy erő még csak ötlet, egy erő gyengeséggel már cselekmény. Gondold végig együtt a kettőt: mit old meg könnyedén a hősöd, és mi sodorja bajba?"
+    },
+    {
+      "title": "Asztali szerepjátékok",
+      "description": "Adj szokatlan képességet egy új hősnek, egy varázstárgynak vagy egy furcsa falusinak. Az erőszint megmutatja, mennyire uralja; azt, hogy hogyan illik a szabályokhoz, te döntöd el."
+    },
+    {
+      "title": "Kreatív írás az iskolában",
+      "description": "Adj minden diáknak más erőt, és írass velük naplóbejegyzést: „Az első reggel, amikor észrevettem”. A gyengeség lesz a probléma, amelyet a végéig meg kell oldani."
+    },
+    {
+      "title": "Bulik és jégtörő játékok",
+      "description": "Minden vendég kap egy szupererőt, és egy perce van elmondani, hogyan dobna fel vele egy átlagos keddet. Ha sokat nevetnétek, csak a Vicces és haszontalan típust válaszd."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mit csinál ez a szupererő-generátor?",
+      "answer": "Véletlenszerűen választ szupererőket. Minden találathoz név, egymondatos leírás és típus tartozik. Megjeleníthetsz 1-től 5-ig terjedő erőszintet és egy gyengeséget is, ami jó kiindulópont egy karakterhez."
+    },
+    {
+      "question": "Hány szupererő van benne?",
+      "answer": "Összesen 140 erő van 7 típusban, típusonként 20, és 41 gyengeség, amellyel párosíthatók. A teljes lista a generátor alatt olvasható, így magad is böngészhetsz és választhatsz."
+    },
+    {
+      "question": "Illenek a gyengeségek az erőkhöz?",
+      "answer": "Igen. Egyes gyengeségek bármelyik erőhöz passzolnak, mások csak egy-egy típusnál fordulnak elő. Az olyan korlát, mint a „Naponta csak háromszor használhatod”, soha nem jut állandóan működő erőnek, például az éjjellátásnak."
+    },
+    {
+      "question": "Mit jelent az erőszint?",
+      "answer": "Azt mutatja, mennyire uralja valaki az erejét. Az 1. szinten épp csak felfedezte, az 5. szinten már tökéletesen bánik vele. A szint véletlenszerű, és nem változtat a leíráson."
+    },
+    {
+      "question": "Adhatok mindenkinek más erőt egy csoportban?",
+      "answer": "Igen. Válts a „Fejenként egy” módra, írj soronként egy nevet, és kattints az „Erők kiosztása” gombra. Egyik erő sem ismétlődik, az eredményt pedig TXT vagy CSV fájlba exportálhatod. A neveket nem töltjük fel sehová."
+    },
+    {
+      "question": "Gyerekeknek is való? Felhasználhatom az erőket a saját munkáimban?",
+      "answer": "Mindkettőre igen a válasz. Az erők minden korosztálynak megfelelnek, és nem képregények vagy filmek szereplői alapján készültek. Használd őket történetekhez, rajzokhoz, játékokhoz és órákhoz, és alakítsd át kedved szerint."
+    }
+  ],
+  "ui": {
+    "typeLabel": "Erőtípusok",
+    "types": {
+      "any": "Minden típus",
+      "elements": "Elemek",
+      "body": "Test",
+      "mind": "Elme",
+      "spacetime": "Tér és idő",
+      "shape": "Alakváltás",
+      "tech": "Technika",
+      "silly": "Vicces és haszontalan"
+    },
+    "modeLabel": "Kinek lesz?",
+    "modes": {
+      "ideas": "Csak ötletek",
+      "players": "Fejenként egy"
+    },
+    "countLabel": "Erők száma",
+    "namesCount": "{count} név",
+    "extrasLabel": "Megjelenítés a kártyákon",
+    "levelLabel": "Erőszint",
+    "limitLabel": "Gyengeség",
+    "generateButton": "Szupererők húzása",
+    "assignButton": "Erők kiosztása",
+    "resultsTitle": "A szupererőid",
+    "playersTitle": "Ki milyen erőt kapott",
+    "empty": "Itt jelennek meg a szupererőid.",
+    "emptyPlayers": "Írd be a neveket, és kattints az „Erők kiosztása” gombra. Mindenki más szupererőt kap.",
+    "needNames": "Előbb adj meg legalább egy nevet.",
+    "tooManyNames": "{names} nevet adtál meg, de a kiválasztott típusokban csak {powers} erő érhető el. Válassz több típust, vagy rövidítsd a listát.",
+    "levels": [
+      "Most fedezte fel",
+      "Gyakorolja",
+      "Ügyesen bánik vele",
+      "Nagyon jól uralja",
+      "Tökéletesen uralja"
+    ],
+    "levelValue": "{level}/5 · {name}",
+    "nameWithType": "{name} ({type})",
+    "lockPower": "Zárolás: {name}",
+    "rerollPower": "Csere: {name}",
+    "rerollLimit": "Új gyengeség: {name}",
+    "copyPower": "Másolás: {name}",
+    "savePower": "Mentés: {name}",
+    "lockHint": "A zárolt kártyák újrahúzáskor is megmaradnak. A gyengeség melletti frissítés ikon csak a gyengeséget cseréli le.",
+    "columns": {
+      "player": "Név",
+      "power": "Szupererő",
+      "type": "Típus",
+      "description": "Leírás"
+    },
+    "favoritesTitle": "Mentett erők",
+    "favoritesEmpty": "Még nincs mentett erőd. Kattints egy kártya csillagára, hogy megőrizd ebben a böngészőben.",
+    "favoritesFull": "Már {max} erőt mentettél. Törölj egyet lent, hogy legyen hely.",
+    "removeFavorite": "Törlés: {name}",
+    "characterText": "Kellene valaki, akié ez az erő? Próbáld ki ezt:",
+    "listTitle": "Szupererők listája típusonként",
+    "listIntro": "Itt van a generátor mind a {total} szupereje, a végén pedig a {limits} gyengeség. Válaszd ki, ami tetszik, vagy bízd a véletlenre.",
+    "limitsTitle": "Gyengeségek és korlátok",
+    "namesLabel": "Nevek",
+    "namesPlaceholder": "Soronként egy nevet adj meg",
+    "sampleButton": "Mintanevek kipróbálása",
+    "sampleNames": "Anna\nBence\nZsófia\nMáté\nLilla\nDávid",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "exportTxt": "TXT exportálása",
+    "exportCsv": "CSV exportálása",
+    "line": "{label}: {value}",
+    "characterLink": "Karaktergenerátor",
+    "powers": {
+      "elements": [
+        {
+          "name": "Csettintett szikra",
+          "text": "Egy csettintéssel gyertyát és tábortüzet gyújtasz."
+        },
+        {
+          "name": "Jégösvény",
+          "text": "Ösvényt fagyasztasz bármelyik tóra, és átkorcsolyázol rajta."
+        },
+        {
+          "name": "Vízformálás",
+          "text": "Folyót, esőt és tócsát bármilyen alakra formálsz."
+        },
+        {
+          "name": "Szélhívás",
+          "text": "A lágy szellőtől a tökéletes sárkányeregető szélig bármit idehívsz."
+        },
+        {
+          "name": "Sziklatologatás",
+          "text": "Hatalmas sziklákat tologatsz, mintha semmit sem nyomnának."
+        },
+        {
+          "name": "Villám a befőttesüvegben",
+          "text": "Befőttesüvegbe zársz egy villámot, és elteszed későbbre."
+        },
+        {
+          "name": "Azonnali kert",
+          "text": "Másodpercek alatt fát növesztesz egy magból."
+        },
+        {
+          "name": "Fényszövés",
+          "text": "Napsugarakból ragyogó köteleket és hidakat szősz."
+        },
+        {
+          "name": "Árnyékhajtogatás",
+          "text": "Az árnyékokból sátrat, köpenyt és búvóhelyet hajtogatsz."
+        },
+        {
+          "name": "Hó rendelésre",
+          "text": "Bárhol elindítod a havazást, akár a nyár közepén is."
+        },
+        {
+          "name": "Homoképítészet",
+          "text": "Kőkemény homokvárakat emelsz."
+        },
+        {
+          "name": "Puha fém",
+          "text": "Puszta kézzel úgy gyúrod a fémet, mint a gyurmát."
+        },
+        {
+          "name": "Ködfőzés",
+          "text": "Egy egész utcát megtöltesz sűrű, ártalmatlan köddel."
+        },
+        {
+          "name": "Felhőterelés",
+          "text": "Felhőket tologatsz, és eldöntöd, hol essen az eső."
+        },
+        {
+          "name": "Szivárványhíd",
+          "text": "Olyan szilárddá teszed a szivárványt, hogy járni lehet rajta."
+        },
+        {
+          "name": "Mágnesesség",
+          "text": "Száz lépésről magadhoz vonzod a fémtárgyakat."
+        },
+        {
+          "name": "Kristálytermesztés",
+          "text": "Csillogó kristályokat növesztesz a csupasz sziklából."
+        },
+        {
+          "name": "Vulkánaltatás",
+          "text": "Újra álomba ringatsz egy kitörő vulkánt."
+        },
+        {
+          "name": "Árapály-irányítás",
+          "text": "Akkor hozol dagályt vagy apályt, amikor csak akarsz."
+        },
+        {
+          "name": "Sarkifény-festés",
+          "text": "Ragyogó zöldre és lilára fested az éjszakai eget."
+        }
+      ],
+      "body": [
+        {
+          "name": "Szuper izomerő",
+          "text": "Úgy emelsz fel egy buszt, mint egy hátizsákot."
+        },
+        {
+          "name": "Szupersebesség",
+          "text": "Egy percen belül átfutsz egy egész városon."
+        },
+        {
+          "name": "Repülés",
+          "text": "Oda repülsz, ahová csak akarsz, szárnyak nélkül."
+        },
+        {
+          "name": "Láthatatlanság",
+          "text": "Teljesen láthatatlanná válsz, ruhástul."
+        },
+        {
+          "name": "Víz alatti légzés",
+          "text": "Olyan könnyen lélegzel a víz alatt, mint egy hal."
+        },
+        {
+          "name": "Falon járás",
+          "text": "Felsétálsz a falon, és átmész a mennyezeten."
+        },
+        {
+          "name": "Szuperugrás",
+          "text": "Egyetlen ugrással átszökkensz egy ház fölött."
+        },
+        {
+          "name": "Sasszem",
+          "text": "A hegytetőről is észreveszel egy érmét a földön."
+        },
+        {
+          "name": "Szuperhallás",
+          "text": "Meghallod, ha a város túlsó végén leesik egy tű."
+        },
+        {
+          "name": "Éjjellátás",
+          "text": "Vaksötétben is olyan tisztán látsz, mint délben."
+        },
+        {
+          "name": "Gyors gyógyulás",
+          "text": "A horzsolásaid és kék foltjaid másodpercek alatt eltűnnek."
+        },
+        {
+          "name": "Törhetetlen bőr",
+          "text": "Semmi sem tud megkarcolni, megégetni vagy megcsípni."
+        },
+        {
+          "name": "Gumivégtagok",
+          "text": "Annyira nyújtod ki a karod és a lábad, amennyire kell."
+        },
+        {
+          "name": "Echolokáció",
+          "text": "Hang alapján találod meg az utat, akár egy denevér."
+        },
+        {
+          "name": "Végtelen energia",
+          "text": "Egész nap futsz, mászol és táncolsz fáradtság nélkül."
+        },
+        {
+          "name": "Tökéletes egyensúly",
+          "text": "Viharban is ingadozás nélkül mész végig a kötélen."
+        },
+        {
+          "name": "Időjárásálló test",
+          "text": "Hóviharban sem fázol, és a sivatagban sincs meleged."
+        },
+        {
+          "name": "Szuperszaglás",
+          "text": "Egy hetes szagnyomot is követni tudsz."
+        },
+        {
+          "name": "Hangutánzás",
+          "text": "Bármilyen hangot leutánzol, amit valaha hallottál."
+        },
+        {
+          "name": "Világító test",
+          "text": "A saját bőröddel megvilágítasz egy sötét barlangot."
+        }
+      ],
+      "mind": [
+        {
+          "name": "Telepátia",
+          "text": "Gondolatot cserélsz egy barátoddal, ha mindketten akarjátok."
+        },
+        {
+          "name": "Telekinézis",
+          "text": "Puszta gondolattal mozgatsz tárgyakat."
+        },
+        {
+          "name": "Tökéletes memória",
+          "text": "Soha nem felejtesz el egy oldalt, egy arcot vagy egy bevásárlólistát."
+        },
+        {
+          "name": "Azonnali nyelvtudás",
+          "text": "Bármilyen nyelvet megértesz és beszélsz, amint meghallod."
+        },
+        {
+          "name": "Állatbeszéd",
+          "text": "Macskákkal, varjakkal, sőt aranyhalakkal is csevegsz."
+        },
+        {
+          "name": "Álomlátogatás",
+          "text": "Belépsz egy barátod álmába, ha meghív."
+        },
+        {
+          "name": "Füllentéscsengő",
+          "text": "Halk csengőszót hallasz, valahányszor valaki füllent."
+        },
+        {
+          "name": "Villámtanulás",
+          "text": "Bármit megtanulsz, ha egyszer látod."
+        },
+        {
+          "name": "Gondolatfestés",
+          "text": "Papíron megjeleníted a fejedben lévő képeket."
+        },
+        {
+          "name": "Nyugtató jelenlét",
+          "text": "A feszült hangulat is feloldódik, amint belépsz."
+        },
+        {
+          "name": "Tárgyak emlékei",
+          "text": "Megérintesz egy régi tárgyat, és látod, merre járt."
+        },
+        {
+          "name": "Fasuttogás",
+          "text": "Megkérdezed a fákat, mit láttak és hallottak."
+        },
+        {
+          "name": "Korai riasztás",
+          "text": "Viszket a lábujjad, mielőtt valami balul sül el."
+        },
+        {
+          "name": "Rejtvényfejtő szem",
+          "text": "Egy pillantással látod bármely útvesztő vagy rejtvény megoldását."
+        },
+        {
+          "name": "Érzelmek színei",
+          "text": "Az emberek hangulatát színekként látod körülöttük."
+        },
+        {
+          "name": "Élő illúziók",
+          "text": "Ártalmatlan illúziókat teremtesz, amelyek igazinak látszanak és hangzanak."
+        },
+        {
+          "name": "Fejben őrzött könyvtár",
+          "text": "Fejben kinyitsz bármilyen könyvet, amelyhez valaha hozzáértél."
+        },
+        {
+          "name": "Szuperfókusz",
+          "text": "Egy mély lélegzettel kizársz minden zavaró dolgot."
+        },
+        {
+          "name": "Keresőérzék",
+          "text": "Megérzed, hol rejtőzik egy elveszett tárgy."
+        },
+        {
+          "name": "Tehetségkölcsönzés",
+          "text": "Egy időre kölcsönadod valamelyik tehetségedet egy barátodnak."
+        }
+      ],
+      "spacetime": [
+        {
+          "name": "Teleportálás",
+          "text": "Azonnal bárhová eljutsz, ahol már jártál."
+        },
+        {
+          "name": "Időmegállítás",
+          "text": "Megállítod a világot mindenki számára, rajtad kívül."
+        },
+        {
+          "name": "Gyors visszatekerés",
+          "text": "Visszamész tíz másodpercet, és újra megpróbálod."
+        },
+        {
+          "name": "Lassított felvétel",
+          "text": "Annyira lelassítod az időt, hogy egy másodperc percnek tűnik."
+        },
+        {
+          "name": "Gyorsítás",
+          "text": "Egy szempillantás alatt átugrasz egy unalmas órát."
+        },
+        {
+          "name": "Ajtók összekötése",
+          "text": "Belépsz egy ajtón, és egy messzi másikon jössz ki."
+        },
+        {
+          "name": "Zsebdimenzió",
+          "text": "Egy egész szobányi holmit tartasz a zsebedben."
+        },
+        {
+          "name": "Fotóutazás",
+          "text": "Belépsz egy fényképbe, és ott bukkansz fel, ahol készült."
+        },
+        {
+          "name": "Gravitációkapcsoló",
+          "text": "A dolgokat nehezebbé vagy könnyebbé teszed, vagy lebegteted."
+        },
+        {
+          "name": "Pillantás a holnapba",
+          "text": "Minden reggel látsz egy percet a következő napból."
+        },
+        {
+          "name": "A múlt visszhangja",
+          "text": "Látod, mi történt egy szobában száz évvel ezelőtt."
+        },
+        {
+          "name": "Térképhajtás",
+          "text": "Összehajtasz egy térképet, és egyórányi útból egy lépés lesz."
+        },
+        {
+          "name": "Szobanyújtás",
+          "text": "Addig tágítasz egy szekrényt belülről, amíg elfér benne egy bálterem."
+        },
+        {
+          "name": "Tárgyak visszahívása",
+          "text": "Bármelyik holmidat visszahívod a kezedbe."
+        },
+        {
+          "name": "Helycsere",
+          "text": "Helyet cserélsz bármilyen tárggyal, amelyet látsz."
+        },
+        {
+          "name": "Krétaportál",
+          "text": "Kört rajzolsz a falra, és átmászol rajta máshová."
+        },
+        {
+          "name": "Plusz egy óra",
+          "text": "Bármelyik naphoz hozzáadsz egy 25. órát."
+        },
+        {
+          "name": "Tökéletes időzítés",
+          "text": "Mindig pontosan a megfelelő pillanatban érkezel."
+        },
+        {
+          "name": "Belső iránytű",
+          "text": "Soha nem tévedsz el, még a világűrben sem."
+        },
+        {
+          "name": "Üzenet a tegnapnak",
+          "text": "Rövid üzenetet küldesz a tegnapi önmagadnak."
+        }
+      ],
+      "shape": [
+        {
+          "name": "Állatalak",
+          "text": "Bármilyen állattá változol, amelyet már láttál közelről."
+        },
+        {
+          "name": "Óriásnövés",
+          "text": "Akkorára nősz, mint egy tízemeletes ház."
+        },
+        {
+          "name": "Gyufásdoboznyi méret",
+          "text": "Akkorára zsugorodsz, hogy elférsz egy gyufásdobozban."
+        },
+        {
+          "name": "Kaméleonbőr",
+          "text": "Bármilyen háttérhez igazítod a színedet."
+        },
+        {
+          "name": "Tócsaalak",
+          "text": "Tócsává válsz, és átfolysz az ajtó alatt."
+        },
+        {
+          "name": "Ködalak",
+          "text": "Köddé válsz, és átlebegsz a kulcslyukon."
+        },
+        {
+          "name": "Szárnyak igény szerint",
+          "text": "Tollas szárnyakat növesztesz, amikor csak kell."
+        },
+        {
+          "name": "Halfarok",
+          "text": "Amint a vízbe ugrasz, a lábadból halfarok lesz."
+        },
+        {
+          "name": "Szoboralak",
+          "text": "Kőszoborrá válsz, amelyet semmi sem mozdít el."
+        },
+        {
+          "name": "Azonnali jelmez",
+          "text": "Egyetlen pördüléssel átöltözöl tetőtől talpig."
+        },
+        {
+          "name": "Élő rajz",
+          "text": "Lapos rajzzá válsz, és besétálsz bármelyik képbe."
+        },
+        {
+          "name": "Extra karok",
+          "text": "Két, négy vagy hat további kart növesztesz."
+        },
+        {
+          "name": "Önmásolás",
+          "text": "Több példányra osztódsz, és mindegyik segít."
+        },
+        {
+          "name": "Korváltás",
+          "text": "Annyi idősnek látszol, amennyinek akarsz, öttől kilencvenöt évesig."
+        },
+        {
+          "name": "Fotelálca",
+          "text": "Nagyon meggyőző fotellá változol."
+        },
+        {
+          "name": "Faalak",
+          "text": "Magas fává válsz, madarakkal az ágaid között."
+        },
+        {
+          "name": "Tárgyváltoztatás",
+          "text": "Egy tárgyat egy másik, ugyanakkora tárggyá változtatsz."
+        },
+        {
+          "name": "Méretcsere",
+          "text": "Felcseréled két dolog méretét, például egy borsóét és egy tökét."
+        },
+        {
+          "name": "Árnyékalak",
+          "text": "Árnyékká válsz, és végigsiklasz a falakon."
+        },
+        {
+          "name": "Részmunkaidős sárkány",
+          "text": "Kicsi, barátságos sárkánnyá változol, aki füstkarikákat fúj."
+        }
+      ],
+      "tech": [
+        {
+          "name": "Gépbeszéd",
+          "text": "Számítógépekkel, robotokkal és automatákkal csevegsz."
+        },
+        {
+          "name": "Azonnali javítás",
+          "text": "Két koppintással megjavítasz bármilyen elromlott készüléket."
+        },
+        {
+          "name": "Élő akkumulátor",
+          "text": "Puszta érintéssel feltöltesz telefont és autót."
+        },
+        {
+          "name": "Kütyüépítés",
+          "text": "Gemkapocsból és madzagból hasznos kütyüket építesz."
+        },
+        {
+          "name": "Robotsegítők",
+          "text": "Apró robotok raját hívod segítségül."
+        },
+        {
+          "name": "Hologramkéz",
+          "text": "Mozgó 3D képeket vetítesz a tenyeredből."
+        },
+        {
+          "name": "Jellátás",
+          "text": "A rádióhullámokat ragyogó szalagoknak látod a levegőben."
+        },
+        {
+          "name": "Belépés a játékba",
+          "text": "Belépsz bármelyik videójátékba, és belülről játszol."
+        },
+        {
+          "name": "Nyomtatóujjak",
+          "text": "Kis tárgyakat nyomtatsz 3D-ben az ujjbegyeiddel."
+        },
+        {
+          "name": "Pislantáskapcsoló",
+          "text": "Egy pislantással be- vagy kikapcsolsz bármilyen készüléket."
+        },
+        {
+          "name": "Kábelutazás",
+          "text": "Bebújsz egy képernyőbe, és egy másikból lépsz ki."
+        },
+        {
+          "name": "Energiapajzs",
+          "text": "Átlátszó védőburokkal veszed körül magad."
+        },
+        {
+          "name": "Repülő felderítő",
+          "text": "Előreküldesz egy kis repülő kamerát, hogy megnézze az utat."
+        },
+        {
+          "name": "Okosruha",
+          "text": "A ruhád minden időjáráshoz, sporthoz és bulihoz alkalmazkodik."
+        },
+        {
+          "name": "Tervrajzlátás",
+          "text": "Ránézel egy gépre, és látod, hogyan működik minden alkatrésze."
+        },
+        {
+          "name": "Játékébresztés",
+          "text": "Életre kelted a játékokat, és játszol velük."
+        },
+        {
+          "name": "Lebegő csizma",
+          "text": "Csizmát hívsz elő, amely épp a talaj fölött siklik."
+        },
+        {
+          "name": "Fejlesztő érintés",
+          "text": "Bármilyen régi készüléket jobbá teszel az újnál."
+        },
+        {
+          "name": "Kulcsujj",
+          "text": "Az ujjaddal kinyitsz bármilyen zárat, ha a gazdája megengedi."
+        },
+        {
+          "name": "Rakétahátizsák",
+          "text": "Rakétát hajtasz ki a hátizsákodból, és az égbe száguldasz."
+        }
+      ],
+      "silly": [
+        {
+          "name": "Pirítósjóslat",
+          "text": "Egy másodperccel előbb tudod, mikor ugrik ki a pirítós."
+        },
+        {
+          "name": "Zoknipárosítás",
+          "text": "Megtalálod bármelyik zokni elveszett párját."
+        },
+        {
+          "name": "Egycentis repülés",
+          "text": "Pontosan egy centire lebegsz a padlótól."
+        },
+        {
+          "name": "Banánradar",
+          "text": "Száz méteren belül minden banánt megérzel."
+        },
+        {
+          "name": "Langyos érintés",
+          "text": "Bármilyen italt tökéletesen langyossá teszel."
+        },
+        {
+          "name": "Szégyenlős láthatatlanság",
+          "text": "Láthatatlanná válsz, de csak amikor senki sem néz."
+        },
+        {
+          "name": "Galambhírnév",
+          "text": "A város összes galambja csodálatosnak tart."
+        },
+        {
+          "name": "Kanálidézés",
+          "text": "Előhívsz egy kanalat, de soha nem akkorát, amekkora kell."
+        },
+        {
+          "name": "Drámai szellő",
+          "text": "A fontos pillanatokban lágy szél borzolja a hajad."
+        },
+        {
+          "name": "Konfettis tüsszentés",
+          "text": "Minden tüsszentésed konfettit szór szét."
+        },
+        {
+          "name": "Tökéletes felezés",
+          "text": "Bármilyen szendvicset két hajszálra egyforma félre vágsz."
+        },
+        {
+          "name": "Egyenletes időutazás",
+          "text": "Másodpercenként egy másodpercet utazol a jövőbe."
+        },
+        {
+          "name": "Belépőzene",
+          "text": "Halk zene szól, valahányszor belépsz egy szobába."
+        },
+        {
+          "name": "Cipőfűzőparancs",
+          "text": "Ráveszed a cipőfűződet, hogy masnira kösse magát."
+        },
+        {
+          "name": "Zöldségbeszéd",
+          "text": "Beszélsz a zöldségekkel, bár ritkán van mondanivalójuk."
+        },
+        {
+          "name": "Azonnali bajusz",
+          "text": "Két másodperc alatt pompás bajuszt növesztesz."
+        },
+        {
+          "name": "Liftszerencse",
+          "text": "A lift mindig ott vár már rád."
+        },
+        {
+          "name": "Borsólebegtetés",
+          "text": "Egyetlen szem borsót lebegtetsz a tányérod fölött."
+        },
+        {
+          "name": "Végtelen buborékfólia",
+          "text": "Bármelyik zsebből buborékfóliát húzol elő."
+        },
+        {
+          "name": "Megkésett sorérzék",
+          "text": "Tudod, melyik sor a leglassabb, de csak miután beálltál."
+        }
+      ]
+    },
+    "limits": {
+      "any": [
+        "Nem működik, amikor csuklasz.",
+        "Minden délben kikapcsol egy órára.",
+        "Csak azokon a napokon működik, amikor felemás zoknit viselsz.",
+        "Soha nem működik, ha kamera irányul rád.",
+        "Minél messzebb vagy otthonról, annál gyengébb.",
+        "Egy napra leáll, ha dicsekszel vele.",
+        "Elgyengül, ha éhes vagy, és evés után tér vissza.",
+        "Ha hazudsz, másnap reggelig eltűnik.",
+        "Csak akkor éri el a teljes erejét, ha segítesz valakinek.",
+        "A friss pattogatott kukorica illata kikapcsolja."
+      ],
+      "active": [
+        "Minden használat után egy órát kell töltődnie.",
+        "Naponta csak háromszor használhatod.",
+        "Minden használat után tíz palacsintára való éhség tör rád.",
+        "Minden használat után tízet tüsszentesz.",
+        "Fél lábon kell állnod, hogy elinduljon.",
+        "Előbb hangosan vissza kell számolnod tíztől.",
+        "Minden használat után szundítanod kell egyet.",
+        "Minden használatkor megváltozik a hajad színe.",
+        "Csak akkor indul el, ha hangosan azt mondod: „kérlek”.",
+        "Nem használhatod két egymást követő napon."
+      ],
+      "elements": [
+        "Csak a szabadban működik.",
+        "Utána egy óráig jéghideg a kezed.",
+        "Mindig hangos mennydörgés kíséri."
+      ],
+      "body": [
+        "Csak egy jó alvás után működik rendesen.",
+        "Hangosan korog a gyomrod, amíg működik.",
+        "Erős mentaillatod van, amíg működik."
+      ],
+      "mind": [
+        "Leáll, ha egy fülbemászó dal jár a fejedben.",
+        "A nagy zaj azonnal megszakítja.",
+        "Csak akkor működik, ha jókedved van."
+      ],
+      "spacetime": [
+        "Körülötted minden óra öt percet késik.",
+        "Hétfőn soha nem működik.",
+        "Minden nap elveszik egy zoknid az időben."
+      ],
+      "shape": [
+        "Egy részlet mindig rikító rózsaszín lesz.",
+        "Éjfélkor elmúlik a hatása.",
+        "Elmúlik a hatása, amint valaki kimondja a neved."
+      ],
+      "tech": [
+        "Naponta két órát kell töltődnie a napon.",
+        "Végig úgy zúg, mint egy öreg hűtő.",
+        "A lehető legrosszabbkor áll le frissíteni."
+      ],
+      "silly": [
+        "Csak addig működik, amíg táncikálsz egy kicsit.",
+        "Csak akkor működik, amikor senkinek sincs rá szüksége.",
+        "Muszáj felkiáltanod, hogy „Ta-dam!”, valahányszor működik."
+      ]
+    }
+  }
+}
