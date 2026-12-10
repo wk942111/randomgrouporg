@@ -37,19 +37,19 @@ function statsOf(text: string) {
 /** 掷骰速查表与属性修正值对照表（服务端组件） */
 export async function RollReference({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'tools.dndDiceRoller.ui.reference' });
-  const headCell = 'px-2 sm:px-3 py-2 text-start font-semibold text-neutral-700';
+  const headCell = 'px-2 sm:px-3 py-2 text-start font-semibold text-neutral-700 whitespace-nowrap';
   const cell = 'px-2 sm:px-3 py-2 align-top';
   const linkClass = 'font-medium text-primary-700 underline underline-offset-2 hover:text-primary-800';
 
   return (
     <section aria-labelledby="dnd-roll-reference" className="card p-4 sm:p-6 bg-white mt-8">
-      <h2 id="dnd-roll-reference" className="text-2xl font-bold text-neutral-900">
+      <h2 id="dnd-roll-reference" className="text-xl sm:text-2xl font-bold text-neutral-900 break-words hyphens-auto">
         {t('title')}
       </h2>
-      <p dir="auto" className="mt-2 text-neutral-600">{t('intro')}</p>
+      <p dir="auto" className="mt-2 text-neutral-600 break-words">{t('intro')}</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2 min-w-0">
+        <div className="lg:col-span-2 min-w-0 overflow-x-auto">
           <table className="w-full text-sm text-neutral-700">
             <thead>
               <tr className="border-b border-neutral-200">
@@ -80,26 +80,28 @@ export async function RollReference({ locale }: { locale: string }) {
         </div>
 
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold text-neutral-900">{t('modifierTitle')}</h3>
-          <p className="mt-1 text-sm text-neutral-600">{t('modifierIntro')}</p>
-          <table className="mt-3 w-full text-sm text-neutral-700">
-            <thead>
-              <tr className="border-b border-neutral-200">
-                <th scope="col" className={headCell}>{t('colScore')}</th>
-                <th scope="col" className={headCell}>{t('colModifier')}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
-              {ABILITY_ROWS.map(({ range, modifier }) => (
-                <tr key={range}>
-                  <td className="px-2 sm:px-3 py-1 tabular-nums"><span dir="ltr">{range}</span></td>
-                  <td className="px-2 sm:px-3 py-1 font-semibold tabular-nums text-neutral-900">
-                    <span dir="ltr">{signed(modifier)}</span>
-                  </td>
+          <h3 className="text-lg font-semibold text-neutral-900 break-words hyphens-auto">{t('modifierTitle')}</h3>
+          <p className="mt-1 text-sm text-neutral-600 break-words">{t('modifierIntro')}</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm text-neutral-700">
+              <thead>
+                <tr className="border-b border-neutral-200">
+                  <th scope="col" className={headCell}>{t('colScore')}</th>
+                  <th scope="col" className={headCell}>{t('colModifier')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {ABILITY_ROWS.map(({ range, modifier }) => (
+                  <tr key={range}>
+                    <td className="px-2 sm:px-3 py-1 tabular-nums whitespace-nowrap"><span dir="ltr">{range}</span></td>
+                    <td className="px-2 sm:px-3 py-1 font-semibold tabular-nums whitespace-nowrap text-neutral-900">
+                      <span dir="ltr">{signed(modifier)}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 

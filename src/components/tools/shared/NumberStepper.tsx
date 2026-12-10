@@ -27,11 +27,11 @@ export function NumberStepper({
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
 
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-neutral-700">
+    <div className="min-w-0 space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium text-neutral-700 break-words">
         {label}
       </label>
-      <div className="inline-flex items-center rounded-lg border border-neutral-200 bg-white">
+      <div className="inline-flex max-w-full items-center rounded-lg border border-neutral-200 bg-white">
         <button
           type="button"
           onClick={() => onChange(clamp(value - step))}
@@ -53,7 +53,7 @@ export function NumberStepper({
             const next = Number(event.target.value);
             if (event.target.value !== '' && Number.isFinite(next)) onChange(clamp(next));
           }}
-          className="w-24 border-x border-neutral-200 py-2 text-center outline-none focus:bg-primary-50"
+          className="w-20 sm:w-24 border-x border-neutral-200 py-2 text-center outline-none focus:bg-primary-50"
         />
         <button
           type="button"
@@ -65,7 +65,7 @@ export function NumberStepper({
           +
         </button>
       </div>
-      {hint && <p className="text-sm text-neutral-500">{hint}</p>}
+      {hint && <p className="text-sm text-neutral-500 break-words">{hint}</p>}
     </div>
   );
 }

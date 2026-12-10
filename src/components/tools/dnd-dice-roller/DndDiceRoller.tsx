@@ -162,7 +162,7 @@ export function DndDiceRoller() {
             type="button"
             aria-pressed={tab === activeTab}
             onClick={() => setActiveTab(tab)}
-            className={`min-w-0 min-h-[2.5rem] px-1 py-2 text-xs sm:text-sm rounded-md transition-colors break-words hyphens-auto ${
+            className={`min-w-0 min-h-[2.5rem] px-1 py-2 text-xs sm:text-sm rounded-md transition-colors [overflow-wrap:anywhere] hyphens-auto ${
               tab === activeTab
                 ? 'bg-white text-primary-700 shadow-sm font-medium'
                 : 'text-neutral-600 hover:text-neutral-900'
@@ -211,7 +211,7 @@ export function DndDiceRoller() {
 
         {/* 结果 */}
         <div className="lg:col-span-3 min-w-0 space-y-3">
-          <div className="flex items-center justify-between gap-2 min-h-[2.5rem]">
+          <div className="flex flex-wrap items-center justify-between gap-2 min-h-[2.5rem]">
             <h2 className="text-lg font-medium text-neutral-900">{t('resultTitle')}</h2>
             {result && !showsPreview && (
               <button
@@ -225,7 +225,7 @@ export function DndDiceRoller() {
           </div>
           <div
             ref={panelRef}
-            className="scroll-mt-24 scroll-mb-4 min-h-[340px] rounded-lg bg-neutral-50 p-4 flex flex-col items-center justify-center gap-4 text-center"
+            className="scroll-mt-24 scroll-mb-4 min-h-[340px] min-w-0 rounded-lg bg-neutral-50 p-3 sm:p-4 flex flex-col items-center justify-center gap-4 text-center"
             aria-live="polite"
             aria-busy={isRolling}
           >
@@ -277,10 +277,10 @@ export function DndDiceRoller() {
               {history.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0 text-sm">
-                    <p className="font-medium text-neutral-800 break-words" dir="auto">
+                    <p className="font-medium text-neutral-800 [overflow-wrap:anywhere]" dir="auto">
                       {entry.title}
                     </p>
-                    <p className="text-neutral-500 break-words" dir="auto">
+                    <p className="text-neutral-500 [overflow-wrap:anywhere]" dir="auto">
                       {entry.detail}
                     </p>
                   </div>

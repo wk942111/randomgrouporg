@@ -1,0 +1,116 @@
+{
+  "name": "宾果号码生成器",
+  "summary": "免费在线宾果叫号器，支持 75 球（B-I-N-G-O）和 90 球无重复抽号、自动叫号定时器、语音播报、全屏投屏与号码总表。",
+  "meta": {
+    "title": "宾果号码生成器 - 在线 75 球 / 90 球 Bingo 叫号器",
+    "description": "免费在线宾果叫号器，支持美式 75 球（B-I-N-G-O）与英式 90 球无重复随机叫号。自带自动叫号计时、语音播报、大屏全屏与 TXT/CSV 导出。"
+  },
+  "title": "宾果号码生成器",
+  "subtitle": "支持美式 75 球（B-I-N-G-O）与英式 90 球不重复抽号，内置自动叫号、可选语音播报、全屏大屏与完整已叫号码表。",
+  "howTo": [
+    {
+      "title": "选择 75 球或 90 球模式",
+      "description": "美式宾果选“75 球（B-I-N-G-O）”（B 1–15 至 O 61–75），英式宾果选“90 球（1–90）”。"
+    },
+    {
+      "title": "手动抽球或开启自动叫号",
+      "description": "点击“抽取下一球”或按空格键逐个叫号；也可选择 3s–10s 间隔并点击“自动叫号”，随时暂停或继续。"
+    },
+    {
+      "title": "对照总表核验中奖",
+      "description": "在已叫号码总表、最近 5 球和叫号顺序中随时核对。还可开启“语音：关”朗读号码，或点“全屏”用于大屏投影。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "课堂互动与英语词汇宾果",
+      "description": "在教室投影或电子白板上全屏展示当前大球和号码总表，后排学生也能一眼看清已叫号码。"
+    },
+    {
+      "title": "家庭聚会与节日派对",
+      "description": "无需实体摇号笼，用手机、平板或电脑开启自动叫号与语音播报，主持人也能一起畅玩宾果。"
+    },
+    {
+      "title": "社区活动与年会抽奖",
+      "description": "公平无重复地完成 75 球或 90 球整局抽号，支持完整叫号顺序记录并一键导出 TXT/CSV 留档。"
+    },
+    {
+      "title": "远程团队团建与线上聚会",
+      "description": "在会议软件中全屏共享本页，远端同事可同步看到大号当前球、最近 5 球与完整叫号面板。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "75 球宾果和 90 球宾果有什么区别？",
+      "answer": "75 球（美式）宾果将 1–75 按字母分成 5 组：B（1–15）、I（16–30）、N（31–45）、G（46–60）、O（61–75）。90 球（英式/澳式）宾果使用纯数字 1–90，按 9×10 网格展示。"
+    },
+    {
+      "question": "同一局里会抽到重复号码吗？",
+      "answer": "绝不会。每局开始时，工具会用浏览器的安全随机数（Web Crypto API）将全部 75 个或 90 个号码洗牌一次，再按顺序不放回抽取，直到全部抽完。"
+    },
+    {
+      "question": "自动叫号定时器怎么用？",
+      "answer": "在 3s、5s、8s、10s 中选好间隔后点击“自动叫号”，工具会立刻抽出一球并倒计时叫下一球。过程中可随时暂停、继续、停止，或手动点击“抽取下一球”。"
+    },
+    {
+      "question": "语音播报如何开启？不支持怎么办？",
+      "answer": "语音播报默认关闭。点击“语音：关”即可使用浏览器内置的 Web Speech API 朗读新抽出的号码；若当前浏览器不支持语音合成，按钮会提示不可用，其余叫号功能不受影响。"
+    },
+    {
+      "question": "不小心点了“重新开始”或切换模式怎么办？",
+      "answer": "只要本局已经抽过号码，点击“重新开始”或切换 75/90 球前都会先弹出内联确认提示。即便确认清空后，也会立即出现“撤销”按钮，方便一键恢复上一局进度。"
+    },
+    {
+      "question": "可以复制或导出已叫号码吗？",
+      "answer": "可以。抽出一球后，总表上方会显示“复制列表”、“导出 TXT”和“导出 CSV”按钮，按实际叫号顺序保存记录。所有数据仅保存在本地浏览器，不会上传。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "宾果玩法模式",
+    "mode75": "75 球（B-I-N-G-O）",
+    "mode90": "90 球（1–90）",
+    "currentBallHeading": "当前号码球",
+    "readyPrompt": "准备开始",
+    "readyHint": "点击“抽取下一球”或按空格键叫出第一个号码。",
+    "finishedBanner": "全部 {total} 个号码已抽完！",
+    "progressCalled": "已叫：{called} / {total}",
+    "progressRemaining": "剩余：{remaining}",
+    "drawButton": "抽取下一球",
+    "finishedButton": "全部号码已抽完",
+    "autoStartButton": "自动叫号",
+    "autoPauseButton": "暂停自动",
+    "autoResumeButton": "继续自动",
+    "autoStopButton": "停止",
+    "intervalLabel": "自动叫号间隔",
+    "intervalSeconds": "{seconds}s",
+    "autoCountdown": "{seconds}s 后叫下一球",
+    "autoPaused": "自动叫号已暂停",
+    "voiceOn": "语音：开",
+    "voiceOff": "语音：关",
+    "voiceUnsupported": "浏览器不支持语音",
+    "fullscreenButton": "全屏",
+    "exitFullscreenButton": "退出全屏",
+    "resetButton": "重新开始",
+    "confirmResetMessage": "当前已叫出 {called} 个号码，确定要重新开始新的一局吗？",
+    "confirmSwitchMessage": "当前已叫出 {called} 个号码，确定切换到{mode}并重新开始吗？",
+    "confirmAction": "确认",
+    "cancelAction": "取消",
+    "undoResetMessage": "已清空上一局记录。",
+    "undoResetButton": "撤销",
+    "recentHeading": "最近 5 个历史球",
+    "recentEmpty": "之前叫过的号码会显示在这里。",
+    "boardHeading": "已叫号码总表",
+    "boardLegendLatest": "最新",
+    "boardLegendCalled": "已叫",
+    "boardLegendUncalled": "未叫",
+    "callOrderHeading": "叫号顺序",
+    "copyLabel": "复制列表",
+    "copiedLabel": "已复制！",
+    "exportTxtLabel": "导出 TXT",
+    "exportCsvLabel": "导出 CSV",
+    "csvOrderHeader": "顺序",
+    "csvBallHeader": "球号",
+    "csvLetterHeader": "字母组",
+    "csvNumberHeader": "数字"
+  }
+}

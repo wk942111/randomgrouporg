@@ -1,0 +1,120 @@
+{
+  "name": "随机密码生成器",
+  "summary": "纯本地在线生成高强度随机密码与易记词组密码，实时计算信息熵与密码强度，支持批量复制与导出。",
+  "meta": {
+    "title": "随机密码生成器 - 在线生成高强度安全密码与词组密码",
+    "description": "免费在线随机密码生成器，支持 8–64 位字符密码与易记词组密码，实时计算熵值与强度，纯浏览器 Web Crypto 本地生成，不上传不存储。"
+  },
+  "title": "随机密码生成器",
+  "subtitle": "在浏览器本地一键生成高强度随机密码或易记词组密码。采用加密级安全随机算法，全程不联网、不保存任何密码。",
+  "howTo": [
+    {
+      "title": "选择密码模式",
+      "description": "在“字符密码”（8–64 位混合字符）和“词组密码”（4–8 个易记单词组合）之间按需切换。"
+    },
+    {
+      "title": "自定义规则与数量",
+      "description": "自由开关大写、小写、数字与符号，可排除易混淆字符（0、O、1、l、I），或调整词数、分隔符与附带数字，一次最多生成 20 条。"
+    },
+    {
+      "title": "查看强度并复制导出",
+      "description": "实时查看信息熵（bit）与强度条，点击“复制”即可一键拷贝单条密码，或批量复制、导出为 TXT/CSV 文件。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "注册各类网络账号",
+      "description": "为邮箱、网银、购物和社交平台分别生成 16–24 位独立强密码，避免“一码多用”带来的撞库风险。"
+    },
+    {
+      "title": "容易记忆的主密码",
+      "description": "切换到“词组密码”模式，用 5–6 个随机英文单词加数字组成既安全又好记的设备解锁密码或密码库主密码。"
+    },
+    {
+      "title": "Wi-Fi 与共享设备口令",
+      "description": "勾选“排除易混淆字符”，生成不含 0/O 与 1/l/I 的干净密码，方便访客或家人手动输入。"
+    },
+    {
+      "title": "测试环境与团队初始化账号",
+      "description": "一次批量生成最多 20 条随机初始密码，导出为 TXT 或 CSV 用于测试环境搭建或教学账号分发。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "生成的密码安全吗？是真随机吗？",
+      "answer": "安全。工具调用浏览器的加密级安全随机数接口（Web Crypto API）并消除取模偏差，每个字符和单词都以严格均等的概率随机抽取。"
+    },
+    {
+      "question": "我的密码会被上传或保存到服务器吗？",
+      "answer": "不会。所有密码均在你的设备本地生成，不发起任何网络请求，也不会写入 localStorage、Cookie 或浏览器历史，关闭页面即彻底消失。"
+    },
+    {
+      "question": "字符密码和词组密码该选哪一种？",
+      "answer": "配合密码管理器使用的网站账号建议选择 16 位以上的字符密码；需要自己记忆并手动输入的场景（如电脑开机、密码库主密码）推荐 5–6 个单词的词组密码。"
+    },
+    {
+      "question": "信息熵（bit）代表什么？多少位算安全？",
+      "answer": "信息熵衡量密码抵抗暴力破解的难度，每增加 1 bit，可能组合数翻一倍。日常账号建议达到 60 bit 以上，重要金融与邮箱账号建议 80 bit 以上。"
+    },
+    {
+      "question": "勾选多种字符类型时，能保证每种都包含吗？",
+      "answer": "可以。在“字符密码”模式下，每条生成的密码都会保证至少包含每种已勾选字符集中的 1 个字符，同时保持所有合格组合的抽取概率完全一致。"
+    },
+    {
+      "question": "为什么要排除易混淆字符？",
+      "answer": "数字 0 与字母 O、数字 1 与小写 l、大写 I 在很多字体下几乎无法肉眼分辨。排除后能大幅降低手动抄写和输入出错的概率，而对整体安全性影响极小。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "生成模式",
+    "modePassword": "字符密码",
+    "modePassphrase": "词组密码",
+    "lengthLabel": "密码长度",
+    "charsetLabel": "包含字符类型",
+    "types": {
+      "upper": "大写字母",
+      "lower": "小写字母",
+      "digits": "数字",
+      "symbols": "符号"
+    },
+    "atLeastOneHint": "每条密码都会至少包含每种已选字符集中的 1 个字符。",
+    "excludeAmbiguous": "排除易混淆字符",
+    "wordCountLabel": "单词数量（{min}–{max}）",
+    "separatorLabel": "分隔符",
+    "separators": {
+      "hyphen": "连字符",
+      "space": "空格",
+      "dot": "点号",
+      "underscore": "下划线"
+    },
+    "capitalizeWords": "首字母大写",
+    "includeNumber": "附带随机数字",
+    "countLabel": "生成数量（1–{max}）",
+    "errorNoCharset": "请至少选择一种字符类型以生成密码。",
+    "generateButton": "立即生成",
+    "regenerateButton": "换一个",
+    "resultsTitle": "生成结果",
+    "copyOne": "复制",
+    "copyAll": "复制全部",
+    "copyItemLabel": "复制第 {number} 条密码",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "csvIndex": "序号",
+    "csvPassword": "密码",
+    "csvEntropy": "信息熵",
+    "strengthLabel": "密码强度",
+    "strength": {
+      "weak": "弱",
+      "fair": "中",
+      "strong": "强",
+      "veryStrong": "极强"
+    },
+    "entropyLabel": "信息熵",
+    "bits": "{bits} bit",
+    "charsetSize": "字符集：{size}",
+    "wordlistSize": "词库：{size}",
+    "empty": "请至少选择一种字符类型以生成密码。",
+    "privacyNote": "使用浏览器 Web Crypto 在本地生成，绝不上传网络，也不存入本地存储。"
+  }
+}

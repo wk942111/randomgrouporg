@@ -3,7 +3,7 @@ import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { DiceRoller } from '@/components/tools/dice-roller/DiceRoller';
-import { D20_PATH } from '@/config/tools';
+import { D20_PATH, TWO_DICE_PATH } from '@/config/tools';
 import { buildPageMetadata } from '@/lib/tool-metadata';
 
 const TOOL_ID = 'diceRoller';
@@ -17,20 +17,27 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 
 export default async function DiceRollerPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.d20` });
+  const tD20 = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.d20` });
+  const tTwoDice = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.twoDice` });
 
   return (
     <ToolPage toolId={TOOL_ID} locale={locale}>
       <DiceRoller />
-      {/* d20 子页面入口 */}
-      <p className="mt-4">
+      {/* 快捷预设子页面入口 */}
+      <div className="mt-4 flex flex-wrap gap-2">
         <LocalizedLink
           href={D20_PATH}
-          className="inline-block rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
+          className="inline-block max-w-full break-words rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
         >
-          {t('title')}
+          {tD20('title')}
         </LocalizedLink>
-      </p>
+        <LocalizedLink
+          href={TWO_DICE_PATH}
+          className="inline-block max-w-full break-words rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
+        >
+          {tTwoDice('title')}
+        </LocalizedLink>
+      </div>
     </ToolPage>
   );
 }

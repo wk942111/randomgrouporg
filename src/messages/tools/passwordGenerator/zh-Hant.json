@@ -1,0 +1,120 @@
+{
+  "name": "隨機密碼產生器",
+  "summary": "純本機線上產生高強度隨機密碼與好記詞組密碼，即時顯示資訊熵與密碼強度，支援批次複製與匯出。",
+  "meta": {
+    "title": "隨機密碼產生器 - 線上產生高強度安全密碼與詞組密碼",
+    "description": "免費線上隨機密碼產生器，支援 8–64 字元密碼與詞組密碼，即時計算熵值與強度，透過瀏覽器 Web Crypto 本機產生，不上傳也不儲存。"
+  },
+  "title": "隨機密碼產生器",
+  "subtitle": "在瀏覽器本機一鍵產生高強度隨機密碼或好記的詞組密碼。全程採用加密級安全亂數，不傳送網路也不儲存任何密碼。",
+  "howTo": [
+    {
+      "title": "選擇密碼模式",
+      "description": "依需求在「字元密碼」（8–64 字元混合）與「詞組密碼」（4–8 個常見英文單字）之間切換。"
+    },
+    {
+      "title": "自訂規則與數量",
+      "description": "自由切換大寫、小寫、數字與符號，可排除易混淆字元（0、O、1、l、I），或設定單字數量、分隔符與隨機數字，一次最多產生 20 組。"
+    },
+    {
+      "title": "確認強度並複製匯出",
+      "description": "即時檢視資訊熵（bit）與強度條，點選「複製」即可拷貝單組密碼，或批次複製並匯出 TXT、CSV 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "註冊各類網路帳號",
+      "description": "為電子郵件、網路銀行、購物與社群平台分別建立 16–24 字元的獨立強密碼，避免同一組密碼外洩波及其他帳號。"
+    },
+    {
+      "title": "兼顧安全與記憶的主密碼",
+      "description": "使用「詞組密碼」模式，以 5–6 個隨機單字搭配數字，打造既容易輸入又具備高熵值的裝置或密碼庫主密碼。"
+    },
+    {
+      "title": "Wi-Fi 與共用裝置密碼",
+      "description": "勾選「排除易混淆字元」，產生不含 0/O 與 1/l/I 的清晰密碼，讓親友或訪客手動輸入時不易看錯。"
+    },
+    {
+      "title": "測試環境與團隊初始帳號",
+      "description": "一次批次產生最多 20 組臨時密碼，並匯出為 TXT 或 CSV，方便建置測試帳號或課堂練習使用。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "產生的密碼真的安全且隨機嗎？",
+      "answer": "是的。工具使用瀏覽器內建的加密級安全亂數介面（Web Crypto API），並消除取餘數偏差，確保每個字元與單字皆以均等機率隨機選出。"
+    },
+    {
+      "question": "我的密碼會被上傳或儲存嗎？",
+      "answer": "不會。所有運算皆在你的裝置本機完成，不發送任何網路請求，也不會寫入 localStorage 或 Cookie，重新整理頁面即完全清除。"
+    },
+    {
+      "question": "應該選擇字元密碼還是詞組密碼？",
+      "answer": "存入密碼管理員的網站帳號建議選 16 字元以上的字元密碼；需要親手記憶與輸入的裝置鎖定或主密碼，則推薦 5–6 個單字的詞組密碼。"
+    },
+    {
+      "question": "資訊熵（bit）是什麼意思？",
+      "answer": "資訊熵用來衡量密碼抵抗暴力破解的難度，每增加 1 bit，可能組合數就會加倍。日常帳號建議至少 60 bit，重要帳號建議 80 bit 以上。"
+    },
+    {
+      "question": "會確保每種勾選的字元類型都至少出現一次嗎？",
+      "answer": "會。在「字元密碼」模式下，每組密碼都保證至少包含每種已勾選字元集的 1 個字元，且所有符合規則的組合出現機率完全相同。"
+    },
+    {
+      "question": "為什麼要排除易混淆字元？",
+      "answer": "0 與 O、1 與小寫 l、大寫 I 在許多字體中極為相似。排除後可大幅降低人工抄寫或輸入的錯誤率，對整體密碼強度幾乎沒有影響。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "模式",
+    "modePassword": "字元密碼",
+    "modePassphrase": "詞組密碼",
+    "lengthLabel": "密碼長度",
+    "charsetLabel": "字元類型",
+    "types": {
+      "upper": "大寫字母",
+      "lower": "小寫字母",
+      "digits": "數字",
+      "symbols": "符號"
+    },
+    "atLeastOneHint": "每組密碼都會至少包含每種已選字元集的 1 個字元。",
+    "excludeAmbiguous": "排除易混淆字元",
+    "wordCountLabel": "單字數量（{min}–{max}）",
+    "separatorLabel": "分隔符",
+    "separators": {
+      "hyphen": "連字號",
+      "space": "空白",
+      "dot": "句點",
+      "underscore": "底線"
+    },
+    "capitalizeWords": "字首大寫",
+    "includeNumber": "附加隨機數字",
+    "countLabel": "產生數量（1–{max}）",
+    "errorNoCharset": "請至少勾選一種字元類型以產生密碼。",
+    "generateButton": "立即產生",
+    "regenerateButton": "換一組",
+    "resultsTitle": "產生結果",
+    "copyOne": "複製",
+    "copyAll": "全部複製",
+    "copyItemLabel": "複製第 {number} 組密碼",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "csvIndex": "編號",
+    "csvPassword": "密碼",
+    "csvEntropy": "資訊熵",
+    "strengthLabel": "密碼強度",
+    "strength": {
+      "weak": "弱",
+      "fair": "中",
+      "strong": "強",
+      "veryStrong": "極強"
+    },
+    "entropyLabel": "資訊熵",
+    "bits": "{bits} bit",
+    "charsetSize": "字元集：{size}",
+    "wordlistSize": "詞庫：{size}",
+    "empty": "請至少勾選一種字元類型以產生密碼。",
+    "privacyNote": "透過瀏覽器 Web Crypto 本機產生，絕不上傳網路，也不寫入本機儲存空間。"
+  }
+}

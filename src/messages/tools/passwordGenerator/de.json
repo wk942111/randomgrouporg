@@ -1,0 +1,120 @@
+{
+  "name": "Zufallspasswort-Generator",
+  "summary": "Erstelle sichere Zufallspasswörter und merkbare Passphrasen lokal per Web Crypto mit Entropie-Anzeige, Stapelmodus und Export.",
+  "meta": {
+    "title": "Passwort-Generator | Sichere Passwörter & Passphrasen erstellen",
+    "description": "Kostenloser Passwort-Generator. Erstelle starke Zeichenpasswörter oder merkbare Passphrasen lokal im Browser mit Entropie-Messung, Stärkeanzeige und Export."
+  },
+  "title": "Zufallspasswort-Generator",
+  "subtitle": "Erstelle starke, unvorhersehbare Passwörter und leicht merkbare Passphrasen direkt im Browser. Alle Passwörter entstehen lokal per Web Crypto und werden weder gesendet noch gespeichert.",
+  "howTo": [
+    {
+      "title": "Passwort oder Passphrase wählen",
+      "description": "Wechsle zwischen „Zufallspasswort“ (8–64 gemischte Zeichen) und „Passphrase“ (4–8 merkbare Wörter mit Trennzeichen)."
+    },
+    {
+      "title": "Regeln und Anzahl festlegen",
+      "description": "Wähle Zeichenarten aus, schließe verwechselbare Zeichen (0, O, 1, l, I) aus oder passe Wortanzahl, Trennzeichen und Ziffern an. Erstelle bis zu 20 Passwörter auf einmal."
+    },
+    {
+      "title": "Stärke prüfen und kopieren",
+      "description": "Prüfe Entropie in Bit und Stärkebalken in Echtzeit, kopiere einzelne Passwörter per Klick auf „Kopieren“ oder exportiere sie als TXT oder CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Neue Online-Konten und Registrierungen",
+      "description": "Erzeuge für E-Mail, Banking, Shops und soziale Netzwerke jeweils ein eigenes 16- bis 24-stelliges Passwort, damit Datenlecks nicht auf andere Konten übergreifen."
+    },
+    {
+      "title": "Merkbare Master-Passwörter",
+      "description": "Nutze den Passphrase-Modus mit 5 oder 6 zufälligen Wörtern für ein starkes Passwort, das du auch auf dem Smartphone fehlerfrei aus dem Kopf tippen kannst."
+    },
+    {
+      "title": "WLAN-Netze und geteilte Geräte",
+      "description": "Aktiviere „Ähnliche Zeichen ausschließen“, um gut lesbare WLAN-Schlüssel oder Gästezugänge ohne Verwechslungen bei 0/O oder 1/l/I zu erstellen."
+    },
+    {
+      "title": "Team-Onboarding und Testkonten",
+      "description": "Erstelle bis zu 20 temporäre Startpasswörter mit einem Klick und exportiere sie als CSV oder TXT für Testumgebungen oder Schulzugänge."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Sind die erzeugten Passwörter wirklich zufällig und sicher?",
+      "answer": "Ja. Jedes Zeichen und jedes Wort wird über den kryptografisch sicheren Zufallszahlengenerator deines Browsers (Web Crypto API) ohne Modulo-Verzerrung ausgewählt."
+    },
+    {
+      "question": "Werden meine Passwörter übertragen oder gespeichert?",
+      "answer": "Nein. Die gesamte Erzeugung läuft zu 100 % lokal in deinem Browser. Es gibt keine Netzwerkanfragen und es wird nichts in localStorage oder Cookies abgelegt."
+    },
+    {
+      "question": "Sollte ich ein Zufallspasswort oder eine Passphrase wählen?",
+      "answer": "Nutze ein mindestens 16-stelliges Zufallspasswort für Konten im Passwortmanager. Eine Passphrase aus 5 bis 6 Wörtern eignet sich ideal, wenn du das Passwort selbst merken und tippen musst."
+    },
+    {
+      "question": "Was sagt die Entropie in Bit aus?",
+      "answer": "Die Entropie beschreibt den Schutz vor Brute-Force-Angriffen. Jedes zusätzliche Bit verdoppelt die möglichen Kombinationen. Für Alltagskonten sind mindestens 60 Bit, für wichtige Konten 80+ Bit empfehlenswert."
+    },
+    {
+      "question": "Enthält das Passwort sicher jede gewählte Zeichenart?",
+      "answer": "Ja. Im Modus Zufallspasswort enthält jedes Passwort garantiert mindestens ein Zeichen aus jeder aktivierten Zeichengruppe bei vollkommen gleichmäßiger Verteilung."
+    },
+    {
+      "question": "Warum sollte man ähnliche Zeichen ausschließen?",
+      "answer": "Zeichen wie 0 und O oder 1, l und I sind in vielen Schriftarten kaum unterscheidbar. Der Ausschluss erleichtert das Abtippen erheblich und verringert die Entropie nur minimal."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modus",
+    "modePassword": "Zufallspasswort",
+    "modePassphrase": "Passphrase",
+    "lengthLabel": "Passwortlänge",
+    "charsetLabel": "Zeichenarten",
+    "types": {
+      "upper": "Großbuchstaben",
+      "lower": "Kleinbuchstaben",
+      "digits": "Ziffern",
+      "symbols": "Sonderzeichen"
+    },
+    "atLeastOneHint": "Jedes Passwort enthält mindestens ein Zeichen jeder gewählten Zeichenart.",
+    "excludeAmbiguous": "Ähnliche Zeichen ausschließen",
+    "wordCountLabel": "Wörter ({min}–{max})",
+    "separatorLabel": "Trennzeichen",
+    "separators": {
+      "hyphen": "Bindestrich",
+      "space": "Leerzeichen",
+      "dot": "Punkt",
+      "underscore": "Unterstrich"
+    },
+    "capitalizeWords": "Anfangsbuchstaben groß",
+    "includeNumber": "Zufällige Zahl hinzufügen",
+    "countLabel": "Anzahl (1–{max})",
+    "errorNoCharset": "Wähle mindestens eine Zeichenart aus, um ein Passwort zu erzeugen.",
+    "generateButton": "Generieren",
+    "regenerateButton": "Neues Passwort",
+    "resultsTitle": "Erzeugte Passwörter",
+    "copyOne": "Kopieren",
+    "copyAll": "Alle kopieren",
+    "copyItemLabel": "Passwort {number} kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "csvIndex": "#",
+    "csvPassword": "Passwort",
+    "csvEntropy": "Entropie",
+    "strengthLabel": "Stärke",
+    "strength": {
+      "weak": "Schwach",
+      "fair": "Mittel",
+      "strong": "Stark",
+      "veryStrong": "Sehr stark"
+    },
+    "entropyLabel": "Entropie",
+    "bits": "{bits} Bit",
+    "charsetSize": "Zeichensatz: {size}",
+    "wordlistSize": "Wortliste: {size}",
+    "empty": "Wähle mindestens eine Zeichenart aus, um Passwörter zu erzeugen.",
+    "privacyNote": "Lokal im Browser per Web Crypto erzeugt. Wird weder übertragen noch gespeichert."
+  }
+}

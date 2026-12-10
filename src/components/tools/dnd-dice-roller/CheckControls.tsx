@@ -57,8 +57,8 @@ export function CheckControls({ config, isRolling, onChange, onRoll }: CheckCont
           min={MIN_MODIFIER}
           max={MAX_MODIFIER}
         />
-        <div className="space-y-2">
-          <label htmlFor={targetId} className="block text-sm font-medium text-neutral-700">
+        <div className="min-w-0 space-y-2">
+          <label htmlFor={targetId} className="block text-sm font-medium text-neutral-700 break-words">
             {t(config.kind === 'attack' ? 'acLabel' : 'dcLabel')}
           </label>
           <input

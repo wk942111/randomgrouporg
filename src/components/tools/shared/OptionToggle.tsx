@@ -20,9 +20,9 @@ export function OptionToggle<T extends string>({
   onChange,
 }: OptionToggleProps<T>) {
   return (
-    <fieldset className="space-y-2">
-      <legend className="block text-sm font-medium text-neutral-700">{label}</legend>
-      <div className="inline-flex flex-wrap rounded-lg border border-neutral-200 bg-neutral-50 p-1 gap-1">
+    <fieldset className="min-w-0 max-w-full space-y-2">
+      <legend className="block text-sm font-medium text-neutral-700 break-words">{label}</legend>
+      <div className="inline-flex max-w-full flex-wrap rounded-lg border border-neutral-200 bg-neutral-50 p-1 gap-1">
         {options.map((option) => {
           const isActive = option.value === value;
           return (
@@ -31,7 +31,7 @@ export function OptionToggle<T extends string>({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(option.value)}
-              className={`px-4 py-2 text-sm rounded-md transition-colors ${
+              className={`max-w-full break-words px-3 sm:px-4 py-2 text-sm rounded-md transition-colors ${
                 isActive
                   ? 'bg-white text-primary-700 shadow-sm font-medium'
                   : 'text-neutral-600 hover:text-neutral-900'

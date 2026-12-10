@@ -69,7 +69,7 @@ function PoolResult({ outcome, isRolling }: { outcome: PoolOutcome; isRolling: b
             {name}
           </p>
         )}
-        <p className="font-mono text-sm font-medium text-neutral-600 break-words" dir="ltr">
+        <p className="font-mono text-sm font-medium text-neutral-600 [overflow-wrap:anywhere]" dir="ltr">
           {formatFormula(roll.formula)}
         </p>
         {isCritical && (
@@ -103,7 +103,7 @@ function PoolResult({ outcome, isRolling }: { outcome: PoolOutcome; isRolling: b
           );
         })}
       </div>
-      <p className="max-w-full font-mono text-xs text-neutral-500 break-words" dir="ltr">
+      <p className="max-w-full font-mono text-xs text-neutral-500 [overflow-wrap:anywhere]" dir="ltr">
         {formatBreakdown(roll)}
       </p>
     </>
@@ -119,7 +119,7 @@ function CheckResult({ roll, isRolling }: { roll: CheckRoll; isRolling: boolean 
   return (
     <>
       <Total value={total} isRolling={isRolling} />
-      <div className="flex justify-center gap-3" dir="ltr">
+      <div className="flex flex-wrap justify-center gap-3" dir="ltr">
         {rolls.map((value, index) => (
           <DieFace
             key={index}
@@ -130,7 +130,7 @@ function CheckResult({ roll, isRolling }: { roll: CheckRoll; isRolling: boolean 
           />
         ))}
       </div>
-      <p className="text-sm text-neutral-600">
+      <p className="max-w-full text-sm text-neutral-600 break-words">
         <span dir="ltr" className="font-mono">
           d20 [{rolls.map((value, index) => (index === keptIndex ? value : `(${value})`)).join(', ')}]{' '}
           {signed(roll.modifier)}
@@ -178,9 +178,9 @@ function ScoresResult({ scores, isRolling }: { scores: AbilityScore[]; isRolling
 
   return (
     <>
-      <ol className="w-full grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <ol className="w-full grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
         {scores.map(({ rolls, droppedIndex, score, modifier }, index) => (
-          <li key={index} className="rounded-lg border border-neutral-200 bg-white px-1 py-3 space-y-2" dir="ltr">
+          <li key={index} className="min-w-0 rounded-lg border border-neutral-200 bg-white px-2 py-3 space-y-2" dir="ltr">
             <p className="flex items-baseline justify-center gap-2 tabular-nums">
               <span className={`text-3xl font-bold ${isRolling ? 'text-neutral-300' : 'text-neutral-900'}`}>
                 {score}
@@ -189,7 +189,7 @@ function ScoresResult({ scores, isRolling }: { scores: AbilityScore[]; isRolling
                 {signed(modifier)}
               </span>
             </p>
-            <div className="flex justify-center gap-1">
+            <div className="flex flex-wrap justify-center gap-1">
               {rolls.map((value, dieIndex) => (
                 <NumberChip
                   key={dieIndex}

@@ -51,10 +51,10 @@ export const Footer = () => {
         <div className="flex flex-col items-center space-y-8">
           {/* Tool Links：按分类列出所有工具 */}
           <div className="w-full max-w-4xl">
-            <div className="flex flex-wrap justify-center gap-x-16 gap-y-8 text-center sm:text-left">
+            <div className="flex flex-wrap justify-center gap-x-8 sm:gap-x-16 gap-y-8 text-center sm:text-left">
               {getToolsByCategory().map((group) => (
-                <div key={group.category}>
-                  <p className="mb-3 text-sm font-semibold text-gray-900">
+                <div key={group.category} className="min-w-0 max-w-full">
+                  <p className="mb-3 text-sm font-semibold text-gray-900 break-words">
                     {t(`toolCategories.${group.category}`)}
                   </p>
                   <ul className="space-y-2">
@@ -62,7 +62,7 @@ export const Footer = () => {
                       <li key={tool.id}>
                         <LocalizedLink
                           href={getToolPath(tool)}
-                          className="text-sm text-gray-600 hover:text-gray-900"
+                          className="text-sm text-gray-600 hover:text-gray-900 break-words"
                         >
                           {t(`toolNames.${tool.id}`)}
                         </LocalizedLink>
@@ -71,7 +71,7 @@ export const Footer = () => {
                   </ul>
                 </div>
               ))}
-              <div>
+              <div className="min-w-0 max-w-full">
                 <p className="mb-3 text-sm font-semibold text-gray-900">{t('nav.tools')}</p>
                 <LocalizedLink
                   href="/tools"

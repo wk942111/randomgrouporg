@@ -19,11 +19,11 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative max-w-full">
       <select
         value={locale}
         onChange={(e) => handleLocaleChange(e.target.value)}
-        className={`appearance-none bg-white border rounded-md px-4 py-2 pr-8 ${
+        className={`appearance-none max-w-[9.5rem] sm:max-w-none truncate bg-white border rounded-md px-3 sm:px-4 py-2 pr-7 sm:pr-8 ${
           isPending ? 'opacity-50 cursor-not-allowed' : ''
         }`}
         disabled={isPending}

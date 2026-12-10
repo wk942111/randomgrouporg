@@ -165,7 +165,7 @@ export const Header = () => {
             <span className="text-xl font-bold hidden sm:inline">Random Group</span>
           </LocalizedLink>
 
-          <div className="flex items-center gap-3 lg:gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:gap-4">
             {/* Desktop Navigation */}
             <nav ref={navRef} className="hidden md:flex items-center gap-1">
               <LocalizedLink
@@ -329,19 +329,19 @@ export const Header = () => {
 
               <div className="mx-4 my-2 space-y-3 rounded-xl bg-primary-50 p-3">
                 {toolGroups.map((group) => (
-                  <div key={group.category}>
-                    <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-primary-700">
+                  <div key={group.category} className="min-w-0">
+                    <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-primary-700 break-words">
                       {t(`toolCategories.${group.category}`)}
                     </p>
                     {group.tools.map((tool) => (
                       <LocalizedLink
                         key={tool.id}
                         href={getToolPath(tool)}
-                        className="flex items-center gap-3 rounded-lg px-2 py-2 text-neutral-800 hover:bg-white"
+                        className="flex min-w-0 items-center gap-3 rounded-lg px-2 py-2 text-neutral-800 hover:bg-white"
                         onClick={() => setIsMenuOpen(false)}
                       >
-                        <ToolIcon name={tool.icon} className="h-5 w-5 text-primary-600" />
-                        <span className="text-sm font-medium">{t(`toolNames.${tool.id}`)}</span>
+                        <ToolIcon name={tool.icon} className="h-5 w-5 shrink-0 text-primary-600" />
+                        <span className="min-w-0 text-sm font-medium break-words">{t(`toolNames.${tool.id}`)}</span>
                       </LocalizedLink>
                     ))}
                   </div>

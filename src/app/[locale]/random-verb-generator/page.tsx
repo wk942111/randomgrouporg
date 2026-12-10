@@ -1,0 +1,27 @@
+import type { Metadata } from 'next';
+import { unstable_setRequestLocale } from 'next-intl/server';
+import { ToolPage } from '@/components/tools/ToolPage';
+import { VerbGenerator } from '@/components/tools/random-verb-generator/VerbGenerator';
+import { VerbList } from '@/components/tools/random-verb-generator/VerbList';
+import { buildPageMetadata } from '@/lib/tool-metadata';
+
+const TOOL_ID = 'verbGenerator';
+const TOOL_PATH = '/random-verb-generator';
+
+type Props = { params: { locale: string } };
+
+export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
+  return buildPageMetadata({ locale, path: TOOL_PATH, namespace: `tools.${TOOL_ID}` });
+}
+
+export default function RandomVerbGeneratorPage({ params: { locale } }: Props) {
+  unstable_setRequestLocale(locale);
+
+  return (
+    <ToolPage toolId={TOOL_ID} locale={locale}>
+      <VerbGenerator />
+      {/* 全部动词：服务端渲染，便于搜索引擎收录 */}
+      <VerbList locale={locale} />
+    </ToolPage>
+  );
+}

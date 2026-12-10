@@ -26,25 +26,25 @@ export async function MoreToolsStrip({ excludeId }: MoreToolsStripProps) {
   return (
     <nav
       aria-label={tPage('relatedTitle')}
-      className="mt-6 flex flex-col gap-3 rounded-xl border border-primary-100 bg-primary-50/60 p-4 sm:flex-row sm:items-center sm:gap-4"
+      className="mt-6 flex min-w-0 flex-col gap-3 rounded-xl border border-primary-100 bg-primary-50/60 p-4 sm:flex-row sm:items-center sm:gap-4"
     >
-      <p className="shrink-0 text-sm font-semibold text-primary-800">{tPage('relatedTitle')}</p>
-      <ul className="flex flex-wrap gap-2">
+      <p className="shrink-0 text-sm font-semibold text-primary-800 break-words">{tPage('relatedTitle')}</p>
+      <ul className="flex min-w-0 max-w-full flex-wrap gap-2">
         {tools.map((tool) => (
-          <li key={tool.id}>
+          <li key={tool.id} className="min-w-0 max-w-full">
             <LocalizedLink
               href={getToolPath(tool)}
-              className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-sm hover:border-primary-400 hover:text-primary-700 transition-colors"
+              className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-full border border-primary-200 bg-white px-3 sm:px-4 py-2 text-sm font-medium text-neutral-800 shadow-sm hover:border-primary-400 hover:text-primary-700 transition-colors"
             >
-              <ToolIcon name={tool.icon} className="h-4 w-4 text-primary-600" />
-              {tCommon(`toolNames.${tool.id}`)}
+              <ToolIcon name={tool.icon} className="h-4 w-4 shrink-0 text-primary-600" />
+              <span className="min-w-0 break-words">{tCommon(`toolNames.${tool.id}`)}</span>
             </LocalizedLink>
           </li>
         ))}
       </ul>
       <LocalizedLink
         href="/tools"
-        className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ml-auto"
+        className="shrink-0 max-w-full whitespace-nowrap text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ml-auto"
       >
         {tCommon('nav.allTools')} →
       </LocalizedLink>

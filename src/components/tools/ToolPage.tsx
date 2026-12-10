@@ -104,7 +104,7 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
   ];
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col min-w-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -137,19 +137,19 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
                   <li aria-hidden="true">/</li>
                 </>
               )}
-              <li className="text-neutral-700" aria-current="page">
+              <li className="min-w-0 text-neutral-700 break-words" aria-current="page">
                 {pageName}
               </li>
             </ol>
           </nav>
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto min-w-0">
             <h1
               dir="auto"
-              className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto"
+              className="text-3xl min-[360px]:text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto"
             >
               {pageTitle}
             </h1>
-            <p dir="auto" className="text-lg sm:text-xl text-neutral-600">
+            <p dir="auto" className="text-lg sm:text-xl text-neutral-600 break-words">
               {pageSubtitle}
             </p>
           </div>

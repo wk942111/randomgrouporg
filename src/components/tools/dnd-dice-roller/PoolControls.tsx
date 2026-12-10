@@ -87,7 +87,7 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
     formula !== null && Math.abs(formula.modifier + delta) <= MAX_FORMULA_MODIFIER;
 
   const stepButton =
-    'w-12 h-11 touch-manipulation text-xl text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 disabled:hover:bg-transparent';
+    'w-10 sm:w-12 h-10 sm:h-11 touch-manipulation text-xl text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 disabled:hover:bg-transparent';
 
   return (
     <div className="space-y-3">
@@ -139,11 +139,11 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
           </p>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <button
             type="submit"
             disabled={isRolling || hasError}
-            className="btn btn-primary flex-[3] min-w-0 px-3 disabled:opacity-60"
+            className="btn btn-primary flex-[3] min-w-[7rem] px-3 text-center leading-tight break-words hyphens-auto disabled:opacity-60"
           >
             {isRolling ? t('rolling') : t('rollButton')}
           </button>
@@ -152,14 +152,14 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
             onClick={() => criticalFormula && onCritical(criticalFormula)}
             disabled={isRolling || !criticalFormula || totalDice(criticalFormula) > MAX_TOTAL_DICE}
             title={t('critHint')}
-            className="btn btn-secondary flex-[2] min-w-0 px-2 text-sm disabled:opacity-50"
+            className="btn btn-secondary flex-[2] min-w-[5.5rem] px-2 text-sm text-center leading-tight break-words hyphens-auto disabled:opacity-50"
           >
             {t('critButton')}
           </button>
         </div>
       </form>
 
-      <div className="grid grid-cols-4 gap-2" dir="ltr">
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-2" dir="ltr">
         {DICE_SIDES.map((value) => {
           const sides = Number(value);
           const die = `d${value}`;
@@ -167,7 +167,7 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
           return (
             <div
               key={value}
-              className={`rounded-lg border overflow-hidden ${value === '100' ? 'col-span-2' : ''} ${
+              className={`min-w-0 rounded-lg border overflow-hidden ${value === '100' ? 'col-span-2' : ''} ${
                 count > 0 ? 'border-primary-400 bg-primary-50' : 'border-neutral-200 bg-white'
               }`}
             >
@@ -176,7 +176,7 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
                 onClick={() => formula && update(addDie(formula, sides))}
                 disabled={!formula || totalDice(formula) >= MAX_TOTAL_DICE}
                 aria-label={t('addDie', { die })}
-                className={`w-full h-14 touch-manipulation text-xl font-bold hover:bg-primary-100 disabled:opacity-50 ${
+                className={`w-full h-14 touch-manipulation text-base min-[360px]:text-lg sm:text-xl font-bold hover:bg-primary-100 disabled:opacity-50 ${
                   count > 0 ? 'text-primary-700' : 'text-neutral-800'
                 }`}
               >
@@ -188,20 +188,20 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
                   onClick={() => formula && update(removeDie(formula, sides))}
                   disabled={count === 0}
                   aria-label={t('removeDie', { die })}
-                  className="flex-1 h-full touch-manipulation text-lg text-neutral-700 hover:bg-neutral-50 disabled:opacity-30"
+                  className="flex-1 min-w-0 h-full touch-manipulation text-lg text-neutral-700 hover:bg-neutral-50 disabled:opacity-30"
                 >
                   −
                 </button>
-                <span className="flex-1 text-center text-sm font-semibold tabular-nums text-neutral-700">{count}</span>
+                <span className="flex-1 min-w-0 text-center text-sm font-semibold tabular-nums text-neutral-700">{count}</span>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-neutral-700">{t('modifierLabel')}</span>
-        <div className="inline-flex items-center rounded-lg border border-neutral-200 bg-white shrink-0" dir="ltr">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span className="min-w-0 text-sm font-medium text-neutral-700 break-words">{t('modifierLabel')}</span>
+        <div className="inline-flex max-w-full items-center rounded-lg border border-neutral-200 bg-white shrink-0" dir="ltr">
           <button
             type="button"
             onClick={() => changeModifier(-1)}
@@ -211,7 +211,7 @@ export function PoolControls({ text, parsed, isRolling, onTextChange, onRoll, on
           >
             −
           </button>
-          <span className="w-14 text-center font-semibold tabular-nums" aria-live="polite">
+          <span className="w-12 sm:w-14 text-center font-semibold tabular-nums" aria-live="polite">
             {signed(formula?.modifier ?? 0)}
           </span>
           <button

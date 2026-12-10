@@ -46,7 +46,7 @@ export function SavedRolls({ formula, isRolling, onRoll }: SavedRollsProps) {
     <section className="space-y-3">
       <h3 className="text-sm font-medium text-neutral-700">{t('savedTitle')}</h3>
       {rolls.length > 0 && (
-        <ul className="grid grid-cols-2 gap-2">
+        <ul className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
           {rolls.map((roll) => (
             <li key={roll.name} className="flex min-w-0 rounded-lg border border-neutral-200 bg-white overflow-hidden">
               <button
@@ -76,7 +76,7 @@ export function SavedRolls({ formula, isRolling, onRoll }: SavedRollsProps) {
         </ul>
       )}
       <form
-        className="flex gap-2"
+        className="flex flex-wrap gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           handleSave();
@@ -94,7 +94,7 @@ export function SavedRolls({ formula, isRolling, onRoll }: SavedRollsProps) {
           maxLength={MAX_ROLL_NAME_LENGTH}
           placeholder={t('namePlaceholder')}
           autoComplete="off"
-          className="input-field flex-1 min-w-0 py-2 px-3"
+          className="input-field flex-1 min-w-[8rem] py-2 px-3"
         />
         <button
           type="submit"

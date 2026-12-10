@@ -42,18 +42,18 @@ export default async function ToolsIndexPage({ params: { locale } }: Props) {
       />
 
       <section className="bg-gradient-to-b from-primary-50 to-white pt-12 pb-12 sm:pt-16">
-        <div className="container text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto">
+        <div className="container text-center max-w-3xl mx-auto min-w-0">
+          <h1 className="text-3xl min-[360px]:text-4xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mb-4 break-words hyphens-auto">
             {t('title')}
           </h1>
-          <p className="text-lg sm:text-xl text-neutral-600">{t('subtitle')}</p>
+          <p className="text-lg sm:text-xl text-neutral-600 break-words">{t('subtitle')}</p>
         </div>
       </section>
 
       {groups.map((group) => (
         <section key={group.category} className="pb-12 sm:pb-16">
           <div className="container">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-6 break-words hyphens-auto">
               {t(`categories.${group.category}`)}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

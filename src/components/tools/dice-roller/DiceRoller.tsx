@@ -50,18 +50,22 @@ function prefersReducedMotion(): boolean {
 interface DiceRollerProps {
   /** 默认选中的骰子种类，用于 d20 等子页面 */
   initialSides?: DiceSides;
+  /** 默认选中的骰子数量，用于 2-dice 等子页面 */
+  initialCount?: number;
   /** 把掷骰按钮放在设置上方（设置项较多的子页面使用） */
   actionsFirst?: boolean;
 }
 
 export function DiceRoller({
   initialSides = DEFAULT_CONFIG.sides,
+  initialCount = DEFAULT_CONFIG.count,
   actionsFirst = false,
 }: DiceRollerProps) {
   const t = useTranslations('tools.diceRoller.ui');
+  const safeInitialCount = Math.min(MAX_DICE, Math.max(MIN_DICE, Math.trunc(initialCount)));
 
   const [sides, setSides] = useState<DiceSides>(initialSides);
-  const [count, setCount] = useState(DEFAULT_CONFIG.count);
+  const [count, setCount] = useState(safeInitialCount);
   const [modifier, setModifier] = useState(DEFAULT_CONFIG.modifier);
   const [mode, setMode] = useState<RollMode>(DEFAULT_CONFIG.mode);
   const [result, setResult] = useState<RollResult | null>(null);
@@ -145,7 +149,7 @@ export function DiceRoller({
     setHistory([]);
     setIsCopied(false);
     setSides(initialSides);
-    setCount(DEFAULT_CONFIG.count);
+    setCount(safeInitialCount);
     setModifier(DEFAULT_CONFIG.modifier);
     setMode(DEFAULT_CONFIG.mode);
   };
@@ -202,7 +206,7 @@ export function DiceRoller({
   );
 
   return (
-    <div className="card p-6 bg-white">
+    <div className="card p-4 sm:p-6 bg-white">
       <div className="flex flex-col lg:flex-row gap-8">
         {/* 设置 */}
         <div className="lg:w-2/5 space-y-6 min-w-0">
