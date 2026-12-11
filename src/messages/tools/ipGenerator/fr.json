@@ -1,0 +1,287 @@
+{
+  "name": "Générateur d'IP Aléatoire",
+  "summary": "Générez des adresses IPv4 et IPv6 aléatoires sur les blocs de test RFC 5737, réseaux privés RFC 1918, unicast public et sous-réseaux CIDR personnalisés.",
+  "seoKeywords": {
+    "primary": "générateur d'IP",
+    "secondary": [
+      "adresses IPv4 et IPv6",
+      "CIDR personnalisé",
+      "IP privée RFC 1918",
+      "IP de test RFC 5737"
+    ]
+  },
+  "meta": {
+    "title": "Générateur d'IP Aléatoire — IPv4, IPv6 et CIDR Personnalisé",
+    "description": "Générateur d'IP gratuit pour créer des adresses IPv4 et IPv6 en lot avec CIDR personnalisé et export TXT/CSV. Exécution 100% locale via Web Crypto sans envoi."
+  },
+  "title": "Générateur d'IP Aléatoire",
+  "subtitle": "Créez des adresses IPv4 et IPv6 aléatoires dans votre navigateur sur les plages RFC 5737, réseaux privés RFC 1918, unicast public ou CIDR personnalisés avec export TXT et CSV.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications et Limites du Générateur d'IP",
+    "howTo": "Comment Utiliser le Générateur d'IP",
+    "useCases": "Quand Utiliser les Plages de Test, Privées, Publiques et CIDR",
+    "faq": "FAQ sur le Générateur d'IP et les Sous-réseaux"
+  },
+  "directAnswer": "Un générateur d'IP produit des adresses synthétiques IPv4 sur 32 bits et IPv6 sur 128 bits pour les blocs de test isolés, réseaux privés, espace unicast public ou sous-réseaux CIDR personnalisés. Le tirage de 1 à 100 adresses par lot utilise l'échantillonnage par rejet Web Crypto 100% local dans le navigateur.",
+  "features": [
+    "Synthèse dual-stack IPv4 (32 bits) et IPv6 (128 bits) via crypto.getRandomValues() avec échantillonnage par rejet sans biais",
+    "Quatre portées IPv4 : RFC 5737 TEST-NET-1/2/3, blocs privés RFC 1918, unicast public filtré (excluant 14 plages réservées) et validation CIDR",
+    "Trois portées IPv6 : documentation RFC 3849 (2001:db8::/32), ULA RFC 4193 (fc00::/7) et unicast global (2000::/3)",
+    "Notation IPv6 compressée RFC 5952 ou complète sur 8 groupes de 32 hexadécimaux, suffixe CIDR optionnel et protection anti-doublons",
+    "Copie individuelle en un clic et export TXT ou CSV par lot exécutés à 100% localement dans le navigateur"
+  ],
+  "quickFacts": [
+    {
+      "label": "Versions d'Adresse",
+      "value": "IPv4 (32 bits) et IPv6 (128 bits)"
+    },
+    {
+      "label": "Lot et Déduplication",
+      "value": "1 à 100 IP uniques ou répétées"
+    },
+    {
+      "label": "Pool IPv4 Public",
+      "value": "3 702 258 688 hôtes routables"
+    },
+    {
+      "label": "Aléa et Confidentialité",
+      "value": "Web Crypto CSPRNG · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez IPv4 ou IPv6 et la plage cible",
+      "description": "Sélectionnez IPv4 ou IPv6 puis optez pour RFC 5737, réseaux privés RFC 1918, unicast public, RFC 3849, ULA ou un CIDR personnalisé."
+    },
+    {
+      "title": "Réglez quantité, format et déduplication",
+      "description": "Définissez 1 à 100 adresses, activez la déduplication, choisissez le format IPv6 compressé ou complet et ajoutez si besoin un suffixe CIDR."
+    },
+    {
+      "title": "Générez, copiez ou exportez TXT et CSV",
+      "description": "Cliquez sur Générer des adresses IP puis cliquez sur une ligne pour la copier ou exportez le lot complet en TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Exemples d'IP de test RFC 5737 pour documentation et CI",
+      "description": "Intégrez des hôtes non routables de 192.0.2.0/24, 198.51.100.0/24 ou 203.0.113.0/24 dans vos guides API et tests unitaires sans conflit réseau."
+    },
+    {
+      "title": "Planification d'IP privée RFC 1918 pour laboratoires et conteneurs",
+      "description": "Alimentez vos pods Kubernetes, schémas VPC et règles pare-feu avec des adresses issues de 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16."
+    },
+    {
+      "title": "Tests aux limites avec CIDR personnalisé et validation de sous-réseau",
+      "description": "Testez parseurs IP, ACL et tables de routage sur des préfixes comme 10.20.0.0/16 ou des blocs /29 compacts avec plafond de déduplication automatique."
+    },
+    {
+      "title": "Adresses IPv4 et IPv6 pour benchmarks GeoIP et WAF",
+      "description": "Évaluez pipelines de logs, caches GeoIP et limiteurs de débit avec des hôtes IPv4 publics filtrés ou des adresses IPv6 compressées et complètes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur d'IP tire-t-il des adresses IPv4 et IPv6 sans biais ?",
+      "answer": "L'échantillonnage par rejet Web Crypto (crypto.getRandomValues) assure chaque tirage IPv4 et IPv6 sans biais de modulo. Le mode IPv4 public exclut 14 blocs CIDR réservés—dont loopback, RFC 1918, CGNAT, link-local et multicast—laissant 3 702 258 688 hôtes routables."
+    },
+    {
+      "question": "Quelles plages d'adresses IPv4 et IPv6 sont prises en charge ?",
+      "answer": "IPv4 couvre RFC 5737 (762 hôtes), les réseaux privés RFC 1918 (10/8, 172.16/12, 192.168/16), l'unicast public filtré et les CIDR de /0 à /32. IPv6 prend en charge RFC 3849 (2001:db8::/32), ULA (fc00::/7) et l'unicast global (2000::/3)."
+    },
+    {
+      "question": "Que se passe-t-il lors de la déduplication sur un petit CIDR personnalisé ?",
+      "answer": "Sur les blocs CIDR personnalisés d'au plus 1 024 adresses (comme un /29 de 8 adresses), l'algorithme énumère chaque adresse, applique un mélange Fisher-Yates, limite le résultat à la capacité réelle et affiche un avis."
+    },
+    {
+      "question": "Pourquoi utiliser une IP de test RFC 5737 ou RFC 3849 en documentation ?",
+      "answer": "RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) et RFC 3849 (2001:db8::/32) sont réservés à vie par l'IETF pour les exemples et tests. Contrairement à RFC 1918 ou aux IP publiques, aucun conflit avec un réseau interne ou serveur réel n'est possible."
+    },
+    {
+      "question": "Quelle différence entre le format IPv6 compressé et le format complet ?",
+      "answer": "Le mode compressé respecte RFC 5952 : les zéros initiaux par groupe de 16 bits sont retirés et seule la plus longue suite d'au moins deux groupes nuls devient ::. Le mode complet affiche les huit groupes de 4 chiffres hexadécimaux."
+    },
+    {
+      "question": "Les adresses générées ou saisies CIDR sont-elles envoyées à un serveur ?",
+      "answer": "Aucune requête réseau n'est émise. Les calculs de masques, le formatage IPv6, le tirage cryptographique et l'export TXT ou CSV s'exécutent à 100% localement dans le navigateur sans envoi ni journalisation."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Référence des Plages Réservées et Espaces d'Adresses IPv4 et IPv6",
+    "tableIntro": "Comparez les blocs de documentation IETF, les plages privées et l'unicast global avant de sélectionner une portée pour vos tests ou tutoriels.",
+    "colRange": "Norme / Plage",
+    "colCidr": "Bloc CIDR",
+    "colAddresses": "Adresses",
+    "colPurpose": "Usage Prévu",
+    "colRouting": "Portée de Routage",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Exemples de code, docs API, fixtures",
+        "routing": "Non routable sur Internet"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Tutoriels et schémas multi-sauts",
+        "routing": "Non routable sur Internet"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "Règles ACL et captures simulées",
+        "routing": "Non routable sur Internet"
+      },
+      {
+        "range": "RFC 1918 Classe A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "LAN d'entreprise, VPC cloud, clusters",
+        "routing": "Réseaux privés uniquement"
+      },
+      {
+        "range": "RFC 1918 Classe B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Sous-réseaux internes, Docker, VPN",
+        "routing": "Réseaux privés uniquement"
+      },
+      {
+        "range": "RFC 1918 Classe C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Routeurs domestiques, SOHO, VLAN",
+        "routing": "Réseaux privés uniquement"
+      },
+      {
+        "range": "RFC 3849 Doc IPv6",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "Documentation IPv6, RFC, tests auto",
+        "routing": "Non routable sur Internet"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Maillages privés IPv6 de laboratoire",
+        "routing": "Sites locaux uniquement"
+      },
+      {
+        "range": "IPv6 Unicast Global",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Hôtes IPv6 publics routables",
+        "routing": "Espace unicast global"
+      }
+    ],
+    "tableNote": "Remarque : Les profils RFC 5737 et RFC 1918 tirent des hôtes utilisables (hors réseau et broadcast : 762 et 17 891 322 hôtes), tandis que le CIDR personnalisé couvre les 2^(32-préfixe) adresses du bloc. L'IPv4 public exclut 14 blocs réservés et tout s'exécute localement via Web Crypto sans envoi serveur.",
+    "comparisonTitle": "Choisir Entre Plages de Documentation, Privées et Publiques",
+    "comparisonIntro": "Sélectionnez la portée IP adaptée pour garder vos tests automatisés, guides et simulations sans conflit.",
+    "comparisonCards": [
+      {
+        "title": "Plages de Documentation et Test",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Réservées aux tutoriels, fixtures CI et exemples ; les paquets sont rejetés sur Internet public.",
+        "bestFor": "Idéal pour : README, spécifications API et tests unitaires."
+      },
+      {
+        "title": "Plages Privées LAN et ULA",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "Conçues pour les réseaux internes derrière NAT ou routeur local ; parfaites en labo fermé mais risquent de recouper un LAN réel.",
+        "bestFor": "Idéal pour : architecture VPC, conteneurs et préproduction."
+      },
+      {
+        "title": "Unicast Public et CIDR Personnalisé",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Modélise des clients externes ou des masques exacts tout en écartant multicast, loopback et CGNAT.",
+        "bestFor": "Idéal pour : benchmarks GeoIP, règles WAF et tests CIDR."
+      }
+    ],
+    "relatedLinksIntro": "Besoin d'identifiants d'équipement ou d'enregistrements pour vos tests réseau ?",
+    "linkMacAddress": "Générateur d'Adresses MAC Aléatoires",
+    "linkUuid": "Générateur d'UUID Aléatoire"
+  },
+  "ui": {
+    "versionLabel": "Version IP",
+    "versions": {
+      "ipv4": "IPv4 (32 bits)",
+      "ipv6": "IPv6 (128 bits)"
+    },
+    "ipv4ScopeLabel": "Plage d'Adresses IPv4",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 Test et Documentation",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 Réseaux Privés",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Unicast Public Valide",
+        "hint": "Exclut privé, loopback, CGNAT, link-local, doc, multicast et réservé"
+      },
+      "customCidr": {
+        "title": "Sous-réseau CIDR Personnalisé",
+        "hint": "Générer dans tout bloc IPv4 CIDR valide (ex. 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "Plage d'Adresses IPv6",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 Documentation",
+        "hint": "2001:db8::/32 espace réservé aux exemples et tests"
+      },
+      "ula": {
+        "title": "Adresse Locale Unique (ULA)",
+        "hint": "fc00::/7 espace IPv6 privé local (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Unicast Global",
+        "hint": "2000::/3 espace IPv6 routable (exclut 2001:db8::/32)"
+      }
+    },
+    "customCidrLabel": "CIDR IPv4 Personnalisé",
+    "cidrInvalidError": "Saisissez un bloc IPv4 CIDR valide comme 10.20.0.0/16 (octets 0–255, préfixe /0–/32, sans zéros initiaux).",
+    "cidrInfo": "Bloc normalisé : {network} · {hosts} adresses au total",
+    "ipv6FormatLabel": "Format IPv6",
+    "ipv6Formats": {
+      "compressed": "Compressé (RFC 5952)",
+      "full": "Complet 8 groupes (32 hex)"
+    },
+    "countLabel": "Quantité (1–{max})",
+    "countHint": "Générez entre 1 et 100 adresses par lot.",
+    "uniqueLabel": "Supprimer les doublons du lot",
+    "includeCidrLabel": "Ajouter le suffixe de préfixe CIDR",
+    "ipv6PrefixLabel": "Suffixe CIDR IPv6",
+    "ipv6PrefixBlock": "Préfixe de plage",
+    "generateButton": "Générer des Adresses IP",
+    "clusterHint": "Vous préparez un jeu complet de données réseau ?",
+    "clusterMacLink": "Générateur MAC",
+    "clusterUuidLink": "Générateur UUID",
+    "resultsTitle": "Adresses IP Générées",
+    "copyAll": "Tout copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "clearButton": "Effacer",
+    "dedupCappedNotice": "Protection anti-doublons : {requested} adresses uniques demandées, mais ce sous-réseau ne contient que {poolSize} adresses. Les {generated} adresses uniques ont été générées.",
+    "copyOneHint": "Cliquez pour copier cette adresse IP",
+    "copyItemLabel": "Copier l'adresse IP {number}",
+    "copyOne": "Copier",
+    "empty": "Cliquez sur « Générer des Adresses IP » pour créer un nouveau lot.",
+    "statVersion": "Protocole",
+    "statScope": "Plage Active",
+    "statPoolSize": "Pool d'Adresses",
+    "publicBadge": "Unicast Public",
+    "csvIndex": "#",
+    "csvAddress": "Adresse IP",
+    "csvVersion": "Version",
+    "csvRange": "Plage / CIDR"
+  }
+}

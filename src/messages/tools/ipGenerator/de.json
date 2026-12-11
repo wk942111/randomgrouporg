@@ -1,0 +1,287 @@
+{
+  "name": "Zufälliger IP-Generator",
+  "summary": "Erzeugt zufällige IPv4- und IPv6-Adressen für RFC-5737-Testbereiche, private RFC-1918-Netze, öffentliches Unicast und benutzerdefinierte CIDR-Subnetze.",
+  "seoKeywords": {
+    "primary": "Zufälliger IP-Generator",
+    "secondary": [
+      "IPv4- und IPv6-Adressen",
+      "benutzerdefiniertes CIDR",
+      "RFC-1918-Privat-IP",
+      "RFC-5737-Test-IP"
+    ]
+  },
+  "meta": {
+    "title": "Zufälliger IP-Generator — IPv4- und IPv6-Adressen & CIDR",
+    "description": "Kostenloser zufälliger IP-Generator für IPv4- und IPv6-Adressen, benutzerdefiniertes CIDR und TXT/CSV-Export. Läuft 100% lokal im Browser via Web Crypto."
+  },
+  "title": "Zufälliger IP-Generator",
+  "subtitle": "Erstelle im Browser zufällige IPv4- und IPv6-Adressen aus RFC-5737-Testnetzen, privaten RFC-1918-Bereichen, öffentlichem Unicast oder eigenen CIDR-Subnetzen mit TXT- und CSV-Export.",
+  "sectionTitles": {
+    "quickFacts": "Zufälliger IP-Generator: Spezifikationen & Grenzen",
+    "howTo": "So nutzt du den Zufälliger IP-Generator",
+    "useCases": "Test-, Privat-, öffentliche und CIDR-Bereiche im Einsatz",
+    "faq": "Zufälliger IP-Generator & Subnetz-FAQ"
+  },
+  "directAnswer": "Ein zufälliger IP-Generator erstellt synthetische 32-Bit-IPv4- und 128-Bit-IPv6-Adressen für isolierte Testblöcke, private Netze, öffentliches Unicast oder eigene CIDR-Subnetze. Pro Durchlauf entstehen 1 bis 100 Adressen per Web-Crypto-Verwerfungssampling 100% lokal im Browser ohne Server-Upload inklusive TXT- und CSV-Export.",
+  "features": [
+    "Dual-Stack-Generierung für IPv4 (32 Bit) und IPv6 (128 Bit) mit crypto.getRandomValues() und verzerrungsfreiem Verwerfungssampling",
+    "Vier IPv4-Bereiche: RFC 5737 TEST-NET-1/2/3, private RFC-1918-Netze, gefiltertes öffentliches Unicast (ohne 14 reservierte Blöcke) und CIDR-Prüfung",
+    "Drei IPv6-Bereiche: RFC-3849-Dokumentation (2001:db8::/32), RFC-4193-ULA (fc00::/7) und Global Unicast (2000::/3)",
+    "RFC-5952-komprimierte IPv6-Notation oder vollständige 8-Gruppen-Ausgabe (32 Hex) mit optionalem CIDR-Suffix und Deduplizierungsschutz",
+    "Einzelklick-Kopie je Zeile sowie vollständiger TXT- und CSV-Batch-Export zu 100% lokal im Browser"
+  ],
+  "quickFacts": [
+    {
+      "label": "Adressversionen",
+      "value": "IPv4 (32 Bit) & IPv6 (128 Bit)"
+    },
+    {
+      "label": "Menge & Deduplizierung",
+      "value": "1 bis 100 eindeutige oder freie IPs"
+    },
+    {
+      "label": "Öffentlicher IPv4-Pool",
+      "value": "3.702.258.688 routingfähige Hosts"
+    },
+    {
+      "label": "Zufall & Datenschutz",
+      "value": "Web Crypto CSPRNG · 100% lokal"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "IPv4 oder IPv6 und Adressbereich wählen",
+      "description": "Wähle IPv4 oder IPv6 und entscheide dich für RFC 5737, RFC 1918, öffentliches Unicast, RFC 3849, ULA oder ein eigenes CIDR-Subnetz."
+    },
+    {
+      "title": "Menge, Format und Deduplizierung festlegen",
+      "description": "Stelle 1–100 Adressen ein, aktiviere die Deduplizierung, wechsle zwischen komprimierter und voller IPv6-Form und ergänze optional ein CIDR-Suffix."
+    },
+    {
+      "title": "Generieren, kopieren oder als TXT/CSV exportieren",
+      "description": "Klicke auf IP-Adressen generieren, kopiere einzelne Zeilen per Klick oder lade die gesamte Liste als TXT- oder CSV-Datei herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "RFC-5737-Test-IP-Beispiele für Dokumentation und CI",
+      "description": "Verwende nicht routingfähige Hosts aus 192.0.2.0/24, 198.51.100.0/24 oder 203.0.113.0/24 in API-Dokus und Unit-Tests ohne Konflikt mit echten Netzen."
+    },
+    {
+      "title": "RFC-1918-Privat-IP-Vergabe für Labore und Container",
+      "description": "Bestücke Kubernetes-Pods, Cloud-VPC-Diagramme und Firewall-Regeln schnell mit Adressen aus 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16."
+    },
+    {
+      "title": "Benutzerdefiniertes CIDR für Subnetz-Grenztests und Validierung",
+      "description": "Prüfe IP-Parser, ACLs und Routing-Tabellen an Präfixgrenzen wie 10.20.0.0/16 oder kleinen /29-Blöcken mit automatischer Deduplizierungsgrenze."
+    },
+    {
+      "title": "IPv4- und IPv6-Adressen für GeoIP- und WAF-Benchmarks",
+      "description": "Teste Log-Pipelines, GeoIP-Caches und Rate-Limiter mit gefilterten öffentlichen IPv4-Hosts sowie komprimierten und voll expandierten IPv6-Adressen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie zieht der zufälliger IP-Generator verzerrungsfreie IPv4- und IPv6-Adressen?",
+      "answer": "Web-Crypto-Verwerfungssampling (crypto.getRandomValues) erzeugt jede einzelne IPv4- und IPv6-Adresse ohne Modulo-Verzerrung. Im öffentlichen IPv4-Modus werden 14 reservierte CIDR-Blöcke—wie Loopback, RFC 1918, CGNAT, Link-Local und Multicast—verworfen, sodass 3.702.258.688 öffentliche Hosts verbleiben."
+    },
+    {
+      "question": "Welche Bereiche für IPv4- und IPv6-Adressen werden unterstützt?",
+      "answer": "IPv4 bietet RFC-5737-Testnetze (762 Hosts), private RFC-1918-Bereiche (10/8, 172.16/12, 192.168/16), gefiltertes öffentliches Unicast sowie CIDR von /0 bis /32. IPv6 unterstützt RFC 3849 (2001:db8::/32), ULA (fc00::/7) und Global Unicast (2000::/3)."
+    },
+    {
+      "question": "Was passiert bei Deduplizierung in einem kleinen benutzerdefiniertes CIDR?",
+      "answer": "Bei eigenen CIDR-Blöcken mit höchstens 1.024 Adressen (etwa ein /29 mit 8 Adressen) zählt der Algorithmus alle Adressen auf, mischt sie per Fisher-Yates-Verfahren, begrenzt die Ausgabe auf die Kapazität und zeigt einen Hinweis."
+    },
+    {
+      "question": "Warum sollten Dokumentationen RFC-5737-Test-IP oder RFC 3849 nutzen?",
+      "answer": "RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) und RFC 3849 (2001:db8::/32) sind dauerhaft von der IETF für Beispiele und Tests reserviert. Anders als RFC 1918 oder echte öffentliche IPs kollidieren sie nie mit Firmennetzen oder Live-Servern."
+    },
+    {
+      "question": "Wie unterscheiden sich komprimiertes und vollständiges IPv6-Format?",
+      "answer": "Der komprimierte Modus folgt RFC 5952: Führende Nullen je 16-Bit-Gruppe entfallen und nur die längste Folge aus mindestens zwei Nullgruppen wird zu :: verkürzt. Der Vollmodus gibt alle acht 4-stelligen Hex-Gruppen aus."
+    },
+    {
+      "question": "Werden erzeugte IP-Adressen oder CIDR-Eingaben an einen Server gesendet?",
+      "answer": "Keine einzige Netzwerkanfrage wird ausgelöst. Bitmasken-Berechnung, IPv6-Formatierung, kryptografischer Zufall und TXT-/CSV-Export laufen zu 100% lokal im Browser ohne Upload oder Protokollierung."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Referenz für reservierte IPv4- und IPv6-Bereiche & Adressräume",
+    "tableIntro": "Vergleiche IETF-Dokumentationsblöcke, private Netze und Global-Unicast-Bereiche, bevor du einen Adressraum für Tests oder Handbücher auswählst.",
+    "colRange": "Standard / Bereich",
+    "colCidr": "CIDR-Block",
+    "colAddresses": "Adressen",
+    "colPurpose": "Einsatzzweck",
+    "colRouting": "Routing-Bereich",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Codebeispiele, API-Doku, Testdaten",
+        "routing": "Öffentlich nicht routbar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Tutorials und Multi-Hop-Diagramme",
+        "routing": "Öffentlich nicht routbar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL-Regeln und Paket-Mocks",
+        "routing": "Öffentlich nicht routbar"
+      },
+      {
+        "range": "RFC 1918 Klasse A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "Firmen-LANs, Cloud-VPCs, Cluster",
+        "routing": "Nur private Netze"
+      },
+      {
+        "range": "RFC 1918 Klasse B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Abteilungsnetze, Docker, VPNs",
+        "routing": "Nur private Netze"
+      },
+      {
+        "range": "RFC 1918 Klasse C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Heimrouter, SOHO-LANs, Labor-VLANs",
+        "routing": "Nur private Netze"
+      },
+      {
+        "range": "RFC 3849 IPv6 Doku",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6-Doku, RFCs, automatisierte Tests",
+        "routing": "Öffentlich nicht routbar"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Private lokale IPv6-Labornetze",
+        "routing": "Nur lokale Standorte"
+      },
+      {
+        "range": "IPv6 Global Unicast",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Öffentlich erreichbare IPv6-Hosts",
+        "routing": "Globaler Unicast-Raum"
+      }
+    ],
+    "tableNote": "Hinweis: RFC-5737- und RFC-1918-Profile ziehen nutzbare Host-Adressen (ohne Netz- und Broadcast-Grenzen: 762 bzw. 17.891.322 Hosts), während eigene CIDR-Subnetze alle 2^(32-Präfix) Adressen abdecken. Öffentliches IPv4 schließt 14 reservierte Blöcke aus und alle Berechnungen laufen lokal per Web Crypto ohne Upload.",
+    "comparisonTitle": "Auswahlhilfe: Dokumentations-, Privat- und öffentliche IP-Bereiche",
+    "comparisonIntro": "Wähle den passenden IP-Bereich, damit Tests, Tutorials und Netzwerksimulationen sauber und konfliktfrei bleiben.",
+    "comparisonCards": [
+      {
+        "title": "Dokumentations- & Testbereiche",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Für Tutorials, CI-Fixtures und Beispiel-Payloads reserviert; Pakete werden im öffentlichen Internet verworfen.",
+        "bestFor": "Ideal für: READMEs, API-Spezifikationen und Unit-Tests."
+      },
+      {
+        "title": "Private LAN- & ULA-Bereiche",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "Für interne Netze hinter NAT oder lokalen Routern; stark für Labore, aber Beispiele können reale LANs überschneiden.",
+        "bestFor": "Ideal für: VPC-Planung, Container und Staging-Netze."
+      },
+      {
+        "title": "Öffentliches Unicast & CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Bildet externe Client-IPs oder exakte Subnetzmasken ab und meidet Multicast, Loopback sowie CGNAT.",
+        "bestFor": "Ideal für: GeoIP-Benchmarks, WAF-Regeln und CIDR-Checks."
+      }
+    ],
+    "relatedLinksIntro": "Benötigst du passende Geräte- oder Datensatz-IDs für deine Netzwerktests?",
+    "linkMacAddress": "Zufälliger MAC-Adressen-Generator",
+    "linkUuid": "Zufälliger UUID-Generator"
+  },
+  "ui": {
+    "versionLabel": "IP-Version",
+    "versions": {
+      "ipv4": "IPv4 (32 Bit)",
+      "ipv6": "IPv6 (128 Bit)"
+    },
+    "ipv4ScopeLabel": "IPv4-Adressbereich",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 Test & Dokumentation",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 Private Netzwerke",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Gültiges öffentliches Unicast",
+        "hint": "Schließt Privat, Loopback, CGNAT, Link-Local, Doku, Multicast & Reserviert aus"
+      },
+      "customCidr": {
+        "title": "Benutzerdefiniertes CIDR-Subnetz",
+        "hint": "In jedem gültigen IPv4-CIDR-Block generieren (z. B. 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6-Adressbereich",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 Dokumentation",
+        "hint": "2001:db8::/32 reservierter Beispiel- und Testbereich"
+      },
+      "ula": {
+        "title": "Unique Local Address (ULA)",
+        "hint": "fc00::/7 privater lokaler IPv6-Bereich (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Global Unicast",
+        "hint": "2000::/3 routingfähiger IPv6-Raum (ohne 2001:db8::/32)"
+      }
+    },
+    "customCidrLabel": "Benutzerdefiniertes IPv4-CIDR",
+    "cidrInvalidError": "Gib einen gültigen IPv4-CIDR-Block wie 10.20.0.0/16 ein (Oktette 0–255, Präfix /0–/32, ohne führende Nullen).",
+    "cidrInfo": "Normalisierter Block: {network} · {hosts} Adressen gesamt",
+    "ipv6FormatLabel": "IPv6-Format",
+    "ipv6Formats": {
+      "compressed": "Komprimiert (RFC 5952)",
+      "full": "Vollständig 8 Gruppen (32 Hex)"
+    },
+    "countLabel": "Anzahl (1–{max})",
+    "countHint": "Erzeuge 1 bis 100 Adressen pro Durchlauf.",
+    "uniqueLabel": "Duplikate im Batch entfernen",
+    "includeCidrLabel": "CIDR-Präfix-Suffix anhängen",
+    "ipv6PrefixLabel": "IPv6-CIDR-Suffix",
+    "ipv6PrefixBlock": "Bereichspräfix",
+    "generateButton": "IP-Adressen generieren",
+    "clusterHint": "Komplette Netzwerk-Testdaten zusammenstellen?",
+    "clusterMacLink": "MAC-Adressen-Generator",
+    "clusterUuidLink": "UUID-Generator",
+    "resultsTitle": "Generierte IP-Adressen",
+    "copyAll": "Alle kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "clearButton": "Leeren",
+    "dedupCappedNotice": "Deduplizierungsschutz: {requested} eindeutige Adressen angefordert, aber dieses Subnetz enthält nur {poolSize} Adressen. Alle {generated} eindeutigen Adressen wurden erzeugt.",
+    "copyOneHint": "Klicken, um diese IP-Adresse zu kopieren",
+    "copyItemLabel": "IP-Adresse {number} kopieren",
+    "copyOne": "Kopieren",
+    "empty": "Klicke auf „IP-Adressen generieren“, um einen neuen Batch zu erstellen.",
+    "statVersion": "Protokoll",
+    "statScope": "Aktiver Bereich",
+    "statPoolSize": "Adresspool",
+    "publicBadge": "Öffentliches Unicast",
+    "csvIndex": "#",
+    "csvAddress": "IP-Adresse",
+    "csvVersion": "Version",
+    "csvRange": "Bereich / CIDR"
+  }
+}

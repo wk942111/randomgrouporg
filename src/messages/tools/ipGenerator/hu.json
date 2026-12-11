@@ -1,0 +1,287 @@
+{
+  "name": "Véletlen IP-generátor",
+  "summary": "Generálj véletlen IPv4 és IPv6 címeket RFC 5737 tesztblokkokból, RFC 1918 privát hálózatokból, nyilvános unicast térből vagy egyéni CIDR alhálózatból.",
+  "seoKeywords": {
+    "primary": "véletlen IP-generátor",
+    "secondary": [
+      "IPv4 és IPv6 címek",
+      "egyéni CIDR",
+      "RFC 1918 privát IP",
+      "RFC 5737 teszt IP"
+    ]
+  },
+  "meta": {
+    "title": "Véletlen IP-generátor — IPv4, IPv6 és egyéni CIDR eszköz",
+    "description": "Ingyenes véletlen IP-generátor IPv4 és IPv6 címek, egyéni CIDR alhálózatok és TXT/CSV export készítéséhez. 100% helyben fut Web Crypto révén szerver nélkül."
+  },
+  "title": "Véletlen IP-generátor",
+  "subtitle": "Készíts véletlen IPv4 és IPv6 címeket közvetlenül a böngészőben RFC 5737 teszttartományokból, RFC 1918 privát hálózatokból, nyilvános unicast térből vagy egyéni CIDR blokkokból.",
+  "sectionTitles": {
+    "quickFacts": "Véletlen IP-generátor specifikációk és korlátok",
+    "howTo": "A véletlen IP-generátor használata",
+    "useCases": "Teszt, privát, nyilvános és egyéni CIDR tartományok",
+    "faq": "Véletlen IP-generátor és alhálózat GYIK"
+  },
+  "directAnswer": "A véletlen IP-generátor 32 bites IPv4 és 128 bites IPv6 tesztcímeket állít elő elszigetelt dokumentációs blokkokból, privát hálózatokból, nyilvános unicast tartományból vagy egyéni CIDR alhálózatokból. Adagonként 1–100 címet sorsol Web Crypto elutasításos mintavétellel, 100% helyben a böngészőben, TXT és CSV exporttal.",
+  "features": [
+    "Kettős veremű IPv4 (32 bit) és IPv6 (128 bit) előállítás torzításmentes Web Crypto crypto.getRandomValues() algoritmussal",
+    "Négy IPv4 tartomány: RFC 5737 TEST-NET-1/2/3, RFC 1918 privát blokkok, szűrt nyilvános unicast (14 fenntartott sáv kizárásával) és CIDR ellenőrzés",
+    "Három IPv6 tartomány: RFC 3849 dokumentáció (2001:db8::/32), RFC 4193 ULA (fc00::/7) és globális unicast (2000::/3)",
+    "RFC 5952 tömörített vagy teljes 8 csoportos 32 hexadecimális IPv6 formátum, választható CIDR utótag és kis alhálózati duplikációvédelem",
+    "Egykattintásos soronkénti másolás és teljes TXT/CSV letöltés 100% helyben a böngészőben"
+  ],
+  "quickFacts": [
+    {
+      "label": "Címverziók",
+      "value": "IPv4 (32 bit) és IPv6 (128 bit)"
+    },
+    {
+      "label": "Adag és ismétlődés",
+      "value": "1–100 egyedi vagy ismétlődő IP"
+    },
+    {
+      "label": "Nyilvános IPv4 tér",
+      "value": "3 702 258 688 irányítható hoszt"
+    },
+    {
+      "label": "Véletlen és adatvédelem",
+      "value": "Web Crypto CSPRNG · 100% helyi"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz IPv4 vagy IPv6 protokollt és tartományt",
+      "description": "Jelöld ki az IPv4 vagy IPv6 módot, majd válassz RFC 5737, RFC 1918, nyilvános unicast, RFC 3849, ULA vagy egyéni CIDR tartományt."
+    },
+    {
+      "title": "Állítsd be a darabszámot, formátumot és szűrést",
+      "description": "Adj meg 1–100 címet, kapcsold be a duplikációeltávolítást, válassz tömörített vagy teljes IPv6 alakot, és igény szerint fűzz hozzá CIDR utótagot."
+    },
+    {
+      "title": "Generálj, másolj vagy exportálj TXT/CSV fájlba",
+      "description": "Kattints a generálás gombra, majd másold egyenként a sorokat, vagy töltsd le a teljes adagot TXT vagy CSV formátumban."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "RFC 5737 teszt IP példák dokumentációba és CI tesztekbe",
+      "description": "Használj nem irányítható 192.0.2.0/24, 198.51.100.0/24 vagy 203.0.113.0/24 hosztokat API leírásokban és egységtesztekben valós hálózati ütközés nélkül."
+    },
+    {
+      "title": "RFC 1918 privát IP kiosztás laborokhoz és konténerekhez",
+      "description": "Tölts fel Kubernetes podokat, VPC diagramokat és tűzfalszabályokat 10.0.0.0/8, 172.16.0.0/12 és 192.168.0.0/16 címekkel."
+    },
+    {
+      "title": "Egyéni CIDR határérték-tesztelés és alhálózat-ellenőrzés",
+      "description": "Ellenőrizd az IP-elemzőket, ACL-eket és útválasztási táblákat 10.20.0.0/16 vagy kis /29 blokkokon automatikus kapacitáskorláttal."
+    },
+    {
+      "title": "IPv4 és IPv6 címek GeoIP és WAF teljesítménytesztekhez",
+      "description": "Mérd le a naplófeldolgozókat, GeoIP gyorsítótárakat és forgalomkorlátozókat szűrt nyilvános IPv4 és RFC 5952 IPv6 mintákkal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan választ a véletlen IP-generátor torzításmentes IPv4 és IPv6 címeket?",
+      "answer": "Web Crypto elutasításos mintavétel (crypto.getRandomValues) hajtja meg minden IPv4 és IPv6 cím sorsolását egyenletes eloszlással. A nyilvános IPv4 mód kizár 14 fenntartott CIDR blokkot—például loopback, RFC 1918, CGNAT, link-local és multicast—így 3 702 258 688 irányítható hoszt marad."
+    },
+    {
+      "question": "Milyen IPv4 és IPv6 címek tartományai támogatottak?",
+      "answer": "IPv4 esetén elérhető az RFC 5737 (762 hoszt), az RFC 1918 (10/8, 172.16/12, 192.168/16), a szűrt nyilvános unicast és a /0–/32 egyéni CIDR. IPv6 esetén az RFC 3849 (2001:db8::/32), az ULA (fc00::/7) és a globális unicast (2000::/3) választható."
+    },
+    {
+      "question": "Mi történik ismétlődés nélküli sorsolásnál kis egyéni CIDR blokk esetén?",
+      "answer": "Legfeljebb 1 024 címet tartalmazó egyéni CIDR blokkoknál (például egy 8 címes /29 alhálózatnál) az algoritmus felsorolja a teljes teret, Fisher-Yates keverést végez, a kiadott mennyiséget a kapacitásra korlátozza, és figyelmeztetést jelenít meg."
+    },
+    {
+      "question": "Miért érdemes RFC 5737 teszt IP vagy RFC 3849 címeket használni dokumentációban?",
+      "answer": "Az RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) és az RFC 3849 (2001:db8::/32) tartományokat az IETF véglegesen példákhoz és tesztekhez tartotta fenn. Ellentétben az RFC 1918 vagy nyilvános IP-kkel, soha nem ütköznek éles belső hálózatokkal."
+    },
+    {
+      "question": "Miben különbözik a tömörített és a teljes IPv6 formátum?",
+      "answer": "A tömörített mód az RFC 5952 szabványt követi: elhagyja a 16 bites csoportok vezető nulláit, és csak a leghosszabb, legalább két nullacsoportból álló szakaszt rövidíti :: jelre. A teljes mód mind a nyolc 4 jegyű hexadecimális csoportot megjeleníti."
+    },
+    {
+      "question": "Elküldi a rendszer a generált IP-címeket vagy CIDR adatokat szerverre?",
+      "answer": "Egyetlen hálózati kérés sem indul. Minden bitmaszk-számítás, IPv6 formázás, kriptográfiai sorsolás és TXT/CSV export 100% helyben fut a böngészőben szerverre való feltöltés vagy naplózás nélkül."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Fenntartott IPv4 és IPv6 tartományok és címtér referencia",
+    "tableIntro": "Hasonlítsd össze az IETF dokumentációs blokkokat, privát hálózatokat és globális unicast tereket, mielőtt teszttartományt választasz.",
+    "colRange": "Szabvány / Tartomány",
+    "colCidr": "CIDR blokk",
+    "colAddresses": "Címek száma",
+    "colPurpose": "Rendeltetés",
+    "colRouting": "Irányítási kör",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Kódpéldák, API dokumentáció, tesztek",
+        "routing": "Nyilvánosan nem irányítható"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Útmutatók és többugrásos ábrák",
+        "routing": "Nyilvánosan nem irányítható"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL szabályok és csomagminták",
+        "routing": "Nyilvánosan nem irányítható"
+      },
+      {
+        "range": "RFC 1918 A osztály",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "Vállalati LAN, felhő VPC, klaszterek",
+        "routing": "Csak privát hálózatok"
+      },
+      {
+        "range": "RFC 1918 B osztály",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Részlegi alhálózatok, Docker, VPN",
+        "routing": "Csak privát hálózatok"
+      },
+      {
+        "range": "RFC 1918 C osztály",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Otthoni routerek, SOHO, labor VLAN",
+        "routing": "Csak privát hálózatok"
+      },
+      {
+        "range": "RFC 3849 IPv6 dok.",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6 dokumentáció, RFC, automatikus teszt",
+        "routing": "Nyilvánosan nem irányítható"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Helyi privát IPv6 laborhálózatok",
+        "routing": "Csak helyi telephelyek"
+      },
+      {
+        "range": "IPv6 globális unicast",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Nyilvánosan irányítható IPv6 hosztok",
+        "routing": "Globális unicast tér"
+      }
+    ],
+    "tableNote": "Megjegyzés: Az RFC 5737 és RFC 1918 sablonok használható hosztcímekből sorsolnak (762 és 17 891 322 hoszt), az egyéni CIDR pedig mind a 2^(32-prefix) címet lefedi. A nyilvános IPv4 kizár 14 fenntartott sávot, és minden művelet helyben, Web Crypto használatával történik feltöltés nélkül.",
+    "comparisonTitle": "Dokumentációs, privát és nyilvános IP-tartományok összehasonlítása",
+    "comparisonIntro": "Válassz megfelelő IP-kört, hogy az automatizált tesztek, leírások és szimulációk biztonságosak és ütközésmentesek maradjanak.",
+    "comparisonCards": [
+      {
+        "title": "Dokumentációs és teszttartományok",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Útmutatókhoz, CI tesztekhez és mintákhoz fenntartva; a csomagokat a nyilvános internet eldobja.",
+        "bestFor": "Ajánlott: README, API specifikáció és egységtesztek."
+      },
+      {
+        "title": "Privát LAN és ULA tartományok",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "NAT mögötti vagy helyi hálózatokhoz készült; kiváló zárt laborokhoz, bár példákban átfedhet valós LAN-okkal.",
+        "bestFor": "Ajánlott: VPC tervezés, konténerek és staging."
+      },
+      {
+        "title": "Nyilvános unicast és egyéni CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Külső kliens IP-ket vagy pontos alhálózati maszkokat modellez a multicast, loopback és CGNAT kizárásával.",
+        "bestFor": "Ajánlott: GeoIP mérés, WAF szabályok és CIDR teszt."
+      }
+    ],
+    "relatedLinksIntro": "Szükséged van eszköz- vagy rekordazonosítókra is a hálózati tesztekhez?",
+    "linkMacAddress": "Véletlen MAC-cím generátor",
+    "linkUuid": "Véletlen UUID generátor"
+  },
+  "ui": {
+    "versionLabel": "IP verzió",
+    "versions": {
+      "ipv4": "IPv4 (32 bit)",
+      "ipv6": "IPv6 (128 bit)"
+    },
+    "ipv4ScopeLabel": "IPv4 címtartomány",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 teszt és dokumentáció",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 privát hálózatok",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Érvényes nyilvános unicast",
+        "hint": "Kizárja a privát, loopback, CGNAT, link-local, dok., multicast és fenntartott sávokat"
+      },
+      "customCidr": {
+        "title": "Egyéni CIDR alhálózat",
+        "hint": "Generálás bármely érvényes IPv4 CIDR blokkon belül (pl. 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6 címtartomány",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 dokumentáció",
+        "hint": "2001:db8::/32 fenntartott példa- és teszttér"
+      },
+      "ula": {
+        "title": "Egyedi helyi cím (ULA)",
+        "hint": "fc00::/7 privát helyi IPv6 tér (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Globális unicast",
+        "hint": "2000::/3 irányítható IPv6 tér (2001:db8::/32 nélkül)"
+      }
+    },
+    "customCidrLabel": "Egyéni IPv4 CIDR",
+    "cidrInvalidError": "Adj meg egy érvényes IPv4 CIDR blokkot, pl. 10.20.0.0/16 (oktettek 0–255, prefix /0–/32, vezető nulla nélkül).",
+    "cidrInfo": "Normalizált blokk: {network} · összesen {hosts} cím",
+    "ipv6FormatLabel": "IPv6 formátum",
+    "ipv6Formats": {
+      "compressed": "Tömörített (RFC 5952)",
+      "full": "Teljes 8 csoport (32 hex)"
+    },
+    "countLabel": "Darabszám (1–{max})",
+    "countHint": "Adagonként 1–100 címet generál.",
+    "uniqueLabel": "Duplikációk eltávolítása az adagból",
+    "includeCidrLabel": "CIDR prefix utótag hozzáfűzése",
+    "ipv6PrefixLabel": "IPv6 CIDR utótag",
+    "ipv6PrefixBlock": "Tartomány prefixe",
+    "generateButton": "IP-címek generálása",
+    "clusterHint": "Teljes hálózati tesztkészletet építesz?",
+    "clusterMacLink": "MAC-cím generátor",
+    "clusterUuidLink": "UUID generátor",
+    "resultsTitle": "Generált IP-címek",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "clearButton": "Törlés",
+    "dedupCappedNotice": "Duplikációvédelem: {requested} egyedi címet kértél, de ez az alhálózat csak {poolSize} címet tartalmaz. Mind a(z) {generated} egyedi cím elkészült.",
+    "copyOneHint": "Kattints az IP-cím másolásához",
+    "copyItemLabel": "{number}. IP-cím másolása",
+    "copyOne": "Másolás",
+    "empty": "Kattints az „IP-címek generálása” gombra új adag készítéséhez.",
+    "statVersion": "Protokoll",
+    "statScope": "Aktív tartomány",
+    "statPoolSize": "Címtér mérete",
+    "publicBadge": "Nyilvános unicast",
+    "csvIndex": "#",
+    "csvAddress": "IP-cím",
+    "csvVersion": "Verzió",
+    "csvRange": "Tartomány / CIDR"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "name": "ランダムIP生成ツール",
+  "summary": "RFC 5737テスト帯域、RFC 1918プライベート帯域、パブリックユニキャスト、カスタムCIDRからIPv4・IPv6アドレスをブラウザ内で一括生成します。",
+  "seoKeywords": {
+    "primary": "ランダムIP生成",
+    "secondary": [
+      "IPv4・IPv6アドレス",
+      "カスタムCIDR指定",
+      "RFC 1918プライベートIP",
+      "RFC 5737テストIP"
+    ]
+  },
+  "meta": {
+    "title": "ランダムIP生成 — IPv4・IPv6アドレス＆カスタムCIDR対応ツール",
+    "description": "無料のランダムIP生成ツール。IPv4・IPv6アドレスを一括作成し、カスタムCIDR指定や重複除外、TXT/CSV出力に対応。Web Cryptoによりブラウザ内で完全ローカル処理します。"
+  },
+  "title": "ランダムIP生成ツール",
+  "subtitle": "RFC 5737、RFC 1918、パブリックユニキャスト、カスタムCIDRからIPv4・IPv6アドレスをブラウザ内で生成し、TXT/CSV出力できます。",
+  "sectionTitles": {
+    "quickFacts": "ランダムIP生成の仕様と出力上限",
+    "howTo": "ランダムIP生成の使い方",
+    "useCases": "テスト帯域・プライベート帯域・カスタムCIDRの活用例",
+    "faq": "ランダムIP生成とサブネットに関するよくある質問"
+  },
+  "directAnswer": "ランダムIP生成ツールは、32ビットIPv4と128ビットIPv6の合成アドレスをドキュメント用テスト帯域、プライベート帯域、パブリックユニキャスト、カスタムCIDRから生成します。Web Cryptoの棄却サンプリングによりブラウザ内ローカルで1〜100件を無偏抽出し、サーバー送信ゼロでTXT・CSV出力が可能です。",
+  "features": [
+    "Web Cryptoのcrypto.getRandomValues()と棄却サンプリングによる偏りのないIPv4（32ビット）・IPv6（128ビット）生成",
+    "4種のIPv4帯域：RFC 5737 TEST-NET-1/2/3、RFC 1918プライベート帯域、14予約帯域を除外したパブリックユニキャスト、カスタムCIDR検証",
+    "3種のIPv6帯域：RFC 3849ドキュメント帯域（2001:db8::/32）、RFC 4193 ULA（fc00::/7）、グローバルユニキャスト（2000::/3）",
+    "RFC 5952準拠の省略IPv6表記とフル8グループ32桁表記を切替可能、CIDRプレフィックス付与と小規模サブネット重複上限保護に対応",
+    "1クリック個別コピーに加えTXT・CSV一括ダウンロードをブラウザ内100%ローカルで完結"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応バージョン",
+      "value": "IPv4（32ビット）＆ IPv6（128ビット）"
+    },
+    {
+      "label": "バッチ件数と重複除外",
+      "value": "1〜100件（一意抽出または重複許可）"
+    },
+    {
+      "label": "パブリックIPv4母数",
+      "value": "3,702,258,688個の経路可能ホスト"
+    },
+    {
+      "label": "乱数アルゴリズムと保護",
+      "value": "Web Crypto CSPRNG・完全ローカル処理"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "IPv4/IPv6と範囲を選択",
+      "description": "IPv4かIPv6を選び、RFC 5737、RFC 1918、パブリック、RFC 3849、ULA、カスタムCIDRから指定します。"
+    },
+    {
+      "title": "件数・形式・重複除外を設定",
+      "description": "1〜100件と重複除外を設定し、IPv6省略/フル表記やCIDR接尾辞を切り替えます。"
+    },
+    {
+      "title": "生成・コピー・TXT/CSV出力",
+      "description": "生成後に行クリックで個別コピーするか、一括コピー・TXT/CSV出力を行います。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "文書・CI向けのRFC 5737テストIP例",
+      "description": "非経路の192.0.2.0/24、198.51.100.0/24、203.0.113.0/24をAPI文書や単体テストに利用し衝突を防ぎます。"
+    },
+    {
+      "title": "検証網向けのRFC 1918プライベートIP",
+      "description": "10/8、172.16/12、192.168/16のホストをKubernetes、VPC図、ファイアウォール検証に活用できます。"
+    },
+    {
+      "title": "カスタムCIDR指定の境界テスト",
+      "description": "10.20.0.0/16や/29でIPパーサーやACLを検証。小規模帯域は自動シャッフルと上限保護が動作します。"
+    },
+    {
+      "title": "GeoIP・WAF検証用IPv4・IPv6アドレス",
+      "description": "予約除外パブリックIPv4やRFC 5952準拠IPv6でログ基盤やレート制限をベンチマークします。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダムIP生成は偏りなくIPv4・IPv6アドレスを抽出しますか？",
+      "answer": "Web Crypto棄却サンプリング（crypto.getRandomValues）が剰余バイアスを排除します。パブリックIPv4は14予約帯域を除外し、3,702,258,688ホストから均一抽出します。"
+    },
+    {
+      "question": "対応しているIPv4・IPv6アドレス範囲は？",
+      "answer": "IPv4はRFC 5737（762ホスト）、RFC 1918、予約除外パブリック、/0〜/32カスタムCIDRに対応。IPv6はRFC 3849、ULA、2000::/3を選べます。"
+    },
+    {
+      "question": "小規模カスタムCIDR指定で重複除外をオンにすると？",
+      "answer": "1,024アドレス以下のCIDR（例：/29の8件）では全件列挙しFisher-Yatesシャッフルを実行、上限で切り上げ通知します。"
+    },
+    {
+      "question": "文書にRFC 5737テストIPやRFC 3849を使う理由は？",
+      "answer": "RFC 5737とRFC 3849はIETFが解説・テスト専用に永久予約した帯域であり、社内LANや公開サーバーと重複しません。"
+    },
+    {
+      "question": "IPv6の省略表記とフル表記の違いは？",
+      "answer": "省略表記はRFC 5952に準拠し先頭ゼロ除去と最長連続ゼロ区間の::短縮を実施。フル表記は4桁16進8グループを展開します。"
+    },
+    {
+      "question": "生成IPやカスタムCIDRはサーバー送信されますか？",
+      "answer": "通信は一切発生しません。ビットマスク計算、乱数抽出、TXT/CSV出力はすべてブラウザ内100%ローカル完結でアップロードゼロです。"
+    }
+  ],
+  "guide": {
+    "tableTitle": "IPv4・IPv6予約帯域とアドレス空間リファレンス",
+    "tableIntro": "IETF文書帯域・プライベート帯域・グローバルユニキャストの容量と経路範囲を比較します。",
+    "colRange": "規格 / 帯域",
+    "colCidr": "CIDR",
+    "colAddresses": "容量",
+    "colPurpose": "主な用途",
+    "colRouting": "経路範囲",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "コード例、API文書、単体テスト",
+        "routing": "非経路"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "解説・多段ルーティング図",
+        "routing": "非経路"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL例・パケット模擬",
+        "routing": "非経路"
+      },
+      {
+        "range": "RFC 1918 クラスA",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "企業LAN、VPC、クラスタ",
+        "routing": "プライベート専用"
+      },
+      {
+        "range": "RFC 1918 クラスB",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "サブネット、Docker、VPN",
+        "routing": "プライベート専用"
+      },
+      {
+        "range": "RFC 1918 クラスC",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "家庭用ルーター、SOHO、VLAN",
+        "routing": "プライベート専用"
+      },
+      {
+        "range": "RFC 3849 IPv6",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6文書・自動テスト",
+        "routing": "非経路"
+      },
+      {
+        "range": "RFC 4193 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "サイト内IPv6検証網",
+        "routing": "ローカル専用"
+      },
+      {
+        "range": "IPv6グローバル単播",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "公開経路可能IPv6ホスト",
+        "routing": "グローバル単播"
+      }
+    ],
+    "tableNote": "注記：RFC 5737（762件）とRFC 1918（17,891,322件）は利用可能ホストを抽出し、カスタムCIDRは2^(32-prefix)全件が対象。パブリックIPv4は14予約帯域を除外し、Web Cryptoでローカル処理します。",
+    "comparisonTitle": "文書・プライベート・パブリック帯域の選び方",
+    "comparisonIntro": "目的に合う帯域を選び、テストや資料での競合を防ぎます。",
+    "comparisonCards": [
+      {
+        "title": "文書・テスト帯域",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "チュートリアルやCI専用に予約され、インターネット上では破棄されます。",
+        "bestFor": "推奨：README、API仕様、単体テスト。"
+      },
+      {
+        "title": "プライベート・ULA帯域",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "NAT配下の検証網に適しますが、公開資料では実LANと重なる場合があります。",
+        "bestFor": "推奨：VPC設計、コンテナ、ステージング。"
+      },
+      {
+        "title": "パブリック・カスタムCIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "マルチキャストやCGNATを避け外部IPや厳密なサブネット境界を再現します。",
+        "bestFor": "推奨：GeoIP計測、WAF、CIDR検証。"
+      }
+    ],
+    "relatedLinksIntro": "ネットワーク検証用の機器IDやUUIDも必要ですか？",
+    "linkMacAddress": "ランダムMACアドレス生成ツール",
+    "linkUuid": "ランダムUUID生成ツール"
+  },
+  "ui": {
+    "versionLabel": "IPバージョン",
+    "versions": {
+      "ipv4": "IPv4（32ビット）",
+      "ipv6": "IPv6（128ビット）"
+    },
+    "ipv4ScopeLabel": "IPv4アドレス範囲",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 テスト・文書帯域",
+        "hint": "192.0.2.0/24、198.51.100.0/24、203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 プライベート網",
+        "hint": "10.0.0.0/8、172.16.0.0/12、192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "有効なパブリックユニキャスト",
+        "hint": "プライベート・ループバック・CGNAT・リンクローカル・文書・マルチキャストを除外"
+      },
+      "customCidr": {
+        "title": "カスタムCIDRサブネット",
+        "hint": "任意の有効なIPv4 CIDRブロック内で生成（例：10.20.0.0/16）"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6アドレス範囲",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 ドキュメント帯域",
+        "hint": "2001:db8::/32 予約済みサンプル・テスト空間"
+      },
+      "ula": {
+        "title": "ユニークローカルアドレス（ULA）",
+        "hint": "fc00::/7 プライベートローカルIPv6空間（RFC 4193）"
+      },
+      "globalUnicast": {
+        "title": "グローバルユニキャスト",
+        "hint": "2000::/3 経路可能IPv6空間（2001:db8::/32を除外）"
+      }
+    },
+    "customCidrLabel": "カスタムIPv4 CIDR",
+    "cidrInvalidError": "10.20.0.0/16 のような有効なIPv4 CIDRを入力してください（各オクテット0〜255、プレフィックス/0〜/32、先頭ゼロ不可）。",
+    "cidrInfo": "正規化ブロック：{network} · 総アドレス数 {hosts}",
+    "ipv6FormatLabel": "IPv6表記形式",
+    "ipv6Formats": {
+      "compressed": "省略表記（RFC 5952）",
+      "full": "フル8グループ（32桁16進）"
+    },
+    "countLabel": "生成件数（1〜{max}）",
+    "countHint": "1バッチあたり1〜100件のアドレスを生成します。",
+    "uniqueLabel": "バッチ内の重複を除外",
+    "includeCidrLabel": "CIDRプレフィックスを付与",
+    "ipv6PrefixLabel": "IPv6 CIDR接尾辞",
+    "ipv6PrefixBlock": "帯域プレフィックス",
+    "generateButton": "IPアドレスを生成",
+    "clusterHint": "ネットワーク検証データを一式そろえたいですか？",
+    "clusterMacLink": "MACアドレス生成",
+    "clusterUuidLink": "UUID生成",
+    "resultsTitle": "生成されたIPアドレス",
+    "copyAll": "すべてコピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "clearButton": "クリア",
+    "dedupCappedNotice": "重複除外の上限保護：{requested}件の一意アドレスが指定されましたが、このサブネットの総数は{poolSize}件のため、全{generated}件を生成しました。",
+    "copyOneHint": "クリックしてこのIPアドレスをコピー",
+    "copyItemLabel": "{number}番目のIPアドレスをコピー",
+    "copyOne": "コピー",
+    "empty": "「IPアドレスを生成」をクリックして新しいバッチを作成してください。",
+    "statVersion": "プロトコル",
+    "statScope": "適用範囲",
+    "statPoolSize": "アドレスプール",
+    "publicBadge": "パブリック単播",
+    "csvIndex": "#",
+    "csvAddress": "IPアドレス",
+    "csvVersion": "バージョン",
+    "csvRange": "範囲 / CIDR"
+  }
+}

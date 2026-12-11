@@ -1,0 +1,287 @@
+{
+  "name": "Slumpmässig IP-generator",
+  "summary": "Generera slumpmässiga IPv4- och IPv6-adresser inom RFC 5737-testblock, privata RFC 1918-nät, publik unicast och anpassade CIDR-subnät.",
+  "seoKeywords": {
+    "primary": "slumpmässig IP-generator",
+    "secondary": [
+      "IPv4- och IPv6-adresser",
+      "anpassad CIDR",
+      "RFC 1918 privat IP",
+      "RFC 5737 test-IP"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässig IP-generator — IPv4, IPv6 & anpassad CIDR",
+    "description": "Gratis slumpmässig IP-generator för IPv4- och IPv6-adresser, anpassad CIDR och TXT/CSV-export. Körs 100% lokalt via Web Crypto utan serveruppladdning."
+  },
+  "title": "Slumpmässig IP-generator",
+  "subtitle": "Skapa slumpmässiga IPv4- och IPv6-adresser i webbläsaren från RFC 5737-testnät, privata RFC 1918-intervall, publik unicast eller anpassade CIDR-block med TXT- och CSV-export.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer & gränser för slumpmässig IP-generator",
+    "howTo": "Så använder du vår slumpmässig IP-generator",
+    "useCases": "När test-, privat-, publikt och CIDR-intervall passar bäst",
+    "faq": "Vanliga frågor om slumpmässig IP-generator & subnät"
+  },
+  "directAnswer": "En slumpmässig IP-generator skapar syntetiska 32-bitars IPv4- och 128-bitars IPv6-adresser i isolerade testblock, privata nätverk, publikt unicast-utrymme eller anpassade CIDR-subnät. Varje omgång drar 1 till 100 adresser med Web Crypto-förkastningssampling 100% lokalt i webbläsaren utan uppladdning och exporterar TXT eller CSV.",
+  "features": [
+    "Dual-stack IPv4 (32 bitar) och IPv6 (128 bitar) driven av Web Crypto crypto.getRandomValues() utan snedvridning",
+    "Fyra IPv4-intervall: RFC 5737 TEST-NET-1/2/3, privata RFC 1918-block, filtrerad publik unicast (utan 14 reserverade block) och CIDR-validering",
+    "Tre IPv6-intervall: RFC 3849-dokumentation (2001:db8::/32), RFC 4193 ULA (fc00::/7) och global unicast (2000::/3)",
+    "RFC 5952-komprimerad IPv6 eller fullständig 8-gruppers 32-hex-notation med valfritt CIDR-suffix och skydd mot dubbletter",
+    "Ett klick för kopiering av enskild rad samt fullständig TXT- och CSV-export 100% lokalt i webbläsaren"
+  ],
+  "quickFacts": [
+    {
+      "label": "Adressversioner",
+      "value": "IPv4 (32 bitar) & IPv6 (128 bitar)"
+    },
+    {
+      "label": "Batch & deduplicering",
+      "value": "1 till 100 unika eller fria IP:er"
+    },
+    {
+      "label": "Publik IPv4-pool",
+      "value": "3 702 258 688 routbara värdar"
+    },
+    {
+      "label": "Slump & integritet",
+      "value": "Web Crypto CSPRNG · 100% lokalt"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj IPv4 eller IPv6 och adressintervall",
+      "description": "Välj IPv4 eller IPv6 och sedan RFC 5737, privata RFC 1918-nät, publik unicast, RFC 3849, ULA eller ett anpassat CIDR-subnät."
+    },
+    {
+      "title": "Ange antal, format och deduplicering",
+      "description": "Ställ in 1–100 adresser, aktivera dubblettborttagning, växla mellan komprimerad och full IPv6-form samt valfritt CIDR-suffix."
+    },
+    {
+      "title": "Generera, kopiera eller exportera TXT och CSV",
+      "description": "Klicka på Generera IP-adresser, klicka på en rad för att kopiera en adress eller ladda ner hela batchen som TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "RFC 5737 test-IP exempel i dokumentation och CI",
+      "description": "Använd icke-routbara värdar från 192.0.2.0/24, 198.51.100.0/24 eller 203.0.113.0/24 i API-dokumentation och enhetstester utan konflikt med kundnät."
+    },
+    {
+      "title": "RFC 1918 privat IP för labbmiljöer och containrar",
+      "description": "Fyll Kubernetes-poddar, VPC-diagram och brandväggsregler med adresser från 10.0.0.0/8, 172.16.0.0/12 och 192.168.0.0/16."
+    },
+    {
+      "title": "Gränstester med anpassad CIDR och subnätsvalidering",
+      "description": "Testa IP-tolkar, ACL:er och routingtabeller mot prefix som 10.20.0.0/16 eller små /29-block med automatiskt kapacitetsskydd."
+    },
+    {
+      "title": "IPv4- och IPv6-adresser för GeoIP- och WAF-tester",
+      "description": "Mät loggflöden, GeoIP-cachar och hastighetsbegränsare med filtrerade publika IPv4-värdar samt komprimerade och fullständiga IPv6-adresser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur drar en slumpmässig IP-generator opartiska IPv4- och IPv6-adresser?",
+      "answer": "Web Crypto-förkastningssampling (crypto.getRandomValues) styr varje IPv4- och IPv6-dragning utan modulofel. Publikt IPv4-läge avvisar 14 reserverade CIDR-block—inklusive loopback, RFC 1918, CGNAT, link-local och multicast—och behåller 3 702 258 688 routbara värdar."
+    },
+    {
+      "question": "Vilka intervall för IPv4- och IPv6-adresser stöds?",
+      "answer": "IPv4 stöder RFC 5737-testblock (762 värdar), privata RFC 1918-nät (10/8, 172.16/12, 192.168/16), filtrerad publik unicast och anpassad CIDR från /0 till /32. IPv6 stöder RFC 3849 (2001:db8::/32), ULA (fc00::/7) och global unicast (2000::/3)."
+    },
+    {
+      "question": "Vad händer vid deduplicering på en liten anpassad CIDR?",
+      "answer": "För anpassade CIDR-block med högst 1 024 adresser (som ett /29 med 8 adresser) räknar algoritmen upp alla adresser, blandar med Fisher-Yates, begränsar antalet till tillgänglig kapacitet och visar ett meddelande."
+    },
+    {
+      "question": "Varför bör dokumentation använda RFC 5737 test-IP eller RFC 3849?",
+      "answer": "RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) och RFC 3849 (2001:db8::/32) är permanent reserverade av IETF för exempel och tester. Till skillnad från RFC 1918 eller publika IP:er kolliderar de aldrig med interna LAN eller riktiga servrar."
+    },
+    {
+      "question": "Vad skiljer komprimerat och fullständigt IPv6-format åt?",
+      "answer": "Komprimerat läge följer RFC 5952: inledande nollor i varje 16-bitarsgrupp tas bort och endast den längsta följden av minst två nollgrupper blir ::. Fullständigt läge skriver ut alla åtta 4-siffriga hex-grupper."
+    },
+    {
+      "question": "Skickas genererade IP-adresser eller CIDR-inmatningar till en server?",
+      "answer": "Inga nätverksanrop görs. Alla bitmaskberäkningar, IPv6-formatering, kryptografisk slump och TXT- eller CSV-export körs 100% lokalt i webbläsaren utan uppladdning eller loggning."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Referens för reserverade IPv4- och IPv6-intervall & adressutrymme",
+    "tableIntro": "Jämför IETF:s dokumentationsblock, privata intervall och global unicast innan du väljer omfattning för tester eller guider.",
+    "colRange": "Standard / Intervall",
+    "colCidr": "CIDR-block",
+    "colAddresses": "Adresser",
+    "colPurpose": "Avsett syfte",
+    "colRouting": "Routingomfattning",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Kodexempel, API-dokumentation, testdata",
+        "routing": "Ej publikt routbar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Guider och flerhoppsdiagram",
+        "routing": "Ej publikt routbar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL-regler och paketmockar",
+        "routing": "Ej publikt routbar"
+      },
+      {
+        "range": "RFC 1918 Klass A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "Företags-LAN, moln-VPC, kluster",
+        "routing": "Endast privata nät"
+      },
+      {
+        "range": "RFC 1918 Klass B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Avdelningsnät, Docker, VPN",
+        "routing": "Endast privata nät"
+      },
+      {
+        "range": "RFC 1918 Klass C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Hemroutrar, SOHO-LAN, labb-VLAN",
+        "routing": "Endast privata nät"
+      },
+      {
+        "range": "RFC 3849 IPv6-dok",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6-dokumentation, RFC, autotester",
+        "routing": "Ej publikt routbar"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Privata lokala IPv6-labbnät",
+        "routing": "Endast lokala platser"
+      },
+      {
+        "range": "IPv6 Global Unicast",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Publikt routbara IPv6-värdar",
+        "routing": "Globalt unicast-utrymme"
+      }
+    ],
+    "tableNote": "Obs: RFC 5737- och RFC 1918-lägena drar användbara värdadresser (762 och 17 891 322 värdar), medan anpassad CIDR omfattar alla 2^(32-prefix) blockadresser. Publik IPv4 utesluter 14 reserverade block och all beräkning sker lokalt via Web Crypto utan serveruppladdning.",
+    "comparisonTitle": "Välj mellan dokumentations-, privata och publika IP-intervall",
+    "comparisonIntro": "Välj rätt IP-omfattning så att automatiska tester, guider och simuleringar förblir säkra och konfliktfria.",
+    "comparisonCards": [
+      {
+        "title": "Dokumentations- & testintervall",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Reserverade för guider, CI-fixtures och exempeldata; paket kasseras på det publika internet.",
+        "bestFor": "Bäst för: README-filer, API-specar och enhetstester."
+      },
+      {
+        "title": "Privata LAN- & ULA-intervall",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "Byggda för interna nät bakom NAT eller lokala routrar; utmärkta i slutna labb men kan krocka med riktiga LAN.",
+        "bestFor": "Bäst för: VPC-planering, containrar och staging."
+      },
+      {
+        "title": "Publik unicast & anpassad CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Modellerar externa klient-IP:er eller exakta subnätsmasker utan multicast, loopback och CGNAT.",
+        "bestFor": "Bäst för: GeoIP-tester, WAF-regler och CIDR-kontroll."
+      }
+    ],
+    "relatedLinksIntro": "Behöver du även enhets- eller post-ID:n till dina nätverkstester?",
+    "linkMacAddress": "Slumpmässig MAC-adressgenerator",
+    "linkUuid": "Slumpmässig UUID-generator"
+  },
+  "ui": {
+    "versionLabel": "IP-version",
+    "versions": {
+      "ipv4": "IPv4 (32 bitar)",
+      "ipv6": "IPv6 (128 bitar)"
+    },
+    "ipv4ScopeLabel": "IPv4-adressintervall",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 Test & dokumentation",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 Privata nätverk",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Giltig publik unicast",
+        "hint": "Utesluter privat, loopback, CGNAT, link-local, dok, multicast & reserverat"
+      },
+      "customCidr": {
+        "title": "Anpassat CIDR-subnät",
+        "hint": "Generera inom valfritt giltigt IPv4 CIDR-block (t.ex. 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6-adressintervall",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 Dokumentation",
+        "hint": "2001:db8::/32 reserverat exempel- och testutrymme"
+      },
+      "ula": {
+        "title": "Unik lokal adress (ULA)",
+        "hint": "fc00::/7 privat lokalt IPv6-utrymme (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Global unicast",
+        "hint": "2000::/3 routbart IPv6-utrymme (utesluter 2001:db8::/32)"
+      }
+    },
+    "customCidrLabel": "Anpassad IPv4 CIDR",
+    "cidrInvalidError": "Ange ett giltigt IPv4 CIDR-block som 10.20.0.0/16 (oktetter 0–255, prefix /0–/32, inga inledande nollor).",
+    "cidrInfo": "Normaliserat block: {network} · {hosts} totala adresser",
+    "ipv6FormatLabel": "IPv6-format",
+    "ipv6Formats": {
+      "compressed": "Komprimerat (RFC 5952)",
+      "full": "Fullständigt 8 grupper (32 hex)"
+    },
+    "countLabel": "Antal (1–{max})",
+    "countHint": "Generera mellan 1 och 100 adresser per batch.",
+    "uniqueLabel": "Ta bort dubbletter i batchen",
+    "includeCidrLabel": "Lägg till CIDR-prefixsuffix",
+    "ipv6PrefixLabel": "IPv6 CIDR-suffix",
+    "ipv6PrefixBlock": "Intervallprefix",
+    "generateButton": "Generera IP-adresser",
+    "clusterHint": "Bygger du kompletta nätverkstestdata?",
+    "clusterMacLink": "MAC-adressgenerator",
+    "clusterUuidLink": "UUID-generator",
+    "resultsTitle": "Genererade IP-adresser",
+    "copyAll": "Kopiera alla",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "clearButton": "Rensa",
+    "dedupCappedNotice": "Dubblettskydd: {requested} unika adresser begärdes, men subnätet innehåller bara {poolSize} adresser. Alla {generated} unika adresser genererades.",
+    "copyOneHint": "Klicka för att kopiera denna IP-adress",
+    "copyItemLabel": "Kopiera IP-adress {number}",
+    "copyOne": "Kopiera",
+    "empty": "Klicka på ”Generera IP-adresser” för att skapa en ny batch.",
+    "statVersion": "Protokoll",
+    "statScope": "Aktivt intervall",
+    "statPoolSize": "Adresspool",
+    "publicBadge": "Publik unicast",
+    "csvIndex": "#",
+    "csvAddress": "IP-adress",
+    "csvVersion": "Version",
+    "csvRange": "Intervall / CIDR"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "name": "Willekeurige IP-generator",
+  "summary": "Genereer willekeurige IPv4- en IPv6-adressen binnen RFC 5737-testblokken, RFC 1918-privénetwerken, publieke unicast en aangepaste CIDR-subnetten.",
+  "seoKeywords": {
+    "primary": "willekeurige IP-generator",
+    "secondary": [
+      "IPv4- en IPv6-adressen",
+      "aangepaste CIDR",
+      "RFC 1918 privé-IP",
+      "RFC 5737 test-IP"
+    ]
+  },
+  "meta": {
+    "title": "Willekeurige IP-generator — IPv4, IPv6 & aangepaste CIDR",
+    "description": "Gratis willekeurige IP-generator voor IPv4- en IPv6-adressen, aangepaste CIDR-subnetten en TXT/CSV-export. Werkt 100% lokaal via Web Crypto zonder upload."
+  },
+  "title": "Willekeurige IP-generator",
+  "subtitle": "Maak in je browser willekeurige IPv4- en IPv6-adressen uit RFC 5737-testreeksen, RFC 1918-privénetwerken, publieke unicast of aangepaste CIDR-blokken met TXT- en CSV-export.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties & grenzen van de willekeurige IP-generator",
+    "howTo": "Zo gebruik je de willekeurige IP-generator",
+    "useCases": "Wanneer test-, privé-, publieke en CIDR-reeksen gebruiken",
+    "faq": "Veelgestelde vragen over willekeurige IP-generator & subnetten"
+  },
+  "directAnswer": "Een willekeurige IP-generator maakt synthetische 32-bits IPv4- en 128-bits IPv6-adressen voor geïsoleerde testblokken, privénetwerken, publieke unicast of aangepaste CIDR-subnetten. Per batch worden 1 tot 100 adressen zonder vertekening gegenereerd met Web Crypto-afwijzingssampling, 100% lokaal in de browser inclusief TXT- en CSV-export.",
+  "features": [
+    "Dual-stack IPv4 (32-bit) en IPv6 (128-bit) synthese via Web Crypto crypto.getRandomValues() afwijzingssampling",
+    "Vier IPv4-bereiken: RFC 5737 TEST-NET-1/2/3, RFC 1918-privéblokken, gefilterde publieke unicast (zonder 14 gereserveerde reeksen) en CIDR-validatie",
+    "Drie IPv6-bereiken: RFC 3849-documentatie (2001:db8::/32), RFC 4193 ULA (fc00::/7) en globale unicast (2000::/3)",
+    "RFC 5952-gecomprimeerde IPv6 of volledige 8-groeps 32-hex notatie met optionele CIDR-suffix en beveiliging tegen dubbele adressen",
+    "Kopiëren per regel met één klik plus volledige TXT- en CSV-batchdownloads, 100% lokaal in de browser"
+  ],
+  "quickFacts": [
+    {
+      "label": "Adresversies",
+      "value": "IPv4 (32-bit) & IPv6 (128-bit)"
+    },
+    {
+      "label": "Batch & ontdubbeling",
+      "value": "1 tot 100 unieke of herhaalde IP's"
+    },
+    {
+      "label": "Publieke IPv4-pool",
+      "value": "3.702.258.688 routeerbare hosts"
+    },
+    {
+      "label": "Willekeur & privacy",
+      "value": "Web Crypto CSPRNG · 100% lokaal"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies IPv4 of IPv6 en een adresbereik",
+      "description": "Selecteer IPv4 of IPv6 en kies RFC 5737, RFC 1918, publieke unicast, RFC 3849, ULA of een aangepast CIDR-subnet."
+    },
+    {
+      "title": "Stel aantal, formaat en ontdubbeling in",
+      "description": "Kies 1–100 adressen, schakel batch-ontdubbeling in, wissel tussen gecomprimeerde en volledige IPv6-weergave en voeg desgewenst een CIDR-suffix toe."
+    },
+    {
+      "title": "Genereer, kopieer of exporteer TXT en CSV",
+      "description": "Klik op IP-adressen genereren en klik op een regel om één IP te kopiëren of download de hele batch als TXT of CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "RFC 5737 test-IP voorbeelden in documentatie en CI",
+      "description": "Plaats niet-routeerbare hosts uit 192.0.2.0/24, 198.51.100.0/24 of 203.0.113.0/24 in API-documentatie en unittests zonder conflict met echte netwerken."
+    },
+    {
+      "title": "RFC 1918 privé-IP toewijzing voor labs en containers",
+      "description": "Vul Kubernetes-pods, VPC-diagrammen en firewallregels met adressen uit 10.0.0.0/8, 172.16.0.0/12 en 192.168.0.0/16."
+    },
+    {
+      "title": "Aangepaste CIDR grenstests en subnetvalidatie",
+      "description": "Test IP-parsers, ACL's en routeringstabellen op prefixgrenzen zoals 10.20.0.0/16 of compacte /29-blokken met automatische capaciteitsbegrenzing."
+    },
+    {
+      "title": "IPv4- en IPv6-adressen voor GeoIP- en WAF-benchmarks",
+      "description": "Meet logpipelines, GeoIP-caches en rate limiters met gefilterde publieke IPv4-hosts en RFC 5952 gecomprimeerde of uitgebreide IPv6-adressen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe kiest deze willekeurige IP-generator onbevooroordeelde IPv4- en IPv6-adressen?",
+      "answer": "Web Crypto-afwijzingssampling (crypto.getRandomValues) drijft elke IPv4- en IPv6-trekking zonder modulovertekening aan. De publieke IPv4-modus verwerpt 14 gereserveerde CIDR-blokken—zoals loopback, RFC 1918, CGNAT, link-local en multicast—zodat 3.702.258.688 publieke hosts overblijven."
+    },
+    {
+      "question": "Welke reeksen voor IPv4- en IPv6-adressen worden ondersteund?",
+      "answer": "IPv4 ondersteunt RFC 5737-testblokken (762 hosts), RFC 1918-privénetwerken (10/8, 172.16/12, 192.168/16), gefilterde publieke unicast en aangepaste CIDR van /0 tot /32. IPv6 biedt RFC 3849 (2001:db8::/32), ULA (fc00::/7) en globale unicast (2000::/3)."
+    },
+    {
+      "question": "Wat gebeurt er bij ontdubbeling op een kleine aangepaste CIDR?",
+      "answer": "Bij aangepaste CIDR-blokken met maximaal 1.024 adressen (zoals een /29 met 8 adressen) somt het algoritme alle adressen op, schudt ze met Fisher-Yates, beperkt de uitvoer tot de beschikbare capaciteit en toont een melding."
+    },
+    {
+      "question": "Waarom is een RFC 5737 test-IP of RFC 3849 beter voor documentatie?",
+      "answer": "RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) en RFC 3849 (2001:db8::/32) zijn door de IETF blijvend gereserveerd voor voorbeelden en tests. Anders dan RFC 1918 of publieke IP's botsen ze nooit met interne LAN's of echte servers."
+    },
+    {
+      "question": "Wat is het verschil tussen gecomprimeerde en volledige IPv6-notatie?",
+      "answer": "De gecomprimeerde modus volgt RFC 5952: voorloopnullen per 16-bits groep vervallen en alleen de langste reeks van twee of meer nulgroepen wordt ::. De volledige modus toont alle acht 4-cijferige hexadecimale groepen."
+    },
+    {
+      "question": "Worden gegenereerde IP-adressen of CIDR-invoer naar een server verzonden?",
+      "answer": "Er worden geen netwerkverzoeken verzonden. Alle bitmaskerberekeningen, IPv6-opmaak, cryptografische sampling en TXT- of CSV-exports draaien 100% lokaal in je browser zonder upload of logging."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Overzicht van gereserveerde IPv4- en IPv6-reeksen & adresruimte",
+    "tableIntro": "Vergelijk IETF-documentatieblokken, privéreeksen en globale unicast-toewijzingen voordat je een bereik kiest voor tests of handleidingen.",
+    "colRange": "Standaard / Reeks",
+    "colCidr": "CIDR-blok",
+    "colAddresses": "Adressen",
+    "colPurpose": "Beoogd gebruik",
+    "colRouting": "Routeringsbereik",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Codevoorbeelden, API-docs, testfixtures",
+        "routing": "Niet publiek routeerbaar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Tutorials en multi-hop diagrammen",
+        "routing": "Niet publiek routeerbaar"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL-regels en pakketmocks",
+        "routing": "Niet publiek routeerbaar"
+      },
+      {
+        "range": "RFC 1918 Klasse A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "Bedrijfs-LAN's, cloud-VPC's, clusters",
+        "routing": "Alleen privénetwerken"
+      },
+      {
+        "range": "RFC 1918 Klasse B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Afdelingssubnetten, Docker, VPN's",
+        "routing": "Alleen privénetwerken"
+      },
+      {
+        "range": "RFC 1918 Klasse C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Thuisrouters, SOHO-LAN's, lab-VLAN's",
+        "routing": "Alleen privénetwerken"
+      },
+      {
+        "range": "RFC 3849 IPv6-doc",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6-documentatie, RFC's, autotests",
+        "routing": "Niet publiek routeerbaar"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Privé lokale IPv6-labnetwerken",
+        "routing": "Alleen lokale sites"
+      },
+      {
+        "range": "IPv6 globale unicast",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Publiek routeerbare IPv6-hosts",
+        "routing": "Globale unicast-ruimte"
+      }
+    ],
+    "tableNote": "Opmerking: RFC 5737- en RFC 1918-presets trekken bruikbare hostadressen (762 en 17.891.322 hosts), terwijl aangepaste CIDR alle 2^(32-prefix) blokadressen bestrijkt. Publieke IPv4 sluit 14 gereserveerde blokken uit en alle berekeningen lopen lokaal via Web Crypto zonder serverupload.",
+    "comparisonTitle": "Kiezen tussen documentatie-, privé- en publieke IP-reeksen",
+    "comparisonIntro": "Selecteer het juiste IP-bereik zodat geautomatiseerde tests, tutorials en simulaties veilig en conflictvrij blijven.",
+    "comparisonCards": [
+      {
+        "title": "Documentatie- & testreeksen",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Gereserveerd voor handleidingen, CI-fixtures en voorbeelden; pakketten worden op het publieke internet genegeerd.",
+        "bestFor": "Ideaal voor: README's, API-specs en unittests."
+      },
+      {
+        "title": "Privé LAN- & ULA-reeksen",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "Ontworpen voor interne netwerken achter NAT of lokale routers; ideaal voor labs maar kan echte LAN's overlappen.",
+        "bestFor": "Ideaal voor: VPC-planning, containers en staging."
+      },
+      {
+        "title": "Publieke unicast & aangepaste CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Modelleert externe client-IP's of exacte subnetmaskers met uitsluiting van multicast, loopback en CGNAT.",
+        "bestFor": "Ideaal voor: GeoIP-benchmarks, WAF-regels en CIDR-checks."
+      }
+    ],
+    "relatedLinksIntro": "Ook apparaat- of record-ID's nodig voor je netwerktests?",
+    "linkMacAddress": "Willekeurige MAC-adresgenerator",
+    "linkUuid": "Willekeurige UUID-generator"
+  },
+  "ui": {
+    "versionLabel": "IP-versie",
+    "versions": {
+      "ipv4": "IPv4 (32-bit)",
+      "ipv6": "IPv6 (128-bit)"
+    },
+    "ipv4ScopeLabel": "IPv4-adresbereik",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 test & documentatie",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 privénetwerken",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Geldige publieke unicast",
+        "hint": "Sluit privé, loopback, CGNAT, link-local, doc, multicast & gereserveerd uit"
+      },
+      "customCidr": {
+        "title": "Aangepast CIDR-subnet",
+        "hint": "Genereer binnen elk geldig IPv4 CIDR-blok (bijv. 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6-adresbereik",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 documentatie",
+        "hint": "2001:db8::/32 gereserveerde voorbeeld- en testruimte"
+      },
+      "ula": {
+        "title": "Uniek lokaal adres (ULA)",
+        "hint": "fc00::/7 private lokale IPv6-ruimte (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Globale unicast",
+        "hint": "2000::/3 routeerbare IPv6-ruimte (zonder 2001:db8::/32)"
+      }
+    },
+    "customCidrLabel": "Aangepaste IPv4 CIDR",
+    "cidrInvalidError": "Voer een geldig IPv4 CIDR-blok in zoals 10.20.0.0/16 (octetten 0–255, prefix /0–/32, geen voorloopnullen).",
+    "cidrInfo": "Genormaliseerd blok: {network} · {hosts} totale adressen",
+    "ipv6FormatLabel": "IPv6-formaat",
+    "ipv6Formats": {
+      "compressed": "Gecomprimeerd (RFC 5952)",
+      "full": "Volledig 8 groepen (32 hex)"
+    },
+    "countLabel": "Aantal (1–{max})",
+    "countHint": "Genereer tussen 1 en 100 adressen per batch.",
+    "uniqueLabel": "Duplicaten in batch verwijderen",
+    "includeCidrLabel": "CIDR-prefixsuffix toevoegen",
+    "ipv6PrefixLabel": "IPv6 CIDR-suffix",
+    "ipv6PrefixBlock": "Bereikprefix",
+    "generateButton": "IP-adressen genereren",
+    "clusterHint": "Complete netwerktestdata aan het samenstellen?",
+    "clusterMacLink": "MAC-adresgenerator",
+    "clusterUuidLink": "UUID-generator",
+    "resultsTitle": "Gegenereerde IP-adressen",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "clearButton": "Wissen",
+    "dedupCappedNotice": "Ontdubbelingsbeveiliging: {requested} unieke adressen aangevraagd, maar dit subnet bevat slechts {poolSize} adressen. Alle {generated} unieke adressen zijn gegenereerd.",
+    "copyOneHint": "Klik om dit IP-adres te kopiëren",
+    "copyItemLabel": "Kopieer IP-adres {number}",
+    "copyOne": "Kopieer",
+    "empty": "Klik op “IP-adressen genereren” voor een nieuwe batch.",
+    "statVersion": "Protocol",
+    "statScope": "Actief bereik",
+    "statPoolSize": "Adrespool",
+    "publicBadge": "Publieke unicast",
+    "csvIndex": "#",
+    "csvAddress": "IP-adres",
+    "csvVersion": "Versie",
+    "csvRange": "Bereik / CIDR"
+  }
+}

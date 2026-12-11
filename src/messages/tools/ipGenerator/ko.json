@@ -1,0 +1,287 @@
+{
+  "name": "랜덤 IP 생성기",
+  "summary": "RFC 5737 테스트 대역, RFC 1918 사설 대역, 공인 유니캐스트, 사용자 지정 CIDR에서 IPv4 및 IPv6 주소를 브라우저 로컬로 즉시 생성합니다.",
+  "seoKeywords": {
+    "primary": "랜덤 IP 생성기",
+    "secondary": [
+      "IPv4·IPv6 주소",
+      "사용자 지정 CIDR",
+      "RFC 1918 사설 IP",
+      "RFC 5737 테스트 IP"
+    ]
+  },
+  "meta": {
+    "title": "랜덤 IP 생성기 — IPv4·IPv6 주소 및 사용자 지정 CIDR 도구",
+    "description": "무료 랜덤 IP 생성기로 IPv4·IPv6 주소와 사용자 지정 CIDR 대역을 한 번에 추출하고 TXT/CSV로 내보내세요. Web Crypto 기반으로 브라우저에서 100% 로컬 동작하며 서버 전송이 없습니다."
+  },
+  "title": "랜덤 IP 생성기",
+  "subtitle": "RFC 5737 문서 테스트 대역, RFC 1918 사설 네트워크, 공인 유니캐스트 및 사용자 지정 CIDR 범위의 IPv4·IPv6 주소를 브라우저에서 바로 생성하고 TXT·CSV로 내보냅니다.",
+  "sectionTitles": {
+    "quickFacts": "랜덤 IP 생성기 사양 및 범위 요약",
+    "howTo": "랜덤 IP 생성기 사용 방법",
+    "useCases": "테스트·사설·공인·사용자 지정 CIDR 활용 사례",
+    "faq": "랜덤 IP 생성기 및 서브넷 자주 묻는 질문"
+  },
+  "directAnswer": "랜덤 IP 생성기는 32비트 IPv4와 128비트 IPv6 가상 주소를 RFC 5737 테스트 대역, RFC 1918 사설 네트워크, 필터링된 공인 유니캐스트 및 사용자 지정 CIDR 서브넷에서 생성합니다. Web Crypto 기각 샘플링으로 1~100개 배치를 서버 업로드 없이 브라우저 로컬에서 추출하며 TXT·CSV 내보내기를 지원합니다.",
+  "features": [
+    "Web Crypto crypto.getRandomValues() 기각 샘플링 기반의 편향 없는 32비트 IPv4 및 128비트 IPv6 생성",
+    "4가지 IPv4 대역: RFC 5737 TEST-NET-1/2/3, RFC 1918 사설 대역, 14개 예약 대역을 제외한 공인 유니캐스트, 사용자 지정 CIDR 검증",
+    "3가지 IPv6 대역: RFC 3849 문서 대역(2001:db8::/32), RFC 4193 ULA(fc00::/7), 전역 유니캐스트(2000::/3)",
+    "RFC 5952 축약 IPv6 또는 전체 8그룹 32자리 16진수 출력, CIDR 접미사 추가 및 소규모 서브넷 중복 상한 보호",
+    "개별 행 원클릭 복사 및 전체 TXT·CSV 일괄 다운로드, 브라우저 내부 100% 로컬 실행"
+  ],
+  "quickFacts": [
+    {
+      "label": "지원 프로토콜 버전",
+      "value": "IPv4(32비트) 및 IPv6(128비트)"
+    },
+    {
+      "label": "배치 수량 및 중복 제거",
+      "value": "회당 1~100개, 중복 제거 지원"
+    },
+    {
+      "label": "공인 IPv4 풀 크기",
+      "value": "3,702,258,688개 라우팅 호스트"
+    },
+    {
+      "label": "난수 알고리즘 및 개인정보",
+      "value": "Web Crypto CSPRNG · 100% 로컬"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "IPv4 또는 IPv6와 주소 대역 선택",
+      "description": "IPv4 또는 IPv6를 고른 뒤 RFC 5737 테스트 대역, RFC 1918 사설 대역, 공인 유니캐스트, RFC 3849, ULA 또는 사용자 지정 CIDR을 선택합니다."
+    },
+    {
+      "title": "수량, 형식 및 중복 제거 옵션 설정",
+      "description": "1~100개 수량을 지정하고 배치 내 중복 제거, IPv6 축약/전체 8그룹 표기 및 CIDR 접미사 포함 여부를 조정합니다."
+    },
+    {
+      "title": "생성, 개별 복사 또는 TXT/CSV 내보내기",
+      "description": "생성 버튼을 누른 뒤 각 행을 클릭해 단일 IP를 복사하거나 상단 툴바로 전체 목록을 TXT 또는 CSV 파일로 내려받습니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "기술 문서와 CI에 안전한 RFC 5737 테스트 IP 예제",
+      "description": "공인 라우팅이 차단된 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 주소를 API 명세서와 단위 테스트에 사용해 실제 고객망 충돌을 방지합니다."
+    },
+    {
+      "title": "실험실 및 컨테이너 환경의 RFC 1918 사설 IP 구성",
+      "description": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 호스트 주소를 빠르게 채워 Kubernetes 파드, VPC 구성도, 방화벽 정책을 검증합니다."
+    },
+    {
+      "title": "사용자 지정 CIDR 경계 테스트 및 서브넷 검증",
+      "description": "10.20.0.0/16이나 소규모 /29 블록을 대상으로 IP 파서, ACL 규칙, 라우팅 테이블 경계를 점검하며 소규모 대역은 자동으로 전체 셔플됩니다."
+    },
+    {
+      "title": "GeoIP 및 WAF 벤치마크용 IPv4·IPv6 주소 데이터셋",
+      "description": "예약 대역을 걸러낸 공인 IPv4와 RFC 5952 축약·전체 IPv6 샘플로 로그 파이프라인, 지리 위치 캐시, 속도 제한 정책을 테스트합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "랜덤 IP 생성기는 어떻게 편향 없이 IPv4·IPv6 주소를 추출하나요?",
+      "answer": "Web Crypto 기각 샘플링(crypto.getRandomValues)이 모든 IPv4·IPv6 주소 추출을 처리해 모듈로 편향을 제거합니다. 공인 IPv4 모드는 루프백, RFC 1918, CGNAT, 링크 로컬, 멀티캐스트 등 14개 예약 CIDR을 제외하고 3,702,258,688개 호스트에서 균등 추출합니다."
+    },
+    {
+      "question": "어떤 IPv4·IPv6 주소 대역을 지원하나요?",
+      "answer": "IPv4는 RFC 5737 테스트 대역(762개 호스트), RFC 1918 사설 대역(10/8, 172.16/12, 192.168/16), 필터링된 공인 유니캐스트 및 /0~/32 사용자 지정 CIDR을 지원합니다. IPv6는 RFC 3849(2001:db8::/32), ULA(fc00::/7), 전역 유니캐스트(2000::/3)를 제공합니다."
+    },
+    {
+      "question": "작은 사용자 지정 CIDR에서 중복 제거를 켜면 어떻게 동작하나요?",
+      "answer": "총 주소가 1,024개 이하인 사용자 지정 CIDR(예: 8개 주소의 /29 서브넷)에서 중복 제거를 켜면 모든 주소를 열거한 뒤 Fisher-Yates 셔플을 적용하고, 가용 수량만큼만 생성하며 안내 문구를 표시합니다."
+    },
+    {
+      "question": "기술 문서에는 왜 RFC 5737 테스트 IP나 RFC 3849를 권장하나요?",
+      "answer": "RFC 5737(192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24)과 RFC 3849(2001:db8::/32)는 IETF가 문서·예제 전용으로 영구 예약한 공간입니다. RFC 1918이나 실제 공인 IP와 달리 내부 LAN이나 운영 서버와 충돌하지 않습니다."
+    },
+    {
+      "question": "IPv6 축약 형식과 전체 형식은 어떻게 다른가요?",
+      "answer": "축약 형식은 RFC 5952 규칙을 따라 각 16비트 그룹의 선행 0을 제거하고 2개 이상 연속된 가장 긴 0 구간만 ::으로 줄입니다. 전체 형식은 4자리 소문자 16진수 8개 그룹을 모두 표시합니다."
+    },
+    {
+      "question": "생성된 IP 주소나 사용자 지정 CIDR 입력값이 서버로 전송되나요?",
+      "answer": "네트워크 요청은 전혀 발생하지 않습니다. 비트마스크 계산, IPv6 포맷팅, 암호화 난수 추출, TXT·CSV 내보내기 모두 브라우저 내부에서 100% 로컬 처리되며 서버 업로드나 로그 기록이 없습니다."
+    }
+  ],
+  "guide": {
+    "tableTitle": "IPv4 및 IPv6 주요 예약 대역과 주소 공간 참조표",
+    "tableIntro": "테스트 코드나 기술 문서에 사용할 주소 범위를 고르기 전에 IETF 문서 대역, 사설 대역, 전역 유니캐스트의 규모와 라우팅 범위를 비교해 보세요.",
+    "colRange": "표준 / 대역",
+    "colCidr": "CIDR 블록",
+    "colAddresses": "주소 수",
+    "colPurpose": "권장 용도",
+    "colRouting": "라우팅 범위",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "코드 예제, API 문서, 테스트 픽스처",
+        "routing": "공인 라우팅 불가"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "튜토리얼 및 다중 홉 네트워크 도식",
+        "routing": "공인 라우팅 불가"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL 규칙 및 패킷 캡처 모의 데이터",
+        "routing": "공인 라우팅 불가"
+      },
+      {
+        "range": "RFC 1918 클래스 A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "기업 내부망, 클라우드 VPC, 클러스터",
+        "routing": "사설 네트워크 전용"
+      },
+      {
+        "range": "RFC 1918 클래스 B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "부서 서브넷, Docker 브리지, VPN",
+        "routing": "사설 네트워크 전용"
+      },
+      {
+        "range": "RFC 1918 클래스 C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "가정용 공유기, 소규모 LAN, 실습 VLAN",
+        "routing": "사설 네트워크 전용"
+      },
+      {
+        "range": "RFC 3849 IPv6 문서 대역",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6 문서, RFC 예제, 자동화 테스트",
+        "routing": "공인 라우팅 불가"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "사이트 내부 사설 IPv6 메시 실습",
+        "routing": "로컬 사이트 전용"
+      },
+      {
+        "range": "IPv6 전역 유니캐스트",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "공인 라우팅 가능 IPv6 호스트",
+        "routing": "전역 유니캐스트 공간"
+      }
+    ],
+    "tableNote": "참고: RFC 5737과 RFC 1918 프리셋은 네트워크·브로드캐스트 주소를 제외한 가용 호스트(각각 762개, 17,891,322개)에서 샘플링하며, 사용자 지정 CIDR은 2^(32-prefix) 전체 주소를 포함합니다. 공인 IPv4는 0/8, 10/8, 100.64/10, 127/8, 169.254/16, 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16, 198.18/15, 198.51.100/24, 203.0.113/24, 224/4, 240/4를 제외하며 모든 연산은 Web Crypto로 브라우저 로컬에서 실행됩니다.",
+    "comparisonTitle": "문서 테스트 대역, 사설 대역, 공인 주소 선택 가이드",
+    "comparisonIntro": "목적에 맞는 주소 범위를 선택해 자동화 테스트와 가이드 문서가 실제 네트워크와 충돌하지 않도록 관리하세요.",
+    "comparisonCards": [
+      {
+        "title": "문서 및 테스트 전용 대역",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "튜토리얼, CI 픽스처, 샘플 페이로드 전용으로 예약되어 공용 인터넷에서 패킷이 폐기됩니다.",
+        "bestFor": "적합: README, API 문서, 기술 블로그, 단위 테스트."
+      },
+      {
+        "title": "사설 LAN 및 ULA 대역",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "NAT나 내부 라우터 환경을 위해 설계되어 폐쇄형 실습에 적합하지만 공개 예제는 실제 LAN과 겹칠 수 있습니다.",
+        "bestFor": "적합: VPC 설계, 컨테이너, 스테이징 실습."
+      },
+      {
+        "title": "공인 유니캐스트 및 사용자 지정 CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "멀티캐스트, 루프백, CGNAT를 피해 외부 클라이언트 IP나 정확한 서브넷 마스크 경계를 시뮬레이션합니다.",
+        "bestFor": "적합: GeoIP 벤치마크, WAF 규칙, CIDR 검증."
+      }
+    ],
+    "relatedLinksIntro": "네트워크 테스트에 함께 쓸 장치 식별자나 고유 ID도 필요하신가요?",
+    "linkMacAddress": "랜덤 MAC 주소 생성기",
+    "linkUuid": "랜덤 UUID 생성기"
+  },
+  "ui": {
+    "versionLabel": "IP 버전",
+    "versions": {
+      "ipv4": "IPv4(32비트)",
+      "ipv6": "IPv6(128비트)"
+    },
+    "ipv4ScopeLabel": "IPv4 주소 범위",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 테스트·문서 대역",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 사설 네트워크",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "유효한 공인 유니캐스트",
+        "hint": "사설, 루프백, CGNAT, 링크 로컬, 문서, 멀티캐스트 및 예약 대역 제외"
+      },
+      "customCidr": {
+        "title": "사용자 지정 CIDR 서브넷",
+        "hint": "유효한 IPv4 CIDR 블록 내에서 생성(예: 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6 주소 범위",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 문서 대역",
+        "hint": "2001:db8::/32 예제 및 테스트 전용 예약 공간"
+      },
+      "ula": {
+        "title": "고유 로컬 주소(ULA)",
+        "hint": "fc00::/7 사설 로컬 IPv6 공간(RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "전역 유니캐스트",
+        "hint": "2000::/3 인터넷 라우팅 IPv6 공간(2001:db8::/32 제외)"
+      }
+    },
+    "customCidrLabel": "사용자 지정 IPv4 CIDR",
+    "cidrInvalidError": "10.20.0.0/16 형식의 유효한 IPv4 CIDR을 입력하세요(옥텟 0~255, 프리픽스 /0~/32, 선행 0 불가).",
+    "cidrInfo": "정규화 블록: {network} · 총 {hosts}개 주소",
+    "ipv6FormatLabel": "IPv6 표기 형식",
+    "ipv6Formats": {
+      "compressed": "축약 형식(RFC 5952)",
+      "full": "전체 8그룹(32자리 16진수)"
+    },
+    "countLabel": "생성 수량(1~{max})",
+    "countHint": "한 번에 1개에서 100개까지 주소를 생성합니다.",
+    "uniqueLabel": "배치 내 중복 제거",
+    "includeCidrLabel": "CIDR 프리픽스 접미사 포함",
+    "ipv6PrefixLabel": "IPv6 CIDR 접미사",
+    "ipv6PrefixBlock": "대역 프리픽스",
+    "generateButton": "IP 주소 생성",
+    "clusterHint": "전체 네트워크 테스트 데이터를 구성 중이신가요?",
+    "clusterMacLink": "MAC 주소 생성기",
+    "clusterUuidLink": "UUID 생성기",
+    "resultsTitle": "생성된 IP 주소",
+    "copyAll": "전체 복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "clearButton": "지우기",
+    "dedupCappedNotice": "중복 제거 상한 보호: 고유 주소 {requested}개를 요청했으나 이 서브넷에는 총 {poolSize}개만 존재해 {generated}개를 모두 생성했습니다.",
+    "copyOneHint": "클릭하여 이 IP 주소 복사",
+    "copyItemLabel": "{number}번 IP 주소 복사",
+    "copyOne": "복사",
+    "empty": "“IP 주소 생성”을 클릭해 새 배치를 만드세요.",
+    "statVersion": "프로토콜",
+    "statScope": "활성 범위",
+    "statPoolSize": "주소 풀",
+    "publicBadge": "공인 유니캐스트",
+    "csvIndex": "#",
+    "csvAddress": "IP 주소",
+    "csvVersion": "버전",
+    "csvRange": "범위 / CIDR"
+  }
+}

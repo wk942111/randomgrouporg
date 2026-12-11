@@ -1,0 +1,287 @@
+{
+  "name": "隨機 IP 產生器",
+  "summary": "在瀏覽器本機產生隨機 IPv4 與 IPv6 位址，支援 RFC 5737 測試段、RFC 1918 私有網段、公網單播與自訂 CIDR 子網。",
+  "seoKeywords": {
+    "primary": "隨機 IP 產生器",
+    "secondary": [
+      "IPv4 與 IPv6 位址",
+      "自訂 CIDR 網段",
+      "RFC 1918 私有 IP",
+      "RFC 5737 測試 IP"
+    ]
+  },
+  "meta": {
+    "title": "隨機 IP 產生器 — IPv4/IPv6 與自訂 CIDR 網段工具",
+    "description": "免費線上隨機 IP 產生器，快速批次產生 IPv4 與 IPv6 位址，支援自訂 CIDR 網段、去重與 TXT/CSV 匯出。全程透過 Web Crypto 本機運算，零伺服器上傳。"
+  },
+  "title": "隨機 IP 產生器",
+  "subtitle": "在瀏覽器本機產生隨機 IPv4 與 IPv6 位址，涵蓋 RFC 5737 測試段、RFC 1918 私網段、公網單播與自訂 CIDR，支援 TXT/CSV 匯出。",
+  "sectionTitles": {
+    "quickFacts": "隨機 IP 產生器規格與參數邊界",
+    "howTo": "如何使用隨機 IP 產生器",
+    "useCases": "測試段、私有段、公網與自訂 CIDR 典型場景",
+    "faq": "隨機 IP 產生器與子網劃分常見問題"
+  },
+  "directAnswer": "隨機 IP 產生器可在瀏覽器中合成 32 位元 IPv4 與 128 位元 IPv6 測試位址，涵蓋 RFC 5737 隔離文件段、RFC 1918 私有內網段、過濾後的公網單播空間及任意自訂 CIDR 子網。每次批次抽取 1 至 100 筆位址，以 Web Crypto 拒絕採樣演算法本機執行，零上傳且支援 TXT 與 CSV 匯出。",
+  "features": [
+    "採用 Web Crypto crypto.getRandomValues() 拒絕採樣演算法，無偏產生 32 位元 IPv4 與 128 位元 IPv6 位址",
+    "四種 IPv4 範圍：RFC 5737 測試文件段、RFC 1918 私有內網段、排除 14 個保留段的公網單播與自訂 CIDR 驗證",
+    "三種 IPv6 範圍：RFC 3849 文件段（2001:db8::/32）、RFC 4193 唯一本機位址 ULA（fc00::/7）與全域單播（2000::/3）",
+    "支援 RFC 5952 壓縮格式或完整 8 組 32 位元十六進位 IPv6 輸出，可選附加 CIDR 前綴後綴與小網段去重保護",
+    "單擊任一列複製單個 IP，並支援全量 TXT 與 CSV 批次下載，100% 瀏覽器本機離線運算"
+  ],
+  "quickFacts": [
+    {
+      "label": "支援協定版本",
+      "value": "IPv4（32 位元）與 IPv6（128 位元）"
+    },
+    {
+      "label": "單批數量與去重",
+      "value": "每次 1 至 100 筆，支援批次去重"
+    },
+    {
+      "label": "合法公網 IPv4 池",
+      "value": "3,702,258,688 個可路由主機"
+    },
+    {
+      "label": "隨機演算法與隱私",
+      "value": "Web Crypto 加密隨機 · 100% 本機"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇 IPv4/IPv6 與目標網段",
+      "description": "切換 IPv4 或 IPv6，選定 RFC 5737、RFC 1918、公網單播、RFC 3849、ULA 或自訂 CIDR。"
+    },
+    {
+      "title": "設定數量、格式與去重",
+      "description": "設定 1–100 筆數量與批次去重，切換 IPv6 壓縮或完整 8 組格式，可選附加 CIDR 後綴。"
+    },
+    {
+      "title": "產生、複製或匯出 TXT/CSV",
+      "description": "點擊產生後單擊列複製單個 IP，或一鍵複製全部並匯出 TXT/CSV 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "技術文件與 CI 中的 RFC 5737 測試 IP",
+      "description": "在 API 文件與單元測試中使用不可公網路由的 192.0.2.0/24、198.51.100.0/24、203.0.113.0/24，避免撞網。"
+    },
+    {
+      "title": "實驗與容器的 RFC 1918 私有 IP 規劃",
+      "description": "抽取 10/8、172.16/12 與 192.168/16 位址，用於 Kubernetes、雲端 VPC 拓撲與防火牆驗證。"
+    },
+    {
+      "title": "自訂 CIDR 網段邊界與路由校驗",
+      "description": "針對 10.20.0.0/16 或 /29 驗證解析器與 ACL，小網段自動觸發全量洗牌與上限提示。"
+    },
+    {
+      "title": "GeoIP 與 WAF 壓測用的 IPv4 與 IPv6 位址",
+      "description": "產生過濾後的公網 IPv4 及 RFC 5952 壓縮/展開 IPv6，用於日誌、限流與地理庫基準測試。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "隨機 IP 產生器如何確保 IPv4 與 IPv6 位址無偏？",
+      "answer": "Web Crypto 拒絕採樣演算法（crypto.getRandomValues）驅動每次抽樣，消除取模偏差。公網 IPv4 排除 14 個保留段，保留 3,702,258,688 個可路由主機。"
+    },
+    {
+      "question": "支援產生哪些 IPv4 與 IPv6 位址範圍？",
+      "answer": "IPv4 支援 RFC 5737（762 主機）、RFC 1918 私網、過濾公網單播及 /0–/32 自訂 CIDR；IPv6 支援 RFC 3849、ULA 與全域單播 2000::/3。"
+    },
+    {
+      "question": "小型自訂 CIDR 網段開啟去重會怎樣？",
+      "answer": "總位址 ≤1,024 的子網（如 /29 共 8 個）會全量列舉並執行 Fisher-Yates 洗牌，按實際容量截斷輸出並提示。"
+    },
+    {
+      "question": "為何文件優先使用 RFC 5737 測試 IP 或 RFC 3849？",
+      "answer": "RFC 5737 與 RFC 3849 由 IETF 永久保留用於範例與測試，不會與企業內網或真實線上伺服器產生衝突。"
+    },
+    {
+      "question": "IPv6 壓縮格式與全展開格式有何差異？",
+      "answer": "壓縮格式遵循 RFC 5952，去前導零並將最長連續全零段（≥2 組）折疊為 ::；全展開輸出全部 8 組 4 位小寫十六進位。"
+    },
+    {
+      "question": "產生的位址或自訂 CIDR 會上傳伺服器嗎？",
+      "answer": "所有位元遮罩計算、隨機抽樣與 TXT/CSV 匯出均 100% 在瀏覽器本機完成，零網路請求、不上傳也不記錄。"
+    }
+  ],
+  "guide": {
+    "tableTitle": "IPv4 與 IPv6 保留網段及位址空間對照表",
+    "tableIntro": "比較 IETF 文件段、私網段與全域單播容量及路由邊界，快速選定測試範圍。",
+    "colRange": "標準 / 網段",
+    "colCidr": "CIDR",
+    "colAddresses": "容量",
+    "colPurpose": "典型用途",
+    "colRouting": "路由範圍",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "程式碼範例、API 文件、單測",
+        "routing": "公網不可路由"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "教學與多跳拓撲圖",
+        "routing": "公網不可路由"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "ACL 規則與封包模擬",
+        "routing": "公網不可路由"
+      },
+      {
+        "range": "RFC 1918 A 類",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "企業內網、VPC、叢集",
+        "routing": "僅私有網路"
+      },
+      {
+        "range": "RFC 1918 B 類",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "部門子網、Docker、VPN",
+        "routing": "僅私有網路"
+      },
+      {
+        "range": "RFC 1918 C 類",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "家用路由、SOHO、VLAN",
+        "routing": "僅私有網路"
+      },
+      {
+        "range": "RFC 3849 IPv6",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "IPv6 教學與自動測試",
+        "routing": "公網不可路由"
+      },
+      {
+        "range": "RFC 4193 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "站點內部 IPv6 實驗",
+        "routing": "僅本機站點"
+      },
+      {
+        "range": "IPv6 全域單播",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "公網可路由 IPv6 主機",
+        "routing": "全球公網單播"
+      }
+    ],
+    "tableNote": "說明：RFC 5737（762 主機）與 RFC 1918（17,891,322 主機）抽樣可用主機，自訂 CIDR 涵蓋 2^(32-prefix) 全位址。公網 IPv4 排除 14 個保留段，全程透過 Web Crypto 本機零上傳計算。",
+    "comparisonTitle": "文件段、私網段與公網位址選型對比",
+    "comparisonIntro": "依情境挑選位址範圍，防止測試流量外洩或範例與現網衝突。",
+    "comparisonCards": [
+      {
+        "title": "文件與測試段",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "專為教學與 CI 保留，封包在公網上直接丟棄，安全無衝突。",
+        "bestFor": "適用：README、API 規格、單元測試。"
+      },
+      {
+        "title": "私網與 ULA 段",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "用於 NAT 內部通訊與實驗叢集，但公開範例可能與讀者內網重疊。",
+        "bestFor": "適用：VPC 規劃、容器與預發環境。"
+      },
+      {
+        "title": "公網單播與 CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "模擬外部用戶端或精確遮罩，自動避開群播、環回與 CGNAT。",
+        "bestFor": "適用：GeoIP 壓測、WAF 與 CIDR 校驗。"
+      }
+    ],
+    "relatedLinksIntro": "還需要網路裝置識別碼或記錄主鍵？",
+    "linkMacAddress": "隨機 MAC 位址產生器",
+    "linkUuid": "隨機 UUID 產生器"
+  },
+  "ui": {
+    "versionLabel": "IP 協定版本",
+    "versions": {
+      "ipv4": "IPv4（32 位元）",
+      "ipv6": "IPv6（128 位元）"
+    },
+    "ipv4ScopeLabel": "IPv4 位址範圍",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 測試文件段",
+        "hint": "192.0.2.0/24、198.51.100.0/24、203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 私有內網段",
+        "hint": "10.0.0.0/8、172.16.0.0/12、192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "合法公網單播段",
+        "hint": "自動排除私網、環回、CGNAT、鏈路本地、文件、群播與保留段"
+      },
+      "customCidr": {
+        "title": "自訂 CIDR 子網",
+        "hint": "在任意合法 IPv4 CIDR 網段內抽樣（如 10.20.0.0/16）"
+      }
+    },
+    "ipv6ScopeLabel": "IPv6 位址範圍",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 文件測試段",
+        "hint": "2001:db8::/32 專用範例與測試空間"
+      },
+      "ula": {
+        "title": "唯一本機位址（ULA）",
+        "hint": "fc00::/7 私有本機 IPv6 位址空間（RFC 4193）"
+      },
+      "globalUnicast": {
+        "title": "全域單播位址",
+        "hint": "2000::/3 網際網路可路由 IPv6 空間（排除 2001:db8::/32）"
+      }
+    },
+    "customCidrLabel": "自訂 IPv4 CIDR",
+    "cidrInvalidError": "請輸入合法的 IPv4 CIDR 網段，例如 10.20.0.0/16（每段 0–255、前綴 /0–/32，不可含前導零）。",
+    "cidrInfo": "標準化網段：{network} · 共 {hosts} 個位址",
+    "ipv6FormatLabel": "IPv6 輸出格式",
+    "ipv6Formats": {
+      "compressed": "壓縮格式（RFC 5952）",
+      "full": "完整 8 組（32 位十六進位）"
+    },
+    "countLabel": "產生數量（1–{max}）",
+    "countHint": "每批可產生 1 至 100 筆 IP 位址。",
+    "uniqueLabel": "批次內去重（不重複）",
+    "includeCidrLabel": "附加 CIDR 前綴後綴",
+    "ipv6PrefixLabel": "IPv6 CIDR 後綴",
+    "ipv6PrefixBlock": "網段前綴",
+    "generateButton": "產生 IP 位址",
+    "clusterHint": "正在準備完整的網路測試資料？",
+    "clusterMacLink": "MAC 位址產生器",
+    "clusterUuidLink": "UUID 產生器",
+    "resultsTitle": "已產生的 IP 位址",
+    "copyAll": "複製全部",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "clearButton": "清除",
+    "dedupCappedNotice": "去重上限保護：你請求了 {requested} 筆唯一位址，但目前子網總共只有 {poolSize} 個位址，已為你產生全部 {generated} 筆唯一位址。",
+    "copyOneHint": "點擊複製該 IP 位址",
+    "copyItemLabel": "複製第 {number} 筆 IP 位址",
+    "copyOne": "複製",
+    "empty": "點擊「產生 IP 位址」立即建立新批次。",
+    "statVersion": "協定版本",
+    "statScope": "目前範圍",
+    "statPoolSize": "位址池容量",
+    "publicBadge": "公網單播",
+    "csvIndex": "#",
+    "csvAddress": "IP 位址",
+    "csvVersion": "版本",
+    "csvRange": "網段 / CIDR"
+  }
+}

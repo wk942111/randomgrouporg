@@ -1,0 +1,287 @@
+{
+  "name": "Trình Tạo IP Ngẫu Nhiên",
+  "summary": "Tạo nhanh địa chỉ IPv4 và IPv6 từ dải thử nghiệm RFC 5737, mạng riêng RFC 1918, unicast công cộng và CIDR tùy chỉnh.",
+  "seoKeywords": {
+    "primary": "trình tạo IP",
+    "secondary": [
+      "IPv4 và IPv6",
+      "CIDR tùy chỉnh",
+      "IP riêng RFC 1918",
+      "IP thử nghiệm RFC 5737"
+    ]
+  },
+  "meta": {
+    "title": "Trình Tạo IP Ngẫu Nhiên — IPv4, IPv6 & CIDR Tùy Chỉnh",
+    "description": "Trình tạo IP miễn phí cho địa chỉ IPv4 và IPv6, CIDR tùy chỉnh và xuất TXT/CSV. Chạy 100% cục bộ bằng Web Crypto, không gửi dữ liệu lên máy chủ."
+  },
+  "title": "Trình Tạo IP Ngẫu Nhiên",
+  "subtitle": "Tạo địa chỉ IPv4 và IPv6 trên trình duyệt theo RFC 5737, RFC 1918, unicast công cộng hoặc CIDR tùy chỉnh với xuất TXT/CSV.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Kỹ Thuật Của Trình Tạo IP",
+    "howTo": "Cách Dùng Trình Tạo IP",
+    "useCases": "Ứng Dụng Dải Thử Nghiệm, Mạng Riêng & CIDR",
+    "faq": "Câu Hỏi Thường Gặp Về Trình Tạo IP"
+  },
+  "directAnswer": "Trình tạo IP sinh địa chỉ giả lập IPv4 32-bit và IPv6 128-bit từ dải thử nghiệm, mạng riêng, unicast công cộng hoặc CIDR tùy chỉnh. Mỗi lô tạo 1 đến 100 địa chỉ bằng thuật toán Web Crypto cục bộ trên trình duyệt, không tải lên máy chủ.",
+  "features": [
+    "Hỗ trợ IPv4 (32-bit) và IPv6 (128-bit) dùng Web Crypto crypto.getRandomValues() không thiên lệch",
+    "Bốn dải IPv4: RFC 5737, RFC 1918, unicast công cộng (lọc 14 dải dự trữ) và CIDR tùy chỉnh",
+    "Ba dải IPv6: tài liệu RFC 3849 (2001:db8::/32), ULA RFC 4193 (fc00::/7) và unicast toàn cầu (2000::/3)",
+    "Định dạng IPv6 rút gọn RFC 5952 hoặc đầy đủ 8 nhóm, tùy chọn hậu tố CIDR và lọc trùng",
+    "Sao chép từng dòng một chạm và tải xuống TXT/CSV 100% cục bộ trên trình duyệt"
+  ],
+  "quickFacts": [
+    {
+      "label": "Phiên Bản IP",
+      "value": "IPv4 (32-bit) & IPv6 (128-bit)"
+    },
+    {
+      "label": "Số Lượng & Lọc Trùng",
+      "value": "1 đến 100 IP mỗi lô"
+    },
+    {
+      "label": "Kho IPv4 Công Cộng",
+      "value": "3.702.258.688 host định tuyến"
+    },
+    {
+      "label": "Thuật Toán & Bảo Mật",
+      "value": "Web Crypto · 100% cục bộ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn IPv4 hoặc IPv6 và dải mạng",
+      "description": "Chọn IPv4 hoặc IPv6 rồi chọn RFC 5737, RFC 1918, công cộng, RFC 3849, ULA hay CIDR tùy chỉnh."
+    },
+    {
+      "title": "Đặt số lượng và định dạng",
+      "description": "Chọn 1–100 IP, bật lọc trùng, chọn IPv6 rút gọn hoặc đầy đủ và hậu tố CIDR."
+    },
+    {
+      "title": "Tạo, chép hoặc xuất TXT/CSV",
+      "description": "Nhấn nút tạo, chạm từng dòng để sao chép lẻ hoặc tải toàn bộ dạng TXT/CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "IP thử nghiệm RFC 5737 cho tài liệu và CI",
+      "description": "Dùng 192.0.2.0/24, 198.51.100.0/24 hoặc 203.0.113.0/24 trong tài liệu API và unit test, tránh trùng mạng thật."
+    },
+    {
+      "title": "IP riêng RFC 1918 cho lab và container",
+      "description": "Sinh địa chỉ từ 10.0.0.0/8, 172.16.0.0/12 và 192.168.0.0/16 cho Kubernetes, VPC và tường lửa."
+    },
+    {
+      "title": "Kiểm thử biên với CIDR tùy chỉnh",
+      "description": "Kiểm tra parser IP, ACL và định tuyến với 10.20.0.0/16 hay dải /29 kèm giới hạn lọc trùng."
+    },
+    {
+      "title": "Mẫu IPv4 và IPv6 cho GeoIP và WAF",
+      "description": "Đo log, cache GeoIP và giới hạn tốc độ bằng IPv4 công cộng đã lọc hoặc IPv6 RFC 5952."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo IP chọn địa chỉ IPv4 và IPv6 không thiên lệch thế nào?",
+      "answer": "Web Crypto (crypto.getRandomValues) thực hiện mọi lượt rút thăm ngẫu nhiên. Chế độ IPv4 công cộng lọc 14 khối dự trữ như loopback, RFC 1918, CGNAT, multicast, giữ 3.702.258.688 host."
+    },
+    {
+      "question": "Những dải IPv4 và IPv6 nào được hỗ trợ?",
+      "answer": "IPv4 gồm RFC 5737 (762 host), RFC 1918 (10/8, 172.16/12, 192.168/16), công cộng đã lọc và CIDR /0–/32. IPv6 gồm RFC 3849, ULA và unicast toàn cầu."
+    },
+    {
+      "question": "Lọc trùng hoạt động ra sao trên CIDR tùy chỉnh nhỏ?",
+      "answer": "Với CIDR tối đa 1.024 địa chỉ (như /29 gồm 8 IP), thuật toán liệt kê hết, xáo trộn Fisher-Yates, giới hạn theo dung lượng thực và hiện thông báo."
+    },
+    {
+      "question": "Vì sao tài liệu nên dùng IP thử nghiệm RFC 5737 hoặc RFC 3849?",
+      "answer": "RFC 5737 và RFC 3849 được IETF dành riêng cho ví dụ và kiểm thử, không bao giờ trùng LAN nội bộ hay máy chủ thực."
+    },
+    {
+      "question": "IPv6 rút gọn khác IPv6 đầy đủ ở điểm nào?",
+      "answer": "Chế độ rút gọn theo RFC 5952: bỏ số 0 đầu mỗi nhóm 16-bit và nén chuỗi nhóm 0 dài nhất thành ::. Chế độ đầy đủ hiện đủ 8 nhóm 4 ký tự hex."
+    },
+    {
+      "question": "Địa chỉ IP tạo ra hoặc CIDR nhập vào có gửi về máy chủ không?",
+      "answer": "Không gửi yêu cầu mạng nào. Tính toán mặt nạ, định dạng IPv6, tạo ngẫu nhiên và xuất TXT/CSV chạy 100% cục bộ trên trình duyệt."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Bảng Tham Chiếu Dải Dự Trữ & Không Gian Địa Chỉ IPv4, IPv6",
+    "tableIntro": "So sánh các khối tài liệu IETF, dải mạng riêng và unicast toàn cầu trước khi chọn phạm vi kiểm thử.",
+    "colRange": "Chuẩn / Dải",
+    "colCidr": "Khối CIDR",
+    "colAddresses": "Số Địa Chỉ",
+    "colPurpose": "Mục Đích",
+    "colRouting": "Định Tuyến",
+    "rows": [
+      {
+        "range": "RFC 5737 TEST-NET-1",
+        "cidr": "192.0.2.0/24",
+        "addresses": "256",
+        "purpose": "Ví dụ mã, tài liệu API, unit test",
+        "routing": "Không định tuyến công cộng"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-2",
+        "cidr": "198.51.100.0/24",
+        "addresses": "256",
+        "purpose": "Hướng dẫn, sơ đồ đa chặng",
+        "routing": "Không định tuyến công cộng"
+      },
+      {
+        "range": "RFC 5737 TEST-NET-3",
+        "cidr": "203.0.113.0/24",
+        "addresses": "256",
+        "purpose": "Quy tắc ACL, dữ liệu gói tin giả",
+        "routing": "Không định tuyến công cộng"
+      },
+      {
+        "range": "RFC 1918 Lớp A",
+        "cidr": "10.0.0.0/8",
+        "addresses": "16,777,216",
+        "purpose": "LAN doanh nghiệp, VPC, cụm máy chủ",
+        "routing": "Chỉ mạng nội bộ"
+      },
+      {
+        "range": "RFC 1918 Lớp B",
+        "cidr": "172.16.0.0/12",
+        "addresses": "1,048,576",
+        "purpose": "Mạng con, cầu Docker, VPN",
+        "routing": "Chỉ mạng nội bộ"
+      },
+      {
+        "range": "RFC 1918 Lớp C",
+        "cidr": "192.168.0.0/16",
+        "addresses": "65,536",
+        "purpose": "Router gia đình, SOHO, VLAN lab",
+        "routing": "Chỉ mạng nội bộ"
+      },
+      {
+        "range": "RFC 3849 Tài Liệu IPv6",
+        "cidr": "2001:db8::/32",
+        "addresses": "2^96",
+        "purpose": "Tài liệu IPv6, RFC, kiểm thử tự động",
+        "routing": "Không định tuyến công cộng"
+      },
+      {
+        "range": "RFC 4193 IPv6 ULA",
+        "cidr": "fc00::/7",
+        "addresses": "2^121",
+        "purpose": "Mạng thử nghiệm IPv6 cục bộ",
+        "routing": "Chỉ nội bộ site"
+      },
+      {
+        "range": "IPv6 Unicast Toàn Cầu",
+        "cidr": "2000::/3",
+        "addresses": "2^125",
+        "purpose": "Host IPv6 định tuyến công cộng",
+        "routing": "Unicast toàn cầu"
+      }
+    ],
+    "tableNote": "Lưu ý: RFC 5737 (762 host) và RFC 1918 (17.891.322 host) lấy host khả dụng; CIDR tùy chỉnh gồm đủ 2^(32-prefix) IP. Mọi phép tính chạy cục bộ qua Web Crypto.",
+    "comparisonTitle": "Chọn Dải Tài Liệu, Mạng Riêng hay Công Cộng",
+    "comparisonIntro": "Chọn đúng phạm vi IP để kiểm thử và tài liệu an toàn, không xung đột.",
+    "comparisonCards": [
+      {
+        "title": "Dải Tài Liệu & Thử Nghiệm",
+        "badge": "RFC 5737 · RFC 3849",
+        "summary": "Dành cho hướng dẫn và CI; gói tin bị loại trên Internet công cộng.",
+        "bestFor": "Phù hợp: README, API và unit test."
+      },
+      {
+        "title": "Dải Mạng Riêng & ULA",
+        "badge": "RFC 1918 · RFC 4193",
+        "summary": "Dùng cho mạng nội bộ sau NAT; tốt cho lab nhưng có thể trùng LAN thật.",
+        "bestFor": "Phù hợp: VPC, container, staging."
+      },
+      {
+        "title": "Unicast Công Cộng & CIDR",
+        "badge": "Public IPv4/v6 · CIDR",
+        "summary": "Mô phỏng IP ngoài hoặc mặt nạ chuẩn, tránh multicast, loopback, CGNAT.",
+        "bestFor": "Phù hợp: GeoIP, WAF, kiểm tra CIDR."
+      }
+    ],
+    "relatedLinksIntro": "Cần thêm mã thiết bị hoặc khóa duy nhất cho bộ kiểm thử mạng?",
+    "linkMacAddress": "Trình Tạo Địa Chỉ MAC Ngẫu Nhiên",
+    "linkUuid": "Trình Tạo UUID Ngẫu Nhiên"
+  },
+  "ui": {
+    "versionLabel": "Phiên Bản IP",
+    "versions": {
+      "ipv4": "IPv4 (32-bit)",
+      "ipv6": "IPv6 (128-bit)"
+    },
+    "ipv4ScopeLabel": "Dải Địa Chỉ IPv4",
+    "ipv4Scopes": {
+      "rfc5737": {
+        "title": "RFC 5737 Thử Nghiệm & Tài Liệu",
+        "hint": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24"
+      },
+      "rfc1918": {
+        "title": "RFC 1918 Mạng Riêng",
+        "hint": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      },
+      "publicUnicast": {
+        "title": "Unicast Công Cộng Hợp Lệ",
+        "hint": "Loại trừ mạng riêng, loopback, CGNAT, link-local, tài liệu, multicast và dự trữ"
+      },
+      "customCidr": {
+        "title": "Mạng Con CIDR Tùy Chỉnh",
+        "hint": "Tạo trong mọi khối IPv4 CIDR hợp lệ (vd: 10.20.0.0/16)"
+      }
+    },
+    "ipv6ScopeLabel": "Dải Địa Chỉ IPv6",
+    "ipv6Scopes": {
+      "rfc3849": {
+        "title": "RFC 3849 Tài Liệu",
+        "hint": "2001:db8::/32 không gian dành riêng cho ví dụ và kiểm thử"
+      },
+      "ula": {
+        "title": "Địa Chỉ Cục Bộ Duy Nhất (ULA)",
+        "hint": "fc00::/7 không gian IPv6 riêng cục bộ (RFC 4193)"
+      },
+      "globalUnicast": {
+        "title": "Unicast Toàn Cầu",
+        "hint": "2000::/3 không gian IPv6 định tuyến Internet (trừ 2001:db8::/32)"
+      }
+    },
+    "customCidrLabel": "IPv4 CIDR Tùy Chỉnh",
+    "cidrInvalidError": "Nhập khối IPv4 CIDR hợp lệ như 10.20.0.0/16 (octet 0–255, tiền tố /0–/32, không có số 0 đứng đầu).",
+    "cidrInfo": "Khối chuẩn hóa: {network} · tổng {hosts} địa chỉ",
+    "ipv6FormatLabel": "Định Dạng IPv6",
+    "ipv6Formats": {
+      "compressed": "Rút gọn (RFC 5952)",
+      "full": "Đầy đủ 8 nhóm (32 hex)"
+    },
+    "countLabel": "Số Lượng (1–{max})",
+    "countHint": "Tạo từ 1 đến 100 địa chỉ mỗi lô.",
+    "uniqueLabel": "Loại bỏ trùng lặp trong lô",
+    "includeCidrLabel": "Kèm hậu tố tiền tố CIDR",
+    "ipv6PrefixLabel": "Hậu Tố CIDR IPv6",
+    "ipv6PrefixBlock": "Tiền tố dải",
+    "generateButton": "Tạo Địa Chỉ IP",
+    "clusterHint": "Đang dựng bộ dữ liệu kiểm thử mạng hoàn chỉnh?",
+    "clusterMacLink": "Trình Tạo MAC",
+    "clusterUuidLink": "Trình Tạo UUID",
+    "resultsTitle": "Địa Chỉ IP Đã Tạo",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "clearButton": "Xóa",
+    "dedupCappedNotice": "Bảo vệ lọc trùng: bạn yêu cầu {requested} địa chỉ duy nhất, nhưng mạng con này chỉ có {poolSize} địa chỉ. Đã tạo đủ {generated} địa chỉ duy nhất.",
+    "copyOneHint": "Nhấn để sao chép địa chỉ IP này",
+    "copyItemLabel": "Sao chép địa chỉ IP thứ {number}",
+    "copyOne": "Chép",
+    "empty": "Nhấn “Tạo Địa Chỉ IP” để tạo lô mới.",
+    "statVersion": "Giao Thức",
+    "statScope": "Phạm Vi Hiện Tại",
+    "statPoolSize": "Dung Lượng Kho",
+    "publicBadge": "Unicast Công Cộng",
+    "csvIndex": "#",
+    "csvAddress": "Địa Chỉ IP",
+    "csvVersion": "Phiên Bản",
+    "csvRange": "Dải / CIDR"
+  }
+}
