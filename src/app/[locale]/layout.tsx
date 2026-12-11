@@ -95,7 +95,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         {ADSENSE_CLIENT && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
         {/* 添加调试信息 */}
