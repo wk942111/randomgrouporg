@@ -1,0 +1,188 @@
+{
+  "name": "Chess960 generátor",
+  "summary": "Sorsolj tisztességes Fischer-féle véletlen sakk kezdőállásokat (SP #0–#959) hivatalos Scharnagl-dekódolással, 8 vonalas táblával, X-FEN és Shredder-FEN kimenettel.",
+  "meta": {
+    "title": "Chess960 generátor – Fischer-féle véletlen sakk #0–#959",
+    "description": "Ingyenes Chess960 generátor a Fischer-féle véletlen sakk 960 szabályos állásához (#0–#959). Dekódolj indexeket, nézd meg a táblát és exportálj CSV-listát."
+  },
+  "seoKeywords": {
+    "primary": "Chess960 generátor",
+    "secondary": [
+      "Fischer-féle véletlen sakk",
+      "Chess960 kezdőállás",
+      "Scharnagl-szám",
+      "Chess960 FEN jelölés"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Chess960 generátor főbb paraméterei",
+    "howTo": "A Chess960 generátor használata",
+    "useCases": "A Fischer-féle véletlen sakk felhasználási módjai",
+    "faq": "Chess960 generátor gyakori kérdések"
+  },
+  "title": "Chess960 generátor",
+  "subtitle": "Sorsolj elfogulatlan Fischer-féle véletlen sakk állásokat (SP #0–#959), dekódolj bármely Scharnagl-számot, nézd meg a 8 vonalas táblát és másold az X-FEN/Shredder-FEN kódot.",
+  "directAnswer": "A Chess960 generátor a FIDE hivatalos Reinhard Scharnagl-féle bijektív számozásával és helyi Web Crypto véletlenszám-generálással sorsol a 960 szabályos Fischer-féle véletlen sakk kezdőállás (SP #0–#959) közül. Minden állás biztosítja az ellentétes színű futókat, a két bástya közti királyt, valamint az azonnali X-FEN és Shredder-FEN kimenetet szerverre töltés nélkül.",
+  "features": [
+    "Pontos FIDE Scharnagl SP #0–#959 bijektív dekódoló, ellenőrizve a #0 (BBQNNRKR), #518 (RNBQKBNR) és #959 (RKRNNQBB) állásokon",
+    "Kriptográfiai Web Crypto randomInt(960) elutasításos mintavétellel és a hagyományos #518 állás kizárásának lehetőségével",
+    "Kétszínű, 8 vonalas táblaelőnézet a világos és sötét alapsorokkal, gyalogsorokkal, valamint király-, bástya- és futóvonalakkal",
+    "Azonnali X-FEN és Shredder-FEN másolás egy kattintással, valamint 1–20 ismétlődésmentes forduló exportálása TXT és CSV formátumba",
+    "100% böngészőben futó helyi működés regisztráció nélkül, a sorsolási előzmények szerverre küldése nélkül"
+  ],
+  "quickFacts": [
+    {
+      "label": "Szabályos kezdőállások",
+      "value": "960 állás (SP #0–#959; #518 a klasszikus sakk)"
+    },
+    {
+      "label": "Kombinatorikai képlet",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "FEN szabványok",
+      "value": "X-FEN (KQkq) és Shredder-FEN (pl. HAha)"
+    },
+    {
+      "label": "Véletlen és adatvédelem",
+      "value": "Web Crypto egyenletes (1/960, helyben fut)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz egyszeri sorsolást, fordulócsomagot vagy keresést",
+      "description": "Állíts be 1–20 ismétlődésmentes fordulót, zárd ki opcionálisan a #518 klasszikus állást, vagy írj be bármilyen 0–959 sorszámot azonnali dekódoláshoz."
+    },
+    {
+      "title": "Ellenőrizd a 8 vonalas táblát és a figurák vonalait",
+      "description": "Tekintsd át a szimmetrikus alapsorokat és gyalogsorokat, majd olvasd le a király, a két bástya és a világos/sötét mezős futók pontos pozícióját."
+    },
+    {
+      "title": "Másold az X-FEN, Shredder-FEN kódot vagy exportálj CSV-t",
+      "description": "Válts a két FEN-formátum között egykattintásos másoláshoz, vagy töltsd le a teljes versenylistát TXT illetve CSV fájlban."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sakk-klubok élő Fischer-féle véletlen sakk estjei",
+      "description": "Sorsolj friss kezdőállást minden klubforduló előtt, és rakd fel a fa táblákat közvetlenül a 8 vonalas előnézet alapján nyomtatott táblázat nélkül."
+    },
+    {
+      "title": "Többfordulós versenyek egyedi Chess960 kezdőállás listával",
+      "description": "Készíts legfeljebb 20 ismétlődésmentes állást egy kattintással, nézd meg külön-külön a fordulókat, és mentsd el a versenybírói CSV-listát."
+    },
+    {
+      "title": "Sakkmotor-tesztelés pontos Chess960 FEN jelölés alapján",
+      "description": "Illessz be tiszta X-FEN vagy Shredder-FEN sorokat Stockfish, Lichess vagy Chess.com felületre a nyitási esélyek elemzéséhez."
+    },
+    {
+      "title": "Bármely Scharnagl-szám összehasonlítása a #518 állással",
+      "description": "Írd be a #0, #518, #959 vagy egy közvetített parti sorszámát a sáncolási jogok és fejlődési tervek klasszikus sakkal való összevetéséhez."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mi a Scharnagl-szám a Fischer-féle véletlen sakkban?",
+      "answer": "A Scharnagl-szám a FIDE hivatalos 0–959 közötti sorszáma, amely kölcsönösen egyértelműen megfeleltet minden szabályos alapsort. Reinhard Scharnagl rendszere szerint a #0 a BBQNNRKR, az #518 a hagyományos RNBQKBNR, a #959 pedig az RKRNNQBB állás."
+    },
+    {
+      "question": "Miért létezik pontosan 960 szabályos Chess960 kezdőállás?",
+      "answer": "Két FIDE szabály korlátozza az alapsort: a futóknak ellentétes színű mezőkön kell állniuk, a királynak pedig a két bástya között. A világos futó 4, sötét futó 4, vezér 6, két huszár C(5,2)=10 és a maradék három helyen egyetlen B-K-B sorrend szorzata: 4 × 4 × 6 × 10 × 1 = 960."
+    },
+    {
+      "question": "Mi a különbség az X-FEN és a Shredder-FEN között a Chess960 FEN jelölés során?",
+      "answer": "Mindkét formátum azonos bábu-elrendezést ír le, csak a sáncolási jogok jelölése eltérő. Kezdőállásban az X-FEN egyértelmű KQkq kódot használ, míg a Shredder-FEN a bástyák pontos vonalbetűit adja meg, például HAha (#518) vagy HFhf (#0)."
+    },
+    {
+      "question": "Hogyan történik a sáncolás bármely Chess960 kezdőállás esetén?",
+      "answer": "A király és a bástyák kiinduló vonalától függetlenül a sáncolás mindig a klasszikus célmezőkön végződik: világos rövidsáncnál (0-0) király g1 és bástya f1, hosszúsáncnál (0-0-0) király c1 és bástya d1, ha egyik sem lépett és az útvonal szabad, nem támadott."
+    },
+    {
+      "question": "Kizárható a klasszikus #518 állás a sorsolásból?",
+      "answer": "Igen, a #518 kizárása opció eltávolítja az RNBQKBNR kezdőállást a kalapból, így minden kattintás pontosan 1/959 egyenletes valószínűséggel sorsol a fennmaradó 959 változatból."
+    },
+    {
+      "question": "Torzításmentes és adatvédelmi szempontból biztonságos a Chess960 generátor?",
+      "answer": "Minden sorsolás helyben, a böngészőben fut a kriptográfiai Web Crypto API (crypto.getRandomValues) és Fisher–Yates keverés segítségével. Semmilyen parti- vagy versenylista nem kerül szerverre."
+    }
+  ],
+  "guide": {
+    "title": "Kombinatorikai levezetés és hivatalos Scharnagl-táblázat",
+    "intro": "Minden szabályos alapsor 0–959 között egyértelműen azonosítható Reinhard Scharnagl bijekciójával, helyi Web Crypto randomInt(960) sorsolással.",
+    "combTitle": "A pontosan 960 kezdőállás levezetése (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "Elhelyezési lépés",
+    "combColRule": "FIDE szabály és maradék mezők",
+    "combColWays": "Lehetőség",
+    "combColTotal": "Összesen",
+    "combStep1Piece": "Világos mezős futó (B)",
+    "combStep1Rule": "A b1, d1, f1 vagy h1 mezők egyikére kerül (4 világos mező)",
+    "combStep2Piece": "Sötét mezős futó (B)",
+    "combStep2Rule": "Az a1, c1, e1 vagy g1 mezők egyikére kerül (4 sötét mező)",
+    "combStep3Piece": "Vezér (Q)",
+    "combStep3Rule": "A megmaradt 6 üres vonal bármelyikére helyezhető",
+    "combStep4Piece": "Két azonos huszár (N, N)",
+    "combStep4Rule": "2 vonal választása a maradék 5-ből: C(5,2) = 10",
+    "combStep5Piece": "Bástya, Király, Bástya (R, K, R)",
+    "combStep5Rule": "Egyetlen sorrend a maradék 3 vonalon, hogy a király a két bástya közt legyen",
+    "benchTitle": "Hivatalos Scharnagl-referenciaállások (#0, #518, #959)",
+    "benchColSp": "SP #",
+    "benchColRank": "Alapsor",
+    "benchColCastling": "Shredder",
+    "benchColNote": "Megjegyzés",
+    "benchNote0": "Első sorszám: futók a1/b1-en, bástyák f1/h1-en",
+    "benchNote518": "A klasszikus hagyományos sakk kezdőállása",
+    "benchNote959": "Utolsó sorszám: a #0 tükörképe (futók g1/h1-en)",
+    "compTitle": "Chess960 vs. hagyományos sakk (SP #518)",
+    "compColMetric": "Szempont",
+    "compCol960": "Chess960 (Fischer Random)",
+    "compColStd": "Klasszikus sakk (#518)",
+    "compRowPositionsLabel": "Kezdőállások száma",
+    "compRowPositions960": "960 szimmetrikus alapsor (SP #0–#959)",
+    "compRowPositionsStd": "1 rögzített alapsor (RNBQKBNR)",
+    "compRowTheoryLabel": "Megnyitáselmélet szerepe",
+    "compRowTheory960": "Az 1. lépéstől a számítást és kreativitást díjazza",
+    "compRowTheoryStd": "Nagy súlyú memorizált megnyitási variációk",
+    "compRowCastlingLabel": "Sáncolás célmezői",
+    "compRowCastling960": "Mindig g1/f1 (0-0) és c1/d1 (0-0-0) bármely bástyavonalról",
+    "compRowCastlingStd": "Király e1→g1/c1, bástyák h1→f1 vagy a1→d1",
+    "compRowBestForLabel": "Ajánlott felhasználás",
+    "compRowBestFor960": "Klubestek, Freestyle versenyek, motortesztek",
+    "compRowBestForStd": "Hagyományos Élő-versenyek és repertoártanulás",
+    "algorithmTitle": "Scharnagl-bijekció és szervermentes adatvédelem",
+    "algorithmBody": "Az egyszeri sorsolás Web Crypto elutasításos mintavételt (randomInt(960)) használ pontos 1/960 egyenletes valószínűséggel; a csomagsorsolás Fisher–Yates keverést végez helyben a böngészőben, adatfeltöltés nélkül.",
+    "moreToolsPrompt": "Teljes sakkversenyt szervezel? Párosítsd ezekkel:",
+    "linkBracket": "Kieséses ágrajz generátor",
+    "linkRoundRobin": "Körmérkőzéses sorsolás generátor",
+    "linkDiceRoller": "Online dobókocka"
+  },
+  "ui": {
+    "spLookupLabel": "Scharnagl SP # (0–959)",
+    "spLookupHint": "Írj be bármely hivatalos számot (#518 = klasszikus)",
+    "batchCountLabel": "Egyedi állások",
+    "batchCountHint": "1–20 ismétlődésmentes forduló sorsolása",
+    "fenFormatLabel": "FEN formátum",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "Hagyományos sakkállás kizárása (#518 RNBQKBNR)",
+    "generateSingleButton": "Véletlen állás sorsolása",
+    "generateBatchButton": "{count} egyedi állás sorsolása",
+    "standardPresetButton": "Ugrás a #518 állásra",
+    "badgeStandard": "Klasszikus sakk",
+    "badgeVariant": "Chess960 változat",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "boardAriaLabel": "Chess960 táblaelőnézet a SP #{id} ({rank}) álláshoz",
+    "emptyMiddleRanks": "Üres középső sorok (8/8/8/8)",
+    "statKingLabel": "Király vonala",
+    "statRooksLabel": "Bástyák (V · K)",
+    "statBishopsLabel": "Futók (Világos · Sötét)",
+    "statCastlingLabel": "Shredder sáncolás",
+    "copyFenButton": "FEN másolása",
+    "fenCopiedButton": "FEN másolva!",
+    "batchListTitle": "Sorsolt fordulólista ({count} egyedi)",
+    "batchListHint": "Kattints egy fordulóra a fenti táblaelőnézethez",
+    "roundLabel": "{round}. forduló"
+  }
+}

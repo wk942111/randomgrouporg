@@ -1,0 +1,188 @@
+{
+  "name": "費雪隨機西洋棋生成器",
+  "summary": "線上生成國際棋聯官方 0–959 號費雪隨機西洋棋（Chess960）開局，支援 Scharnagl 雙射解碼、8 列雙色棋盤預覽與 X-FEN/Shredder-FEN 一鍵複製。",
+  "meta": {
+    "title": "費雪隨機西洋棋生成器 – Chess960開局 0–959 與 FEN",
+    "description": "免費線上費雪隨機西洋棋生成器，支援 Chess960開局 0–959 官方編號解碼、8 列雙色棋盤預覽、多輪不重複批次抽籤與 CSV 匯出。"
+  },
+  "seoKeywords": {
+    "primary": "費雪隨機西洋棋",
+    "secondary": [
+      "Chess960開局",
+      "西洋棋960",
+      "Scharnagl編號",
+      "Chess960 FEN格式"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "費雪隨機西洋棋核心規格速覽",
+    "howTo": "如何生成與解碼 Chess960開局",
+    "useCases": "西洋棋960常見實戰場景",
+    "faq": "費雪隨機西洋棋常見問題"
+  },
+  "title": "費雪隨機西洋棋（Chess960）生成器",
+  "subtitle": "一鍵抽取 FIDE 官方 SP #0–#959 編號開局，支援編號即時解碼、8 列雙色棋盤預覽、批次不重複抽籤及 X-FEN / Shredder-FEN 複製。",
+  "directAnswer": "費雪隨機西洋棋生成器依據國際棋聯（FIDE）採納的 Reinhard Scharnagl 0–959 官方雙射編號與瀏覽器本地 Web Crypto 加密隨機數，無偏抽取全部 960 種合法開局。每個局面皆嚴格滿足雙象分居異色格、王位於兩車之間，即時輸出標準 X-FEN 與 Shredder-FEN，所有運算完全在本地執行且零上傳。",
+  "features": [
+    "精確實現 Scharnagl 0–959 官方雙射演算法，嚴格校驗 #0（BBQNNRKR）、#518（RNBQKBNR）與 #959（RKRNNQBB）",
+    "基於瀏覽器 Web Crypto 拒絕採樣隨機抽取，支援勾選排除標準開局 #518 以專注變體對局",
+    "清晰 8 列雙色棋盤即時預覽黑方第 8/7 排與白方第 2/1 排棋子佈局及關鍵王車象座標",
+    "同步生成標準 X-FEN 與 Shredder-FEN，一鍵複製單條 FEN 或批次匯出 1–20 輪不重複開局為 TXT/CSV",
+    "純瀏覽器本地運行，無需註冊登入，對局紀錄與抽籤結果絕不上傳伺服器"
+  ],
+  "quickFacts": [
+    {
+      "label": "合法開局總數",
+      "value": "960 種（SP #0–#959，#518 為經典開局）"
+    },
+    {
+      "label": "組合推導公式",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "支援 FEN 標準",
+      "value": "X-FEN（KQkq）與 Shredder-FEN（如 HAha）"
+    },
+    {
+      "label": "隨機演算法與隱私",
+      "value": "Web Crypto 均勻採樣（1/960，本地零上傳）"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇隨機抽籤、批次或編號解碼",
+      "description": "設定 1–20 輪不重複數量，按需排除 #518，或直接輸入 0–959 編號即時解碼。"
+    },
+    {
+      "title": "核對 8 列棋盤與王車象座標",
+      "description": "查看黑白對稱底線與兵行，同步核對王位、雙車列位與淺深格象位置。"
+    },
+    {
+      "title": "複製 FEN 或匯出賽事表",
+      "description": "切換 X-FEN 與 Shredder-FEN 一鍵複製，或將整套賽事開局匯出為 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "線下棋社 Chess960開局 擺棋",
+      "description": "賽前現場抽取編號，棋手對照 8 列棋盤直接擺好底線棋子，無需紙本編號手冊。"
+    },
+    {
+      "title": "多輪 西洋棋960 賽事抽籤",
+      "description": "一鍵生成最多 20 輪不重複開局，逐輪點擊投影展示棋盤，並匯出 CSV 存檔。"
+    },
+    {
+      "title": "引擎分析與 Chess960 FEN格式 匯入",
+      "description": "複製規範 X-FEN 或 Shredder-FEN 貼上至 Stockfish、Lichess 或 Chess.com 評測局面。"
+    },
+    {
+      "title": "復盤 Scharnagl編號 與 #518 對照",
+      "description": "輸入大賽編號或跳至 #0、#518、#959，對比不同底線對出子與易位節奏的影響。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "什麼是西洋棋960中的 Scharnagl編號？",
+      "answer": "Scharnagl 編號是 FIDE 官方採用的 0 至 959 確定性雙射編號體系，每個整數唯一對應一種合法底線排列。其中 #0 精確解碼為 BBQNNRKR，#518 對應傳統西洋棋開局 RNBQKBNR，#959 則為完全鏡像的 RKRNNQBB。"
+    },
+    {
+      "question": "為什麼費雪隨機西洋棋恰好只有 960 種開局？",
+      "answer": "規則要求雙象必須分處淺色格與深色格，且王必須夾在兩隻車之間。按淺格象 4 種、深格象 4 種、后 6 種、雙馬 C(5,2)=10 種、剩餘 3 格唯一排布車王車 1 種相乘，精確得到 4 × 4 × 6 × 10 × 1 = 960 種局面。"
+    },
+    {
+      "question": "Chess960 FEN格式 中 X-FEN 與 Shredder-FEN 有什麼差別？",
+      "answer": "兩者的棋子位置字串完全相同，差別在於易位權寫法。X-FEN 在開局沿用通用 KQkq 標記（因兩車處於最外側無歧義），而 Shredder-FEN 直接用兩車所在列字母標明易位權，例如 #518 寫作 HAha、#0 寫作 HFhf。"
+    },
+    {
+      "question": "任意 Chess960開局 下的王車易位規則是什麼？",
+      "answer": "無論王與車初始站在哪一列，完成王車易位後的目標格永遠與傳統西洋棋一致：白方短易位（0-0）後王在 g1、車在 f1；長易位（0-0-0）後王在 c1、車在 d1，前提是王與目標車均未移動且途經格無阻擋、不受攻擊。"
+    },
+    {
+      "question": "抽籤時可以自動排除標準開局 #518 嗎？",
+      "answer": "可以，勾選「排除標準西洋棋開局（#518）」後，系統會在剩餘 959 種變體中以精確 1/959 均勻機率抽籤；隨時點擊「跳至標準 #518」即可一鍵對照傳統開局。"
+    },
+    {
+      "question": "費雪隨機西洋棋的隨機抽籤是否公平且保護隱私？",
+      "answer": "每次抽籤皆在瀏覽器本地呼叫加密級 Web Crypto API（crypto.getRandomValues）並採用拒絕採樣消除取模偏差，多輪不重複抽取使用 Fisher–Yates 洗牌演算法，全程零資料上傳至伺服器。"
+    }
+  ],
+  "guide": {
+    "title": "960 種局面組合推導與官方 Scharnagl 基準速查",
+    "intro": "每種合法開局都由 Reinhard Scharnagl 演算法在 0–959 之間建立一一映射，並結合瀏覽器本地 Web Crypto 拒絕採樣 randomInt(960) 實現公平無偏抽籤。",
+    "combTitle": "960 種開局的確定性組合推導（4 × 4 × 6 × 10 × 1）",
+    "combColPiece": "放置步驟",
+    "combColRule": "FIDE 規則約束與剩餘格位",
+    "combColWays": "可選數",
+    "combColTotal": "累計組合",
+    "combStep1Piece": "淺色格象（B）",
+    "combStep1Rule": "放置在 b1、d1、f1 或 h1 四個淺色格之一",
+    "combStep2Piece": "深色格象（B）",
+    "combStep2Rule": "放置在 a1、c1、e1 或 g1 四個深色格之一",
+    "combStep3Piece": "后（Q）",
+    "combStep3Rule": "放入剩餘 6 個空列中的任意一格",
+    "combStep4Piece": "雙馬（N、N）",
+    "combStep4Rule": "在剩餘 5 個空列中任選 2 格，共 C(5,2)=10 種",
+    "combStep5Piece": "車、王、車（R、K、R）",
+    "combStep5Rule": "最後 3 個空列按由左至右唯一放入 R-K-R，確保王在雙車之間",
+    "benchTitle": "官方 Scharnagl 基準編號對照（#0、#518、#959）",
+    "benchColSp": "SP 編號",
+    "benchColRank": "白方首排",
+    "benchColCastling": "Shredder 易位",
+    "benchColNote": "基準說明",
+    "benchNote0": "起始首號開局：雙象在 a1/b1，雙車在 f1/h1",
+    "benchNote518": "傳統標準西洋棋唯一對應的經典開局",
+    "benchNote959": "末尾終號開局：與 #0 左右完全鏡像（雙象在 g1/h1）",
+    "compTitle": "Chess960 與標準西洋棋（SP #518）核心對比",
+    "compColMetric": "對比維度",
+    "compCol960": "Chess960（隨機西洋棋）",
+    "compColStd": "標準西洋棋（#518）",
+    "compRowPositionsLabel": "初始開局數量",
+    "compRowPositions960": "960 種黑白對稱底線（#0–#959）",
+    "compRowPositionsStd": "1 種固定底線（RNBQKBNR）",
+    "compRowTheoryLabel": "開局定式依賴",
+    "compRowTheory960": "弱化背譜，首步起即考驗戰術計算與子力協調",
+    "compRowTheoryStd": "高度依賴深層開局庫與定式準備",
+    "compRowCastlingLabel": "王車易位目標格",
+    "compRowCastling960": "無論初始列位，短易位落 g1/f1、長易位落 c1/d1",
+    "compRowCastlingStd": "王由 e1 移至 g1/c1，車由 h1/a1 移至 f1/d1",
+    "compRowBestForLabel": "適用對局場景",
+    "compRowBestFor960": "創意棋社賽事、自由式西洋棋、引擎評測與戰術訓練",
+    "compRowBestForStd": "傳統等級分慢棋、經典開局體系專項學習",
+    "algorithmTitle": "Scharnagl 雙射機制與零上傳隱私邊界",
+    "algorithmBody": "單次抽取呼叫瀏覽器本地加密介面 randomInt(960) 配合拒絕採樣，確保每個編號機率嚴格為 1/960；批次多輪抽籤使用無偏 Fisher–Yates 洗牌。全部計算皆在本機瀏覽器完成，絕不向任何伺服器上傳資料。",
+    "moreToolsPrompt": "籌辦完整西洋棋錦標賽？可搭配使用：",
+    "linkBracket": "淘汰賽對陣表生成器",
+    "linkRoundRobin": "循環賽賽程生成器",
+    "linkDiceRoller": "線上擲骰子工具"
+  },
+  "ui": {
+    "spLookupLabel": "Scharnagl 編號（0–959）",
+    "spLookupHint": "輸入或微調任意官方編號（#518 為標準開局）",
+    "batchCountLabel": "批次不重複數量",
+    "batchCountHint": "一次生成 1–20 輪不重複開局",
+    "fenFormatLabel": "FEN 格式",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "排除標準西洋棋開局（#518 RNBQKBNR）",
+    "generateSingleButton": "隨機生成開局",
+    "generateBatchButton": "批次生成 {count} 個不重複開局",
+    "standardPresetButton": "跳至標準 #518",
+    "badgeStandard": "標準開局",
+    "badgeVariant": "Chess960 變體",
+    "copyAll": "複製全部",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "boardAriaLabel": "SP #{id}（{rank}）的 Chess960 初始棋盤預覽",
+    "emptyMiddleRanks": "空置中盤格（第 6–3 排：8/8/8/8）",
+    "statKingLabel": "王所在列",
+    "statRooksLabel": "雙車列位（后翼·王翼）",
+    "statBishopsLabel": "雙象列位（淺格·深格）",
+    "statCastlingLabel": "Shredder 易位權",
+    "copyFenButton": "複製 FEN",
+    "fenCopiedButton": "FEN 已複製！",
+    "batchListTitle": "已生成賽事開局列表（共 {count} 輪不重複）",
+    "batchListHint": "點擊任意輪次即可在上方棋盤預覽",
+    "roundLabel": "第 {round} 輪"
+  }
+}

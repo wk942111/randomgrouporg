@@ -1,0 +1,188 @@
+{
+  "name": "Generator Chess960",
+  "summary": "Losuj uczciwe pozycje początkowe szachów losowych Fischera (SP #0–#959) z dekodowaniem Scharnagla, 8-kolumnową szachownicą, X-FEN i Shredder-FEN.",
+  "meta": {
+    "title": "Generator Chess960 – Szachy Losowe Fischera #0–#959",
+    "description": "Darmowy generator Chess960 do losowania 960 ustawień szachów losowych Fischera (#0–#959). Dekoduj indeksy, sprawdzaj 8-kolumnową szachownicę i eksportuj CSV."
+  },
+  "seoKeywords": {
+    "primary": "generator Chess960",
+    "secondary": [
+      "szachy losowe Fischera",
+      "pozycja Chess960",
+      "numer Scharnagla",
+      "zapis FEN Chess960"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora Chess960",
+    "howTo": "Jak Używać Generatora Chess960",
+    "useCases": "Zastosowania Szachów Losowych Fischera",
+    "faq": "Najczęstsze Pytania o Generator Chess960"
+  },
+  "title": "Generator Chess960",
+  "subtitle": "Losuj bezstronne pozycje szachów losowych Fischera (SP #0–#959), dekoduj dowolny numer Scharnagla, sprawdzaj szachownicę i kopiuj X-FEN lub Shredder-FEN.",
+  "directAnswer": "Generator Chess960 losuje bezstronne pozycje początkowe szachów losowych Fischera spośród wszystkich 960 legalnych ustawień (SP #0–#959) za pomocą oficjalnej bijektywnej numeracji Reinharda Scharnagla i lokalnej losowości Web Crypto. Każda pozycja zapewnia różnobarwne gońce, króla między wieżami oraz natychmiastowy eksport X-FEN i Shredder-FEN bez wysyłania danych na serwer.",
+  "features": [
+    "Precyzyjny oficjalny dekoder FIDE Scharnagla SP #0–#959 zweryfikowany dla #0 (BBQNNRKR), #518 (RNBQKBNR) i #959 (RKRNNQBB)",
+    "Kryptograficznie bezpieczne losowanie Web Crypto randomInt(960) z metodą odrzucania i opcją pominięcia standardu #518",
+    "Dwukolorowy podgląd 8-kolumnowej szachownicy pokazujący obie linie bazowe, pionki oraz kolumny króla, wież i gońców",
+    "Natychmiastowy zapis X-FEN i Shredder-FEN jednym kliknięciem oraz seryjne losowanie 1–20 rund bez powtórzeń do TXT/CSV",
+    "W 100% lokalne działanie w przeglądarce bez rejestracji i bez wysyłania historii rozgrywek ani list turniejowych na serwer"
+  ],
+  "quickFacts": [
+    {
+      "label": "Legalne Pozycje",
+      "value": "960 ustawień (SP #0–#959; #518 = klasyczne)"
+    },
+    {
+      "label": "Wzór Kombinatoryczny",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "Standardy FEN",
+      "value": "X-FEN (KQkq) i Shredder-FEN (np. HAha)"
+    },
+    {
+      "label": "Losowość i Prywatność",
+      "value": "Web Crypto równomiernie (1/960, lokalnie)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz pojedyncze losowanie, serię rund lub wyszukiwanie",
+      "description": "Ustaw 1–20 rund bez powtórzeń, opcjonalnie wyklucz klasyczne otwarcie #518 lub wpisz dowolny indeks od 0 do 959, aby od razu go zdekodować."
+    },
+    {
+      "title": "Sprawdź 8-kolumnową szachownicę i kolumny figur",
+      "description": "Obejrzyj symetryczne linie początkowe z pionkami oraz sprawdź kolumnę króla, wież roszadowych i obu gońców."
+    },
+    {
+      "title": "Skopiuj X-FEN, Shredder-FEN lub eksportuj CSV",
+      "description": "Przełącz format FEN i skopiuj ciąg jednym kliknięciem albo pobierz cały harmonogram rund w pliku TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Klubowe rozgrywki w szachy losowe Fischera na żywo",
+      "description": "Wylosuj świeże ustawienie przed każdą rundą klubową i ustaw drewniane szachownice według podglądu 8 kolumn bez drukowanych tabel."
+    },
+    {
+      "title": "Turnieje wielorundowe z unikalną pozycją Chess960",
+      "description": "Wygeneruj do 20 niepowtarzających się ustawień jednym kliknięciem, przełączaj podgląd rund i zapisz arkusz sędziowski w CSV."
+    },
+    {
+      "title": "Testy silników szachowych z zapisem FEN Chess960",
+      "description": "Wklej czyste ciągi X-FEN lub Shredder-FEN bezpośrednio do Stockfisha, Lichess lub Chess.com, aby ocenić równowagę debiutu."
+    },
+    {
+      "title": "Analiza każdego numeru Scharnagla i standardu #518",
+      "description": "Wpisz #0, #518, #959 lub indeks z transmisji turniejowej, aby porównać prawa roszady i taktykę względem szachów klasycznych."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Czym jest numer Scharnagla w szachach losowych Fischera?",
+      "answer": "Numer Scharnagla to oficjalny indeks FIDE od 0 do 959 przypisujący bijektywnie każdą poprawną linię początkową. Zgodnie z algorytmem Reinharda Scharnagla #0 oznacza BBQNNRKR, #518 klasyczne RNBQKBNR, a #959 lustrzane RKRNNQBB."
+    },
+    {
+      "question": "Dlaczego istnieje dokładnie 960 wariantów dla pozycji Chess960?",
+      "answer": "Dwie reguły FIDE określają pierwszą linię: gońce muszą stać na polach przeciwnych kolorów, a król między wieżami. Iloczyn 4 jasnych pól, 4 ciemnych pól, 6 pól dla hetmana, C(5,2)=10 dla pary skoczków i 1 kolejności W-K-W daje 4 × 4 × 6 × 10 × 1 = 960."
+    },
+    {
+      "question": "Czym różni się X-FEN od Shredder-FEN w zapisie FEN Chess960?",
+      "answer": "Układ figur jest identyczny, różni się tylko oznaczenie roszady. W pozycji startowej X-FEN zapisuje KQkq bez wieloznaczności, natomiast Shredder-FEN podaje dokładne litery kolumn wież, np. HAha dla #518 lub HFhf dla #0."
+    },
+    {
+      "question": "Jak działa roszada z dowolnej pozycji Chess960?",
+      "answer": "Niezależnie od startowych kolumn króla i wież roszada zawsze kończy się na klasycznych polach: u białych krótka (0-0) ustawia króla na g1 i wieżę na f1, a długa (0-0-0) króla na c1 i wieżę na d1, gdy obie figury nie ruszyły się i droga jest wolna oraz bezpieczna."
+    },
+    {
+      "question": "Czy można wykluczyć standardową pozycję #518 podczas losowania?",
+      "answer": "Tak, zaznaczenie wykluczenia #518 usuwa RNBQKBNR z puli losowania, dzięki czemu każde kliknięcie wybiera równomiernie spośród pozostałych 959 wariantów z prawdopodobieństwem dokładnie 1/959."
+    },
+    {
+      "question": "Czy generator Chess960 jest uczciwy i chroni prywatność?",
+      "answer": "Każde losowanie działa lokalnie w przeglądarce przy użyciu kryptograficznego Web Crypto API (crypto.getRandomValues) z metodą odrzucania i tasowaniem Fisher–Yates bez powtórzeń. Żadne dane nie są wysyłane na serwer."
+    }
+  ],
+  "guide": {
+    "title": "Wyprowadzenie Kombinatoryczne i Tabela Scharnagla",
+    "intro": "Każda poprawna linia bazowa odpowiada unikalnej liczbie 0–959 w bijekcji Reinharda Scharnagla i jest losowana lokalnie przez Web Crypto randomInt(960).",
+    "combTitle": "Dlaczego dokładnie 960 pozycji (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "Etap",
+    "combColRule": "Reguła FIDE i wolne pola",
+    "combColWays": "Możliwości",
+    "combColTotal": "Łącznie",
+    "combStep1Piece": "Goniec białopolowy (B)",
+    "combStep1Rule": "Ustawiony na b1, d1, f1 lub h1 (4 jasne pola)",
+    "combStep2Piece": "Goniec czarnopolowy (B)",
+    "combStep2Rule": "Ustawiony na a1, c1, e1 lub g1 (4 ciemne pola)",
+    "combStep3Piece": "Hetman (Q)",
+    "combStep3Rule": "Ustawiony na jednej z 6 pozostałych pustych kolumn",
+    "combStep4Piece": "Dwa skoczki (N, N)",
+    "combStep4Rule": "Wybór 2 z 5 pustych kolumn: C(5,2) = 10",
+    "combStep5Piece": "Wieża, Król, Wieża (R, K, R)",
+    "combStep5Rule": "Jedna kolejność na ostatnich 3 kolumnach (król między wieżami)",
+    "benchTitle": "Oficjalne Punkty Odniesienia Scharnagla (#0, #518, #959)",
+    "benchColSp": "SP #",
+    "benchColRank": "Linia bazowa",
+    "benchColCastling": "Shredder",
+    "benchColNote": "Opis",
+    "benchNote0": "Pierwszy indeks: gońce na a1/b1, wieże na f1/h1",
+    "benchNote518": "Klasyczna pozycja startowa szachów tradycyjnych",
+    "benchNote959": "Ostatni indeks: lustrzane odbicie #0 (gońce g1/h1)",
+    "compTitle": "Chess960 kontra Szachy Klasyczne (SP #518)",
+    "compColMetric": "Kryterium",
+    "compCol960": "Chess960 (Fischer Random)",
+    "compColStd": "Szachy Klasyczne (#518)",
+    "compRowPositionsLabel": "Liczba pozycji startowych",
+    "compRowPositions960": "960 symetrycznych ustawień (SP #0–#959)",
+    "compRowPositionsStd": "1 stałe ustawienie (RNBQKBNR)",
+    "compRowTheoryLabel": "Przygotowanie debiutowe",
+    "compRowTheory960": "Premiuje liczenie wariantów od 1. posunięcia",
+    "compRowTheoryStd": "Duży nacisk na zapamiętane warianty teorii",
+    "compRowCastlingLabel": "Pola docelowe roszady",
+    "compRowCastling960": "Zawsze g1/f1 (0-0) i c1/d1 (0-0-0) z dowolnej kolumny",
+    "compRowCastlingStd": "Król e1→g1/c1, wieże h1→f1 lub a1→d1",
+    "compRowBestForLabel": "Najlepsze dla",
+    "compRowBestFor960": "Turniejów klubowych, Freestyle i testów silników",
+    "compRowBestForStd": "Partii rankingowych FIDE i nauki repertuaru",
+    "algorithmTitle": "Bijekcja Scharnagla i Prywatność Bez Wysyłania",
+    "algorithmBody": "Pojedyncze losowanie stosuje próbkowanie z odrzucaniem Web Crypto (randomInt(960)) dające dokładnie 1/960 prawdopodobieństwa bez błędu modulo; serie rund tasuje lokalnie algorytm Fisher–Yates bez przesyłania danych na serwer.",
+    "moreToolsPrompt": "Organizujesz cały turniej szachowy? Połącz z:",
+    "linkBracket": "Generator Drabinki Turniejowej",
+    "linkRoundRobin": "Generator Tabeli Każdy z Każdym",
+    "linkDiceRoller": "Rzut Kostką Online"
+  },
+  "ui": {
+    "spLookupLabel": "Indeks Scharnagla SP # (0–959)",
+    "spLookupHint": "Wpisz oficjalny numer (#518 = klasyczne)",
+    "batchCountLabel": "Unikalne pozycje",
+    "batchCountHint": "Wygeneruj 1–20 rund bez powtórzeń",
+    "fenFormatLabel": "Format FEN",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "Wyklucz klasyczne otwarcie (#518 RNBQKBNR)",
+    "generateSingleButton": "Losuj Pozycję",
+    "generateBatchButton": "Losuj {count} Unikalnych Pozycji",
+    "standardPresetButton": "Przejdź do #518",
+    "badgeStandard": "Szachy Klasyczne",
+    "badgeVariant": "Wariant Chess960",
+    "copyAll": "Kopiuj Wszystko",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "boardAriaLabel": "Podgląd szachownicy Chess960 dla SP #{id} ({rank})",
+    "emptyMiddleRanks": "Puste środkowe linie (8/8/8/8)",
+    "statKingLabel": "Kolumna króla",
+    "statRooksLabel": "Wieże (Hetman · Król)",
+    "statBishopsLabel": "Gońce (Jasny · Ciemny)",
+    "statCastlingLabel": "Roszada Shredder",
+    "copyFenButton": "Kopiuj FEN",
+    "fenCopiedButton": "FEN skopiowany!",
+    "batchListTitle": "Wylosowane Rundy Turnieju ({count} unikalnych)",
+    "batchListHint": "Kliknij rundę, aby wyświetlić jej szachownicę powyżej",
+    "roundLabel": "Runda {round}"
+  }
+}

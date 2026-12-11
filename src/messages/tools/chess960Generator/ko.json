@@ -1,0 +1,188 @@
+{
+  "name": "체스960 생성기",
+  "summary": "FIDE 공식 샤르나글 번호 0–959 기반 피셔 랜덤 체스 초기 포지션을 생성합니다. 8열 체스판 미리보기, X-FEN·Shredder-FEN 복사 및 CSV 내보내기 지원.",
+  "meta": {
+    "title": "체스960 생성기 – 피셔 랜덤 체스 0–959 및 FEN",
+    "description": "무료 체스960 생성기로 피셔 랜덤 체스 0–959 초기 배치를 무작위 추첨하세요. 공식 샤르나글 번호 디코딩, 8열 체스판 미리보기 및 대회용 CSV 내보내기 지원."
+  },
+  "seoKeywords": {
+    "primary": "체스960 생성기",
+    "secondary": [
+      "피셔 랜덤 체스",
+      "체스960 포지션",
+      "샤르나글 번호",
+      "체스960 FEN 코드"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "체스960 생성기 핵심 사양",
+    "howTo": "체스960 포지션 생성 및 디코딩 방법",
+    "useCases": "피셔 랜덤 체스 활용 시나리오",
+    "faq": "체스960 생성기 자주 묻는 질문"
+  },
+  "title": "체스960 생성기",
+  "subtitle": "FIDE 공식 SP #0–#959 피셔 랜덤 체스 배치를 공정하게 추첨하고 8열 체스판 미리보기와 X-FEN·Shredder-FEN을 즉시 복사하세요.",
+  "directAnswer": "체스960 생성기는 국제체스연맹(FIDE) 공식 샤르나글 0–959 전단사 번호 체계와 브라우저 로컬 Web Crypto 암호화 난수로 합법적인 피셔 랜덤 체스 초기 배치 960가지를 균등 추첨합니다. 모든 배치는 서로 다른 색상의 비숍과 두 룩 사이의 킹 규칙을 준수하며 X-FEN과 Shredder-FEN을 서버 전송 없이 생성합니다.",
+  "features": [
+    "FIDE 공식 샤르나글 0–959 전단사 알고리즘 정밀 구현 (#0 BBQNNRKR, #518 RNBQKBNR, #959 RKRNNQBB 검증)",
+    "브라우저 Web Crypto 기각 샘플링 기반 무편향 추첨 및 표준 체스 #518 제외 옵션 제공",
+    "흑 8·7랭크와 백 2·1랭크를 한눈에 보여주는 8열 2색 체스판 미리보기 및 킹·룩·비숍 파일 요약",
+    "X-FEN 및 Shredder-FEN 원클릭 복사, 1–20라운드 중복 없는 일괄 생성과 TXT/CSV 내보내기",
+    "회원가입 없이 브라우저 로컬에서 100% 실행되며 대회 기록이나 포지션 데이터를 서버로 전송하지 않음"
+  ],
+  "quickFacts": [
+    {
+      "label": "합법 초기 배치 수",
+      "value": "960가지 (SP #0–#959, #518은 표준 체스)"
+    },
+    {
+      "label": "조합 유도 공식",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "지원 FEN 형식",
+      "value": "X-FEN (KQkq) 및 Shredder-FEN (예: HAha)"
+    },
+    {
+      "label": "난수 및 개인정보",
+      "value": "Web Crypto 균등 난수 (1/960, 로컬 처리)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "단일 추첨, 다라운드 일괄 생성 또는 번호 조회 선택",
+      "description": "1–20라운드 중복 없는 생성 개수를 지정하고 필요 시 표준 오프닝 #518을 제외하거나 0–959 번호를 직접 입력해 즉시 디코딩합니다."
+    },
+    {
+      "title": "8열 체스판 미리보기와 주요 기물 열 확인",
+      "description": "흑백 대칭 백랭크와 폰 열을 확인하고 하단 요약 카드에서 킹 위치, 양쪽 룩 파일, 밝은·어두운 칸 비숍 좌표를 점검합니다."
+    },
+    {
+      "title": "FEN 복사 또는 대회용 TXT/CSV 내보내기",
+      "description": "X-FEN과 Shredder-FEN을 전환해 원클릭 복사하거나 전체 라운드 배치를 TXT/CSV 파일로 저장합니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "오프라인 클럽 피셔 랜덤 체스 대국 세팅",
+      "description": "정기 모임이나 래피드 대국 직전 포지션을 추첨하고 8열 체스판 미리보기를 보며 실제 보드에 즉시 기물을 배치할 수 있습니다."
+    },
+    {
+      "title": "다라운드 토너먼트 중복 없는 체스960 포지션 운영",
+      "description": "심판이 최대 20라운드 분량의 중복 없는 배치를 한 번에 생성하고 라운드별 화면 표시와 공식 CSV 기록 보관을 간편하게 처리합니다."
+    },
+    {
+      "title": "체스 엔진 분석용 체스960 FEN 코드 내보내기",
+      "description": "정확한 X-FEN 또는 Shredder-FEN 문자열을 Stockfish, Lichess, Chess.com에 바로 붙여넣어 오프닝 유불리를 분석합니다."
+    },
+    {
+      "title": "특정 샤르나글 번호 조회 및 표준 #518 비교 학습",
+      "description": "#0, #518, #959 또는 중계 대국의 번호를 입력해 캐슬링 권한과 백랭크 구조가 전술 전개에 미치는 영향을 비교합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "피셔 랜덤 체스에서 샤르나글 번호란 무엇인가요?",
+      "answer": "샤르나글 번호는 FIDE가 공식 채택한 0부터 959까지의 일대일 번호 체계로, 각 정수가 하나의 합법적 백랭크 배열에 정확히 대응합니다. #0은 BBQNNRKR, #518은 전통 표준 체스 RNBQKBNR, #959는 RKRNNQBB로 디코딩됩니다."
+    },
+    {
+      "question": "체스960 포지션이 정확히 960가지인 수학적 이유는 무엇인가요?",
+      "answer": "비숍 두 개가 서로 다른 색 칸에 놓이고 킹이 두 룩 사이에 있어야 한다는 두 가지 규칙 때문입니다. 밝은 칸 비숍 4가지, 어두운 칸 비숍 4가지, 퀸 6가지, 나이트 두 개 C(5,2)=10가지, 남은 3칸에 R-K-R 고정 배치 1가지를 곱하면 4 × 4 × 6 × 10 × 1 = 960이 됩니다."
+    },
+    {
+      "question": "체스960 FEN 코드에서 X-FEN과 Shredder-FEN의 차이는 무엇인가요?",
+      "answer": "두 표기 모두 기물 배치 문자열은 동일하지만 캐슬링 권한 표기가 다릅니다. 초기 배치에서 X-FEN은 KQkq를 사용하는 반면, Shredder-FEN은 두 룩이 위치한 파일 문자를 직접 적어 #518은 HAha, #0은 HFhf로 표기합니다."
+    },
+    {
+      "question": "임의의 체스960 포지션에서 캐슬링은 어떻게 수행하나요?",
+      "answer": "킹과 룩의 시작 열과 무관하게 캐슬링 도착 칸은 표준 체스와 동일합니다. 백 기준 킹사이드(0-0)는 킹 g1·룩 f1, 퀸사이드(0-0-0)는 킹 c1·룩 d1으로 이동하며 두 기물이 미이동 상태이고 경로가 비어 있으며 공격받지 않아야 합니다."
+    },
+    {
+      "question": "추첨 시 표준 오프닝 #518을 제외할 수 있나요?",
+      "answer": "표준 체스 오프닝(#518) 제외 옵션을 켜면 RNBQKBNR을 후보에서 제거하고 나머지 959개 변형 배치에서 정확히 1/959 균등 확률로 추첨합니다. 언제든 #518 바로가기 버튼으로 표준 배치와 비교할 수 있습니다."
+    },
+    {
+      "question": "체스960 생성기의 무작위성과 개인정보 보호는 안전한가요?",
+      "answer": "모든 추첨은 브라우저 내부에서 Web Crypto API(crypto.getRandomValues) 기각 샘플링과 Fisher–Yates 셔플 알고리즘으로 로컬 실행됩니다. 추첨 이력이나 토너먼트 목록은 외부 서버로 전송되거나 저장되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "960가지 조합 유도 및 공식 샤르나글 기준표",
+    "intro": "모든 합법적 백랭크는 라인하르트 샤르나글의 결정론적 전단사 매핑으로 0–959에 대응하며, 브라우저 로컬 Web Crypto randomInt(960)로 편향 없이 추첨됩니다.",
+    "combTitle": "960가지 초기 배치의 결정론적 조합 유도 (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "배치 단계",
+    "combColRule": "FIDE 규칙 및 남은 빈 칸",
+    "combColWays": "경우의 수",
+    "combColTotal": "누적 곱",
+    "combStep1Piece": "밝은 칸 비숍 (B)",
+    "combStep1Rule": "b1, d1, f1, h1 중 밝은 칸 1곳 선택",
+    "combStep2Piece": "어두운 칸 비숍 (B)",
+    "combStep2Rule": "a1, c1, e1, g1 중 어두운 칸 1곳 선택",
+    "combStep3Piece": "퀸 (Q)",
+    "combStep3Rule": "남은 빈 열 6곳 중 임의의 1곳 배치",
+    "combStep4Piece": "나이트 2개 (N, N)",
+    "combStep4Rule": "남은 빈 열 5곳 중 2곳 선택: C(5,2) = 10",
+    "combStep5Piece": "룩·킹·룩 (R, K, R)",
+    "combStep5Rule": "마지막 빈 열 3곳에 왼쪽부터 R-K-R 유일 배치 (킹이 두 룩 사이)",
+    "benchTitle": "공식 샤르나글 기준 번호 비교 (#0, #518, #959)",
+    "benchColSp": "SP 번호",
+    "benchColRank": "백 백랭크",
+    "benchColCastling": "Shredder",
+    "benchColNote": "기준 설명",
+    "benchNote0": "첫 번째 번호 배치: 비숍 a1/b1, 룩 f1/h1",
+    "benchNote518": "전통 표준 체스와 완전히 동일한 기준 배치",
+    "benchNote959": "마지막 번호 배치: #0의 좌우 대칭 (비숍 g1/h1)",
+    "compTitle": "체스960 vs 표준 체스 (SP #518) 비교",
+    "compColMetric": "비교 항목",
+    "compCol960": "Chess960 (피셔 랜덤)",
+    "compColStd": "표준 체스 (#518)",
+    "compRowPositionsLabel": "초기 배치 수",
+    "compRowPositions960": "흑백 대칭 960가지 (SP #0–#959)",
+    "compRowPositionsStd": "고정 1가지 (RNBQKBNR)",
+    "compRowTheoryLabel": "오프닝 암기 비중",
+    "compRowTheory960": "암기 부담을 줄이고 첫 수부터 계산력과 창의성 중시",
+    "compRowTheoryStd": "깊은 오프닝 이론과 정석 암기 비중이 높음",
+    "compRowCastlingLabel": "캐슬링 도착 칸",
+    "compRowCastling960": "시작 열과 무관하게 g1/f1(0-0) 및 c1/d1(0-0-0)",
+    "compRowCastlingStd": "킹 e1→g1/c1, 룩 h1/a1→f1/d1",
+    "compRowBestForLabel": "추천 활용 분야",
+    "compRowBestFor960": "클럽 이벤트, 프리스타일 체스 대회, 엔진 테스트",
+    "compRowBestForStd": "공식 레이팅 대국 및 고전 오프닝 레퍼토리 학습",
+    "algorithmTitle": "샤르나글 전단사 알고리즘과 무전송 로컬 보안",
+    "algorithmBody": "단일 추첨은 Web Crypto 기각 샘플링 randomInt(960)로 모든 번호에 정확히 1/960 확률을 부여하며, 일괄 추첨은 Fisher–Yates 셔플을 브라우저 로컬에서만 수행해 서버 업로드가 전혀 발생하지 않습니다.",
+    "moreToolsPrompt": "체스 대회를 함께 준비 중이라면:",
+    "linkBracket": "토너먼트 대진표 생성기",
+    "linkRoundRobin": "풀리그 라운드 로빈 일정 생성기",
+    "linkDiceRoller": "온라인 주사위 굴리기"
+  },
+  "ui": {
+    "spLookupLabel": "샤르나글 SP # (0–959)",
+    "spLookupHint": "공식 번호 직접 입력 (#518 = 표준 체스)",
+    "batchCountLabel": "중복 없는 생성 수",
+    "batchCountHint": "1–20라운드 분량 일괄 추첨",
+    "fenFormatLabel": "FEN 표기 형식",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "표준 체스 오프닝 제외 (#518 RNBQKBNR)",
+    "generateSingleButton": "무작위 포지션 생성",
+    "generateBatchButton": "중복 없이 {count}개 생성",
+    "standardPresetButton": "표준 #518 보기",
+    "badgeStandard": "표준 체스",
+    "badgeVariant": "변형 포지션",
+    "copyAll": "전체 복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "boardAriaLabel": "SP #{id} ({rank}) 체스960 초기 보드 미리보기",
+    "emptyMiddleRanks": "빈 중앙 랭크 (6–3랭크: 8/8/8/8)",
+    "statKingLabel": "킹 위치",
+    "statRooksLabel": "룩 위치 (Q · K)",
+    "statBishopsLabel": "비숍 (밝은 · 어두운 칸)",
+    "statCastlingLabel": "Shredder 캐슬링",
+    "copyFenButton": "FEN 복사",
+    "fenCopiedButton": "FEN 복사됨!",
+    "batchListTitle": "생성된 대회 라운드 목록 (중복 없음 {count}개)",
+    "batchListHint": "라운드를 클릭하면 위 체스판에서 미리볼 수 있습니다",
+    "roundLabel": "{round}라운드"
+  }
+}

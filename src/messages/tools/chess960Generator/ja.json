@@ -1,0 +1,188 @@
+{
+  "name": "チェス960 ジェネレーター",
+  "summary": "FIDE公式のシャルナーグル番号0–959に基づくチェス960（フィッシャーランダムチェス）初期配置を瞬時に生成。8列盤面プレビュー、X-FEN・Shredder-FEN対応。",
+  "meta": {
+    "title": "チェス960 ジェネレーター – 初期配置 0–959 と FEN",
+    "description": "無料のチェス960生成ツール。フィッシャーランダムチェス全960通りの配列を公式番号で復号・8列盤面表示し、X-FENや大会用CSVで出力できます。"
+  },
+  "seoKeywords": {
+    "primary": "チェス960",
+    "secondary": [
+      "フィッシャーランダムチェス",
+      "チェス960初期配置",
+      "シャルナーグル番号",
+      "チェス960 FEN形式"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "チェス960 仕様と確率の概要",
+    "howTo": "チェス960初期配置の生成・復号手順",
+    "useCases": "フィッシャーランダムチェス活用シーン",
+    "faq": "チェス960 よくある質問"
+  },
+  "title": "チェス960 ジェネレーター",
+  "subtitle": "FIDE公式SP #0–#959の初期配置を偏りなく抽選し、8列の二色チェス盤プレビューとX-FEN／Shredder-FENを即座にコピーできます。",
+  "directAnswer": "チェス960ジェネレーターは、国際チェス連盟（FIDE）採用のシャルナーグル公式番号0–959とブラウザ内Web Crypto暗号論的乱数により、全960通りの合法なフィッシャーランダムチェス初期配置を均等に生成します。異色ビショップと両ルーク間のキング制約を厳守し、X-FENとShredder-FENをサーバー送信なしで出力します。",
+  "features": [
+    "シャルナーグル公式0–959全単射アルゴリズムを厳密実装（#0=BBQNNRKR、#518=RNBQKBNR、#959=RKRNNQBBを検証済み）",
+    "Web Crypto APIの棄却サンプリングによる無偏抽選と通常チェス#518除外オプションを搭載",
+    "8列二色盤面で黒8・7段と白2・1段の対称配置およびキング・ルーク・ビショップ座標を一目で確認",
+    "X-FENとShredder-FENをワンクリックコピー、最大20ラウンドの重複なし一括生成とTXT/CSV出力に対応",
+    "完全ブラウザローカル処理で会員登録不要、抽選履歴や大会リストの外部送信は一切なし"
+  ],
+  "quickFacts": [
+    {
+      "label": "合法配置の総数",
+      "value": "960通り（SP #0–#959、#518が通常チェス）"
+    },
+    {
+      "label": "組み合わせ導出式",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "対応FEN規格",
+      "value": "X-FEN（KQkq）およびShredder-FEN（例: HAha）"
+    },
+    {
+      "label": "乱数方式とプライバシー",
+      "value": "Web Crypto一様乱数（1/960、ローカル完結）"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "単発抽選・一括生成・番号指定を選ぶ",
+      "description": "1〜20ラウンドの生成数を設定し、必要に応じ#518を除外するか0〜959を直接入力して復号します。"
+    },
+    {
+      "title": "8列盤面と各駒の列を確認",
+      "description": "白黒対称のバックランクとポーン列、キング・ルーク・ビショップ座標を一目で照合します。"
+    },
+    {
+      "title": "FENコピーまたはCSV出力",
+      "description": "X-FENとShredder-FENを切り替えてコピーするか、全ラウンドをTXT/CSVで保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "対面フィッシャーランダムチェス例会",
+      "description": "対局前に抽選し、8列盤面を見ながら実物ボードへ即座に駒を並べられます。"
+    },
+    {
+      "title": "大会の重複なしチェス960初期配置",
+      "description": "最大20ラウンドを一括生成し、クリック表示と審判用CSV出力に対応します。"
+    },
+    {
+      "title": "エンジン解析へのチェス960 FEN形式出力",
+      "description": "X-FENやShredder-FENをStockfishやLichessへ貼り付けて序盤を検証できます。"
+    },
+    {
+      "title": "任意のシャルナーグル番号と#518比較",
+      "description": "#0・#518・#959や中継番号を入力し、キャスリングや駒配置の違いを学習できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "フィッシャーランダムチェスのシャルナーグル番号とは何ですか？",
+      "answer": "シャルナーグル番号は、FIDEが採用する0から959までの公式一対一番号体系です。ラインハルト・シャルナーグルの規則により、#0はBBQNNRKR、#518は通常チェスと同一のRNBQKBNR、#959はRKRNNQBBに一意に復号されます。"
+    },
+    {
+      "question": "チェス960初期配置がちょうど960通りになる数学的理由は？",
+      "answer": "ビショップ2枚を白マス・黒マスに1枚ずつ置き、キングを両ルークの間に配置する2条件で決まります。白マス象4通り×黒マス象4通り×クイーン6通り×ナイト2枚C(5,2)=10通り×残3マスへのR-K-R固定1通りで、4×4×6×10×1=960通りです。"
+    },
+    {
+      "question": "チェス960 FEN形式でX-FENとShredder-FENはどう違いますか？",
+      "answer": "盤面の駒配置部分は同一ですがキャスリング権の表記が異なります。初期配置ではX-FENがKQkqと記述するのに対し、Shredder-FENは両ルークの列文字を用いて#518ならHAha、#0ならHFhfのように明示します。"
+    },
+    {
+      "question": "どの初期配置でもキャスリングの移動先は同じですか？",
+      "answer": "はい、キングとルークの初期位置に関わらず最終到達マスは通常チェスと同一です。白のキングサイド（0-0）はキングg1・ルークf1、クイーンサイド（0-0-0）はキングc1・ルークd1となり、未移動かつ経路が安全で空いていることが条件です。"
+    },
+    {
+      "question": "抽選時に標準チェスの#518を除外できますか？",
+      "answer": "標準開局#518除外チェックを有効にするとRNBQKBNRを母集団から外し、残り959通りの変則配置から厳密に1/959の一様確率で抽選します。ボタン一つで#518比較へ戻すことも可能です。"
+    },
+    {
+      "question": "乱数の公平性とブラウザ上のプライバシーは保証されますか？",
+      "answer": "抽選はすべてユーザーのブラウザ内ローカルでWeb Crypto API（crypto.getRandomValues）の棄却サンプリングとFisher–Yatesシャッフルを実行します。生成結果や大会データがサーバーへ送信されることはありません。"
+    }
+  ],
+  "guide": {
+    "title": "960通りの組み合わせ導出と公式シャルナーグル基準表",
+    "intro": "合法な初期配置はすべてラインハルト・シャルナーグルの全単射により0–959へ一意対応し、ブラウザ内Web CryptoのrandomInt(960)で偏りなく抽出されます。",
+    "combTitle": "全960通りの決定的組み合わせ導出（4 × 4 × 6 × 10 × 1）",
+    "combColPiece": "配置ステップ",
+    "combColRule": "FIDE制約と残り空きマス",
+    "combColWays": "通り数",
+    "combColTotal": "累積数",
+    "combStep1Piece": "白マスビショップ（B）",
+    "combStep1Rule": "b1・d1・f1・h1の白マス4箇所から選択",
+    "combStep2Piece": "黒マスビショップ（B）",
+    "combStep2Rule": "a1・c1・e1・g1の黒マス4箇所から選択",
+    "combStep3Piece": "クイーン（Q）",
+    "combStep3Rule": "残りの空き6列から任意に1箇所を選択",
+    "combStep4Piece": "ナイト2枚（N, N）",
+    "combStep4Rule": "残り5列から2箇所を選ぶC(5,2)=10通り",
+    "combStep5Piece": "ルーク・キング・ルーク（R, K, R）",
+    "combStep5Rule": "残り3列に左からR-K-Rを一意配置（両ルーク間にキング）",
+    "benchTitle": "公式シャルナーグル基準チェックポイント（#0・#518・#959）",
+    "benchColSp": "SP番号",
+    "benchColRank": "白バックランク",
+    "benchColCastling": "Shredder",
+    "benchColNote": "特徴と基準解説",
+    "benchNote0": "先頭番号配置：ビショップa1/b1、ルークf1/h1",
+    "benchNote518": "従来の標準チェスと完全一致する基準配置",
+    "benchNote959": "末尾番号配置：#0の完全左右反転（ビショップg1/h1）",
+    "compTitle": "チェス960と標準チェス（SP #518）の比較",
+    "compColMetric": "比較項目",
+    "compCol960": "ランダム配置（0–959）",
+    "compColStd": "標準チェス（#518）",
+    "compRowPositionsLabel": "初期配置の種類",
+    "compRowPositions960": "白黒対称の960通り（SP #0–#959）",
+    "compRowPositionsStd": "固定1通り（RNBQKBNR）",
+    "compRowTheoryLabel": "序盤定跡の比重",
+    "compRowTheory960": "暗記依存を抑え1手目から構想力と読みを重視",
+    "compRowTheoryStd": "深い定跡研究とオープニング暗記の比重が高い",
+    "compRowCastlingLabel": "キャスリング最終位置",
+    "compRowCastling960": "どのルーク列からでもg1/f1（0-0）・c1/d1（0-0-0）",
+    "compRowCastlingStd": "キングe1→g1/c1、ルークh1/a1→f1/d1",
+    "compRowBestForLabel": "向いている用途",
+    "compRowBestFor960": "クラブ例会、フリースタイル大会、エンジン検証",
+    "compRowBestForStd": "公式レーティング対局、伝統定跡の体系学習",
+    "algorithmTitle": "シャルナーグル全単射とゼロアップロード設計",
+    "algorithmBody": "単発生成ではブラウザローカルのWeb Crypto棄却サンプリングrandomInt(960)で各番号を厳密1/960確率で抽出し、複数生成はFisher–Yatesシャッフルで重複を排除します。データは一切サーバーへ送信されません。",
+    "moreToolsPrompt": "大会運営に便利な関連ツール：",
+    "linkBracket": "トーナメント表ジェネレーター",
+    "linkRoundRobin": "総当たりリーグ対戦表メーカー",
+    "linkDiceRoller": "オンラインサイコロツール"
+  },
+  "ui": {
+    "spLookupLabel": "シャルナーグル番号（0–959）",
+    "spLookupHint": "任意の公式番号を入力（#518＝標準配置）",
+    "batchCountLabel": "重複なし生成数",
+    "batchCountHint": "1〜20ラウンド分を一括抽選",
+    "fenFormatLabel": "FEN形式",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "標準チェス配置（#518 RNBQKBNR）を除外する",
+    "generateSingleButton": "ランダム配置を生成",
+    "generateBatchButton": "{count}件の重複なし配置を生成",
+    "standardPresetButton": "標準 #518 を表示",
+    "badgeStandard": "標準チェス",
+    "badgeVariant": "変則配置",
+    "copyAll": "すべてコピー",
+    "copied": "コピー完了！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "boardAriaLabel": "SP #{id}（{rank}）のチェス960初期盤面プレビュー",
+    "emptyMiddleRanks": "空き中盤段（6〜3段目：8/8/8/8）",
+    "statKingLabel": "キング列",
+    "statRooksLabel": "両ルーク列（Q・K）",
+    "statBishopsLabel": "ビショップ（白・黒マス）",
+    "statCastlingLabel": "Shredder権",
+    "copyFenButton": "FENコピー",
+    "fenCopiedButton": "FENコピー済み！",
+    "batchListTitle": "生成された大会ラウンド一覧（重複なし {count}件）",
+    "batchListHint": "各ラウンドをクリックすると上の盤面でプレビューできます",
+    "roundLabel": "第{round}回戦"
+  }
+}

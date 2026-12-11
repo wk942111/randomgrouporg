@@ -1,0 +1,188 @@
+{
+  "name": "Chess960-generator",
+  "summary": "Slumpa rättvisa startpositioner i Fischer Random-schack (SP #0–#959) med officiell Scharnagl-avkodning, 8-linjers brädvy, X-FEN och Shredder-FEN.",
+  "meta": {
+    "title": "Chess960-generator – Fischer Random-schack #0–#959",
+    "description": "Gratis Chess960-generator för alla 960 startpositioner i Fischer Random-schack (#0–#959). Avkoda index, se brädvy på 8 linjer och kopiera X-FEN eller CSV."
+  },
+  "seoKeywords": {
+    "primary": "Chess960-generator",
+    "secondary": [
+      "Fischer Random-schack",
+      "Chess960-uppställning",
+      "Scharnagl-nummer",
+      "Chess960 FEN-notation"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Chess960-generator",
+    "howTo": "Så Använder Du Chess960-generator",
+    "useCases": "Användningsområden för Fischer Random-schack",
+    "faq": "Vanliga Frågor om Chess960-generator"
+  },
+  "title": "Chess960-generator",
+  "subtitle": "Slumpa rättvisa Fischer Random-schack positioner (SP #0–#959), avkoda valfritt Scharnagl-nummer, se 8-linjers brädet och kopiera X-FEN eller Shredder-FEN.",
+  "directAnswer": "En Chess960-generator lottar rättvisa startpositioner i Fischer Random-schack bland alla 960 regelrätta uppställningar (SP #0 till #959) med Reinhard Scharnagls officiella bijektiva numrering och lokal Web Crypto-slump i webbläsaren. Varje position garanterar olikfärgade löpare, kung mellan båda tornen samt direkt X-FEN- och Shredder-FEN-export utan serveruppladdning.",
+  "features": [
+    "Exakt FIDE Scharnagl SP #0–#959 bijektiv avkodare verifierad vid #0 (BBQNNRKR), #518 (RNBQKBNR) och #959 (RKRNNQBB)",
+    "Kryptografiskt säker Web Crypto randomInt(960) med förkastningssampling och alternativ för att utesluta standard #518",
+    "Tvåfärgad 8-linjers brädvy med svarts rader 8/7, vits rader 2/1 samt linjer för kung, torn och båda löparna",
+    "Direkt X-FEN- och Shredder-FEN-utdata med ett klick samt batchgenerering av 1–20 unika ronder till TXT eller CSV",
+    "100% lokal körning i webbläsaren utan konto och utan att skicka partihistorik eller turneringslistor till någon server"
+  ],
+  "quickFacts": [
+    {
+      "label": "Giltiga Positioner",
+      "value": "960 uppställningar (SP #0–#959; #518 = klassiskt)"
+    },
+    {
+      "label": "Kombinatorisk Formel",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "FEN-standarder",
+      "value": "X-FEN (KQkq) & Shredder-FEN (t.ex. HAha)"
+    },
+    {
+      "label": "Slump & Integritet",
+      "value": "Web Crypto likformig (1/960, helt lokalt)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj enkel lottning, ronder i serie eller nummersökning",
+      "description": "Ställ in 1–20 unika ronder, välj bort standardöppningen #518 vid behov eller skriv valfritt officiellt index mellan 0 och 959 för direkt avkodning."
+    },
+    {
+      "title": "Granska 8-linjers brädet och pjäsernas linjer",
+      "description": "Kontrollera båda speglade basraderna med bönder samt exakta linjer för kung, rockadtorn och ljus- respektive mörkfältslöpare."
+    },
+    {
+      "title": "Kopiera X-FEN, Shredder-FEN eller exportera CSV",
+      "description": "Växla mellan X-FEN och Shredder-FEN för enkel kopiering till schackmotorer eller ladda ner hela turneringsschemat som TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Klubbkvällar med Fischer Random-schack vid brädet",
+      "description": "Slumpa en ny position med din Chess960-generator före varje klubbrond och ställ upp fysiska bräden direkt efter 8-linjers vyn utan utskrivna tabeller."
+    },
+    {
+      "title": "Flerronders turneringar med unik Chess960-uppställning",
+      "description": "Generera upp till 20 unika ronder på ett klick, växla förhandsvisning per rond och exportera domarens officiella lista som CSV."
+    },
+    {
+      "title": "Motortester med korrekt Chess960 FEN-notation",
+      "description": "Klistra in rena X-FEN- eller Shredder-FEN-strängar direkt i Stockfish, Lichess eller Chess.com för objektiv öppningsanalys."
+    },
+    {
+      "title": "Studera valfritt Scharnagl-nummer mot standard #518",
+      "description": "Ange #0, #518, #959 eller ett sändningsindex för att jämföra rockadrättigheter och pjässamspel med klassiskt schack."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vad är ett Scharnagl-nummer i Fischer Random-schack?",
+      "answer": "Ett Scharnagl-nummer är FIDE:s officiella index från 0 till 959 som avbildar varje giltig basrad entydigt. Enligt Reinhard Scharnagls algoritm ger #0 BBQNNRKR, #518 klassiskt RNBQKBNR och #959 RKRNNQBB."
+    },
+    {
+      "question": "Varför finns det exakt 960 varianter av en Chess960-uppställning?",
+      "answer": "Två FIDE-regler styr basraden: löparna måste stå på olikfärgade fält och kungen mellan de två tornen. Produkten av 4 ljusa fält, 4 mörka fält, 6 damfält, C(5,2)=10 springarpar och 1 given T-K-T-ordning ger 4 × 4 × 6 × 10 × 1 = 960."
+    },
+    {
+      "question": "Vad skiljer X-FEN och Shredder-FEN i Chess960 FEN-notation?",
+      "answer": "Båda formaten visar samma pjäsplacering men olika rockadtecken. I startpositionen anger X-FEN entydigt KQkq, medan Shredder-FEN skriver tornens exakta linjebokstäver som HAha för #518 eller HFhf för #0."
+    },
+    {
+      "question": "Hur fungerar rockad från en valfri Chess960-uppställning?",
+      "answer": "Oavsett startlinje för kung och torn slutar rockaden alltid på klassiska målfält: för vit innebär kort rockad (0-0) kung på g1 och torn på f1, lång rockad (0-0-0) kung på c1 och torn på d1 om pjäserna inte flyttats och vägen är fri och ohotad."
+    },
+    {
+      "question": "Kan man utesluta standard #518 i en Chess960-generator?",
+      "answer": "Ja, alternativet för att utesluta #518 tar bort RNBQKBNR ur dragningen så att varje klick väljer likformigt bland de 959 återstående varianterna med exakt 1/959 sannolikhet."
+    },
+    {
+      "question": "Är vår Chess960-generator helt rättvis och integritetssäker?",
+      "answer": "Varje lottning körs lokalt i din webbläsare med Web Crypto API (crypto.getRandomValues), förkastningssampling och Fisher–Yates-blandning för unika serier. Inga data skickas någonsin till någon server."
+    }
+  ],
+  "guide": {
+    "title": "Kombinatorisk Härledning & Officiell Scharnagl-referens",
+    "intro": "Varje giltig basrad indexeras entydigt från 0 till 959 genom Reinhard Scharnagls deterministiska bijektion och slumpas lokalt via Web Crypto randomInt(960).",
+    "combTitle": "Varför exakt 960 positioner (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "Steg",
+    "combColRule": "FIDE-regel & återstående fält",
+    "combColWays": "Val",
+    "combColTotal": "Ackumulerat",
+    "combStep1Piece": "Ljusfältslöpare (B)",
+    "combStep1Rule": "Placeras på b1, d1, f1 eller h1 (4 ljusa fält)",
+    "combStep2Piece": "Mörkfältslöpare (B)",
+    "combStep2Rule": "Placeras på a1, c1, e1 eller g1 (4 mörka fält)",
+    "combStep3Piece": "Dam (Q)",
+    "combStep3Rule": "Placeras på valfri av de 6 tomma linjerna",
+    "combStep4Piece": "Två springare (N, N)",
+    "combStep4Rule": "Val av 2 av 5 tomma linjer enligt C(5,2) = 10",
+    "combStep5Piece": "Torn, Kung, Torn (R, K, R)",
+    "combStep5Rule": "Enda ordningen på sista 3 linjerna med kungen mellan tornen",
+    "benchTitle": "Officiella Scharnagl-kontrollpunkter (#0, #518, #959)",
+    "benchColSp": "SP #",
+    "benchColRank": "Basrad",
+    "benchColCastling": "Shredder",
+    "benchColNote": "Referensnotering",
+    "benchNote0": "Första indexet: löpare på a1/b1, torn på f1/h1",
+    "benchNote518": "Klassisk startposition i traditionellt schack",
+    "benchNote959": "Sista indexet: exakt spegelbild av #0 (löpare g1/h1)",
+    "compTitle": "Chess960 mot Klassiskt Schack (SP #518)",
+    "compColMetric": "Aspekt",
+    "compCol960": "Chess960 (Fischer Random)",
+    "compColStd": "Klassiskt Schack (#518)",
+    "compRowPositionsLabel": "Startpositioner",
+    "compRowPositions960": "960 symmetriska basrader (SP #0–#959)",
+    "compRowPositionsStd": "1 fast basrad (RNBQKBNR)",
+    "compRowTheoryLabel": "Öppningsteori",
+    "compRowTheory960": "Belönar beräkning och kreativitet från drag 1",
+    "compRowTheoryStd": "Stort fokus på memorerade teorivarianter",
+    "compRowCastlingLabel": "Rockadens målfält",
+    "compRowCastling960": "Alltid g1/f1 (0-0) och c1/d1 (0-0-0) från alla tornlinjer",
+    "compRowCastlingStd": "Kung e1→g1/c1, torn h1→f1 eller a1→d1",
+    "compRowBestForLabel": "Passar bäst för",
+    "compRowBestFor960": "Klubbtävlingar, Freestyle-event och motortester",
+    "compRowBestForStd": "Klassiska ratingpartier och repertoarstudier",
+    "algorithmTitle": "Scharnagl-bijektion & Integritet Utan Uppladdning",
+    "algorithmBody": "Enskilda lottningar använder Web Crypto förkastningssampling (randomInt(960)) för exakt 1/960 sannolikhet utan modulofel; serier blandas lokalt med Fisher–Yates i webbläsaren helt utan serveröverföring.",
+    "moreToolsPrompt": "Arrangerar du en hel schackturnering? Kombinera med:",
+    "linkBracket": "Turneringsträd Generator",
+    "linkRoundRobin": "Alla-möter-alla Schema",
+    "linkDiceRoller": "Tärning Online"
+  },
+  "ui": {
+    "spLookupLabel": "Scharnagl SP # (0–959)",
+    "spLookupHint": "Skriv valfritt officiellt index (#518 = klassiskt)",
+    "batchCountLabel": "Unika positioner",
+    "batchCountHint": "Generera 1–20 unika ronder",
+    "fenFormatLabel": "FEN-notation",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "Uteslut standardöppning (#518 RNBQKBNR)",
+    "generateSingleButton": "Slumpa Position",
+    "generateBatchButton": "Slumpa {count} Unika Positioner",
+    "standardPresetButton": "Hoppa till #518",
+    "badgeStandard": "Klassiskt Schack",
+    "badgeVariant": "Chess960-variant",
+    "copyAll": "Kopiera Allt",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "boardAriaLabel": "Chess960-brädvy för SP #{id} ({rank})",
+    "emptyMiddleRanks": "Tomma mittenrader (8/8/8/8)",
+    "statKingLabel": "Kungens linje",
+    "statRooksLabel": "Torn (Dam · Kung)",
+    "statBishopsLabel": "Löpare (Ljus · Mörk)",
+    "statCastlingLabel": "Shredder-rockad",
+    "copyFenButton": "Kopiera FEN",
+    "fenCopiedButton": "FEN kopierat!",
+    "batchListTitle": "Genererade Ronder ({count} unika)",
+    "batchListHint": "Klicka på en rond för att förhandsgranska brädet ovan",
+    "roundLabel": "Rond {round}"
+  }
+}

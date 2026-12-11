@@ -1,0 +1,188 @@
+{
+  "name": "Chess960 Generator",
+  "summary": "Generate fair Fischer Random Chess starting positions (SP #0–#959) with official Scharnagl decoding, visual 8-file board preview, X-FEN, and Shredder-FEN.",
+  "meta": {
+    "title": "Chess960 Generator – Fischer Random SP #0–#959 & FEN",
+    "description": "Free Chess960 generator for Fischer Random Chess setups #0–#959. Decode any Scharnagl number, preview the 8-file board, and export clean tournament CSVs."
+  },
+  "seoKeywords": {
+    "primary": "Chess960 generator",
+    "secondary": [
+      "Fischer Random Chess",
+      "Chess960 position",
+      "Scharnagl number",
+      "Chess960 FEN"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Chess960 Generator Specifications",
+    "howTo": "How to Use the Chess960 Generator",
+    "useCases": "When to Use Fischer Random Chess Positions",
+    "faq": "Chess960 Generator FAQ"
+  },
+  "title": "Chess960 Generator",
+  "subtitle": "Draw unbiased Fischer Random Chess setups (SP #0–#959), decode any Scharnagl number, preview the 8-file back rank, and copy X-FEN or Shredder-FEN.",
+  "directAnswer": "This Chess960 generator draws unbiased Fischer Random Chess starting positions across all 960 legal setups (SP #0 through #959) using Reinhard Scharnagl's official bijective numbering and browser-local Web Crypto randomness. Every position guarantees opposite-colored bishops and a king strictly between both rooks, outputs X-FEN and Shredder-FEN instantly, and runs offline without server uploads.",
+  "features": [
+    "Exact Reinhard Scharnagl SP #0–#959 bijective decoder verified at #0 (BBQNNRKR), #518 (RNBQKBNR), and #959 (RKRNNQBB)",
+    "Cryptographically secure Web Crypto randomInt(960) with rejection sampling and optional exclusion of standard SP #518",
+    "Interactive 8-file two-tone board preview showing both back ranks, pawn lines, rook files, and bishop square colors",
+    "Instant X-FEN and Shredder-FEN generation with one-click copy plus multi-round batch export (1–20 unique positions) to TXT/CSV",
+    "100% browser-local execution with zero account signup and zero server data collection"
+  ],
+  "quickFacts": [
+    {
+      "label": "Legal Positions",
+      "value": "960 setups (SP #0–#959; #518 is standard chess)"
+    },
+    {
+      "label": "Combinatorial Formula",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "FEN Standards",
+      "value": "X-FEN (KQkq) & Shredder-FEN (e.g. HAha)"
+    },
+    {
+      "label": "Randomness & Privacy",
+      "value": "Web Crypto CSPRNG (1/960 uniform, local only)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick single draw, batch rounds, or SP lookup",
+      "description": "Set the batch count from 1 to 20 unique rounds, optionally exclude standard opening #518, or type any Scharnagl index from 0 to 959 for instant decoding."
+    },
+    {
+      "title": "Inspect the 8-file board and piece files",
+      "description": "Review both mirrored back ranks (ranks 8 and 1) alongside pawn rows, king placement, rook castling files, and opposite-colored bishop squares."
+    },
+    {
+      "title": "Copy X-FEN, Shredder-FEN, or export CSV",
+      "description": "Switch between X-FEN and Shredder-FEN, copy the active string with one click, or export an entire tournament slate to TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Over-the-board Fischer Random Chess clubs",
+      "description": "Draw a fresh opening before each club round and set up physical boards from the 8-file visual preview without carrying printed position charts."
+    },
+    {
+      "title": "Multi-round tournaments with unique Chess960 positions",
+      "description": "Generate up to 20 non-repeating setups in one click, verify each round's official index, and export the full arbiter sheet as CSV."
+    },
+    {
+      "title": "Engine testing with Chess960 FEN strings",
+      "description": "Copy clean X-FEN or Shredder-FEN strings directly into Stockfish, Lichess, Chess.com, or GUIs to benchmark opening evaluation."
+    },
+    {
+      "title": "Studying any Scharnagl number and SP #518",
+      "description": "Enter #0, #518, #959, or a broadcast round ID to inspect exact castling rights and compare Fischer Random tactics against classical chess."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a Scharnagl number in Fischer Random Chess?",
+      "answer": "A Scharnagl number is the official FIDE index from 0 to 959 that maps bijectively to every legal Chess960 back rank. Under Reinhard Scharnagl's algorithm, #0 decodes to BBQNNRKR, #518 decodes to classic RNBQKBNR, and #959 decodes to RKRNNQBB."
+    },
+    {
+      "question": "Why are there exactly 960 valid Chess960 positions?",
+      "answer": "Two FIDE rules constrain White's back rank: bishops must stand on opposite colors and the king must sit between the two rooks. Placing the light bishop (4), dark bishop (4), queen (6), two knights in C(5,2)=10 ways, and R-K-R uniquely (1) gives 4 × 4 × 6 × 10 × 1 = 960."
+    },
+    {
+      "question": "What is the difference between X-FEN and Shredder-FEN for Chess960 FEN?",
+      "answer": "Both formats encode identical piece placement, while castling letters differ. Standard Chess960 X-FEN writes KQkq for the initial position because outer rooks are unambiguous, whereas Shredder-FEN writes the exact rook files—such as HAha for SP #518 or HFhf for SP #0."
+    },
+    {
+      "question": "How does castling work from any Chess960 position?",
+      "answer": "Regardless of where the king and rooks start, castling always finishes on standard destination squares: White moves king to g1 and rook to f1 for kingside (0-0), or king to c1 and rook to d1 for queenside (0-0-0), provided neither piece has moved and the path is clear and unattacked."
+    },
+    {
+      "question": "Can I exclude standard opening #518 when drawing rounds?",
+      "answer": "Yes, enabling the exclude-standard option removes SP #518 (RNBQKBNR) from the draw pool so every click samples uniformly across the remaining 959 Fischer Random variants with exact 1/959 probability."
+    },
+    {
+      "question": "Is the Chess960 generator unbiased and private?",
+      "answer": "Every draw runs locally in your browser using the Web Crypto API (crypto.getRandomValues) with rejection sampling and Fisher–Yates shuffling for unique batches. No position history or tournament list is ever sent to a server."
+    }
+  ],
+  "guide": {
+    "title": "Combinatorial Derivation & Official Scharnagl Reference",
+    "intro": "Every legal Chess960 back rank is uniquely indexed from 0 to 959 via Reinhard Scharnagl's deterministic bijection, paired with Web Crypto randomInt(960) locally in your browser.",
+    "combTitle": "Why Chess960 Has Exactly 960 Positions (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "Placement Step",
+    "combColRule": "FIDE Rule & Remaining Squares",
+    "combColWays": "Choices",
+    "combColTotal": "Cumulative",
+    "combStep1Piece": "Light-squared bishop (B)",
+    "combStep1Rule": "Placed on b1, d1, f1, or h1 (4 light squares)",
+    "combStep2Piece": "Dark-squared bishop (B)",
+    "combStep2Rule": "Placed on a1, c1, e1, or g1 (4 dark squares)",
+    "combStep3Piece": "Queen (Q)",
+    "combStep3Rule": "Placed on any of the 6 empty files",
+    "combStep4Piece": "Two identical knights (N, N)",
+    "combStep4Rule": "Placed on 2 of the 5 empty files via C(5,2)",
+    "combStep5Piece": "Rook, King, Rook (R, K, R)",
+    "combStep5Rule": "Uniquely ordered on the final 3 files so K stays between both R",
+    "benchTitle": "Official Scharnagl Checkpoints (#0, #518, #959)",
+    "benchColSp": "SP #",
+    "benchColRank": "Back Rank",
+    "benchColCastling": "Shredder",
+    "benchColNote": "Reference Note",
+    "benchNote0": "First indexed setup: bishops on a1/b1, rooks on f1/h1",
+    "benchNote518": "Classical standard chess starting position",
+    "benchNote959": "Final indexed setup: exact mirror of #0 (bishops on g1/h1)",
+    "compTitle": "Chess960 vs Standard Chess (SP #518)",
+    "compColMetric": "Dimension",
+    "compCol960": "Chess960 (Fischer Random)",
+    "compColStd": "Standard Chess (#518)",
+    "compRowPositionsLabel": "Starting positions",
+    "compRowPositions960": "960 symmetrical setups (SP #0–#959)",
+    "compRowPositionsStd": "1 fixed setup (RNBQKBNR)",
+    "compRowTheoryLabel": "Opening preparation",
+    "compRowTheory960": "Rewards move-one calculation and pattern recognition",
+    "compRowTheoryStd": "Heavy reliance on memorized opening lines",
+    "compRowCastlingLabel": "Castling destination",
+    "compRowCastling960": "Final squares g1/f1 (0-0) & c1/d1 (0-0-0) from any rook file",
+    "compRowCastlingStd": "King e1→g1/c1, rooks h1→f1 or a1→d1",
+    "compRowBestForLabel": "Best suited for",
+    "compRowBestFor960": "Creative club nights, Freestyle events, engine tests",
+    "compRowBestForStd": "Classical rating games and repertoire study",
+    "algorithmTitle": "Scharnagl Bijection & Zero-Upload Privacy",
+    "algorithmBody": "Single draws use Web Crypto rejection sampling (randomInt(960)) so every index has an exact 1/960 chance without modulo bias; batch draws shuffle the pool via Fisher–Yates locally in your browser with zero server transmission.",
+    "moreToolsPrompt": "Organizing a full chess event? Pair with:",
+    "linkBracket": "Tournament Bracket Generator",
+    "linkRoundRobin": "Round Robin Schedule Generator",
+    "linkDiceRoller": "Online Dice Roller"
+  },
+  "ui": {
+    "spLookupLabel": "Scharnagl SP # (0–959)",
+    "spLookupHint": "Type or step any official index (#518 = standard)",
+    "batchCountLabel": "Unique positions",
+    "batchCountHint": "Generate 1–20 distinct rounds",
+    "fenFormatLabel": "FEN notation",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "Exclude standard chess opening (#518 RNBQKBNR)",
+    "generateSingleButton": "Generate Random Position",
+    "generateBatchButton": "Generate {count} Unique Positions",
+    "standardPresetButton": "Jump to Standard #518",
+    "badgeStandard": "Standard Chess",
+    "badgeVariant": "Chess960 Variant",
+    "copyAll": "Copy All",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "boardAriaLabel": "Chess960 starting board preview for SP #{id} ({rank})",
+    "emptyMiddleRanks": "Empty middle ranks (8/8/8/8)",
+    "statKingLabel": "King file",
+    "statRooksLabel": "Rook files (Q · K)",
+    "statBishopsLabel": "Bishops (Light · Dark)",
+    "statCastlingLabel": "Shredder castling",
+    "copyFenButton": "Copy FEN",
+    "fenCopiedButton": "FEN Copied!",
+    "batchListTitle": "Generated Tournament Slate ({count} unique)",
+    "batchListHint": "Click any round to preview its board above",
+    "roundLabel": "Round {round}"
+  }
+}

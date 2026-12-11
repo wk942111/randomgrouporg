@@ -1,0 +1,188 @@
+{
+  "name": "Générateur de Chess960",
+  "summary": "Générez des positions initiales équitables d'échecs aléatoires Fischer (SP #0–#959) avec décodage officiel Scharnagl, échiquier 8 colonnes, X-FEN et Shredder-FEN.",
+  "meta": {
+    "title": "Générateur de Chess960 – Échecs Fischer SP #0–#959 & FEN",
+    "description": "Générateur de Chess960 gratuit pour tirer les 960 départs d'échecs aléatoires Fischer (#0–#959). Décodez chaque indice, voyez l'échiquier et exportez CSV."
+  },
+  "seoKeywords": {
+    "primary": "générateur de Chess960",
+    "secondary": [
+      "échecs aléatoires Fischer",
+      "position Chess960",
+      "numéro Scharnagl",
+      "notation FEN Chess960"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Caractéristiques du Générateur de Chess960",
+    "howTo": "Comment Utiliser le Générateur de Chess960",
+    "useCases": "Usages des Échecs Aléatoires Fischer",
+    "faq": "FAQ sur le Générateur de Chess960"
+  },
+  "title": "Générateur de Chess960",
+  "subtitle": "Tirez des positions équitables d'échecs aléatoires Fischer (SP #0–#959), décodez tout numéro Scharnagl, visualisez l'échiquier et copiez X-FEN ou Shredder-FEN.",
+  "directAnswer": "Le générateur de Chess960 tire des positions initiales impartiales d'échecs aléatoires Fischer parmi les 960 configurations légales (SP #0 à #959) grâce à la numérotation bijective officielle de Reinhard Scharnagl et à l'aléa cryptographique local Web Crypto. Chaque position garantit des fous de couleurs opposées, un roi entre les tours et un export X-FEN/Shredder-FEN sans envoi serveur.",
+  "features": [
+    "Décodeur bijectif officiel Scharnagl SP #0–#959 vérifié sur #0 (BBQNNRKR), #518 (RNBQKBNR) et #959 (RKRNNQBB)",
+    "Aléa cryptographique Web Crypto randomInt(960) par échantillonnage de rejet avec option d'exclusion de l'ouverture #518",
+    "Aperçu bicolore sur 8 colonnes montrant rangées 8/7 noires, 2/1 blanches et coordonnées du roi, des tours et des fous",
+    "Génération instantanée X-FEN et Shredder-FEN en un clic plus export par lots de 1 à 20 rondes uniques en TXT/CSV",
+    "Exécution 100% locale dans le navigateur sans inscription ni transmission d'historique de tournoi vers un serveur"
+  ],
+  "quickFacts": [
+    {
+      "label": "Positions Légales",
+      "value": "960 configurations (SP #0–#959 ; #518 = classique)"
+    },
+    {
+      "label": "Formule Combinatoire",
+      "value": "4 × 4 × 6 × C(5,2) × 1 = 960"
+    },
+    {
+      "label": "Formats FEN",
+      "value": "X-FEN (KQkq) et Shredder-FEN (ex. HAha)"
+    },
+    {
+      "label": "Aléa & Confidentialité",
+      "value": "Web Crypto uniforme (1/960, local navigateur)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez tirage simple, lot de rondes ou recherche",
+      "description": "Sélectionnez entre 1 et 20 rondes sans doublon, excluez l'ouverture standard #518 si souhaité, ou saisissez un indice de 0 à 959 pour le décoder aussitôt."
+    },
+    {
+      "title": "Vérifiez l'échiquier 8 colonnes et les repères",
+      "description": "Observez les rangées symétriques des blancs et des noirs avec leurs pions ainsi que les colonnes exactes du roi, des tours et des fous."
+    },
+    {
+      "title": "Copiez X-FEN, Shredder-FEN ou exportez en CSV",
+      "description": "Basculez entre X-FEN et Shredder-FEN pour copier la chaîne en un clic ou téléchargez tout le programme du tournoi en TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Soirées de club en échecs aléatoires Fischer",
+      "description": "Tirez une nouvelle ouverture avant chaque ronde en présentiel et placez les pièces sur l'échiquier physique grâce à l'aperçu visuel sur 8 colonnes."
+    },
+    {
+      "title": "Tournois multi-rondes avec position Chess960 unique",
+      "description": "Générez jusqu'à 20 configurations sans répétition en un clic, affichez chaque ronde au clic et exportez la feuille d'arbitrage au format CSV."
+    },
+    {
+      "title": "Tests de moteurs avec notation FEN Chess960",
+      "description": "Collez des chaînes X-FEN ou Shredder-FEN propres directement dans Stockfish, Lichess ou Chess.com pour évaluer les positions d'ouverture."
+    },
+    {
+      "title": "Étude d'un numéro Scharnagl et comparaison au #518",
+      "description": "Saisissez #0, #518, #959 ou l'identifiant d'une partie retransmise pour comparer les droits de roque et les plans tactiques face aux échecs classiques."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Qu'est-ce qu'un numéro Scharnagl aux échecs aléatoires Fischer ?",
+      "answer": "Le numéro Scharnagl est l'indice officiel de la FIDE de 0 à 959 qui associe bijectivement chaque rangée initiale légale. Avec l'algorithme de Reinhard Scharnagl, #0 donne BBQNNRKR, #518 donne la position classique RNBQKBNR et #959 donne RKRNNQBB."
+    },
+    {
+      "question": "Pourquoi existe-t-il exactement 960 variantes de position Chess960 ?",
+      "answer": "Deux règles FIDE encadrent la première rangée : les fous doivent occuper des cases de couleurs opposées et le roi doit se trouver entre les deux tours. En multipliant 4 cases claires, 4 sombres, 6 pour la dame, C(5,2)=10 pour les cavaliers et 1 ordre unique T-R-T, on obtient 4 × 4 × 6 × 10 × 1 = 960."
+    },
+    {
+      "question": "Quelle différence entre X-FEN et Shredder-FEN en notation FEN Chess960 ?",
+      "answer": "La disposition des pièces est identique ; seul le champ des droits de roque varie. En position initiale, X-FEN indique KQkq sans ambiguïté tandis que Shredder-FEN précise les colonnes exactes des tours, comme HAha pour #518 ou HFhf pour #0."
+    },
+    {
+      "question": "Comment fonctionne le roque depuis une position Chess960 quelconque ?",
+      "answer": "Quelles que soient les colonnes initiales du roi et des tours, l'arrivée du roque reste identique aux échecs classiques : côté blanc, le petit roque (0-0) place roi en g1 et tour en f1, et le grand roque (0-0-0) place roi en c1 et tour en d1 si aucune pièce n'a bougé et que le passage est libre et sûr."
+    },
+    {
+      "question": "Peut-on exclure l'ouverture classique #518 lors des tirages ?",
+      "answer": "Oui, l'option d'exclusion retire SP #518 (RNBQKBNR) du bassin de tirage afin d'échantillonner uniformément parmi les 959 autres variantes avec une probabilité exacte de 1/959."
+    },
+    {
+      "question": "Le générateur de Chess960 est-il équitable et confidentiel ?",
+      "answer": "Chaque tirage s'exécute localement dans votre navigateur via Web Crypto API (crypto.getRandomValues) avec échantillonnage par rejet et mélange de Fisher–Yates pour les lots uniques. Aucune liste ni historique n'est envoyé à un serveur."
+    }
+  ],
+  "guide": {
+    "title": "Dérivation Combinatoire et Référence Officielle Scharnagl",
+    "intro": "Chaque rangée initiale légale correspond de manière bijective à un entier de 0 à 959 selon Reinhard Scharnagl, tiré localement via Web Crypto randomInt(960).",
+    "combTitle": "Pourquoi exactement 960 positions (4 × 4 × 6 × 10 × 1)",
+    "combColPiece": "Étape",
+    "combColRule": "Règle FIDE et cases restantes",
+    "combColWays": "Choix",
+    "combColTotal": "Cumul",
+    "combStep1Piece": "Fou de case claire (B)",
+    "combStep1Rule": "Placé sur b1, d1, f1 ou h1 (4 cases claires)",
+    "combStep2Piece": "Fou de case sombre (B)",
+    "combStep2Rule": "Placé sur a1, c1, e1 ou g1 (4 cases sombres)",
+    "combStep3Piece": "Dame (Q)",
+    "combStep3Rule": "Placée sur l'une des 6 colonnes vides restantes",
+    "combStep4Piece": "Deux cavaliers (N, N)",
+    "combStep4Rule": "Choix de 2 colonnes parmi 5 vides via C(5,2) = 10",
+    "combStep5Piece": "Tour, Roi, Tour (R, K, R)",
+    "combStep5Rule": "Ordre unique sur les 3 dernières colonnes pour garder le roi entre les tours",
+    "benchTitle": "Repères Officiels Scharnagl (#0, #518, #959)",
+    "benchColSp": "SP #",
+    "benchColRank": "Rangée",
+    "benchColCastling": "Shredder",
+    "benchColNote": "Note de Référence",
+    "benchNote0": "Premier indice : fous en a1/b1, tours en f1/h1",
+    "benchNote518": "Position initiale classique des échecs traditionnels",
+    "benchNote959": "Dernier indice : miroir exact du #0 (fous en g1/h1)",
+    "compTitle": "Chess960 vs Échecs Classiques (SP #518)",
+    "compColMetric": "Critère",
+    "compCol960": "Chess960 (Fischer Random)",
+    "compColStd": "Échecs Classiques (#518)",
+    "compRowPositionsLabel": "Positions de départ",
+    "compRowPositions960": "960 configurations symétriques (SP #0–#959)",
+    "compRowPositionsStd": "1 configuration fixe (RNBQKBNR)",
+    "compRowTheoryLabel": "Préparation théorique",
+    "compRowTheory960": "Privilégie le calcul et la créativité dès le coup 1",
+    "compRowTheoryStd": "Forte dépendance aux lignes mémorisées",
+    "compRowCastlingLabel": "Destination du roque",
+    "compRowCastling960": "Cases finales g1/f1 (0-0) et c1/d1 (0-0-0) quelle que soit la colonne",
+    "compRowCastlingStd": "Roi e1→g1/c1, tours h1→f1 ou a1→d1",
+    "compRowBestForLabel": "Idéal pour",
+    "compRowBestFor960": "Tournois de club, événements Freestyle, tests moteurs",
+    "compRowBestForStd": "Parties classées classiques et étude de répertoire",
+    "algorithmTitle": "Bijection Scharnagl et Confidentialité Zéro Envoi",
+    "algorithmBody": "Les tirages simples utilisent l'échantillonnage par rejet Web Crypto (randomInt(960)) offrant exactement 1/960 de probabilité sans biais modulo ; les lots emploient un mélange de Fisher–Yates local dans le navigateur sans aucune transmission au serveur.",
+    "moreToolsPrompt": "Vous organisez un tournoi complet ? Associez avec :",
+    "linkBracket": "Générateur d'Arbre de Tournoi",
+    "linkRoundRobin": "Générateur de Championnat",
+    "linkDiceRoller": "Lanceur de Dés en Ligne"
+  },
+  "ui": {
+    "spLookupLabel": "Indice Scharnagl SP # (0–959)",
+    "spLookupHint": "Saisissez un indice officiel (#518 = classique)",
+    "batchCountLabel": "Positions uniques",
+    "batchCountHint": "Générer de 1 à 20 rondes distinctes",
+    "fenFormatLabel": "Notation FEN",
+    "fenFormatXfen": "X-FEN",
+    "fenFormatShredder": "Shredder-FEN",
+    "excludeStandardLabel": "Exclure la position classique (#518 RNBQKBNR)",
+    "generateSingleButton": "Générer une Position",
+    "generateBatchButton": "Générer {count} Positions Uniques",
+    "standardPresetButton": "Voir Classique #518",
+    "badgeStandard": "Échecs Classiques",
+    "badgeVariant": "Variante Chess960",
+    "copyAll": "Tout Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "boardAriaLabel": "Aperçu de l'échiquier Chess960 pour SP #{id} ({rank})",
+    "emptyMiddleRanks": "Rangées centrales vides (8/8/8/8)",
+    "statKingLabel": "Colonne du roi",
+    "statRooksLabel": "Tours (Dame · Roi)",
+    "statBishopsLabel": "Fous (Clair · Sombre)",
+    "statCastlingLabel": "Roque Shredder",
+    "copyFenButton": "Copier FEN",
+    "fenCopiedButton": "FEN copié !",
+    "batchListTitle": "Liste des Rondes Générées ({count} uniques)",
+    "batchListHint": "Cliquez sur une ronde pour afficher son échiquier",
+    "roundLabel": "Ronde {round}"
+  }
+}
