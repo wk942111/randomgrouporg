@@ -1,0 +1,203 @@
+{
+  "name": "Trình Tạo UUID",
+  "summary": "Tạo UUID v4 ngẫu nhiên (122-bit) và UUID v7 theo thời gian chuẩn RFC 9562 với 4 định dạng cục bộ bằng Web Crypto.",
+  "seoKeywords": {
+    "primary": "tạo uuid",
+    "secondary": [
+      "uuid v4 ngẫu nhiên",
+      "uuid v7 theo thời gian",
+      "tạo guid",
+      "tạo uuid hàng loạt"
+    ]
+  },
+  "meta": {
+    "title": "Tạo UUID Ngẫu Nhiên – Công Cụ UUID v4 & UUID v7 Miễn Phí",
+    "description": "Công cụ tạo UUID miễn phí hỗ trợ UUID v4 ngẫu nhiên và UUID v7 theo thời gian chuẩn RFC 9562. Tạo 1–100 mã bằng Web Crypto, 4 định dạng, xuất TXT/CSV."
+  },
+  "title": "Công Cụ Tạo UUID Ngẫu Nhiên",
+  "subtitle": "Sinh UUID v4 an toàn mật mã và UUID v7 theo thời gian RFC 9562 trên trình duyệt, đổi định dạng và xuất tệp nhanh.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Kỹ Thuật UUID v4 & UUID v7",
+    "howTo": "Cách Dùng Công Cụ Tạo UUID Trực Tuyến",
+    "useCases": "Ứng Dụng Thực Tế Của Mã UUID",
+    "faq": "Câu Hỏi Thường Gặp Khi Tạo UUID"
+  },
+  "directAnswer": "Công cụ tạo UUID sinh mã định danh duy nhất toàn cầu 128-bit theo chuẩn RFC 9562. Dùng API Web Crypto trên trình duyệt, hệ thống tạo UUID v4 ngẫu nhiên 122-bit entropy và UUID v7 gồm mốc thời gian Unix 48-bit cùng 74-bit ngẫu nhiên, xuất 1–100 mã cục bộ không tải lên máy chủ.",
+  "features": [
+    "Tạo UUID v4 (122-bit CSPRNG) và UUID v7 theo thời gian (48-bit Unix ms + 12-bit đơn điệu + 62-bit ngẫu nhiên)",
+    "Tạo hàng loạt 1–100 UUID mỗi lần bấm với thứ tự tăng đơn điệu trong cùng mili-giây",
+    "Chuyển tức thì 4 định dạng: dấu gạch chuẩn, 32 ký tự Hex, ngoặc nhọn {...}, urn:uuid:... và chữ hoa/thường",
+    "Sao chép từng dòng, sao chép tất cả và xuất tệp TXT hoặc CSV ngay trên máy",
+    "Chạy 100% cục bộ bằng Web Crypto API, không gửi dữ liệu hay lưu nhật ký máy chủ"
+  ],
+  "quickFacts": [
+    {
+      "label": "Chuẩn kỹ thuật",
+      "value": "RFC 9562 (128-bit v4 & v7)"
+    },
+    {
+      "label": "Entropy ngẫu nhiên",
+      "value": "122-bit (v4) · 74-bit + 48-bit ms (v7)"
+    },
+    {
+      "label": "Số lượng & định dạng",
+      "value": "1–100 mã · Chuẩn, Hex, Ngoặc, URN"
+    },
+    {
+      "label": "Thuật toán & bảo mật",
+      "value": "Web Crypto CSPRNG · 100% cục bộ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn phiên bản và số lượng",
+      "description": "Chọn UUID v4 hoặc UUID v7 rồi đặt số lượng 1–100."
+    },
+    {
+      "title": "Chọn định dạng và kiểu chữ",
+      "description": "Đổi 8-4-4-4-12, 32 Hex, {...}, urn:uuid:... cùng chữ hoa hay thường."
+    },
+    {
+      "title": "Sao chép hoặc xuất tệp",
+      "description": "Bấm tạo mã mới, nhấp từng dòng để chép hoặc tải TXT/CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Khóa chính cơ sở dữ liệu với UUID v7 theo thời gian",
+      "description": "Dùng UUID v7 làm khóa chính PostgreSQL hoặc MySQL để ghi tuần tự vào B-tree, giảm phân mảnh."
+    },
+    {
+      "title": "Token API và ID công khai bằng UUID v4 ngẫu nhiên",
+      "description": "Sinh UUID v4 122-bit cho token API, liên kết chia sẻ và khóa idempotency để ẩn thời gian tạo."
+    },
+    {
+      "title": "Tạo UUID hàng loạt cho dữ liệu kiểm thử",
+      "description": "Xuất 100 mã sang CSV cho fixture cơ sở dữ liệu, môi trường staging và kiểm thử QA."
+    },
+    {
+      "title": "Theo dõi phân tán và nhật ký sự kiện",
+      "description": "Gắn mã 128-bit cho microservice và hàng đợi sự kiện để giữ thứ tự mili-giây."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Sự khác biệt giữa UUID v4 ngẫu nhiên và UUID v7 theo thời gian là gì?",
+      "answer": "UUID v4 dùng 122-bit ngẫu nhiên mật mã nên không theo thứ tự. UUID v7 đặt mốc Unix 48-bit ms trước 74-bit ngẫu nhiên và bộ đếm để sắp theo thời gian."
+    },
+    {
+      "question": "Công cụ tạo UUID trên trình duyệt có an toàn không?",
+      "answer": "Mọi mã dùng Web Crypto API của trình duyệt (crypto.randomUUID, crypto.getRandomValues) thay Math.random, đảm bảo phân bố đồng đều."
+    },
+    {
+      "question": "Thứ tự đơn điệu ngăn trùng lặp UUID v7 trong cùng mili-giây thế nào?",
+      "answer": "Trong cùng mili-giây, rand_a 12-bit tăng 1 mỗi mã kèm 62-bit rand_b; đủ 4.096 vị trí mốc thời gian tự tăng 1 ms."
+    },
+    {
+      "question": "Tạo GUID khác gì so với UUID chuẩn RFC 9562?",
+      "answer": "GUID Microsoft và UUID RFC 9562 cùng chuẩn 128-bit và 8-4-4-4-12. Chọn {...} kèm Chữ hoa cho định dạng .NET và SQL Server."
+    },
+    {
+      "question": "Xác suất xung đột của UUID v4 và UUID v7 thấp đến mức nào?",
+      "answer": "UUID v4 có 2^122 (5,32 × 10^36) giá trị, cần 2,71 × 10^18 mã cho 50% trùng. UUID v7 tách theo ms với 74-bit nên không trùng trong lô."
+    },
+    {
+      "question": "Các mã UUID sinh ra có gửi lên máy chủ không?",
+      "answer": "Không dữ liệu nào rời khỏi thiết bị. Toàn bộ quy trình Web Crypto và xuất TXT/CSV chạy 100% cục bộ trên trình duyệt."
+    }
+  ],
+  "guide": {
+    "title": "Cấu Trúc Bit & Hướng Dẫn Chọn UUID v1, v4 và v7",
+    "intro": "Mọi UUID dài 128-bit (16 byte), nhưng từng phiên bản RFC 9562 cân bằng khác nhau giữa độ ngẫu nhiên, thứ tự và riêng tư.",
+    "tableTitle": "So Sánh Kỹ Thuật UUID v1 vs UUID v4 vs UUID v7",
+    "tableIntro": "Đối chiếu cấu trúc bit, entropy, rủi ro trùng, chỉ mục B-tree và riêng tư.",
+    "colAttribute": "Thuộc tính",
+    "colV1": "UUID v1 (Cũ)",
+    "colV4": "UUID v4 (Ngẫu nhiên)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "Bố cục 128-bit",
+        "v1": "60b thời gian + 14b seq + 48b MAC + 6b phiên bản",
+        "v4": "122b ngẫu nhiên + 4b version (4) + 2b variant (10)",
+        "v7": "48b Unix ms + 12b rand_a + 62b rand_b + 6b dấu"
+      },
+      "entropy": {
+        "label": "Bit ngẫu nhiên",
+        "v1": "0–14 bit (chủ yếu MAC và đồng hồ)",
+        "v4": "122 bit (2^122 ≈ 5,32 × 10^36 giá trị)",
+        "v7": "74 bit (rand_a + rand_b = 1,89 × 10^22 / ms)"
+      },
+      "collision": {
+        "label": "Rủi ro trùng",
+        "v1": "Thấp khác MAC; nhạy cảm khi lùi đồng hồ",
+        "v4": "50% tại 2,71 × 10^18 ID (10^-9 tại 103 nghìn tỷ)",
+        "v7": "50% tại 5,1 × 10^11/ms; 0 với 4.096 đơn điệu/ms"
+      },
+      "ordering": {
+        "label": "Thứ tự thời gian",
+        "v1": "Không sắp xếp từ điển được",
+        "v4": "Ngẫu nhiên; gây chia trang B-tree",
+        "v7": "Tăng đơn điệu theo thời gian; tối ưu B-tree"
+      },
+      "privacy": {
+        "label": "Quyền riêng tư",
+        "v1": "Cao: lộ địa chỉ MAC phần cứng và thời gian",
+        "v4": "Không: ẩn thời điểm tạo và phần cứng",
+        "v7": "Thấp: hiện Unix ms, ẩn MAC và máy chủ"
+      },
+      "useCases": {
+        "label": "Phù hợp nhất",
+        "v1": "Tương thích hệ thống RFC 4122 cũ",
+        "v4": "URL công khai, token API, session ID",
+        "v7": "Khóa chính DB, log sự kiện, trace ID"
+      }
+    },
+    "selectionTitle": "Khi Nào Chọn UUID v4 Hay UUID v7 (RFC 9562)",
+    "selectionIntro": "Chọn độ khó đoán (v4) hoặc ghi tuần tự B-tree (v7) tùy ngữ cảnh.",
+    "v4CardTitle": "Chọn UUID v4 (RFC 9562 §5.4)",
+    "v4CardBody": "Dùng UUID v4 cho URL công khai, webhook và token API ngoài để ẩn thời điểm tạo; 122-bit CSPRNG chống đoán.",
+    "v7CardTitle": "Chọn UUID v7 (RFC 9562 §5.7)",
+    "v7CardBody": "Dùng UUID v7 cho khóa chính PostgreSQL uuid, MySQL BINARY(16) và log sự kiện; tiền tố 48-bit ms tối ưu cuối B-tree.",
+    "formatNoteTitle": "Định Dạng RFC 9562 & Ranh Giới Cục Bộ Web Crypto",
+    "formatNoteBody": "Chuẩn 8-4-4-4-12, 32 Hex, {...} và URN biểu diễn cùng 128-bit; ký tự 13 là 4/7, ký tự 17 là 8/9/a/b; chạy cục bộ Web Crypto, không gửi máy chủ.",
+    "relatedPrompt": "Cần chuỗi tùy chỉnh hoặc mật khẩu mạnh hơn?",
+    "linkStringGenerator": "Tạo chuỗi ngẫu nhiên",
+    "linkPasswordGenerator": "Trình Tạo Mật Khẩu Ngẫu Nhiên"
+  },
+  "ui": {
+    "versionLabel": "Phiên bản UUID",
+    "versions": {
+      "v4": "UUID v4 (Ngẫu nhiên)",
+      "v7": "UUID v7 (Theo thời gian)"
+    },
+    "countLabel": "Số lượng ({min}–{max})",
+    "formatLabel": "Định dạng xuất",
+    "formats": {
+      "standard": "Chuẩn (8-4-4-4-12)",
+      "compact": "Không gạch ngang (32 Hex)",
+      "braces": "Ngoặc nhọn {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "Chữ hoa/thường",
+    "cases": {
+      "lower": "Chữ thường (a–f)",
+      "upper": "Chữ hoa (A–F)"
+    },
+    "generateButton": "Tạo UUID",
+    "resultsTitle": "Danh sách UUID đã tạo",
+    "copyOne": "Sao chép",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã sao chép!",
+    "copyItemLabel": "Sao chép UUID {number}",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "csvIndex": "#",
+    "csvVersion": "Phiên bản",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 bit ngẫu nhiên + 6 bit phiên bản/biến thể (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48 bit Unix ms + 12 bit đơn điệu + 62 bit ngẫu nhiên (74 bit)",
+    "timestampLabel": "Dấu thời gian nhúng của lô v7 (UTC):",
+    "privacyNote": "Tạo 100% cục bộ bằng Web Crypto của trình duyệt — không gửi hay lưu máy chủ."
+  }
+}

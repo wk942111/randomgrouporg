@@ -1,0 +1,203 @@
+{
+  "name": "UUID Genereren",
+  "summary": "Genereer RFC 9562 UUID v4 (122-bit willekeurig) en tijdgeordende monotone UUID v7 in 4 formaten lokaal via Web Crypto.",
+  "seoKeywords": {
+    "primary": "uuid genereren",
+    "secondary": [
+      "willekeurige uuid v4",
+      "tijdgeordende uuid v7",
+      "guid genereren",
+      "meerdere uuids"
+    ]
+  },
+  "meta": {
+    "title": "UUID Genereren – Gratis Online UUID v4 & UUID v7 Tool",
+    "description": "Gratis online UUID genereren voor RFC 9562 willekeurige UUID v4 en tijdgeordende UUID v7. Maak 1–100 lokale Web Crypto ID's in 4 formaten en exporteer TXT/CSV."
+  },
+  "title": "Willekeurige UUID Genereren",
+  "subtitle": "Maak cryptografisch willekeurige UUID v4 en chronologisch sorteerbare RFC 9562 UUID v7 lokaal in je browser met directe formaatkeuze en export.",
+  "sectionTitles": {
+    "quickFacts": "UUID v4 & UUID v7 Specificaties in één Oogopslag",
+    "howTo": "Zo Gebruik je de Online Tool voor UUID Genereren",
+    "useCases": "Veelgebruikte Ontwikkelaarstoepassingen voor UUID's",
+    "faq": "Veelgestelde Vragen over UUID Genereren"
+  },
+  "directAnswer": "Met UUID genereren maak je 128-bits universeel unieke identificaties volgens RFC 9562. Via de Web Crypto API van de browser ontstaan willekeurige UUID v4 met 122 bits entropie en tijdgeordende UUID v7 met een 48-bits Unix-millisecondetijdstempel en 74 willekeurige bits — direct 1 tot 100 ID's lokaal zonder serverupload.",
+  "features": [
+    "Ondersteunt RFC 9562 UUID v4 (122-bit CSPRNG-entropie) en tijdgeordende UUID v7 (48-bit Unix ms + 12-bit monotone teller + 62-bit willekeurig)",
+    "Batch-generatie van 1 tot 100 UUID's per klik met strikte monotoniciteit binnen dezelfde milliseconde voor v7",
+    "Direct schakelen tussen standaard koppeltekens, 32-tekens Hex, accolades {...} en urn:uuid:... plus kleine of hoofdletters",
+    "Met één klik één rij kopiëren, alles kopiëren of lokaal exporteren als TXT of CSV",
+    "100% lokale uitvoering via de Web Crypto API zonder serververzending of logbestanden"
+  ],
+  "quickFacts": [
+    {
+      "label": "Specificatie",
+      "value": "RFC 9562 (128-bit v4 & v7)"
+    },
+    {
+      "label": "Willekeurige entropie",
+      "value": "122 bits (v4) · 74 bits + 48-bit ms (v7)"
+    },
+    {
+      "label": "Aantal & formaten",
+      "value": "1–100 ID's · Standaard, Hex, Accolades, URN"
+    },
+    {
+      "label": "Engine & privacy",
+      "value": "Web Crypto CSPRNG · 100% lokaal, nul upload"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies versie en aantal",
+      "description": "Selecteer zuiver willekeurige UUID v4 of tijdgeordende UUID v7 en stel het aantal in van 1 tot 100."
+    },
+    {
+      "title": "Kies formaat en hoofdletters",
+      "description": "Wissel tussen standaard 8-4-4-4-12, 32-tekens Hex, accolades {...} of urn:uuid:... in kleine letters of hoofdletters."
+    },
+    {
+      "title": "Kopieer of exporteer",
+      "description": "Klik op Genereren voor nieuwe ID's, klik op een rij om te kopiëren of download een TXT- of CSV-bestand."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Databasesleutels met tijdgeordende UUID v7",
+      "description": "Gebruik RFC 9562 UUID v7 als primaire sleutel in PostgreSQL of MySQL zodat rijen sequentieel achteraan B-tree-indexen worden toegevoegd."
+    },
+    {
+      "title": "API-tokens en publieke ID's met willekeurige UUID v4",
+      "description": "Gebruik 122-bits willekeurige UUID v4 voor API-tokens, deellinks en idempotentiesleutels wanneer aanmaaktijden verborgen moeten blijven."
+    },
+    {
+      "title": "Meerdere UUID's maken voor testdata",
+      "description": "Maak tot 100 geformatteerde ID's tegelijk aan en exporteer CSV-rijen voor databasefixtures, staging-omgevingen en QA-scripts."
+    },
+    {
+      "title": "Gedistribueerde tracing en eventlogs",
+      "description": "Label microservice-verzoeken en eventwachtrijen met sorteerbare 128-bits ID's die milliseconde-volgorde over hosts behouden."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wat is het grootste verschil tussen willekeurige UUID v4 en tijdgeordende UUID v7?",
+      "answer": "UUID v4 vult 122 van de 128 bits met pure cryptografische willekeur, waardoor waarden ongeordend zijn. UUID v7 plaatst een 48-bits Unix-millisecondetijdstempel vóór 74 willekeurige en volgordebits voor chronologische sortering."
+    },
+    {
+      "question": "Hoe veilig is UUID genereren in de browser?",
+      "answer": "Elke ID komt uit de cryptografisch veilige Web Crypto API van je browser (crypto.randomUUID en crypto.getRandomValues) in plaats van Math.random, wat uniforme entropie zonder modulovertekening biedt."
+    },
+    {
+      "question": "Hoe voorkomt monotoniciteit UUID v7-botsingen binnen dezelfde milliseconde?",
+      "answer": "Binnen dezelfde milliseconde telt het 12-bits rand_a-veld per ID met 1 op naast 62 willekeurige bits in rand_b. Zijn alle 4.096 plaatsen gevuld, dan schuift de tijdstempel 1 ms op."
+    },
+    {
+      "question": "Hoe verhoudt GUID genereren zich tot een RFC 9562 UUID?",
+      "answer": "Microsoft GUID's en RFC 9562 UUID's delen exact dezelfde 128-bits indeling en 8-4-4-4-12-notatie. Met Accolades {...} en Hoofdletters krijg je direct het standaard .NET- en SQL Server-GUID-formaat."
+    },
+    {
+      "question": "Hoe groot is de botsingskans bij UUID v4 en UUID v7?",
+      "answer": "UUID v4 beslaat 2^122 (5,32 × 10^36) waarden en vereist 2,71 × 10^18 ID's voor 50% botsingskans. UUID v7 beperkt uniciteit per milliseconde met 74 bits, met nul duplicaten binnen dezelfde batch."
+    },
+    {
+      "question": "Worden gegenereerde UUID's naar een server geüpload?",
+      "answer": "Geen enkele UUID, tijdstempel of export verlaat je apparaat. Alle Web Crypto-berekeningen, formattering en TXT/CSV-exports draaien 100% lokaal in je browser zonder serveropslag."
+    }
+  ],
+  "guide": {
+    "title": "UUID v1 vs UUID v4 vs UUID v7 Bitstructuur & Keuzegids",
+    "intro": "Elke UUID beslaat 128 bits (16 bytes), maar onder RFC 9562 wegen de versies willekeur, tijdsortering en privacy verschillend af.",
+    "tableTitle": "Technische Vergelijking: UUID v1 vs UUID v4 vs UUID v7",
+    "tableIntro": "Vergelijk bitindeling, willekeurige entropie, botsingsrisico, B-tree-lokaliteit, privacy-impact en beste toepassingen.",
+    "colAttribute": "Eigenschap",
+    "colV1": "UUID v1 (Verouderd)",
+    "colV4": "UUID v4 (Willekeurig)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "128-bit indeling",
+        "v1": "60b tijd + 14b seq + 48b MAC + 6b versie/variant",
+        "v4": "122b willekeurig + 4b versie (4) + 2b variant (10)",
+        "v7": "48b Unix ms + 12b rand_a + 62b rand_b + 6b vlag"
+      },
+      "entropy": {
+        "label": "Willekeurige bits",
+        "v1": "0–14 bits (vooral MAC-adres en klok)",
+        "v4": "122 bits (2^122 ≈ 5,32 × 10^36 waarden)",
+        "v7": "74 bits (12b rand_a + 62b rand_b = 1,89 × 10^22 / ms)"
+      },
+      "collision": {
+        "label": "Botsingsrisico",
+        "v1": "Laag bij unieke MAC; gevoelig voor klokterugzetting",
+        "v4": "50% bij 2,71 × 10^18 ID's (10^-9 bij 103 biljoen)",
+        "v7": "50% bij 5,1 × 10^11/ms; 0 bij 4.096 monotoon/ms"
+      },
+      "ordering": {
+        "label": "Tijdsortering",
+        "v1": "Niet lexicografisch sorteerbaar (lage bits voorop)",
+        "v4": "Ongeordend; veroorzaakt willekeurige B-tree-splits",
+        "v7": "Strikt k-sorteerbaar en monotoon voor B-tree-index"
+      },
+      "privacy": {
+        "label": "Privacyrisico",
+        "v1": "Hoog: onthult hardware MAC-adres en tijdstip",
+        "v4": "Geen: verbergt aanmaaktijd en hardware",
+        "v7": "Laag: toont ms-tijdstempel, verbergt MAC en host"
+      },
+      "useCases": {
+        "label": "Ideaal voor",
+        "v1": "Alleen legacy RFC 4122-compatibiliteit",
+        "v4": "Publieke URL's, API-tokens, sessie-ID's",
+        "v7": "Database-sleutels, eventlogs, trace-ID's"
+      }
+    },
+    "selectionTitle": "Wanneer Kies je UUID v4 of UUID v7 (RFC 9562)",
+    "selectionIntro": "Kies tussen maximale onvoorspelbaarheid (v4) en sequentiële B-tree-indexlokaliteit (v7) op basis van waar de ID wordt gebruikt.",
+    "v4CardTitle": "Kies UUID v4 (RFC 9562 §5.4)",
+    "v4CardBody": "Kies UUID v4 voor publieke URL's, webhook-geheimen of externe API-tokens waarbij het lekken van aanmaaktijd of groeivolume ongewenst is. De 122 CSPRNG-bits voorkomen raden.",
+    "v7CardTitle": "Kies UUID v7 (RFC 9562 §5.7)",
+    "v7CardBody": "Kies UUID v7 voor relationele databasesleutels (PostgreSQL uuid, MySQL BINARY(16)) en eventstreams. Het 48-bits Unix ms-voorvoegsel bundelt writes aan het B-tree-uiteinde zonder hardwaregegevens.",
+    "formatNoteTitle": "RFC 9562 Formaten & Lokale Web Crypto-grens",
+    "formatNoteBody": "Standaard (8-4-4-4-12), 32 Hex, Accolades ({...}) en URN (urn:uuid:...) coderen dezelfde 128 bits. Teken 13 markeert versie 4 of 7 en teken 17 is 8, 9, a of b; alles draait lokaal via Web Crypto zonder serverupload.",
+    "relatedPrompt": "Op zoek naar eigen willekeurige strings of sterke wachtwoorden?",
+    "linkStringGenerator": "Random string generator",
+    "linkPasswordGenerator": "Willekeurige Wachtwoordgenerator"
+  },
+  "ui": {
+    "versionLabel": "UUID-versie",
+    "versions": {
+      "v4": "UUID v4 (Willekeurig)",
+      "v7": "UUID v7 (Tijdgeordend)"
+    },
+    "countLabel": "Aantal ({min}–{max})",
+    "formatLabel": "Uitvoerformaat",
+    "formats": {
+      "standard": "Standaard (8-4-4-4-12)",
+      "compact": "Zonder streepjes (32 Hex)",
+      "braces": "Accolades {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "Hoofd-/kleine letters",
+    "cases": {
+      "lower": "Kleine letters (a–f)",
+      "upper": "Hoofdletters (A–F)"
+    },
+    "generateButton": "UUID's genereren",
+    "resultsTitle": "Gegenereerde UUID's",
+    "copyOne": "Kopiëren",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd!",
+    "copyItemLabel": "Kopieer UUID {number}",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "csvIndex": "#",
+    "csvVersion": "Versie",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 willekeurige bits + 6 versie-/variantbits (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48-bit Unix ms + 12-bit monotone seq + 62-bit willekeurig (74 bits)",
+    "timestampLabel": "Ingesloten v7-batchtijdstempel (UTC):",
+    "privacyNote": "100% lokaal gegenereerd met browser Web Crypto — nooit verzonden of opgeslagen."
+  }
+}

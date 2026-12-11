@@ -1,0 +1,203 @@
+{
+  "name": "UUID 產生器",
+  "summary": "透過瀏覽器 Web Crypto 本機產生符合 RFC 9562 標準的 UUID v4（122 位元隨機）與單調遞增 UUID v7（時間有序），支援 4 種格式匯出。",
+  "seoKeywords": {
+    "primary": "UUID產生器",
+    "secondary": [
+      "UUID v4 隨機產生",
+      "UUID v7 時間有序",
+      "GUID 產生器",
+      "批次產生 UUID"
+    ]
+  },
+  "meta": {
+    "title": "UUID 產生器 – 免費線上 UUID v4 隨機產生與 UUID v7 時間有序",
+    "description": "免費線上 UUID 產生器，以瀏覽器 Web Crypto 本機產生 RFC 9562 UUID v4 隨機識別碼與時間有序 UUID v7，單次批次產生 1–100 個並支援 4 種格式及 TXT/CSV 匯出。"
+  },
+  "title": "隨機 UUID 產生器",
+  "subtitle": "在瀏覽器本機產生密碼學安全 UUID v4 與時間有序 RFC 9562 UUID v7，支援格式切換與匯出。",
+  "sectionTitles": {
+    "quickFacts": "UUID v4 與 UUID v7 核心規格一覽",
+    "howTo": "如何使用線上 UUID 產生器",
+    "useCases": "開發者常見 UUID 應用情境",
+    "faq": "UUID 產生器常見問題解答"
+  },
+  "directAnswer": "UUID 產生器用於建立符合 RFC 9562 標準的 128 位元通用唯一識別碼。透過瀏覽器內建的 Web Crypto 密碼學安全隨機介面，工具可於本機產生具備 122 位元隨機熵的 UUID v4，以及結合 48 位元 Unix 毫秒時間戳與 74 位元隨機序列的單調遞增 UUID v7，單次支援 1 至 100 組識別碼且全程零伺服器上傳。",
+  "features": [
+    "支援 RFC 9562 UUID v4（122 位元密碼學隨機熵）與時間有序 UUID v7（48 位元毫秒時間戳 + 12 位元單調序號 + 62 位元隨機位元）",
+    "單次批次產生 1 至 100 組 UUID，UUID v7 同毫秒內嚴格單調遞增以防衝突",
+    "即時切換標準連字號、32 字元緊湊十六進位、大括號 {...} 與 urn:uuid:... 四種格式與大小寫",
+    "支援單列一鍵複製、全部複製以及 TXT 與 CSV 檔案本機匯出",
+    "100% 瀏覽器本機 Web Crypto 執行，零網路請求、零伺服器儲存與紀錄留存"
+  ],
+  "quickFacts": [
+    {
+      "label": "遵循規範",
+      "value": "RFC 9562（128 位元 v4 與 v7）"
+    },
+    {
+      "label": "隨機熵強度",
+      "value": "122 位元（v4）· 74 位元 + 48 位元毫秒（v7）"
+    },
+    {
+      "label": "批次與格式",
+      "value": "1–100 組 · 標準 / 十六進位 / 大括號 / URN"
+    },
+    {
+      "label": "演算法與隱私",
+      "value": "Web Crypto 加密隨機 · 純本機零上傳"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇版本與產生數量",
+      "description": "選擇純隨機 UUID v4 或時間有序 UUID v7，設定數量（1 至 100）。"
+    },
+    {
+      "title": "切換輸出格式與大小寫",
+      "description": "切換 8-4-4-4-12 標準連字號、32 字元十六進位、大括號 {...} 或 urn:uuid:... 與大小寫。"
+    },
+    {
+      "title": "複製單列或批次匯出",
+      "description": "點擊產生重新整理清單，點選列即可複製單組，或下載 TXT 與 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "使用時間有序 UUID v7 建立資料庫主鍵",
+      "description": "在 PostgreSQL 或 MySQL 中以 RFC 9562 UUID v7 作主鍵，資料循序附加至 B-tree 尾端，減少頁分裂。"
+    },
+    {
+      "title": "使用 UUID v4 隨機產生 API 權杖與公開識別碼",
+      "description": "為 API 權杖、分享連結與冪等鍵產生 122 位元隨機 UUID v4，隱藏建立時間與業務量級。"
+    },
+    {
+      "title": "批次產生 UUID 供測試資料與腳本匯入",
+      "description": "單次產生最多 100 組並匯出 CSV，快速建置測試夾具、預發環境與 QA 腳本。"
+    },
+    {
+      "title": "分散式追蹤與事件串流日誌編號",
+      "description": "為微服務請求與訊息佇列配發 128 位元有序識別碼，保留多主機毫秒級先後順序。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "UUID v4 隨機產生與 UUID v7 時間有序的主要差異為何？",
+      "answer": "UUID v4 填入 122 位元密碼學隨機熵，完全無序且隱藏時間；UUID v7 在高位嵌入 48 位元 Unix 毫秒時間戳與 74 位元單調隨機位元，支援時間與字典序排序。"
+    },
+    {
+      "question": "瀏覽器端 UUID 產生器的隨機安全性如何確保？",
+      "answer": "每組 UUID 皆呼叫瀏覽器 Web Crypto API（crypto.randomUUID 與 crypto.getRandomValues）產生，不用 Math.random，確保無偏均勻分布。"
+    },
+    {
+      "question": "UUID v7 如何透過單調遞增避免同毫秒內的碰撞？",
+      "answer": "同毫秒內 12 位元 rand_a 逐筆加 1 遞增並搭配 62 位元 rand_b 隨機位元；滿 4,096 組後時間戳進位 1 毫秒維持嚴格遞增。"
+    },
+    {
+      "question": "GUID 產生器與標準 RFC 9562 UUID 有什麼不同？",
+      "answer": "微軟 GUID 與 RFC 9562 UUID 共用相同 128 位元配置與 8-4-4-4-12 結構；選大括號 {...} 與大寫即可輸出 .NET 與 SQL Server 格式。"
+    },
+    {
+      "question": "UUID v4 與 UUID v7 的碰撞機率有多低？",
+      "answer": "UUID v4 空間達 2^122（5.32 × 10^36），需 2.71 × 10^18 組才達 50% 碰撞機率；UUID v7 憑藉每毫秒 74 位元空間實現同毫秒零衝突。"
+    },
+    {
+      "question": "產生的 UUID 或匯出檔案會上傳至伺服器嗎？",
+      "answer": "所有 UUID 產生、格式轉換與 TXT/CSV 匯出皆 100% 於本機瀏覽器執行，絕不上傳或儲存於任何伺服器。"
+    }
+  ],
+  "guide": {
+    "title": "UUID v1、UUID v4 與 UUID v7 位元結構與選型指南",
+    "intro": "所有 UUID 佔 128 位元（16 位元組），不同版本在隨機熵、排序與隱私上各有取捨。",
+    "tableTitle": "UUID v1 vs UUID v4 vs UUID v7 核心屬性對照表",
+    "tableIntro": "比較位元配置、隨機熵、碰撞風險、索引效能、隱私與適用情境。",
+    "colAttribute": "比較項目",
+    "colV1": "UUID v1（舊版）",
+    "colV4": "UUID v4（純隨機）",
+    "colV7": "UUID v7（RFC 9562）",
+    "rows": {
+      "layout": {
+        "label": "128 位元配置",
+        "v1": "60 位元時間 + 14 位元序號 + 48 位元 MAC + 6 位元標記",
+        "v4": "122 位元隨機 + 4 位元版本(4) + 2 位元變體(10)",
+        "v7": "48 位元 Unix 毫秒 + 12 位元 rand_a + 62 位元 rand_b + 6 位元標記"
+      },
+      "entropy": {
+        "label": "隨機熵位元",
+        "v1": "0–14 位元（多由固定 MAC 與時鐘決定）",
+        "v4": "122 位元（2^122 ≈ 5.32 × 10^36 種組合）",
+        "v7": "74 位元（12 位元 rand_a + 62 位元 rand_b = 每毫秒 1.89 × 10^22）"
+      },
+      "collision": {
+        "label": "碰撞風險",
+        "v1": "跨網卡極低，但受系統時鐘回撥影響",
+        "v4": "2.71 × 10^18 組達 50%（103 兆組僅 10^-9）",
+        "v7": "每毫秒 5.1 × 10^11 隨機達 50%；單調模式 4,096 組/ms 零衝突"
+      },
+      "ordering": {
+        "label": "時間有序性",
+        "v1": "無法依字典排序（低位時間在最前）",
+        "v4": "完全無序，易造成 B-tree 隨機頁分裂",
+        "v7": "嚴格按毫秒單調有序，適合 B-tree 循序附加"
+      },
+      "privacy": {
+        "label": "隱私風險",
+        "v1": "高：直接揭露硬體 MAC 位址與建立時間",
+        "v4": "無：隱藏建立時間與主機硬體資訊",
+        "v7": "低：揭露毫秒時間戳，隱藏 MAC 與主機資訊"
+      },
+      "useCases": {
+        "label": "適用情境",
+        "v1": "僅供舊版 RFC 4122 系統相容",
+        "v4": "公開 URL、API 權杖、工作階段 ID",
+        "v7": "資料庫主鍵、事件日誌、分散式追蹤 ID"
+      }
+    },
+    "selectionTitle": "RFC 9562 下何時選擇 UUID v4 與 UUID v7",
+    "selectionIntro": "依外部暴露或內部索引需求，在不可預測性（v4）與循序寫入（v7）間選型。",
+    "v4CardTitle": "優先選擇 UUID v4（RFC 9562 §5.4）",
+    "v4CardBody": "公開網址、Webhook 密鑰與外部 API 權杖應選 UUID v4，避免洩漏時間與規模，122 位元隨機熵可防猜測。",
+    "v7CardTitle": "優先選擇 UUID v7（RFC 9562 §5.7）",
+    "v7CardBody": "PostgreSQL uuid、MySQL BINARY(16) 主鍵與事件串流應選 UUID v7，48 位元毫秒前綴優化 B-tree 尾端寫入並隱藏硬體。",
+    "formatNoteTitle": "RFC 9562 四種輸出格式與本機 Web Crypto 邊界",
+    "formatNoteBody": "標準 8-4-4-4-12、32 位元 Hex、大括號 {...} 與 URN 編碼相同 128 位元；第 13 位為版本 4/7，第 17 位為 8/9/a/b，全程由 Web Crypto 本機完成零上傳。",
+    "relatedPrompt": "還需要自訂隨機字元或高強度密碼？",
+    "linkStringGenerator": "隨機字串產生器",
+    "linkPasswordGenerator": "隨機密碼產生器"
+  },
+  "ui": {
+    "versionLabel": "UUID 版本",
+    "versions": {
+      "v4": "UUID v4（純隨機）",
+      "v7": "UUID v7（時間有序）"
+    },
+    "countLabel": "產生數量（{min}–{max}）",
+    "formatLabel": "輸出格式",
+    "formats": {
+      "standard": "標準（8-4-4-4-12）",
+      "compact": "無連字號（32 位元 Hex）",
+      "braces": "大括號 {...}",
+      "urn": "URN（urn:uuid:...）"
+    },
+    "caseLabel": "字母大小寫",
+    "cases": {
+      "lower": "小寫（a–f）",
+      "upper": "大寫（A–F）"
+    },
+    "generateButton": "產生 UUID",
+    "resultsTitle": "產生的 UUID",
+    "copyOne": "複製",
+    "copyAll": "複製全部",
+    "copied": "已複製！",
+    "copyItemLabel": "複製第 {number} 組 UUID",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "csvIndex": "序號",
+    "csvVersion": "版本",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 位元隨機熵 + 6 位元版本/變體標記（CSPRNG）",
+    "specBadgeV7": "RFC 9562 §5.7 · 48 位元 Unix 毫秒 + 12 位元單調序號 + 62 位元隨機（共 74 位元隨機熵）",
+    "timestampLabel": "本批 UUID v7 嵌入時間戳（UTC）：",
+    "privacyNote": "100% 由瀏覽器 Web Crypto 本機產生，絕不上傳或記錄任何資料。"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "name": "UUID 생성기",
+  "summary": "브라우저 Web Crypto로 RFC 9562 UUID v4(122비트 무작위)와 시간순 단조 증가 UUID v7을 4가지 형식으로 로컬 생성합니다.",
+  "seoKeywords": {
+    "primary": "UUID 생성기",
+    "secondary": [
+      "UUID v4 무작위",
+      "UUID v7 시간순",
+      "GUID 생성기",
+      "UUID 일괄 생성"
+    ]
+  },
+  "meta": {
+    "title": "UUID 생성기 – 무료 온라인 UUID v4·UUID v7 시간순 도구",
+    "description": "무료 온라인 UUID 생성기로 RFC 9562 UUID v4 무작위 ID와 시간순 UUID v7을 브라우저 Web Crypto로 로컬 생성하세요. 1–100개 출력, 4가지 형식 및 TXT/CSV 내보내기를 지원합니다."
+  },
+  "title": "랜덤 UUID 생성기",
+  "subtitle": "브라우저 로컬 환경에서 암호학적으로 안전한 UUID v4와 시간순 정렬 RFC 9562 UUID v7을 즉시 생성하고 형식을 전환해 내보내세요.",
+  "sectionTitles": {
+    "quickFacts": "UUID v4 및 UUID v7 핵심 사양 요약",
+    "howTo": "온라인 UUID 생성기 사용 방법",
+    "useCases": "개발자 주요 UUID 활용 사례",
+    "faq": "UUID 생성기 자주 묻는 질문"
+  },
+  "directAnswer": "UUID 생성기는 RFC 9562 표준에 따라 128비트 범용 고유 식별자를 생성하는 개발자 도구입니다. 브라우저의 Web Crypto 암호화 난수 API를 사용해 122비트 엔트로피의 무작위 UUID v4와 48비트 Unix 밀리초 타임스탬프 및 74비트 난수를 결합한 시간순 UUID v7을 한 번에 1개부터 100개까지 서버 전송 없이 로컬에서 생성합니다.",
+  "features": [
+    "RFC 9562 UUID v4(122비트 CSPRNG 엔트로피)와 시간순 UUID v7(48비트 타임스탬프 + 12비트 단조 순번 + 62비트 난수) 지원",
+    "클릭 한 번으로 1–100개 일괄 생성 및 UUID v7 동일 밀리초 내 엄격한 단조 증가 보장",
+    "표준 하이픈, 32자 16진수, 중괄호 {...}, urn:uuid:... 4가지 형식과 대소문자 실시간 전환",
+    "개별 항목 원클릭 복사, 전체 복사, TXT 및 CSV 로컬 파일 내보내기",
+    "브라우저 Web Crypto 100% 로컬 실행으로 서버 업로드 및 로그 저장 없음"
+  ],
+  "quickFacts": [
+    {
+      "label": "표준 규격",
+      "value": "RFC 9562 (128비트 v4 및 v7)"
+    },
+    {
+      "label": "난수 엔트로피",
+      "value": "122비트(v4) · 74비트 + 48비트 ms(v7)"
+    },
+    {
+      "label": "수량 및 형식",
+      "value": "1–100개 · 표준, 16진수, 중괄호, URN"
+    },
+    {
+      "label": "엔진 및 보안",
+      "value": "Web Crypto CSPRNG · 100% 로컬, 서버 전송 없음"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "버전과 생성 수량 선택",
+      "description": "순수 무작위 UUID v4 또는 시간순 UUID v7을 고른 뒤 한 번에 만들 수량을 1에서 100 사이로 설정합니다."
+    },
+    {
+      "title": "출력 형식과 대소문자 지정",
+      "description": "표준 8-4-4-4-12 하이픈, 32자 16진수, 중괄호 {...}, urn:uuid:... 형식과 소문자·대문자를 즉시 전환합니다."
+    },
+    {
+      "title": "복사 또는 파일 내보내기",
+      "description": "생성 버튼으로 새 ID 목록을 만들고 각 행을 클릭해 복사하거나 TXT·CSV 파일로 다운로드합니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "UUID v7 시간순 정렬을 활용한 데이터베이스 기본 키",
+      "description": "PostgreSQL이나 MySQL 기본 키에 RFC 9562 UUID v7을 적용하면 레코드가 B-tree 인덱스 끝에 순차 추가되어 페이지 분할을 줄입니다."
+    },
+    {
+      "title": "UUID v4 무작위 식별자로 API 토큰 및 공개 ID 발급",
+      "description": "생성 시각이나 트래픽 규모를 숨겨야 하는 API 토큰, 공유 링크, 멱등성 키에 122비트 암호화 난수 UUID v4를 활용합니다."
+    },
+    {
+      "title": "테스트 데이터 시딩을 위한 UUID 일괄 생성",
+      "description": "최대 100개의 포맷된 식별자를 한 번에 만들어 CSV로 내보내면 DB 픽스처, 스테이징 환경, QA 자동화 스크립트에 바로 투입할 수 있습니다."
+    },
+    {
+      "title": "분산 추적 및 이벤트 스트림 로그 식별",
+      "description": "마이크로서비스 요청과 메시지 큐 이벤트에 밀리초 순서를 보존하는 128비트 정렬 가능 ID를 부여합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "UUID v4 무작위 방식과 UUID v7 시간순 방식의 핵심 차이는 무엇인가요?",
+      "answer": "UUID v4는 128비트 중 122비트를 순수 암호화 난수로 채워 정렬 순서가 없고 생성 시각을 감춥니다. UUID v7은 상위 48비트에 Unix 밀리초 타임스탬프를 배치하고 74비트 단조 카운터와 난수를 결합해 시간순 정렬이 가능합니다."
+    },
+    {
+      "question": "브라우저 기반 UUID 생성기의 난수 보안성은 충분한가요?",
+      "answer": "모든 식별자는 Math.random 대신 브라우저의 암호학적 안전 API인 Web Crypto(crypto.randomUUID 및 crypto.getRandomValues)로 생성되어 편향 없는 균등 엔트로피를 제공합니다."
+    },
+    {
+      "question": "UUID v7은 같은 밀리초 안에서 충돌을 어떻게 방지하나요?",
+      "answer": "동일 밀리초 내 생성 시 12비트 rand_a 영역이 항목마다 1씩 단조 증가하며 62비트 rand_b 난수가 함께 채워집니다. 한 밀리초에 4,096개가 모두 차면 타임스탬프를 1ms 증가시켜 순서를 유지합니다."
+    },
+    {
+      "question": "GUID 생성기와 RFC 9562 UUID의 차이는 무엇인가요?",
+      "answer": "Microsoft GUID와 RFC 9562 UUID는 동일한 128비트 구조와 8-4-4-4-12 표기를 따릅니다. 중괄호 {...} 형식과 대문자 옵션을 선택하면 .NET 및 SQL Server 표준 GUID 형식을 바로 얻을 수 있습니다."
+    },
+    {
+      "question": "UUID v4와 UUID v7의 충돌 확률은 어느 정도인가요?",
+      "answer": "UUID v4는 2^122(약 5.32 × 10^36)개의 조합을 가져 50% 충돌 확률에 도달하려면 2.71 × 10^18개가 필요합니다. UUID v7은 밀리초당 74비트 난수·카운터 공간을 확보해 동일 밀리초 일괄 생성 시 중복이 발생하지 않습니다."
+    },
+    {
+      "question": "생성된 UUID가 외부 서버로 전송되나요?",
+      "answer": "생성된 UUID, 타임스탬프, 내보내기 파일은 기기 밖으로 전송되지 않습니다. Web Crypto 난수 생성, 형식 변환, TXT/CSV 다운로드가 모두 브라우저 내부에서 100% 로컬 처리됩니다."
+    }
+  ],
+  "guide": {
+    "title": "UUID v1 vs UUID v4 vs UUID v7 비트 구조 및 선택 가이드",
+    "intro": "모든 UUID는 128비트(16바이트) 고정 길이를 갖지만 RFC 9562 기준에서 난수 엔트로피, 시간 정렬, 인덱스 성능, 개인정보 보호 특성이 버전마다 다릅니다.",
+    "tableTitle": "UUID v1 · UUID v4 · UUID v7 핵심 속성 비교표",
+    "tableIntro": "비트 구성, 난수 비트 수, 충돌 위험, B-tree 인덱스 지역성, 개인정보 노출 및 권장 용도를 한눈에 비교합니다.",
+    "colAttribute": "비교 항목",
+    "colV1": "UUID v1 (레거시)",
+    "colV4": "UUID v4 (무작위)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "128비트 구조",
+        "v1": "60비트 시간 + 14비트 시퀀스 + 48비트 MAC + 6비트 버전/변형",
+        "v4": "122비트 난수 + 4비트 버전(4) + 2비트 변형(10)",
+        "v7": "48비트 Unix ms + 12비트 rand_a + 62비트 rand_b + 6비트 표시"
+      },
+      "entropy": {
+        "label": "난수 엔트로피",
+        "v1": "0–14비트(대부분 고정 MAC 및 시각 기반)",
+        "v4": "122비트(2^122 ≈ 5.32 × 10^36가지)",
+        "v7": "74비트(12비트 rand_a + 62비트 rand_b = 밀리초당 1.89 × 10^22)"
+      },
+      "collision": {
+        "label": "충돌 위험",
+        "v1": "고유 MAC 간 낮으나 시계 역행에 취약",
+        "v4": "2.71 × 10^18개에서 50%(103조 개에서 10^-9)",
+        "v7": "밀리초당 5.1 × 10^11 난수 시 50%; 단조 모드 4,096개/ms 무충돌"
+      },
+      "ordering": {
+        "label": "시간순 정렬",
+        "v1": "사전순 정렬 불가(하위 시간 비트가 선두)",
+        "v4": "비정렬; B-tree 무작위 페이지 분할 유발",
+        "v7": "엄격한 시간순·단조 정렬; B-tree 순차 삽입 최적화"
+      },
+      "privacy": {
+        "label": "프라이버시 위험",
+        "v1": "높음: 하드웨어 MAC 주소 및 생성 시각 노출",
+        "v4": "없음: 생성 시각 및 호스트 정보 비노출",
+        "v7": "낮음: 밀리초 타임스탬프만 포함, MAC 비노출"
+      },
+      "useCases": {
+        "label": "권장 용도",
+        "v1": "구형 RFC 4122 레거시 호환 전용",
+        "v4": "공개 URL, API 토큰, 세션 ID",
+        "v7": "데이터베이스 기본 키, 이벤트 로그, 추적 ID"
+      }
+    },
+    "selectionTitle": "RFC 9562 기준 UUID v4 vs UUID v7 선택 기준",
+    "selectionIntro": "식별자가 외부에 노출되는지 내부 인덱스로 쓰이는지에 따라 예측 불가능성(v4)과 순차 삽입 성능(v7) 중 적합한 버전을 선택하세요.",
+    "v4CardTitle": "UUID v4를 선택할 때 (RFC 9562 §5.4)",
+    "v4CardBody": "공개 URL, 웹훅 시크릿, 외부 API 토큰처럼 생성 시각이나 트래픽 추정을 차단해야 하는 경우 UUID v4가 적합합니다. 122비트 CSPRNG 난수가 추측 공격을 막아 줍니다.",
+    "v7CardTitle": "UUID v7을 선택할 때 (RFC 9562 §5.7)",
+    "v7CardBody": "PostgreSQL uuid나 MySQL BINARY(16) 기본 키와 이벤트 스트림에는 UUID v7을 권장합니다. 48비트 Unix 밀리초 접두사가 B-tree 끝부분에 순차 기록되며 하드웨어 정보는 숨깁니다.",
+    "formatNoteTitle": "RFC 9562 출력 형식과 브라우저 로컬 Web Crypto 경계",
+    "formatNoteBody": "표준 8-4-4-4-12, 32자 16진수, 중괄호 {...}, URN(urn:uuid:...)은 동일한 128비트 값을 표기합니다. 13번째 문자는 버전 4 또는 7, 17번째 문자는 8·9·a·b이며 모든 생성은 브라우저 Web Crypto 로컬에서만 실행됩니다.",
+    "relatedPrompt": "맞춤형 무작위 토큰이나 강력한 비밀번호가 필요하신가요?",
+    "linkStringGenerator": "랜덤 문자열 생성기",
+    "linkPasswordGenerator": "랜덤 비밀번호 생성기"
+  },
+  "ui": {
+    "versionLabel": "UUID 버전",
+    "versions": {
+      "v4": "UUID v4 (무작위)",
+      "v7": "UUID v7 (시간순)"
+    },
+    "countLabel": "생성 수량 ({min}–{max})",
+    "formatLabel": "출력 형식",
+    "formats": {
+      "standard": "표준 (8-4-4-4-12)",
+      "compact": "하이픈 없음 (32 Hex)",
+      "braces": "중괄호 {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "대소문자",
+    "cases": {
+      "lower": "소문자 (a–f)",
+      "upper": "대문자 (A–F)"
+    },
+    "generateButton": "UUID 생성",
+    "resultsTitle": "생성된 UUID",
+    "copyOne": "복사",
+    "copyAll": "전체 복사",
+    "copied": "복사됨!",
+    "copyItemLabel": "{number}번 UUID 복사",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "csvIndex": "번호",
+    "csvVersion": "버전",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122비트 난수 + 6비트 버전/변형 비트 (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48비트 Unix ms + 12비트 단조 순번 + 62비트 난수 (총 74비트 난수)",
+    "timestampLabel": "포함된 v7 배치 타임스탬프 (UTC):",
+    "privacyNote": "브라우저 Web Crypto로 100% 로컬 생성되며 서버로 전송·저장되지 않습니다."
+  }
+}

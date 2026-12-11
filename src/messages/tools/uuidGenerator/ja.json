@@ -1,0 +1,203 @@
+{
+  "name": "UUID 生成ツール",
+  "summary": "ブラウザの Web Crypto により RFC 9562 準拠の UUID v4（122ビット乱数）と時系列 UUID v7 を 4 形式でローカル生成します。",
+  "seoKeywords": {
+    "primary": "UUID生成",
+    "secondary": [
+      "UUID v4 ランダム",
+      "UUID v7 時系列",
+      "GUID生成ツール",
+      "UUID一括生成"
+    ]
+  },
+  "meta": {
+    "title": "UUID生成 – 無料オンライン UUID v4 ランダム・UUID v7 時系列",
+    "description": "無料オンライン UUID生成ツール。ブラウザの Web Crypto で RFC 9562 準拠のランダム UUID v4 と時系列 UUID v7 を 1〜100 件一括生成し、4 形式の切替と TXT/CSV 出力に対応。"
+  },
+  "title": "ランダム UUID生成ツール",
+  "subtitle": "安全な UUID v4 と時系列 RFC 9562 UUID v7 をブラウザ内でローカル作成し、形式切替と出力を行えます。",
+  "sectionTitles": {
+    "quickFacts": "UUID v4・UUID v7 仕様クイックリファレンス",
+    "howTo": "オンライン UUID生成ツールの使い方",
+    "useCases": "開発現場での主な UUID 活用シーン",
+    "faq": "UUID生成に関するよくある質問"
+  },
+  "directAnswer": "UUID生成ツールは RFC 9562 で定義された 128 ビットの汎用一意識別子を作成するブラウザツールです。Web Crypto API を用いて 122 ビットの暗号論的乱数を持つ UUID v4 と、48 ビット Unix ミリ秒タイムスタンプに 74 ビットの単調連番・乱数を組み合わせた時系列 UUID v7 を、サーバー送信なしで 1〜100 件ローカル生成します。",
+  "features": [
+    "RFC 9562 準拠の UUID v4（122ビット CSPRNG 乱数）と時系列 UUID v7（48ビットミリ秒 + 12ビット単調連番 + 62ビット乱数）に対応",
+    "1 クリックで 1〜100 件を一括生成し、UUID v7 は同一ミリ秒内の厳密な単調増加を保証",
+    "標準ハイフン・32文字コンパクト16進数・波括弧 {...}・urn:uuid:... の 4 形式と大文字/小文字をリアルタイム切替",
+    "1 行クリックコピー、一括コピー、TXT/CSV ローカルダウンロードに対応",
+    "Web Crypto API による 100% ブラウザローカル処理でサーバー送信やログ保存は一切なし"
+  ],
+  "quickFacts": [
+    {
+      "label": "準拠規格",
+      "value": "RFC 9562（128ビット v4・v7）"
+    },
+    {
+      "label": "乱数エントロピー",
+      "value": "122ビット（v4）・74ビット + 48ビットms（v7）"
+    },
+    {
+      "label": "件数と形式",
+      "value": "1〜100 件・標準 / 16進数 / 波括弧 / URN"
+    },
+    {
+      "label": "方式とプライバシー",
+      "value": "Web Crypto CSPRNG・完全ローカル実行"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "バージョンと件数を選択",
+      "description": "UUID v4（ランダム）または UUID v7（時系列）を選び、1〜100 件を指定します。"
+    },
+    {
+      "title": "出力形式と大文字・小文字を設定",
+      "description": "標準 8-4-4-4-12、32桁 Hex、波括弧 {...}、urn:uuid:... と大文字・小文字を切り替えます。"
+    },
+    {
+      "title": "コピーまたはファイル出力",
+      "description": "生成ボタンで更新し、行クリックで単体コピー、または TXT/CSV を保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "UUID v7 時系列ソートによるデータベース主キー設計",
+      "description": "PostgreSQL や MySQL の主キーに RFC 9562 UUID v7 を使うと B-tree 末尾へ順次追記でき、ページ分割を抑えます。"
+    },
+    {
+      "title": "UUID v4 ランダム識別子による API トークンと公開 ID",
+      "description": "作成時刻や件数を隠したい API トークン、共有 URL、べき等キーには 122 ビット乱数の UUID v4 が最適です。"
+    },
+    {
+      "title": "テストデータ投入向けの UUID一括生成",
+      "description": "最大 100 件をまとめて CSV 出力し、DB フィクスチャやステージング環境、QA スクリプトへ即投入できます。"
+    },
+    {
+      "title": "分散トレーシングとイベントログの一意管理",
+      "description": "マイクロサービスやキューに 128 ビット ID を付与し、複数ホスト間でミリ秒順を保持します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "UUID v4 ランダムと UUID v7 時系列の最大の違いは何ですか？",
+      "answer": "UUID v4 は 122 ビットの暗号論的乱数で無秩序かつ時刻を秘匿します。UUID v7 は先頭 48 ビットの Unix ミリ秒と 74 ビットの連番・乱数により時系列ソートが可能です。"
+    },
+    {
+      "question": "ブラウザ上の UUID生成は暗号論的に安全ですか？",
+      "answer": "全 ID を Math.random ではなくブラウザの Web Crypto API（crypto.randomUUID・crypto.getRandomValues）で作成し、偏りのない均一な乱数を保証します。"
+    },
+    {
+      "question": "UUID v7 は同一ミリ秒内の衝突をどのように防ぎますか？",
+      "answer": "同一ミリ秒内では 12 ビットの rand_a を 1 ずつ単調増加させ、62 ビットの rand_b 乱数を組み合わせます。4,096 件超過時は時刻を 1 ms 進めて昇順を保ちます。"
+    },
+    {
+      "question": "GUID生成ツールと RFC 9562 準拠の UUID に違いはありますか？",
+      "answer": "Microsoft の GUID と RFC 9562 UUID は同じ 128 ビット構造と 8-4-4-4-12 表記です。波括弧 {...} と大文字を選べば .NET や SQL Server 標準 GUID を出力できます。"
+    },
+    {
+      "question": "UUID v4 と UUID v7 の衝突確率はどのくらいですか？",
+      "answer": "UUID v4 は 2^122（5.32 × 10^36）通りあり 50% 衝突には 2.71 × 10^18 件が必要です。UUID v7 は毎 ms 74 ビットの空間により同ミリ秒の一括作成で重複ゼロです。"
+    },
+    {
+      "question": "作成した UUID や出力ファイルはサーバーへ送信されますか？",
+      "answer": "作成した UUID やファイルは端末外へ送信されません。Web Crypto 乱数処理と TXT/CSV 出力はすべてブラウザ内で 100% ローカル完結します。"
+    }
+  ],
+  "guide": {
+    "title": "UUID v1・UUID v4・UUID v7 ビット構造と選定ガイド",
+    "intro": "UUID は 128 ビット（16 バイト）固定ですが、RFC 9562 では乱数・時系列・プライバシーの特性が版ごとに異なります。",
+    "tableTitle": "UUID v1 vs UUID v4 vs UUID v7 仕様比較表",
+    "tableIntro": "ビット配置、乱数、衝突リスク、B-tree 効率、プライバシー、用途を比較します。",
+    "colAttribute": "比較項目",
+    "colV1": "UUID v1（旧仕様）",
+    "colV4": "UUID v4（ランダム）",
+    "colV7": "UUID v7（RFC 9562）",
+    "rows": {
+      "layout": {
+        "label": "128ビット構成",
+        "v1": "60b時刻+14b連番+48bMAC+6b識別",
+        "v4": "122b乱数+4b版(4)+2b変種(10)",
+        "v7": "48bUnix ms+12b rand_a+62b rand_b+6b"
+      },
+      "entropy": {
+        "label": "乱数ビット数",
+        "v1": "0〜14b（固定MACと時刻）",
+        "v4": "122b（2^122 ≒ 5.32×10^36）",
+        "v7": "74b（rand_a+rand_b=1.89×10^22/ms）"
+      },
+      "collision": {
+        "label": "衝突リスク",
+        "v1": "異MAC間で低・時刻逆行に弱い",
+        "v4": "2.71×10^18件で50%（103兆件10^-9）",
+        "v7": "5.1×10^11/msで50%・単調4,096/msは0"
+      },
+      "ordering": {
+        "label": "時系列ソート",
+        "v1": "辞書順不可（下位時刻が先頭）",
+        "v4": "無秩序でB-tree分割を誘発",
+        "v7": "時系列単調増加でB-tree追記向け"
+      },
+      "privacy": {
+        "label": "プライバシー影響",
+        "v1": "高：MACアドレスと時刻が露出",
+        "v4": "なし：時刻・機器情報を秘匿",
+        "v7": "低：ms時刻のみ含みMAC非公開"
+      },
+      "useCases": {
+        "label": "適した用途",
+        "v1": "既存 RFC 4122 レガシー互換のみ",
+        "v4": "公開 URL、API トークン、セッション ID",
+        "v7": "DB 主キー、イベントログ、トレース ID"
+      }
+    },
+    "selectionTitle": "RFC 9562 における UUID v4 と UUID v7 の選び方",
+    "selectionIntro": "外部公開か DB 索引かに応じ、予測不能性（v4）と順次書込性能（v7）を選び分けます。",
+    "v4CardTitle": "UUID v4 を選ぶべきケース（RFC 9562 §5.4）",
+    "v4CardBody": "公開 URL、Webhook シークレット、外部 API トークンなど時刻や件数の推測を防ぎたい用途には 122 ビット乱数の UUID v4 が最適です。",
+    "v7CardTitle": "UUID v7 を選ぶべきケース（RFC 9562 §5.7）",
+    "v7CardBody": "PostgreSQL uuid・MySQL BINARY(16) 主キーやログには UUID v7 が推奨されます。48 ビット Unix ms 接頭辞が B-tree 末尾へ連続挿入します。",
+    "formatNoteTitle": "RFC 9562 の 4 出力形式とローカル Web Crypto 境界",
+    "formatNoteBody": "標準 8-4-4-4-12、32桁 Hex、波括弧 {...}、URN は同じ 128 ビット表記です。13 文字目が版 4/7、17 文字目が 8/9/a/b で、すべてブラウザ Web Crypto によりローカル完結します。",
+    "relatedPrompt": "任意のランダム文字列や強力なパスワードも必要ですか？",
+    "linkStringGenerator": "ランダム文字列生成",
+    "linkPasswordGenerator": "ランダムパスワード生成ツール"
+  },
+  "ui": {
+    "versionLabel": "UUID バージョン",
+    "versions": {
+      "v4": "UUID v4（ランダム）",
+      "v7": "UUID v7（時系列）"
+    },
+    "countLabel": "生成数（{min}〜{max}）",
+    "formatLabel": "出力形式",
+    "formats": {
+      "standard": "標準（8-4-4-4-12）",
+      "compact": "ハイフンなし（32桁 Hex）",
+      "braces": "波括弧 {...}",
+      "urn": "URN（urn:uuid:...）"
+    },
+    "caseLabel": "大文字・小文字",
+    "cases": {
+      "lower": "小文字（a–f）",
+      "upper": "大文字（A–F）"
+    },
+    "generateButton": "UUID を生成",
+    "resultsTitle": "生成された UUID",
+    "copyOne": "コピー",
+    "copyAll": "すべてコピー",
+    "copied": "コピー済み！",
+    "copyItemLabel": "{number} 番目の UUID をコピー",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "csvIndex": "番号",
+    "csvVersion": "バージョン",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122ビット乱数 + 6ビット版/変種ビット（CSPRNG）",
+    "specBadgeV7": "RFC 9562 §5.7 · 48ビット Unix ms + 12ビット単調連番 + 62ビット乱数（計74ビット乱数）",
+    "timestampLabel": "埋め込み v7 バッチタイムスタンプ（UTC）：",
+    "privacyNote": "ブラウザの Web Crypto で 100% ローカル生成 — 外部送信・記録は行いません。"
+  }
+}

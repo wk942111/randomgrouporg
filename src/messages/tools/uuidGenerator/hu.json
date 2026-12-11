@@ -1,0 +1,203 @@
+{
+  "name": "UUID Generátor",
+  "summary": "Hozzon létre RFC 9562 UUID v4 (122 bit véletlen) és időrendi monoton UUID v7 azonosítókat 4 formátumban helyben, Web Crypto API-val.",
+  "seoKeywords": {
+    "primary": "uuid generátor",
+    "secondary": [
+      "véletlen uuid v4",
+      "időrendi uuid v7",
+      "guid generátor",
+      "tömeges uuid"
+    ]
+  },
+  "meta": {
+    "title": "UUID Generátor – Ingyenes Online UUID v4 & UUID v7 Eszköz",
+    "description": "Ingyenes online UUID generátor RFC 9562 véletlen UUID v4 és időrendi UUID v7 készítésére. 1–100 Web Crypto azonosító 4 formátumban, TXT/CSV exporttal."
+  },
+  "title": "Véletlen UUID Generátor",
+  "subtitle": "Generáljon kriptográfiailag véletlen UUID v4 és időrendbe rendezhető RFC 9562 UUID v7 azonosítókat helyben a böngészőben, azonnali formázással és exporttal.",
+  "sectionTitles": {
+    "quickFacts": "UUID v4 és UUID v7 Specifikációk Áttekintése",
+    "howTo": "Az Online UUID Generátor Használata",
+    "useCases": "Gyakori Fejlesztői Felhasználások",
+    "faq": "UUID Generátor Gyakori Kérdések"
+  },
+  "directAnswer": "Egy UUID generátor az RFC 9562 szabvány szerinti 128 bites globálisan egyedi azonosítókat állít elő. A böngésző Web Crypto API-jával 122 bit entrópiájú véletlen UUID v4 és 48 bites Unix ezredmásodperces időbélyeget 74 véletlen bittel kombináló időrendi UUID v7 értékeket készít, 1–100 darabot helyben, szerverre töltés nélkül.",
+  "features": [
+    "RFC 9562 UUID v4 (122 bit CSPRNG entrópia) és időrendi UUID v7 (48 bit Unix ms + 12 bit monoton sorozat + 62 bit véletlen) támogatása",
+    "1–100 UUID tömeges generálása egy kattintással, szigorú ezredmásodpercen belüli monotonitással v7 esetén",
+    "Azonnali váltás szabványos kötőjeles, 32 karakteres Hex, kapcsos {...} és urn:uuid:... formátumok, valamint kis- és nagybetű között",
+    "Egykattintásos sormásolás, összes másolása, valamint helyi TXT és CSV exportálás",
+    "100% böngészőben futó Web Crypto végrehajtás szerveroldali továbbítás és naplózás nélkül"
+  ],
+  "quickFacts": [
+    {
+      "label": "Szabvány",
+      "value": "RFC 9562 (128 bit v4 és v7)"
+    },
+    {
+      "label": "Véletlen entrópia",
+      "value": "122 bit (v4) · 74 bit + 48 bit ms (v7)"
+    },
+    {
+      "label": "Mennyiség és formátum",
+      "value": "1–100 ID · Szabvány, Hex, Kapcsos, URN"
+    },
+    {
+      "label": "Motor és adatvédelem",
+      "value": "Web Crypto CSPRNG · 100% helyi, nulla feltöltés"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Verzió és darabszám kiválasztása",
+      "description": "Válassza a tisztán véletlen UUID v4 vagy az időrendi UUID v7 opciót, majd állítsa be a darabszámot 1 és 100 között."
+    },
+    {
+      "title": "Formátum és betűméret beállítása",
+      "description": "Váltson 8-4-4-4-12 kötőjeles, 32 karakteres Hex, kapcsos {...} vagy urn:uuid:... megjelenítés, illetve kis- vagy nagybetű között."
+    },
+    {
+      "title": "Másolás vagy exportálás",
+      "description": "Kattintson a Generálás gombra új értékekhez, másoljon egy sort kattintással, vagy töltsön le TXT vagy CSV fájlt."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Adatbázis kulcsok időrendi UUID v7 segítségével",
+      "description": "Használjon RFC 9562 UUID v7 elsődleges kulcsokat PostgreSQL vagy MySQL táblákban, hogy a rekordok szekvenciálisan kerüljenek a B-tree index végére."
+    },
+    {
+      "title": "API tokenek és publikus ID-k véletlen UUID v4 alapon",
+      "description": "Készítsen 122 bites véletlen UUID v4 karakterláncokat API kulcsokhoz, megosztási linkekhez és idempotencia-kulcsokhoz időbélyeg felfedése nélkül."
+    },
+    {
+      "title": "Tömeges UUID készítés tesztadatokhoz",
+      "description": "Állítson elő egyszerre akár 100 formázott azonosítót és exportálja CSV-be adatbázis-fixture-ökhöz, tesztkörnyezetekhez és QA szkriptekhez."
+    },
+    {
+      "title": "Elosztott nyomkövetés és eseménynaplók",
+      "description": "Jelölje meg a mikroszolgáltatás-kéréseket és üzenetsor-eseményeket rendezhető 128 bites azonosítókkal ezredmásodperces sorrendben."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mi a fő különbség a véletlen UUID v4 és az időrendi UUID v7 között?",
+      "answer": "A UUID v4 128 bitjéből 122-t tiszta kriptográfiai véletlennel tölt ki, így az értékek rendezetlenek. A UUID v7 48 bites Unix ezredmásodperces időbélyeget tesz 74 véletlen és szekvenciális bit elé, így időrendbe rendezhető."
+    },
+    {
+      "question": "Mennyire biztonságos ez a böngészős UUID generátor?",
+      "answer": "Minden azonosító a böngésző kriptográfiailag biztonságos Web Crypto API-jából (crypto.randomUUID és crypto.getRandomValues) származik a Math.random helyett, garantálva a torzításmentes egyenletes eloszlást."
+    },
+    {
+      "question": "Hogyan előzi meg a monotonitás a UUID v7 ütközéseit ugyanazon ezredmásodpercen belül?",
+      "answer": "Azonos ezredmásodpercen belül a 12 bites rand_a mező azonosítónként 1-gyel növekszik a 62 bites rand_b véletlen mellett. Ha mind a 4 096 hely megtelik, az időbélyeg 1 ms-mal előrelép."
+    },
+    {
+      "question": "Miben tér el egy GUID generátor az RFC 9562 UUID szabványtól?",
+      "answer": "A Microsoft GUID és az RFC 9562 UUID pontosan azonos 128 bites felépítést és 8-4-4-4-12 szintaxist használ. A Kapcsos {...} formátum és a Nagybetű opció közvetlenül .NET és SQL Server GUID-ot ad."
+    },
+    {
+      "question": "Mekkora a UUID v4 és a UUID v7 ütközési valószínűsége?",
+      "answer": "A UUID v4 2^122 (5,32 × 10^36) értéket fed le, és 2,71 × 10^18 azonosító kell 50%-os ütközési esélyhez. A UUID v7 ezredmásodpercenként 74 biten biztosít egyediséget, azonos kötegben nulla duplikátummal."
+    },
+    {
+      "question": "Feltöltődnek a létrehozott UUID-k bármilyen szerverre?",
+      "answer": "Egyetlen generált UUID, időbélyeg vagy exportfájl sem hagyja el az eszközét. Minden Web Crypto művelet, formázás és TXT/CSV export 100%-ban helyben fut a böngészőben, szerveroldali tárolás nélkül."
+    }
+  ],
+  "guide": {
+    "title": "UUID v1 vs UUID v4 vs UUID v7 Bitszerkezet és Választási Útmutató",
+    "intro": "Minden UUID pontosan 128 bit (16 bájt), de az RFC 9562 verziói eltérően egyensúlyoznak a véletlenszerűség, az időrendi rendezhetőség és az adatvédelem között.",
+    "tableTitle": "UUID v1, UUID v4 és UUID v7 Műszaki Összehasonlítás",
+    "tableIntro": "Vesse össze a bitelrendezést, a véletlen entrópiát, az ütközési kockázatot, a B-tree indexelhetőséget és az adatvédelmi szempontokat.",
+    "colAttribute": "Tulajdonság",
+    "colV1": "UUID v1 (Régi)",
+    "colV4": "UUID v4 (Véletlen)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "128 bites elrendezés",
+        "v1": "60b idő + 14b seq + 48b MAC + 6b verzió/variáns",
+        "v4": "122b véletlen + 4b verzió (4) + 2b variáns (10)",
+        "v7": "48b Unix ms + 12b rand_a + 62b rand_b + 6b jelző"
+      },
+      "entropy": {
+        "label": "Véletlen bitek",
+        "v1": "0–14 bit (főként MAC és rendszeróra)",
+        "v4": "122 bit (2^122 ≈ 5,32 × 10^36 érték)",
+        "v7": "74 bit (12b rand_a + 62b rand_b = 1,89 × 10^22 / ms)"
+      },
+      "collision": {
+        "label": "Ütközési kockázat",
+        "v1": "Alacsony eltérő MAC esetén; óraeltolódásra érzékeny",
+        "v4": "50% 2,71 × 10^18 ID-nál (10^-9 103 billiónál)",
+        "v7": "50% 5,1 × 10^11/ms; 0 a 4 096 monoton/ms sávban"
+      },
+      "ordering": {
+        "label": "Időrendi sorrend",
+        "v1": "Nem rendezhető lexikografikusan (alsó bitek elöl)",
+        "v4": "Rendezetlen; véletlen B-tree laptöréseket okoz",
+        "v7": "Szigorúan k-rendezhető és monoton B-tree indexekhez"
+      },
+      "privacy": {
+        "label": "Adatvédelmi kockázat",
+        "v1": "Magas: felfedi a hardver MAC-címét és az időt",
+        "v4": "Nincs: elrejti a létrehozási időt és a hardvert",
+        "v7": "Alacsony: ms időbélyeget tartalmaz, MAC-et elrejti"
+      },
+      "useCases": {
+        "label": "Legjobb felhasználás",
+        "v1": "Kizárólag régi RFC 4122 rendszerek kompatibilitása",
+        "v4": "Publikus URL-ek, API tokenek, munkamenet ID-k",
+        "v7": "Adatbázis elsődleges kulcsok, naplók, trace ID-k"
+      }
+    },
+    "selectionTitle": "Mikor Válassza a UUID v4 vagy UUID v7 Verziót (RFC 9562)",
+    "selectionIntro": "Válasszon a maximális kiszámíthatatlanság (v4) és a szekvenciális B-tree indexhatékonyság (v7) között a felhasználási hely alapján.",
+    "v4CardTitle": "Válassza a UUID v4-et (RFC 9562 §5.4)",
+    "v4CardBody": "Használja a UUID v4-et publikus URL-ekhez, webhook titkokhoz vagy külső API tokenekhez, ahol az időbélyeg vagy a forgalom felfedése metaadatot szivárogtatna. A 122 CSPRNG bit kizárja a találgatást.",
+    "v7CardTitle": "Válassza a UUID v7-et (RFC 9562 §5.7)",
+    "v7CardBody": "Használja a UUID v7-et relációs adatbázis-kulcsokhoz (PostgreSQL uuid, MySQL BINARY(16)) és eseményfolyamokhoz. A 48 bites Unix ms előtag a B-tree végére csoportosítja a beszúrásokat.",
+    "formatNoteTitle": "RFC 9562 Formátumok és Helyi Web Crypto Határ",
+    "formatNoteBody": "A Szabvány (8-4-4-4-12), 32 Hex, Kapcsos ({...}) és URN (urn:uuid:...) ugyanazt a 128 bitet kódolja. A 13. karakter jelzi a 4-es vagy 7-es verziót, a 17. pedig 8, 9, a vagy b; a generálás helyben, Web Crypto API-val fut, feltöltés nélkül.",
+    "relatedPrompt": "Egyedi véletlen karakterláncra vagy erős jelszóra van szüksége?",
+    "linkStringGenerator": "Véletlen karakterlánc generátor",
+    "linkPasswordGenerator": "Véletlen Jelszó Generátor"
+  },
+  "ui": {
+    "versionLabel": "UUID verzió",
+    "versions": {
+      "v4": "UUID v4 (Véletlen)",
+      "v7": "UUID v7 (Időrendi)"
+    },
+    "countLabel": "Darabszám ({min}–{max})",
+    "formatLabel": "Kimeneti formátum",
+    "formats": {
+      "standard": "Szabvány (8-4-4-4-12)",
+      "compact": "Kötőjel nélkül (32 Hex)",
+      "braces": "Kapcsos {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "Kis-/nagybetű",
+    "cases": {
+      "lower": "Kisbetű (a–f)",
+      "upper": "Nagybetű (A–F)"
+    },
+    "generateButton": "UUID-k generálása",
+    "resultsTitle": "Generált UUID-k",
+    "copyOne": "Másolás",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "copyItemLabel": "{number}. UUID másolása",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "csvIndex": "#",
+    "csvVersion": "Verzió",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 véletlen bit + 6 verzió/variáns bit (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48 bit Unix ms + 12 bit monoton seq + 62 bit véletlen (74 bit)",
+    "timestampLabel": "Beágyazott v7 köteg időbélyeg (UTC):",
+    "privacyNote": "100% helyben generálva a böngésző Web Crypto API-jával — soha nem kerül elküldésre."
+  }
+}

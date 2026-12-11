@@ -1,0 +1,203 @@
+{
+  "name": "UUID-Generator",
+  "summary": "Erstelle RFC 9562 UUID v4 (122 Bit Zufall) und zeitgeordnete monotone UUID v7 in 4 Formaten lokal über Web Crypto.",
+  "seoKeywords": {
+    "primary": "uuid-generator",
+    "secondary": [
+      "uuid v4 zufällig",
+      "uuid v7 zeitgeordnet",
+      "guid-generator",
+      "uuid stapelweise"
+    ]
+  },
+  "meta": {
+    "title": "UUID-Generator – Kostenlos UUID v4 & UUID v7 Online",
+    "description": "Kostenloser UUID-Generator für RFC 9562 UUID v4 zufällig und zeitgeordnete UUID v7. Erzeuge 1–100 lokale Web-Crypto-IDs in 4 Formaten mit TXT- oder CSV-Export."
+  },
+  "title": "Zufälliger UUID-Generator",
+  "subtitle": "Erzeuge kryptografisch zufällige UUID v4 und zeitlich sortierbare RFC 9562 UUID v7 direkt im Browser mit sofortiger Formatwahl und Export.",
+  "sectionTitles": {
+    "quickFacts": "UUID v4 & UUID v7 Spezifikationen im Überblick",
+    "howTo": "So nutzt du den Online-UUID-Generator",
+    "useCases": "Typische Entwickler-Einsatzgebiete für UUIDs",
+    "faq": "Häufige Fragen zum UUID-Generator"
+  },
+  "directAnswer": "Ein UUID-Generator erzeugt 128-Bit-Kennungen nach RFC 9562. Über die Web Crypto API des Browsers entstehen zufällige UUID v4 mit 122 Bit Entropie sowie zeitgeordnete UUID v7 aus einem 48-Bit-Unix-Millisekunden-Zeitstempel und 74 Zufallsbits — jeweils 1 bis 100 IDs pro Durchgang komplett lokal ohne Server-Upload.",
+  "features": [
+    "Erzeugt RFC 9562 UUID v4 (122 Bit CSPRNG-Entropie) und zeitgeordnete UUID v7 (48 Bit Zeitstempel + 12 Bit monotoner Zähler + 62 Bit Zufall)",
+    "Stapelgenerierung von 1 bis 100 UUIDs pro Klick mit strikter Monotonie innerhalb derselben Millisekunde",
+    "Direkte Formatumschaltung zwischen Standard-Bindestrichen, 32-stelligem Hex, geschweiften Klammern {...} und urn:uuid:... in Klein- oder Großbuchstaben",
+    "Einzelklick-Kopie je Zeile, Alle kopieren sowie lokaler TXT- und CSV-Export",
+    "100 % lokale Ausführung über die Browser Web Crypto API ohne Serverübertragung oder Protokollierung"
+  ],
+  "quickFacts": [
+    {
+      "label": "Standard",
+      "value": "RFC 9562 (128 Bit v4 & v7)"
+    },
+    {
+      "label": "Zufallsentropie",
+      "value": "122 Bit (v4) · 74 Bit + 48 Bit ms (v7)"
+    },
+    {
+      "label": "Menge & Formate",
+      "value": "1–100 IDs · Standard, Hex, Klammern, URN"
+    },
+    {
+      "label": "Engine & Datenschutz",
+      "value": "Web Crypto CSPRNG · 100 % lokal, kein Upload"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Version und Menge wählen",
+      "description": "Wähle rein zufällige UUID v4 oder zeitgeordnete UUID v7 und stelle die gewünschte Anzahl von 1 bis 100 ein."
+    },
+    {
+      "title": "Format und Schreibweise anpassen",
+      "description": "Wechsle zwischen Standard 8-4-4-4-12, 32-stelligem Hex, Klammern {...} oder urn:uuid:... in Klein- oder Großschreibung."
+    },
+    {
+      "title": "Kopieren oder exportieren",
+      "description": "Klicke auf Generieren für neue IDs, tippe auf eine Zeile zum Kopieren oder lade TXT bzw. CSV herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Datenbankschlüssel mit zeitgeordneten UUID v7",
+      "description": "Nutze RFC 9562 UUID v7 als Primärschlüssel in PostgreSQL oder MySQL, damit Einträge sequenziell an B-Tree-Indizes angehängt werden."
+    },
+    {
+      "title": "Tokens und öffentliche IDs mit UUID v4 zufällig",
+      "description": "Erstelle 122-Bit-Zufalls-UUIDs für API-Tokens, Freigabelinks und Idempotenzschlüssel, ohne Erstellungszeiten preiszugeben."
+    },
+    {
+      "title": "UUID stapelweise für Testdaten erzeugen",
+      "description": "Generiere mit dem UUID-Generator bis zu 100 formatierte IDs auf einmal und exportiere CSV-Zeilen für Datenbank-Fixtures, Staging-Systeme und QA-Skripte."
+    },
+    {
+      "title": "Verteiltes Tracing und Ereignisprotokolle",
+      "description": "Versehe Microservice-Anfragen und Queue-Events mit sortierbaren 128-Bit-IDs, die die Millisekunden-Reihenfolge über Hosts erhalten."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Was ist der Hauptunterschied zwischen UUID v4 zufällig und UUID v7 zeitgeordnet?",
+      "answer": "UUID v4 füllt 122 seiner 128 Bits mit kryptografischem Zufall und bleibt unsortiert. UUID v7 stellt einen 48-Bit-Unix-Millisekunden-Zeitstempel vor 74 Zufalls- und Sequenzbits, sodass IDs chronologisch sortierbar sind."
+    },
+    {
+      "question": "Wie sicher arbeitet dieser Browser-UUID-Generator?",
+      "answer": "Jede Kennung stammt aus der kryptografisch sicheren Web Crypto API des Browsers (crypto.randomUUID und crypto.getRandomValues) statt aus Math.random und liefert gleichverteilte Entropie ohne Modulo-Verzerrung."
+    },
+    {
+      "question": "Wie verhindert die Monotonie Kollisionen bei UUID v7 innerhalb derselben Millisekunde?",
+      "answer": "Innerhalb derselben Millisekunde zählt das 12-Bit-Feld rand_a pro ID monoton um 1 hoch, ergänzt um 62 Zufallsbits in rand_b. Sind alle 4.096 Plätze belegt, springt der Zeitstempel um 1 ms weiter."
+    },
+    {
+      "question": "Wie unterscheidet sich ein GUID-Generator von einer RFC 9562 UUID?",
+      "answer": "Microsoft-GUIDs und RFC 9562 UUIDs teilen exakt dasselbe 128-Bit-Layout und das 8-4-4-4-12-Schema. Mit Klammern {...} und Großbuchstaben entsteht sofort das klassische .NET- und SQL-Server-GUID-Format."
+    },
+    {
+      "question": "Wie hoch ist das Kollisionsrisiko bei UUID v4 und UUID v7?",
+      "answer": "UUID v4 umfasst 2^122 (5,32 × 10^36) Werte; erst bei 2,71 × 10^18 IDs liegt das Kollisionsrisiko bei 50 %. UUID v7 isoliert die Eindeutigkeit pro Millisekunde mit 74 Bits und erzeugt keine Duplikate im selben Batch."
+    },
+    {
+      "question": "Werden erzeugte UUIDs an einen Server übertragen?",
+      "answer": "Keine erzeugten UUIDs, Zeitstempel oder Exporte verlassen dein Gerät. Web-Crypto-Generierung, Formatierung und TXT-/CSV-Download laufen zu 100 % lokal im Browser ohne Serverspeicherung."
+    }
+  ],
+  "guide": {
+    "title": "UUID v1 vs. UUID v4 vs. UUID v7: Bitstruktur & Auswahlhilfe",
+    "intro": "Jede UUID aus dem UUID-Generator belegt 128 Bit (16 Byte), doch die Versionen gewichten Zufallsentropie, Zeitsortierung und Datenschutz unter RFC 9562 unterschiedlich.",
+    "tableTitle": "Technischer Vergleich: UUID v1 vs. UUID v4 vs. UUID v7",
+    "tableIntro": "Vergleiche Bit-Layout, Zufallsbits, Kollisionsrisiko, B-Tree-Lokalität, Datenschutzrisiko und typische Workloads.",
+    "colAttribute": "Merkmal",
+    "colV1": "UUID v1 (Alt)",
+    "colV4": "UUID v4 (Zufall)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "128-Bit-Layout",
+        "v1": "60b Zeit + 14b Seq + 48b MAC + 6b Version/Variante",
+        "v4": "122b Zufall + 4b Version (4) + 2b Variante (10)",
+        "v7": "48b Unix ms + 12b rand_a + 62b rand_b + 6b Version/Variante"
+      },
+      "entropy": {
+        "label": "Zufallsbits",
+        "v1": "0–14 Bit (überwiegend MAC und Uhrzeit)",
+        "v4": "122 Bit (2^122 ≈ 5,32 × 10^36 Werte)",
+        "v7": "74 Bit (12b rand_a + 62b rand_b = 1,89 × 10^22 / ms)"
+      },
+      "collision": {
+        "label": "Kollisionsrisiko",
+        "v1": "Gering bei eigener MAC; anfällig für Uhrzeitsprünge",
+        "v4": "50 % bei 2,71 × 10^18 IDs (10^-9 bei 103 Bio.)",
+        "v7": "50 % bei 5,1 × 10^11/ms; 0 bei 4.096 monoton/ms"
+      },
+      "ordering": {
+        "label": "Zeitsortierung",
+        "v1": "Nicht lexikografisch sortierbar (niedrige Bits vorn)",
+        "v4": "Unsortiert; verursacht zufällige B-Tree-Splits",
+        "v7": "Strikt k-sortierbar und monoton; ideal für B-Trees"
+      },
+      "privacy": {
+        "label": "Datenschutzrisiko",
+        "v1": "Hoch: legt Hardware-MAC-Adresse und Zeit offen",
+        "v4": "Keines: verbirgt Erstellungszeit und Hardware",
+        "v7": "Gering: enthält ms-Zeitstempel, verbirgt MAC"
+      },
+      "useCases": {
+        "label": "Optimal für",
+        "v1": "Nur Legacy-Kompatibilität nach RFC 4122",
+        "v4": "Öffentliche URLs, API-Tokens, Session-IDs",
+        "v7": "Datenbank-Primärschlüssel, Event-Logs, Traces"
+      }
+    },
+    "selectionTitle": "Wann UUID v4 und wann UUID v7 wählen (RFC 9562)",
+    "selectionIntro": "Entscheide je nach Einsatzort zwischen maximaler Unvorhersagbarkeit (v4) und sequenzieller B-Tree-Lokalität (v7).",
+    "v4CardTitle": "UUID v4 wählen (RFC 9562 §5.4)",
+    "v4CardBody": "Nutze UUID v4 für öffentliche URLs, Webhook-Secrets oder externe API-Tokens, wenn Erstellungszeit oder Wachstum nicht sichtbar sein dürfen. 122 CSPRNG-Bits verhindern Erraten.",
+    "v7CardTitle": "UUID v7 wählen (RFC 9562 §5.7)",
+    "v7CardBody": "Nutze UUID v7 für relationale Primärschlüssel (PostgreSQL uuid, MySQL BINARY(16)) und Event-Streams. Das 48-Bit-Unix-ms-Präfix bündelt Schreibvorgänge am B-Tree-Ende ohne Hardware-Lecks.",
+    "formatNoteTitle": "RFC 9562 Formate & lokale Web-Crypto-Grenze",
+    "formatNoteBody": "Standard (8-4-4-4-12), 32-Hex, Klammern ({...}) und URN (urn:uuid:...) kodieren dieselben 128 Bit. Zeichen 13 markiert Version 4 oder 7, Zeichen 17 ist 8, 9, a oder b; alles läuft lokal per Web Crypto ohne Upload.",
+    "relatedPrompt": "Benötigst du eigene Zufallscodes oder stärkere Passwörter?",
+    "linkStringGenerator": "Zufallsstring-Generator",
+    "linkPasswordGenerator": "Zufallspasswort-Generator"
+  },
+  "ui": {
+    "versionLabel": "UUID-Version",
+    "versions": {
+      "v4": "UUID v4 (Zufällig)",
+      "v7": "UUID v7 (Zeitgeordnet)"
+    },
+    "countLabel": "Anzahl ({min}–{max})",
+    "formatLabel": "Ausgabeformat",
+    "formats": {
+      "standard": "Standard (8-4-4-4-12)",
+      "compact": "Ohne Bindestriche (32 Hex)",
+      "braces": "Klammern {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "Schreibweise",
+    "cases": {
+      "lower": "Kleinschreibung (a–f)",
+      "upper": "Großschreibung (A–F)"
+    },
+    "generateButton": "UUIDs generieren",
+    "resultsTitle": "Erzeugte UUIDs",
+    "copyOne": "Kopieren",
+    "copyAll": "Alle kopieren",
+    "copied": "Kopiert!",
+    "copyItemLabel": "UUID {number} kopieren",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "csvIndex": "#",
+    "csvVersion": "Version",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 Zufallsbits + 6 Versions-/Variantenbits (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48 Bit Unix ms + 12 Bit monotoner Zähler + 62 Bit Zufall (74 Zufallsbits)",
+    "timestampLabel": "Eingebetteter v7-Batch-Zeitstempel (UTC):",
+    "privacyNote": "100 % lokal mit Browser Web Crypto erzeugt — niemals gesendet oder gespeichert."
+  }
+}

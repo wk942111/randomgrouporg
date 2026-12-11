@@ -1,0 +1,203 @@
+{
+  "name": "UUID-generator",
+  "summary": "Skapa RFC 9562 UUID v4 (122-bitars slump) och tidsordnade monotona UUID v7 i 4 format lokalt med Web Crypto.",
+  "seoKeywords": {
+    "primary": "uuid-generator",
+    "secondary": [
+      "slumpad uuid v4",
+      "tidsordnad uuid v7",
+      "guid-generator",
+      "skapa flera uuid"
+    ]
+  },
+  "meta": {
+    "title": "UUID-generator – Gratis Onlineverktyg för UUID v4 & UUID v7",
+    "description": "Gratis UUID-generator online för RFC 9562 slumpad UUID v4 och tidsordnad UUID v7. Generera 1–100 lokala Web Crypto-ID i 4 format med TXT- och CSV-export."
+  },
+  "title": "Slumpad UUID-generator",
+  "subtitle": "Generera kryptografiskt slumpade UUID v4 och tidsordnade RFC 9562 UUID v7 direkt i webbläsaren med omedelbart formatbyte och export.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för UUID v4 & UUID v7 i Korthet",
+    "howTo": "Så Använder du Online UUID-generatorn",
+    "useCases": "Vanliga Utvecklarbehov för UUID",
+    "faq": "Vanliga Frågor om UUID-generatorn"
+  },
+  "directAnswer": "En UUID-generator skapar 128-bitars globalt unika identifierare enligt RFC 9562. Med webbläsarens Web Crypto API bildas slumpade UUID v4 med 122 bitars entropi samt tidsordnade UUID v7 som kombinerar en 48-bitars Unix-millisekundstämpel med 74 slumpbitar, helt lokalt för 1 till 100 ID utan serveruppladdning.",
+  "features": [
+    "Skapar RFC 9562 UUID v4 (122 bitars CSPRNG-entropi) och tidsordnade UUID v7 (48 bitars Unix ms + 12 bitars monoton räknare + 62 slumpbitar)",
+    "Skapa 1 till 100 UUID per klick med strikt monoton ordning inom samma millisekund för v7",
+    "Omedelbar växling mellan standardbindestreck, 32 tecken Hex, klammerparenteser {...} och urn:uuid:... i gemener eller versaler",
+    "Enkel radkopiering, Kopiera alla samt lokal export till TXT eller CSV utan sidladdning",
+    "100 % lokal körning i webbläsaren via Web Crypto API utan serveröverföring eller loggning"
+  ],
+  "quickFacts": [
+    {
+      "label": "Specifikation",
+      "value": "RFC 9562 (128 bitar v4 & v7)"
+    },
+    {
+      "label": "Slumpentropi",
+      "value": "122 bitar (v4) · 74 bitar + 48-bit ms (v7)"
+    },
+    {
+      "label": "Antal & format",
+      "value": "1–100 ID · Standard, Hex, Klamrar, URN"
+    },
+    {
+      "label": "Motor & integritet",
+      "value": "Web Crypto CSPRNG · 100 % lokalt, ingen uppladdning"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj version och antal",
+      "description": "Välj slumpad UUID v4 eller tidsordnad UUID v7 och ställ in antalet från 1 till 100 identifierare."
+    },
+    {
+      "title": "Välj format och skiftläge",
+      "description": "Växla mellan 8-4-4-4-12 med bindestreck, 32 tecken Hex, klamrar {...} eller urn:uuid:... i gemener eller versaler."
+    },
+    {
+      "title": "Kopiera eller exportera",
+      "description": "Klicka på Generera för nya ID, klicka på en rad för att kopiera ett värde eller ladda ned TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Databasnycklar med tidsordnad UUID v7",
+      "description": "Använd RFC 9562 UUID v7 som primärnyckel i PostgreSQL eller MySQL så att nya rader läggs sekventiellt i B-tree-index utan sidsplittring."
+    },
+    {
+      "title": "API-tokens och publika ID med slumpad UUID v4",
+      "description": "Skapa 122-bitars slumpade UUID v4 för API-nycklar, delningslänkar och idempotensnycklar när skapandetid inte får avslöjas."
+    },
+    {
+      "title": "Skapa flera UUID för testdata",
+      "description": "Generera upp till 100 formaterade identifierare samtidigt med vår UUID-generator och exportera CSV-rader till databasfixturer, stagingmiljöer och QA-skript."
+    },
+    {
+      "title": "Distribuerad spårning och händelseloggar",
+      "description": "Märk mikrotjänstanrop och köhändelser med sorterbara 128-bitars ID som bevarar millisekundsordningen mellan värdar."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vad är huvudskillnaden mellan slumpad UUID v4 och tidsordnad UUID v7?",
+      "answer": "UUID v4 fyller 122 av sina 128 bitar med ren kryptografisk slump utan tidsordning. UUID v7 placerar en 48-bitars Unix-millisekundstämpel framför 74 slump- och sekvensbitar så att ID blir kronologiskt sorterbara."
+    },
+    {
+      "question": "Hur säker är denna webbläsarbaserade UUID-generator?",
+      "answer": "Varje identifierare kommer från webbläsarens kryptografiskt säkra Web Crypto API (crypto.randomUUID och crypto.getRandomValues) i stället för Math.random, vilket garanterar likformig entropi utan modulofel."
+    },
+    {
+      "question": "Hur förhindrar monoton ordning kollisioner för UUID v7 inom samma millisekund?",
+      "answer": "Inom samma millisekund räknas 12-bitarsfältet rand_a upp monotont med 1 per ID tillsammans med 62 slumpbitar i rand_b. När alla 4 096 platser fylls stegas tidsstämpeln fram 1 ms."
+    },
+    {
+      "question": "Hur står sig en GUID-generator mot en RFC 9562 UUID?",
+      "answer": "Microsofts GUID och RFC 9562 UUID delar exakt samma 128-bitarslayout och 8-4-4-4-12-syntax. Med Klamrar {...} och Versaler får du direkt standardformatet för .NET och SQL Server."
+    },
+    {
+      "question": "Hur stor är kollisionssannolikheten för UUID v4 och UUID v7?",
+      "answer": "UUID v4 omfattar 2^122 (5,32 × 10^36) värden och kräver 2,71 × 10^18 ID för 50 % kollisionsrisk. UUID v7 begränsar unikheten per millisekund med 74 bitar, vilket ger noll dubbletter i samma batch."
+    },
+    {
+      "question": "Skickas genererade UUID till någon server?",
+      "answer": "Inga genererade UUID, tidsstämplar eller exporter lämnar din enhet. All Web Crypto-generering, formatering och TXT/CSV-export körs till 100 % lokalt i webbläsaren utan serverlagring."
+    }
+  ],
+  "guide": {
+    "title": "UUID v1 vs UUID v4 vs UUID v7: Bitstruktur & Valguide",
+    "intro": "Varje UUID från en UUID-generator upptar 128 bitar (16 byte), men versionerna balanserar slumpmässighet, tidsordning och integritet olika enligt RFC 9562.",
+    "tableTitle": "Teknisk Jämförelse: UUID v1 vs UUID v4 vs UUID v7",
+    "tableIntro": "Jämför bitlayout, slumpbitar, kollisionsrisk, B-tree-lokalitet, integritetsrisk och lämpliga arbetslaster.",
+    "colAttribute": "Egenskap",
+    "colV1": "UUID v1 (Äldre)",
+    "colV4": "UUID v4 (Slump)",
+    "colV7": "UUID v7 (RFC 9562)",
+    "rows": {
+      "layout": {
+        "label": "128-bitars layout",
+        "v1": "60b tid + 14b seq + 48b MAC + 6b version/variant",
+        "v4": "122b slump + 4b version (4) + 2b variant (10)",
+        "v7": "48b Unix ms + 12b rand_a + 62b rand_b + 6b flaggor"
+      },
+      "entropy": {
+        "label": "Slumpbitar",
+        "v1": "0–14 bitar (främst MAC och klocka)",
+        "v4": "122 bitar (2^122 ≈ 5,32 × 10^36 värden)",
+        "v7": "74 bitar (12b rand_a + 62b rand_b = 1,89 × 10^22 / ms)"
+      },
+      "collision": {
+        "label": "Kollisionsrisk",
+        "v1": "Låg med skilda MAC; känslig för klockåterställning",
+        "v4": "50 % vid 2,71 × 10^18 ID (10^-9 vid 103 biljoner)",
+        "v7": "50 % vid 5,1 × 10^11/ms; 0 inom 4 096 monotona/ms"
+      },
+      "ordering": {
+        "label": "Tidsordning",
+        "v1": "Inte lexikografiskt sorterbar (låga bitar först)",
+        "v4": "Oordnad; orsakar slumpvisa B-tree-sidbrytningar",
+        "v7": "Strikt k-sorterbar och monoton; perfekt för B-tree"
+      },
+      "privacy": {
+        "label": "Integritetsrisk",
+        "v1": "Hög: avslöjar hårdvarans MAC-adress och tidpunkt",
+        "v4": "Ingen: döljer skapandetid och hårdvara",
+        "v7": "Låg: visar ms-tidsstämpel, döljer MAC och värd"
+      },
+      "useCases": {
+        "label": "Bäst för",
+        "v1": "Endast äldre RFC 4122-kompatibilitet",
+        "v4": "Publika URL:er, API-tokens, sessions-ID",
+        "v7": "Databasprimärnycklar, händelseloggar, spårning"
+      }
+    },
+    "selectionTitle": "När du Bör Välja UUID v4 eller UUID v7 (RFC 9562)",
+    "selectionIntro": "Välj mellan maximal oförutsägbarhet (v4) och sekventiell B-tree-indexlokalitet (v7) utifrån var identifieraren används.",
+    "v4CardTitle": "Välj UUID v4 (RFC 9562 §5.4)",
+    "v4CardBody": "Välj UUID v4 för publika länkar, webhook-hemligheter eller externa API-tokens där tidsstämplar eller volym skulle läcka metadata. 122 CSPRNG-slumpbitar förhindrar gissning.",
+    "v7CardTitle": "Välj UUID v7 (RFC 9562 §5.7)",
+    "v7CardBody": "Välj UUID v7 för relationella primärnycklar (PostgreSQL uuid, MySQL BINARY(16)) och händelseströmmar. 48-bitars Unix ms-prefix samlar skrivningar i slutet av B-trädet.",
+    "formatNoteTitle": "RFC 9562-format & Lokal Web Crypto-gräns",
+    "formatNoteBody": "Standard (8-4-4-4-12), 32 Hex, Klamrar ({...}) och URN (urn:uuid:...) kodar samma 128 bitar. Tecken 13 markerar version 4 eller 7 och tecken 17 är 8, 9, a eller b; all generering sker lokalt via Web Crypto utan serveruppladdning.",
+    "relatedPrompt": "Behöver du anpassade koder eller starkare lösenord?",
+    "linkStringGenerator": "Slumpa tecken och koder",
+    "linkPasswordGenerator": "Slumpad Lösenordsgenerator"
+  },
+  "ui": {
+    "versionLabel": "UUID-version",
+    "versions": {
+      "v4": "UUID v4 (Slumpad)",
+      "v7": "UUID v7 (Tidsordnad)"
+    },
+    "countLabel": "Antal ({min}–{max})",
+    "formatLabel": "Utdataformat",
+    "formats": {
+      "standard": "Standard (8-4-4-4-12)",
+      "compact": "Utan bindestreck (32 Hex)",
+      "braces": "Klamrar {...}",
+      "urn": "URN (urn:uuid:...)"
+    },
+    "caseLabel": "Skiftläge",
+    "cases": {
+      "lower": "Gemener (a–f)",
+      "upper": "Versaler (A–F)"
+    },
+    "generateButton": "Generera UUID",
+    "resultsTitle": "Genererade UUID",
+    "copyOne": "Kopiera",
+    "copyAll": "Kopiera alla",
+    "copied": "Kopierat!",
+    "copyItemLabel": "Kopiera UUID {number}",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "csvIndex": "#",
+    "csvVersion": "Version",
+    "csvUuid": "UUID",
+    "specBadgeV4": "RFC 9562 §5.4 · 122 slumpbitar + 6 versions-/variantbitar (CSPRNG)",
+    "specBadgeV7": "RFC 9562 §5.7 · 48 bitar Unix ms + 12 bitar monoton seq + 62 slumpbitar (74 bitar)",
+    "timestampLabel": "Inbäddad v7-batchtidsstämpel (UTC):",
+    "privacyNote": "100 % lokalt genererat med webbläsarens Web Crypto — skickas eller loggas aldrig."
+  }
+}
