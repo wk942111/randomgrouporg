@@ -1,0 +1,241 @@
+{
+  "name": "Willekeurige MAC-adres generator",
+  "summary": "Genereer 1–100 unieke IEEE 802 MAC-adressen lokaal via Web Crypto. Ondersteunt LAA (2/6/A/E), UAA unicast, aangepast OUI-voorvoegsel, 4 notaties en CSV-export.",
+  "seoKeywords": {
+    "primary": "MAC-adres generator",
+    "secondary": [
+      "willekeurig MAC-adres",
+      "lokaal LAA MAC-adres",
+      "aangepast OUI-voorvoegsel",
+      "MAC-adresformaten"
+    ]
+  },
+  "meta": {
+    "title": "MAC-adres generator – Willekeurig LAA & OUI Tool",
+    "description": "Gratis MAC-adres generator voor 1–100 unieke willekeurige MAC-adressen via Web Crypto (2/6/A/E), UAA of fabrikant in 4 stijlen met TXT- en CSV-export."
+  },
+  "title": "Willekeurige MAC-adres generator",
+  "subtitle": "Genereer 1 tot 100 ontdubbelde 48-bits IEEE 802 hardware-identifiers lokaal in je browser. Kies LAA unicast (2/6/A/E), UAA unicast of een aangepast 6-hex OUI-voorvoegsel in vier stijlen.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de MAC-adres generator",
+    "howTo": "Zo maak je een willekeurig MAC-adres",
+    "useCases": "Populaire toepassingen voor een willekeurig MAC-adres",
+    "faq": "Veelgestelde vragen over de MAC-adres generator"
+  },
+  "directAnswer": "Een MAC-adres generator maakt 48-bits (6 octetten) IEEE 802 hardware-identifiers met dubbele punt, koppelteken, Cisco-punt of aaneengesloten hex-notatie. Via de Web Crypto API met afwijzingssampling levert de tool 1 tot 100 unieke LAA- (2/6/A/E), UAA- (0/4/8/C) of OUI-adressen lokaal in de browser zonder serverupload.",
+  "features": [
+    "IEEE 802 voorinstellingen voor het eerste byte: Lokaal LAA Unicast (2/6/A/E), Universeel UAA Unicast (0/4/8/C) en Aangepast OUI-voorvoegsel",
+    "Automatische 6-hex OUI-parser voor dubbele punt, koppelteken, punt of kale invoer met directe U/L- en I/G-bitcontrole",
+    "Vier standaardnotaties (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) met directe hoofd-/kleine letters",
+    "Genereert 1 tot 100 automatisch ontdubbelde resultaten via lokaal Web Crypto getRandomValues() en filtert nul- en broadcastadressen",
+    "Kopiëren per regel met één klik plus alles kopiëren, TXT-download en gestructureerde CSV-export met OUI en bitbereik"
+  ],
+  "quickFacts": [
+    {
+      "label": "Adreslengte",
+      "value": "48-bit (6 octetten / 12 hex tekens)"
+    },
+    {
+      "label": "Batch & uniciteit",
+      "value": "1–100 ontdubbelde MACs per keer"
+    },
+    {
+      "label": "LAA Unicast-ruimte",
+      "value": "2⁴⁶ (2e hex-cijfer: 2, 6, A, E)"
+    },
+    {
+      "label": "Algoritme & privacy",
+      "value": "Web Crypto API · 100% in browser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies een IEEE 802 bitregel of OUI",
+      "description": "Kies ‘Lokaal LAA Unicast’ voor virtuele machines en testbruggen, ‘Universeel UAA Unicast’ met gewist multicast-bit, of ‘Aangepast OUI-voorvoegsel’ om 6 hex-tekens zoals 00:1A:2B in te voeren."
+    },
+    {
+      "title": "Stel stijl, hoofdletters en aantal in",
+      "description": "Wissel tussen dubbele punt, koppelteken, Cisco-punt of 12 hex zonder scheidingsteken, kies hoofd- of kleine letters en stel 1 tot 100 adressen in."
+    },
+    {
+      "title": "Genereer, kopieer of exporteer",
+      "description": "Klik op ‘MAC-adressen genereren’ voor een nieuwe unieke lijst. Klik op een regel om die te kopiëren, of gebruik Alles kopiëren, TXT en CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Virtuele machines en hypervisor-labs",
+      "description": "Wijs conflictvrije lokale identifiers toe aan KVM, QEMU, VMware, VirtualBox of Docker-bruggen zonder botsing met fysieke netwerkkaarten."
+    },
+    {
+      "title": "Testen met een aangepast OUI-voorvoegsel",
+      "description": "Voer een 24-bits fabrikant-OUI zoals 00:50:56 of 52:54:00 in om realistische 3-byte achtervoegsels te rollen voor DHCP-reserveringen, NAC-regels en switch-QA."
+    },
+    {
+      "title": "Cross-platform configuratie en parsers",
+      "description": "Maak voorbeelden in Linux-, Windows-, Cisco- en kale hex-stijl voor regex-validators, SQL-tabellen en logparsers."
+    },
+    {
+      "title": "Privacy-spoofing en documentatie",
+      "description": "Gebruik veilige unicast-plaatshouders voor firewallhandleidingen, netwerkdiagrammen en openbare Wi-Fi-tests zonder echte hardware bloot te geven."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wat is een lokaal LAA MAC-adres (2/6/A/E)?",
+      "answer": "Een lokaal LAA MAC-adres (Locally Administered Address) zet in het eerste byte bit U/L (0x02) op 1 en multicast-bit I/G (0x01) op 0. Zo is het tweede hex-cijfer altijd 2, 6, A of E binnen 2⁴⁶ veilige unicastadressen voor VM’s."
+    },
+    {
+      "question": "Hoe maak ik een willekeurig MAC-adres met een aangepast OUI-voorvoegsel?",
+      "answer": "Kies ‘Aangepast OUI-voorvoegsel’, typ 6 hex-tekens zoals 00:1A:2B, 02-00-00 of 525400 en klik op genereren. De parser valideert het 24-bits voorvoegsel, toont U/L en I/G en vult de laatste 3 bytes (2²⁴ opties) gelijkmatig."
+    },
+    {
+      "question": "Wat is het verschil tussen UAA- en LAA-MAC-adresformaten?",
+      "answer": "UAA zet de U/L-bit op 0 (2e hex-cijfer 0, 4, 8 of C voor unicast) voor IEEE-fabrikanten, terwijl LAA U/L op 1 zet (2, 6, A of E) voor lokale softwaretoewijzing. Beide volgen 48-bits IEEE 802."
+    },
+    {
+      "question": "Welke MAC-adresformaten werken op Windows, Linux, macOS en Cisco IOS?",
+      "answer": "Linux, macOS en BSD gebruiken dubbele punten (AA:BB:CC:DD:EE:FF), Windows ipconfig en PowerShell koppeltekens (AA-BB-CC-DD-EE-FF), Cisco IOS vier tekens per punt (AABB.CCDD.EEFF) en databases 12 hex zonder scheidingsteken (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Voorkomt de MAC-adres generator dubbele en multicastadressen?",
+      "answer": "Ja, de MAC-adres generator ontdubbelt elke batch van 1 tot 100 adressen met een set, filtert 00:00:00:00:00:00 en FF:FF:FF:FF:FF:FF weg en wist het multicast-bit I/G bij LAA en UAA."
+    },
+    {
+      "question": "Worden gegenereerde adressen of eigen OUI’s naar een server gestuurd?",
+      "answer": "Nee, alle willekeurige bytes, OUI-validatie en TXT- of CSV-exports draaien 100% lokaal in je browser via window.crypto.getRandomValues() met afwijzingssampling en zonder serververzoeken."
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 bitregels van het eerste octet & notatie-overzicht",
+    "intro": "Elk 48-bits MAC-48 / EUI-48 adres bevat twee controlebits in het eerste byte (B0). Wie deze kent, voorkomt broadcast-loops en OUI-conflicten in gevirtualiseerde netwerken.",
+    "bitsTableTitle": "IEEE 802 bitcombinaties eerste byte (U/L & I/G)",
+    "bitsTableIntro": "Bit 1 (0x02, U/L) scheidt universele IEEE-hardware van lokale softwareadressen; bit 0 (0x01, I/G) scheidt unicast van multicast.",
+    "colBitUl": "U/L-bit",
+    "colBitIg": "I/G-bit",
+    "colSecondHex": "2e hex-cijfer",
+    "colAddressType": "Adresbereik",
+    "colExample": "Voorbeeldvoorvoegsel",
+    "colBitUsage": "Aanbevolen gebruik",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Universeel Unicast (UAA)",
+        "usage": "IEEE-netwerkkaarten van fabrikanten en hardware-OUI-tests"
+      },
+      "uaaMulticast": {
+        "type": "Universeel Multicast (UAA)",
+        "usage": "Standaard groepsprotocollen zoals IPv4-multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Lokaal Unicast (LAA)",
+        "usage": "Aanbevolen voor VM’s, Docker-bruggen, labs en MAC-privacy"
+      },
+      "laaMulticast": {
+        "type": "Lokaal Multicast (LAA)",
+        "usage": "Privé-multicastgroepen binnen geïsoleerde testomgevingen"
+      }
+    },
+    "formatsTableTitle": "Vergelijking van MAC-formaten per besturingssysteem",
+    "formatsTableIntro": "Alle vier notaties vertegenwoordigen dezelfde 48-bits binaire waarde; alleen het scheidingsteken verschilt per systeem of CLI.",
+    "colFormatStyle": "Notatie",
+    "colFormatExample": "Voorbeeld",
+    "colFormatSystems": "Veelgebruikte systemen & tools",
+    "formatRows": {
+      "colon": {
+        "style": "Dubbele punt",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Koppelteken",
+        "systems": "Windows (ipconfig, PowerShell), IEEE 802-documentatie"
+      },
+      "cisco": {
+        "style": "Cisco-punt",
+        "systems": "Cisco IOS, Catalyst, NX-OS switches, router-MAC-tabellen"
+      },
+      "plain": {
+        "style": "Zonder scheiding (12 hex)",
+        "systems": "SQL-databases, JSON-API’s, CSV-sleutels en firmwaretools"
+      }
+    },
+    "compareTitle": "LAA-testadressen vs. fabrikant-OUI-voorvoegsels",
+    "compareLaaTitle": "Wanneer kiezen voor LAA Unicast (2 / 6 / A / E)",
+    "compareLaaBody": "Kies LAA unicast voor VM’s, containers, CI-pipelines of privacy-spoofing. Met U/L = 1 is er gegarandeerd geen overlap met IEEE-hardware-OUI’s.",
+    "compareOuiTitle": "Wanneer kiezen voor fabrikant-OUI of UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "Gebruik aangepast OUI of UAA unicast bij het testen van fabrikantbewuste NAC-firewalls, hypervisorfilters (00:50:56 VMware, 52:54:00 QEMU) of OUI-DHCP-regels.",
+    "privacyTitle": "Cryptografische generatie & zero-upload grens",
+    "privacyBody": "Elk octet wordt getrokken via window.crypto.getRandomValues() met afwijzingssampling zonder modulo-afwijking over alle 256 bytewaarden of 64 unicast-eerste bytes. Alle logica draait lokaal in het browsergeheugen zonder uploads.",
+    "relatedPrompt": "Een complete netwerk- of testset aan het bouwen?",
+    "linkIpGenerator": "Willekeurige IP-adres generator →",
+    "linkUuidGenerator": "Willekeurige UUID generator →"
+  },
+  "ui": {
+    "presetLabel": "Eerste byte IEEE 802 bitvoorinstelling",
+    "presets": {
+      "laa": {
+        "title": "Lokaal LAA Unicast",
+        "badge": "2 / 6 / A / E",
+        "hint": "Aanbevolen voor VM’s, Docker en testen (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "Universeel UAA Unicast",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Wist multicast I/G en lokaal U/L (standaard unicast)"
+      },
+      "custom": {
+        "title": "Aangepast OUI-voorvoegsel",
+        "badge": "24-bits OUI",
+        "hint": "Voer 6 hex-tekens in (bijv. 00:1A:2B) en genereer de laatste 3 bytes"
+      }
+    },
+    "customOuiLabel": "Aangepast 6-hex OUI-voorvoegsel",
+    "customOuiHint": "Ondersteunt notaties zoals 00:1A:2B, 02-00-00 of 525400.",
+    "customOuiParsedLabel": "Gelezen OUI",
+    "customOuiError": "Voer precies 6 hexadecimale tekens (0–9, A–F) in voor het OUI-voorvoegsel.",
+    "multicastWarning": "Let op: bit 0 (I/G) is 1, dus adressen met dit OUI zijn multicast-/groeps-MAC’s.",
+    "sampleOuis": {
+      "laa": "LAA-lab",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Weergaveformaat",
+    "formats": {
+      "colon": "Dubbele punt",
+      "hyphen": "Koppelteken",
+      "cisco": "Cisco-punt",
+      "plain": "Zonder scheiding"
+    },
+    "caseLabel": "Hoofd-/kleine letters",
+    "caseUpper": "Hoofdletters (A–F)",
+    "caseLower": "Kleine letters (a–f)",
+    "countLabel": "Aantal (1–{max})",
+    "generateButton": "MAC-adressen genereren",
+    "resultsTitle": "Gegenereerde MAC-adressen",
+    "empty": "Pas je instellingen aan en klik op ‘MAC-adressen genereren’.",
+    "copyOne": "Kopiëren",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd!",
+    "copyItemLabel": "MAC-adres {mac} kopiëren",
+    "exportTxt": "TXT exporteren",
+    "exportCsv": "CSV exporteren",
+    "csvIndex": "#",
+    "csvMac": "MAC-adres",
+    "csvOui": "OUI-voorvoegsel",
+    "csvScope": "IEEE 802-bits",
+    "scopeLaa": "LAA (Lokaal)",
+    "scopeUaa": "UAA (Universeel)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "Ongeldig OUI",
+    "statCountLabel": "Unieke uitvoer",
+    "statCountValue": "{count} MACs",
+    "statRuleLabel": "Actieve bitregel",
+    "statEntropyLabel": "Adresruimte",
+    "entropy46": "46 bits (2⁴⁶)",
+    "entropy24": "24 bits (2²⁴)",
+    "localPrivacyNote": "Lokaal in je browser gegenereerd met Web Crypto getRandomValues() zonder serveruploads."
+  }
+}

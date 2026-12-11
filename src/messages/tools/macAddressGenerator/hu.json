@@ -1,0 +1,241 @@
+{
+  "name": "Véletlen MAC-cím generátor",
+  "summary": "Helyben, Web Crypto alapon 1–100 egyedi IEEE 802 MAC-címet készít. Támogatja az LAA (2/6/A/E), UAA unicast, egyéni OUI előtag, 4 formátum és CSV export használatát.",
+  "seoKeywords": {
+    "primary": "MAC-cím generátor",
+    "secondary": [
+      "véletlen MAC-cím",
+      "helyi LAA MAC-cím",
+      "egyéni OUI előtag",
+      "MAC-cím formátumok"
+    ]
+  },
+  "meta": {
+    "title": "MAC-cím generátor – Véletlen LAA és OUI Eszköz",
+    "description": "Ingyenes MAC-cím generátor 1–100 egyedi véletlen MAC-címhez Web Crypto alapon (2/6/A/E), UAA és gyártói előtaggal, 4 stílusban TXT/CSV exporttal."
+  },
+  "title": "Véletlen MAC-cím generátor",
+  "subtitle": "Készítsen 1–100 ismétlődésmentes, 48 bites IEEE 802 hardverazonosítót helyben a böngészőben. Válasszon LAA unicast (2/6/A/E), UAA unicast vagy 6 hex karakteres egyéni OUI előtagot négy stílusban.",
+  "sectionTitles": {
+    "quickFacts": "A MAC-cím generátor műszaki adatai",
+    "howTo": "Hogyan készíthető véletlen MAC-cím",
+    "useCases": "Tipikus felhasználások véletlen MAC-cím esetén",
+    "faq": "MAC-cím generátor – Gyakori kérdések"
+  },
+  "directAnswer": "A MAC-cím generátor 48 bites (6 oktettes) IEEE 802 hardverazonosítókat készít kettőspontos, kötőjeles, Cisco pontos vagy elválasztó nélküli hexadecimális stílusban. A Web Crypto API kriptográfiai elutasításos mintavételével 1–100 egyedi LAA (2/6/A/E), UAA (0/4/8/C) vagy OUI címet állít elő helyben a böngészőben, szerverfeltöltés nélkül.",
+  "features": [
+    "IEEE 802 első bájt bitbeállítások: Helyi LAA Unicast (2/6/A/E), Univerzális UAA Unicast (0/4/8/C) és Egyéni OUI előtag",
+    "Automatikus 6 hex OUI értelmező kettőspont, kötőjel, pont vagy elválasztó nélküli megadáshoz, azonnali U/L és I/G bitellenőrzéssel",
+    "Négy szabványos írásmód (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) nagy- és kisbetűs váltással",
+    "1–100 automatikusan szűrt egyedi cím a böngészőben futó Web Crypto getRandomValues() hívással, nulla- és broadcast-kizárással",
+    "Egykattintásos sormásolás, tömeges másolás, TXT letöltés és strukturált CSV export OUI- és bithatókör-oszlopokkal"
+  ],
+  "quickFacts": [
+    {
+      "label": "Címhossz",
+      "value": "48 bit (6 oktett / 12 hex jegy)"
+    },
+    {
+      "label": "Adag és egyediség",
+      "value": "1–100 ismétlődés nélküli MAC"
+    },
+    {
+      "label": "LAA Unicast tér",
+      "value": "2⁴⁶ (2. hex jegy: 2, 6, A, E)"
+    },
+    {
+      "label": "Algoritmus és adatvédelem",
+      "value": "Web Crypto API · 100% böngészőben"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válasszon IEEE 802 bitszabályt vagy OUI-t",
+      "description": "Virtuális gépekhez és teszthidakhoz válassza a „Helyi LAA Unicast”, szabványos unicasthez az „Univerzális UAA Unicast”, gyártói azonosítóhoz pedig az „Egyéni OUI előtag” módot (pl. 00:1A:2B)."
+    },
+    {
+      "title": "Állítsa be a formátumot, betűméretet és darabszámot",
+      "description": "Váltson kettőspontos, kötőjeles, Cisco pontos vagy elválasztó nélküli 12 hex megjelenítés között, adja meg a kis- vagy nagybetűt és az 1–100 darabszámot."
+    },
+    {
+      "title": "Generálás, másolás vagy exportálás",
+      "description": "Kattintson a „MAC-címek generálása” gombra az új egyedi listához. Bármely sor kattintással másolható, vagy használja az Összes másolása, TXT és CSV exportot."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Virtuális gépek és hypervisor laborok",
+      "description": "Osszon ki ütközésmentes helyi azonosítókat KVM, QEMU, VMware, VirtualBox vagy Docker hidakhoz anélkül, hogy fizikai hálózati kártyákkal ütköznének."
+    },
+    {
+      "title": "Egyéni OUI előtag tesztelése",
+      "description": "Adjon meg 24 bites gyártói OUI-t (pl. 00:50:56 vagy 52:54:00), hogy valósághű 3 bájtos végződéseket sorsoljon DHCP-foglalásokhoz, NAC-szabályokhoz és switch-tesztekhez."
+    },
+    {
+      "title": "Többplatformos konfiguráció és elemzők",
+      "description": "Állítson elő Linux, Windows, Cisco és elválasztó nélküli mintákat regex-validátorok, SQL-táblák és naplófeldolgozók ellenőrzéséhez."
+    },
+    {
+      "title": "Adatvédelmi maszkolás és dokumentáció",
+      "description": "Készítsen biztonságos unicast helykitöltőket tűzfal-leírásokhoz, hálózati topológiákhoz és nyilvános Wi-Fi tesztekhez valódi hardver felfedése nélkül."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mi az a helyi LAA MAC-cím (2/6/A/E)?",
+      "answer": "A helyi LAA MAC-cím (Locally Administered Address) az első bájtban az U/L bitet (0x02) 1-re, a multicast I/G bitet (0x01) 0-ra állítja. Így a második hex jegy mindig 2, 6, A vagy E a 2⁴⁶ biztonságos unicast tartományban."
+    },
+    {
+      "question": "Hogyan készíthető véletlen MAC-cím egyéni OUI előtag segítségével?",
+      "answer": "Válassza az „Egyéni OUI előtag” módot, írjon be 6 hex karaktert (pl. 00:1A:2B, 02-00-00 vagy 525400), majd indítsa el a generálást. Az elemző ellenőrzi a 24 bites előtag U/L és I/G bitjeit, és egyenletesen tölti ki az utolsó 3 bájtot (2²⁴ végződés)."
+    },
+    {
+      "question": "Mi a különbség az UAA és az LAA MAC-cím formátumok között?",
+      "answer": "Az UAA az U/L bitet 0-ra állítja (unicast 2. jegye 0, 4, 8 vagy C) az IEEE gyártói OUI-k mintájára, míg az LAA 1-re (2, 6, A vagy E) helyi szoftveres kiosztáshoz. Mindkettő 48 bites IEEE 802 szabványú."
+    },
+    {
+      "question": "Mely MAC-cím formátumok működnek Windows, Linux, macOS és Cisco IOS alatt?",
+      "answer": "A Linux, macOS és BSD kettőspontot használ (AA:BB:CC:DD:EE:FF), a Windows ipconfig és PowerShell kötőjelet (AA-BB-CC-DD-EE-FF), a Cisco IOS négyes csoportokat ponttal (AABB.CCDD.EEFF), az adatbázisok pedig 12 hex karaktert (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Kiszűri a MAC-cím generátor az ismétlődéseket és a multicast címeket?",
+      "answer": "Igen, a MAC-cím generátor minden 1–100 darabos adagot halmazzal deduplikál, kizárja a 00:00:00:00:00:00 és FF:FF:FF:FF:FF:FF értékeket, és LAA/UAA módban nullázza az I/G multicast bitet."
+    },
+    {
+      "question": "Feltöltődnek a létrehozott címek vagy az OUI előtagok bármely szerverre?",
+      "answer": "Nem, a véletlen bájtok generálása, az OUI ellenőrzése és a TXT/CSV export 100%-ban helyben fut a böngészőben a window.crypto.getRandomValues() segítségével, hálózati kérés és szerverfeltöltés nélkül."
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 első oktett bitszabályok és formátumreferencia",
+    "intro": "Minden 48 bites MAC-48 / EUI-48 cím az első bájt (B0) két legalsó bitjén tárol vezérlőjeleket. Ismeretük megelőzi a broadcast-hurkokat és a gyártói OUI ütközéseket.",
+    "bitsTableTitle": "IEEE 802 első bájt bitkombinációk (U/L és I/G bit)",
+    "bitsTableIntro": "Az 1. bit (0x02, U/L) az IEEE hardvert választja el a helyi szoftvercímektől, a 0. bit (0x01, I/G) pedig az unicastot a multicasttól.",
+    "colBitUl": "U/L bit",
+    "colBitIg": "I/G bit",
+    "colSecondHex": "2. hex jegy",
+    "colAddressType": "Címtartomány",
+    "colExample": "Minta előtag",
+    "colBitUsage": "Ajánlott használat",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Univerzális Unicast (UAA)",
+        "usage": "IEEE gyártói hálózati kártyák és hardveres OUI tesztelés"
+      },
+      "uaaMulticast": {
+        "type": "Univerzális Multicast (UAA)",
+        "usage": "Szabványos csoportprotokollok, például IPv4 multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Helyi Unicast (LAA)",
+        "usage": "Ajánlott VM-ekhez, Docker hidakhoz, laborokhoz és adatvédelemhez"
+      },
+      "laaMulticast": {
+        "type": "Helyi Multicast (LAA)",
+        "usage": "Privát multicast csoportok elszigetelt teszthálózatokban"
+      }
+    },
+    "formatsTableTitle": "MAC formátumok összehasonlítása rendszerek szerint",
+    "formatsTableIntro": "Mind a négy jelölés ugyanazt a 48 bites bináris azonosítót kódolja; csak az elválasztó írásjelek térnek el.",
+    "colFormatStyle": "Jelölés",
+    "colFormatExample": "Példa",
+    "colFormatSystems": "Gyakori rendszerek és eszközök",
+    "formatRows": {
+      "colon": {
+        "style": "Kettőspontos",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Kötőjeles",
+        "systems": "Windows (ipconfig, PowerShell), IEEE 802 dokumentáció"
+      },
+      "cisco": {
+        "style": "Cisco pontos",
+        "systems": "Cisco IOS, Catalyst, NX-OS switchek, routerek MAC-táblái"
+      },
+      "plain": {
+        "style": "Elválasztó nélkül (12 hex)",
+        "systems": "SQL adatbázisok, JSON API-k, CSV kulcsok és firmware eszközök"
+      }
+    },
+    "compareTitle": "LAA tesztcímek vs. gyártói OUI előtagok",
+    "compareLaaTitle": "Mikor érdemes LAA Unicastot választani (2 / 6 / A / E)",
+    "compareLaaBody": "Válasszon LAA unicastot virtuális gépekhez, konténerekhez, CI-folyamatokhoz vagy adatvédelmi maszkoláshoz. Az U/L = 1 garantálja, hogy ne ütközzön IEEE hardver OUI-val.",
+    "compareOuiTitle": "Mikor érdemes gyártói OUI-t vagy UAA-t választani (0 / 4 / 8 / C)",
+    "compareOuiBody": "Használjon egyéni OUI vagy UAA módot gyártóalapú NAC-tűzfalak, hypervisor-szűrők (00:50:56 VMware, 52:54:00 QEMU) vagy OUI-alapú DHCP-szabályok tesztelésekor.",
+    "privacyTitle": "Kriptográfiai generálás és zéró feltöltési határ",
+    "privacyBody": "Minden oktett a window.crypto.getRandomValues() és elutasításos mintavétel révén, modulo-torzítás nélkül készül mind a 256 bájtértékre. A teljes működés helyben, a böngésző memóriájában zajlik feltöltés nélkül.",
+    "relatedPrompt": "Teljes hálózati tesztkörnyezetet vagy adatcsomagot állít össze?",
+    "linkIpGenerator": "Véletlen IP-cím generátor →",
+    "linkUuidGenerator": "Véletlen UUID generátor →"
+  },
+  "ui": {
+    "presetLabel": "Első bájt IEEE 802 bitszabály",
+    "presets": {
+      "laa": {
+        "title": "Helyi LAA Unicast",
+        "badge": "2 / 6 / A / E",
+        "hint": "Ajánlott VM, Docker és teszteléshez (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "Univerzális UAA Unicast",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Nullázza a multicast I/G és helyi U/L bitet (szabványos unicast)"
+      },
+      "custom": {
+        "title": "Egyéni OUI előtag",
+        "badge": "24 bites OUI",
+        "hint": "Adjon meg 6 hex karaktert (pl. 00:1A:2B) az utolsó 3 bájt sorsolásához"
+      }
+    },
+    "customOuiLabel": "Egyéni 6 hex OUI előtag",
+    "customOuiHint": "Elfogadja a 00:1A:2B, 02-00-00 és 525400 formátumokat.",
+    "customOuiParsedLabel": "Értelmezett OUI",
+    "customOuiError": "Adjon meg pontosan 6 hexadecimális karaktert (0–9, A–F) az OUI előtaghoz.",
+    "multicastWarning": "Megjegyzés: a 0. bit (I/G) értéke 1, így ez az OUI multicast/csoportos MAC-címeket eredményez.",
+    "sampleOuis": {
+      "laa": "LAA labor",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Megjelenítési formátum",
+    "formats": {
+      "colon": "Kettőspont",
+      "hyphen": "Kötőjel",
+      "cisco": "Cisco pont",
+      "plain": "Elválasztó nélkül"
+    },
+    "caseLabel": "Kis-/nagybetű",
+    "caseUpper": "Nagybetű (A–F)",
+    "caseLower": "Kisbetű (a–f)",
+    "countLabel": "Darabszám (1–{max})",
+    "generateButton": "MAC-címek generálása",
+    "resultsTitle": "Generált MAC-címek",
+    "empty": "Állítsa be a paramétereket, majd kattintson a „MAC-címek generálása” gombra.",
+    "copyOne": "Másolás",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "copyItemLabel": "MAC-cím másolása: {mac}",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "csvIndex": "#",
+    "csvMac": "MAC-cím",
+    "csvOui": "OUI előtag",
+    "csvScope": "IEEE 802 bitek",
+    "scopeLaa": "LAA (Helyi)",
+    "scopeUaa": "UAA (Univerzális)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "Érvénytelen OUI",
+    "statCountLabel": "Egyedi kimenet",
+    "statCountValue": "{count} MAC",
+    "statRuleLabel": "Aktív bitszabály",
+    "statEntropyLabel": "Címtér",
+    "entropy46": "46 bit (2⁴⁶)",
+    "entropy24": "24 bit (2²⁴)",
+    "localPrivacyNote": "Helyben, a böngészőben készül Web Crypto getRandomValues() hívással, feltöltés nélkül."
+  }
+}

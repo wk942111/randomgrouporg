@@ -1,0 +1,241 @@
+{
+  "name": "ランダム MACアドレス生成ツール",
+  "summary": "ブラウザの Web Crypto で重複なしの IEEE 802 MAC アドレスを 1〜100 件ローカル生成。LAA (2/6/A/E)・UAA ユニキャスト・カスタム OUI プレフィックス・4 形式・CSV 出力に対応。",
+  "seoKeywords": {
+    "primary": "MACアドレス生成",
+    "secondary": [
+      "ランダム MAC アドレス",
+      "ローカル管理 MAC アドレス",
+      "カスタム OUI プレフィックス",
+      "MAC アドレス形式"
+    ]
+  },
+  "meta": {
+    "title": "MACアドレス生成 – ランダム MAC アドレス・カスタム OUI プレフィックス",
+    "description": "無料の MACアドレス生成ツール。ブラウザローカルの Web Crypto で重複なしのランダム MAC アドレスを 1〜100 件作成でき、LAA (2/6/A/E)・UAA・カスタム OUI プレフィックスや TXT/CSV 出力に対応します。"
+  },
+  "title": "ランダム MACアドレス生成ツール",
+  "subtitle": "重複のない 48 ビット IEEE 802 アドレスをブラウザ上で 1〜100 件ローカル生成。LAA（2/6/A/E）、UAA、6 桁カスタム OUI と 4 表記に対応します。",
+  "sectionTitles": {
+    "quickFacts": "MACアドレス生成ツールの主な仕様",
+    "howTo": "ランダム MAC アドレスの作成手順",
+    "useCases": "ランダム MAC アドレスの活用シーン",
+    "faq": "MACアドレス生成に関するよくある質問"
+  },
+  "directAnswer": "MACアドレス生成は、コロン・ハイフン・Cisco ドット・区切りなしの 4 形式で 48 ビット IEEE 802 識別子を作成します。ブラウザの Web Crypto API と棄却サンプリングにより、サーバー送信なしで重複しない LAA（2/6/A/E）、UAA、カスタム OUI を 1〜100 件ローカル出力します。",
+  "features": [
+    "IEEE 802 先頭バイトのビットプリセット：LAA ローカル管理ユニキャスト（2/6/A/E）、UAA 汎用ユニキャスト（0/4/8/C）、カスタム OUI プレフィックス",
+    "コロン・ハイフン・ドット・区切りなし入力に対応する 6 桁 16 進 OUI パーサーと U/L・I/G ビット自動判定",
+    "4 種類の標準表記（AA:BB:CC:DD:EE:FF / AA-BB-CC-DD-EE-FF / AABB.CCDD.EEFF / AABBCCDDEEFF）と大文字・小文字の即時切替",
+    "ブラウザローカルの Web Crypto getRandomValues() で 1〜100 件を自動重複排除し、全ゼロ・ブロードキャストアドレスを除外",
+    "1 行クリックコピーに加え、一括コピー・TXT ダウンロード・OUI とビット属性付き CSV エクスポートを搭載"
+  ],
+  "quickFacts": [
+    {
+      "label": "アドレス長",
+      "value": "48 ビット（6 バイト / 16 進 12 桁）"
+    },
+    {
+      "label": "生成件数",
+      "value": "1 回あたり 1〜100 件重複なし"
+    },
+    {
+      "label": "LAA 空間",
+      "value": "2⁴⁶ 通り（2 桁目が 2/6/A/E）"
+    },
+    {
+      "label": "アルゴリズム",
+      "value": "Web Crypto API・100% ローカル"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "IEEE 802 プリセットまたは OUI を選択",
+      "description": "VM やブリッジには「LAA ローカルユニキャスト」、標準検証には「UAA」、ベンダー指定には「カスタム OUI プレフィックス」で 00:1A:2B 等を入力します。"
+    },
+    {
+      "title": "表記形式・大文字小文字・件数を指定",
+      "description": "コロン・ハイフン・Cisco ドット・区切りなし 12 桁を切り替え、大文字／小文字と 1〜100 件の生成数を設定します。"
+    },
+    {
+      "title": "生成・コピー・エクスポート",
+      "description": "「MAC アドレスを生成」で重複なし一覧を作成。各行クリックで個別コピーでき、一括コピーや TXT・CSV 出力も可能です。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "仮想マシンと検証ラボ",
+      "description": "KVM、QEMU、VMware、VirtualBox、Docker ブリッジへ衝突のないローカル管理識別子を割り当てます。"
+    },
+    {
+      "title": "カスタム OUI プレフィックスのテスト",
+      "description": "00:50:56（VMware）や 52:54:00（QEMU）を指定して下位 3 バイトを生成し、DHCP 固定割当や NAC 規則を検証します。"
+    },
+    {
+      "title": "クロスプラットフォーム設定と解析",
+      "description": "Linux・Windows・Cisco・純 16 進のテスト値を出力し、正規表現や SQL、ログパーサーを検査します。"
+    },
+    {
+      "title": "プライバシー保護と技術資料",
+      "description": "ファイアウォール解説や構成図、公衆 Wi-Fi テストで実機アドレスを伏せた安全なユニキャスト値を利用できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ローカル管理 MAC アドレス（2/6/A/E）とは？",
+      "answer": "ローカル管理 MAC アドレス（LAA）は先頭バイトの U/L ビット（0x02）を 1、I/G ビット（0x01）を 0 に固定します。2 桁目が必ず 2・6・A・E になり、2⁴⁶ 空間で物理 NIC と衝突しません。"
+    },
+    {
+      "question": "カスタム OUI プレフィックス付きでランダム MAC アドレスを作る方法は？",
+      "answer": "「カスタム OUI プレフィックス」を選び、00:1A:2B や 525400 など 6 桁の 16 進を入力して生成を押します。24 ビットプレフィックスを判定し、残り 3 バイト（2²⁴ 通り）を均一に埋めます。"
+    },
+    {
+      "question": "UAA と LAA の MAC アドレス形式の違いは？",
+      "answer": "UAA は U/L ビットが 0（2 桁目 0・4・8・C）で IEEE ベンダー OUI 向け、LAA は U/L が 1（2・6・A・E）でソフトウェア割当向けです。双方とも 48 ビット IEEE 802 規格です。"
+    },
+    {
+      "question": "Windows・Linux・macOS・Cisco IOS の MAC アドレス形式は？",
+      "answer": "Linux・macOS・BSD はコロン（AA:BB:CC:DD:EE:FF）、Windows はハイフン（AA-BB-CC-DD-EE-FF）、Cisco IOS はドット（AABB.CCDD.EEFF）、DB は区切りなし（AABBCCDDEEFF）を使います。"
+    },
+    {
+      "question": "MACアドレス生成で重複やマルチキャストは除外されますか？",
+      "answer": "はい、1〜100 件ごとに重複排除を行い、00:00:00:00:00:00 と FF:FF:FF:FF:FF:FF を除外します。LAA・UAA では I/G マルチキャストビットも 0 に固定されます。"
+    },
+    {
+      "question": "生成結果やカスタム OUI はサーバーへ送信されますか？",
+      "answer": "いいえ、乱数生成、OUI 検証、TXT・CSV 出力はすべてブラウザ内の window.crypto.getRandomValues() と棄却サンプリングでローカル完結し、サーバー送信はありません。"
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 先頭バイト規則と OS 別表記リファレンス",
+    "intro": "48 ビット MAC-48 / EUI-48 は先頭バイト（B0）の下位 2 ビットに制御フラグを持ちます。U/L と I/G の理解によりブロードキャストループや OUI 競合を防げます。",
+    "bitsTableTitle": "IEEE 802 先頭バイトのビット組み合わせ（U/L・I/G）",
+    "bitsTableIntro": "ビット 1（0x02、U/L）はグローバル機器とローカル管理を、ビット 0（0x01、I/G）は単播と多播を分けます。",
+    "colBitUl": "U/L",
+    "colBitIg": "I/G",
+    "colSecondHex": "2 桁目",
+    "colAddressType": "種別",
+    "colExample": "例",
+    "colBitUsage": "推奨用途",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "汎用ユニキャスト（UAA）",
+        "usage": "IEEE 物理 NIC とベンダー OUI テスト"
+      },
+      "uaaMulticast": {
+        "type": "汎用マルチキャスト（UAA）",
+        "usage": "IPv4 マルチキャスト（01:00:5E）等"
+      },
+      "laaUnicast": {
+        "type": "ローカルユニキャスト（LAA）",
+        "usage": "VM・Docker・ラボ・プライバシー保護に推奨"
+      },
+      "laaMulticast": {
+        "type": "ローカルマルチキャスト（LAA）",
+        "usage": "隔離テスト網内の私設マルチキャスト"
+      }
+    },
+    "formatsTableTitle": "OS 別 MAC 表記比較",
+    "formatsTableIntro": "4 表記はいずれも同一の 48 ビット値であり、OS や CLI によって区切り文字のみ異なります。",
+    "colFormatStyle": "表記",
+    "colFormatExample": "記載例",
+    "colFormatSystems": "主なシステム・ツール",
+    "formatRows": {
+      "colon": {
+        "style": "コロン区切り",
+        "systems": "Linux（iproute2、NetworkManager）、macOS、BSD、QEMU"
+      },
+      "hyphen": {
+        "style": "ハイフン区切り",
+        "systems": "Windows（ipconfig、PowerShell）、IEEE 802 文書"
+      },
+      "cisco": {
+        "style": "Cisco ドット",
+        "systems": "Cisco IOS、Catalyst、NX-OS スイッチ"
+      },
+      "plain": {
+        "style": "区切りなし（12 桁）",
+        "systems": "SQL DB、JSON API、CSV キー、ファームウェア"
+      }
+    },
+    "compareTitle": "LAA テスト用とベンダー OUI の選び方",
+    "compareLaaTitle": "LAA ユニキャスト（2 / 6 / A / E）を選ぶ場面",
+    "compareLaaBody": "VM、コンテナ、CI、Wi-Fi プライバシー保護に最適です。U/L = 1 により IEEE 割当ハードウェア OUI と重なりません。",
+    "compareOuiTitle": "ベンダー OUI や UAA（0 / 4 / 8 / C）を選ぶ場面",
+    "compareOuiBody": "ベンダー判別 NAC、ハイパーバイザフィルタ（00:50:56 VMware、52:54:00 QEMU）、OUI 条件 DHCP のテストに適します。",
+    "privacyTitle": "暗号論的乱数生成とゼロアップロード境界",
+    "privacyBody": "各バイトは window.crypto.getRandomValues() と棄却サンプリングで生成し剰余バイアスを排除します。全処理はローカルメモリ上で完結しサーバー送信はありません。",
+    "relatedPrompt": "ネットワーク検証データをまとめて作成しますか？",
+    "linkIpGenerator": "ランダム IP アドレス生成ツール →",
+    "linkUuidGenerator": "ランダム UUID 生成ツール →"
+  },
+  "ui": {
+    "presetLabel": "先頭バイト IEEE 802 ビットプリセット",
+    "presets": {
+      "laa": {
+        "title": "LAA ローカルユニキャスト",
+        "badge": "2 / 6 / A / E",
+        "hint": "VM・Docker・テスト環境におすすめ（U/L=1, I/G=0）"
+      },
+      "uaa": {
+        "title": "UAA 汎用ユニキャスト",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "I/G マルチキャストと U/L ローカルビットを 0 に設定"
+      },
+      "custom": {
+        "title": "カスタム OUI プレフィックス",
+        "badge": "24 ビット OUI",
+        "hint": "16 進 6 桁（例：00:1A:2B）を入力し下位 3 バイトをランダム生成"
+      }
+    },
+    "customOuiLabel": "カスタム 6 桁 16 進 OUI プレフィックス",
+    "customOuiHint": "00:1A:2B、02-00-00、525400 の各形式に対応しています。",
+    "customOuiParsedLabel": "解析済み OUI",
+    "customOuiError": "OUI プレフィックスには 16 進文字（0〜9、A〜F）をちょうど 6 桁入力してください。",
+    "multicastWarning": "注意：ビット 0（I/G）が 1 のため、この OUI はマルチキャスト／グループ MAC になります。",
+    "sampleOuis": {
+      "laa": "LAA ラボ",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "表示形式",
+    "formats": {
+      "colon": "コロン区切り",
+      "hyphen": "ハイフン区切り",
+      "cisco": "Cisco ドット",
+      "plain": "区切りなし"
+    },
+    "caseLabel": "文字ケース",
+    "caseUpper": "大文字（A–F）",
+    "caseLower": "小文字（a–f）",
+    "countLabel": "生成件数（1〜{max}）",
+    "generateButton": "MAC アドレスを生成",
+    "resultsTitle": "生成された MAC アドレス",
+    "empty": "条件を選択して「MAC アドレスを生成」をクリックすると重複なしアドレスを作成します。",
+    "copyOne": "コピー",
+    "copyAll": "すべてコピー",
+    "copied": "コピー完了！",
+    "copyItemLabel": "MAC アドレス {mac} をコピー",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "csvIndex": "#",
+    "csvMac": "MAC アドレス",
+    "csvOui": "OUI プレフィックス",
+    "csvScope": "IEEE 802 ビット",
+    "scopeLaa": "LAA（ローカル）",
+    "scopeUaa": "UAA（ユニバーサル）",
+    "castUnicast": "ユニキャスト",
+    "castMulticast": "マルチキャスト",
+    "bitSummaryLaa": "U/L=1（LAA）· I/G=0（ユニキャスト）",
+    "bitSummaryUaa": "U/L=0（UAA）· I/G=0（ユニキャスト）",
+    "bitSummaryInvalid": "無効な OUI",
+    "statCountLabel": "一意出力数",
+    "statCountValue": "{count} 件",
+    "statRuleLabel": "適用ビット規則",
+    "statEntropyLabel": "アドレス空間",
+    "entropy46": "46 ビット (2⁴⁶)",
+    "entropy24": "24 ビット (2²⁴)",
+    "localPrivacyNote": "ブラウザローカルの Web Crypto getRandomValues() で生成され、サーバー送信はありません。"
+  }
+}

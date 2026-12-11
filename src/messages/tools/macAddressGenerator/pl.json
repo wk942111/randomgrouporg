@@ -1,0 +1,241 @@
+{
+  "name": "Losowy Generator MAC",
+  "summary": "Twórz 1–100 unikalnych adresów MAC IEEE 802 lokalnie przez Web Crypto. Obsługuje LAA (2/6/A/E), UAA unicast, własny prefiks OUI, 4 formaty i eksport CSV.",
+  "seoKeywords": {
+    "primary": "Generator MAC",
+    "secondary": [
+      "losowy adres MAC",
+      "lokalny adres MAC LAA",
+      "własny prefiks OUI",
+      "formaty adresu MAC"
+    ]
+  },
+  "meta": {
+    "title": "Generator MAC – Losowy Adres MAC LAA i Prefiks OUI",
+    "description": "Darmowy Generator MAC tworzy 1–100 unikalnych losowych kodów MAC lokalnie przez Web Crypto (2/6/A/E), UAA lub producentów w 4 stylach z TXT i CSV."
+  },
+  "title": "Losowy Generator MAC",
+  "subtitle": "Twórz od 1 do 100 unikalnych 48-bitowych identyfikatorów IEEE 802 lokalnie w przeglądarce. Wybierz LAA unicast (2/6/A/E), UAA unicast lub własny 6-znakowy prefiks OUI w czterech stylach.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja narzędzia Generator MAC",
+    "howTo": "Jak utworzyć losowy adres MAC",
+    "useCases": "Popularne zastosowania losowego adresu MAC",
+    "faq": "Generator MAC – Najczęstsze pytania"
+  },
+  "directAnswer": "Generator MAC buduje 48-bitowe (6-bajtowe) identyfikatory sprzętowe IEEE 802 w zapisie z dwukropkiem, myślnikiem, kropką Cisco lub bez separatorów. Wykorzystując Web Crypto API i próbkowanie odrzucające, tworzy od 1 do 100 unikalnych wartości LAA (2/6/A/E), UAA (0/4/8/C) lub OUI lokalnie w przeglądarce bez wysyłania na serwer.",
+  "features": [
+    "Predefiniowane reguły bitów IEEE 802 pierwszego bajtu: lokalny LAA Unicast (2/6/A/E), uniwersalny UAA Unicast (0/4/8/C) i własny prefiks OUI",
+    "Automatyczny parser 6-znakowego OUI dla dwukropków, myślników, kropek i zapisu ciągłego z podglądem bitów U/L oraz I/G",
+    "Cztery standardowe zapisy (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) z przełączaniem wielkości liter",
+    "Generuje 1–100 automatycznie deduplikowanych wyników przez lokalne Web Crypto getRandomValues() z odrzucaniem zer i rozgłoszeń",
+    "Kopiowanie pojedynczego wiersza jednym kliknięciem, kopiowanie zbiorcze, pobieranie TXT oraz strukturalny eksport CSV z OUI i zakresem bitów"
+  ],
+  "quickFacts": [
+    {
+      "label": "Długość adresu",
+      "value": "48 bitów (6 oktetów / 12 znaków hex)"
+    },
+    {
+      "label": "Paczka i unikalność",
+      "value": "1–100 unikalnych MAC na uruchomienie"
+    },
+    {
+      "label": "Przestrzeń LAA Unicast",
+      "value": "2⁴⁶ (2. cyfra hex: 2, 6, A, E)"
+    },
+    {
+      "label": "Algorytm i prywatność",
+      "value": "Web Crypto API · 100% w przeglądarce"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz regułę bitów IEEE 802 lub OUI",
+      "description": "Wybierz „LAA Unicast lokalny” dla maszyn wirtualnych i mostków, „UAA Unicast uniwersalny” z wyzerowanym bitem multicast lub „Własny prefiks OUI”, aby wpisać 6 znaków hex jak 00:1A:2B."
+    },
+    {
+      "title": "Ustaw styl, wielkość liter i liczbę",
+      "description": "Przełączaj między dwukropkiem, myślnikiem, kropką Cisco a 12 znakami bez separatora, wybierz wielkie lub małe litery oraz liczbę od 1 do 100."
+    },
+    {
+      "title": "Generuj, kopiuj lub eksportuj",
+      "description": "Kliknij „Generuj adresy MAC”, aby otrzymać nową listę bez powtórzeń. Kliknij dowolny wiersz, aby skopiować, albo użyj Kopiuj wszystko, TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Maszyny wirtualne i laboratoria",
+      "description": "Przydzielaj bezkonfliktowe identyfikatory LAA dla KVM, QEMU, VMware, VirtualBox i mostków Docker bez kolizji z fizycznymi kartami sieciowymi."
+    },
+    {
+      "title": "Testy dla własny prefiks OUI",
+      "description": "Wpisz 24-bitowy OUI producenta lub hiperwizora (00:50:56, 52:54:00), aby losować ostatnie 3 bajty do rezerwacji DHCP, reguł NAC i testów przełączników."
+    },
+    {
+      "title": "Konfiguracja wieloplatformowa i parsery",
+      "description": "Generuj próbki w stylach Linux, Windows, Cisco i ciągłym hex do testowania wyrażeń regularnych, tabel SQL i analizatorów logów."
+    },
+    {
+      "title": "Prywatność i dokumentacja sieciowa",
+      "description": "Twórz bezpieczne adresy unicast do poradników firewall, schematów sieci i testów randomizacji Wi-Fi bez ujawniania prawdziwego sprzętu."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Czym jest lokalny adres MAC LAA (2/6/A/E)?",
+      "answer": "Lokalny adres MAC LAA ustawia w pierwszym bajcie bit U/L (0x02) na 1 oraz bit multicast I/G (0x01) na 0. Dzięki temu druga cyfra hex to zawsze 2, 6, A lub E w puli 2⁴⁶ bezpiecznych adresów unicast."
+    },
+    {
+      "question": "Jak wygenerować losowy adres MAC z własny prefiks OUI?",
+      "answer": "Wybierz „Własny prefiks OUI”, wpisz 6 znaków hex takich jak 00:1A:2B, 02-00-00 lub 525400 i kliknij generowanie. Parser sprawdza bity U/L i I/G oraz równomiernie losuje ostatnie 3 bajty (2²⁴ kombinacji)."
+    },
+    {
+      "question": "Czym różnią się UAA i LAA oraz formaty adresu MAC?",
+      "answer": "UAA ustawia bit U/L na 0 (2. cyfra 0, 4, 8 lub C dla unicast) zgodnie z prefiksami IEEE producentów, a LAA ustawia U/L na 1 (2, 6, A lub E) dla przypisań lokalnych. Oba stosują 48-bitowe ramki IEEE 802."
+    },
+    {
+      "question": "Jakie formaty adresu MAC działają w Windows, Linux, macOS i Cisco IOS?",
+      "answer": "Linux, macOS i BSD stosują dwukropki (AA:BB:CC:DD:EE:FF), Windows ipconfig i PowerShell używają myślników (AA-BB-CC-DD-EE-FF), Cisco IOS grupuje po cztery znaki z kropką (AABB.CCDD.EEFF), a bazy danych zapisują 12 znaków hex (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Czy Generator MAC zapobiega duplikatom i adresom multicast?",
+      "answer": "Tak, Generator MAC usuwa powtórzenia w każdej paczce 1–100 za pomocą zbioru kontrolnego, wyklucza 00:00:00:00:00:00 oraz FF:FF:FF:FF:FF:FF i zeruje bit multicast I/G w trybach LAA i UAA."
+    },
+    {
+      "question": "Czy wygenerowane adresy lub własne OUI trafiają na serwer?",
+      "answer": "Nie, całe losowanie bajtów, walidacja OUI i eksport TXT lub CSV działają w 100% lokalnie w przeglądarce przez window.crypto.getRandomValues() z próbkowaniem odrzucającym bez żądań sieciowych."
+    }
+  ],
+  "guide": {
+    "title": "Reguły bitów pierwszego oktetu IEEE 802 i przegląd formatów",
+    "intro": "Każdy 48-bitowy adres MAC-48 / EUI-48 koduje dwa bity sterujące w pierwszym bajcie (B0). Ich znajomość zapobiega pętlom rozgłoszeniowym i konfliktom OUI w sieciach wirtualnych.",
+    "bitsTableTitle": "Kombinacje bitów pierwszego bajtu IEEE 802 (U/L i I/G)",
+    "bitsTableIntro": "Bit 1 (0x02, U/L) odróżnia sprzęt IEEE od adresów lokalnych, a bit 0 (0x01, I/G) odróżnia hosty unicast od grup multicast.",
+    "colBitUl": "Bit U/L",
+    "colBitIg": "Bit I/G",
+    "colSecondHex": "2. cyfra hex",
+    "colAddressType": "Zakres adresu",
+    "colExample": "Przykładowy prefiks",
+    "colBitUsage": "Zalecane użycie",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Uniwersalny Unicast (UAA)",
+        "usage": "Karty sieciowe producentów IEEE i testy sprzętowe OUI"
+      },
+      "uaaMulticast": {
+        "type": "Uniwersalny Multicast (UAA)",
+        "usage": "Standardowe protokoły grupowe jak IPv4 multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Lokalny Unicast (LAA)",
+        "usage": "Zalecany dla VM, mostków Docker, laboratoriów i prywatności"
+      },
+      "laaMulticast": {
+        "type": "Lokalny Multicast (LAA)",
+        "usage": "Prywatne grupy multicast w izolowanych środowiskach testowych"
+      }
+    },
+    "formatsTableTitle": "Porównanie zapisów MAC między systemami operacyjnymi",
+    "formatsTableIntro": "Wszystkie cztery zapisy reprezentują ten sam 48-bitowy identyfikator binarny; różnią się tylko znakami rozdzielającymi.",
+    "colFormatStyle": "Zapis",
+    "colFormatExample": "Przykład",
+    "colFormatSystems": "Popularne systemy i narzędzia",
+    "formatRows": {
+      "colon": {
+        "style": "Dwukropek",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Myślnik",
+        "systems": "Windows (ipconfig, PowerShell), dokumentacja IEEE 802"
+      },
+      "cisco": {
+        "style": "Kropka Cisco",
+        "systems": "Cisco IOS, przełączniki Catalyst i NX-OS, tablice MAC"
+      },
+      "plain": {
+        "style": "Bez separatora (12 hex)",
+        "systems": "Bazy SQL, API JSON, klucze CSV i narzędzia firmware"
+      }
+    },
+    "compareTitle": "Adresy testowe LAA a prefiksy OUI producentów",
+    "compareLaaTitle": "Kiedy wybrać LAA Unicast (2 / 6 / A / E)",
+    "compareLaaBody": "Wybierz LAA unicast dla VM, kontenerów, potoków CI i ochrony prywatności. Ustawienie U/L = 1 gwarantuje brak kolizji z fizycznymi OUI IEEE.",
+    "compareOuiTitle": "Kiedy wybrać OUI producenta lub UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "Użyj własnego OUI lub UAA unicast przy testowaniu zapór NAC rozpoznających producentów, filtrów hiperwizorów (00:50:56 VMware, 52:54:00 QEMU) lub reguł DHCP.",
+    "privacyTitle": "Generowanie kryptograficzne i granica braku wysyłania",
+    "privacyBody": "Każdy oktet losowany jest przez window.crypto.getRandomValues() z próbkowaniem odrzucającym bez obciążenia modulo dla wszystkich 256 bajtów lub 64 pierwszych bajtów unicast. Całość działa lokalnie w pamięci przeglądarki bez wysyłania danych.",
+    "relatedPrompt": "Tworzysz pełny zestaw danych sieciowych lub testowych?",
+    "linkIpGenerator": "Losowy generator adresów IP →",
+    "linkUuidGenerator": "Losowy generator UUID →"
+  },
+  "ui": {
+    "presetLabel": "Reguła bitów IEEE 802 (1. bajt)",
+    "presets": {
+      "laa": {
+        "title": "LAA Unicast lokalny",
+        "badge": "2 / 6 / A / E",
+        "hint": "Zalecany dla VM, Docker i testów (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "UAA Unicast uniwersalny",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Zeruje bity multicast I/G i lokalny U/L (standardowy unicast)"
+      },
+      "custom": {
+        "title": "Własny prefiks OUI",
+        "badge": "OUI 24-bit",
+        "hint": "Wpisz 6 znaków hex (np. 00:1A:2B) i wylosuj ostatnie 3 bajty"
+      }
+    },
+    "customOuiLabel": "Własny 6-znakowy prefiks OUI",
+    "customOuiHint": "Obsługuje zapisy takie jak 00:1A:2B, 02-00-00 lub 525400.",
+    "customOuiParsedLabel": "Odczytany OUI",
+    "customOuiError": "Wpisz dokładnie 6 znaków szesnastkowych (0–9, A–F) jako prefiks OUI.",
+    "multicastWarning": "Uwaga: bit 0 (I/G) ma wartość 1, więc adresy z tym OUI to adresy multicast/grupowe.",
+    "sampleOuis": {
+      "laa": "Lab LAA",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Format wyświetlania",
+    "formats": {
+      "colon": "Dwukropek",
+      "hyphen": "Myślnik",
+      "cisco": "Kropka Cisco",
+      "plain": "Bez separatora"
+    },
+    "caseLabel": "Wielkość liter",
+    "caseUpper": "Wielkie (A–F)",
+    "caseLower": "Małe (a–f)",
+    "countLabel": "Liczba (1–{max})",
+    "generateButton": "Generuj adresy MAC",
+    "resultsTitle": "Wygenerowane adresy MAC",
+    "empty": "Dostosuj opcje i kliknij „Generuj adresy MAC”, aby utworzyć unikalną listę.",
+    "copyOne": "Kopiuj",
+    "copyAll": "Kopiuj wszystko",
+    "copied": "Skopiowano!",
+    "copyItemLabel": "Kopiuj adres MAC {mac}",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "csvIndex": "#",
+    "csvMac": "Adres MAC",
+    "csvOui": "Prefiks OUI",
+    "csvScope": "Bity IEEE 802",
+    "scopeLaa": "LAA (Lokalny)",
+    "scopeUaa": "UAA (Uniwersalny)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "Nieprawidłowy OUI",
+    "statCountLabel": "Unikalne wyniki",
+    "statCountValue": "{count} MAC",
+    "statRuleLabel": "Aktywna reguła",
+    "statEntropyLabel": "Przestrzeń",
+    "entropy46": "46 bitów (2⁴⁶)",
+    "entropy24": "24 bity (2²⁴)",
+    "localPrivacyNote": "Generowane lokalnie w przeglądarce przez Web Crypto getRandomValues(), bez wysyłania na serwer."
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "name": "Slumpmässig MAC-adressgenerator",
+  "summary": "Skapa 1–100 unika IEEE 802 MAC-adresser lokalt med Web Crypto. Stöder LAA (2/6/A/E), UAA unicast, anpassat OUI-prefix, 4 format och CSV-export.",
+  "seoKeywords": {
+    "primary": "MAC-adressgenerator",
+    "secondary": [
+      "slumpmässig MAC-adress",
+      "lokal LAA MAC-adress",
+      "anpassat OUI-prefix",
+      "MAC-adressformat"
+    ]
+  },
+  "meta": {
+    "title": "MAC-adressgenerator – Slumpmässig LAA & OUI Verktyg",
+    "description": "Gratis MAC-adressgenerator för 1–100 unika slumpmässiga MAC-adresser lokalt via Web Crypto (2/6/A/E), UAA eller tillverkare i 4 stilar med TXT & CSV."
+  },
+  "title": "Slumpmässig MAC-adressgenerator",
+  "subtitle": "Generera 1 till 100 deduplicerade 48-bitars IEEE 802-maskinvaruidentifierare lokalt i webbläsaren. Välj LAA unicast (2/6/A/E), UAA unicast eller ett eget 6-hex OUI-prefix i fyra stilar.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för MAC-adressgenerator",
+    "howTo": "Så skapar du en slumpmässig MAC-adress",
+    "useCases": "Vanliga användningsområden för slumpmässig MAC-adress",
+    "faq": "Vanliga frågor om MAC-adressgenerator"
+  },
+  "directAnswer": "En MAC-adressgenerator bygger 48-bitars (6 oktetter) IEEE 802-maskinvaruidentifierare med kolon, bindestreck, Cisco-punkt eller ren hexadecimal notation. Med Web Crypto API och förkastningssampling skapar verktyget 1 till 100 unika LAA- (2/6/A/E), UAA- (0/4/8/C) eller OUI-adresser lokalt i webbläsaren utan att skicka data till någon server.",
+  "features": [
+    "IEEE 802-bitförval för första byten: Lokal LAA Unicast (2/6/A/E), Universell UAA Unicast (0/4/8/C) och Anpassat OUI-prefix",
+    "Automatisk 6-hex OUI-tolk för kolon, bindestreck, punkt eller sammanhängande prefix med direkt kontroll av U/L- och I/G-bitar",
+    "Fyra standardnoteringar (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) med skiftlägesväxling",
+    "Genererar 1 till 100 automatiskt deduplicerade resultat lokalt via Web Crypto getRandomValues() utan noll- eller broadcastadresser",
+    "Enkel radkopiering med ett klick samt kopiera alla, TXT-nedladdning och strukturerad CSV-export med OUI och bitomfång"
+  ],
+  "quickFacts": [
+    {
+      "label": "Adresslängd",
+      "value": "48 bitar (6 oktetter / 12 hex-tecken)"
+    },
+    {
+      "label": "Mängd & unikhet",
+      "value": "1–100 deduplicerade MAC per körning"
+    },
+    {
+      "label": "LAA Unicast-rymd",
+      "value": "2⁴⁶ (2:a hex-siffra: 2, 6, A, E)"
+    },
+    {
+      "label": "Algoritm & integritet",
+      "value": "Web Crypto API · 100% i webbläsaren"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj IEEE 802-bitregel eller OUI",
+      "description": "Välj ”Lokal LAA Unicast” för virtuella maskiner och testbryggor, ”Universell UAA Unicast” med nollställd multicastbit, eller ”Anpassat OUI-prefix” för 6 hex-tecken som 00:1A:2B."
+    },
+    {
+      "title": "Välj stil, skiftläge och antal",
+      "description": "Växla mellan kolon, bindestreck, Cisco-punkt eller 12 hex utan avgränsare, välj versaler eller gemener och ange 1 till 100 adresser."
+    },
+    {
+      "title": "Generera, kopiera eller exportera",
+      "description": "Klicka på ”Generera MAC-adresser” för en ny unik lista. Klicka på en rad för att kopiera direkt, eller använd Kopiera alla, TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Virtuella maskiner och hypervisor-labb",
+      "description": "Tilldela konfliktfria lokala identifierare till KVM, QEMU, VMware, VirtualBox eller Docker-bryggor utan kollision med fysiska nätverkskort."
+    },
+    {
+      "title": "Test av anpassat OUI-prefix",
+      "description": "Ange ett 24-bitars företags- eller hypervisor-OUI som 00:50:56 eller 52:54:00 för att slumpa sista 3 byten till DHCP-reservationer, NAC-regler och switch-QA."
+    },
+    {
+      "title": "Plattformsoberoende konfiguration och parser",
+      "description": "Skapa exempel i Linux-, Windows-, Cisco- och rå hex-stil för att testa regex-validatorer, SQL-tabeller och loggparsers."
+    },
+    {
+      "title": "Integritetsskydd och dokumentation",
+      "description": "Använd säkra unicast-exempel i brandväggsguider, nätverksdiagram och publik Wi-Fi-testning utan att avslöja riktig hårdvara."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vad är en lokal LAA MAC-adress (2/6/A/E)?",
+      "answer": "En lokal LAA MAC-adress sätter U/L-biten (0x02) till 1 och multicastbiten I/G (0x01) till 0 i första byten. Då blir andra hex-siffran alltid 2, 6, A eller E inom 2⁴⁶ säkra unicastadresser för VM och test."
+    },
+    {
+      "question": "Hur skapar jag en slumpmässig MAC-adress med anpassat OUI-prefix?",
+      "answer": "Välj ”Anpassat OUI-prefix”, skriv 6 hex-tecken som 00:1A:2B, 02-00-00 eller 525400 och klicka på generera. Tolken validerar 24-bitarsprefixet, visar U/L och I/G och fyller sista 3 byten (2²⁴ suffix) jämnt."
+    },
+    {
+      "question": "Vad är skillnaden mellan UAA och LAA bland MAC-adressformat?",
+      "answer": "UAA sätter U/L till 0 (2:a siffra 0, 4, 8 eller C för unicast) för IEEE-tillverkare, medan LAA sätter U/L till 1 (2, 6, A eller E) för lokal mjukvarutilldelning. Båda följer 48-bitars IEEE 802."
+    },
+    {
+      "question": "Vilka MAC-adressformat används i Windows, Linux, macOS och Cisco IOS?",
+      "answer": "Linux, macOS och BSD använder kolon (AA:BB:CC:DD:EE:FF), Windows ipconfig och PowerShell bindestreck (AA-BB-CC-DD-EE-FF), Cisco IOS fyrsiffriga grupper med punkt (AABB.CCDD.EEFF) och databaser 12 hex utan avgränsare (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Förhindrar vår MAC-adressgenerator dubbletter och multicastadresser?",
+      "answer": "Ja, denna MAC-adressgenerator deduplicerar varje omgång på 1 till 100 adresser med en mängd, filtrerar bort 00:00:00:00:00:00 och FF:FF:FF:FF:FF:FF samt nollställer multicastbiten I/G i LAA och UAA."
+    },
+    {
+      "question": "Skickas genererade adresser eller egna OUI-prefix till en server?",
+      "answer": "Nej, all slumpsampling, OUI-validering och export till TXT eller CSV i vår MAC-adressgenerator körs till 100% lokalt i webbläsaren via window.crypto.getRandomValues() utan nätverksanrop."
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802-bitregler för första oktetten & formatreferens",
+    "intro": "Varje 48-bitars MAC-48 / EUI-48-adress bär två styrbitar i första byten (B0). Att förstå dessa förhindrar broadcast-loopar och OUI-kollisioner i virtualiserade nätverk.",
+    "bitsTableTitle": "IEEE 802-bitkombinationer i första byten (U/L & I/G)",
+    "bitsTableIntro": "Bit 1 (0x02, U/L) skiljer universell IEEE-hårdvara från lokal mjukvara; bit 0 (0x01, I/G) skiljer unicast från multicast.",
+    "colBitUl": "U/L-bit",
+    "colBitIg": "I/G-bit",
+    "colSecondHex": "2:a hex-siffra",
+    "colAddressType": "Adressomfång",
+    "colExample": "Exempelprefix",
+    "colBitUsage": "Rekommenderad användning",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Universell Unicast (UAA)",
+        "usage": "IEEE-tilldelade nätverkskort och hårdvaru-OUI-test"
+      },
+      "uaaMulticast": {
+        "type": "Universell Multicast (UAA)",
+        "usage": "Standardiserade gruppprotokoll som IPv4-multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Lokal Unicast (LAA)",
+        "usage": "Rekommenderas för VM, Docker-bryggor, labb och integritet"
+      },
+      "laaMulticast": {
+        "type": "Lokal Multicast (LAA)",
+        "usage": "Privata multicastgrupper i isolerade testmiljöer"
+      }
+    },
+    "formatsTableTitle": "Jämförelse av MAC-format mellan operativsystem",
+    "formatsTableIntro": "Alla fyra noteringar lagrar samma 48-bitars binära identifierare; bara avgränsaren skiljer mellan system och CLI.",
+    "colFormatStyle": "Notation",
+    "colFormatExample": "Exempel",
+    "colFormatSystems": "Vanliga system & verktyg",
+    "formatRows": {
+      "colon": {
+        "style": "Kolon",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Bindestreck",
+        "systems": "Windows (ipconfig, PowerShell), IEEE 802-dokumentation"
+      },
+      "cisco": {
+        "style": "Cisco-punkt",
+        "systems": "Cisco IOS, Catalyst, NX-OS-switchar, router-MAC-tabeller"
+      },
+      "plain": {
+        "style": "Utan avgränsare (12 hex)",
+        "systems": "SQL-databaser, JSON-API:er, CSV-nycklar och firmwareverktyg"
+      }
+    },
+    "compareTitle": "LAA-testadresser jämfört med tillverkar-OUI-prefix",
+    "compareLaaTitle": "När du bör välja LAA Unicast (2 / 6 / A / E)",
+    "compareLaaBody": "Välj LAA unicast för VM, containrar, CI-flöden eller integritetsskydd. Med U/L = 1 garanteras noll överlappning med IEEE-hårdvaru-OUI.",
+    "compareOuiTitle": "När du bör välja tillverkar-OUI eller UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "Använd anpassat OUI eller UAA unicast för tillverkarbaserade NAC-brandväggar, hypervisorfilter (00:50:56 VMware, 52:54:00 QEMU) eller OUI-styrda DHCP-regler.",
+    "privacyTitle": "Kryptografisk generering & nolluppladdning",
+    "privacyBody": "Varje oktett dras via window.crypto.getRandomValues() med förkastningssampling utan modulobias över alla 256 bytevärden eller 64 unicast-startbytes. All logik körs lokalt i webbläsarens minne utan uppladdning.",
+    "relatedPrompt": "Bygger du en komplett nätverks- eller testmiljö?",
+    "linkIpGenerator": "Slumpmässig IP-adressgenerator →",
+    "linkUuidGenerator": "Slumpmässig UUID-generator →"
+  },
+  "ui": {
+    "presetLabel": "Första bytens IEEE 802-bitförval",
+    "presets": {
+      "laa": {
+        "title": "Lokal LAA Unicast",
+        "badge": "2 / 6 / A / E",
+        "hint": "Rekommenderas för VM, Docker och tester (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "Universell UAA Unicast",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Nollställer multicast I/G och lokal U/L (standard unicast)"
+      },
+      "custom": {
+        "title": "Anpassat OUI-prefix",
+        "badge": "24-bitars OUI",
+        "hint": "Ange 6 hex-tecken (t.ex. 00:1A:2B) och slumpa sista 3 byten"
+      }
+    },
+    "customOuiLabel": "Anpassat 6-hex OUI-prefix",
+    "customOuiHint": "Stöder format som 00:1A:2B, 02-00-00 eller 525400.",
+    "customOuiParsedLabel": "Tolkat OUI",
+    "customOuiError": "Ange exakt 6 hexadecimala tecken (0–9, A–F) för OUI-prefixet.",
+    "multicastWarning": "Obs: Bit 0 (I/G) är 1, så adresser med detta OUI är multicast-/grupp-MAC.",
+    "sampleOuis": {
+      "laa": "LAA-labb",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Visningsformat",
+    "formats": {
+      "colon": "Kolon",
+      "hyphen": "Bindestreck",
+      "cisco": "Cisco-punkt",
+      "plain": "Utan avgränsare"
+    },
+    "caseLabel": "Skiftläge",
+    "caseUpper": "Versaler (A–F)",
+    "caseLower": "Gemener (a–f)",
+    "countLabel": "Antal (1–{max})",
+    "generateButton": "Generera MAC-adresser",
+    "resultsTitle": "Genererade MAC-adresser",
+    "empty": "Justera inställningarna och klicka på ”Generera MAC-adresser”.",
+    "copyOne": "Kopiera",
+    "copyAll": "Kopiera alla",
+    "copied": "Kopierat!",
+    "copyItemLabel": "Kopiera MAC-adress {mac}",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "csvIndex": "#",
+    "csvMac": "MAC-adress",
+    "csvOui": "OUI-prefix",
+    "csvScope": "IEEE 802-bitar",
+    "scopeLaa": "LAA (Lokal)",
+    "scopeUaa": "UAA (Universell)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "Ogiltigt OUI",
+    "statCountLabel": "Unik utdata",
+    "statCountValue": "{count} MAC",
+    "statRuleLabel": "Aktiv bitregel",
+    "statEntropyLabel": "Adressrymd",
+    "entropy46": "46 bitar (2⁴⁶)",
+    "entropy24": "24 bitar (2²⁴)",
+    "localPrivacyNote": "Genereras lokalt i webbläsaren via Web Crypto getRandomValues() utan uppladdning."
+  }
+}

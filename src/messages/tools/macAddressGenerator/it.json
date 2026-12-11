@@ -1,0 +1,241 @@
+{
+  "name": "Generatore MAC Casuale",
+  "summary": "Genera 1–100 indirizzi MAC IEEE 802 unici in locale con Web Crypto. Supporta LAA (2/6/A/E), UAA unicast, prefisso OUI personalizzato, 4 formati ed export CSV.",
+  "seoKeywords": {
+    "primary": "Generatore MAC",
+    "secondary": [
+      "indirizzo MAC casuale",
+      "indirizzo MAC locale LAA",
+      "prefisso OUI personalizzato",
+      "formati indirizzo MAC"
+    ]
+  },
+  "meta": {
+    "title": "Generatore MAC – Indirizzo MAC Casuale LAA e OUI",
+    "description": "Generatore MAC gratuito per creare 1–100 indirizzi MAC casuali unici via Web Crypto (2/6/A/E), UAA o produttori in 4 stili con esportazione TXT e CSV."
+  },
+  "title": "Generatore MAC Casuale",
+  "subtitle": "Genera da 1 a 100 identificatori IEEE 802 a 48 bit senza duplicati localmente nel browser. Scegli LAA unicast (2/6/A/E), UAA unicast o un prefisso OUI esadecimale a 6 caratteri in quattro stili.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Generatore MAC",
+    "howTo": "Come Creare un Indirizzo MAC Casuale",
+    "useCases": "Usi Comuni di un Indirizzo MAC Casuale",
+    "faq": "Domande Frequenti sul Generatore MAC"
+  },
+  "directAnswer": "Un Generatore MAC crea identificatori hardware IEEE 802 a 48 bit (6 ottetti) con due punti, trattino, punto Cisco o esadecimale continuo. Usando Web Crypto API con campionamento a scarto, genera da 1 a 100 valori unici LAA (2/6/A/E), UAA (0/4/8/C) o OUI localmente nel browser senza invii al server.",
+  "features": [
+    "Preimpostazioni bit IEEE 802 del primo byte: LAA Locale Unicast (2/6/A/E), UAA Universale Unicast (0/4/8/C) e Prefisso OUI personalizzato",
+    "Parser automatico OUI a 6 hex per due punti, trattino, punto o continuo con controllo immediato dei bit U/L e I/G",
+    "Quattro notazioni standard (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) con maiuscole o minuscole",
+    "Genera da 1 a 100 risultati deduplicati tramite Web Crypto getRandomValues() locale filtrando zeri e broadcast",
+    "Copia singola in un clic, copia multipla, download TXT ed esportazione CSV strutturata con OUI e ambito dei bit"
+  ],
+  "quickFacts": [
+    {
+      "label": "Lunghezza indirizzo",
+      "value": "48 bit (6 ottetti / 12 cifre hex)"
+    },
+    {
+      "label": "Lotto e unicità",
+      "value": "1–100 MAC unici per esecuzione"
+    },
+    {
+      "label": "Spazio LAA Unicast",
+      "value": "2⁴⁶ (2ª cifra hex: 2, 6, A, E)"
+    },
+    {
+      "label": "Algoritmo e privacy",
+      "value": "Web Crypto API · 100% nel browser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegli regola IEEE 802 o OUI",
+      "description": "Seleziona “LAA Locale Unicast” per VM e bridge di laboratorio, “UAA Universale Unicast” con bit multicast azzerato, oppure “Prefisso OUI personalizzato” per inserire 6 caratteri hex come 00:1A:2B."
+    },
+    {
+      "title": "Imposta stile, maiuscole e quantità",
+      "description": "Alterna tra due punti, trattino, punto Cisco o 12 hex continui, scegli maiuscole o minuscole e imposta da 1 a 100 indirizzi."
+    },
+    {
+      "title": "Genera, copia o esporta",
+      "description": "Fai clic su “Genera indirizzi MAC” per ottenere un nuovo lotto senza ripetizioni. Clicca una riga per copiarla o usa Copia tutto, TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Macchine virtuali e laboratori",
+      "description": "Assegna identificatori LAA privi di conflitti a KVM, QEMU, VMware, VirtualBox o bridge Docker senza collisioni con schede fisiche."
+    },
+    {
+      "title": "Test con prefisso OUI personalizzato",
+      "description": "Inserisci un OUI aziendale o hypervisor a 24 bit come 00:50:56 o 52:54:00 per generare gli ultimi 3 byte per riserve DHCP, regole NAC e QA switch."
+    },
+    {
+      "title": "Configurazione multipiattaforma e parser",
+      "description": "Produci campioni nei formati Linux, Windows, Cisco ed esadecimale continuo per testare espressioni regolari, tabelle SQL e parser di log."
+    },
+    {
+      "title": "Privacy e documentazione tecnica",
+      "description": "Crea segnaposto unicast sicuri per guide firewall, diagrammi di rete e test Wi-Fi pubblici senza esporre hardware reale."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Cos’è un indirizzo MAC locale LAA (2/6/A/E)?",
+      "answer": "Un indirizzo MAC locale LAA imposta nel primo byte il bit U/L (0x02) a 1 e il bit multicast I/G (0x01) a 0. Così la seconda cifra hex è sempre 2, 6, A o E tra 2⁴⁶ valori unicast sicuri per VM."
+    },
+    {
+      "question": "Come creare un indirizzo MAC casuale con prefisso OUI personalizzato?",
+      "answer": "Scegli “Prefisso OUI personalizzato”, digita 6 caratteri hex come 00:1A:2B, 02-00-00 o 525400 e avvia la generazione. Il parser valida i 24 bit, mostra U/L e I/G e genera uniformemente gli ultimi 3 byte (2²⁴ suffissi)."
+    },
+    {
+      "question": "Qual è la differenza tra UAA e LAA nei formati indirizzo MAC?",
+      "answer": "UAA imposta U/L a 0 (2ª cifra 0, 4, 8 o C in unicast) per riflettere OUI IEEE dei produttori, mentre LAA imposta U/L a 1 (2, 6, A o E) per assegnazioni software locali. Entrambi usano frame IEEE 802 a 48 bit."
+    },
+    {
+      "question": "Quali formati indirizzo MAC usano Windows, Linux, macOS e Cisco IOS?",
+      "answer": "Linux, macOS e BSD usano i due punti (AA:BB:CC:DD:EE:FF), Windows ipconfig e PowerShell i trattini (AA-BB-CC-DD-EE-FF), Cisco IOS gruppi di quattro cifre col punto (AABB.CCDD.EEFF) e i database 12 hex continui (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Il Generatore MAC evita duplicati e indirizzi multicast?",
+      "answer": "Sì, il Generatore MAC deduplica ogni lotto da 1 a 100 indirizzi con un set di controllo, esclude 00:00:00:00:00:00 e FF:FF:FF:FF:FF:FF e azzera il bit multicast I/G nei profili LAA e UAA."
+    },
+    {
+      "question": "Gli indirizzi generati o i prefissi OUI vengono caricati su un server?",
+      "answer": "No, tutta la generazione crittografica, la validazione OUI e gli export TXT o CSV vengono eseguiti al 100% localmente nel browser con window.crypto.getRandomValues() senza inviare nulla in rete."
+    }
+  ],
+  "guide": {
+    "title": "Regole dei Bit del Primo Ottetto IEEE 802 e Guida ai Formati",
+    "intro": "Ogni indirizzo MAC-48 / EUI-48 a 48 bit racchiude due bit di controllo nel primo byte (B0). Conoscerli previene loop broadcast e conflitti OUI nelle reti virtualizzate.",
+    "bitsTableTitle": "Combinazioni di Bit del Primo Byte IEEE 802 (U/L e I/G)",
+    "bitsTableIntro": "Il bit 1 (0x02, U/L) distingue hardware IEEE universale e locale; il bit 0 (0x01, I/G) distingue unicast e multicast.",
+    "colBitUl": "Bit U/L",
+    "colBitIg": "Bit I/G",
+    "colSecondHex": "2ª Cifra Hex",
+    "colAddressType": "Ambito Indirizzo",
+    "colExample": "Prefisso Esempio",
+    "colBitUsage": "Uso Consigliato",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Unicast Universale (UAA)",
+        "usage": "Schede di rete IEEE e test OUI hardware"
+      },
+      "uaaMulticast": {
+        "type": "Multicast Universale (UAA)",
+        "usage": "Protocolli di gruppo standard come IPv4 multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Unicast Locale (LAA)",
+        "usage": "Consigliato per VM, bridge Docker, laboratori e privacy"
+      },
+      "laaMulticast": {
+        "type": "Multicast Locale (LAA)",
+        "usage": "Gruppi multicast privati in testbed isolati"
+      }
+    },
+    "formatsTableTitle": "Confronto Formati MAC tra Sistemi Operativi",
+    "formatsTableIntro": "Tutte e quattro le notazioni rappresentano lo stesso identificatore binario a 48 bit; cambia solo il separatore.",
+    "colFormatStyle": "Notazione",
+    "colFormatExample": "Esempio",
+    "colFormatSystems": "Sistemi e Strumenti Comuni",
+    "formatRows": {
+      "colon": {
+        "style": "Due punti",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Trattino",
+        "systems": "Windows (ipconfig, PowerShell), documentazione IEEE 802"
+      },
+      "cisco": {
+        "style": "Punto Cisco",
+        "systems": "Cisco IOS, switch Catalyst e NX-OS, tabelle MAC router"
+      },
+      "plain": {
+        "style": "Senza separatore (12 hex)",
+        "systems": "Database SQL, API JSON, chiavi CSV e strumenti firmware"
+      }
+    },
+    "compareTitle": "Indirizzi di Test LAA vs Prefissi OUI Produttori",
+    "compareLaaTitle": "Quando Scegliere LAA Unicast (2 / 6 / A / E)",
+    "compareLaaBody": "Scegli LAA unicast per VM, container, pipeline CI o privacy Wi-Fi. Impostare U/L = 1 azzera ogni sovrapposizione con OUI hardware IEEE.",
+    "compareOuiTitle": "Quando Scegliere OUI Produttore o UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "Usa OUI personalizzato o UAA unicast per testare firewall NAC per produttore, filtri hypervisor (00:50:56 VMware, 52:54:00 QEMU) o regole DHCP basate su OUI.",
+    "privacyTitle": "Generazione Crittografica e Zero Invii",
+    "privacyBody": "Ogni ottetto è estratto con window.crypto.getRandomValues() e campionamento a scarto per eliminare distorsioni modulo su tutti i 256 byte o 64 primi byte unicast. Tutto gira localmente nel browser senza caricamenti.",
+    "relatedPrompt": "Stai preparando un set completo di rete o dati di test?",
+    "linkIpGenerator": "Generatore di Indirizzi IP Casuali →",
+    "linkUuidGenerator": "Generatore di UUID Casuali →"
+  },
+  "ui": {
+    "presetLabel": "Regola bit IEEE 802 (1º byte)",
+    "presets": {
+      "laa": {
+        "title": "LAA Locale Unicast",
+        "badge": "2 / 6 / A / E",
+        "hint": "Consigliato per VM, Docker e test (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "UAA Universale Unicast",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Azzera bit multicast I/G e locale U/L (unicast standard)"
+      },
+      "custom": {
+        "title": "Prefisso OUI personalizzato",
+        "badge": "OUI 24 bit",
+        "hint": "Inserisci 6 caratteri hex (es. 00:1A:2B) e randomizza gli ultimi 3 byte"
+      }
+    },
+    "customOuiLabel": "Prefisso OUI personalizzato (6 hex)",
+    "customOuiHint": "Supporta formati come 00:1A:2B, 02-00-00 o 525400.",
+    "customOuiParsedLabel": "OUI rilevato",
+    "customOuiError": "Inserisci esattamente 6 caratteri esadecimali (0–9, A–F) per il prefisso OUI.",
+    "multicastWarning": "Nota: il bit 0 (I/G) è 1, quindi gli indirizzi con questo OUI sono MAC multicast/gruppo.",
+    "sampleOuis": {
+      "laa": "Lab LAA",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Formato di visualizzazione",
+    "formats": {
+      "colon": "Due punti",
+      "hyphen": "Trattino",
+      "cisco": "Punto Cisco",
+      "plain": "Senza separatore"
+    },
+    "caseLabel": "Maiuscole/Minuscole",
+    "caseUpper": "Maiuscole (A–F)",
+    "caseLower": "Minuscole (a–f)",
+    "countLabel": "Quantità (1–{max})",
+    "generateButton": "Genera indirizzi MAC",
+    "resultsTitle": "Indirizzi MAC generati",
+    "empty": "Regola le opzioni e fai clic su “Genera indirizzi MAC” per creare indirizzi unici.",
+    "copyOne": "Copia",
+    "copyAll": "Copia tutto",
+    "copied": "Copiato!",
+    "copyItemLabel": "Copia indirizzo MAC {mac}",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "csvIndex": "#",
+    "csvMac": "Indirizzo MAC",
+    "csvOui": "Prefisso OUI",
+    "csvScope": "Bit IEEE 802",
+    "scopeLaa": "LAA (Locale)",
+    "scopeUaa": "UAA (Universale)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "OUI non valido",
+    "statCountLabel": "Output unico",
+    "statCountValue": "{count} MAC",
+    "statRuleLabel": "Regola bit attiva",
+    "statEntropyLabel": "Spazio indirizzi",
+    "entropy46": "46 bit (2⁴⁶)",
+    "entropy24": "24 bit (2²⁴)",
+    "localPrivacyNote": "Generato localmente nel browser tramite Web Crypto getRandomValues(), senza invii al server."
+  }
+}

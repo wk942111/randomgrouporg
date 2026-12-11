@@ -1,0 +1,241 @@
+{
+  "name": "ตัวสร้าง MAC Address แบบสุ่ม",
+  "summary": "สร้าง MAC Address มาตรฐาน IEEE 802 ไม่ซ้ำกัน 1–100 ค่าในเครื่องด้วย Web Crypto รองรับ LAA (2/6/A/E), UAA, คำนำหน้า OUI แบบกำหนดเอง 4 รูปแบบและส่งออก CSV",
+  "seoKeywords": {
+    "primary": "ตัวสร้าง MAC",
+    "secondary": [
+      "สุ่ม MAC Address",
+      "MAC Address แบบ LAA",
+      "คำนำหน้า OUI แบบกำหนดเอง",
+      "รูปแบบ MAC Address"
+    ]
+  },
+  "meta": {
+    "title": "ตัวสร้าง MAC – สุ่ม MAC Address แบบ LAA และ OUI",
+    "description": "ตัวสร้าง MAC ฟรีสำหรับสุ่ม MAC Address ไม่ซ้ำกัน 1–100 ค่าในเบราว์เซอร์ด้วย Web Crypto รองรับ (2/6/A/E) และ UAA พร้อมส่งออกไฟล์ TXT และ CSV โดยไม่อัปโหลด"
+  },
+  "title": "ตัวสร้าง MAC แบบสุ่ม (MAC Address)",
+  "subtitle": "สร้างรหัสฮาร์ดแวร์ IEEE 802 ขนาด 48 บิตแบบไม่ซ้ำ 1 ถึง 100 ค่าในเบราว์เซอร์ รองรับ LAA Unicast (2/6/A/E), UAA Unicast และคำนำหน้า OUI เลขฐานสิบหก 6 หลักได้ 4 สไตล์",
+  "sectionTitles": {
+    "quickFacts": "ข้อมูลจำเพาะของ ตัวสร้าง MAC",
+    "howTo": "วิธีสุ่ม MAC Address อย่างรวดเร็ว",
+    "useCases": "การใช้งานยอดนิยมของการสุ่ม MAC Address",
+    "faq": "คำถามที่พบบ่อยเกี่ยวกับ ตัวสร้าง MAC"
+  },
+  "directAnswer": "ตัวสร้าง MAC ใช้สร้างรหัสระบุอุปกรณ์ IEEE 802 ขนาด 48 บิต (6 ไบต์) ในรูปแบบโคลอน ยัติภังค์ จุดแบบ Cisco หรือเลขฐานสิบหกติดกัน ด้วยอัลกอริทึมสุ่มเข้ารหัส Web Crypto API และวิธีคัดออก ทำให้ได้ค่าไม่ซ้ำกัน 1–100 ค่าแบบ LAA (2/6/A/E), UAA (0/4/8/C) หรือ OUI ในเครื่องเบราว์เซอร์โดยไม่อัปโหลดไปยังเซิร์ฟเวอร์",
+  "features": [
+    "พรีเซ็ตบิตไบต์แรกตามมาตรฐาน IEEE 802: LAA Unicast เฉพาะที่ (2/6/A/E), UAA Unicast สากล (0/4/8/C) และคำนำหน้า OUI แบบกำหนดเอง",
+    "ตัวแยกวิเคราะห์ OUI 6 หลักฐานสิบหกอัตโนมัติ รองรับโคลอน ยัติภังค์ จุด หรือติดกัน พร้อมแสดงสถานะบิต U/L และ I/G ทันที",
+    "รองรับ 4 รูปแบบมาตรฐาน (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) สลับตัวพิมพ์ใหญ่-เล็กได้ทันที",
+    "สร้างค่าไม่ซ้ำกัน 1–100 ค่าผ่าน Web Crypto getRandomValues() ในเครื่องเบราว์เซอร์ พร้อมกรองค่าศูนย์ทั้งหมดและ Broadcast ออกอัตโนมัติ",
+    "คลิกคัดลอกทีละรายการ คัดลอกทั้งหมด ดาวน์โหลด TXT และส่งออก CSV แบบมีคอลัมน์ OUI และขอบเขตบิต"
+  ],
+  "quickFacts": [
+    {
+      "label": "ความยาวรหัส",
+      "value": "48 บิต (6 ไบต์ / 12 หลักฐานสิบหก)"
+    },
+    {
+      "label": "จำนวนและความไม่ซ้ำ",
+      "value": "1–100 ค่าที่ไม่ซ้ำต่อครั้ง"
+    },
+    {
+      "label": "พื้นที่ LAA Unicast",
+      "value": "2⁴⁶ ค่า (หลักที่ 2: 2, 6, A, E)"
+    },
+    {
+      "label": "อัลกอริทึมและความเป็นส่วนตัว",
+      "value": "Web Crypto API · ทำงาน 100% ในเบราว์เซอร์"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "เลือกพรีเซ็ตบิต IEEE 802 หรือ OUI",
+      "description": "เลือก “LAA Unicast เฉพาะที่” สำหรับเครื่องเสมือนและแล็บ เลือก “UAA Unicast สากล” เมื่อต้องการบิตมาตรฐาน หรือเลือก “คำนำหน้า OUI แบบกำหนดเอง” เพื่อกรอก 6 หลัก เช่น 00:1A:2B"
+    },
+    {
+      "title": "กำหนดสไตล์ ตัวพิมพ์ และจำนวน",
+      "description": "สลับระหว่างโคลอน ยัติภังค์ จุด Cisco หรือ 12 หลักไม่คั่น เลือกตัวพิมพ์ใหญ่หรือเล็ก แล้วตั้งจำนวนตั้งแต่ 1 ถึง 100 ค่า"
+    },
+    {
+      "title": "สร้าง คัดลอก หรือส่งออกไฟล์",
+      "description": "กด “สร้าง MAC Address” เพื่อรับชุดใหม่ที่ไม่ซ้ำ คลิกที่บรรทัดเพื่อคัดลอกทีละค่า หรือใช้ปุ่มคัดลอกทั้งหมด ส่งออก TXT และ CSV"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "เครื่องเสมือนและแล็บ Hypervisor",
+      "description": "กำหนดรหัสเฉพาะที่ปลอดการชนกันให้ KVM, QEMU, VMware, VirtualBox หรือบริดจ์ Docker โดยไม่ซ้ำกับการ์ดเครือข่ายจริง"
+    },
+    {
+      "title": "ทดสอบคำนำหน้า OUI แบบกำหนดเอง",
+      "description": "ใส่ OUI ขนาด 24 บิต เช่น 00:50:56 หรือ 52:54:00 เพื่อสุ่ม 3 ไบต์ท้ายสำหรับทดสอบการจอง DHCP กฎ NAC และสวิตช์เครือข่าย"
+    },
+    {
+      "title": "การตั้งค่าข้ามระบบและทดสอบ Parser",
+      "description": "สร้างตัวอย่างตามรูปแบบ Linux, Windows, Cisco และฐานสิบหกติดกันเพื่อตรวจสอบ Regex ตาราง SQL และตัวอ่านล็อก"
+    },
+    {
+      "title": "ปกป้องความเป็นส่วนตัวและทำเอกสาร",
+      "description": "ใช้รหัส Unicast จำลองที่ปลอดภัยในคู่มือไฟร์วอลล์ แผนผังเครือข่าย และการสุ่มอินเทอร์เฟซ Wi-Fi สาธารณะโดยไม่เปิดเผยฮาร์ดแวร์จริง"
+    }
+  ],
+  "faq": [
+    {
+      "question": "MAC Address แบบ LAA (2/6/A/E) คืออะไร?",
+      "answer": "MAC Address แบบ LAA (Locally Administered Address) ตั้งค่าบิต U/L (0x02) เป็น 1 และบิต Multicast I/G (0x01) เป็น 0 ในไบต์แรก ทำให้หลักฐานสิบหกที่สองเป็น 2, 6, A หรือ E เสมอในพื้นที่ 2⁴⁶ ค่าที่ปลอดภัยสำหรับเครื่องเสมือน"
+    },
+    {
+      "question": "จะสุ่ม MAC Address ด้วยคำนำหน้า OUI แบบกำหนดเองได้อย่างไร?",
+      "answer": "เลือก “คำนำหน้า OUI แบบกำหนดเอง” พิมพ์อักขระฐานสิบหก 6 ตัว เช่น 00:1A:2B, 02-00-00 หรือ 525400 แล้วกดสร้าง ระบบจะตรวจบิต U/L และ I/G พร้อมสุ่ม 3 ไบต์สุดท้าย (2²⁴ ค่า) อย่างสม่ำเสมอ"
+    },
+    {
+      "question": "UAA และ LAA ต่างกันอย่างไรในรูปแบบ MAC Address?",
+      "answer": "UAA ตั้งค่าบิต U/L เป็น 0 (หลักที่สองคือ 0, 4, 8 หรือ C สำหรับ Unicast) ตามรหัสผู้ผลิต IEEE ส่วน LAA ตั้งค่าเป็น 1 (2, 6, A หรือ E) เพื่อใช้งานเฉพาะที่ในซอฟต์แวร์ ทั้งคู่ใช้กรอบ IEEE 802 ขนาด 48 บิต"
+    },
+    {
+      "question": "Windows, Linux, macOS และ Cisco IOS ใช้รูปแบบ MAC Address แบบใด?",
+      "answer": "Linux, macOS และ BSD ใช้โคลอน (AA:BB:CC:DD:EE:FF) ส่วน Windows ipconfig และ PowerShell ใช้ยัติภังค์ (AA-BB-CC-DD-EE-FF) ขณะที่ Cisco IOS แบ่งกลุ่ม 4 หลักด้วยจุด (AABB.CCDD.EEFF) และฐานข้อมูลมักใช้ 12 หลักติดกัน (AABBCCDDEEFF)"
+    },
+    {
+      "question": "ตัวสร้าง MAC ป้องกันค่าซ้ำและค่า Multicast หรือไม่?",
+      "answer": "ใช่ ทุกชุด 1–100 ค่าจะผ่านการตรวจสอบไม่ให้ซ้ำกัน กรอง 00:00:00:00:00:00 และ FF:FF:FF:FF:FF:FF ออก และเคลียร์บิต Multicast I/G ในโหมด LAA และ UAA เสมอ"
+    },
+    {
+      "question": "ค่าที่สร้างหรือ OUI ที่กรอกถูกอัปโหลดไปยังเซิร์ฟเวอร์หรือไม่?",
+      "answer": "ไม่ การสุ่มไบต์ การตรวจสอบ OUI และการส่งออก TXT หรือ CSV ทั้งหมดทำงานในเครื่องเบราว์เซอร์ 100% ผ่าน window.crypto.getRandomValues() โดยไม่ส่งข้อมูลไปยังเซิร์ฟเวอร์ใดๆ"
+    }
+  ],
+  "guide": {
+    "title": "กฎบิตไบต์แรกตาม IEEE 802 และตารางเปรียบเทียบรูปแบบ",
+    "intro": "รหัส MAC-48 / EUI-48 ขนาด 48 บิตทุกตัวฝังบิตควบคุม 2 บิตไว้ที่ปลายล่างสุดของไบต์แรก (B0) การเข้าใจบิตเหล่านี้ช่วยป้องกันลูป Broadcast และการชนกันของ OUI ในเครือข่ายเสมือน",
+    "bitsTableTitle": "ตารางชุดบิตไบต์แรก IEEE 802 (บิต U/L และ I/G)",
+    "bitsTableIntro": "บิตที่ 1 (0x02, U/L) แยกฮาร์ดแวร์สากลของ IEEE ออกจากรหัสซอฟต์แวร์เฉพาะที่ ส่วนบิตที่ 0 (0x01, I/G) แยกโฮสต์ Unicast ออกจากกลุ่ม Multicast",
+    "colBitUl": "บิต U/L",
+    "colBitIg": "บิต I/G",
+    "colSecondHex": "หลัก Hex ที่ 2",
+    "colAddressType": "ขอบเขตรหัส",
+    "colExample": "ตัวอย่างคำนำหน้า",
+    "colBitUsage": "การใช้งานที่แนะนำ",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Unicast สากล (UAA)",
+        "usage": "การ์ดเครือข่ายผู้ผลิต IEEE และการทดสอบ OUI ฮาร์ดแวร์"
+      },
+      "uaaMulticast": {
+        "type": "Multicast สากล (UAA)",
+        "usage": "โปรโตคอลกลุ่มมาตรฐาน เช่น IPv4 Multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Unicast เฉพาะที่ (LAA)",
+        "usage": "แนะนำสำหรับ VM, บริดจ์ Docker, แล็บ และความเป็นส่วนตัว"
+      },
+      "laaMulticast": {
+        "type": "Multicast เฉพาะที่ (LAA)",
+        "usage": "กลุ่ม Multicast ส่วนตัวภายในสภาพแวดล้อมทดสอบแยกส่วน"
+      }
+    },
+    "formatsTableTitle": "เปรียบเทียบรูปแบบ MAC ในแต่ละระบบปฏิบัติการ",
+    "formatsTableIntro": "ทั้งสี่รูปแบบเก็บค่ารหัสไบนารี 48 บิตเดียวกัน ต่างกันเพียงเครื่องหมายคั่นตามระบบหรือคำสั่ง CLI",
+    "colFormatStyle": "รูปแบบ",
+    "colFormatExample": "ตัวอย่าง",
+    "colFormatSystems": "ระบบและเครื่องมือที่ใช้บ่อย",
+    "formatRows": {
+      "colon": {
+        "style": "คั่นด้วยโคลอน",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "คั่นด้วยยัติภังค์",
+        "systems": "Windows (ipconfig, PowerShell), เอกสารมาตรฐาน IEEE 802"
+      },
+      "cisco": {
+        "style": "จุดแบบ Cisco",
+        "systems": "สวิตช์ Cisco IOS, Catalyst, NX-OS และตาราง MAC เราเตอร์"
+      },
+      "plain": {
+        "style": "ไม่คั่น (12 หลัก)",
+        "systems": "ฐานข้อมูล SQL, JSON API, คีย์ CSV และเครื่องมือเฟิร์มแวร์"
+      }
+    },
+    "compareTitle": "เปรียบเทียบรหัสทดสอบ LAA กับคำนำหน้า OUI ผู้ผลิต",
+    "compareLaaTitle": "เมื่อใดควรเลือก LAA Unicast (2 / 6 / A / E)",
+    "compareLaaBody": "เลือก LAA Unicast สำหรับ VM, คอนเทนเนอร์, ไปป์ไลน์ CI หรือการพรางความเป็นส่วนตัว การตั้งค่า U/L = 1 รับประกันว่าจะไม่ซ้ำกับ OUI ฮาร์ดแวร์ของ IEEE",
+    "compareOuiTitle": "เมื่อใดควรเลือก OUI ผู้ผลิตหรือ UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "ใช้โหมด OUI แบบกำหนดเองหรือ UAA Unicast เมื่อทดสอบไฟร์วอลล์ NAC ที่ตรวจจับผู้ผลิต ตัวกรอง Hypervisor (00:50:56 VMware, 52:54:00 QEMU) หรือกฎ DHCP ตาม OUI",
+    "privacyTitle": "การสุ่มแบบเข้ารหัสและขอบเขตไม่อัปโหลดข้อมูล",
+    "privacyBody": "แต่ละไบต์ถูกสุ่มด้วย window.crypto.getRandomValues() และวิธีคัดออกเพื่อตัดความเอนเอียงจากมอดูโลในทุกค่า 256 ไบต์หรือ 64 ไบต์แรกแบบ Unicast การประมวลผลทั้งหมดอยู่ในหน่วยความจำเบราว์เซอร์ในเครื่องโดยไม่ส่งออก",
+    "relatedPrompt": "กำลังเตรียมชุดข้อมูลเครือข่ายหรือชุดทดสอบระบบใช่ไหม?",
+    "linkIpGenerator": "ตัวสร้าง IP Address แบบสุ่ม →",
+    "linkUuidGenerator": "ตัวสร้าง UUID แบบสุ่ม →"
+  },
+  "ui": {
+    "presetLabel": "พรีเซ็ตบิตไบต์แรก IEEE 802",
+    "presets": {
+      "laa": {
+        "title": "LAA Unicast เฉพาะที่",
+        "badge": "2 / 6 / A / E",
+        "hint": "แนะนำสำหรับ VM, Docker และการทดสอบ (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "UAA Unicast สากล",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "ตั้งค่าบิต Multicast I/G และ LAA เป็น 0 (Unicast มาตรฐาน)"
+      },
+      "custom": {
+        "title": "คำนำหน้า OUI แบบกำหนดเอง",
+        "badge": "OUI 24 บิต",
+        "hint": "กรอกเลขฐานสิบหก 6 หลัก (เช่น 00:1A:2B) แล้วสุ่ม 3 ไบต์ท้าย"
+      }
+    },
+    "customOuiLabel": "คำนำหน้า OUI 6 หลักฐานสิบหก",
+    "customOuiHint": "รองรับรูปแบบ 00:1A:2B, 02-00-00 หรือ 525400",
+    "customOuiParsedLabel": "OUI ที่อ่านได้",
+    "customOuiError": "กรุณากรอกอักขระฐานสิบหกให้ครบ 6 ตัว (0–9, A–F) สำหรับคำนำหน้า OUI",
+    "multicastWarning": "หมายเหตุ: บิตที่ 0 (I/G) เป็น 1 ดังนั้นรหัสที่ได้จาก OUI นี้จะเป็น MAC แบบ Multicast/กลุ่ม",
+    "sampleOuis": {
+      "laa": "แล็บ LAA",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "รูปแบบการแสดงผล",
+    "formats": {
+      "colon": "โคลอน",
+      "hyphen": "ยัติภังค์",
+      "cisco": "จุด Cisco",
+      "plain": "ไม่มีตัวคั่น"
+    },
+    "caseLabel": "ตัวพิมพ์ใหญ่/เล็ก",
+    "caseUpper": "ตัวพิมพ์ใหญ่ (A–F)",
+    "caseLower": "ตัวพิมพ์เล็ก (a–f)",
+    "countLabel": "จำนวน (1–{max})",
+    "generateButton": "สร้าง MAC Address",
+    "resultsTitle": "MAC Address ที่สร้างได้",
+    "empty": "ปรับการตั้งค่าแล้วคลิก “สร้าง MAC Address” เพื่อสร้างรายการที่ไม่ซ้ำ",
+    "copyOne": "คัดลอก",
+    "copyAll": "คัดลอกทั้งหมด",
+    "copied": "คัดลอกแล้ว!",
+    "copyItemLabel": "คัดลอก MAC Address {mac}",
+    "exportTxt": "ส่งออก TXT",
+    "exportCsv": "ส่งออก CSV",
+    "csvIndex": "#",
+    "csvMac": "MAC Address",
+    "csvOui": "คำนำหน้า OUI",
+    "csvScope": "บิต IEEE 802",
+    "scopeLaa": "LAA (เฉพาะที่)",
+    "scopeUaa": "UAA (สากล)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "OUI ไม่ถูกต้อง",
+    "statCountLabel": "ผลลัพธ์ไม่ซ้ำ",
+    "statCountValue": "{count} ค่า",
+    "statRuleLabel": "กฎบิตที่ใช้งาน",
+    "statEntropyLabel": "พื้นที่รหัส",
+    "entropy46": "46 บิต (2⁴⁶)",
+    "entropy24": "24 บิต (2²⁴)",
+    "localPrivacyNote": "สร้างในเครื่องเบราว์เซอร์ด้วย Web Crypto getRandomValues() โดยไม่อัปโหลดไปยังเซิร์ฟเวอร์"
+  }
+}

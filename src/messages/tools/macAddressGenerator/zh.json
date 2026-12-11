@@ -1,0 +1,241 @@
+{
+  "name": "随机 MAC 地址生成器",
+  "summary": "基于浏览器本地 Web Crypto 一次性生成 1–100 个不重复 IEEE 802 MAC 地址，支持 LAA (2/6/A/E)、UAA 单播、自定义 OUI 前缀、4 种格式与 CSV 导出。",
+  "seoKeywords": {
+    "primary": "MAC 地址生成器",
+    "secondary": [
+      "随机 MAC 地址",
+      "本地管理 MAC 地址",
+      "自定义 OUI 前缀",
+      "MAC 地址格式"
+    ]
+  },
+  "meta": {
+    "title": "MAC 地址生成器 – 随机 MAC 地址与自定义 OUI 前缀",
+    "description": "免费在线 MAC 地址生成器，基于浏览器本地 Web Crypto 生成 1–100 个不重复随机 MAC 地址，支持 LAA (2/6/A/E)、UAA 单播及自定义 OUI 前缀，并支持 TXT 与 CSV 导出。"
+  },
+  "title": "随机 MAC 地址生成器",
+  "subtitle": "在浏览器本地生成 1 到 100 个去重的 48 位 IEEE 802 硬件地址，支持 LAA（2/6/A/E）、UAA 单播与 6 位自定义 OUI 前缀及四种格式。",
+  "sectionTitles": {
+    "quickFacts": "MAC 地址生成器核心规格",
+    "howTo": "如何创建随机 MAC 地址",
+    "useCases": "随机 MAC 地址常见应用场景",
+    "faq": "MAC 地址生成器常见问题"
+  },
+  "directAnswer": "MAC 地址生成器按 IEEE 802 标准输出 48 位（6 字节）硬件标识符，支持冒号、连字符、Cisco 点分及无分隔写法。依托浏览器 Web Crypto API 与拒绝采样算法，无需上传服务器即可本地生成 1–100 个不重复 LAA（2/6/A/E）、UAA 或自定义 OUI 地址。",
+  "features": [
+    "IEEE 802 首字节比特位预设：LAA 本地管理单播（2/6/A/E）、UAA 通用单播（0/4/8/C）与自定义 OUI 前缀",
+    "内置 6 位十六进制 OUI 解析器，兼容冒号、连字符、点分与纯十六进制输入，并实时标示 U/L 与 I/G 控制位",
+    "支持四种跨平台写法（AA:BB:CC:DD:EE:FF、AA-BB-CC-DD-EE-FF、AABB.CCDD.EEFF、AABBCCDDEEFF）与大小写即时切换",
+    "通过浏览器本地 Web Crypto getRandomValues() 生成 1 至 100 个自动去重结果，并自动剔除全零与广播地址",
+    "支持单条一键复制、批量复制、TXT 纯文本下载以及含 OUI 前缀与比特位范围字段的结构化 CSV 导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "地址位宽",
+      "value": "48 位（6 字节 / 12 位十六进制）"
+    },
+    {
+      "label": "批量与去重",
+      "value": "单次生成 1–100 个不重复地址"
+    },
+    {
+      "label": "LAA 单播空间",
+      "value": "2⁴⁶ 个（第 2 位为 2/6/A/E）"
+    },
+    {
+      "label": "算法与隐私",
+      "value": "Web Crypto API · 100% 本地运行"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择 IEEE 802 比特位预设或 OUI",
+      "description": "虚拟机和网桥推荐“LAA 本地单播”；模拟标准硬件可选“UAA 通用单播”；指定厂商则选“自定义 OUI 前缀”并输入如 00:1A:2B 的 6 位十六进制。"
+    },
+    {
+      "title": "设定显示样式、大小写与数量",
+      "description": "在冒号、连字符、Cisco 点分或无分隔 12 位十六进制之间切换，调整大小写，并设置 1 到 100 条批量大小。"
+    },
+    {
+      "title": "生成、复制或导出",
+      "description": "点击“生成 MAC 地址”获取全新去重列表。单击任意结果即可单条复制，或用顶部工具栏全部复制、导出 TXT 与 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "虚拟机与虚拟化实验环境",
+      "description": "为 KVM、QEMU、VMware、VirtualBox 或 Docker 虚拟网桥分配无冲突本地管理标识，避免与物理网卡撞码。"
+    },
+    {
+      "title": "自定义 OUI 前缀规则测试",
+      "description": "输入 00:50:56（VMware）或 52:54:00（QEMU）等 24 位 OUI，随机填充后 3 字节用于 DHCP 保留、NAC 准入与交换机 QA。"
+    },
+    {
+      "title": "跨平台配置与日志解析验证",
+      "description": "快速产出 Linux 冒号、Windows 连字符、Cisco 点分及无分隔样例，测试正则表达式、SQL 字段与网络日志解析器。"
+    },
+    {
+      "title": "隐私伪装与技术文档示例",
+      "description": "在防火墙教程、网络拓扑图和公共 Wi-Fi 随机化测试中使用合规单播占位地址，不暴露真实硬件指纹。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "什么是本地管理 MAC 地址（2/6/A/E）？",
+      "answer": "本地管理 MAC 地址（LAA）将首字节 U/L 位（0x02）置 1、I/G 组播位（0x01）置 0，使第 2 位十六进制恒为 2、6、A 或 E，在 2⁴⁶ 单播空间内安全用于虚拟机与测试，不与 IEEE 物理网卡冲突。"
+    },
+    {
+      "question": "如何用自定义 OUI 前缀生成随机 MAC 地址？",
+      "answer": "选择“自定义 OUI 前缀”，输入 00:1A:2B、02-00-00 或 525400 等 6 位十六进制字符并点击生成。解析器会校验 24 位前缀的 U/L 与 I/G 标志位，并均匀填充后 3 字节（2²⁴ 种后缀）。"
+    },
+    {
+      "question": "UAA 与 LAA 两种 MAC 地址格式有什么区别？",
+      "answer": "UAA 将首字节 U/L 位置 0（单播第 2 位为 0、4、8、C）以匹配 IEEE 厂商 OUI；LAA 将 U/L 位置 1（2、6、A、E）供本地软件分配。两者均遵循 48 位 IEEE 802 标准。"
+    },
+    {
+      "question": "Windows、Linux、macOS 和 Cisco IOS 采用哪种 MAC 地址格式？",
+      "answer": "Linux、macOS 与 BSD 使用冒号（AA:BB:CC:DD:EE:FF）；Windows ipconfig 和 PowerShell 用连字符（AA-BB-CC-DD-EE-FF）；Cisco IOS 用点分四位（AABB.CCDD.EEFF）；数据库常用无分隔 12 位十六进制（AABBCCDDEEFF）。"
+    },
+    {
+      "question": "MAC 地址生成器会去重并排除组播地址吗？",
+      "answer": "是的，每次生成 1–100 条都会通过集合查重去重，过滤 00:00:00:00:00:00 与 FF:FF:FF:FF:FF:FF，并在 LAA 与 UAA 预设下清零 I/G 组播位。"
+    },
+    {
+      "question": "生成的地址或自定义 OUI 会上传服务器吗？",
+      "answer": "不会，所有随机字节抽取、OUI 校验及 TXT/CSV 导出均在浏览器本地借助 window.crypto.getRandomValues() 完成，全程零网络请求、零上传。"
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 首字节比特位规则与格式参考",
+    "intro": "48 位 MAC-48 / EUI-48 在首字节（B0）最低两位编码控制标志，了解 U/L 与 I/G 位可防止广播环路与厂商 OUI 冲突。",
+    "bitsTableTitle": "IEEE 802 首字节比特位组合（U/L 与 I/G 位）",
+    "bitsTableIntro": "第 1 位（0x02，U/L）区分全球硬件与本地软件地址，第 0 位（0x01，I/G）区分单播与组播。",
+    "colBitUl": "U/L 位",
+    "colBitIg": "I/G 位",
+    "colSecondHex": "第 2 位十六进制",
+    "colAddressType": "地址范围",
+    "colExample": "前缀示例",
+    "colBitUsage": "推荐用途",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "全球单播（UAA）",
+        "usage": "IEEE 厂商物理网卡与硬件 OUI 测试"
+      },
+      "uaaMulticast": {
+        "type": "全球组播（UAA）",
+        "usage": "IPv4 组播（01:00:5E）等标准协议"
+      },
+      "laaUnicast": {
+        "type": "本地单播（LAA）",
+        "usage": "推荐用于虚拟机、Docker 网桥、实验室与隐私保护"
+      },
+      "laaMulticast": {
+        "type": "本地组播（LAA）",
+        "usage": "隔离测试网内部的私有组播分组"
+      }
+    },
+    "formatsTableTitle": "跨操作系统 MAC 格式对照",
+    "formatsTableIntro": "四种写法底层均为同一 48 位二进制标识，仅分隔符随系统与命令行工具变化。",
+    "colFormatStyle": "格式",
+    "colFormatExample": "示例",
+    "colFormatSystems": "常见系统与工具",
+    "formatRows": {
+      "colon": {
+        "style": "冒号分隔",
+        "systems": "Linux（iproute2、NetworkManager）、macOS、BSD、QEMU、ISC DHCP"
+      },
+      "hyphen": {
+        "style": "连字符分隔",
+        "systems": "Windows（ipconfig、PowerShell）、IEEE 802 文档"
+      },
+      "cisco": {
+        "style": "Cisco 点分",
+        "systems": "Cisco IOS、Catalyst、NX-OS 交换机与路由器"
+      },
+      "plain": {
+        "style": "无分隔（12 位）",
+        "systems": "SQL 数据库、JSON API、CSV 键值与固件工具"
+      }
+    },
+    "compareTitle": "LAA 本地测试地址与厂商 OUI 选型对比",
+    "compareLaaTitle": "何时选择 LAA 单播（2 / 6 / A / E）",
+    "compareLaaBody": "虚拟机、容器、CI 或隐私伪装优先选用 LAA 单播，U/L = 1 保证不与 IEEE 硬件 OUI 重叠。",
+    "compareOuiTitle": "何时选择厂商 OUI 或 UAA（0 / 4 / 8 / C）",
+    "compareOuiBody": "测试 NAC 防火墙、虚拟化指纹（00:50:56 VMware、52:54:00 QEMU）或 OUI DHCP 规则时，选用自定义 OUI 或 UAA。",
+    "privacyTitle": "加密随机与零上传边界",
+    "privacyBody": "所有字节均通过 window.crypto.getRandomValues() 拒绝采样生成，消除取模偏差，全程浏览器本地执行且零上传。",
+    "relatedPrompt": "正在搭建完整网络或开发测试数据？",
+    "linkIpGenerator": "随机 IP 地址生成器 →",
+    "linkUuidGenerator": "随机 UUID 生成器 →"
+  },
+  "ui": {
+    "presetLabel": "首字节 IEEE 802 比特位预设",
+    "presets": {
+      "laa": {
+        "title": "LAA 本地单播",
+        "badge": "2 / 6 / A / E",
+        "hint": "推荐用于虚拟机、Docker 与测试环境（U/L=1, I/G=0）"
+      },
+      "uaa": {
+        "title": "UAA 通用单播",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "清零 I/G 组播位与 U/L 本地位（标准硬件单播）"
+      },
+      "custom": {
+        "title": "自定义 OUI 前缀",
+        "badge": "24 位 OUI",
+        "hint": "输入 6 位十六进制前缀（如 00:1A:2B），随机生成后 3 字节"
+      }
+    },
+    "customOuiLabel": "自定义 6 位十六进制 OUI 前缀",
+    "customOuiHint": "兼容 00:1A:2B、02-00-00 或 525400 等写法。",
+    "customOuiParsedLabel": "已解析 OUI",
+    "customOuiError": "请准确输入 6 位十六进制字符（0–9、A–F）作为 OUI 前缀。",
+    "multicastWarning": "提示：该 OUI 首字节第 0 位（I/G）为 1，生成的地址属于组播/多播 MAC。",
+    "sampleOuis": {
+      "laa": "LAA 实验",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "显示格式",
+    "formats": {
+      "colon": "冒号分隔",
+      "hyphen": "连字符分隔",
+      "cisco": "Cisco 点分",
+      "plain": "无分隔符"
+    },
+    "caseLabel": "字母大小写",
+    "caseUpper": "大写（A–F）",
+    "caseLower": "小写（a–f）",
+    "countLabel": "生成数量（1–{max}）",
+    "generateButton": "生成 MAC 地址",
+    "resultsTitle": "已生成的 MAC 地址",
+    "empty": "调整左侧参数后点击“生成 MAC 地址”，即可创建不重复地址。",
+    "copyOne": "复制",
+    "copyAll": "全部复制",
+    "copied": "已复制！",
+    "copyItemLabel": "复制 MAC 地址 {mac}",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "csvIndex": "序号",
+    "csvMac": "MAC 地址",
+    "csvOui": "OUI 前缀",
+    "csvScope": "IEEE 802 比特位",
+    "scopeLaa": "LAA（本地）",
+    "scopeUaa": "UAA（全球）",
+    "castUnicast": "单播",
+    "castMulticast": "组播",
+    "bitSummaryLaa": "U/L=1（LAA）· I/G=0（单播）",
+    "bitSummaryUaa": "U/L=0（UAA）· I/G=0（单播）",
+    "bitSummaryInvalid": "OUI 无效",
+    "statCountLabel": "去重数量",
+    "statCountValue": "{count} 条",
+    "statRuleLabel": "当前位规则",
+    "statEntropyLabel": "地址空间",
+    "entropy46": "46 位 (2⁴⁶)",
+    "entropy24": "24 位 (2²⁴)",
+    "localPrivacyNote": "由浏览器本地 Web Crypto getRandomValues() 生成，零服务器上传。"
+  }
+}

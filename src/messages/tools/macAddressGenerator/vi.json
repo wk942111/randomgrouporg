@@ -1,0 +1,241 @@
+{
+  "name": "Trình tạo MAC Ngẫu Nhiên",
+  "summary": "Tạo 1–100 địa chỉ MAC IEEE 802 duy nhất cục bộ bằng Web Crypto. Hỗ trợ LAA (2/6/A/E), UAA unicast, tiền tố OUI tùy chỉnh, 4 định dạng và xuất CSV.",
+  "seoKeywords": {
+    "primary": "Trình tạo MAC",
+    "secondary": [
+      "địa chỉ MAC ngẫu nhiên",
+      "địa chỉ MAC LAA",
+      "tiền tố OUI tùy chỉnh",
+      "định dạng địa chỉ MAC"
+    ]
+  },
+  "meta": {
+    "title": "Trình tạo MAC – Địa Chỉ MAC Ngẫu Nhiên LAA & OUI",
+    "description": "Trình tạo MAC miễn phí tạo 1–100 mã MAC ngẫu nhiên duy nhất bằng Web Crypto (2/6/A/E), UAA hoặc hãng sản xuất ở 4 kiểu viết kèm xuất TXT và CSV."
+  },
+  "title": "Trình tạo MAC Ngẫu Nhiên",
+  "subtitle": "Tạo 1 đến 100 mã IEEE 802 48-bit không trùng lặp ngay trong trình duyệt. Hỗ trợ LAA (2/6/A/E), UAA và OUI 6 ký tự hex ở 4 kiểu viết.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Trình tạo MAC",
+    "howTo": "Cách Tạo Địa Chỉ MAC Ngẫu Nhiên",
+    "useCases": "Ứng Dụng Địa Chỉ MAC Ngẫu Nhiên",
+    "faq": "Câu Hỏi Thường Gặp Về Trình tạo MAC"
+  },
+  "directAnswer": "Trình tạo MAC tạo mã phần cứng IEEE 802 48-bit (6 byte) theo kiểu dấu hai chấm, gạch ngang, Cisco hoặc hex liền. Dùng Web Crypto API và lấy mẫu loại bỏ, công cụ xuất 1–100 mã LAA (2/6/A/E), UAA hay OUI cục bộ trên trình duyệt, không tải lên máy chủ.",
+  "features": [
+    "Mẫu bit byte đầu IEEE 802: LAA Unicast cục bộ (2/6/A/E), UAA Unicast (0/4/8/C) và Tiền tố OUI tùy chỉnh",
+    "Bộ phân tích OUI 6 ký tự hex tự động hỗ trợ dấu hai chấm, gạch ngang, chấm hoặc viết liền kèm kiểm tra bit U/L và I/G",
+    "Bốn kiểu chuẩn (AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF) đổi chữ hoa/thường tức thì",
+    "Tạo 1–100 mã không trùng bằng Web Crypto getRandomValues() cục bộ, tự lọc mã toàn 0 và broadcast",
+    "Sao chép từng dòng một chạm, sao chép tất cả, tải TXT và xuất CSV kèm cột OUI và phạm vi bit"
+  ],
+  "quickFacts": [
+    {
+      "label": "Độ dài mã",
+      "value": "48-bit (6 byte / 12 hex)"
+    },
+    {
+      "label": "Số lượng",
+      "value": "1–100 MAC không trùng"
+    },
+    {
+      "label": "Không gian LAA",
+      "value": "2⁴⁶ (ký tự hex thứ 2: 2, 6, A, E)"
+    },
+    {
+      "label": "Thuật toán",
+      "value": "Web Crypto API · 100% cục bộ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn mẫu bit IEEE 802 hoặc OUI",
+      "description": "Chọn “LAA Unicast cục bộ” cho máy ảo và lab, “UAA Unicast” cho mã chuẩn, hoặc “Tiền tố OUI tùy chỉnh” để nhập 6 hex như 00:1A:2B."
+    },
+    {
+      "title": "Chọn kiểu viết, chữ hoa và số lượng",
+      "description": "Đổi giữa hai chấm, gạch ngang, chấm Cisco hoặc 12 hex liền, bật chữ hoa/thường và chọn 1–100 dòng."
+    },
+    {
+      "title": "Tạo, sao chép hoặc xuất tệp",
+      "description": "Nhấn “Tạo địa chỉ MAC” để lấy danh sách mới. Nhấn từng dòng để sao chép hoặc dùng Sao chép tất cả, Xuất TXT và CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Máy ảo và phòng lab mạng",
+      "description": "Gán mã LAA không xung đột cho KVM, QEMU, VMware, VirtualBox và cầu nối Docker, tránh trùng card mạng thật."
+    },
+    {
+      "title": "Kiểm thử tiền tố OUI tùy chỉnh",
+      "description": "Nhập OUI 24-bit như 00:50:56 hoặc 52:54:00 để sinh 3 byte cuối cho DHCP tĩnh, quy tắc NAC và QA switch."
+    },
+    {
+      "title": "Cấu hình đa nền tảng và parser",
+      "description": "Tạo mẫu theo kiểu Linux, Windows, Cisco và hex liền để kiểm tra regex, bảng SQL và bộ đọc log."
+    },
+    {
+      "title": "Riêng tư và tài liệu kỹ thuật",
+      "description": "Dùng mã unicast giả lập an toàn cho hướng dẫn firewall, sơ đồ mạng và ẩn danh Wi-Fi công cộng."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Địa chỉ MAC LAA (2/6/A/E) là gì?",
+      "answer": "Địa chỉ MAC LAA (quản trị cục bộ) đặt bit U/L (0x02) = 1 và bit multicast I/G (0x01) = 0 ở byte đầu, giúp ký tự hex thứ hai luôn là 2, 6, A hoặc E trong 2⁴⁶ mã unicast an toàn."
+    },
+    {
+      "question": "Cách tạo địa chỉ MAC ngẫu nhiên với tiền tố OUI tùy chỉnh?",
+      "answer": "Chọn “Tiền tố OUI tùy chỉnh”, nhập 6 ký tự hex như 00:1A:2B hay 525400 rồi nhấn tạo. Bộ đọc kiểm tra bit U/L, I/G và sinh đều 3 byte cuối (2²⁴ hậu tố)."
+    },
+    {
+      "question": "UAA và LAA khác nhau thế nào trong định dạng địa chỉ MAC?",
+      "answer": "UAA đặt bit U/L = 0 (ký tự thứ 2 là 0, 4, 8, C) ứng với OUI hãng IEEE, còn LAA đặt U/L = 1 (2, 6, A, E) cho phần mềm cục bộ. Cả hai đều theo chuẩn IEEE 802 48-bit."
+    },
+    {
+      "question": "Windows, Linux, macOS và Cisco IOS dùng định dạng địa chỉ MAC nào?",
+      "answer": "Linux, macOS, BSD dùng hai chấm (AA:BB:CC:DD:EE:FF); Windows dùng gạch ngang (AA-BB-CC-DD-EE-FF); Cisco IOS dùng dấu chấm (AABB.CCDD.EEFF); cơ sở dữ liệu dùng 12 hex liền (AABBCCDDEEFF)."
+    },
+    {
+      "question": "Trình tạo MAC có chống trùng lặp và lọc multicast không?",
+      "answer": "Có, mỗi lô 1–100 mã đều khử trùng lặp bằng tập kiểm tra, loại bỏ 00:00:00:00:00:00 và FF:FF:FF:FF:FF:FF, đồng thời xóa bit multicast I/G ở chế độ LAA và UAA."
+    },
+    {
+      "question": "Mã tạo ra hoặc OUI có bị gửi lên máy chủ không?",
+      "answer": "Không, toàn bộ việc sinh byte mật mã, kiểm tra OUI và xuất TXT/CSV chạy 100% cục bộ trong trình duyệt qua window.crypto.getRandomValues(), không gửi mạng."
+    }
+  ],
+  "guide": {
+    "title": "Quy Tắc Bit Byte Đầu IEEE 802 & Bảng Đối Chiếu Định Dạng",
+    "intro": "Mỗi mã MAC-48 / EUI-48 chứa hai bit điều khiển ở byte đầu (B0), giúp tránh vòng lặp broadcast và xung đột OUI.",
+    "bitsTableTitle": "Tổ Hợp Bit Byte Đầu IEEE 802 (U/L & I/G)",
+    "bitsTableIntro": "Bit 1 (U/L) tách phần cứng IEEE và cục bộ; bit 0 (I/G) tách unicast và multicast.",
+    "colBitUl": "Bit U/L",
+    "colBitIg": "Bit I/G",
+    "colSecondHex": "Hex thứ 2",
+    "colAddressType": "Loại mã",
+    "colExample": "Tiền tố mẫu",
+    "colBitUsage": "Khuyến nghị",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "Unicast toàn cầu (UAA)",
+        "usage": "Card mạng IEEE và thử OUI phần cứng"
+      },
+      "uaaMulticast": {
+        "type": "Multicast toàn cầu (UAA)",
+        "usage": "Giao thức nhóm như IPv4 multicast (01:00:5E)"
+      },
+      "laaUnicast": {
+        "type": "Unicast cục bộ (LAA)",
+        "usage": "Khuyên dùng cho VM, Docker, lab và riêng tư"
+      },
+      "laaMulticast": {
+        "type": "Multicast cục bộ (LAA)",
+        "usage": "Nhóm multicast riêng trong lab cô lập"
+      }
+    },
+    "formatsTableTitle": "So Sánh Kiểu Viết MAC Trên Các Hệ Điều Hành",
+    "formatsTableIntro": "Bốn kiểu biểu diễn chung một giá trị nhị phân 48-bit, chỉ khác dấu phân cách theo hệ thống.",
+    "colFormatStyle": "Kiểu viết",
+    "colFormatExample": "Ví dụ",
+    "colFormatSystems": "Hệ thống phổ biến",
+    "formatRows": {
+      "colon": {
+        "style": "Dấu hai chấm",
+        "systems": "Linux (iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "Dấu gạch ngang",
+        "systems": "Windows (ipconfig, PowerShell), tài liệu IEEE 802"
+      },
+      "cisco": {
+        "style": "Chấm Cisco",
+        "systems": "Cisco IOS, switch Catalyst, NX-OS, bảng MAC router"
+      },
+      "plain": {
+        "style": "Viết liền (12 hex)",
+        "systems": "SQL, JSON API, khóa CSV và công cụ firmware"
+      }
+    },
+    "compareTitle": "So Sánh LAA Và OUI Hãng",
+    "compareLaaTitle": "Khi Nào Chọn LAA (2 / 6 / A / E)",
+    "compareLaaBody": "Dùng LAA cho VM, container, CI và riêng tư Wi-Fi. U/L = 1 bảo đảm không trùng OUI phần cứng IEEE.",
+    "compareOuiTitle": "Khi Nào Chọn OUI Hoặc UAA (0 / 4 / 8 / C)",
+    "compareOuiBody": "Dùng OUI tùy chỉnh hoặc UAA khi thử NAC theo hãng, bộ lọc hypervisor (00:50:56 VMware, 52:54:00 QEMU) hay DHCP theo OUI.",
+    "privacyTitle": "Sinh Số Mật Mã & Không Tải Lên",
+    "privacyBody": "Mỗi byte rút qua window.crypto.getRandomValues() và lấy mẫu loại bỏ để khử sai lệch modulo, xử lý cục bộ trên trình duyệt và không gửi máy chủ.",
+    "relatedPrompt": "Cần thêm dữ liệu mạng cho môi trường thử nghiệm?",
+    "linkIpGenerator": "Trình tạo địa chỉ IP ngẫu nhiên →",
+    "linkUuidGenerator": "Trình tạo UUID ngẫu nhiên →"
+  },
+  "ui": {
+    "presetLabel": "Mẫu bit byte đầu IEEE 802",
+    "presets": {
+      "laa": {
+        "title": "LAA Unicast cục bộ",
+        "badge": "2 / 6 / A / E",
+        "hint": "Khuyên dùng cho VM, Docker và lab (U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "UAA Unicast toàn cầu",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "Đặt bit multicast I/G và cục bộ U/L về 0"
+      },
+      "custom": {
+        "title": "Tiền tố OUI tùy chỉnh",
+        "badge": "OUI 24-bit",
+        "hint": "Nhập 6 ký tự hex (vd. 00:1A:2B) và sinh ngẫu nhiên 3 byte cuối"
+      }
+    },
+    "customOuiLabel": "Tiền tố OUI 6 ký tự hex",
+    "customOuiHint": "Hỗ trợ 00:1A:2B, 02-00-00 hoặc 525400.",
+    "customOuiParsedLabel": "OUI đã nhận",
+    "customOuiError": "Vui lòng nhập đúng 6 ký tự thập lục phân (0–9, A–F) cho tiền tố OUI.",
+    "multicastWarning": "Lưu ý: Bit 0 (I/G) bằng 1, nên các mã tạo từ OUI này thuộc nhóm multicast.",
+    "sampleOuis": {
+      "laa": "LAA Lab",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "Định dạng hiển thị",
+    "formats": {
+      "colon": "Hai chấm",
+      "hyphen": "Gạch ngang",
+      "cisco": "Chấm Cisco",
+      "plain": "Không dấu"
+    },
+    "caseLabel": "Kiểu chữ",
+    "caseUpper": "Chữ HOA (A–F)",
+    "caseLower": "Chữ thường (a–f)",
+    "countLabel": "Số lượng (1–{max})",
+    "generateButton": "Tạo địa chỉ MAC",
+    "resultsTitle": "Địa chỉ MAC đã tạo",
+    "empty": "Chọn tùy chỉnh và nhấn “Tạo địa chỉ MAC” để sinh danh sách duy nhất.",
+    "copyOne": "Sao chép",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã chép!",
+    "copyItemLabel": "Sao chép địa chỉ MAC {mac}",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "csvIndex": "#",
+    "csvMac": "Địa chỉ MAC",
+    "csvOui": "Tiền tố OUI",
+    "csvScope": "Bit IEEE 802",
+    "scopeLaa": "LAA (Cục bộ)",
+    "scopeUaa": "UAA (Toàn cầu)",
+    "castUnicast": "Unicast",
+    "castMulticast": "Multicast",
+    "bitSummaryLaa": "U/L=1 (LAA) · I/G=0 (Unicast)",
+    "bitSummaryUaa": "U/L=0 (UAA) · I/G=0 (Unicast)",
+    "bitSummaryInvalid": "OUI không hợp lệ",
+    "statCountLabel": "Kết quả duy nhất",
+    "statCountValue": "{count} MAC",
+    "statRuleLabel": "Quy tắc bit",
+    "statEntropyLabel": "Không gian",
+    "entropy46": "46-bit (2⁴⁶)",
+    "entropy24": "24-bit (2²⁴)",
+    "localPrivacyNote": "Tạo cục bộ trong trình duyệt bằng Web Crypto getRandomValues(), không tải lên máy chủ."
+  }
+}

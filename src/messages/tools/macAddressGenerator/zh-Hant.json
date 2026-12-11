@@ -1,0 +1,241 @@
+{
+  "name": "隨機 MAC 位址產生器",
+  "summary": "透過瀏覽器本機 Web Crypto 一次產生 1–100 組不重複 IEEE 802 MAC 位址，支援 LAA (2/6/A/E)、UAA 單播、自訂 OUI 前綴、4 種格式與 CSV 匯出。",
+  "seoKeywords": {
+    "primary": "MAC 位址產生器",
+    "secondary": [
+      "隨機 MAC 位址",
+      "本機管理 MAC 位址",
+      "自訂 OUI 前綴",
+      "MAC 位址格式"
+    ]
+  },
+  "meta": {
+    "title": "MAC 位址產生器 – 隨機 MAC 位址與自訂 OUI 前綴",
+    "description": "免費線上 MAC 位址產生器，透過瀏覽器本機 Web Crypto 產生 1–100 組不重複隨機 MAC 位址，支援 LAA (2/6/A/E)、UAA 單播與自訂 OUI 前綴，並支援 TXT 與 CSV 匯出。"
+  },
+  "title": "隨機 MAC 位址產生器",
+  "subtitle": "在瀏覽器本機產生 1 至 100 組去重的 48 位元 IEEE 802 硬體位址，支援 LAA（2/6/A/E）、UAA 單播與 6 碼自訂 OUI 前綴及四種寫法。",
+  "sectionTitles": {
+    "quickFacts": "MAC 位址產生器核心規格",
+    "howTo": "如何建立隨機 MAC 位址",
+    "useCases": "隨機 MAC 位址常見應用情境",
+    "faq": "MAC 位址產生器常見問題"
+  },
+  "directAnswer": "MAC 位址產生器依 IEEE 802 標準輸出 48 位元（6 位元組）硬體識別碼，支援冒號、連字號、Cisco 點分與無分隔寫法。透過瀏覽器 Web Crypto API 與拒絕採樣演算法，不上傳伺服器即可本機產生 1–100 組不重複 LAA（2/6/A/E）、UAA 或自訂 OUI 位址。",
+  "features": [
+    "IEEE 802 首個位元組位元預設：LAA 本機管理單播（2/6/A/E）、UAA 通用單播（0/4/8/C）與自訂 OUI 前綴",
+    "內建 6 碼十六進位 OUI 解析器，相容冒號、連字號、點分與純十六進位輸入，即時顯示 U/L 與 I/G 控制位元",
+    "支援四種跨平台寫法（AA:BB:CC:DD:EE:FF、AA-BB-CC-DD-EE-FF、AABB.CCDD.EEFF、AABBCCDDEEFF）並可一鍵切換大小寫",
+    "採用瀏覽器本機 Web Crypto getRandomValues() 產生 1 至 100 組自動去重結果，並排除全零與廣播位址",
+    "提供單筆快速複製、批次複製、TXT 純文字下載，以及包含 OUI 前綴與位元範圍欄位的結構化 CSV 匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "位址位元寬度",
+      "value": "48 位元（6 位元組 / 12 碼十六進位）"
+    },
+    {
+      "label": "批次與去重",
+      "value": "單次產生 1–100 組不重複位址"
+    },
+    {
+      "label": "LAA 單播空間",
+      "value": "2⁴⁶ 組（第 2 碼為 2/6/A/E）"
+    },
+    {
+      "label": "演算法與隱私",
+      "value": "Web Crypto API · 100% 本機執行"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇 IEEE 802 位元預設或 OUI",
+      "description": "虛擬機與網橋推薦「LAA 本機單播」；模擬標準硬體可選「UAA 通用單播」；指定廠商則選「自訂 OUI 前綴」並輸入如 00:1A:2B 的 6 碼十六進位。"
+    },
+    {
+      "title": "設定顯示格式、大小寫與數量",
+      "description": "在冒號、連字號、Cisco 點分或無分隔 12 碼十六進位間切換，調整字母大小寫，並設定 1 至 100 組批次大小。"
+    },
+    {
+      "title": "產生、複製或匯出",
+      "description": "點擊「產生 MAC 位址」獲得全新去重清單。點擊任一列即可單筆複製，或用上方工具列全部複製、匯出 TXT 與 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "虛擬機與虛擬化實驗室網路",
+      "description": "為 KVM、QEMU、VMware、VirtualBox 或 Docker 虛擬網橋配發無衝突本機管理識別碼，避免與實體網卡撞號。"
+    },
+    {
+      "title": "自訂 OUI 前綴規則測試",
+      "description": "輸入 00:50:56（VMware）或 52:54:00（QEMU）等 24 位元 OUI，隨機填滿後 3 位元組用於 DHCP 保留、NAC 准入與交換器 QA。"
+    },
+    {
+      "title": "跨平台設定與紀錄解析驗證",
+      "description": "快速產出 Linux 冒號、Windows 連字號、Cisco 點分與純十六進位範例，測試正規表示式、SQL 欄位與紀錄解析器。"
+    },
+    {
+      "title": "隱私偽裝與技術文件範例",
+      "description": "在防火牆教學、網路拓撲圖及公共 Wi-Fi 隨機化測試中使用合規單播範例位址，不揭露真實硬體指紋。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "什麼是本機管理 MAC 位址（2/6/A/E）？",
+      "answer": "本機管理 MAC 位址（LAA）將首個位元組 U/L 位元（0x02）設為 1、I/G 多播位元（0x01）設為 0，使第 2 碼十六進位固定為 2、6、A 或 E，在 2⁴⁶ 單播空間內安全用於虛擬機與測試，不與 IEEE 實體網卡衝突。"
+    },
+    {
+      "question": "如何用自訂 OUI 前綴產生隨機 MAC 位址？",
+      "answer": "選擇「自訂 OUI 前綴」，輸入 00:1A:2B、02-00-00 或 525400 等 6 碼十六進位字元並點擊產生。解析器會驗證 24 位元前綴的 U/L 與 I/G 旗標，並均勻填充後 3 位元組（2²⁴ 種後綴）。"
+    },
+    {
+      "question": "UAA 與 LAA 兩種 MAC 位址格式有何差別？",
+      "answer": "UAA 將首個位元組 U/L 設為 0（單播第 2 碼為 0、4、8、C）對應 IEEE 廠商 OUI；LAA 將 U/L 設為 1（2、6、A、E）供本機軟體指派。兩者皆遵循 48 位元 IEEE 802 標準。"
+    },
+    {
+      "question": "Windows、Linux、macOS 與 Cisco IOS 使用哪種 MAC 位址格式？",
+      "answer": "Linux、macOS 與 BSD 使用冒號（AA:BB:CC:DD:EE:FF）；Windows ipconfig 與 PowerShell 用連字號（AA-BB-CC-DD-EE-FF）；Cisco IOS 用點分四碼（AABB.CCDD.EEFF）；資料庫常用無分隔 12 碼十六進位（AABBCCDDEEFF）。"
+    },
+    {
+      "question": "MAC 位址產生器會去重並排除多播位址嗎？",
+      "answer": "會的，每次產生 1–100 組皆透過集合查重去重，過濾 00:00:00:00:00:00 與 FF:FF:FF:FF:FF:FF，並在 LAA 與 UAA 預設下清零 I/G 多播位元。"
+    },
+    {
+      "question": "產生的位址或自訂 OUI 會上傳伺服器嗎？",
+      "answer": "不會，所有隨機位元組抽取、OUI 驗證與 TXT/CSV 匯出均在瀏覽器本機呼叫 window.crypto.getRandomValues() 執行，全程零網路請求、零上傳。"
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 首個位元組位元規則與格式參考",
+    "intro": "48 位元 MAC-48 / EUI-48 於首個位元組（B0）最低兩位元編碼控制旗標，掌握 U/L 與 I/G 位元可防止廣播迴圈與 OUI 衝突。",
+    "bitsTableTitle": "IEEE 802 首個位元組位元組合（U/L 與 I/G 位元）",
+    "bitsTableIntro": "第 1 位元（0x02，U/L）區分全球硬體與本機軟體位址，第 0 位元（0x01，I/G）區分單播與多播。",
+    "colBitUl": "U/L 位元",
+    "colBitIg": "I/G 位元",
+    "colSecondHex": "第 2 碼十六進位",
+    "colAddressType": "位址範圍",
+    "colExample": "前綴範例",
+    "colBitUsage": "建議用途",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "全球單播（UAA）",
+        "usage": "IEEE 廠商實體網卡與硬體 OUI 測試"
+      },
+      "uaaMulticast": {
+        "type": "全球多播（UAA）",
+        "usage": "IPv4 多播（01:00:5E）等標準協定"
+      },
+      "laaUnicast": {
+        "type": "本機單播（LAA）",
+        "usage": "推薦用於虛擬機、Docker 網橋、實驗室與隱私保護"
+      },
+      "laaMulticast": {
+        "type": "本機多播（LAA）",
+        "usage": "隔離測試網內部的私有多播群組"
+      }
+    },
+    "formatsTableTitle": "跨系統 MAC 格式對照",
+    "formatsTableIntro": "四種寫法皆對應同一 48 位元識別碼，僅分隔符號不同。",
+    "colFormatStyle": "格式",
+    "colFormatExample": "範例",
+    "colFormatSystems": "常見系統與工具",
+    "formatRows": {
+      "colon": {
+        "style": "冒號分隔",
+        "systems": "Linux（iproute2、NetworkManager）、macOS、BSD、QEMU、ISC DHCP"
+      },
+      "hyphen": {
+        "style": "連字號分隔",
+        "systems": "Windows（ipconfig、PowerShell）、IEEE 802 文件"
+      },
+      "cisco": {
+        "style": "Cisco 點分",
+        "systems": "Cisco IOS、Catalyst、NX-OS 交換器與路由器"
+      },
+      "plain": {
+        "style": "無分隔（12 碼）",
+        "systems": "SQL 資料庫、JSON API、CSV 鍵值與韌體工具"
+      }
+    },
+    "compareTitle": "LAA 與廠商 OUI 選型比較",
+    "compareLaaTitle": "何時用 LAA（2 / 6 / A / E）",
+    "compareLaaBody": "虛擬機、容器、CI 或隱私偽裝優先選 LAA 單播，U/L = 1 不與 IEEE 硬體重疊。",
+    "compareOuiTitle": "何時用 OUI 或 UAA（0 / 4 / 8 / C）",
+    "compareOuiBody": "測試 NAC 防火牆、虛擬化指紋（00:50:56 VMware、52:54:00 QEMU）或 OUI DHCP 規則時，選用自訂 OUI 或 UAA。",
+    "privacyTitle": "加密亂數與零上傳邊界",
+    "privacyBody": "所有位元組均透過 window.crypto.getRandomValues() 拒絕採樣產生，消除取模偏差，全程本機瀏覽器執行且零上傳。",
+    "relatedPrompt": "正在建置完整網路或開發測試資料？",
+    "linkIpGenerator": "隨機 IP 位址產生器 →",
+    "linkUuidGenerator": "隨機 UUID 產生器 →"
+  },
+  "ui": {
+    "presetLabel": "首個位元組 IEEE 802 位元預設",
+    "presets": {
+      "laa": {
+        "title": "LAA 本機單播",
+        "badge": "2 / 6 / A / E",
+        "hint": "推薦用於虛擬機、Docker 與測試環境（U/L=1, I/G=0）"
+      },
+      "uaa": {
+        "title": "UAA 通用單播",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "清除 I/G 多播位元與 U/L 本機位元（標準硬體單播）"
+      },
+      "custom": {
+        "title": "自訂 OUI 前綴",
+        "badge": "24 位元 OUI",
+        "hint": "輸入 6 碼十六進位前綴（如 00:1A:2B），隨機產生後 3 位元組"
+      }
+    },
+    "customOuiLabel": "自訂 6 碼十六進位 OUI 前綴",
+    "customOuiHint": "支援 00:1A:2B、02-00-00 或 525400 等格式。",
+    "customOuiParsedLabel": "已解析 OUI",
+    "customOuiError": "請準確輸入 6 個十六進位字元（0–9、A–F）作為 OUI 前綴。",
+    "multicastWarning": "注意：此 OUI 首個位元組第 0 位元（I/G）為 1，產生的位址屬於多播／群組 MAC。",
+    "sampleOuis": {
+      "laa": "LAA 實驗",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "顯示格式",
+    "formats": {
+      "colon": "冒號分隔",
+      "hyphen": "連字號分隔",
+      "cisco": "Cisco 點分",
+      "plain": "無分隔符"
+    },
+    "caseLabel": "字母大小寫",
+    "caseUpper": "大寫（A–F）",
+    "caseLower": "小寫（a–f）",
+    "countLabel": "產生數量（1–{max}）",
+    "generateButton": "產生 MAC 位址",
+    "resultsTitle": "已產生的 MAC 位址",
+    "empty": "調整左側選項後點擊「產生 MAC 位址」，即可建立不重複位址。",
+    "copyOne": "複製",
+    "copyAll": "全部複製",
+    "copied": "已複製！",
+    "copyItemLabel": "複製 MAC 位址 {mac}",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "csvIndex": "序號",
+    "csvMac": "MAC 位址",
+    "csvOui": "OUI 前綴",
+    "csvScope": "IEEE 802 位元",
+    "scopeLaa": "LAA（本機）",
+    "scopeUaa": "UAA（全球）",
+    "castUnicast": "單播",
+    "castMulticast": "多播",
+    "bitSummaryLaa": "U/L=1（LAA）· I/G=0（單播）",
+    "bitSummaryUaa": "U/L=0（UAA）· I/G=0（單播）",
+    "bitSummaryInvalid": "OUI 無效",
+    "statCountLabel": "去重數量",
+    "statCountValue": "{count} 組",
+    "statRuleLabel": "目前位元規則",
+    "statEntropyLabel": "位址空間",
+    "entropy46": "46 位元 (2⁴⁶)",
+    "entropy24": "24 位元 (2²⁴)",
+    "localPrivacyNote": "由瀏覽器本機 Web Crypto getRandomValues() 產生，零伺服器上傳。"
+  }
+}

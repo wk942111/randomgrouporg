@@ -1,0 +1,241 @@
+{
+  "name": "랜덤 MAC 주소 생성기",
+  "summary": "브라우저 로컬 Web Crypto로 중복 없는 IEEE 802 MAC 주소 1–100개를 즉시 생성합니다. LAA (2/6/A/E), UAA 유니캐스트, 사용자 지정 OUI 접두사, 4가지 형식 및 CSV 내보내기 지원.",
+  "seoKeywords": {
+    "primary": "MAC 주소 생성기",
+    "secondary": [
+      "랜덤 MAC 주소",
+      "로컬 관리 MAC 주소",
+      "사용자 지정 OUI 접두사",
+      "MAC 주소 형식"
+    ]
+  },
+  "meta": {
+    "title": "MAC 주소 생성기 – 랜덤 LAA 및 사용자 지정 OUI 도구",
+    "description": "무료 MAC 주소 생성기로 브라우저 Web Crypto에서 중복 없는 랜덤 MAC 주소를 1–100개 만드세요. LAA (2/6/A/E), UAA, OUI 6자리 프리셋과 TXT/CSV 내보내기를 지원합니다."
+  },
+  "title": "랜덤 MAC 주소 생성기",
+  "subtitle": "브라우저 로컬에서 중복 제거된 48비트 IEEE 802 하드웨어 주소를 1개에서 100개까지 생성하세요. LAA 로컬 유니캐스트(2/6/A/E), UAA 범용 유니캐스트, 6자리 16진 사용자 지정 OUI 접두사와 4가지 표기 형식을 지원합니다.",
+  "sectionTitles": {
+    "quickFacts": "MAC 주소 생성기 핵심 사양",
+    "howTo": "랜덤 MAC 주소 생성 방법",
+    "useCases": "랜덤 MAC 주소 주요 활용 사례",
+    "faq": "MAC 주소 생성기 자주 묻는 질문"
+  },
+  "directAnswer": "MAC 주소 생성기는 콜론, 하이픈, Cisco 점 표기, 구분자 없는 16진 형식으로 48비트(6옥텟) IEEE 802 하드웨어 식별자를 만듭니다. Web Crypto API와 기각 샘플링 알고리즘을 사용해 서버 업로드 없이 브라우저 로컬에서 중복 없는 LAA 유니캐스트(2/6/A/E), UAA 유니캐스트(0/4/8/C), 사용자 지정 OUI 주소를 1–100개 출력합니다.",
+  "features": [
+    "IEEE 802 첫 바이트 비트 프리셋: LAA 로컬 관리 유니캐스트(2/6/A/E), UAA 범용 유니캐스트(0/4/8/C), 사용자 지정 OUI 접두사",
+    "콜론·하이픈·점·구분자 없는 6자리 16진 OUI 자동 파서 및 U/L·I/G 비트 실시간 판별",
+    "4가지 표준 표기(AA:BB:CC:DD:EE:FF, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, AABBCCDDEEFF)와 대소문자 즉시 전환",
+    "브라우저 로컬 Web Crypto getRandomValues()로 1–100개 자동 중복 제거 및 전영(00)·브로드캐스트(FF) 주소 필터링",
+    "개별 항목 원클릭 복사, 전체 복사, TXT 다운로드, OUI 및 비트 범위가 포함된 구조화 CSV 내보내기 지원"
+  ],
+  "quickFacts": [
+    {
+      "label": "주소 길이",
+      "value": "48비트(6옥텟 / 16진 12자리)"
+    },
+    {
+      "label": "배치 및 중복 제거",
+      "value": "회당 1–100개 고유 주소 출력"
+    },
+    {
+      "label": "LAA 유니캐스트 공간",
+      "value": "2⁴⁶개(둘째 16진 자리: 2, 6, A, E)"
+    },
+    {
+      "label": "알고리즘 및 개인정보",
+      "value": "Web Crypto API · 100% 브라우저 로컬"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "IEEE 802 비트 프리셋 또는 OUI 선택",
+      "description": "가상 머신과 실험 브리지에는 “LAA 로컬 유니캐스트”, 표준 유니캐스트에는 “UAA 범용 유니캐스트”, 벤더 지정에는 “사용자 지정 OUI 접두사”를 선택해 00:1A:2B나 02-00-00 같은 6자리 16진 값을 입력하세요."
+    },
+    {
+      "title": "표시 형식, 대소문자, 수량 설정",
+      "description": "대상 운영체제에 맞게 콜론, 하이픈, Cisco 점, 구분자 없음 12자리 16진 표기를 선택하고 대문자 또는 소문자와 1–100개 생성 수량을 지정합니다."
+    },
+    {
+      "title": "생성, 복사 또는 파일 내보내기",
+      "description": "“MAC 주소 생성” 버튼을 눌러 중복 없는 새 목록을 받으세요. 각 행을 클릭해 개별 복사하거나 상단 도구 모음에서 전체 복사, TXT 내보내기, CSV 내보내기를 실행할 수 있습니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "가상 머신 및 하이퍼바이저 실습 환경",
+      "description": "KVM, QEMU, VMware, VirtualBox, Proxmox, Docker 브리지에 충돌 없는 로컬 관리 식별자를 배정해 실제 물리 NIC와의 주소 충돌을 예방합니다."
+    },
+    {
+      "title": "사용자 지정 OUI 접두사 정책 테스트",
+      "description": "00:50:56(VMware), 52:54:00(QEMU) 또는 기업용 24비트 OUI 접두사를 입력해 하위 3바이트를 균등하게 무작위 생성하고 DHCP 예약, NAC 규칙, 스위치 QA를 검증합니다."
+    },
+    {
+      "title": "크로스 플랫폼 설정 및 로그 파서 검증",
+      "description": "Linux 콜론, Windows 하이픈, Cisco 점 표기, 순수 16진 샘플을 만들어 정규식 검사기, SQL 테이블 스키마, 네트워크 로그 파서를 점검합니다."
+    },
+    {
+      "title": "개인정보 보호 스푸핑 및 기술 문서 예시",
+      "description": "방화벽 가이드, 네트워크 토폴로지 다이어그램, 교육 자료, 공용 Wi-Fi 인터페이스 무작위화 테스트에서 실제 하드웨어 주소를 노출하지 않고 안전한 유니캐스트 예시를 사용합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "로컬 관리 MAC 주소(2/6/A/E)란 무엇인가요?",
+      "answer": "로컬 관리 MAC 주소(LAA)는 첫 바이트의 U/L 비트(0x02)를 1로, I/G 멀티캐스트 비트(0x01)를 0으로 설정한 주소입니다. 둘째 16진 자리가 항상 2, 6, A, E로 고정되어 2⁴⁶개의 유니캐스트 공간에서 가상 머신과 테스트 네트워크를 물리 장비 충돌 없이 운영할 수 있습니다."
+    },
+    {
+      "question": "사용자 지정 OUI 접두사로 랜덤 MAC 주소를 어떻게 생성하나요?",
+      "answer": "“사용자 지정 OUI 접두사” 프리셋을 선택하고 00:1A:2B, 02-00-00, 525400처럼 6자리 16진 문자를 입력한 뒤 생성 버튼을 누르세요. 파서가 24비트 접두사의 U/L 및 I/G 플래그를 즉시 분석하고 마지막 3바이트(2²⁴개 접미사)를 암호화 난수로 균등하게 채웁니다."
+    },
+    {
+      "question": "UAA와 LAA MAC 주소 형식의 차이는 무엇인가요?",
+      "answer": "UAA(범용 관리 주소)는 U/L 비트가 0(유니캐스트 둘째 자리 0, 4, 8, C)으로 IEEE가 할당한 벤더 하드웨어 OUI에 대응하며, LAA(로컬 관리 주소)는 U/L 비트가 1(2, 6, A, E)로 소프트웨어와 가상화 할당에 예약됩니다. 두 방식 모두 48비트 IEEE 802 프레임 규격을 따릅니다."
+    },
+    {
+      "question": "Windows, Linux, macOS, Cisco IOS에서는 어떤 MAC 주소 형식을 쓰나요?",
+      "answer": "Linux(iproute2, NetworkManager), macOS, BSD는 콜론 표기(AA:BB:CC:DD:EE:FF)를 쓰고, Windows ipconfig와 PowerShell은 하이픈 표기(AA-BB-CC-DD-EE-FF)를 사용합니다. Cisco IOS와 스위치는 4자리마다 점을 찍고(AABB.CCDD.EEFF), 데이터베이스와 API는 구분자 없는 12자리 16진(AABBCCDDEEFF)을 선호합니다."
+    },
+    {
+      "question": "MAC 주소 생성기는 중복과 멀티캐스트 주소를 자동으로 막아주나요?",
+      "answer": "네, 1–100개 배치마다 집합(Set) 기반 중복 검사를 거쳐 모든 결과를 고유하게 유지하며 00:00:00:00:00:00과 FF:FF:FF:FF:FF:FF를 제외합니다. LAA와 UAA 프리셋에서는 I/G 멀티캐스트 비트도 0으로 고정됩니다."
+    },
+    {
+      "question": "생성된 주소나 입력한 사용자 지정 OUI가 서버로 전송되나요?",
+      "answer": "아니요, 모든 바이트 추출, OUI 유효성 검사, 비트 판별, TXT 및 CSV 내보내기는 브라우저 메모리 내부에서 window.crypto.getRandomValues()와 기각 샘플링으로 100% 로컬 처리되며 서버 업로드나 외부 네트워크 요청이 전혀 발생하지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "IEEE 802 첫 바이트 비트 규칙 및 OS별 형식 레퍼런스",
+    "intro": "모든 48비트 MAC-48 / EUI-48 주소는 첫 번째 바이트(B0)의 최하위 2비트에 제어 플래그를 담고 있습니다. U/L과 I/G 비트를 정확히 이해하면 가상화 네트워크의 브로드캐스트 루프와 벤더 OUI 충돌을 사전에 차단할 수 있습니다.",
+    "bitsTableTitle": "IEEE 802 첫 바이트 비트 조합표(U/L 및 I/G 비트)",
+    "bitsTableIntro": "비트 1(0x02, U/L)은 IEEE 범용 하드웨어와 로컬 소프트웨어 주소를 구분하고, 비트 0(0x01, I/G)은 유니캐스트 호스트와 멀티캐스트 그룹을 나눕니다.",
+    "colBitUl": "U/L 비트",
+    "colBitIg": "I/G 비트",
+    "colSecondHex": "둘째 16진 자리",
+    "colAddressType": "주소 범위 유형",
+    "colExample": "접두사 예시",
+    "colBitUsage": "권장 활용 용도",
+    "bitRows": {
+      "uaaUnicast": {
+        "type": "범용 유니캐스트(UAA)",
+        "usage": "IEEE 할당 물리 NIC, 벤더 OUI 시뮬레이션 및 정책 테스트"
+      },
+      "uaaMulticast": {
+        "type": "범용 멀티캐스트(UAA)",
+        "usage": "IPv4 멀티캐스트(01:00:5E) 같은 표준 그룹 프로토콜"
+      },
+      "laaUnicast": {
+        "type": "로컬 유니캐스트(LAA)",
+        "usage": "가상 머신, Docker 브리지, 실험실, MAC 개인정보 보호 권장"
+      },
+      "laaMulticast": {
+        "type": "로컬 멀티캐스트(LAA)",
+        "usage": "격리된 테스트베드 내부의 사설 멀티캐스트 그룹"
+      }
+    },
+    "formatsTableTitle": "운영체제별 MAC 표기 형식 비교",
+    "formatsTableIntro": "네 가지 표기는 모두 동일한 48비트 이진 식별자를 표현하며 운영체제, CLI 도구, 데이터베이스 관례에 따라 구분 기호만 달라집니다.",
+    "colFormatStyle": "표기 방식",
+    "colFormatExample": "예시",
+    "colFormatSystems": "주요 시스템 및 도구",
+    "formatRows": {
+      "colon": {
+        "style": "콜론 구분",
+        "systems": "Linux(iproute2, NetworkManager), macOS, BSD, QEMU, ISC DHCP"
+      },
+      "hyphen": {
+        "style": "하이픈 구분",
+        "systems": "Windows(ipconfig, PowerShell), IEEE 802 공식 문서"
+      },
+      "cisco": {
+        "style": "Cisco 점 표기",
+        "systems": "Cisco IOS, Catalyst, NX-OS 스위치, 라우터 MAC 테이블"
+      },
+      "plain": {
+        "style": "구분자 없음(16진 12자리)",
+        "systems": "SQL 데이터베이스, JSON API, CSV 키, 펌웨어 도구"
+      }
+    },
+    "compareTitle": "LAA 테스트 주소 vs 벤더 OUI 접두사 선택 기준",
+    "compareLaaTitle": "LAA 유니캐스트(2 / 6 / A / E)를 선택해야 할 때",
+    "compareLaaBody": "가상 머신, 컨테이너, CI 파이프라인, 공용 Wi-Fi 개인정보 보호에는 LAA 유니캐스트가 안전합니다. U/L 비트를 1로 고정해 IEEE가 배정한 실제 하드웨어 OUI와 절대 겹치지 않으며 2⁴⁶개의 넓은 주소 공간을 제공합니다.",
+    "compareOuiTitle": "벤더 OUI 또는 UAA(0 / 4 / 8 / C)를 선택해야 할 때",
+    "compareOuiBody": "벤더 식별 기반 NAC 방화벽, 하이퍼바이저 자산 필터(VMware 00:50:56, QEMU 52:54:00), OUI 조건부 DHCP 규칙을 검증할 때는 사용자 지정 OUI 모드나 UAA 유니캐스트가 실제 환경과 일치합니다.",
+    "privacyTitle": "암호화 난수 생성 및 제로 업로드 경계",
+    "privacyBody": "각 옥텟은 브라우저 내장 window.crypto.getRandomValues()와 기각 샘플링으로 추출되어 256개 바이트 값과 64개 유니캐스트 첫 바이트의 모듈로 편향을 제거합니다. 모든 계산과 내보내기는 로컬 브라우저 메모리에서만 실행되며 서버로 전송되지 않습니다.",
+    "relatedPrompt": "네트워크 테스트 데이터나 개발 픽스처를 함께 준비하고 계신가요?",
+    "linkIpGenerator": "랜덤 IP 주소 생성기 →",
+    "linkUuidGenerator": "랜덤 UUID 생성기 →"
+  },
+  "ui": {
+    "presetLabel": "첫 바이트 IEEE 802 비트 프리셋",
+    "presets": {
+      "laa": {
+        "title": "LAA 로컬 유니캐스트",
+        "badge": "2 / 6 / A / E",
+        "hint": "VM, Docker, 테스트 환경 권장(U/L=1, I/G=0)"
+      },
+      "uaa": {
+        "title": "UAA 범용 유니캐스트",
+        "badge": "0 / 4 / 8 / C",
+        "hint": "멀티캐스트 I/G 및 로컬 U/L 비트를 0으로 설정"
+      },
+      "custom": {
+        "title": "사용자 지정 OUI 접두사",
+        "badge": "24비트 OUI",
+        "hint": "16진 6자리(예: 00:1A:2B) 입력 후 하위 3바이트 무작위 생성"
+      }
+    },
+    "customOuiLabel": "사용자 지정 6자리 16진 OUI 접두사",
+    "customOuiHint": "00:1A:2B, 02-00-00, 525400 형식을 모두 지원합니다.",
+    "customOuiParsedLabel": "인식된 OUI",
+    "customOuiError": "OUI 접두사는 16진 문자(0–9, A–F)를 정확히 6자리 입력하세요.",
+    "multicastWarning": "참고: 비트 0(I/G)이 1이므로 이 OUI로 생성된 주소는 멀티캐스트/그룹 MAC입니다.",
+    "sampleOuis": {
+      "laa": "LAA 랩",
+      "qemu": "QEMU/KVM",
+      "vmware": "VMware",
+      "hyperv": "Hyper-V"
+    },
+    "formatLabel": "표시 형식",
+    "formats": {
+      "colon": "콜론",
+      "hyphen": "하이픈",
+      "cisco": "Cisco 점",
+      "plain": "구분자 없음"
+    },
+    "caseLabel": "대소문자",
+    "caseUpper": "대문자(A–F)",
+    "caseLower": "소문자(a–f)",
+    "countLabel": "생성 수량(1–{max})",
+    "generateButton": "MAC 주소 생성",
+    "resultsTitle": "생성된 MAC 주소",
+    "empty": "옵션을 설정한 뒤 “MAC 주소 생성”을 눌러 고유 주소를 만드세요.",
+    "copyOne": "복사",
+    "copyAll": "전체 복사",
+    "copied": "복사됨!",
+    "copyItemLabel": "MAC 주소 {mac} 복사",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "csvIndex": "#",
+    "csvMac": "MAC 주소",
+    "csvOui": "OUI 접두사",
+    "csvScope": "IEEE 802 비트",
+    "scopeLaa": "LAA(로컬)",
+    "scopeUaa": "UAA(범용)",
+    "castUnicast": "유니캐스트",
+    "castMulticast": "멀티캐스트",
+    "bitSummaryLaa": "U/L=1(LAA) · I/G=0(유니캐스트)",
+    "bitSummaryUaa": "U/L=0(UAA) · I/G=0(유니캐스트)",
+    "bitSummaryInvalid": "잘못된 OUI",
+    "statCountLabel": "고유 출력",
+    "statCountValue": "{count}개",
+    "statRuleLabel": "적용 비트 규칙",
+    "statEntropyLabel": "주소 공간",
+    "entropy46": "46비트 (2⁴⁶)",
+    "entropy24": "24비트 (2²⁴)",
+    "localPrivacyNote": "브라우저 로컬 Web Crypto getRandomValues()로 생성되며 서버 업로드가 없습니다."
+  }
+}
