@@ -159,7 +159,9 @@
       "errorNotEnough": "Bara {size} olika nummer passar de här inställningarna. Minska antalet eller kryssa i ”{option}”.",
       "pinNote": "Passar för lottnummer, rumskoder, spel och övningar. Om du använder ett nummer som PIN-kod bör du kryssa i ”Hoppa över nummer som är lätta att gissa”, hålla det för dig själv och inte använda det någon annanstans."
     },
-    "sixDigitNavLink": "6 siffror"
+    "sixDigitNavLink": "6 siffror",
+    "threeDigitNavLink": "3 siffror",
+    "fiveDigitNavLink": "5 siffror"
   },
   "sixDigit": {
     "name": "Slumpgenerator för 6-Siffriga Tal",
@@ -276,6 +278,270 @@
       "safetyBody": "Med ~19,93 bitar entropi (1 000 000 kombinationer) fungerar 6-siffriga koder utmärkt för tidsbegränsade engångskoder (OTP) med försöksgräns, lottnummer och QA-testdata—men använd dem aldrig som långsiktigt statiskt lösenord.",
       "linkPassword": "Behöver du ett starkt lösenord? Öppna Lösenordsgeneratorn",
       "linkFourDigit": "Behöver du 4-siffriga koder? Öppna 4-Siffrig Slumpgenerator"
+    }
+  },
+  "threeDigit": {
+    "name": "3-siffrigt Slumptal Generator",
+    "title": "3-siffrigt Slumptal Generator",
+    "subtitle": "Slumpa 1 till 50 opartiska 3-siffriga koder från 000 till 999 eller strikta heltal från 100 till 999. Växla inledande nollor, undvik dubbletter, kopiera med ett klick eller exportera TXT och CSV.",
+    "metaTitle": "3-siffrigt Slumptal | Gratis 000–999 Generator",
+    "metaDescription": "Skapa 1–50 opartiska 3-siffriga slumptal från 000 till 999 eller strikta heltal lokalt via Web Crypto. Inledande nollor, inga dubbletter, kopiera och TXT/CSV.",
+    "seoKeywords": {
+      "primary": "3-siffrigt slumptal",
+      "secondary": [
+        "000 till 999",
+        "100 till 999",
+        "inledande nollor",
+        "kodlås"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "3-siffrigt Slumptal: Nyckelrum & Snabbfakta",
+      "howTo": "Så Använder Du Generatorn för 3-siffrigt Slumptal",
+      "useCases": "Vanliga Användningar för 000 till 999",
+      "faq": "Vanliga Frågor om 3-siffriga Koder & Kollisioner"
+    },
+    "directAnswer": "En generator för ett 3-siffrigt slumptal drar helt opartiska värden från 000 till 999 (1 000 kombinationer, ~9,97 bitars entropi) eller strikta heltal från 100 till 999 (900 värden, ~9,81 bitar) lokalt direkt i din webbläsare med Web Crypto-förkastningssampling utan någon serveruppladdning.",
+    "features": [
+      "Slumpa 1 till 50 opartiska 3-siffriga koder samtidigt via lokal Web Crypto",
+      "Växla mellan inledande nollor (000–999, 1 000 koder) och strikta heltal (100–999, 900 värden)",
+      "Garantera dubblettfria serier för lotterier, kölappar och QA-testning",
+      "Kopiera enskilda koder med ett klick eller exportera hela serien som TXT och CSV",
+      "Exakta referenstabeller för kombinationsrymd, entropi och födelsedagskollision"
+    ],
+    "quickFacts": [
+      {
+        "label": "000–999 nyckelrum",
+        "value": "1 000 (~9,97 bitar)"
+      },
+      {
+        "label": "100–999 strikt rum",
+        "value": "900 (~9,81 bitar)"
+      },
+      {
+        "label": "50%-kollisionspunkt",
+        "value": "N = 38 (50,93%)"
+      },
+      {
+        "label": "Antal & slumpkälla",
+        "value": "1–50 koder · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Välj antal och 3-siffrigt läge",
+        "description": "Ställ in 1 till 50 tal per dragning. Behåll ”Tillåt inledande nollor (000–999)” för fast bredd eller avmarkera för strikta heltal från 100 till 999."
+      },
+      {
+        "title": "Ställ in dubblettskydd",
+        "description": "Låt ”Inga dubbletter” vara ikryssad när varje resultat i samma serie måste vara unikt, till exempel lotter eller könummer."
+      },
+      {
+        "title": "Generera, kopiera eller exportera",
+        "description": "Klicka på ”Generera 3-siffrigt Tal” för direkt lokal dragning via Web Crypto. Klicka på en kod för att kopiera eller ladda ner TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hur många kombinationer finns från 000 till 999 jämfört med 100 till 999?",
+        "answer": "Med inledande nollor finns exakt 1 000 koder från 000 till 999 (~9,97 bitars entropi), medan strikta heltal från 100 till 999 ger exakt 900 utfall (~9,81 bitar). Båda rummen samplas likformigt med Web Crypto."
+      },
+      {
+        "question": "När behövs inledande nollor och hur behålls de i CSV?",
+        "answer": "Inledande nollor krävs för koder med fast längd som 007 och 042 vid könummer, resväskor och testdata. CSV-filen sparar nollorna oförändrade; importera kolumnen som Text i Excel så att nollorna inte försvinner."
+      },
+      {
+        "question": "Kan jag välja kod till ett 3-siffrigt kodlås på resväskan?",
+        "answer": "Med inledande nollor täcker varje 3-siffrigt slumptal alla 1 000 inställningar på ett 3-siffrigt kodlås med lika chans (1 på 1 000), betydligt bättre än 123. Ett utrymme på 1 000 räcker dock bara för bagage och enkel användning."
+      },
+      {
+        "question": "Hur snabbt kolliderar 3-siffriga tal enligt födelsedagsparadoxen?",
+        "answer": "Vid oberoende dragningar med återläggning ur 000–999 är risken för dubblett 4,41% vid N = 10, 17,41% vid N = 20 och passerar 50% vid N = 38 (50,93%). I 900-rummet (100–999) nås 50% redan vid N = 36 (50,81%)."
+      },
+      {
+        "question": "Är varje 3-siffrigt slumptal privat och säkert som lösenord?",
+        "answer": "Varje 3-siffrigt slumptal skapas till 100% lokalt i webbläsaren via Web Crypto utan att någon data skickas till en server. Däremot kan ~9,97 bitar (1 000 kombinationer) knäckas på millisekunder—använd dem aldrig som kontolösenord."
+      }
+    ],
+    "ui": {
+      "countLabel": "Antal 3-siffriga tal",
+      "countHint": "Från 1 till {max} åt gången",
+      "leadingZeroLabel": "Tillåt inledande nollor (000–999)",
+      "leadingZeroHint": "På: 1 000 koder ({on}). Av: 900 strikta heltal ({off}).",
+      "uniqueLabel": "Inga dubbletter",
+      "uniqueHint": "Varje 3-siffrig kod i samma serie garanteras vara unik",
+      "generateButton": "Generera 3-siffrigt Tal",
+      "regenerateButton": "Generera Igen",
+      "resultsTitle": "Genererade 3-siffriga Tal",
+      "empty": "Klicka på ”Generera 3-siffrigt Tal” för att skapa en kod.",
+      "resultSummary": "Antal: {count} · Rymd: {size} ({range})",
+      "clickToCopy": "Klicka på en kod för att kopiera 3 siffror",
+      "copySingle": "Kopiera {code}",
+      "copyButton": "Kopiera Alla",
+      "copied": "Kopierad!",
+      "exportTxt": "Exportera TXT",
+      "exportCsv": "Exportera CSV",
+      "csvIndex": "#",
+      "csvNumber": "3-siffrigt Tal",
+      "historyTitle": "Senaste dragningar",
+      "clearHistory": "Rensa historik",
+      "securityTip": "Utmärkt för resväsklås, lotterier, kölappar och QA-testning—använd aldrig som kontolösenord."
+    },
+    "guide": {
+      "title": "3-siffriga Kombinationer, Entropi & Kollisionsmatematik",
+      "intro": "Opartisk Web Crypto-förkastningssampling ger varje 3-siffrigt utfall identisk sannolikhet. Granska exakta rymdstorlekar och födelsedagskollisioner nedan innan du väljer läge.",
+      "spaceLeadingTitle": "Med Inledande Nollor (000–999)",
+      "spaceLeadingDetail": "{count} exakta kombinationer · ~{bits} bitars entropi · 50% kollision vid N = {threshold}",
+      "spaceStrictTitle": "Strikta 3-siffriga Heltal (100–999)",
+      "spaceStrictDetail": "{count} exakta kombinationer · ~{bits} bitars entropi · 50% kollision vid N = {threshold}",
+      "tableTitle": "Sannolikhet för Födelsedagskollision (Med Återläggning)",
+      "tableCaption": "Exakt sannolikhet för minst en dubblett under N oberoende dragningar med återläggning.",
+      "colDraws": "Dragningar (N)",
+      "colWithLeading": "000–999 (1 000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Välja Mellan 000–999 och 100–999",
+      "compareLeadingTitle": "Koder med Fast Bredd (000–999)",
+      "compareLeadingBody": "Behåll inledande nollor för 3-siffriga kodlås, kölappar, Pick 3-övningar och QA-testdata där 005 och 089 måste behålla tre tecken.",
+      "compareStrictTitle": "Strikta Heltal (100–999)",
+      "compareStrictBody": "Stäng av inledande nollor för räkneuppgifter i skolan, rumsnummer och statistiska urval där varje värde måste vara minst 100.",
+      "safetyTitle": "Lokal Web Crypto-integritet & Säkerhetsgräns",
+      "safetyBody": "All sampling körs helt lokalt i din webbläsare via Web Crypto utan uppladdning eller serverloggar. Eftersom 1 000 möjligheter (~9,97 bitar) saknar skydd mot brute-force hör 3-siffriga koder bara hemma i lågriskflöden.",
+      "linkFourDigit": "Behöver du 4-siffriga PIN-koder? Öppna 4-siffrig Generator",
+      "linkFiveDigit": "Behöver du 5-siffriga postnummerkoder? Öppna 5-siffrig Generator",
+      "linkPassword": "Behöver du ett starkt lösenord? Öppna Lösenordsgeneratorn"
+    }
+  },
+  "fiveDigit": {
+    "name": "5-siffrigt Slumptal Generator",
+    "title": "5-siffrigt Slumptal Generator",
+    "subtitle": "Skapa 1 till 50 opartiska 5-siffriga koder från 00000 till 99999 eller strikta heltal från 10000 till 99999. Undvik dubbletter, klicka för att kopiera eller exportera som TXT och CSV.",
+    "metaTitle": "5-siffrigt Slumptal | Gratis 00000–99999 Koder",
+    "metaDescription": "Skapa 1–50 opartiska 5-siffriga slumptal från 00000 till 99999 eller strikta heltal lokalt via Web Crypto. Inledande nollor, inga dubbletter, kopiera och CSV.",
+    "seoKeywords": {
+      "primary": "5-siffrigt slumptal",
+      "secondary": [
+        "00000 till 99999",
+        "10000 till 99999",
+        "inledande nollor",
+        "postnummer"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Nyckelrum & Snabbfakta för 00000 till 99999",
+      "howTo": "Så Använder Du Generatorn för 5-siffrigt Slumptal",
+      "useCases": "Vanliga Användningar för 00000 till 99999",
+      "faq": "Vanliga Frågor om 5-siffriga Koder & Kollisioner"
+    },
+    "directAnswer": "En generator för ett 5-siffrigt slumptal skapar opartiska koder från 00000 till 99999 (100 000 kombinationer, ~16,61 bitars entropi) eller strikta heltal från 10000 till 99999 (90 000 värden, ~16,46 bitar) lokalt i din webbläsare med Web Crypto-förkastningssampling utan uppladdning.",
+    "features": [
+      "Generera 1 till 50 opartiska 5-siffriga koder med ett klick via lokal Web Crypto",
+      "Växla mellan inledande nollor (00000–99999, 100 000 koder) och strikta heltal (10000–99999, 90 000 värden)",
+      "Garantera dubblettfria serier för uthämtningskoder, lotterier och QA-testning",
+      "Kopiera valfri kod direkt eller exportera hela serien som TXT och CSV",
+      "Inbyggda exakta tabeller för kombinationsrymd, entropi och födelsedagskollision"
+    ],
+    "quickFacts": [
+      {
+        "label": "00000–99999 rymd",
+        "value": "100 000 (~16,61 bitar)"
+      },
+      {
+        "label": "10000–99999 rymd",
+        "value": "90 000 (~16,46 bitar)"
+      },
+      {
+        "label": "50%-kollisionspunkt",
+        "value": "N = 373 (50,07%)"
+      },
+      {
+        "label": "Antal & slumpkälla",
+        "value": "1–50 koder · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Välj mängd och 5-siffrigt område",
+        "description": "Välj mellan 1 och 50 koder per omgång. Behåll ”Tillåt inledande nollor (00000–99999)” för fast bredd eller avmarkera för strikta heltal från 10000."
+      },
+      {
+        "title": "Ställ in unika resultat",
+        "description": "Låt ”Inga dubbletter” vara aktiverad så att varje nummer i batchen är unikt för värdekoder, stora dragningar och test-ID."
+      },
+      {
+        "title": "Generera, kopiera eller exportera",
+        "description": "Klicka på ”Generera 5-siffrigt Tal” för lokal sampling via Web Crypto. Klicka på ett tal för att kopiera eller exportera till TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hur många kombinationer finns från 00000 till 99999 jämfört med 10000 till 99999?",
+        "answer": "Med inledande nollor finns exakt 100 000 koder från 00000 till 99999 (~16,61 bitars entropi), jämfört med 90 000 strikta heltal från 10000 till 99999 (~16,46 bitar). Det är 10 gånger större än 4-siffriga koder."
+      },
+      {
+        "question": "Kan jag använda dessa koder som postnummer i testdata?",
+        "answer": "Med inledande nollor skapar ett 5-siffrigt slumptal giltiga 5-siffriga postnummer-format som 02138 eller 11122 för adressformulär och QA-testning. Slumpmässiga värden testar bara formatet och garanterar inte riktiga postorter."
+      },
+      {
+        "question": "Hur behåller jag inledande nollor som 00419 när jag öppnar CSV?",
+        "answer": "Exporterade CSV-filer sparar 00419 ordagrant, men kalkylprogram tar ofta bort inledande nollor vid talformatering. Importera CSV-filen via dataimportguiden och ställ in kolumnformatet på Text."
+      },
+      {
+        "question": "Efter hur många dragningar kolliderar 5-siffriga tal?",
+        "answer": "Vid oberoende dragningar med återläggning ur 00000–99999 är kollisionsrisken 1,22% vid N = 50, 4,83% vid N = 100, 18,06% vid N = 200 och når 50,07% vid N = 373. I 90 000-rummet (10000–99999) nås 50% vid N = 354 (50,10%)."
+      },
+      {
+        "question": "Är dragningarna privata och starka nog som statiskt lösenord?",
+        "answer": "Varje 5-siffrigt slumptal skapas lokalt i din webbläsare med Web Crypto utan serveruppladdning. Med ~16,61 bitar (100 000 möjligheter) knäcks dock koden offline på bråkdelar av en sekund—använd den bara för korta uthämtningskoder eller QA."
+      }
+    ],
+    "ui": {
+      "countLabel": "Antal 5-siffriga tal",
+      "countHint": "Från 1 till {max} åt gången",
+      "leadingZeroLabel": "Tillåt inledande nollor (00000–99999)",
+      "leadingZeroHint": "På: 100 000 koder ({on}). Av: 90 000 strikta heltal ({off}).",
+      "uniqueLabel": "Inga dubbletter",
+      "uniqueHint": "Varje 5-siffrig kod i samma serie garanteras vara unik",
+      "generateButton": "Generera 5-siffrigt Tal",
+      "regenerateButton": "Generera Igen",
+      "resultsTitle": "Genererade 5-siffriga Tal",
+      "empty": "Klicka på ”Generera 5-siffrigt Tal” för att skapa en kod.",
+      "resultSummary": "Antal: {count} · Rymd: {size} ({range})",
+      "clickToCopy": "Klicka på en kod för att kopiera 5 siffror",
+      "copySingle": "Kopiera {code}",
+      "copyButton": "Kopiera Alla",
+      "copied": "Kopierad!",
+      "exportTxt": "Exportera TXT",
+      "exportCsv": "Exportera CSV",
+      "csvIndex": "#",
+      "csvNumber": "5-siffrigt Tal",
+      "historyTitle": "Senaste dragningar",
+      "clearHistory": "Rensa historik",
+      "securityTip": "Idealisk för postnummer-testning, uthämtningskoder och lotterier—använd aldrig som statiskt lösenord."
+    },
+    "guide": {
+      "title": "5-siffriga Kombinationer, Entropi & Kollisionsmatematik",
+      "intro": "Opartisk Web Crypto-förkastningssampling ger vart och ett av de 100 000 utfallen identisk sannolikhet. Kontrollera exakta rymdstorlekar och födelsedagskollisioner nedan före större serier.",
+      "spaceLeadingTitle": "Med Inledande Nollor (00000–99999)",
+      "spaceLeadingDetail": "{count} exakta kombinationer · ~{bits} bitars entropi · 50% kollision vid N = {threshold}",
+      "spaceStrictTitle": "Strikta 5-siffriga Heltal (10000–99999)",
+      "spaceStrictDetail": "{count} exakta kombinationer · ~{bits} bitars entropi · 50% kollision vid N = {threshold}",
+      "tableTitle": "Sannolikhet för Födelsedagskollision (Med Återläggning)",
+      "tableCaption": "Exakt sannolikhet för minst en dubblett under N oberoende dragningar med återläggning.",
+      "colDraws": "Dragningar (N)",
+      "colWithLeading": "00000–99999 (100 000)",
+      "colStrict": "10000–99999 (90 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Välja Mellan 00000–99999 och 10000–99999",
+      "compareLeadingTitle": "Koder med Fast Bredd (00000–99999)",
+      "compareLeadingBody": "Behåll inledande nollor för 5-siffriga postnummer-testdata (som 02138), paket- och uthämtningskoder samt textkolumner med fast längd.",
+      "compareStrictTitle": "Strikta Heltal (10000–99999)",
+      "compareStrictBody": "Stäng av inledande nollor för 5-siffriga matematikövningar, simulerade databasnycklar och statistiska stickprov strikt mellan 10 000 och 99 999.",
+      "safetyTitle": "Lokal Web Crypto-integritet & Säkerhetsgräns",
+      "safetyBody": "Varje dragning körs lokalt i webbläsaren via Web Crypto utan uppladdning eller serverloggar. Med ~16,61 bitars entropi (100 000 möjligheter) passar 5-siffriga koder tidsbegränsade uthämtningsflöden med försöksspärr, aldrig som statiska lösenord.",
+      "linkFourDigit": "Behöver du 4-siffriga PIN-koder? Öppna 4-siffrig Generator",
+      "linkSixDigit": "Behöver du 6-siffriga OTP-koder? Öppna 6-siffrig Generator",
+      "linkPassword": "Behöver du ett starkt statiskt lösenord? Öppna Lösenordsgeneratorn"
     }
   }
 }

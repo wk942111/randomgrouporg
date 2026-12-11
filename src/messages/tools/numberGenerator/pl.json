@@ -159,7 +159,9 @@
       "errorNotEnough": "Różnych liczb pasujących do tych ustawień jest tylko {size}. Zmniejsz ilość lub zaznacz „{option}”.",
       "pinNote": "Przydatne jako numery losów, kody pokojów, do gier i ćwiczeń. Jeśli używasz liczby jako PIN-u, zaznacz „Pomijaj liczby łatwe do odgadnięcia”, nikomu jej nie zdradzaj i nie używaj jej w innych miejscach."
     },
-    "sixDigitNavLink": "6-cyfrowe"
+    "sixDigitNavLink": "6-cyfrowe",
+    "threeDigitNavLink": "3-cyfrowe",
+    "fiveDigitNavLink": "5-cyfrowe"
   },
   "sixDigit": {
     "name": "Generator Losowych Liczb 6-Cyfrowych",
@@ -276,6 +278,270 @@
       "safetyBody": "Przy ~19,93 bita entropii (1 000 000 kombinacji) kody 6-cyfrowe sprawdzają się w krótkotrwałych kodach OTP z limitem prób, numerach losowań i testach oprogramowania—ale nigdy nie powinny zastępować stałego hasła ani klucza szyfrującego.",
       "linkPassword": "Potrzebujesz mocnego hasła? Otwórz Generator Losowych Haseł",
       "linkFourDigit": "Potrzebujesz kodów 4-cyfrowych? Otwórz Generator 4-Cyfrowy"
+    }
+  },
+  "threeDigit": {
+    "name": "Generator Losowych Liczb 3-Cyfrowych",
+    "title": "Losowa Liczba 3-Cyfrowa — Generator",
+    "subtitle": "Wylosuj od 1 do 50 bezstronnych kodów od 000 do 999 lub ścisłych liczb całkowitych od 100 do 999. Włącz zera wiodące, unikaj powtórzeń, kopiuj jednym kliknięciem lub eksportuj do TXT i CSV.",
+    "metaTitle": "Losowa Liczba 3-Cyfrowa | Generator 000–999",
+    "metaDescription": "Wygeneruj losową liczbę 3-cyfrową od 000 do 999 lub ścisłą liczbę całkowitą lokalnie przez Web Crypto. 1–50 kodów bez powtórzeń, zera wiodące i TXT/CSV.",
+    "seoKeywords": {
+      "primary": "losowa liczba 3-cyfrowa",
+      "secondary": [
+        "000 do 999",
+        "100 do 999",
+        "zera wiodące",
+        "zamek szyfrowy"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Specyfikacja Przestrzeni Kluczy 000–999",
+      "howTo": "Jak Działa Generator Losowych Liczb 000–999",
+      "useCases": "Popularne Zastosowania Kodów 3-Cyfrowych",
+      "faq": "Najczęstsze Pytania o Kody 000–999 i Kolizje"
+    },
+    "directAnswer": "Każda losowa liczba 3-cyfrowa jest generowana bezstronnie z zakresu od 000 do 999 (1 000 kombinacji, ~9,97 bitu entropii) lub od 100 do 999 (900 liczb, ~9,81 bitu) lokalnie w przeglądarce metodą próbkowania z odrzucaniem Web Crypto, bez wysyłania danych na serwer.",
+    "features": [
+      "Losowanie od 1 do 50 bezstronnych liczb 3-cyfrowych lokalnie przez Web Crypto",
+      "Przełącznik między zerami wiodącymi (000–999, 1 000 kodów) a ścisłymi liczbami (100–999, 900 wartości)",
+      "Opcja bez powtórzeń gwarantująca unikalne kody w całej partii",
+      "Kopiowanie pojedynczego kodu jednym kliknięciem oraz eksport partii do TXT i CSV",
+      "Dokładne tabele przestrzeni kluczy, entropii i kolizji urodzinowych"
+    ],
+    "quickFacts": [
+      {
+        "label": "Przestrzeń 000–999",
+        "value": "1 000 (~9,97 bitu)"
+      },
+      {
+        "label": "Przestrzeń 100–999",
+        "value": "900 (~9,81 bitu)"
+      },
+      {
+        "label": "Próg kolizji 50%",
+        "value": "N = 38 (50,93%)"
+      },
+      {
+        "label": "Partia i źródło",
+        "value": "1–50 kodów · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Wybierz liczbę wyników i zakres",
+        "description": "Ustaw od 1 do 50 liczb na losowanie. Zostaw zaznaczone „Zezwalaj na zera wiodące (000–999)” dla stałej szerokości lub odznacz dla ścisłych liczb od 100 do 999."
+      },
+      {
+        "title": "Ustaw unikalność w partii",
+        "description": "Pozostaw włączone „Bez powtórzeń”, gdy każdy wylosowany numer w partii musi być inny, np. na losy, bilety kolejkowe lub testy."
+      },
+      {
+        "title": "Losuj, kopiuj lub eksportuj",
+        "description": "Kliknij „Generuj Liczbę 3-Cyfrową”, aby wylosować lokalnie przez Web Crypto. Kliknij wynik, aby go skopiować, albo pobierz TXT lub CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Ile kombinacji istnieje od 000 do 999 w porównaniu do 100 do 999?",
+        "answer": "Z zerami wiodącymi istnieje dokładnie 1 000 kodów od 000 do 999 (~9,97 bitu entropii), natomiast ścisłe liczby całkowite od 100 do 999 dają dokładnie 900 wartości (~9,81 bitu). Oba zakresy są losowane równomiernie przez Web Crypto."
+      },
+      {
+        "question": "Kiedy zostawić zera wiodące i jak zachować je w pliku CSV?",
+        "answer": "Zera wiodące są niezbędne dla kodów o stałej długości, takich jak 007 lub 042 w numerach kolejkowych i testach QA. Plik CSV zapisuje zera dosłownie; otwierając go w Excelu, zaimportuj kolumnę jako Tekst."
+      },
+      {
+        "question": "Czy można wylosować kod na 3-cyfrowy zamek szyfrowy w walizce?",
+        "answer": "Z zerami wiodącymi narzędzie pokrywa wszystkie 1 000 ustawień na 3-cyfrowy zamek szyfrowy z równą szansą 1 na 1 000, unikając oczywistych wzorów jak 123. Taki zakres nadaje się jednak wyłącznie do bagażu."
+      },
+      {
+        "question": "Po ilu losowaniach liczby 3-cyfrowe zaczynają się powtarzać?",
+        "answer": "Według paradoksu urodzin, niezależne losowania ze zwracaniem z 000–999 dają 4,41% szansy na kolizję przy N = 10, 17,41% przy N = 20 i przekraczają 50% przy N = 38 (50,93%). Dla 900 liczb (100–999) próg 50% wypada przy N = 36 (50,81%)."
+      },
+      {
+        "question": "Czy wylosowane kody są prywatne i nadają się na hasło?",
+        "answer": "Każda losowa liczba 3-cyfrowa powstaje w 100% lokalnie w przeglądarce przez Web Crypto bez wysyłania danych na serwer. Jednak ~9,97 bitu (1 000 opcji) można złamać siłowo w milisekundy—nigdy nie używaj takich kodów jako hasła."
+      }
+    ],
+    "ui": {
+      "countLabel": "Ile liczb 3-cyfrowych",
+      "countHint": "Od 1 do {max} jednocześnie",
+      "leadingZeroLabel": "Zezwalaj na zera wiodące (000–999)",
+      "leadingZeroHint": "Wł.: 1 000 kodów ({on}). Wył.: 900 ścisłych liczb ({off}).",
+      "uniqueLabel": "Bez powtórzeń",
+      "uniqueHint": "Każdy 3-cyfrowy kod w tej samej partii jest gwarantowanie unikalny",
+      "generateButton": "Generuj Liczbę 3-Cyfrową",
+      "regenerateButton": "Generuj Ponownie",
+      "resultsTitle": "Wygenerowane Liczby 3-Cyfrowe",
+      "empty": "Kliknij „Generuj Liczbę 3-Cyfrową”, aby utworzyć kod.",
+      "resultSummary": "Liczba: {count} · Przestrzeń: {size} ({range})",
+      "clickToCopy": "Kliknij dowolny kod, aby skopiować 3 cyfry",
+      "copySingle": "Kopiuj {code}",
+      "copyButton": "Kopiuj Wszystko",
+      "copied": "Skopiowano!",
+      "exportTxt": "Eksportuj TXT",
+      "exportCsv": "Eksportuj CSV",
+      "csvIndex": "#",
+      "csvNumber": "Liczba 3-Cyfrowa",
+      "historyTitle": "Ostatnie losowania",
+      "clearHistory": "Wyczyść historię",
+      "securityTip": "Świetne do zamków walizkowych, loterii, numerów kolejkowych i testów QA—nigdy jako hasło do konta."
+    },
+    "guide": {
+      "title": "Kombinacje, Entropia i Matematyka Kolizji 3-Cyfrowych",
+      "intro": "Bezstronne próbkowanie z odrzucaniem Web Crypto zapewnia identyczne prawdopodobieństwo każdej 3-cyfrowej wartości. Poniżej znajdziesz dokładną pojemność przestrzeni i prawdopodobieństwo kolizji urodzinowych.",
+      "spaceLeadingTitle": "Z Zerami Wiodącymi (000–999)",
+      "spaceLeadingDetail": "Dokładnie {count} kombinacji · ~{bits} bitu entropii · kolizja 50% przy N = {threshold}",
+      "spaceStrictTitle": "Ścisłe Liczby 3-Cyfrowe (100–999)",
+      "spaceStrictDetail": "Dokładnie {count} kombinacji · ~{bits} bitu entropii · kolizja 50% przy N = {threshold}",
+      "tableTitle": "Prawdopodobieństwo Kolizji Urodzinowej (Ze Zwracaniem)",
+      "tableCaption": "Dokładna szansa wystąpienia co najmniej jednego duplikatu w N niezależnych losowaniach ze zwracaniem.",
+      "colDraws": "Losowania (N)",
+      "colWithLeading": "000–999 (1 000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Wybór Między 000–999 a 100–999",
+      "compareLeadingTitle": "Kody o Stałej Szerokości (000–999)",
+      "compareLeadingBody": "Włącz zera wiodące dla 3-cyfrowych zamków szyfrowych, numerów kolejkowych, ćwiczeń Pick 3 i danych QA wymagających trzech znaków jak 005 czy 089.",
+      "compareStrictTitle": "Ścisłe Liczby Całkowite (100–999)",
+      "compareStrictBody": "Wyłącz zera wiodące dla szkolnych zadań arytmetycznych, numeracji pokoi i prób liczbowych wymagających wartości co najmniej 100.",
+      "safetyTitle": "Lokalna Prywatność Web Crypto i Granice Bezpieczeństwa",
+      "safetyBody": "Całe próbkowanie odbywa się wyłącznie lokalnie w przeglądarce przez Web Crypto bez wysyłania ani zapisywania danych na serwerze. Ponieważ 1 000 opcji (~9,97 bitu) nie chroni przed atakiem brute-force, używaj ich tylko do celów niskiego ryzyka.",
+      "linkFourDigit": "Potrzebujesz 4-cyfrowego PIN-u? Otwórz Generator 4-Cyfrowy",
+      "linkFiveDigit": "Potrzebujesz kodów 5-cyfrowych? Otwórz Generator 5-Cyfrowy",
+      "linkPassword": "Potrzebujesz silnego hasła? Otwórz Generator Haseł"
+    }
+  },
+  "fiveDigit": {
+    "name": "Generator Losowych Liczb 5-Cyfrowych",
+    "title": "Losowa Liczba 5-Cyfrowa — Generator",
+    "subtitle": "Wygeneruj od 1 do 50 bezstronnych kodów od 00000 do 99999 lub ścisłych liczb całkowitych od 10000 do 99999. Unikaj powtórzeń, kopiuj jednym kliknięciem lub eksportuj do TXT i CSV.",
+    "metaTitle": "Losowa Liczba 5-Cyfrowa | Generator 00000–99999",
+    "metaDescription": "Wygeneruj losową liczbę 5-cyfrową od 00000 do 99999 lub ścisłą liczbę całkowitą lokalnie przez Web Crypto. 1–50 kodów bez powtórzeń, zera wiodące i CSV.",
+    "seoKeywords": {
+      "primary": "losowa liczba 5-cyfrowa",
+      "secondary": [
+        "00000 do 99999",
+        "10000 do 99999",
+        "zera wiodące",
+        "kod pocztowy"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Specyfikacja Przestrzeni Kluczy 00000–99999",
+      "howTo": "Jak Działa Generator Losowych Liczb 00000–99999",
+      "useCases": "Popularne Zastosowania Kodów 5-Cyfrowych",
+      "faq": "Najczęstsze Pytania o Kody 00000–99999 i Kolizje"
+    },
+    "directAnswer": "Każda losowa liczba 5-cyfrowa jest generowana bezstronnie z zakresu od 00000 do 99999 (100 000 kombinacji, ~16,61 bitu entropii) lub od 10000 do 99999 (90 000 liczb, ~16,46 bitu) lokalnie w przeglądarce metodą próbkowania z odrzucaniem Web Crypto, bez wysyłania na serwer.",
+    "features": [
+      "Losowanie od 1 do 50 bezstronnych kodów 5-cyfrowych jednym kliknięciem przez Web Crypto",
+      "Przełącznik między zerami wiodącymi (00000–99999, 100 000 kodów) a ścisłymi liczbami (10000–99999, 90 000 wartości)",
+      "Gwarantowana unikalność w partii dla kodów odbioru, loterii i testów QA",
+      "Kopiowanie pojedynczego kodu jednym kliknięciem oraz eksport partii do TXT i CSV",
+      "Wbudowane tabele przestrzeni kombinacji, entropii i kolizji urodzinowych"
+    ],
+    "quickFacts": [
+      {
+        "label": "Przestrzeń 00000–99999",
+        "value": "100 000 (~16,61 bitu)"
+      },
+      {
+        "label": "Przestrzeń 10000–99999",
+        "value": "90 000 (~16,46 bitu)"
+      },
+      {
+        "label": "Próg kolizji 50%",
+        "value": "N = 373 (50,07%)"
+      },
+      {
+        "label": "Partia i źródło",
+        "value": "1–50 kodów · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Ustaw ilość i zakres 5-cyfrowy",
+        "description": "Wybierz od 1 do 50 kodów w partii. Zostaw „Zezwalaj na zera wiodące (00000–99999)” zaznaczone dla stałej szerokości lub odznacz dla liczb od 10000."
+      },
+      {
+        "title": "Skonfiguruj brak powtórzeń",
+        "description": "Zostaw włączone „Bez powtórzeń”, aby każdy kod w partii był unikalny przy dużych loteriach, bonach odbioru i testach baz danych."
+      },
+      {
+        "title": "Generuj, kopiuj lub eksportuj",
+        "description": "Kliknij „Generuj Liczbę 5-Cyfrową”, aby wylosować lokalnie przez Web Crypto. Kliknij pojedynczy wynik do schowka lub pobierz TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Ile kombinacji istnieje od 00000 do 99999 w porównaniu do 10000 do 99999?",
+        "answer": "Z zerami wiodącymi istnieje dokładnie 100 000 kodów od 00000 do 99999 (~16,61 bitu entropii), wobec 90 000 ścisłych liczb całkowitych od 10000 do 99999 (~16,46 bitu). To 10 razy więcej niż przy 4 cyfrach."
+      },
+      {
+        "question": "Czy można wygenerować testowy kod pocztowy 5-cyfrowy do formularzy?",
+        "answer": "Z zerami wiodącymi narzędzie tworzy poprawne formaty jak 00123 lub 02138 przydatne jako testowy kod pocztowy w walidacji formularzy i QA. Losowe wartości sprawdzają wyłącznie format, nie realne adresy."
+      },
+      {
+        "question": "Jak zachować zera wiodące takie jak 00419 po otwarciu pliku CSV?",
+        "answer": "Wyeksportowany plik CSV zapisuje 00419 dosłownie, jednak arkusze kalkulacyjne często obcinają początkowe zera przy konwersji na liczby. Zaimportuj CSV kreatorem danych i ustaw format kolumny jako Tekst."
+      },
+      {
+        "question": "Po ilu losowaniach liczby 5-cyfrowe zaczynają kolidować?",
+        "answer": "Przy niezależnych losowaniach ze zwracaniem z 00000–99999 szansa kolizji to 1,22% dla N = 50, 4,83% dla N = 100, 18,06% dla N = 200 i osiąga 50,07% przy N = 373. W przestrzeni 90 000 (10000–99999) 50% wypada przy N = 354 (50,10%)."
+      },
+      {
+        "question": "Czy wylosowane kody są prywatne i bezpieczne jako stałe hasło?",
+        "answer": "Każda losowa liczba 5-cyfrowa powstaje lokalnie w przeglądarce przez Web Crypto bez przesyłania na serwer. Mimo to ~16,61 bitu (100 000 kombinacji) jest łatwe do złamania offline; używaj ich wyłącznie do krótkotrwałych kodów lub testów."
+      }
+    ],
+    "ui": {
+      "countLabel": "Ile liczb 5-cyfrowych",
+      "countHint": "Od 1 do {max} jednocześnie",
+      "leadingZeroLabel": "Zezwalaj na zera wiodące (00000–99999)",
+      "leadingZeroHint": "Wł.: 100 000 kodów ({on}). Wył.: 90 000 ścisłych liczb ({off}).",
+      "uniqueLabel": "Bez powtórzeń",
+      "uniqueHint": "Każdy 5-cyfrowy kod w tej samej partii jest gwarantowanie unikalny",
+      "generateButton": "Generuj Liczbę 5-Cyfrową",
+      "regenerateButton": "Generuj Ponownie",
+      "resultsTitle": "Wygenerowane Liczby 5-Cyfrowe",
+      "empty": "Kliknij „Generuj Liczbę 5-Cyfrową”, aby utworzyć kod.",
+      "resultSummary": "Liczba: {count} · Przestrzeń: {size} ({range})",
+      "clickToCopy": "Kliknij dowolny kod, aby skopiować 5 cyfr",
+      "copySingle": "Kopiuj {code}",
+      "copyButton": "Kopiuj Wszystko",
+      "copied": "Skopiowano!",
+      "exportTxt": "Eksportuj TXT",
+      "exportCsv": "Eksportuj CSV",
+      "csvIndex": "#",
+      "csvNumber": "Liczba 5-Cyfrowa",
+      "historyTitle": "Ostatnie losowania",
+      "clearHistory": "Wyczyść historię",
+      "securityTip": "Idealne do testów kodów pocztowych, kodów odbioru i dużych loterii—nigdy jako stałe hasło."
+    },
+    "guide": {
+      "title": "Kombinacje, Entropia i Matematyka Kolizji 5-Cyfrowych",
+      "intro": "Bezstronne próbkowanie z odrzucaniem Web Crypto daje każdemu ze 100 000 kodów identyczne prawdopodobieństwo. Poniżej znajdziesz rozmiar przestrzeni i tabelę kolizji urodzinowych.",
+      "spaceLeadingTitle": "Z Zerami Wiodącymi (00000–99999)",
+      "spaceLeadingDetail": "Dokładnie {count} kombinacji · ~{bits} bitu entropii · kolizja 50% przy N = {threshold}",
+      "spaceStrictTitle": "Ścisłe Liczby 5-Cyfrowe (10000–99999)",
+      "spaceStrictDetail": "Dokładnie {count} kombinacji · ~{bits} bitu entropii · kolizja 50% przy N = {threshold}",
+      "tableTitle": "Prawdopodobieństwo Kolizji Urodzinowej (Ze Zwracaniem)",
+      "tableCaption": "Dokładna szansa wystąpienia co najmniej jednego duplikatu w N niezależnych losowaniach ze zwracaniem.",
+      "colDraws": "Losowania (N)",
+      "colWithLeading": "00000–99999 (100 000)",
+      "colStrict": "10000–99999 (90 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Wybór Między 00000–99999 a 10000–99999",
+      "compareLeadingTitle": "Kody o Stałej Szerokości (00000–99999)",
+      "compareLeadingBody": "Włącz zera wiodące dla 5-cyfrowych danych testowych kodów pocztowych (np. 00123 lub 02138), kodów odbioru zamówień i stałych kolumn tekstowych.",
+      "compareStrictTitle": "Ścisłe Liczby Całkowite (10000–99999)",
+      "compareStrictBody": "Wyłącz zera wiodące dla zadań z arytmetyki 5-cyfrowej, symulowanych kluczy bazodanowych i prób statystycznych powyżej 10 000.",
+      "safetyTitle": "Lokalna Prywatność Web Crypto i Granice Bezpieczeństwa",
+      "safetyBody": "Każde losowanie wykonuje się lokalnie w przeglądarce przez Web Crypto bez wysyłania i zapisywania na serwerze. Przy ~16,61 bitu entropii (100 000 opcji) 5-cyfrowe kody sprawdzają się w krótkotrwałych procesach z limitem prób, lecz nigdy jako stałe hasło.",
+      "linkFourDigit": "Potrzebujesz 4-cyfrowego PIN-u? Otwórz Generator 4-Cyfrowy",
+      "linkSixDigit": "Potrzebujesz 6-cyfrowych kodów OTP? Otwórz Generator 6-Cyfrowy",
+      "linkPassword": "Potrzebujesz silnego hasła stałego? Otwórz Generator Haseł"
     }
   }
 }

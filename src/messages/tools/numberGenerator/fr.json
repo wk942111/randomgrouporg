@@ -159,7 +159,9 @@
       "errorNotEnough": "Seuls {size} nombres différents correspondent à ces réglages. Réduisez la quantité ou cochez « {option} ».",
       "pinNote": "Pratique pour une tombola, un code de salon, un jeu ou un exercice. Si vous en faites un code PIN, cochez « Écarter les nombres faciles à deviner », gardez-le pour vous et ne le réutilisez pas ailleurs."
     },
-    "sixDigitNavLink": "6 chiffres"
+    "sixDigitNavLink": "6 chiffres",
+    "threeDigitNavLink": "3 chiffres",
+    "fiveDigitNavLink": "5 chiffres"
   },
   "sixDigit": {
     "name": "Générateur de Nombres Aléatoires à 6 Chiffres",
@@ -276,6 +278,270 @@
       "safetyBody": "Avec ~19,93 bits d’entropie (1 000 000 combinaisons), les codes à 6 chiffres conviennent aux codes à usage unique (OTP) expirant vite et limités en essais, aux billets de loterie et aux tests logiciels—jamais à un mot de passe permanent ou à une clé de chiffrement hors ligne.",
       "linkPassword": "Besoin d’un mot de passe robuste ? Ouvrir le Générateur de Mots de Passe",
       "linkFourDigit": "Besoin de codes à 4 chiffres ? Ouvrir le Générateur à 4 Chiffres"
+    }
+  },
+  "threeDigit": {
+    "name": "Générateur de 3 Chiffres Aléatoires",
+    "title": "Générateur de 3 Chiffres Aléatoires",
+    "subtitle": "Tirez de 1 à 50 codes impartiaux de 000 à 999 ou des entiers stricts de 100 à 999. Activez les zéros initiaux, évitez les doublons, copiez en un clic ou exportez en TXT et CSV.",
+    "metaTitle": "3 Chiffres Aléatoires | Générateur 000–999 Gratuit",
+    "metaDescription": "Générez 3 chiffres aléatoires de 000 à 999 ou entiers stricts en local via Web Crypto. Tirez 1 à 50 codes uniques, avec zéros initiaux, copie et export CSV.",
+    "seoKeywords": {
+      "primary": "3 chiffres aléatoires",
+      "secondary": [
+        "000 à 999",
+        "100 à 999",
+        "zéros initiaux",
+        "cadenas à 3 chiffres"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Spécifications des 3 Chiffres Aléatoires",
+      "howTo": "Comment Utiliser le Générateur de 3 Chiffres Aléatoires",
+      "useCases": "Usages Courants des Nombres de 000 à 999",
+      "faq": "Questions Fréquentes sur les Codes à 3 Chiffres"
+    },
+    "directAnswer": "Un générateur de 3 chiffres aléatoires tire des valeurs impartiales de 000 à 999 (1 000 combinaisons, ~9,97 bits d’entropie) ou des entiers stricts de 100 à 999 (900 valeurs, ~9,81 bits) localement dans votre navigateur par échantillonnage par rejet Web Crypto, sans envoi serveur.",
+    "features": [
+      "Tirez de 1 à 50 nombres à 3 chiffres sans biais via Web Crypto local",
+      "Basculez entre zéros initiaux (000–999, 1 000 codes) et entiers stricts (100–999, 900 valeurs)",
+      "Garantissez des lots sans doublon pour tombolas, files d’attente et jeux de test",
+      "Copiez chaque code en un clic ou exportez le lot complet en TXT et CSV",
+      "Tables mathématiques exactes de taille d’espace, entropie et collision d’anniversaire"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espace 000–999",
+        "value": "1 000 (~9,97 bits)"
+      },
+      {
+        "label": "Espace 100–999",
+        "value": "900 (~9,81 bits)"
+      },
+      {
+        "label": "Seuil 50% collision",
+        "value": "N = 38 (50,93%)"
+      },
+      {
+        "label": "Lot et générateur",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Choisir la quantité et le mode de plage",
+        "description": "Sélectionnez entre 1 et 50 nombres par tirage. Gardez « Autoriser les zéros initiaux (000–999) » coché pour une largeur fixe ou décochez-le pour des entiers de 100 à 999."
+      },
+      {
+        "title": "Régler l’unicité du lot",
+        "description": "Laissez « Aucun doublon » activé pour garantir que chaque code tiré dans le même lot est unique, idéal pour les tickets et jeux de données."
+      },
+      {
+        "title": "Générer, copier ou exporter",
+        "description": "Cliquez sur « Générer un Nombre à 3 Chiffres » pour tirer localement via Web Crypto. Cliquez sur un résultat pour le copier ou exportez en TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Combien de combinaisons existent de 000 à 999 contre 100 à 999 ?",
+        "answer": "Exactement 1 000 codes existent de 000 à 999 (~9,97 bits d’entropie) avec les zéros initiaux activés, contre 900 entiers stricts de 100 à 999 (~9,81 bits). Les deux plages bénéficient d’un tirage uniforme par rejet Web Crypto."
+      },
+      {
+        "question": "Quand garder les zéros initiaux et comment les préserver dans un CSV ?",
+        "answer": "Les zéros initiaux sont indispensables pour les codes fixes comme 007 ou 042 utilisés pour les tickets de file, jeux et tests QA. Le fichier CSV conserve ces zéros intacts ; dans Excel, importez la colonne au format Texte."
+      },
+      {
+        "question": "Peut-on choisir la combinaison d’un cadenas à 3 chiffres ?",
+        "answer": "Activer les zéros initiaux couvre les 1 000 réglages d’un cadenas à 3 chiffres (000 à 999) avec une chance égale de 1 sur 1 000, ce qui évite les suites faciles comme 123. Un espace de 1 000 valeurs reste toutefois réservé aux valises et usages légers."
+      },
+      {
+        "question": "Au bout de combien de tirages les nombres à 3 chiffres entrent-ils en collision ?",
+        "answer": "Selon le paradoxe des anniversaires, des tirages indépendants avec remise dans 000–999 atteignent 4,41% de doublon à N = 10, 17,41% à N = 20 et dépassent 50% à N = 38 (50,93%). Dans l’espace strict de 900 valeurs (100–999), 50% est atteint à N = 36 (50,81%)."
+      },
+      {
+        "question": "Les 3 chiffres aléatoires sont-ils privés et utilisables comme mot de passe ?",
+        "answer": "Chaque tirage de 3 chiffres aléatoires s’exécute à 100% localement dans le navigateur via Web Crypto sans aucun envoi vers un serveur. Toutefois, ~9,97 bits (1 000 combinaisons) cèdent en quelques millisecondes hors ligne ; ne les utilisez jamais comme mot de passe."
+      }
+    ],
+    "ui": {
+      "countLabel": "Combien de nombres à 3 chiffres",
+      "countHint": "De 1 à {max} à la fois",
+      "leadingZeroLabel": "Autoriser les zéros initiaux (000–999)",
+      "leadingZeroHint": "Activé : 1 000 codes ({on}). Désactivé : 900 entiers stricts ({off}).",
+      "uniqueLabel": "Aucun doublon",
+      "uniqueHint": "Chaque code à 3 chiffres du même lot est garanti unique",
+      "generateButton": "Générer un Nombre à 3 Chiffres",
+      "regenerateButton": "Générer à Nouveau",
+      "resultsTitle": "Nombres à 3 Chiffres Générés",
+      "empty": "Cliquez sur « Générer un Nombre à 3 Chiffres » pour créer un code.",
+      "resultSummary": "Nombre : {count} · Espace : {size} ({range})",
+      "clickToCopy": "Cliquez sur un code pour copier les 3 chiffres",
+      "copySingle": "Copier {code}",
+      "copyButton": "Tout Copier",
+      "copied": "Copié !",
+      "exportTxt": "Exporter TXT",
+      "exportCsv": "Exporter CSV",
+      "csvIndex": "#",
+      "csvNumber": "Nombre à 3 Chiffres",
+      "historyTitle": "Tirages récents",
+      "clearHistory": "Effacer l’historique",
+      "securityTip": "Idéal pour cadenas de valise, tombolas, tickets de file et tests QA—jamais comme mot de passe."
+    },
+    "guide": {
+      "title": "Combinaisons, Entropie et Collisions à 3 Chiffres",
+      "intro": "L’échantillonnage par rejet Web Crypto donne à chaque résultat à 3 chiffres exactement la même probabilité. Consultez ci-dessous la taille d’espace et les probabilités de collision d’anniversaire.",
+      "spaceLeadingTitle": "Avec Zéros Initiaux (000–999)",
+      "spaceLeadingDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50% collision à N = {threshold}",
+      "spaceStrictTitle": "Entiers Stricts à 3 Chiffres (100–999)",
+      "spaceStrictDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50% collision à N = {threshold}",
+      "tableTitle": "Probabilité de Collision d’Anniversaire (Avec Remise)",
+      "tableCaption": "Probabilité exacte d’observer au moins un doublon sur N tirages indépendants avec remise.",
+      "colDraws": "Tirages (N)",
+      "colWithLeading": "000–999 (1 000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choisir Entre 000–999 et 100–999",
+      "compareLeadingTitle": "Codes à Largeur Fixe (000–999)",
+      "compareLeadingBody": "Activez les zéros initiaux pour les cadenas à 3 chiffres, simulations Pick 3, numéros de passage et données QA où 005 ou 089 doivent garder trois caractères.",
+      "compareStrictTitle": "Entiers Stricts à 3 Chiffres (100–999)",
+      "compareStrictBody": "Désactivez les zéros initiaux pour les exercices de calcul, la numérotation de chambres et les échantillons numériques strictement supérieurs ou égaux à 100.",
+      "safetyTitle": "Confidentialité Web Crypto Locale et Limite de Sécurité",
+      "safetyBody": "Tout l’échantillonnage s’effectue localement dans votre navigateur via Web Crypto sans aucun transfert ni journal serveur. Avec 1 000 possibilités (~9,97 bits), réservez les 3 chiffres aux usages sans risque et adoptez un mot de passe robuste pour vos comptes.",
+      "linkFourDigit": "Besoin d’un PIN à 4 chiffres ? Ouvrir le Générateur à 4 Chiffres",
+      "linkFiveDigit": "Besoin de codes à 5 chiffres ? Ouvrir le Générateur à 5 Chiffres",
+      "linkPassword": "Besoin d’un mot de passe solide ? Ouvrir le Générateur de Mots de Passe"
+    }
+  },
+  "fiveDigit": {
+    "name": "Générateur de 5 Chiffres Aléatoires",
+    "title": "Générateur de 5 Chiffres Aléatoires",
+    "subtitle": "Générez de 1 à 50 codes impartiaux de 00000 à 99999 ou des entiers stricts de 10000 à 99999. Activez l’unicité du lot, copiez chaque code en un clic ou exportez en TXT et CSV.",
+    "metaTitle": "5 Chiffres Aléatoires | Générateur 00000–99999",
+    "metaDescription": "Générez 5 chiffres aléatoires de 00000 à 99999 ou entiers stricts en local via Web Crypto. Tirez 1 à 50 codes uniques, avec zéros initiaux, copie et TXT/CSV.",
+    "seoKeywords": {
+      "primary": "5 chiffres aléatoires",
+      "secondary": [
+        "00000 à 99999",
+        "10000 à 99999",
+        "zéros initiaux",
+        "code postal"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Spécifications des 5 Chiffres Aléatoires",
+      "howTo": "Comment Utiliser le Générateur de 5 Chiffres Aléatoires",
+      "useCases": "Usages Courants des Nombres de 00000 à 99999",
+      "faq": "Questions Fréquentes sur les Codes à 5 Chiffres"
+    },
+    "directAnswer": "Un générateur de 5 chiffres aléatoires produit des codes impartiaux de 00000 à 99999 (100 000 combinaisons, ~16,61 bits d’entropie) ou des entiers stricts de 10000 à 99999 (90 000 valeurs, ~16,46 bits) localement dans votre navigateur via échantillonnage par rejet Web Crypto, sans envoi serveur.",
+    "features": [
+      "Tirez de 1 à 50 codes à 5 chiffres sans biais via Web Crypto local",
+      "Basculez entre zéros initiaux (00000–99999, 100 000 codes) et entiers stricts (10000–99999, 90 000 valeurs)",
+      "Assurez des lots sans doublon pour bons de retrait, tombolas et tests QA",
+      "Copiez chaque numéro en un clic ou exportez le lot complet en TXT et CSV",
+      "Tables exactes de combinaisons, entropie et probabilité de collision"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espace 00000–99999",
+        "value": "100 000 (~16,61 bits)"
+      },
+      {
+        "label": "Espace 10000–99999",
+        "value": "90 000 (~16,46 bits)"
+      },
+      {
+        "label": "Seuil 50% collision",
+        "value": "N = 373 (50,07%)"
+      },
+      {
+        "label": "Lot et générateur",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Définir quantité et plage à 5 chiffres",
+        "description": "Choisissez de 1 à 50 codes par tirage. Laissez « Autoriser les zéros initiaux (00000–99999) » coché pour une largeur fixe ou décochez-le pour des entiers dès 10000."
+      },
+      {
+        "title": "Paramétrer l’unicité",
+        "description": "Gardez « Aucun doublon » activé pour garantir que chaque valeur du lot est distincte lors de grands tirages ou de tests de base de données."
+      },
+      {
+        "title": "Générer, copier ou exporter",
+        "description": "Cliquez sur « Générer un Nombre à 5 Chiffres » pour tirer via Web Crypto. Cliquez sur un résultat pour le copier ou exportez en TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Combien de combinaisons existent de 00000 à 99999 contre 10000 à 99999 ?",
+        "answer": "Exactement 100 000 codes existent de 00000 à 99999 (~16,61 bits d’entropie) avec les zéros initiaux, contre 90 000 entiers stricts de 10000 à 99999 (~16,46 bits). Cet espace est 10 fois plus grand que celui à 4 chiffres."
+      },
+      {
+        "question": "Peut-on générer des données de test au format code postal à 5 chiffres ?",
+        "answer": "Activer les zéros initiaux produit des formats valides de code postal français ou américain comme 06000 ou 02138 pour tester les formulaires d’adresse. Les valeurs tirées valident uniquement le format et ne garantissent pas une commune réelle."
+      },
+      {
+        "question": "Comment garder les zéros initiaux comme 00419 à l’ouverture du CSV ?",
+        "answer": "Les fichiers CSV exportés enregistrent littéralement 00419, mais Excel ou Calc suppriment souvent les zéros en tête en convertissant la colonne en nombre. Utilisez l’assistant d’importation et sélectionnez le format Texte."
+      },
+      {
+        "question": "Au bout de combien de tirages les nombres à 5 chiffres entrent-ils en collision ?",
+        "answer": "Sur des tirages indépendants avec remise dans 00000–99999, le risque de collision est de 1,22% à N = 50, 4,83% à N = 100, 18,06% à N = 200 et atteint 50,07% à N = 373. Dans l’espace strict de 90 000 (10000–99999), 50% arrive à N = 354 (50,10%)."
+      },
+      {
+        "question": "Les 5 chiffres aléatoires sont-ils privés et sûrs comme mot de passe fixe ?",
+        "answer": "Toute génération de 5 chiffres aléatoires s’exécute localement dans le navigateur via Web Crypto sans aucun transfert serveur. Cependant, ~16,61 bits (100 000 combinaisons) sont vulnérables hors ligne ; réservez-les aux codes temporaires ou tests, jamais aux mots de passe."
+      }
+    ],
+    "ui": {
+      "countLabel": "Combien de nombres à 5 chiffres",
+      "countHint": "De 1 à {max} à la fois",
+      "leadingZeroLabel": "Autoriser les zéros initiaux (00000–99999)",
+      "leadingZeroHint": "Activé : 100 000 codes ({on}). Désactivé : 90 000 entiers stricts ({off}).",
+      "uniqueLabel": "Aucun doublon",
+      "uniqueHint": "Chaque code à 5 chiffres du même lot est garanti unique",
+      "generateButton": "Générer un Nombre à 5 Chiffres",
+      "regenerateButton": "Générer à Nouveau",
+      "resultsTitle": "Nombres à 5 Chiffres Générés",
+      "empty": "Cliquez sur « Générer un Nombre à 5 Chiffres » pour créer un code.",
+      "resultSummary": "Nombre : {count} · Espace : {size} ({range})",
+      "clickToCopy": "Cliquez sur un code pour copier les 5 chiffres",
+      "copySingle": "Copier {code}",
+      "copyButton": "Tout Copier",
+      "copied": "Copié !",
+      "exportTxt": "Exporter TXT",
+      "exportCsv": "Exporter CSV",
+      "csvIndex": "#",
+      "csvNumber": "Nombre à 5 Chiffres",
+      "historyTitle": "Tirages récents",
+      "clearHistory": "Effacer l’historique",
+      "securityTip": "Idéal pour tests de code postal, codes de retrait et tombolas—jamais comme mot de passe fixe."
+    },
+    "guide": {
+      "title": "Combinaisons, Entropie et Collisions à 5 Chiffres",
+      "intro": "L’échantillonnage par rejet Web Crypto attribue une probabilité identique à chacun des 100 000 codes. Consultez ci-dessous l’espace exact et la courbe de collision d’anniversaire.",
+      "spaceLeadingTitle": "Avec Zéros Initiaux (00000–99999)",
+      "spaceLeadingDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50% collision à N = {threshold}",
+      "spaceStrictTitle": "Entiers Stricts à 5 Chiffres (10000–99999)",
+      "spaceStrictDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50% collision à N = {threshold}",
+      "tableTitle": "Probabilité de Collision d’Anniversaire (Avec Remise)",
+      "tableCaption": "Probabilité exacte d’obtenir au moins un doublon sur N tirages indépendants avec remise.",
+      "colDraws": "Tirages (N)",
+      "colWithLeading": "00000–99999 (100 000)",
+      "colStrict": "10000–99999 (90 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choisir Entre 00000–99999 et 10000–99999",
+      "compareLeadingTitle": "Codes à Largeur Fixe (00000–99999)",
+      "compareLeadingBody": "Activez les zéros initiaux pour des jeux de test au format code postal à 5 chiffres (comme 06000 ou 02138), des codes de retrait et des colonnes texte fixes.",
+      "compareStrictTitle": "Entiers Stricts à 5 Chiffres (10000–99999)",
+      "compareStrictBody": "Désactivez les zéros initiaux pour des exercices de calcul à 5 chiffres, des identifiants numériques simulés et des échantillons strictement entre 10 000 et 99 999.",
+      "safetyTitle": "Confidentialité Web Crypto Locale et Limite de Sécurité",
+      "safetyBody": "Chaque tirage s’effectue localement dans votre navigateur via Web Crypto sans envoi ni conservation sur serveur. À ~16,61 bits d’entropie (100 000 possibilités), un code à 5 chiffres convient aux flux courts à tentatives limitées, jamais aux mots de passe statiques.",
+      "linkFourDigit": "Besoin d’un PIN à 4 chiffres ? Ouvrir le Générateur à 4 Chiffres",
+      "linkSixDigit": "Besoin de codes à 6 chiffres OTP ? Ouvrir le Générateur à 6 Chiffres",
+      "linkPassword": "Besoin d’un mot de passe statique fort ? Ouvrir le Générateur de Mots de Passe"
     }
   }
 }

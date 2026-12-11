@@ -159,7 +159,9 @@
       "errorNotEnough": "Solo {size} numeri diversi rispettano queste impostazioni. Riduci la quantità o spunta “{option}”.",
       "pinNote": "Utile per lotterie, codici delle stanze, giochi ed esercizi. Se lo usi come PIN, spunta “Scarta i numeri facili da indovinare”, non dirlo a nessuno e non riutilizzarlo altrove."
     },
-    "sixDigitNavLink": "6 cifre"
+    "sixDigitNavLink": "6 cifre",
+    "threeDigitNavLink": "3 cifre",
+    "fiveDigitNavLink": "5 cifre"
   },
   "sixDigit": {
     "name": "Generatore di Numeri Casuali a 6 Cifre",
@@ -276,6 +278,270 @@
       "safetyBody": "Con ~19,93 bit di entropia (1.000.000 combinazioni), i codici a 6 cifre sono perfetti per codici monouso (OTP) a scadenza rapida con blocco dei tentativi, biglietti di estrazione e test QA—ma mai come password statica di lungo periodo.",
       "linkPassword": "Ti serve una password forte? Apri il Generatore di Password",
       "linkFourDigit": "Ti servono codici a 4 cifre? Apri il Generatore a 4 Cifre"
+    }
+  },
+  "threeDigit": {
+    "name": "Generatore di 3 Cifre Casuali",
+    "title": "Generatore di 3 Cifre Casuali",
+    "subtitle": "Genera da 1 a 50 codici imparziali da 000 a 999 o interi stretti da 100 a 999. Attiva gli zeri iniziali, evita duplicati nel lotto, copia con un clic o esporta in TXT e CSV.",
+    "metaTitle": "3 Cifre Casuali | Generatore 000–999 Gratuito",
+    "metaDescription": "Genera 3 cifre casuali da 000 a 999 o interi stretti in locale con Web Crypto. Ottieni 1–50 codici unici, con zeri iniziali, copia immediata e export TXT/CSV.",
+    "seoKeywords": {
+      "primary": "3 cifre casuali",
+      "secondary": [
+        "000 a 999",
+        "100 a 999",
+        "zeri iniziali",
+        "lucchetto a 3 cifre"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Specifiche dei Codici da 000 a 999",
+      "howTo": "Come Usare il Generatore di 3 Cifre Casuali",
+      "useCases": "Usi Comuni dei Numeri da 000 a 999",
+      "faq": "Domande Frequenti sui Codici a 3 Cifre"
+    },
+    "directAnswer": "Un generatore di 3 cifre casuali estrae valori imparziali da 000 a 999 (1.000 combinazioni, ~9,97 bit di entropia) o interi stretti da 100 a 999 (900 valori, ~9,81 bit) localmente nel browser tramite campionamento con rifiuto Web Crypto, senza inviare dati a server.",
+    "features": [
+      "Genera da 1 a 50 numeri a 3 cifre senza distorsioni tramite Web Crypto locale",
+      "Alterna zeri iniziali (000–999, 1.000 codici) e interi stretti (100–999, 900 valori)",
+      "Garantisci lotti senza duplicati per lotterie, turni eliminacode e test QA",
+      "Copia ogni codice singolo con un clic oppure esporta interi lotti in TXT e CSV",
+      "Tabelle esatte di spazio chiavi, entropia e probabilità di collisione del compleanno"
+    ],
+    "quickFacts": [
+      {
+        "label": "Spazio 000–999",
+        "value": "1.000 (~9,97 bit)"
+      },
+      {
+        "label": "Spazio 100–999",
+        "value": "900 (~9,81 bit)"
+      },
+      {
+        "label": "Soglia 50% collisione",
+        "value": "N = 38 (50,93%)"
+      },
+      {
+        "label": "Lotto e generatore",
+        "value": "1–50 codici · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Imposta quantità e intervallo a 3 cifre",
+        "description": "Scegli da 1 a 50 numeri per estrazione. Tieni spuntato “Consenti zeri iniziali (000–999)” per codici a larghezza fissa oppure rimuovilo per interi da 100 a 999."
+      },
+      {
+        "title": "Configura unicità nel lotto",
+        "description": "Lascia attivo “Nessun duplicato” quando ogni valore della stessa estrazione deve essere unico, come biglietti o codici di coda."
+      },
+      {
+        "title": "Genera, copia o esporta",
+        "description": "Clicca “Genera Numero a 3 Cifre” per estrarre localmente con Web Crypto. Tocca un codice per copiarlo o usa Copia Tutto, TXT e CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Quante combinazioni esistono da 000 a 999 rispetto a 100 a 999?",
+        "answer": "Esistono esattamente 1.000 codici da 000 a 999 (~9,97 bit di entropia) con gli zeri iniziali attivi, contro esattamente 900 interi stretti da 100 a 999 (~9,81 bit). Entrambi gli spazi usano campionamento uniforme Web Crypto."
+      },
+      {
+        "question": "Quando abilitare gli zeri iniziali e come preservarli nel CSV?",
+        "answer": "Gli zeri iniziali sono indispensabili per codici fissi come 007 o 042 in eliminacode, lotterie e test software. Il file CSV salva gli zeri esattamente come generati; in Excel importa la colonna come Testo per evitare che spariscano."
+      },
+      {
+        "question": "Posso scegliere la combinazione di un lucchetto a 3 cifre da valigia?",
+        "answer": "Attivare gli zeri iniziali copre tutte le 1.000 combinazioni di un lucchetto a 3 cifre (000–999) con probabilità uniforme di 1 su 1.000, evitando sequenze ovvie come 123. Uno spazio da 1.000 valori resta comunque indicato solo per bagagli e usi leggeri."
+      },
+      {
+        "question": "Dopo quante estrazioni i numeri a 3 cifre iniziano a collidere?",
+        "answer": "Per il paradosso del compleanno, estrazioni indipendenti con reinserimento da 000–999 danno 4,41% di collisione a N = 10, 17,41% a N = 20 e superano il 50% a N = 38 (50,93%). Nello spazio di 900 valori (100–999), il 50% arriva a N = 36 (50,81%)."
+      },
+      {
+        "question": "I codici generati sono privati e sicuri come password di accesso?",
+        "answer": "Ogni estrazione di 3 cifre casuali gira al 100% localmente nel browser con Web Crypto senza alcun invio a server esterni. Tuttavia ~9,97 bit (1.000 combinazioni) si violano in millisecondi per forza bruta: non usarle mai come password."
+      }
+    ],
+    "ui": {
+      "countLabel": "Quanti numeri a 3 cifre",
+      "countHint": "Da 1 a {max} alla volta",
+      "leadingZeroLabel": "Consenti zeri iniziali (000–999)",
+      "leadingZeroHint": "Attivo: 1.000 codici ({on}). Disattivo: 900 interi stretti ({off}).",
+      "uniqueLabel": "Nessun duplicato",
+      "uniqueHint": "Ogni codice a 3 cifre nello stesso lotto è garantito unico",
+      "generateButton": "Genera Numero a 3 Cifre",
+      "regenerateButton": "Genera di Nuovo",
+      "resultsTitle": "Numeri a 3 Cifre Generati",
+      "empty": "Clicca “Genera Numero a 3 Cifre” per creare un codice.",
+      "resultSummary": "Quantità: {count} · Spazio: {size} ({range})",
+      "clickToCopy": "Clicca un codice per copiare le 3 cifre",
+      "copySingle": "Copia {code}",
+      "copyButton": "Copia Tutto",
+      "copied": "Copiato!",
+      "exportTxt": "Esporta TXT",
+      "exportCsv": "Esporta CSV",
+      "csvIndex": "#",
+      "csvNumber": "Numero a 3 Cifre",
+      "historyTitle": "Estrazioni recenti",
+      "clearHistory": "Cancella cronologia",
+      "securityTip": "Utile per lucchetti da valigia, lotterie, turni e test QA—mai usare come password di account."
+    },
+    "guide": {
+      "title": "Combinazioni, Entropia e Collisioni a 3 Cifre",
+      "intro": "Il campionamento con rifiuto Web Crypto assegna probabilità identica a ogni valore a 3 cifre. Consulta qui sotto la dimensione esatta dello spazio e le probabilità di collisione.",
+      "spaceLeadingTitle": "Con Zeri Iniziali (000–999)",
+      "spaceLeadingDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "spaceStrictTitle": "Interi Stretti a 3 Cifre (100–999)",
+      "spaceStrictDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "tableTitle": "Probabilità di Collisione del Compleanno (Con Reinserimento)",
+      "tableCaption": "Probabilità esatta di incontrare almeno un duplicato in N estrazioni indipendenti con reinserimento.",
+      "colDraws": "Estrazioni (N)",
+      "colWithLeading": "000–999 (1.000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Scegliere Tra 000–999 e 100–999",
+      "compareLeadingTitle": "Codici a Larghezza Fissa (000–999)",
+      "compareLeadingBody": "Tieni attivi gli zeri iniziali per lucchetti a 3 cifre, simulazioni Pick 3, ticket eliminacode e dati QA dove 005 o 089 devono conservare tre caratteri.",
+      "compareStrictTitle": "Interi Stretti a 3 Cifre (100–999)",
+      "compareStrictBody": "Disattiva gli zeri iniziali per esercizi di aritmetica scolastica, numerazione di camere e campioni numerici strettamente uguali o superiori a 100.",
+      "safetyTitle": "Privacy Locale Web Crypto e Limite di Sicurezza",
+      "safetyBody": "Ogni estrazione viene eseguita interamente nel tuo browser con Web Crypto senza alcun caricamento o registro su server. Con 1.000 combinazioni (~9,97 bit), usa le 3 cifre solo per scopi non critici e scegli password lunghe per proteggere gli account.",
+      "linkFourDigit": "Servono PIN a 4 cifre? Apri il Generatore a 4 Cifre",
+      "linkFiveDigit": "Servono codici CAP a 5 cifre? Apri il Generatore a 5 Cifre",
+      "linkPassword": "Serve una password robusta? Apri il Generatore di Password Casuali"
+    }
+  },
+  "fiveDigit": {
+    "name": "Generatore di 5 Cifre Casuali",
+    "title": "Generatore di 5 Cifre Casuali",
+    "subtitle": "Crea da 1 a 50 codici imparziali da 00000 a 99999 o interi stretti da 10000 a 99999. Evita ripetizioni nel lotto, copia con un clic oppure esporta in TXT e CSV.",
+    "metaTitle": "5 Cifre Casuali | Generatore 00000–99999 Gratuito",
+    "metaDescription": "Genera 5 cifre casuali da 00000 a 99999 o interi stretti in locale con Web Crypto. Crea 1–50 codici unici, con zeri iniziali, copia rapida e export TXT/CSV.",
+    "seoKeywords": {
+      "primary": "5 cifre casuali",
+      "secondary": [
+        "00000 a 99999",
+        "10000 a 99999",
+        "zeri iniziali",
+        "codice postale"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Specifiche dei Codici da 00000 a 99999",
+      "howTo": "Come Usare il Generatore di 5 Cifre Casuali",
+      "useCases": "Usi Comuni dei Numeri da 00000 a 99999",
+      "faq": "Domande Frequenti sui Codici a 5 Cifre"
+    },
+    "directAnswer": "Un generatore di 5 cifre casuali crea valori imparziali da 00000 a 99999 (100.000 combinazioni, ~16,61 bit di entropia) o interi stretti da 10000 a 99999 (90.000 valori, ~16,46 bit) localmente nel browser tramite campionamento con rifiuto Web Crypto, senza invii a server.",
+    "features": [
+      "Genera da 1 a 50 codici a 5 cifre senza distorsioni tramite Web Crypto locale",
+      "Alterna zeri iniziali (00000–99999, 100.000 codici) e interi stretti (10000–99999, 90.000 valori)",
+      "Garantisci lotti unici senza duplicati per buoni ritiro, lotterie e test QA",
+      "Copia ogni singolo codice all’istante oppure esporta il lotto in TXT e CSV",
+      "Tabelle esatte di combinazioni, entropia e probabilità di collisione"
+    ],
+    "quickFacts": [
+      {
+        "label": "Spazio 00000–99999",
+        "value": "100.000 (~16,61 bit)"
+      },
+      {
+        "label": "Spazio 10000–99999",
+        "value": "90.000 (~16,46 bit)"
+      },
+      {
+        "label": "Soglia 50% collisione",
+        "value": "N = 373 (50,07%)"
+      },
+      {
+        "label": "Lotto e generatore",
+        "value": "1–50 codici · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Scegli quantità e intervallo a 5 cifre",
+        "description": "Seleziona tra 1 e 50 codici per lotto. Tieni attivo “Consenti zeri iniziali (00000–99999)” per larghezza fissa o disattivalo per interi da 10000 a 99999."
+      },
+      {
+        "title": "Imposta la regola di unicità",
+        "description": "Mantieni spuntato “Nessun duplicato” affinché ogni numero nel lotto sia distinto per grandi estrazioni, voucher e test di database."
+      },
+      {
+        "title": "Genera, copia o esporta",
+        "description": "Clicca “Genera Numero a 5 Cifre” per estrarre localmente con Web Crypto. Tocca un codice per copiarlo oppure scarica TXT o CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Quante combinazioni esistono da 00000 a 99999 rispetto a 10000 a 99999?",
+        "answer": "Esistono esattamente 100.000 codici da 00000 a 99999 (~16,61 bit di entropia) con gli zeri iniziali, contro 90.000 interi stretti da 10000 a 99999 (~16,46 bit). Lo spazio è 10 volte più ampio di quello a 4 cifre."
+      },
+      {
+        "question": "Posso generare dati di test in formato codice postale CAP a 5 cifre?",
+        "answer": "Attivare gli zeri iniziali produce formati validi di codice postale italiano o USA come 00185 o 02138 per validare moduli indirizzo e test QA. I valori casuali verificano solo il formato e non corrispondono necessariamente a comuni reali."
+      },
+      {
+        "question": "Come conservare gli zeri iniziali come 00419 quando apro il file CSV?",
+        "answer": "I file CSV esportati salvano testualmente valori come 00419, ma i fogli di calcolo spesso li convertono in numeri eliminando gli zeri iniziali. Importa il CSV tramite procedura guidata dati impostando la colonna come Testo."
+      },
+      {
+        "question": "Dopo quante estrazioni iniziano a collidere i numeri a 5 cifre?",
+        "answer": "In estrazioni indipendenti con reinserimento da 00000–99999, la collisione è 1,22% a N = 50, 4,83% a N = 100, 18,06% a N = 200 e raggiunge 50,07% a N = 373. Nello spazio da 90.000 (10000–99999), il 50% si raggiunge a N = 354 (50,10%)."
+      },
+      {
+        "question": "I codici generati sono privati e sicuri come password statica?",
+        "answer": "Ogni generazione di 5 cifre casuali gira localmente nel browser via Web Crypto senza trasferire dati ad alcun server. Tuttavia ~16,61 bit (100.000 combinazioni) non resistono a forza bruta offline: usale per codici temporanei o QA, mai come password."
+      }
+    ],
+    "ui": {
+      "countLabel": "Quanti numeri a 5 cifre",
+      "countHint": "Da 1 a {max} alla volta",
+      "leadingZeroLabel": "Consenti zeri iniziali (00000–99999)",
+      "leadingZeroHint": "Attivo: 100.000 codici ({on}). Disattivo: 90.000 interi stretti ({off}).",
+      "uniqueLabel": "Nessun duplicato",
+      "uniqueHint": "Ogni codice a 5 cifre nello stesso lotto è garantito unico",
+      "generateButton": "Genera Numero a 5 Cifre",
+      "regenerateButton": "Genera di Nuovo",
+      "resultsTitle": "Numeri a 5 Cifre Generati",
+      "empty": "Clicca “Genera Numero a 5 Cifre” per creare un codice.",
+      "resultSummary": "Quantità: {count} · Spazio: {size} ({range})",
+      "clickToCopy": "Clicca un codice per copiare le 5 cifre",
+      "copySingle": "Copia {code}",
+      "copyButton": "Copia Tutto",
+      "copied": "Copiato!",
+      "exportTxt": "Esporta TXT",
+      "exportCsv": "Esporta CSV",
+      "csvIndex": "#",
+      "csvNumber": "Numero a 5 Cifre",
+      "historyTitle": "Estrazioni recenti",
+      "clearHistory": "Cancella cronologia",
+      "securityTip": "Ideale per test di codice postale CAP, buoni ritiro e lotterie—mai usare come password statica."
+    },
+    "guide": {
+      "title": "Combinazioni, Entropia e Collisioni a 5 Cifre",
+      "intro": "Il campionamento con rifiuto Web Crypto assegna identica probabilità a ciascuno dei 100.000 codici. Controlla qui sotto la dimensione esatta dello spazio e le probabilità di collisione.",
+      "spaceLeadingTitle": "Con Zeri Iniziali (00000–99999)",
+      "spaceLeadingDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "spaceStrictTitle": "Interi Stretti a 5 Cifre (10000–99999)",
+      "spaceStrictDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "tableTitle": "Probabilità di Collisione del Compleanno (Con Reinserimento)",
+      "tableCaption": "Probabilità esatta di ottenere almeno un duplicato in N estrazioni indipendenti con reinserimento.",
+      "colDraws": "Estrazioni (N)",
+      "colWithLeading": "00000–99999 (100.000)",
+      "colStrict": "10000–99999 (90.000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Scegliere Tra 00000–99999 e 10000–99999",
+      "compareLeadingTitle": "Codici a Larghezza Fissa (00000–99999)",
+      "compareLeadingBody": "Tieni attivi gli zeri iniziali per dati QA in formato codice postale CAP a 5 cifre (come 00185), codici di ritiro ordine e colonne testo a lunghezza fissa.",
+      "compareStrictTitle": "Interi Stretti a 5 Cifre (10000–99999)",
+      "compareStrictBody": "Disattiva gli zeri iniziali per esercizi matematici a 5 cifre, chiavi primarie numeriche simulate e campionamenti statistici compresi strettamente tra 10.000 e 99.999.",
+      "safetyTitle": "Privacy Locale Web Crypto e Limite di Sicurezza",
+      "safetyBody": "Ogni estrazione gira localmente nel browser via Web Crypto con zero caricamenti o salvataggi su server. Con ~16,61 bit di entropia (100.000 possibilità), i codici a 5 cifre sono adatti a flussi temporanei con limiti di tentativi, ma mai a password statiche.",
+      "linkFourDigit": "Servono PIN a 4 cifre? Apri il Generatore a 4 Cifre",
+      "linkSixDigit": "Servono codici OTP a 6 cifre? Apri il Generatore a 6 Cifre",
+      "linkPassword": "Serve una password statica robusta? Apri il Generatore di Password"
     }
   }
 }

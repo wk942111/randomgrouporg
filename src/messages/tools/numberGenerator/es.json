@@ -159,7 +159,9 @@
       "errorNotEnough": "Solo {size} números distintos cumplen estos ajustes. Reduce la cantidad o marca “{option}”.",
       "pinNote": "Útil para rifas, códigos de sala, juegos y ejercicios. Si lo usas como PIN, marca “Descartar números fáciles de adivinar”, no se lo digas a nadie y no lo repitas en otro sitio."
     },
-    "sixDigitNavLink": "6 cifras"
+    "sixDigitNavLink": "6 cifras",
+    "threeDigitNavLink": "3 cifras",
+    "fiveDigitNavLink": "5 cifras"
   },
   "sixDigit": {
     "name": "Generador de Números Aleatorios de 6 Cifras",
@@ -276,6 +278,270 @@
       "safetyBody": "Con ~19,93 bits de entropía (1.000.000 de combinaciones), los códigos de 6 cifras son adecuados para códigos de un solo uso (OTP) con caducidad y límite de intentos, boletos de rifa y pruebas de software, pero nunca para contraseñas estáticas a largo plazo ni claves de cifrado.",
       "linkPassword": "¿Necesitas una contraseña segura? Abrir Generador de Contraseñas",
       "linkFourDigit": "¿Necesitas códigos de 4 cifras? Abrir Generador de 4 Cifras"
+    }
+  },
+  "threeDigit": {
+    "name": "Generador de 3 Cifras Aleatorias",
+    "title": "Generador de 3 Cifras Aleatorias",
+    "subtitle": "Genera de 1 a 50 códigos imparciales del 000 al 999 o enteros estrictos del 100 al 999. Alterna ceros iniciales, evita repetidos en el lote, copia con un clic o exporta a TXT y CSV.",
+    "metaTitle": "3 Cifras Aleatorias | Generador 000–999 Gratis",
+    "metaDescription": "Genera 3 cifras aleatorias del 000 al 999 o enteros estrictos localmente con Web Crypto. Obtén 1–50 códigos únicos, con ceros iniciales, copia y TXT/CSV.",
+    "seoKeywords": {
+      "primary": "3 cifras aleatorias",
+      "secondary": [
+        "000 al 999",
+        "100 al 999",
+        "ceros iniciales",
+        "candado de 3 cifras"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Especificaciones de las 3 Cifras Aleatorias",
+      "howTo": "Cómo Usar el Generador de 3 Cifras Aleatorias",
+      "useCases": "Usos Comunes de Números del 000 al 999",
+      "faq": "Preguntas Frecuentes sobre Códigos de 3 Cifras"
+    },
+    "directAnswer": "Un generador de 3 cifras aleatorias produce valores imparciales del 000 al 999 (1.000 combinaciones, ~9,97 bits de entropía) o enteros estrictos del 100 al 999 (900 valores, ~9,81 bits) localmente en tu navegador mediante muestreo por rechazo Web Crypto, sin subir datos a servidores.",
+    "features": [
+      "Genera de 1 a 50 códigos de 3 cifras sin sesgo mediante Web Crypto local",
+      "Alterna entre ceros iniciales (000–999, 1.000 códigos) y enteros estrictos (100–999, 900 valores)",
+      "Asegura lotes sin repetidos para rifas, turnos de espera y pruebas QA",
+      "Copia cualquier código individual con un clic o exporta lotes a TXT y CSV",
+      "Tablas deterministas de espacio de claves, entropía y colisión del cumpleaños"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espacio 000–999",
+        "value": "1.000 (~9,97 bits)"
+      },
+      {
+        "label": "Espacio 100–999",
+        "value": "900 (~9,81 bits)"
+      },
+      {
+        "label": "Umbral 50% colisión",
+        "value": "N = 38 (50,93%)"
+      },
+      {
+        "label": "Lote y generador",
+        "value": "1–50 códigos · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Elige cantidad y modo de rango",
+        "description": "Selecciona entre 1 y 50 números por tirada. Deja marcado “Permitir ceros iniciales (000–999)” para ancho fijo o desmárcalo para enteros estrictos del 100 al 999."
+      },
+      {
+        "title": "Configura resultados sin duplicados",
+        "description": "Mantén activado “Sin números repetidos” cuando cada valor del mismo lote deba ser único, como boletos de rifa o números de turno."
+      },
+      {
+        "title": "Genera, copia o exporta",
+        "description": "Pulsa “Generar Número de 3 Cifras” para muestrear localmente con Web Crypto. Haz clic en un resultado para copiarlo o descarga el lote en TXT o CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "¿Cuántas combinaciones hay del 000 al 999 frente al 100 al 999?",
+        "answer": "Existen exactamente 1.000 códigos del 000 al 999 (~9,97 bits de entropía) con ceros iniciales permitidos, mientras que los enteros estrictos del 100 al 999 suman exactamente 900 valores (~9,81 bits). Ambos espacios se muestrean de forma uniforme con Web Crypto."
+      },
+      {
+        "question": "¿Cuándo conviene activar ceros iniciales y cómo conservarlos en CSV?",
+        "answer": "Los ceros iniciales son imprescindibles para códigos de longitud fija como 007 o 042 en turnos, rifas y pruebas de formularios. El archivo CSV conserva cada cero literal; en Excel usa el asistente de importación de datos y marca la columna como Texto."
+      },
+      {
+        "question": "¿Sirve para elegir la clave de un candado de 3 cifras?",
+        "answer": "Activar ceros iniciales cubre las 1.000 combinaciones de un candado de 3 cifras (000 a 999) con idéntica probabilidad de 1 entre 1.000, evitando claves obvias como 123 o fechas. Aun así, 1.000 combinaciones solo son aptas para maletas y usos de bajo riesgo."
+      },
+      {
+        "question": "¿En cuántas extracciones empiezan a repetirse los números de 3 cifras?",
+        "answer": "Según la paradoja del cumpleaños, extraer con reemplazo del 000–999 da un 4,41% de colisión en N = 10, un 17,41% en N = 20 y supera el 50% en N = 38 (50,93%). En el rango de 900 valores (100–999), el umbral del 50% llega en N = 36 (50,81%)."
+      },
+      {
+        "question": "¿Las 3 cifras aleatorias se envían al servidor o sirven como contraseña?",
+        "answer": "Cada sorteo de 3 cifras aleatorias se ejecuta 100% en tu navegador con Web Crypto sin enviar ni guardar nada en servidores. Sin embargo, ~9,97 bits (1.000 combinaciones) se descifran por fuerza bruta en milisegundos, por lo que nunca debes usarlas como contraseña."
+      }
+    ],
+    "ui": {
+      "countLabel": "Cuántos números de 3 cifras",
+      "countHint": "De 1 a {max} a la vez",
+      "leadingZeroLabel": "Permitir ceros iniciales (000–999)",
+      "leadingZeroHint": "Activado: 1.000 códigos ({on}). Desactivado: 900 enteros estrictos ({off}).",
+      "uniqueLabel": "Sin números repetidos",
+      "uniqueHint": "Garantiza que todos los códigos de 3 cifras del lote sean únicos",
+      "generateButton": "Generar Número de 3 Cifras",
+      "regenerateButton": "Generar de Nuevo",
+      "resultsTitle": "Números de 3 Cifras Generados",
+      "empty": "Pulsa “Generar Número de 3 Cifras” para crear un código.",
+      "resultSummary": "Cant.: {count} · Espacio: {size} ({range})",
+      "clickToCopy": "Haz clic en cualquier código para copiar las 3 cifras",
+      "copySingle": "Copiar {code}",
+      "copyButton": "Copiar Todo",
+      "copied": "¡Copiado!",
+      "exportTxt": "Exportar TXT",
+      "exportCsv": "Exportar CSV",
+      "csvIndex": "#",
+      "csvNumber": "Número de 3 Cifras",
+      "historyTitle": "Sorteos recientes",
+      "clearHistory": "Borrar historial",
+      "securityTip": "Útil para rifas, candados de maleta, turnos y pruebas QA; nunca lo uses como contraseña de cuenta."
+    },
+    "guide": {
+      "title": "Combinaciones, Entropía y Colisiones de 3 Cifras",
+      "intro": "El muestreo por rechazo de Web Crypto asigna idéntica probabilidad a cada valor de 3 cifras. Revisa abajo el espacio exacto de combinaciones, la entropía y la tabla de colisión del cumpleaños.",
+      "spaceLeadingTitle": "Con Ceros Iniciales (000–999)",
+      "spaceLeadingDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% colisión en N = {threshold}",
+      "spaceStrictTitle": "Enteros Estrictos (100–999)",
+      "spaceStrictDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% colisión en N = {threshold}",
+      "tableTitle": "Probabilidad de Colisión del Cumpleaños (Con Reemplazo)",
+      "tableCaption": "Probabilidad exacta de obtener al menos un valor repetido en N extracciones independientes con reemplazo.",
+      "colDraws": "Extracciones (N)",
+      "colWithLeading": "000–999 (1.000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Cuándo Elegir 000–999 frente a 100–999",
+      "compareLeadingTitle": "Códigos de Ancho Fijo (000–999)",
+      "compareLeadingBody": "Deja los ceros iniciales activos para candados de 3 cifras, sorteos tipo Pick 3, números de turno y datos de prueba donde 005 o 089 deben conservar tres caracteres.",
+      "compareStrictTitle": "Enteros Estrictos de 3 Cifras (100–999)",
+      "compareStrictBody": "Desactiva los ceros iniciales para ejercicios de matemáticas, numeración de habitaciones y muestras estadísticas que deban ser siempre iguales o mayores a 100.",
+      "safetyTitle": "Privacidad Local Web Crypto y Límite de Seguridad",
+      "safetyBody": "Todo el muestreo corre exclusivamente en tu navegador mediante Web Crypto con cero envíos al servidor. Con solo 1.000 posibilidades (~9,97 bits), reserva las 3 cifras para usos cotidianos y emplea contraseñas largas para proteger cuentas.",
+      "linkFourDigit": "¿Necesitas PIN de 4 cifras? Abrir Generador de 4 Cifras",
+      "linkFiveDigit": "¿Necesitas códigos de 5 cifras? Abrir Generador de 5 Cifras",
+      "linkPassword": "¿Necesitas una contraseña segura? Abrir Generador de Contraseñas"
+    }
+  },
+  "fiveDigit": {
+    "name": "Generador de 5 Cifras Aleatorias",
+    "title": "Generador de 5 Cifras Aleatorias",
+    "subtitle": "Crea de 1 a 50 códigos imparciales del 00000 al 99999 o enteros estrictos del 10000 al 99999. Evita repetidos en el lote, copia cada valor con un clic o exporta a TXT y CSV.",
+    "metaTitle": "5 Cifras Aleatorias | Generador 00000–99999 Gratis",
+    "metaDescription": "Genera 5 cifras aleatorias del 00000 al 99999 o enteros estrictos localmente con Web Crypto. Crea 1–50 códigos únicos, con ceros iniciales, copia y TXT/CSV.",
+    "seoKeywords": {
+      "primary": "5 cifras aleatorias",
+      "secondary": [
+        "00000 al 99999",
+        "10000 al 99999",
+        "ceros iniciales",
+        "código postal"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Especificaciones de las 5 Cifras Aleatorias",
+      "howTo": "Cómo Usar el Generador de 5 Cifras Aleatorias",
+      "useCases": "Usos Comunes de Números del 00000 al 99999",
+      "faq": "Preguntas Frecuentes sobre Códigos de 5 Cifras"
+    },
+    "directAnswer": "Un generador de 5 cifras aleatorias crea valores imparciales del 00000 al 99999 (100.000 combinaciones, ~16,61 bits de entropía) o enteros estrictos del 10000 al 99999 (90.000 valores, ~16,46 bits) localmente en tu navegador mediante muestreo por rechazo Web Crypto, sin subir datos.",
+    "features": [
+      "Genera de 1 a 50 códigos de 5 cifras sin sesgo usando Web Crypto local",
+      "Alterna entre ceros iniciales (00000–99999, 100.000 códigos) y enteros estrictos (10000–99999, 90.000 valores)",
+      "Garantiza lotes únicos sin repetidos para vales de recogida, sorteos y QA",
+      "Copia cualquier resultado individual al instante o exporta lotes en TXT y CSV",
+      "Tablas exactas de combinaciones, entropía y probabilidad de colisión"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espacio 00000–99999",
+        "value": "100.000 (~16,61 bits)"
+      },
+      {
+        "label": "Espacio 10000–99999",
+        "value": "90.000 (~16,46 bits)"
+      },
+      {
+        "label": "Umbral 50% colisión",
+        "value": "N = 373 (50,07%)"
+      },
+      {
+        "label": "Lote y generador",
+        "value": "1–50 códigos · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Selecciona cantidad y rango de 5 cifras",
+        "description": "Elige entre 1 y 50 códigos por lote. Deja activo “Permitir ceros iniciales (00000–99999)” para ancho fijo o desmárcalo para enteros del 10000 al 99999."
+      },
+      {
+        "title": "Ajusta la regla de unicidad",
+        "description": "Mantén marcado “Sin números repetidos” para que cada código del lote sea irrepetible en sorteos masivos, cupones y pruebas de bases de datos."
+      },
+      {
+        "title": "Genera, copia o exporta",
+        "description": "Pulsa “Generar Número de 5 Cifras” para muestrear localmente con Web Crypto. Haz clic en cualquier valor para copiarlo o descarga TXT/CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "¿Cuántas combinaciones existen del 00000 al 99999 frente al 10000 al 99999?",
+        "answer": "Existen exactamente 100.000 códigos del 00000 al 99999 (~16,61 bits de entropía) cuando se permiten ceros iniciales, frente a 90.000 enteros estrictos del 10000 al 99999 (~16,46 bits). Este espacio es 10 veces mayor que el de 4 cifras."
+      },
+      {
+        "question": "¿Puedo generar datos de prueba con formato de código postal de 5 cifras?",
+        "answer": "Activar ceros iniciales genera cadenas con formato de código postal de 5 cifras como 08001 o 02138 para validar formularios y pruebas QA. Los valores aleatorios validan únicamente el formato y no corresponden necesariamente a localidades reales."
+      },
+      {
+        "question": "¿Cómo evitar que Excel elimine los ceros iniciales como 00419 al abrir el CSV?",
+        "answer": "El archivo CSV exportado guarda literalmente valores como 00419, pero las hojas de cálculo suelen convertirlos a número y recortar los ceros del principio. Importa el CSV desde el asistente de datos y asigna el formato Texto a la columna."
+      },
+      {
+        "question": "¿Con cuántas extracciones empiezan a colisionar los números de 5 cifras?",
+        "answer": "En extracciones independientes con reemplazo del 00000–99999, la colisión es 1,22% en N = 50, 4,83% en N = 100, 18,06% en N = 200 y alcanza 50,07% en N = 373. En el rango de 90.000 (10000–99999), el 50% ocurre en N = 354 (50,10%)."
+      },
+      {
+        "question": "¿Las 5 cifras aleatorias son privadas y válidas como contraseña fija?",
+        "answer": "Toda generación de 5 cifras aleatorias corre localmente en tu navegador con Web Crypto sin enviar datos a ningún servidor. No obstante, ~16,61 bits (100.000 opciones) caen rápido ante fuerza bruta offline; úsalas para cupones temporales o QA, nunca como contraseña."
+      }
+    ],
+    "ui": {
+      "countLabel": "Cuántos números de 5 cifras",
+      "countHint": "De 1 a {max} a la vez",
+      "leadingZeroLabel": "Permitir ceros iniciales (00000–99999)",
+      "leadingZeroHint": "Activado: 100.000 códigos ({on}). Desactivado: 90.000 enteros estrictos ({off}).",
+      "uniqueLabel": "Sin números repetidos",
+      "uniqueHint": "Garantiza que todos los códigos de 5 cifras del lote sean únicos",
+      "generateButton": "Generar Número de 5 Cifras",
+      "regenerateButton": "Generar de Nuevo",
+      "resultsTitle": "Números de 5 Cifras Generados",
+      "empty": "Pulsa “Generar Número de 5 Cifras” para crear un código.",
+      "resultSummary": "Cant.: {count} · Espacio: {size} ({range})",
+      "clickToCopy": "Haz clic en cualquier código para copiar las 5 cifras",
+      "copySingle": "Copiar {code}",
+      "copyButton": "Copiar Todo",
+      "copied": "¡Copiado!",
+      "exportTxt": "Exportar TXT",
+      "exportCsv": "Exportar CSV",
+      "csvIndex": "#",
+      "csvNumber": "Número de 5 Cifras",
+      "historyTitle": "Sorteos recientes",
+      "clearHistory": "Borrar historial",
+      "securityTip": "Ideal para pruebas de código postal, códigos de recogida y rifas; nunca lo uses como contraseña fija."
+    },
+    "guide": {
+      "title": "Combinaciones, Entropía y Colisiones de 5 Cifras",
+      "intro": "El muestreo por rechazo de Web Crypto asigna idéntica probabilidad a cada uno de los 100.000 resultados. Consulta abajo el espacio exacto y la tabla de colisión antes de generar lotes grandes.",
+      "spaceLeadingTitle": "Con Ceros Iniciales (00000–99999)",
+      "spaceLeadingDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% colisión en N = {threshold}",
+      "spaceStrictTitle": "Enteros Estrictos (10000–99999)",
+      "spaceStrictDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% colisión en N = {threshold}",
+      "tableTitle": "Probabilidad de Colisión del Cumpleaños (Con Reemplazo)",
+      "tableCaption": "Probabilidad exacta de ver al menos un duplicado en N extracciones independientes con reemplazo.",
+      "colDraws": "Extracciones (N)",
+      "colWithLeading": "00000–99999 (100.000)",
+      "colStrict": "10000–99999 (90.000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Cuándo Elegir 00000–99999 frente a 10000–99999",
+      "compareLeadingTitle": "Códigos de Ancho Fijo (00000–99999)",
+      "compareLeadingBody": "Deja los ceros iniciales activos para datos QA con formato de código postal de 5 cifras (como 08001), códigos de recogida de pedidos y columnas de texto fijas.",
+      "compareStrictTitle": "Enteros Estrictos de 5 Cifras (10000–99999)",
+      "compareStrictBody": "Desactiva los ceros iniciales para ejercicios matemáticos de 5 cifras, claves numéricas simuladas y muestreos estadísticos estrictamente entre 10.000 y 99.999.",
+      "safetyTitle": "Privacidad Local Web Crypto y Límite de Seguridad",
+      "safetyBody": "Cada extracción se ejecuta localmente en tu navegador con Web Crypto sin subida ni registro en servidores. Con ~16,61 bits de entropía (100.000 combinaciones), los códigos de 5 cifras sirven para flujos temporales con límite de intentos, jamás para contraseñas fijas.",
+      "linkFourDigit": "¿Necesitas PIN de 4 cifras? Abrir Generador de 4 Cifras",
+      "linkSixDigit": "¿Necesitas códigos de 6 cifras tipo OTP? Abrir Generador de 6 Cifras",
+      "linkPassword": "¿Necesitas una contraseña estática segura? Abrir Generador de Contraseñas"
     }
   }
 }

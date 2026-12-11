@@ -159,7 +159,9 @@
       "errorNotEnough": "Only {size} different numbers match these settings. Lower the quantity or tick “{option}”.",
       "pinNote": "Handy for raffle numbers, room codes, games and practice. If you use one as a PIN, tick “Skip easy-to-guess numbers”, keep it to yourself and do not reuse it elsewhere."
     },
-    "sixDigitNavLink": "6-digit"
+    "sixDigitNavLink": "6-digit",
+    "threeDigitNavLink": "3-digit",
+    "fiveDigitNavLink": "5-digit"
   },
   "sixDigit": {
     "name": "Random 6-Digit Number Generator",
@@ -276,6 +278,270 @@
       "safetyBody": "At ~19.93 bits of entropy (1,000,000 possibilities), 6-digit numbers are well suited for expiring one-time passcodes (OTP) paired with attempt limits, raffle numbers, pickup codes, and software QA. Never rely on a 6-digit number as a static long-term password or offline encryption key.",
       "linkPassword": "Need a strong static password? Open Random Password Generator",
       "linkFourDigit": "Need 4-digit PINs or codes? Open Random 4-Digit Number Generator"
+    }
+  },
+  "threeDigit": {
+    "name": "Random 3-Digit Number Generator",
+    "title": "Random 3-Digit Number Generator",
+    "subtitle": "Pick 1 to 50 unbiased 3-digit codes from 000 to 999 or strict 3-digit integers from 100 to 999. Switch leading zeros, enforce unique batches, copy in one click, or export TXT and CSV.",
+    "metaTitle": "3-Digit Number Generator | Free 000–999 Random Codes",
+    "metaDescription": "Use this 3-digit number generator to draw 1–50 unbiased 000–999 codes or strict integers locally via Web Crypto. Leading zeros, unique batches, copy, TXT/CSV.",
+    "seoKeywords": {
+      "primary": "3-digit number generator",
+      "secondary": [
+        "000 to 999",
+        "100 to 999",
+        "leading zeros",
+        "pick 3 numbers"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "3-Digit Number Keyspace & Quick Facts",
+      "howTo": "How to Use This 3-Digit Number Generator",
+      "useCases": "Popular Uses for 3-Digit Random Numbers",
+      "faq": "3-Digit Codes & Math FAQ"
+    },
+    "directAnswer": "A 3-digit number generator draws unbiased random 3-digit values from 000 to 999 (1,000 combinations, ~9.97 bits of entropy) or strict integers from 100 to 999 (900 combinations, ~9.81 bits) locally in your browser via Web Crypto rejection sampling with zero server uploads.",
+    "features": [
+      "Draw 1 to 50 unbiased 3-digit values at once using browser-local Web Crypto",
+      "Toggle between leading zeros (000–999, 1,000 codes) and strict integers (100–999, 900 values)",
+      "Guarantee duplicate-free batches with the built-in uniqueness option",
+      "One-click copy for any single code plus batch Copy All, TXT, and CSV export",
+      "Deterministic keyspace, entropy, and birthday collision probability reference tables"
+    ],
+    "quickFacts": [
+      {
+        "label": "000–999 keyspace",
+        "value": "1,000 (~9.97 bits)"
+      },
+      {
+        "label": "100–999 keyspace",
+        "value": "900 (~9.81 bits)"
+      },
+      {
+        "label": "50% collision point",
+        "value": "N = 38 (50.93%)"
+      },
+      {
+        "label": "Batch size & RNG",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Choose batch size and range mode",
+        "description": "Select between 1 and 50 numbers per draw. Keep “Allow leading zeros (000–999)” enabled for fixed-width padded codes, or turn it off to generate strict integers from 100 to 999."
+      },
+      {
+        "title": "Set duplicate handling",
+        "description": "Leave “No duplicate numbers” checked when every result in the same draw must be distinct, such as ticket numbers, locker assignments, or classroom drills."
+      },
+      {
+        "title": "Generate, copy, or export",
+        "description": "Click “Generate 3-Digit Number” to draw instantly via Web Crypto. Click any result tile to copy that single code, or export the full batch as plain TXT or CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many codes exist from 000 to 999 versus 100 to 999?",
+        "answer": "Exactly 1,000 three-digit codes exist from 000 to 999 (~9.97 bits of entropy) when leading zeros are allowed, whereas strict integers from 100 to 999 provide exactly 900 outcomes (~9.81 bits). Both spaces are sampled uniformly using Web Crypto rejection sampling."
+      },
+      {
+        "question": "When should I keep leading zeros enabled for 3-digit codes?",
+        "answer": "Leading zeros are essential for fixed-width identifiers such as 007 or 042 in Pick 3 draws, 3-wheel luggage locks, queue tickets, and CSV fixtures. Disable leading zeros when you need pure arithmetic integers between 100 and 999."
+      },
+      {
+        "question": "Can I use this 3-digit number generator for Pick 3 numbers?",
+        "answer": "A 3-digit number generator with leading zeros enabled covers all 1,000 Pick 3 numbers from 000 to 999 with equal 1-in-1,000 probability per ticket. Turn off “No duplicate numbers” when simulating independent multi-draw tickets."
+      },
+      {
+        "question": "How fast do random 3-digit numbers collide by the birthday paradox?",
+        "answer": "Independent draws with replacement from 000–999 reach a 4.41% duplicate chance at N = 10, 17.41% at N = 20, and cross 50% at N = 38 (50.93%). In the 900-value strict space (100–999), the 50% collision threshold drops to N = 36 (50.81%)."
+      },
+      {
+        "question": "Are generated 3-digit numbers private and safe to use as passwords?",
+        "answer": "Every draw runs 100% locally in your browser with zero data uploaded to any server, and history clears on reload. However, ~9.97 bits (1,000 combinations) can be brute-forced instantaneously, so use 3-digit codes for games, raffles, and testing—never for account passwords."
+      }
+    ],
+    "ui": {
+      "countLabel": "How many 3-digit numbers",
+      "countHint": "From 1 to {max} at once",
+      "leadingZeroLabel": "Allow leading zeros (000–999)",
+      "leadingZeroHint": "On: 1,000 codes ({on}). Off: 900 strict integers ({off}).",
+      "uniqueLabel": "No duplicate numbers",
+      "uniqueHint": "Every 3-digit code in the same batch is guaranteed unique",
+      "generateButton": "Generate 3-Digit Number",
+      "regenerateButton": "Generate Again",
+      "resultsTitle": "Generated 3-Digit Numbers",
+      "empty": "Click “Generate 3-Digit Number” to create a code.",
+      "resultSummary": "Count: {count} · Space: {size} ({range})",
+      "clickToCopy": "Click any code to copy 3 digits",
+      "copySingle": "Copy {code}",
+      "copyButton": "Copy All",
+      "copied": "Copied!",
+      "exportTxt": "Export TXT",
+      "exportCsv": "Export CSV",
+      "csvIndex": "#",
+      "csvNumber": "3-Digit Number",
+      "historyTitle": "Recent draws",
+      "clearHistory": "Clear history",
+      "securityTip": "Great for Pick 3 practice, luggage lock resets, raffles, and test data—never use a 3-digit code as a password."
+    },
+    "guide": {
+      "title": "3-Digit Combinations, Entropy & Collision Math",
+      "intro": "Every draw uses unbiased Web Crypto rejection sampling so all outcomes carry identical probability. Review the exact keyspace sizes, entropy, and birthday collision rates below before picking a range mode.",
+      "spaceLeadingTitle": "With Leading Zeros (000–999)",
+      "spaceLeadingDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "spaceStrictTitle": "Strict 3-Digit Integers (100–999)",
+      "spaceStrictDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "tableTitle": "Birthday Collision Probability (With Replacement)",
+      "tableCaption": "Exact chance of seeing at least one repeated value across N independent draws with replacement.",
+      "colDraws": "Draws (N)",
+      "colWithLeading": "000–999 (1,000)",
+      "colStrict": "100–999 (900)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choosing Between 000–999 and 100–999",
+      "compareLeadingTitle": "Fixed-Width Codes (000–999)",
+      "compareLeadingBody": "Keep leading zeros enabled for Pick 3 simulations, 3-dial combination locks, queue tickets, and QA test fixtures where 004 and 099 must preserve all three characters.",
+      "compareStrictTitle": "Strict 3-Digit Integers (100–999)",
+      "compareStrictBody": "Turn leading zeros off for classroom arithmetic problems, numbered room ranges, and numerical datasets where every value must be at least 100.",
+      "safetyTitle": "Local Web Crypto Privacy & Security Boundary",
+      "safetyBody": "All sampling executes entirely inside your browser via Web Crypto with zero server transmission or logging. Because 1,000 possibilities (~9.97 bits) offer minimal brute-force resistance, reserve 3-digit values for low-risk codes and switch to longer generators for security-sensitive credentials.",
+      "linkFourDigit": "Need 4-digit PINs or codes? Open Random 4-Digit Number Generator",
+      "linkFiveDigit": "Need 5-digit ZIP-style codes? Open Random 5-Digit Number Generator",
+      "linkPassword": "Need a strong account password? Open Random Password Generator"
+    }
+  },
+  "fiveDigit": {
+    "name": "Random 5-Digit Number Generator",
+    "title": "Random 5-Digit Number Generator",
+    "subtitle": "Generate 1 to 50 unbiased 5-digit codes from 00000 to 99999 or strict 5-digit integers from 10000 to 99999. Enforce unique batches, click any code to copy, or export TXT and CSV.",
+    "metaTitle": "5-Digit Number Generator | Free 00000–99999 Codes",
+    "metaDescription": "Use this 5-digit number generator to create 1–50 unbiased 00000–99999 codes or strict integers locally via Web Crypto. Leading zeros, unique batches, TXT/CSV.",
+    "seoKeywords": {
+      "primary": "5-digit number generator",
+      "secondary": [
+        "00000 to 99999",
+        "10000 to 99999",
+        "leading zeros",
+        "5-digit zip code"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "5-Digit Number Keyspace & Quick Facts",
+      "howTo": "How to Use This 5-Digit Number Generator",
+      "useCases": "Popular Uses for 5-Digit Random Numbers",
+      "faq": "5-Digit Codes & Collision Math FAQ"
+    },
+    "directAnswer": "A 5-digit number generator creates unbiased random 5-digit codes from 00000 to 99999 (100,000 combinations, ~16.61 bits of entropy) or strict integers from 10000 to 99999 (90,000 combinations, ~16.46 bits) locally in your browser via Web Crypto rejection sampling with zero uploads.",
+    "features": [
+      "Generate 1 to 50 unbiased 5-digit codes in one click via browser-local Web Crypto",
+      "Switch between leading zeros (00000–99999, 100,000 codes) and strict integers (10000–99999, 90,000 values)",
+      "Guarantee unique numbers per batch with zero repeats when uniqueness is enabled",
+      "Click any single number to copy immediately, or export full batches as TXT or CSV",
+      "Built-in exact combination count, entropy, and birthday collision reference tables"
+    ],
+    "quickFacts": [
+      {
+        "label": "00000–99999 keyspace",
+        "value": "100,000 (~16.61 bits)"
+      },
+      {
+        "label": "10000–99999 keyspace",
+        "value": "90,000 (~16.46 bits)"
+      },
+      {
+        "label": "50% collision point",
+        "value": "N = 373 (50.07%)"
+      },
+      {
+        "label": "Batch size & RNG",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Choose quantity and 5-digit range",
+        "description": "Pick between 1 and 50 codes per batch. Keep “Allow leading zeros (00000–99999)” ticked for fixed-width codes, or untick it for strict integers from 10000 to 99999."
+      },
+      {
+        "title": "Configure uniqueness",
+        "description": "Keep “No duplicate numbers” enabled to ensure every number in your draw is distinct—ideal for event vouchers, raffle tickets, and test IDs."
+      },
+      {
+        "title": "Generate, copy, or export",
+        "description": "Click “Generate 5-Digit Number” to sample locally via Web Crypto. Click any single result to copy it, or use Copy All, Export TXT, and Export CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many combinations exist from 00000 to 99999 versus 10000 to 99999?",
+        "answer": "Exactly 100,000 five-digit codes exist from 00000 to 99999 (~16.61 bits of entropy) with leading zeros allowed, compared with 90,000 strict integers from 10000 to 99999 (~16.46 bits). That is 10 times larger than a 4-digit space."
+      },
+      {
+        "question": "Can I use a 5-digit number generator for 5-digit ZIP code test fixtures?",
+        "answer": "A 5-digit number generator with leading zeros turned on produces valid 5-digit ZIP code formats such as 02138 or 08540 for QA forms and schema validation. Note that random outputs test format rules only and may not correspond to real postal routes."
+      },
+      {
+        "question": "How do I preserve leading zeros when opening exported CSV files?",
+        "answer": "Exported CSV files store values like 00419 verbatim, but spreadsheet apps often strip leading zeros by auto-converting them to numbers. Import the CSV through your spreadsheet Data Import wizard and set the column format to Text."
+      },
+      {
+        "question": "At how many draws do 5-digit numbers start colliding?",
+        "answer": "When sampling independently with replacement from 00000–99999, collision probability is 1.22% at N = 50, 4.83% at N = 100, 18.06% at N = 200, and reaches 50.07% at N = 373. In the 90,000 strict range (10000–99999), the 50% mark arrives at N = 354 (50.10%)."
+      },
+      {
+        "question": "Are 5-digit numbers private and strong enough for static passwords?",
+        "answer": "All generation runs 100% locally in your browser using Web Crypto with zero server upload or tracking. However, ~16.61 bits (100,000 combinations) can be brute-forced offline in fractions of a second, so use 5-digit codes for short-lived vouchers or QA data—not static passwords."
+      }
+    ],
+    "ui": {
+      "countLabel": "How many 5-digit numbers",
+      "countHint": "From 1 to {max} at once",
+      "leadingZeroLabel": "Allow leading zeros (00000–99999)",
+      "leadingZeroHint": "On: 100,000 codes ({on}). Off: 90,000 strict integers ({off}).",
+      "uniqueLabel": "No duplicate numbers",
+      "uniqueHint": "Every 5-digit code in the same batch is guaranteed unique",
+      "generateButton": "Generate 5-Digit Number",
+      "regenerateButton": "Generate Again",
+      "resultsTitle": "Generated 5-Digit Numbers",
+      "empty": "Click “Generate 5-Digit Number” to create a code.",
+      "resultSummary": "Count: {count} · Space: {size} ({range})",
+      "clickToCopy": "Click any code to copy 5 digits",
+      "copySingle": "Copy {code}",
+      "copyButton": "Copy All",
+      "copied": "Copied!",
+      "exportTxt": "Export TXT",
+      "exportCsv": "Export CSV",
+      "csvIndex": "#",
+      "csvNumber": "5-Digit Number",
+      "historyTitle": "Recent draws",
+      "clearHistory": "Clear history",
+      "securityTip": "Ideal for ZIP-format QA data, event vouchers, pickup codes, and raffle tickets—never use as a static password."
+    },
+    "guide": {
+      "title": "5-Digit Combinations, Entropy & Collision Math",
+      "intro": "Unbiased Web Crypto rejection sampling assigns identical probability to every 5-digit outcome. Check the exact keyspace sizes, entropy, and birthday collision table below when planning batch IDs or QA datasets.",
+      "spaceLeadingTitle": "With Leading Zeros (00000–99999)",
+      "spaceLeadingDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "spaceStrictTitle": "Strict 5-Digit Integers (10000–99999)",
+      "spaceStrictDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "tableTitle": "Birthday Collision Probability (With Replacement)",
+      "tableCaption": "Exact probability of at least one duplicate across N independent draws with replacement.",
+      "colDraws": "Draws (N)",
+      "colWithLeading": "00000–99999 (100,000)",
+      "colStrict": "10000–99999 (90,000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choosing Between 00000–99999 and 10000–99999",
+      "compareLeadingTitle": "Fixed-Width Codes (00000–99999)",
+      "compareLeadingBody": "Keep leading zeros on for 5-digit ZIP code test data (such as 02138), pickup or claim codes, order badges, and fixed-length string columns where zero padding matters.",
+      "compareStrictTitle": "Strict 5-Digit Integers (10000–99999)",
+      "compareStrictBody": "Turn leading zeros off for 5-digit math worksheets, numeric primary-key mocks, and statistical samples that must stay strictly between 10,000 and 99,999.",
+      "safetyTitle": "Local Web Crypto Privacy & Security Boundary",
+      "safetyBody": "Every draw runs locally inside your browser via Web Crypto with zero server upload or logging. At ~16.61 bits of entropy (100,000 possibilities), 5-digit codes work well for rate-limited pickup tokens or test records but must never replace a long random password.",
+      "linkFourDigit": "Need 4-digit PINs or codes? Open Random 4-Digit Number Generator",
+      "linkSixDigit": "Need 6-digit OTP-length codes? Open Random 6-Digit Number Generator",
+      "linkPassword": "Need a strong static password? Open Random Password Generator"
     }
   }
 }
