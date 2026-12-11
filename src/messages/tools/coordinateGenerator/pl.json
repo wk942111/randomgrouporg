@@ -1,0 +1,300 @@
+{
+  "name": "Generator Losowych Współrzędnych",
+  "summary": "Generuj równopowierzchniowe losowe współrzędne GPS w DD, DMS i GeoJSON dla całego świata, kontynentów lub własnego obszaru.",
+  "seoKeywords": {
+    "primary": "generator losowych współrzędnych",
+    "secondary": [
+      "losowa szerokość i długość geograficzna",
+      "losowe współrzędne GPS",
+      "próbkowanie sferyczne",
+      "losowe miejsce na Ziemi"
+    ]
+  },
+  "meta": {
+    "title": "Generator Losowych Współrzędnych – GPS Szerokość Długość",
+    "description": "Darmowy generator losowych współrzędnych GPS i szerokości oraz długości geograficznej bez błędu biegunowego. Świat, kontynenty, DD, DMS i GeoJSON lokalnie."
+  },
+  "title": "Generator Losowych Współrzędnych",
+  "subtitle": "Losuj matematycznie równomierne punkty na kuli ziemskiej z mapą rozrzutu SVG offline, zakresami kontynentów i eksportem DD, DMS lub GeoJSON.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Losowej Szerokości i Długości Geograficznej",
+    "howTo": "Jak Wygenerować Losowe Współrzędne GPS",
+    "useCases": "Zastosowania – Losowe Miejsce na Ziemi",
+    "faq": "Generator Losowych Współrzędnych – Najczęstsze Pytania"
+  },
+  "directAnswer": "Generator losowych współrzędnych tworzy bezstronne pary szerokości i długości geograficznej na Ziemi metodą ważenia powierzchni kuli. Zamiast losowania liniowego silnik Web Crypto stosuje transformację arcus sinus w [-90°, 90°] i [-180°, 180°], generując 1–50 punktów DD, DMS lub GeoJSON lokalnie bez wysyłania danych.",
+  "features": [
+    "Równopowierzchniowe próbkowanie sferyczne wzorem φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53-bitowe liczby jednostajne z Web Crypto API przeglądarki (window.crypto.getRandomValues)",
+    "Ustawienia dla świata i 6 kontynentów oraz walidowany własny prostokąt współrzędnych",
+    "Natychmiastowa zmiana między Stopniami Dziesiętnymi (DD), DMS i GeoJSON [lng, lat] (2–6 miejsc)",
+    "Mapa SVG offline bez zewnętrznych kafelków, kopiowanie jednym kliknięciem oraz eksport TXT i CSV UTF-8"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zakres WGS 84",
+      "value": "[-90°, 90°] szer. · [-180°, 180°] dł."
+    },
+    {
+      "label": "Rozkład",
+      "value": "Równopowierzchniowy sferyczny (arcsin)"
+    },
+    {
+      "label": "Liczba i Precyzja",
+      "value": "1–50 punktów · 2–6 miejsc (~0,11 m)"
+    },
+    {
+      "label": "Silnik i Prywatność",
+      "value": "Web Crypto 53 bity · 100% lokalnie w przeglądarce"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz region lub własny obszar",
+      "description": "Wskaż Świat, jeden z sześciu kontynentów lub Własny obszar z walidowaną szerokością ([-90°, 90°]) i długością ([-180°, 180°])."
+    },
+    {
+      "title": "Ustaw format, precyzję i liczbę",
+      "description": "Wybierz DD, DMS lub GeoJSON [lng, lat], ustaw 2–6 miejsc po przecinku i wylosuj 1–50 punktów."
+    },
+    {
+      "title": "Sprawdź mapę SVG i wyeksportuj",
+      "description": "Obejrzyj punkty na mapie offline, kliknij dowolny wpis, aby skopiować, lub pobierz TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Losowa szerokość i długość geograficzna do testów GIS",
+      "description": "Zasilaj bazy przestrzenne, zapytania PostGIS i geokodery poprawnymi ciągami DD lub tablicami GeoJSON [lng, lat]."
+    },
+    {
+      "title": "Losowe współrzędne GPS do Randonautingu",
+      "description": "Ogranicz własny prostokąt wokół swojego miasta, aby wylosować nieoczekiwane punkty spaceru lub zdjęć."
+    },
+    {
+      "title": "Lekcje geografii – losowe miejsce na Ziemi",
+      "description": "Losuj współrzędne kontynentami do quizów z atlasem, nauki półkul i odczytu siatki kartograficznej."
+    },
+    {
+      "title": "Symulacje Monte Carlo przez próbkowanie sferyczne",
+      "description": "Badaj pokrycie planety lub proporcje lądów i oceanów bez zawyżonej gęstości na wysokich szerokościach."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak próbkowanie sferyczne zapobiega skupianiu punktów przy biegunach?",
+      "answer": "Próbkowanie sferyczne przekształca 53-bitową liczbę u wzorem φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Ponieważ równoleżniki kurczą się jak cos(φ), losowanie liniowe podwaja gęstość przy 60°, a waga sinusoidalna zachowuje równe pole."
+    },
+    {
+      "question": "Dlaczego równomierna losowa szerokość i długość geograficzna różni się od płaskiej siatki?",
+      "answer": "Południki zbiegają się na biegunach: 1° długości maleje ze 111,32 km na równiku do 55,66 km przy 60° i 0 km na 90°. Ważenie przez cos(φ) daje każdemu km² równą szansę."
+    },
+    {
+      "question": "Jaki format wybrać dla losowe współrzędne GPS: DD, DMS czy GeoJSON?",
+      "answer": "DD (35.68950, 139.69171) pasuje do map sieciowych i arkuszy. DMS (35°41'22.2\"N, 139°41'30.2\"E) służy w lotnictwie i żegludze, a GeoJSON [lng, lat] podaje długość pierwszą zgodnie z RFC 7946."
+    },
+    {
+      "question": "Jaką dokładność daje 2 do 6 miejsc w Stopniach Dziesiętnych?",
+      "answer": "Na równiku 2 miejsca to ~1,11 km, 3 to ~111 m, 4 to ~11,1 m, 5 to ~1,11 m, a 6 to ~0,11 m. Pięć miejsc wystarcza do testów ulicznych."
+    },
+    {
+      "question": "Jak generator losowych współrzędnych eliminuje błąd modulo?",
+      "answer": "Generator losowych współrzędnych łączy dwie liczby całkowite z metody odrzucania z window.crypto.getRandomValues() (27 i 26 bitów) w 53-bitowy ułamek jednostajny z [0, 1)."
+    },
+    {
+      "question": "Czy generator losowych współrzędnych wysyła obszary lub wyniki na serwer?",
+      "answer": "Nie. Wszelkie obliczenia trygonometryczne, walidacje, statyczna mapa SVG oraz eksport TXT i CSV działają 100% lokalnie w przeglądarce bez połączeń z serwerem ani zewnętrznych kafelków."
+    }
+  ],
+  "guide": {
+    "title": "Poradnik Próbkowania Sferycznego i Zakresów Kontynentów",
+    "intro": "Bezstronne próbkowanie sferyczne koryguje zbieżność południków. Porównaj ramki WGS 84, błąd liniowy i formaty poniżej.",
+    "regionTableTitle": "Zakresy Kontynentalne i Wagi Powierzchni",
+    "regionTableIntro": "Ustawienia losują w obwiedniach WGS 84, których udział w powierzchni Ziemi skaluje się jak Δ(sin φ) × Δλ.",
+    "colRegion": "Region",
+    "colLatBounds": "Szerokość (φ)",
+    "colLngBounds": "Długość (λ)",
+    "colAreaWeight": "Udział i Pole",
+    "regionRows": [
+      {
+        "region": "Świat",
+        "latBounds": "-90° do +90°",
+        "lngBounds": "-180° do +180°",
+        "areaWeight": "100,00% (510,07M km²)"
+      },
+      {
+        "region": "Azja",
+        "latBounds": "-10° do +78°",
+        "lngBounds": "+26° do +180°",
+        "areaWeight": "24,64% (125,66M km²)"
+      },
+      {
+        "region": "Ameryka Północna",
+        "latBounds": "+7° do +72°",
+        "lngBounds": "-168° do -52°",
+        "areaWeight": "13,36% (68,14M km²)"
+      },
+      {
+        "region": "Afryka",
+        "latBounds": "-35° do +38°",
+        "lngBounds": "-18° do +52°",
+        "areaWeight": "11,56% (58,97M km²)"
+      },
+      {
+        "region": "Oceania",
+        "latBounds": "-48° do 0°",
+        "lngBounds": "+110° do +180°",
+        "areaWeight": "7,23% (36,85M km²)"
+      },
+      {
+        "region": "Ameryka Południowa",
+        "latBounds": "-56° do +13°",
+        "lngBounds": "-82° do -34°",
+        "areaWeight": "7,03% (35,84M km²)"
+      },
+      {
+        "region": "Europa",
+        "latBounds": "+35° do +71°",
+        "lngBounds": "-25° do +45°",
+        "areaWeight": "3,62% (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Ułamek pola na kuli 510,07M km²:",
+    "biasTitle": "Sferyczne arcsin(2u − 1) vs. Liniowy Błąd Szerokości",
+    "biasIntro": "Liniowe losowanie szerokości zagęszcza punkty przy biegunach wraz ze spadkiem cos(φ).",
+    "sphericalFormulaLabel": "Równopowierzchniowe Sferyczne",
+    "linearFormulaLabel": "Obciążone Liniowe",
+    "linearWarningNote": "Zawyża gęstość wysokich szerokości o 1 / cos(φ).",
+    "colLatitude": "Szerokość |φ|",
+    "colCosScale": "Skala cos(φ)",
+    "colLonKm": "1° Długości",
+    "colLinearDensity": "Gęstość Liniowa",
+    "colSphericalDensity": "Sferyczna",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0%",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6%",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7%",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0%",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9%",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7%",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "Przy 60° obwód równoleżnika spada do cos(60°) = 50%, dając 2,00× nadgęstość liniową (33,3% punktów powyżej 60° wobec 13,4% rzeczywistego pola).",
+    "formatTitle": "Wybór Formatu: DD, DMS i GeoJSON",
+    "formatIntro": "Przełączaj zapis bez zmiany wylosowanego punktu:",
+    "formatCards": [
+      {
+        "name": "Stopnie Dziesiętne (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Mapy webowe, SQL i arkusze",
+        "notes": "Ułamki [lat, lng] ze znakiem (+N/+E, -S/-W) do sortowania."
+      },
+      {
+        "name": "Stopnie Minuty Sekundy (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Lotnictwo, żegluga i geodezja",
+        "notes": "Dzieli stopnie na 60' i 60\" z oznaczeniem półkul N/S/E/W."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "API RFC 7946, Leaflet i PostGIS",
+        "notes": "Tablica JSON [X, Y] z długością na początku dla zapytań GIS."
+      }
+    ],
+    "privacyTitle": "Losowość Web Crypto i Zero Wysyłania",
+    "privacyBody": "Całe 53-bitowe próbkowanie Web Crypto (window.crypto.getRandomValues), walidacje i statyczna mapa SVG działają 100% lokalnie w przeglądarce bez wysyłania danych ani zewnętrznych kafelków.",
+    "relatedLinksIntro": "Odkryj powiązane narzędzia geograficzne:",
+    "linkCountryGenerator": "Losowanie kraju",
+    "linkCityGenerator": "Generator Losowych Miast",
+    "linkStateGenerator": "Losowanie stanu USA"
+  },
+  "ui": {
+    "regionLabel": "Wybór regionu",
+    "regions": {
+      "global": "Świat (Globalnie)",
+      "northAmerica": "Ameryka Północna",
+      "southAmerica": "Ameryka Południowa",
+      "europe": "Europa",
+      "asia": "Azja",
+      "africa": "Afryka",
+      "oceania": "Oceania",
+      "custom": "Własny Obszar"
+    },
+    "activeBoundsLabel": "Aktywny obszar:",
+    "customBoundsHint": "Podaj szerokość WGS 84 [-90, 90] i długość [-180, 180]:",
+    "minLatLabel": "Min. szer. (°)",
+    "maxLatLabel": "Max. szer. (°)",
+    "minLngLabel": "Min. dł. (°)",
+    "maxLngLabel": "Max. dł. (°)",
+    "errorInvalidNumber": "Wpisz poprawne skończone liczby dla wszystkich czterech granic.",
+    "errorLatRange": "Szerokość musi mieścić się między -90° a 90°.",
+    "errorLngRange": "Długość musi mieścić się między -180° a 180°.",
+    "errorLatOrder": "Minimalna szerokość musi być ostro mniejsza niż maksymalna.",
+    "errorLngOrder": "Minimalna długość musi być ostro mniejsza niż maksymalna.",
+    "formatLabel": "Format wyjściowy",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Miejsca po przecinku",
+    "countLabel": "Liczba współrzędnych (1–{max})",
+    "countHint": "Wylosuj do {max} niezależnych punktów sferycznych w serii.",
+    "generateButton": "Generuj Współrzędne",
+    "regenerateButton": "Generuj Ponownie",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wygenerowane Współrzędne",
+    "copyAll": "Kopiuj Wszystko",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "mapPreviewTitle": "Podgląd Rozrzutu na Mapie",
+    "mapProjectionNote": "Statyczny SVG offline · Równopowierzchniowy",
+    "mapAriaLabel": "Odwzorowanie równoodległościowe świata z {count} wygenerowanymi losowymi współrzędnymi",
+    "selectedPointLabel": "Wybrany punkt:",
+    "clickToCopyHint": "Kliknij dowolną współrzędną lub punkt na mapie, aby skopiować.",
+    "copySingle": "Kopiuj",
+    "empty": "Wybierz region lub własny obszar i kliknij „Generuj Współrzędne”.",
+    "csvLatitude": "Szerokość",
+    "csvLongitude": "Długość",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Region"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "name": "Zufallskoordinaten-Generator",
+  "summary": "Erzeuge unverzerrte sphärische GPS-Koordinaten in DD, DMS und GeoJSON für die ganze Welt, Kontinente oder eigene Begrenzungsrahmen.",
+  "seoKeywords": {
+    "primary": "Zufallskoordinaten Generator",
+    "secondary": [
+      "zufällige Breiten- und Längengrade",
+      "zufällige GPS-Koordinaten",
+      "sphärische Stichprobe",
+      "zufälliger Ort auf der Erde"
+    ]
+  },
+  "meta": {
+    "title": "Zufallskoordinaten-Generator – GPS Breiten- & Längengrade",
+    "description": "Kostenloser Zufallskoordinaten-Generator für unverzerrte GPS-Koordinaten sowie Breiten- und Längengrade. Weltweit oder nach Kontinent in DD, DMS und GeoJSON."
+  },
+  "title": "Zufallskoordinaten-Generator",
+  "subtitle": "Ziehe mathematisch gleichverteilte Punkte auf der Erdkugel mit Offline-SVG-Streudiagramm, Kontinent-Vorgaben und DD-, DMS- oder GeoJSON-Export.",
+  "sectionTitles": {
+    "quickFacts": "Spezifikationen für Breiten- und Längengrade",
+    "howTo": "So erzeugst du zufällige GPS-Koordinaten",
+    "useCases": "Beliebte Anwendungen für zufällige Orte auf der Erde",
+    "faq": "Zufallskoordinaten-Generator – Häufige Fragen"
+  },
+  "directAnswer": "Ein Zufallskoordinaten-Generator liefert unverzerrte Breiten- und Längengrade auf der Erdoberfläche mittels flächentreuer Kugelgewichtung. Statt linearer Ziehung nutzt die Web-Crypto-Engine eine Arkussinus-Transformation in [-90°, 90°] und [-180°, 180°] und erstellt 1 bis 50 DD-, DMS- oder GeoJSON-Punkte lokal ohne Upload.",
+  "features": [
+    "Flächentreue sphärische Stichprobe über φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53-Bit-Gleichverteilung über die Browser-Web-Crypto-API (window.crypto.getRandomValues)",
+    "Weltweite Vorgabe, 6 Kontinente sowie geprüfte eigene Breiten- und Längengrad-Boxen",
+    "Sofortiger Wechsel zwischen Dezimalgrad (DD), DMS und GeoJSON [lng, lat] mit 2–6 Nachkommastellen",
+    "Offline-SVG-Weltkarte ohne externe Kacheln, Klick-Kopie sowie TXT- und UTF-8-CSV-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "WGS-84-Grenzen",
+      "value": "[-90°, 90°] Breite · [-180°, 180°] Länge"
+    },
+    {
+      "label": "Verteilung",
+      "value": "Flächentreu sphärisch (arcsin-Transformation)"
+    },
+    {
+      "label": "Menge & Präzision",
+      "value": "1 bis 50 Punkte · 2–6 Stellen (~0,11 m)"
+    },
+    {
+      "label": "Engine & Datenschutz",
+      "value": "53-Bit Web Crypto · 100 % lokal im Browser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Region oder eigene Box wählen",
+      "description": "Wähle Weltweit, sechs Kontinente oder eine eigene Box mit validierten Breiten- ([-90°, 90°]) und Längengraden ([-180°, 180°])."
+    },
+    {
+      "title": "Format, Präzision und Anzahl festlegen",
+      "description": "Entscheide dich für DD, DMS oder GeoJSON [lng, lat], wähle 2 bis 6 Dezimalstellen und 1 bis 50 Punkte."
+    },
+    {
+      "title": "SVG-Karte prüfen und exportieren",
+      "description": "Kontrolliere die Punkte im Offline-Diagramm, kopiere per Klick oder lade TXT und CSV herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Zufällige Breiten- und Längengrade für GIS-QA",
+      "description": "Befülle Geodatenbanken, PostGIS-Bounding-Box-Abfragen und Geocoder mit sauberen DD- oder GeoJSON-[lng, lat]-Paaren."
+    },
+    {
+      "title": "Zufällige GPS-Koordinaten für Randonauting",
+      "description": "Begrenze eine eigene Box rund um deinen Wohnort, um unerwartete Spazier- oder Fotoziele auszulosen."
+    },
+    {
+      "title": "Geografie-Übungen mit einem zufälligen Ort auf der Erde",
+      "description": "Ziehe blinde Koordinaten pro Kontinent für Atlas-Quizze, Hemisphären-Training und Kartenkunde im Unterricht."
+    },
+    {
+      "title": "Monte-Carlo-Studien durch sphärische Stichprobe",
+      "description": "Prüfe planetare Abdeckung oder Land-Wasser-Anteile ohne polare Verzerrung in hohen Breiten."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie verhindert eine sphärische Stichprobe die Pol-Häufung?",
+      "answer": "Eine sphärische Stichprobe wandelt den 53-Bit-Wert u per φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) um. Da Breitenkreise mit cos(φ) schrumpfen, verdoppelt lineares Ziehen die Dichte bei 60°, während Sinusgewichtung Flächentreue wahrt."
+    },
+    {
+      "question": "Warum weichen gleichverteilte zufällige Breiten- und Längengrade vom flachen Raster ab?",
+      "answer": "Meridiane laufen an den Polen zusammen: 1° Länge schrumpft von 111,32 km am Äquator auf 55,66 km bei 60° und 0 km bei 90°. Erst die cos(φ)-Gewichtung gibt jedem Quadratkilometer gleiche Chance."
+    },
+    {
+      "question": "Welches Format passt für zufällige GPS-Koordinaten: DD, DMS oder GeoJSON?",
+      "answer": "Dezimalgrad (DD, 35.68950, 139.69171) eignet sich für Webkarten und Tabellen. DMS (35°41'22.2\"N, 139°41'30.2\"E) passt zu Luft- und Seefahrt, während GeoJSON [lng, lat] gemäß RFC 7946 die Länge voranstellt."
+    },
+    {
+      "question": "Wie genau sind 2 bis 6 Nachkommastellen in Dezimalgrad?",
+      "answer": "Am Äquator entsprechen 2 Stellen ~1,11 km, 3 ~111 m, 4 ~11,1 m, 5 ~1,11 m und 6 ~0,11 m. Fünf Stellen decken Straßengenauigkeit sauber ab."
+    },
+    {
+      "question": "Wie vermeidet der Zufallskoordinaten-Generator Modulo-Verzerrung?",
+      "answer": "Der Zufallskoordinaten-Generator kombiniert zwei per Verwerfung aus window.crypto.getRandomValues() gewonnene Ganzzahlen (27 und 26 Bit) zu einer 53-Bit-Gleitkommazahl in [0, 1)."
+    },
+    {
+      "question": "Lädt der Zufallskoordinaten-Generator Boxen oder Ergebnisse hoch?",
+      "answer": "Nein. Sämtliche Trigonometrie, Bereichsprüfungen, das statische SVG-Diagramm sowie TXT- und CSV-Exporte laufen 100 % lokal im Browser ohne Server- oder Kartenkachel-Anfragen."
+    }
+  ],
+  "guide": {
+    "title": "Sphärische Stichprobe & Kontinent-Begrenzungsrahmen",
+    "intro": "Unverzerrte Kugelstichproben korrigieren die Meridiankonvergenz zu den Polen. Vergleiche Kontinent-Boxen, linearen Fehler und Formate.",
+    "regionTableTitle": "Kontinent-Boxen & Flächengewichte",
+    "regionTableIntro": "Regionale Vorgaben nutzen WGS-84-Rahmen, deren Erdoberflächenanteil mit Δ(sin φ) × Δλ skaliert.",
+    "colRegion": "Region",
+    "colLatBounds": "Breite (φ)",
+    "colLngBounds": "Länge (λ)",
+    "colAreaWeight": "Flächenanteil & Fläche",
+    "regionRows": [
+      {
+        "region": "Weltweit",
+        "latBounds": "-90° bis +90°",
+        "lngBounds": "-180° bis +180°",
+        "areaWeight": "100,00 % (510,07 Mio. km²)"
+      },
+      {
+        "region": "Asien",
+        "latBounds": "-10° bis +78°",
+        "lngBounds": "+26° bis +180°",
+        "areaWeight": "24,64 % (125,66 Mio. km²)"
+      },
+      {
+        "region": "Nordamerika",
+        "latBounds": "+7° bis +72°",
+        "lngBounds": "-168° bis -52°",
+        "areaWeight": "13,36 % (68,14 Mio. km²)"
+      },
+      {
+        "region": "Afrika",
+        "latBounds": "-35° bis +38°",
+        "lngBounds": "-18° bis +52°",
+        "areaWeight": "11,56 % (58,97 Mio. km²)"
+      },
+      {
+        "region": "Ozeanien",
+        "latBounds": "-48° bis 0°",
+        "lngBounds": "+110° bis +180°",
+        "areaWeight": "7,23 % (36,85 Mio. km²)"
+      },
+      {
+        "region": "Südamerika",
+        "latBounds": "-56° bis +13°",
+        "lngBounds": "-82° bis -34°",
+        "areaWeight": "7,03 % (35,84 Mio. km²)"
+      },
+      {
+        "region": "Europa",
+        "latBounds": "+35° bis +71°",
+        "lngBounds": "-25° bis +45°",
+        "areaWeight": "3,62 % (18,44 Mio. km²)"
+      }
+    ],
+    "regionTableNote": "Flächenanteil auf einer 510,07-Mio.-km²-Kugel:",
+    "biasTitle": "Sphärisches arcsin(2u − 1) vs. lineare Breitenverzerrung",
+    "biasIntro": "Lineare Breitenziehung häuft Punkte nahe den Polen, da Breitenkreise um cos(φ) schrumpfen.",
+    "sphericalFormulaLabel": "Flächentreu sphärisch",
+    "linearFormulaLabel": "Verzerrte lineare Breite",
+    "linearWarningNote": "Übergewichtet hohe Breiten um 1 / cos(φ).",
+    "colLatitude": "Breite |φ|",
+    "colCosScale": "Faktor cos(φ)",
+    "colLonKm": "1° Länge (km)",
+    "colLinearDensity": "Lineare Dichte",
+    "colSphericalDensity": "Sphärisch",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0 %",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6 %",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7 %",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0 %",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9 %",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7 %",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "Bei 60° Breite sinkt der Umfang auf cos(60°) = 50 %, was 2,00× lineare Überdichte ergibt (33,3 % der Punkte oberhalb 60° statt 13,4 % echter Fläche).",
+    "formatTitle": "Formatwahl: DD, DMS und GeoJSON",
+    "formatIntro": "Wechsle Darstellungen ohne den gezogenen Punkt zu ändern:",
+    "formatCards": [
+      {
+        "name": "Dezimalgrad (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Webkarten, SQL & Tabellen",
+        "notes": "Vorzeichenbehaftete [lat, lng]-Dezimalzahlen (+N/+E, -S/-W)."
+      },
+      {
+        "name": "Grad Minuten Sekunden (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Luftfahrt, Nautik & Vermessung",
+        "notes": "Teilt Grad in 60' und 60\" mit expliziten N/S/E/W-Angaben."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC-7946-APIs, Leaflet & PostGIS",
+        "notes": "JSON-Array [X, Y] mit Länge zuerst für GIS-Payloads."
+      }
+    ],
+    "privacyTitle": "Web-Crypto-Zufall & Zero-Upload-Grenze",
+    "privacyBody": "Die 53-Bit-Web-Crypto-Stichprobe (window.crypto.getRandomValues), Bereichsprüfungen und das statische SVG-Diagramm laufen 100 % lokal im Browser ohne externe Kacheln oder Server-Uploads.",
+    "relatedLinksIntro": "Weitere Geografie-Zufallstools entdecken:",
+    "linkCountryGenerator": "Zufälliges Land Generator",
+    "linkCityGenerator": "Zufälliger Stadt-Generator",
+    "linkStateGenerator": "Zufälliger US-Bundesstaat"
+  },
+  "ui": {
+    "regionLabel": "Regionsvorgabe",
+    "regions": {
+      "global": "Weltweit",
+      "northAmerica": "Nordamerika",
+      "southAmerica": "Südamerika",
+      "europe": "Europa",
+      "asia": "Asien",
+      "africa": "Afrika",
+      "oceania": "Ozeanien",
+      "custom": "Eigene Box"
+    },
+    "activeBoundsLabel": "Aktive Box:",
+    "customBoundsHint": "WGS-84-Breite [-90, 90] und -Länge [-180, 180] eingeben:",
+    "minLatLabel": "Min. Breite (°)",
+    "maxLatLabel": "Max. Breite (°)",
+    "minLngLabel": "Min. Länge (°)",
+    "maxLngLabel": "Max. Länge (°)",
+    "errorInvalidNumber": "Bitte gültige endliche Zahlen für alle vier Grenzwerte eingeben.",
+    "errorLatRange": "Breitengrade müssen zwischen -90° und 90° liegen.",
+    "errorLngRange": "Längengrade müssen zwischen -180° und 180° liegen.",
+    "errorLatOrder": "Die minimale Breite muss streng kleiner als die maximale Breite sein.",
+    "errorLngOrder": "Die minimale Länge muss streng kleiner als die maximale Länge sein.",
+    "formatLabel": "Ausgabeformat",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Nachkommastellen",
+    "countLabel": "Anzahl Koordinaten (1–{max})",
+    "countHint": "Bis zu {max} unabhängige Kugelpunkte pro Durchgang.",
+    "generateButton": "Koordinaten erzeugen",
+    "regenerateButton": "Neu erzeugen",
+    "clearButton": "Leeren",
+    "resultsTitle": "Erzeugte Koordinaten",
+    "copyAll": "Alle kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "mapPreviewTitle": "Equirectangular-Streuvorschau",
+    "mapProjectionNote": "Statisches Offline-SVG · Flächentreu",
+    "mapAriaLabel": "Weltkarte in Plattkartenprojektion mit {count} erzeugten Zufallskoordinaten",
+    "selectedPointLabel": "Gewählter Punkt:",
+    "clickToCopyHint": "Klicke auf eine Koordinate oder einen Marker zum Kopieren.",
+    "copySingle": "Kopieren",
+    "empty": "Wähle eine Region oder eigene Box und klicke auf „Koordinaten erzeugen“.",
+    "csvLatitude": "Breitengrad",
+    "csvLongitude": "Längengrad",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Region"
+  }
+}

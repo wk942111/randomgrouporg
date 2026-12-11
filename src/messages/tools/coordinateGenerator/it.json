@@ -1,0 +1,300 @@
+{
+  "name": "Generatore di Coordinate Casuali",
+  "summary": "Genera coordinate GPS sferiche senza distorsioni in DD, DMS e GeoJSON per il mondo, i continenti o aree personalizzate.",
+  "seoKeywords": {
+    "primary": "generatore di coordinate",
+    "secondary": [
+      "latitudine e longitudine casuali",
+      "coordinate GPS casuali",
+      "campionamento sferico uniforme",
+      "luogo casuale sulla Terra"
+    ]
+  },
+  "meta": {
+    "title": "Generatore di Coordinate Casuali – Latitudine Longitudine",
+    "description": "Generatore di coordinate gratuito per latitudine e longitudine casuali e GPS senza distorsioni. Campiona mondo o continenti in DD, DMS e GeoJSON in locale."
+  },
+  "title": "Generatore di Coordinate Casuali",
+  "subtitle": "Campiona punti matematicamente uniformi sulla sfera terrestre con anteprima SVG equirettangolare offline, riquadri regionali ed export DD, DMS o GeoJSON.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche di Latitudine e Longitudine Casuali",
+    "howTo": "Come Generare Coordinate GPS Casuali",
+    "useCases": "Usi Comuni per un Luogo Casuale sulla Terra",
+    "faq": "Domande Frequenti sul Generatore di Coordinate"
+  },
+  "directAnswer": "Un generatore di coordinate produce coppie di latitudine e longitudine senza distorsioni sulla Terra tramite ponderazione d’area sferica. Diversamente dal sorteggio lineare, il motore Web Crypto trasforma il seno in [-90°, 90°] e [-180°, 180°], generando da 1 a 50 punti DD, DMS o GeoJSON localmente senza caricamenti.",
+  "features": [
+    "Campionamento sferico equivalente tramite φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "Valori uniformi a 53 bit generati tramite Web Crypto API del browser (window.crypto.getRandomValues)",
+    "Preimpostazioni globale e 6 continenti più riquadro personalizzato validato in tempo reale",
+    "Passaggio immediato tra Gradi Decimali (DD), DMS e GeoJSON [lng, lat] con 2–6 decimali",
+    "Mappa SVG equirettangolare senza richieste esterne, copia in un clic ed export TXT e CSV UTF-8"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limiti WGS 84",
+      "value": "[-90°, 90°] lat · [-180°, 180°] lng"
+    },
+    {
+      "label": "Distribuzione",
+      "value": "Area sferica uguale (trasformazione arcsin)"
+    },
+    {
+      "label": "Lotto e Precisione",
+      "value": "1–50 punti · 2–6 decimali (~0,11 m)"
+    },
+    {
+      "label": "Motore e Privacy",
+      "value": "Web Crypto 53 bit · 100% locale nel browser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegli una regione o un riquadro personalizzato",
+      "description": "Seleziona Globale, sei continenti o Riquadro personalizzato con limiti validati di latitudine ([-90°, 90°]) e longitudine ([-180°, 180°])."
+    },
+    {
+      "title": "Imposta formato, precisione e quantità",
+      "description": "Scegli DD, DMS o GeoJSON [lng, lat], seleziona da 2 a 6 decimali e genera da 1 a 50 coordinate."
+    },
+    {
+      "title": "Verifica la mappa SVG ed esporta",
+      "description": "Osserva i punti sulla proiezione equirettangolare offline, clicca per copiare o esporta TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Latitudine e longitudine casuali per test GIS",
+      "description": "Popola database spaziali, query PostGIS su bounding box e geocodificatori con stringhe DD o coppie GeoJSON [lng, lat]."
+    },
+    {
+      "title": "Coordinate GPS casuali per il Randonauting",
+      "description": "Limita un riquadro attorno alla tua città per estrarre mete inaspettate per passeggiate o fotografia."
+    },
+    {
+      "title": "Lezioni di geografia con un luogo casuale sulla Terra",
+      "description": "Estrai coordinate per continente per quiz con atlante, lettura degli emisferi e pratica cartografica."
+    },
+    {
+      "title": "Studi Monte Carlo con campionamento sferico uniforme",
+      "description": "Stima copertura planetaria o rapporto terra-mare senza che la distorsione polare alteri la densità ad alte latitudini."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come evita l’accumulo polare il campionamento sferico uniforme?",
+      "answer": "Il campionamento sferico uniforme trasforma il valore u a 53 bit con φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Poiché i paralleli si restringono per cos(φ), il sorteggio lineare raddoppia la densità a 60°, mentre il peso sinusoidale conserva l’area uguale."
+    },
+    {
+      "question": "Perché latitudine e longitudine casuali differiscono da una griglia piana?",
+      "answer": "I meridiani convergono ai poli, riducendo 1° di longitudine da 111,32 km all’Equatore a 55,66 km a 60° e 0 km a 90°. Pesare per cos(φ) assegna uguale probabilità a ogni km²."
+    },
+    {
+      "question": "Quale formato usare per coordinate GPS casuali: DD, DMS o GeoJSON?",
+      "answer": "DD (35.68950, 139.69171) è ideale per mappe web e fogli di calcolo. DMS (35°41'22.2\"N, 139°41'30.2\"E) serve in aviazione e nautica, mentre GeoJSON [lng, lat] mette la longitudine prima per RFC 7946."
+    },
+    {
+      "question": "Quanto sono precisi da 2 a 6 decimali in Gradi Decimali?",
+      "answer": "All’Equatore, 2 decimali equivalgono a ~1,11 km, 3 a ~111 m, 4 a ~11,1 m, 5 a ~1,11 m e 6 a ~0,11 m. Cinque decimali offrono precisione stradale."
+    },
+    {
+      "question": "Come elimina il bias modulo il generatore di coordinate?",
+      "answer": "Il generatore di coordinate combina due interi estratti per rigetto da window.crypto.getRandomValues() (27 e 26 bit) in un float uniforme a 53 bit in [0, 1)."
+    },
+    {
+      "question": "Il generatore di coordinate carica riquadri o risultati sul server?",
+      "answer": "No. Ogni calcolo trigonometrico, controllo, mappa SVG statica ed export TXT o CSV avviene 100% localmente nel browser, senza server né tile esterni."
+    }
+  ],
+  "guide": {
+    "title": "Guida al Campionamento Sferico e Riquadri Continentali",
+    "intro": "Il campionamento sferico senza distorsioni compensa la convergenza dei meridiani. Confronta riquadri WGS 84, errore lineare e formati.",
+    "regionTableTitle": "Riquadri Continentali e Pesi di Superficie",
+    "regionTableIntro": "Le preimpostazioni operano in riquadri WGS 84 la cui quota di superficie terrestre scala con Δ(sin φ) × Δλ.",
+    "colRegion": "Regione",
+    "colLatBounds": "Latitudine (φ)",
+    "colLngBounds": "Longitudine (λ)",
+    "colAreaWeight": "Quota e Area",
+    "regionRows": [
+      {
+        "region": "Globale",
+        "latBounds": "-90° a +90°",
+        "lngBounds": "-180° a +180°",
+        "areaWeight": "100,00% (510,07M km²)"
+      },
+      {
+        "region": "Asia",
+        "latBounds": "-10° a +78°",
+        "lngBounds": "+26° a +180°",
+        "areaWeight": "24,64% (125,66M km²)"
+      },
+      {
+        "region": "Nord America",
+        "latBounds": "+7° a +72°",
+        "lngBounds": "-168° a -52°",
+        "areaWeight": "13,36% (68,14M km²)"
+      },
+      {
+        "region": "Africa",
+        "latBounds": "-35° a +38°",
+        "lngBounds": "-18° a +52°",
+        "areaWeight": "11,56% (58,97M km²)"
+      },
+      {
+        "region": "Oceania",
+        "latBounds": "-48° a 0°",
+        "lngBounds": "+110° a +180°",
+        "areaWeight": "7,23% (36,85M km²)"
+      },
+      {
+        "region": "Sud America",
+        "latBounds": "-56° a +13°",
+        "lngBounds": "-82° a -34°",
+        "areaWeight": "7,03% (35,84M km²)"
+      },
+      {
+        "region": "Europa",
+        "latBounds": "+35° a +71°",
+        "lngBounds": "-25° a +45°",
+        "areaWeight": "3,62% (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Frazione d’area su sfera da 510,07M km²:",
+    "biasTitle": "Seno Sferico arcsin(2u − 1) vs. Distorsione Lineare",
+    "biasIntro": "Il sorteggio lineare della latitudine addensa i punti vicino ai poli man mano che i paralleli si riducono per cos(φ).",
+    "sphericalFormulaLabel": "Sferico Equivalente",
+    "linearFormulaLabel": "Latitudine Lineare Distorta",
+    "linearWarningNote": "Sovracampiona le alte latitudini di 1 / cos(φ).",
+    "colLatitude": "Latitudine |φ|",
+    "colCosScale": "Scala cos(φ)",
+    "colLonKm": "1° Lon (km)",
+    "colLinearDensity": "Densità Lineare",
+    "colSphericalDensity": "Sferica",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0%",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6%",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7%",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0%",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9%",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7%",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "A 60° di latitudine la circonferenza scende a cos(60°) = 50%, causando sovradensità lineare 2,00× (33,3% dei punti oltre 60° contro 13,4% di area reale).",
+    "formatTitle": "Scelta tra DD, DMS e GeoJSON",
+    "formatIntro": "Cambia notazione senza alterare il punto estratto:",
+    "formatCards": [
+      {
+        "name": "Gradi Decimali (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Mappe web, SQL e fogli di calcolo",
+        "notes": "Decimali con segno [lat, lng] (+N/+E, -S/-W) per query e ordinamento."
+      },
+      {
+        "name": "Gradi Minuti Secondi (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Aviazione, nautica e topografia",
+        "notes": "Suddivide i gradi in 60' e 60\" con emisferi N/S/E/W espliciti."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "API RFC 7946, Leaflet e PostGIS",
+        "notes": "Array JSON [X, Y] con longitudine prima pronto per payload GIS."
+      }
+    ],
+    "privacyTitle": "Casualità Web Crypto e Zero Caricamenti",
+    "privacyBody": "Il campionamento Web Crypto a 53 bit (window.crypto.getRandomValues), le validazioni e la mappa SVG statica girano 100% localmente nel browser senza server né richieste esterne.",
+    "relatedLinksIntro": "Scopri altri strumenti geografici correlati:",
+    "linkCountryGenerator": "Generatore di paesi casuali",
+    "linkCityGenerator": "Generatore di Città Casuali",
+    "linkStateGenerator": "Generatore di stati USA casuali"
+  },
+  "ui": {
+    "regionLabel": "Regione predefinita",
+    "regions": {
+      "global": "Globale (Mondo)",
+      "northAmerica": "Nord America",
+      "southAmerica": "Sud America",
+      "europe": "Europa",
+      "asia": "Asia",
+      "africa": "Africa",
+      "oceania": "Oceania",
+      "custom": "Riquadro Personalizzato"
+    },
+    "activeBoundsLabel": "Riquadro attivo:",
+    "customBoundsHint": "Inserisci latitudine WGS 84 [-90, 90] e longitudine [-180, 180]:",
+    "minLatLabel": "Lat. min (°)",
+    "maxLatLabel": "Lat. max (°)",
+    "minLngLabel": "Lng. min (°)",
+    "maxLngLabel": "Lng. max (°)",
+    "errorInvalidNumber": "Inserisci numeri finiti validi per tutti e quattro i limiti.",
+    "errorLatRange": "La latitudine deve restare tra -90° e 90°.",
+    "errorLngRange": "La longitudine deve restare tra -180° e 180°.",
+    "errorLatOrder": "La latitudine minima deve essere strettamente minore della massima.",
+    "errorLngOrder": "La longitudine minima deve essere strettamente minore della massima.",
+    "formatLabel": "Formato di uscita",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Precisione decimale",
+    "countLabel": "Numero di coordinate (1–{max})",
+    "countHint": "Campiona fino a {max} punti sferici indipendenti per lotto.",
+    "generateButton": "Genera Coordinate",
+    "regenerateButton": "Rigenera Coordinate",
+    "clearButton": "Pulisci",
+    "resultsTitle": "Coordinate Generate",
+    "copyAll": "Copia Tutto",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "mapPreviewTitle": "Anteprima Equirettangolare",
+    "mapProjectionNote": "SVG statico offline · Area sferica uguale",
+    "mapAriaLabel": "Proiezione mondiale equirettangolare con {count} coordinate casuali generate",
+    "selectedPointLabel": "Punto selezionato:",
+    "clickToCopyHint": "Clicca su una coordinata o un marcatore sulla mappa per copiare.",
+    "copySingle": "Copia",
+    "empty": "Scegli una regione o un riquadro personalizzato e clicca su “Genera Coordinate”.",
+    "csvLatitude": "Latitudine",
+    "csvLongitude": "Longitudine",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Regione"
+  }
+}

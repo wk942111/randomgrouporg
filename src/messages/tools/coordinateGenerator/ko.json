@@ -1,0 +1,300 @@
+{
+  "name": "랜덤 좌표 생성기",
+  "summary": "구면 균등 샘플링으로 편향 없는 랜덤 위도 경도와 GPS 좌표를 생성합니다. 전 세계, 6대륙, 사용자 지정 경계와 DD·DMS·GeoJSON 출력을 지원합니다.",
+  "seoKeywords": {
+    "primary": "랜덤 좌표 생성기",
+    "secondary": [
+      "랜덤 위도 경도",
+      "랜덤 GPS 좌표",
+      "구면 균등 샘플링",
+      "지구 무작위 위치"
+    ]
+  },
+  "meta": {
+    "title": "랜덤 좌표 생성기 – 구면 랜덤 위도 경도 GPS",
+    "description": "무료 랜덤 좌표 생성기로 편향 없는 랜덤 위도 경도와 랜덤 GPS 좌표를 브라우저에서 즉시 추출하세요. 전 세계, 6대륙, 사용자 지정 경계와 DD·DMS·GeoJSON 내보내기를 지원합니다."
+  },
+  "title": "랜덤 좌표 생성기",
+  "subtitle": "지구 구면 면적에 비례하는 사인 변환으로 공정한 좌표를 추출하고, 오프라인 SVG 산점도 미리보기와 DD, DMS, GeoJSON 내보내기를 제공합니다.",
+  "sectionTitles": {
+    "quickFacts": "랜덤 위도 경도 샘플링 사양",
+    "howTo": "랜덤 GPS 좌표 생성 방법",
+    "useCases": "지구 무작위 위치 주요 활용 사례",
+    "faq": "랜덤 좌표 생성기 자주 묻는 질문"
+  },
+  "directAnswer": "랜덤 좌표 생성기는 지구 구면 면적 가중치로 편향 없는 위도·경도 쌍을 생성합니다. 단순 선형 추출과 달리 53비트 Web Crypto 난수와 아크사인 변환으로 위도 [-90°, 90°], 경도 [-180°, 180°]에서 1~50개의 DD, DMS, GeoJSON 좌표를 브라우저 로컬에서 업로드 없이 생성합니다.",
+  "features": [
+    "구면 등면적 공식 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53비트 Web Crypto 균등 난수(window.crypto.getRandomValues)",
+    "전 세계, 6대륙 WGS 84 프리셋 및 검증된 사용자 지정 경계 상자",
+    "십진도(DD), 도분초(DMS), GeoJSON [lng, lat] 즉시 전환 및 소수 2~6자리",
+    "외부 요청 없는 정적 SVG 산점도, 원클릭 복사 및 TXT·UTF-8 CSV 내보내기"
+  ],
+  "quickFacts": [
+    {
+      "label": "좌표 범위",
+      "value": "[-90°, 90°] 위도 · [-180°, 180°] 경도"
+    },
+    {
+      "label": "확률 분포",
+      "value": "구면 등면적 (arcsin 변환)"
+    },
+    {
+      "label": "수량 및 정밀도",
+      "value": "1~50개 · 소수 2~6자리 (약 0.11 m)"
+    },
+    {
+      "label": "엔진 및 보안",
+      "value": "53비트 Web Crypto · 100% 브라우저 로컬"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "지역 또는 사용자 지정 상자 선택",
+      "description": "전 세계, 6대륙 프리셋을 선택하거나 검증된 위도([-90°, 90°])와 경도([-180°, 180°]) 범위를 입력하세요."
+    },
+    {
+      "title": "형식, 정밀도, 개수 설정",
+      "description": "DD, DMS, GeoJSON [lng, lat] 중 선택하고 소수 2~6자리와 1~50개 수량을 설정합니다."
+    },
+    {
+      "title": "SVG 지도 확인 및 내보내기",
+      "description": "오프라인 정거원통 지도에서 분포를 확인하고 항목 클릭으로 복사하거나 TXT·CSV로 저장합니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "GIS 및 공간 DB 테스트용 랜덤 위도 경도",
+      "description": "PostGIS 경계 질의, 지오펜싱, 역지오코딩 API 테스트에 깔끔한 DD 또는 GeoJSON [lng, lat] 좌표를 제공합니다."
+    },
+    {
+      "title": "야외 탐험과 Randonauting 랜덤 GPS 좌표",
+      "description": "주변 지역의 위도·경도 상자를 지정해 예상치 못한 산책 경유지나 촬영 지점을 공정하게 뽑습니다."
+    },
+    {
+      "title": "지리 수업 지도 훈련용 지구 무작위 위치",
+      "description": "대륙별 블라인드 좌표를 추출해 교실 지도책 퀴즈와 반구 판독 연습에 활용합니다."
+    },
+    {
+      "title": "몬테카를로 연구를 위한 구면 균등 샘플링",
+      "description": "고위도 과밀 왜곡 없이 행성 커버리지나 해륙 비율을 단위 면적당 동일 확률로 검증합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "구면 균등 샘플링은 극지방 쏠림을 어떻게 막나요?",
+      "answer": "구면 균등 샘플링은 53비트 균등 난수 u를 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)으로 변환합니다. 위선 둘레가 cos(φ)로 줄어들어 선형 추출은 60°에서 밀도가 2배가 되지만 사인 가중치는 등면적을 유지합니다."
+    },
+    {
+      "question": "균등한 랜덤 위도 경도가 평면 격자와 다른 이유는?",
+      "answer": "경선은 양극으로 수렴해 경도 1° 거리가 적도 111.32 km에서 60°의 55.66 km, 90°의 0 km로 축소됩니다. cos(φ) 가중치로 모든 1 km²에 동일 확률을 부여합니다."
+    },
+    {
+      "question": "랜덤 GPS 좌표는 DD, DMS, GeoJSON 중 무엇이 맞나요?",
+      "answer": "DD(35.68950, 139.69171)는 웹 지도와 스프레드시트에, DMS(35°41'22.2\"N, 139°41'30.2\"E)는 항공·해도에, GeoJSON [lng, lat]은 RFC 7946 경도 우선 API에 적합합니다."
+    },
+    {
+      "question": "십진도 소수 2~6자리는 얼마나 정밀한가요?",
+      "answer": "적도 기준 2자리는 약 1.11 km, 3자리는 111 m, 4자리는 11.1 m, 5자리는 1.11 m, 6자리는 0.11 m입니다. 도로 수준 QA에는 5자리가 실용적입니다."
+    },
+    {
+      "question": "랜덤 좌표 생성기는 모듈로 편향을 어떻게 제거하나요?",
+      "answer": "랜덤 좌표 생성기는 window.crypto.getRandomValues()에서 기각 샘플링한 27비트와 26비트 정수를 결합해 53비트 [0, 1) 균등 실수를 만듭니다."
+    },
+    {
+      "question": "사용자 지정 상자나 결과가 서버로 업로드되나요?",
+      "answer": "아니요. 모든 구면 연산, 범위 검증, 정적 SVG 지도 및 TXT·CSV 내보내기는 브라우저 내부에서 100% 로컬 실행되며 서버 전송이나 외부 타일 요청이 없습니다."
+    }
+  ],
+  "guide": {
+    "title": "구면 샘플링 수리 및 대륙별 경계 상자 참고표",
+    "intro": "편향 없는 구면 추출은 경선 수렴을 보정합니다. 대륙별 WGS 84 상자, 선형 오차, 좌표 형식 기준을 비교하세요.",
+    "regionTableTitle": "대륙별 경계 상자 및 표면적 가중치",
+    "regionTableIntro": "지역 프리셋은 WGS 84 범위에서 추출하며 표면적 비율은 Δ(sin φ) × Δλ에 비례합니다.",
+    "colRegion": "지역",
+    "colLatBounds": "위도 (φ)",
+    "colLngBounds": "경도 (λ)",
+    "colAreaWeight": "표면적 비율 및 면적",
+    "regionRows": [
+      {
+        "region": "전 세계",
+        "latBounds": "-90° ~ +90°",
+        "lngBounds": "-180° ~ +180°",
+        "areaWeight": "100.00% (5.1007억 km²)"
+      },
+      {
+        "region": "아시아",
+        "latBounds": "-10° ~ +78°",
+        "lngBounds": "+26° ~ +180°",
+        "areaWeight": "24.64% (1.2566억 km²)"
+      },
+      {
+        "region": "북아메리카",
+        "latBounds": "+7° ~ +72°",
+        "lngBounds": "-168° ~ -52°",
+        "areaWeight": "13.36% (6,814만 km²)"
+      },
+      {
+        "region": "아프리카",
+        "latBounds": "-35° ~ +38°",
+        "lngBounds": "-18° ~ +52°",
+        "areaWeight": "11.56% (5,897만 km²)"
+      },
+      {
+        "region": "오세아니아",
+        "latBounds": "-48° ~ 0°",
+        "lngBounds": "+110° ~ +180°",
+        "areaWeight": "7.23% (3,685만 km²)"
+      },
+      {
+        "region": "남아메리카",
+        "latBounds": "-56° ~ +13°",
+        "lngBounds": "-82° ~ -34°",
+        "areaWeight": "7.03% (3,584만 km²)"
+      },
+      {
+        "region": "유럽",
+        "latBounds": "+35° ~ +71°",
+        "lngBounds": "-25° ~ +45°",
+        "areaWeight": "3.62% (1,844만 km²)"
+      }
+    ],
+    "regionTableNote": "5.1007억 km² 구면 면적 비율 공식:",
+    "biasTitle": "구면 사인 arcsin(2u − 1) vs 선형 위도 오차",
+    "biasIntro": "선형 위도 추출은 cos(φ) 축소를 무시해 고위도에 점을 과도하게 집중시킵니다.",
+    "sphericalFormulaLabel": "등면적 구면 추출",
+    "linearFormulaLabel": "편향 선형 위도",
+    "linearWarningNote": "고위도 밀도가 1 / cos(φ)배 과대 표집됩니다.",
+    "colLatitude": "위도 |φ|",
+    "colCosScale": "cos(φ)",
+    "colLonKm": "경도 1° 폭",
+    "colLinearDensity": "선형 밀도",
+    "colSphericalDensity": "구면 밀도",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100.0%",
+        "lonDegreeKm": "111.32 km",
+        "linearBias": "1.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86.6%",
+        "lonDegreeKm": "96.49 km",
+        "linearBias": "1.15×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70.7%",
+        "lonDegreeKm": "78.85 km",
+        "linearBias": "1.41×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50.0%",
+        "lonDegreeKm": "55.66 km",
+        "linearBias": "2.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25.9%",
+        "lonDegreeKm": "28.90 km",
+        "linearBias": "3.86×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8.7%",
+        "lonDegreeKm": "9.73 km",
+        "linearBias": "11.47×",
+        "sphericalDensity": "1.00×"
+      }
+    ],
+    "biasSummary": "위도 60°에서 위선 둘레는 cos(60°) = 50%로 줄어 선형 밀도가 2.00×가 됩니다(60° 이상 비중 33.3%, 실제 면적 13.4%).",
+    "formatTitle": "DD·DMS·GeoJSON 형식 선택",
+    "formatIntro": "형식을 바꿔도 원본 샘플 좌표값은 그대로 유지됩니다.",
+    "formatCards": [
+      {
+        "name": "십진도 (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "웹 지도, SQL, 스프레드시트",
+        "notes": "부호 [위도, 경도] 소수(+N/+E, -S/-W)로 정렬에 유리합니다."
+      },
+      {
+        "name": "도분초 (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "항공, 해도, 측량",
+        "notes": "60분·60초 분할과 N/S/E/W 방위 기호를 표기합니다."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946 API, Leaflet, PostGIS",
+        "notes": "경도 우선 [X, Y] JSON 배열로 GIS 요청에 바로 사용합니다."
+      }
+    ],
+    "privacyTitle": "Web Crypto 로컬 난수 및 제로 업로드",
+    "privacyBody": "53비트 Web Crypto 난수(window.crypto.getRandomValues), 범위 검증 및 정적 SVG 지도는 100% 브라우저 로컬에서 실행되며 서버 업로드나 외부 타일 요청이 없습니다.",
+    "relatedLinksIntro": "관련 지리 랜덤 도구:",
+    "linkCountryGenerator": "랜덤 나라 뽑기",
+    "linkCityGenerator": "랜덤 도시 생성기",
+    "linkStateGenerator": "랜덤 미국 주 뽑기"
+  },
+  "ui": {
+    "regionLabel": "지역 프리셋",
+    "regions": {
+      "global": "전 세계 (지구 전체)",
+      "northAmerica": "북아메리카",
+      "southAmerica": "남아메리카",
+      "europe": "유럽",
+      "asia": "아시아",
+      "africa": "아프리카",
+      "oceania": "오세아니아",
+      "custom": "사용자 지정 상자"
+    },
+    "activeBoundsLabel": "적용 경계:",
+    "customBoundsHint": "WGS 84 위도 [-90, 90] 및 경도 [-180, 180] 범위를 입력하세요:",
+    "minLatLabel": "최소 위도 (°)",
+    "maxLatLabel": "최대 위도 (°)",
+    "minLngLabel": "최소 경도 (°)",
+    "maxLngLabel": "최대 경도 (°)",
+    "errorInvalidNumber": "네 개의 경계 상자 좌표에 모두 유효한 숫자를 입력해 주세요.",
+    "errorLatRange": "위도 값은 -90°에서 90° 사이여야 합니다.",
+    "errorLngRange": "경도 값은 -180°에서 180° 사이여야 합니다.",
+    "errorLatOrder": "최소 위도는 최대 위도보다 반드시 작아야 합니다.",
+    "errorLngOrder": "최소 경도는 최대 경도보다 반드시 작아야 합니다.",
+    "formatLabel": "출력 형식",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "소수점 정밀도",
+    "countLabel": "좌표 생성 개수 (1–{max})",
+    "countHint": "한 번에 최대 {max}개의 독립 구면 좌표를 추출할 수 있습니다.",
+    "generateButton": "좌표 생성",
+    "regenerateButton": "좌표 다시 생성",
+    "clearButton": "초기화",
+    "resultsTitle": "생성된 랜덤 좌표",
+    "copyAll": "전체 복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "mapPreviewTitle": "정거원통 산점도 미리보기",
+    "mapProjectionNote": "정적 오프라인 SVG · 구면 등면적 샘플링",
+    "mapAriaLabel": "생성된 랜덤 좌표 {count}개를 표시한 정거원통 세계 지도",
+    "selectedPointLabel": "선택된 지점:",
+    "clickToCopyHint": "좌표 항목이나 지도 마커를 클릭하면 클립보드에 즉시 복사됩니다.",
+    "copySingle": "복사",
+    "empty": "지역 프리셋이나 사용자 지정 상자를 선택한 뒤 “좌표 생성”을 눌러주세요.",
+    "csvLatitude": "위도",
+    "csvLongitude": "경도",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "지역"
+  }
+}

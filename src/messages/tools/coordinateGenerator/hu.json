@@ -1,0 +1,300 @@
+{
+  "name": "Véletlen Koordináta Generátor",
+  "summary": "Generálj torzításmentes gömbi véletlen GPS koordinátákat DD, DMS és GeoJSON formátumban globális, kontinens- vagy egyéni határolódobozban.",
+  "seoKeywords": {
+    "primary": "véletlen koordináta generátor",
+    "secondary": [
+      "véletlen szélesség és hosszúság",
+      "véletlen GPS koordináták",
+      "gömbi egyenletes mintavétel",
+      "véletlen hely a Földön"
+    ]
+  },
+  "meta": {
+    "title": "Véletlen Koordináta Generátor – GPS Szélesség & Hosszúság",
+    "description": "Ingyenes véletlen koordináta generátor torzításmentes GPS koordinátákhoz, szélesség és hosszúság értékekhez. Globális, kontinens, DD, DMS és GeoJSON helyben."
+  },
+  "title": "Véletlen Koordináta Generátor",
+  "subtitle": "Sorsolj matematikailag egyenletes pontokat a földgömbön offline ekvidisztáns SVG szórástérképpel, kontinens-előbeállításokkal és DD, DMS vagy GeoJSON exporttal.",
+  "sectionTitles": {
+    "quickFacts": "Véletlen Szélesség és Hosszúság Specifikációk",
+    "howTo": "Hogyan Generálj Véletlen GPS Koordinátákat",
+    "useCases": "Népszerű Felhasználások – Véletlen Hely a Földön",
+    "faq": "Véletlen Koordináta Generátor – Gyakori Kérdések"
+  },
+  "directAnswer": "A véletlen koordináta generátor gömbfelületi súlyozással állít elő torzításmentes szélességi és hosszúsági párokat a Földön. A lineáris sorsolástól eltérően a Web Crypto motor arkuszszinusz-transzformációval dolgozik [-90°, 90°] és [-180°, 180°] között, 1–50 DD, DMS vagy GeoJSON pontot generálva helyben, feltöltés nélkül.",
+  "features": [
+    "Területtartó gömbi egyenletes mintavétel a φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) képlettel",
+    "53 bites egyenletes véletlen számok a böngésző Web Crypto API-jával (window.crypto.getRandomValues)",
+    "Globális és 6 kontinens-előbeállítás, valamint valós időben ellenőrzött egyéni határolódoboz",
+    "Azonnali váltás Decimális Fok (DD), DMS és GeoJSON [lng, lat] között 2–6 tizedes pontossággal",
+    "Külső térképcsempék nélküli statikus SVG szóráskép, egykattintásos másolás, TXT és UTF-8 CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "WGS 84 Határok",
+      "value": "[-90°, 90°] szél. · [-180°, 180°] hossz."
+    },
+    {
+      "label": "Eloszlás",
+      "value": "Területtartó gömbi (arcsin transzformáció)"
+    },
+    {
+      "label": "Mennyiség és Pontosság",
+      "value": "1–50 pont · 2–6 tizedes (~0,11 m)"
+    },
+    {
+      "label": "Motor és Adatvédelem",
+      "value": "53 bites Web Crypto · 100% helyi böngészőben"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz régiót vagy egyéni dobozt",
+      "description": "Kattints a Globális, hat kontinens vagy Egyéni doboz opcióra ellenőrzött szélességi ([-90°, 90°]) és hosszúsági ([-180°, 180°]) határokkal."
+    },
+    {
+      "title": "Állítsd be a formátumot, pontosságot és darabszámot",
+      "description": "Válassz DD, DMS vagy GeoJSON [lng, lat] formátumot, 2–6 tizedesjegyet és 1–50 koordinátát."
+    },
+    {
+      "title": "Nézd meg az SVG térképet és exportálj",
+      "description": "Ellenőrizd a pontokat az offline vetületen, kattints bármelyikre a másoláshoz, vagy mentsd TXT és CSV fájlba."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Véletlen szélesség és hosszúság GIS teszteléshez",
+      "description": "Tölts fel téradatbázisokat, PostGIS bounding-box lekérdezéseket és geokódolókat tiszta DD vagy GeoJSON [lng, lat] párokkal."
+    },
+    {
+      "title": "Véletlen GPS koordináták Randonauting túrákhoz",
+      "description": "Szűkíts egy egyéni dobozt a városod köré, és sorsolj váratlan séta- vagy fotóhelyszíneket."
+    },
+    {
+      "title": "Földrajzórákhoz véletlen hely a Földön",
+      "description": "Húzz vak koordinátákat kontinensenként atlaszkvízekhez, félgömb-felismeréshez és térképolvasási gyakorlatokhoz."
+    },
+    {
+      "title": "Monte Carlo vizsgálatok gömbi egyenletes mintavétellel",
+      "description": "Becsüld a szárazföld-óceán arányt vagy műholdas lefedettséget a magas szélességek sűrűsödési hibája nélkül."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan előzi meg a gömbi egyenletes mintavétel a sarki torlódást?",
+      "answer": "A gömbi egyenletes mintavétel a 53 bites u értéket a φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) képlettel alakítja át. Mivel a szélességi körök cos(φ) arányban szűkülnek, a lineáris sorsolás 60°-nál megduplázza a sűrűséget, míg a szinuszsúlyozás területtartó marad."
+    },
+    {
+      "question": "Miért tér el a véletlen szélesség és hosszúság a sík rácstól?",
+      "answer": "A hosszúsági körök a sarkokon találkoznak: 1° hosszúság az Egyenlítőn 111,32 km, 60°-on 55,66 km, 90°-on 0 km. A cos(φ) súlyozás ad minden négyzetkilométernek azonos esélyt."
+    },
+    {
+      "question": "Melyik formátum illik a véletlen GPS koordinátákhoz: DD, DMS vagy GeoJSON?",
+      "answer": "A DD (35.68950, 139.69171) webtérképekhez és táblázatokhoz, a DMS (35°41'22.2\"N, 139°41'30.2\"E) repüléshez és hajózáshoz, a GeoJSON [lng, lat] pedig az RFC 7946 szerinti hosszúság-előre API-khoz ideális."
+    },
+    {
+      "question": "Milyen pontosságot jelent 2–6 tizedesjegy Decimális Foknál?",
+      "answer": "Az Egyenlítőnél 2 tizedes ~1,11 km, 3 ~111 m, 4 ~11,1 m, 5 ~1,11 m, 6 pedig ~0,11 m. Utcaszintű QA-hoz 5 tizedesjegy az optimális."
+    },
+    {
+      "question": "Hogyan kerüli el a véletlen koordináta generátor a moduló-torzítást?",
+      "answer": "A véletlen koordináta generátor a window.crypto.getRandomValues() visszautasításos eljárásával nyert 27 és 26 bites egészekből képez 53 bites egyenletes törtet a [0, 1) intervallumon."
+    },
+    {
+      "question": "Feltöltődnek-e a határolódobozok vagy eredmények külső szerverre?",
+      "answer": "Nem. Minden trigonometriai számítás, ellenőrzés, statikus SVG térkép és TXT vagy CSV export 100%-ban helyben fut a böngészőben, szerverhívás és külső térképcsempék nélkül."
+    }
+  ],
+  "guide": {
+    "title": "Gömbi Mintavétel és Kontinens Határolódoboz Referencia",
+    "intro": "A torzításmentes gömbi mintavétel kompenzálja a meridiánok összetartását. Vesd össze a WGS 84 dobozokat, a lineáris hibát és a formátumokat.",
+    "regionTableTitle": "Kontinens Határolódobozok és Területsúlyok",
+    "regionTableIntro": "Az előbeállítások WGS 84 keretekben mintavételeznek, amelyek földi felszínaránya Δ(sin φ) × Δλ szerint alakul.",
+    "colRegion": "Régió",
+    "colLatBounds": "Szélesség (φ)",
+    "colLngBounds": "Hosszúság (λ)",
+    "colAreaWeight": "Arány és Terület",
+    "regionRows": [
+      {
+        "region": "Globális",
+        "latBounds": "-90° – +90°",
+        "lngBounds": "-180° – +180°",
+        "areaWeight": "100,00% (510,07M km²)"
+      },
+      {
+        "region": "Ázsia",
+        "latBounds": "-10° – +78°",
+        "lngBounds": "+26° – +180°",
+        "areaWeight": "24,64% (125,66M km²)"
+      },
+      {
+        "region": "Észak-Amerika",
+        "latBounds": "+7° – +72°",
+        "lngBounds": "-168° – -52°",
+        "areaWeight": "13,36% (68,14M km²)"
+      },
+      {
+        "region": "Afrika",
+        "latBounds": "-35° – +38°",
+        "lngBounds": "-18° – +52°",
+        "areaWeight": "11,56% (58,97M km²)"
+      },
+      {
+        "region": "Óceánia",
+        "latBounds": "-48° – 0°",
+        "lngBounds": "+110° – +180°",
+        "areaWeight": "7,23% (36,85M km²)"
+      },
+      {
+        "region": "Dél-Amerika",
+        "latBounds": "-56° – +13°",
+        "lngBounds": "-82° – -34°",
+        "areaWeight": "7,03% (35,84M km²)"
+      },
+      {
+        "region": "Európa",
+        "latBounds": "+35° – +71°",
+        "lngBounds": "-25° – +45°",
+        "areaWeight": "3,62% (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Területarány az 510,07M km²-es gömbön:",
+    "biasTitle": "Gömbi arcsin(2u − 1) vs. Lineáris Szélességi Torzítás",
+    "biasIntro": "A lineáris szélesség-sorsolás a sarkoknál sűríti a pontokat a cos(φ) csökkenése miatt.",
+    "sphericalFormulaLabel": "Területtartó Gömbi",
+    "linearFormulaLabel": "Torzított Lineáris Szélesség",
+    "linearWarningNote": "1 / cos(φ) arányban felülreprezentálja a magas szélességeket.",
+    "colLatitude": "Szélesség |φ|",
+    "colCosScale": "cos(φ) arány",
+    "colLonKm": "1° hossz. (km)",
+    "colLinearDensity": "Lineáris Sűrűség",
+    "colSphericalDensity": "Gömbi",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0%",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6%",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7%",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0%",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9%",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7%",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "60° szélességnél a kör kerülete cos(60°) = 50%-ra csökken, ami 2,00× lineáris túlsűrűséget okoz (a pontok 33,3%-a esik 60° fölé a valós 13,4% terület helyett).",
+    "formatTitle": "DD, DMS és GeoJSON Formátumválasztás",
+    "formatIntro": "Válts megjelenítést a sorsolt pont módosítása nélkül:",
+    "formatCards": [
+      {
+        "name": "Decimális Fok (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Webtérképek, SQL és táblázatok",
+        "notes": "Előjeles [lat, lng] tizedesek (+N/+E, -S/-W) rendezéshez."
+      },
+      {
+        "name": "Fok Perc Másodperc (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Repülés, hajózás és földmérés",
+        "notes": "60' és 60\" bontás egyértelmű N/S/E/W égtájjal."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946 API-k, Leaflet és PostGIS",
+        "notes": "Hosszúság-előre [X, Y] JSON tömb GIS adatcseréhez."
+      }
+    ],
+    "privacyTitle": "Web Crypto Véletlen és Nulla Feltöltés",
+    "privacyBody": "Az 53 bites Web Crypto mintavétel (window.crypto.getRandomValues), az ellenőrzés és a statikus SVG térkép 100%-ban helyben fut a böngészőben, külső szerver- vagy csempekérés nélkül.",
+    "relatedLinksIntro": "Fedezd fel a kapcsolódó földrajzi eszközöket:",
+    "linkCountryGenerator": "Véletlen ország generátor",
+    "linkCityGenerator": "Véletlen Város Generátor",
+    "linkStateGenerator": "Véletlen USA-állam generátor"
+  },
+  "ui": {
+    "regionLabel": "Régió előbeállítás",
+    "regions": {
+      "global": "Globális (Világ)",
+      "northAmerica": "Észak-Amerika",
+      "southAmerica": "Dél-Amerika",
+      "europe": "Európa",
+      "asia": "Ázsia",
+      "africa": "Afrika",
+      "oceania": "Óceánia",
+      "custom": "Egyéni Doboz"
+    },
+    "activeBoundsLabel": "Aktív keret:",
+    "customBoundsHint": "Adj meg WGS 84 szélességet [-90, 90] és hosszúságot [-180, 180]:",
+    "minLatLabel": "Min. szél. (°)",
+    "maxLatLabel": "Max. szél. (°)",
+    "minLngLabel": "Min. hossz. (°)",
+    "maxLngLabel": "Max. hossz. (°)",
+    "errorInvalidNumber": "Adj meg érvényes véges számot mind a négy határhoz.",
+    "errorLatRange": "A szélességnek -90° és 90° között kell lennie.",
+    "errorLngRange": "A hosszúságnak -180° és 180° között kell lennie.",
+    "errorLatOrder": "A minimális szélesség szigorúan kisebb legyen a maximálisnál.",
+    "errorLngOrder": "A minimális hosszúság szigorúan kisebb legyen a maximálisnál.",
+    "formatLabel": "Kimeneti formátum",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Tizedes pontosság",
+    "countLabel": "Koordináták száma (1–{max})",
+    "countHint": "Legfeljebb {max} független gömbi pont sorozatonként.",
+    "generateButton": "Koordináták Generálása",
+    "regenerateButton": "Újragenerálás",
+    "clearButton": "Törlés",
+    "resultsTitle": "Generált Koordináták",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva!",
+    "exportTxt": "TXT exportálás",
+    "exportCsv": "CSV exportálás",
+    "mapPreviewTitle": "Ekvidisztáns Szórástérkép",
+    "mapProjectionNote": "Statikus offline SVG · Területtartó gömbi",
+    "mapAriaLabel": "Ekvidisztáns világtérkép {count} generált véletlen koordinátával",
+    "selectedPointLabel": "Kijelölt pont:",
+    "clickToCopyHint": "Kattints bármely koordinátára vagy térképjelölőre a másoláshoz.",
+    "copySingle": "Másolás",
+    "empty": "Válassz régiót vagy egyéni dobozt, majd kattints a „Koordináták Generálása” gombra.",
+    "csvLatitude": "Szélesség",
+    "csvLongitude": "Hosszúság",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Régió"
+  }
+}

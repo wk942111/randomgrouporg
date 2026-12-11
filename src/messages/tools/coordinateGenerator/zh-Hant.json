@@ -1,0 +1,300 @@
+{
+  "name": "隨機座標產生器",
+  "summary": "採用球面等面積演算法產生無偏隨機經緯度與GPS座標，支援全球、六大洲及自訂邊界框，匯出 DD、DMS 與 GeoJSON。",
+  "seoKeywords": {
+    "primary": "隨機座標產生器",
+    "secondary": [
+      "隨機經緯度",
+      "隨機GPS座標",
+      "球面等面積採樣",
+      "地球隨機位置"
+    ]
+  },
+  "meta": {
+    "title": "隨機座標產生器 – 球面隨機經緯度與GPS座標",
+    "description": "免費線上隨機座標產生器，按球面權重抽取無偏隨機經緯度與隨機GPS座標。支援全球、六大洲或自訂邊界框，離線SVG散點預覽並匯出DD、DMS與GeoJSON。"
+  },
+  "title": "隨機座標產生器",
+  "subtitle": "在地球球面上按面積均勻採樣經緯度座標，內建離線等距圓柱 SVG 散點預覽、區域預設及 DD、DMS、GeoJSON 匯出。",
+  "sectionTitles": {
+    "quickFacts": "隨機經緯度採樣規格參數",
+    "howTo": "如何產生隨機GPS座標",
+    "useCases": "地球隨機位置常見應用場景",
+    "faq": "隨機座標產生器常見問題"
+  },
+  "directAnswer": "隨機座標產生器按地球球面面積權重產生無偏經緯度座標，消除極地聚集失真。瀏覽器本地呼叫 53 位元 Web Crypto 亂數，透過反正弦變換在緯度 [-90°, 90°] 與經度 [-180°, 180°] 範圍內產生 1 至 50 組 DD、DMS 或 GeoJSON 座標，全程零上傳。",
+  "features": [
+    "球面等面積公式 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53 位元 Web Crypto 均勻亂數（window.crypto.getRandomValues）",
+    "全球、六大洲預設與即時驗證的自訂經緯度邊界框",
+    "十進制度（DD）、度分秒（DMS）與 GeoJSON [lng, lat] 即時切換，精度 2–6 位小數",
+    "零外連離線 SVG 散點圖預覽，支援單擊複製與 TXT、UTF-8 CSV 匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "經緯度邊界",
+      "value": "[-90°, 90°] 緯度 · [-180°, 180°] 經度"
+    },
+    {
+      "label": "採樣分佈",
+      "value": "球面等面積（arcsin 變換）"
+    },
+    {
+      "label": "數量與精度",
+      "value": "1–50 個點 · 2–6 位小數（約 0.11 m）"
+    },
+    {
+      "label": "引擎與隱私",
+      "value": "53 位元 Web Crypto · 100% 瀏覽器本地"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇區域或自訂邊界框",
+      "description": "點選全球、六大洲預設，或輸入經驗證的自訂緯度 [-90°, 90°] 與經度 [-180°, 180°]。"
+    },
+    {
+      "title": "設定格式、精度與數量",
+      "description": "在 DD、DMS 或 GeoJSON [lng, lat] 間切換，設定 2–6 位小數與 1–50 組座標。"
+    },
+    {
+      "title": "檢視 SVG 散點並匯出",
+      "description": "在離線世界散點圖預覽分佈，單擊任意點或座標列複製，或匯出 TXT 與 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "GIS 與空間介面測試的隨機經緯度",
+      "description": "為 PostGIS 空間索引、圍欄查詢與地理編碼介面批次產生合法的 DD 或 GeoJSON [lng, lat] 座標。"
+    },
+    {
+      "title": "戶外探索與 Randonauting 隨機GPS座標",
+      "description": "圍繞所在城市設定自訂經緯度範圍，隨機抽取周邊健行或攝影目的地。"
+    },
+    {
+      "title": "地理課堂測驗中的地球隨機位置",
+      "description": "按大洲邊界框盲抽座標，用於課堂地圖冊定位、半球判斷與經緯網練習。"
+    },
+    {
+      "title": "蒙地卡羅研究中的球面等面積採樣",
+      "description": "估算海陸比例或衛星覆蓋率，避免高緯誤差扭曲全球空間統計密度。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "球面等面積採樣如何避免兩極點位聚集？",
+      "answer": "球面等面積採樣以 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) 映射 53 位元均勻小數 u。緯圈按 cos(φ) 收縮，線性抽樣在 60° 會產生 2 倍密度偏差，正弦加權則保持等面積均勻。"
+    },
+    {
+      "question": "為何均勻隨機經緯度不同於平面網格？",
+      "answer": "經線向兩極匯聚，1° 經度從赤道 111.32 km 縮至 60° 的 55.66 km 並在 90° 歸零。按 cos(φ) 加權後每平方公里才享有同等抽中機率。"
+    },
+    {
+      "question": "隨機GPS座標選 DD、DMS 還是 GeoJSON？",
+      "answer": "DD（35.68950, 139.69171）適合網頁地圖與試算表；DMS（35°41'22.2\"N, 139°41'30.2\"E）適合航空航海；GeoJSON [lng, lat] 遵循 RFC 7946 經度置前規範。"
+    },
+    {
+      "question": "DD 格式 2 到 6 位小數有多精確？",
+      "answer": "赤道處 2 位小數約 1.11 km，3 位約 111 m，4 位約 11.1 m，5 位約 1.11 m，6 位約 0.11 m。街道級測試常用 5 位小數。"
+    },
+    {
+      "question": "隨機座標產生器如何消除取模偏差？",
+      "answer": "隨機座標產生器透過 window.crypto.getRandomValues() 拒絕採樣產生 27 位元與 26 位元無偏整數，合併為 53 位元 [0, 1) 均勻浮點，單軸精度超 9×10^15 步。"
+    },
+    {
+      "question": "自訂邊界框或結果會上傳伺服器嗎？",
+      "answer": "不會。所有三角運算、邊界驗證、靜態 SVG 繪圖與 TXT/CSV 匯出均 100% 在瀏覽器本地執行，零伺服器上傳且零外部圖磚請求。"
+    }
+  ],
+  "guide": {
+    "title": "球面採樣與大洲邊界框參考",
+    "intro": "無偏球面採樣補償經線收斂。以下對照大洲邊界框、線性誤差與格式。",
+    "regionTableTitle": "大洲邊界框與面積權重",
+    "regionTableIntro": "區域預設在 WGS 84 經緯框內採樣，佔比按 Δ(sin φ) × Δλ 計算。",
+    "colRegion": "區域",
+    "colLatBounds": "緯度 (φ)",
+    "colLngBounds": "經度 (λ)",
+    "colAreaWeight": "球面佔比與面積",
+    "regionRows": [
+      {
+        "region": "全球",
+        "latBounds": "-90° 至 +90°",
+        "lngBounds": "-180° 至 +180°",
+        "areaWeight": "100.00%（5.1007 億 km²）"
+      },
+      {
+        "region": "亞洲",
+        "latBounds": "-10° 至 +78°",
+        "lngBounds": "+26° 至 +180°",
+        "areaWeight": "24.64%（1.2566 億 km²）"
+      },
+      {
+        "region": "北美洲",
+        "latBounds": "+7° 至 +72°",
+        "lngBounds": "-168° 至 -52°",
+        "areaWeight": "13.36%（6,814 萬 km²）"
+      },
+      {
+        "region": "非洲",
+        "latBounds": "-35° 至 +38°",
+        "lngBounds": "-18° 至 +52°",
+        "areaWeight": "11.56%（5,897 萬 km²）"
+      },
+      {
+        "region": "大洋洲",
+        "latBounds": "-48° 至 0°",
+        "lngBounds": "+110° 至 +180°",
+        "areaWeight": "7.23%（3,685 萬 km²）"
+      },
+      {
+        "region": "南美洲",
+        "latBounds": "-56° 至 +13°",
+        "lngBounds": "-82° 至 -34°",
+        "areaWeight": "7.03%（3,584 萬 km²）"
+      },
+      {
+        "region": "歐洲",
+        "latBounds": "+35° 至 +71°",
+        "lngBounds": "-25° 至 +45°",
+        "areaWeight": "3.62%（1,844 萬 km²）"
+      }
+    ],
+    "regionTableNote": "5.1007 億 km² 球面面積權重：",
+    "biasTitle": "球面正弦 arcsin(2u − 1) 與線性緯度誤差對比",
+    "biasIntro": "線性緯度抽樣忽視 cos(φ) 緯圈收縮，造成高緯過度密集。",
+    "sphericalFormulaLabel": "等面積球面採樣",
+    "linearFormulaLabel": "有偏線性緯度",
+    "linearWarningNote": "高緯密度按 1 / cos(φ) 倍數膨脹。",
+    "colLatitude": "緯度 |φ|",
+    "colCosScale": "cos(φ)",
+    "colLonKm": "1° 經度寬",
+    "colLinearDensity": "線性密度",
+    "colSphericalDensity": "球面密度",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100.0%",
+        "lonDegreeKm": "111.32 km",
+        "linearBias": "1.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86.6%",
+        "lonDegreeKm": "96.49 km",
+        "linearBias": "1.15×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70.7%",
+        "lonDegreeKm": "78.85 km",
+        "linearBias": "1.41×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50.0%",
+        "lonDegreeKm": "55.66 km",
+        "linearBias": "2.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25.9%",
+        "lonDegreeKm": "28.90 km",
+        "linearBias": "3.86×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8.7%",
+        "lonDegreeKm": "9.73 km",
+        "linearBias": "11.47×",
+        "sphericalDensity": "1.00×"
+      }
+    ],
+    "biasSummary": "60° 緯圈縮至 cos(60°) = 50%，線性密度高達 2.00×（33.3% 落於 60° 以上，實佔 13.4% 面積）。",
+    "formatTitle": "DD、DMS 與 GeoJSON 格式",
+    "formatIntro": "切換格式僅改編碼，不改原始點位：",
+    "formatCards": [
+      {
+        "name": "十進制度（DD）",
+        "example": "35.68950, 139.69171",
+        "bestFor": "網頁地圖、SQL 與試算表",
+        "notes": "帶符號 [緯度, 經度] 小數（+N/+E、-S/-W）。"
+      },
+      {
+        "name": "度分秒（DMS）",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "航空、海圖與測繪",
+        "notes": "按 60'、60\" 細分並標註 N/S/E/W 半球。"
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946、Leaflet 與 PostGIS",
+        "notes": "經度在前 [X, Y] JSON 陣列，直通 GIS 介面。"
+      }
+    ],
+    "privacyTitle": "Web Crypto 本地執行與零上傳",
+    "privacyBody": "53 位元 Web Crypto 採樣（window.crypto.getRandomValues）、驗證與 SVG 繪圖 100% 本地執行，零圖磚請求、零上傳。",
+    "relatedLinksIntro": "更多地理隨機工具：",
+    "linkCountryGenerator": "隨機國家產生器",
+    "linkCityGenerator": "隨機城市產生器",
+    "linkStateGenerator": "隨機美國州產生器"
+  },
+  "ui": {
+    "regionLabel": "區域預設",
+    "regions": {
+      "global": "全球（世界範圍）",
+      "northAmerica": "北美洲",
+      "southAmerica": "南美洲",
+      "europe": "歐洲",
+      "asia": "亞洲",
+      "africa": "非洲",
+      "oceania": "大洋洲",
+      "custom": "自訂邊界框"
+    },
+    "activeBoundsLabel": "目前邊界框：",
+    "customBoundsHint": "請輸入 WGS 84 緯度 [-90, 90] 與經度 [-180, 180] 範圍：",
+    "minLatLabel": "最小緯度 (°)",
+    "maxLatLabel": "最大緯度 (°)",
+    "minLngLabel": "最小經度 (°)",
+    "maxLngLabel": "最大經度 (°)",
+    "errorInvalidNumber": "請為四個邊界框座標輸入有效的有限數值。",
+    "errorLatRange": "緯度數值必須保持在 -90° 至 90° 之間。",
+    "errorLngRange": "經度數值必須保持在 -180° 至 180° 之間。",
+    "errorLatOrder": "最小緯度必須嚴格小於最大緯度。",
+    "errorLngOrder": "最小經度必須嚴格小於最大經度。",
+    "formatLabel": "輸出格式",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "小數精度（位數）",
+    "countLabel": "產生座標數量（1–{max}）",
+    "countHint": "每批最多獨立採樣 {max} 個球面等面積隨機點。",
+    "generateButton": "產生隨機座標",
+    "regenerateButton": "重新產生座標",
+    "clearButton": "清除",
+    "resultsTitle": "已產生的隨機座標",
+    "copyAll": "複製全部",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "mapPreviewTitle": "等距圓柱世界散點預覽",
+    "mapProjectionNote": "靜態離線 SVG · 球面等面積採樣",
+    "mapAriaLabel": "等距圓柱世界投影圖，顯示 {count} 個已產生的隨機座標點",
+    "selectedPointLabel": "目前選取點位：",
+    "clickToCopyHint": "單擊任意座標卡片或地圖圓點即可複製到剪貼簿。",
+    "copySingle": "複製",
+    "empty": "請選擇區域預設或自訂邊界框，再點擊「產生隨機座標」。",
+    "csvLatitude": "緯度",
+    "csvLongitude": "經度",
+    "csvDms": "度分秒 (DMS)",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "所屬區域"
+  }
+}

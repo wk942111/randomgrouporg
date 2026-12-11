@@ -1,0 +1,300 @@
+{
+  "name": "ランダム座標生成",
+  "summary": "球面一様サンプリングで偏りのないランダム緯度経度とGPS座標を作成。世界・6大陸・カスタム境界とDD/DMS/GeoJSON出力に対応。",
+  "seoKeywords": {
+    "primary": "ランダム座標生成",
+    "secondary": [
+      "ランダム緯度経度",
+      "ランダムGPS座標",
+      "球面一様サンプリング",
+      "地球ランダム地点"
+    ]
+  },
+  "meta": {
+    "title": "ランダム座標生成 – 球面ランダム緯度経度・GPS座標",
+    "description": "無料のランダム座標生成ツール。極地の偏りを防ぐ球面方式でランダム緯度経度とランダムGPS座標をブラウザ内で即作成。世界・6大陸・カスタム範囲とDD/DMS/GeoJSONに対応。"
+  },
+  "title": "ランダム座標生成",
+  "subtitle": "地球球面上で面積に比例した緯度経度を抽出し、オフラインSVG散布図とDD・DMS・GeoJSON出力を提供します。",
+  "sectionTitles": {
+    "quickFacts": "ランダム緯度経度サンプリング仕様",
+    "howTo": "ランダムGPS座標の生成手順",
+    "useCases": "地球ランダム地点の主な用途",
+    "faq": "ランダム座標生成のよくある質問"
+  },
+  "directAnswer": "ランダム座標生成は球面の面積重み付けで地球表面から偏りのない緯度・経度ペアを抽出します。53ビットWeb Crypto乱数と逆正弦変換により緯度 [-90°, 90°]・経度 [-180°, 180°] 内で1〜50件のDD・DMS・GeoJSON座標をローカル生成し送信ゼロです。",
+  "features": [
+    "球面等面積公式 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53ビットWeb Crypto乱数（window.crypto.getRandomValues）",
+    "世界・6大陸プリセットと入力検証付きカスタム境界ボックス",
+    "DD・DMS・GeoJSON [lng, lat] 即時切替と小数2〜6桁精度",
+    "外部通信ゼロのSVG散布図、クリックコピー、TXT/CSV書き出し"
+  ],
+  "quickFacts": [
+    {
+      "label": "座標範囲",
+      "value": "[-90°, 90°] 緯度 · [-180°, 180°] 経度"
+    },
+    {
+      "label": "確率分布",
+      "value": "球面等面積（arcsin変換）"
+    },
+    {
+      "label": "件数・精度",
+      "value": "1〜50点 · 小数2〜6桁（約0.11 m）"
+    },
+    {
+      "label": "乱数・保護",
+      "value": "53ビットWeb Crypto · ローカル完結"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "地域またはカスタム範囲を選択",
+      "description": "世界・6大陸を選ぶか、検証付きカスタム緯度 [-90°, 90°]・経度 [-180°, 180°] を入力します。"
+    },
+    {
+      "title": "形式・桁数・件数を設定",
+      "description": "DD・DMS・GeoJSON [lng, lat] を選び、小数2〜6桁と1〜50件を指定します。"
+    },
+    {
+      "title": "SVG地図で確認し出力",
+      "description": "オフライン世界図で分布を確認し、各点クリックでコピーまたはTXT/CSV出力します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "GIS・空間DB検証用のランダム緯度経度",
+      "description": "PostGIS検索や逆ジオコーディングAPI向けにDD文字列やGeoJSON [lng, lat] を一括作成します。"
+    },
+    {
+      "title": "街歩き・Randonauting向けのランダムGPS座標",
+      "description": "近隣のカスタム範囲を指定し、思いがけない散歩や撮影の目的地を公平に抽選します。"
+    },
+    {
+      "title": "地理授業や地図帳演習の地球ランダム地点",
+      "description": "大陸別にブラインド座標を出題し、半球判別や経緯線読解のトレーニングに活用します。"
+    },
+    {
+      "title": "モンテカルロ法用の球面一様サンプリング",
+      "description": "海陸比推定や衛星カバレッジ検証で高緯度の過密誤差を排除した等面積点を抽出します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "球面一様サンプリングはどう極地の偏りを防ぎますか？",
+      "answer": "球面一様サンプリングは53ビット一様乱数uを φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) で変換します。緯線はcos(φ)で縮むため線形抽出は60°で2倍過密になりますが、正弦重み付けなら等面積確率を保ちます。"
+    },
+    {
+      "question": "均一なランダム緯度経度が平面格子と違う理由は？",
+      "answer": "経線は両極へ収束し、経度1°の距離は赤道111.32 kmから60°で55.66 km、90°で0 kmになります。cos(φ)重み付けで全1 km²が等確率になります。"
+    },
+    {
+      "question": "ランダムGPS座標はDD・DMS・GeoJSONのどれが良い？",
+      "answer": "DD（35.68950, 139.69171）はWeb地図や表計算向き、DMS（35°41'22.2\"N, 139°41'30.2\"E）は航空・海図向き、GeoJSON [lng, lat]はRFC 7946準拠で経度先頭です。"
+    },
+    {
+      "question": "DDの小数2〜6桁の地上精度はどれくらい？",
+      "answer": "赤道上で2桁は約1.11 km、3桁は約111 m、4桁は約11.1 m、5桁は約1.11 m、6桁は約0.11 mです。街区QAには5桁が最適です。"
+    },
+    {
+      "question": "ランダム座標生成はどう剰余バイアスを消しますか？",
+      "answer": "ランダム座標生成エンジンはwindow.crypto.getRandomValues()の棄却サンプリングで27ビットと26ビット整数を結合し、53ビット[0, 1)一様小数を構築します。"
+    },
+    {
+      "question": "指定範囲や座標はサーバーへ送信されますか？",
+      "answer": "いいえ。三角計算、境界検証、静的SVG地図描画、TXT/CSV出力はすべてブラウザ内でローカル完結し、外部送信や地図タイル通信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "球面サンプリングと大陸境界ボックス",
+    "intro": "偏りのない球面抽出は経線収束を補正します。大陸別範囲、線形誤差、形式を比較します。",
+    "regionTableTitle": "大陸境界ボックスと面積比",
+    "regionTableIntro": "地域プリセットはWGS 84範囲内で抽出し、面積比はΔ(sin φ)×Δλに比例します。",
+    "colRegion": "地域",
+    "colLatBounds": "緯度 (φ)",
+    "colLngBounds": "経度 (λ)",
+    "colAreaWeight": "表面積比・面積",
+    "regionRows": [
+      {
+        "region": "世界全体",
+        "latBounds": "-90°〜+90°",
+        "lngBounds": "-180°〜+180°",
+        "areaWeight": "100.00% (5.1007億 km²)"
+      },
+      {
+        "region": "アジア",
+        "latBounds": "-10°〜+78°",
+        "lngBounds": "+26°〜+180°",
+        "areaWeight": "24.64% (1.2566億 km²)"
+      },
+      {
+        "region": "北米",
+        "latBounds": "+7°〜+72°",
+        "lngBounds": "-168°〜-52°",
+        "areaWeight": "13.36% (6,814万 km²)"
+      },
+      {
+        "region": "アフリカ",
+        "latBounds": "-35°〜+38°",
+        "lngBounds": "-18°〜+52°",
+        "areaWeight": "11.56% (5,897万 km²)"
+      },
+      {
+        "region": "オセアニア",
+        "latBounds": "-48°〜0°",
+        "lngBounds": "+110°〜+180°",
+        "areaWeight": "7.23% (3,685万 km²)"
+      },
+      {
+        "region": "南米",
+        "latBounds": "-56°〜+13°",
+        "lngBounds": "-82°〜-34°",
+        "areaWeight": "7.03% (3,584万 km²)"
+      },
+      {
+        "region": "欧州",
+        "latBounds": "+35°〜+71°",
+        "lngBounds": "-25°〜+45°",
+        "areaWeight": "3.62% (1,844万 km²)"
+      }
+    ],
+    "regionTableNote": "5.1007億 km²球面の面積比公式：",
+    "biasTitle": "球面正弦 arcsin(2u − 1) 対 線形緯度の誤差",
+    "biasIntro": "線形緯度抽出はcos(φ)縮小を無視するため高緯度が過密になります。",
+    "sphericalFormulaLabel": "等面積球面抽出",
+    "linearFormulaLabel": "偏りのある線形緯度",
+    "linearWarningNote": "高緯度密度が 1 / cos(φ) 倍に膨張します。",
+    "colLatitude": "緯度 |φ|",
+    "colCosScale": "cos(φ)",
+    "colLonKm": "経度1°幅",
+    "colLinearDensity": "線形密度",
+    "colSphericalDensity": "球面密度",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100.0%",
+        "lonDegreeKm": "111.32 km",
+        "linearBias": "1.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86.6%",
+        "lonDegreeKm": "96.49 km",
+        "linearBias": "1.15×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70.7%",
+        "lonDegreeKm": "78.85 km",
+        "linearBias": "1.41×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50.0%",
+        "lonDegreeKm": "55.66 km",
+        "linearBias": "2.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25.9%",
+        "lonDegreeKm": "28.90 km",
+        "linearBias": "3.86×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8.7%",
+        "lonDegreeKm": "9.73 km",
+        "linearBias": "11.47×",
+        "sphericalDensity": "1.00×"
+      }
+    ],
+    "biasSummary": "緯度60°で周長はcos(60°)=50%となり線形密度は2.00×（60°超33.3%、実面積13.4%）。",
+    "formatTitle": "DD・DMS・GeoJSON形式",
+    "formatIntro": "形式切替は表示のみ変更し座標値は保持します。",
+    "formatCards": [
+      {
+        "name": "十進度（DD）",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Web地図・SQL・表計算",
+        "notes": "符号付き[緯度, 経度]小数（+N/+E、-S/-W）。"
+      },
+      {
+        "name": "度分秒（DMS）",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "航空・海図・測量",
+        "notes": "60分・60秒とN/S/E/W方位表記。"
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946・Leaflet・PostGIS",
+        "notes": "経度先頭[X, Y]配列でGISへ即適用。"
+      }
+    ],
+    "privacyTitle": "Web Cryptoローカル乱数とゼロ送信",
+    "privacyBody": "53ビットWeb Crypto（window.crypto.getRandomValues）、検証、静的SVGは100%ブラウザ内ローカル完結、送信ゼロです。",
+    "relatedLinksIntro": "関連する地理ランダムツール：",
+    "linkCountryGenerator": "ランダム国名ジェネレーター",
+    "linkCityGenerator": "ランダム都市ジェネレーター",
+    "linkStateGenerator": "アメリカの州 ランダム抽選"
+  },
+  "ui": {
+    "regionLabel": "地域プリセット",
+    "regions": {
+      "global": "世界全体",
+      "northAmerica": "北アメリカ",
+      "southAmerica": "南アメリカ",
+      "europe": "ヨーロッパ",
+      "asia": "アジア",
+      "africa": "アフリカ",
+      "oceania": "オセアニア",
+      "custom": "カスタム範囲"
+    },
+    "activeBoundsLabel": "適用中の境界：",
+    "customBoundsHint": "WGS 84 の緯度 [-90, 90] と経度 [-180, 180] を入力してください：",
+    "minLatLabel": "最小緯度 (°)",
+    "maxLatLabel": "最大緯度 (°)",
+    "minLngLabel": "最小経度 (°)",
+    "maxLngLabel": "最大経度 (°)",
+    "errorInvalidNumber": "4 つの境界ボックス項目すべてに有効な数値を入力してください。",
+    "errorLatRange": "緯度は -90° から 90° の範囲内で指定してください。",
+    "errorLngRange": "経度は -180° から 180° の範囲内で指定してください。",
+    "errorLatOrder": "最小緯度は最大緯度より小さい値にしてください。",
+    "errorLngOrder": "最小経度は最大経度より小さい値にしてください。",
+    "formatLabel": "出力形式",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "小数点以下の桁数",
+    "countLabel": "生成する座標数（1〜{max}）",
+    "countHint": "1 回の操作で最大 {max} 個の独立した球面座標を抽出できます。",
+    "generateButton": "座標を生成",
+    "regenerateButton": "座標を再生成",
+    "clearButton": "クリア",
+    "resultsTitle": "生成された座標",
+    "copyAll": "すべてコピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "mapPreviewTitle": "正距円筒図法 散布プレビュー",
+    "mapProjectionNote": "静的オフライン SVG · 球面等面積抽出",
+    "mapAriaLabel": "生成された {count} 件のランダム座標を表示する正距円筒世界図",
+    "selectedPointLabel": "選択中の地点：",
+    "clickToCopyHint": "座標カードまたは地図上のマーカーをクリックするとコピーできます。",
+    "copySingle": "コピー",
+    "empty": "地域プリセットまたはカスタム範囲を選び、「座標を生成」をクリックしてください。",
+    "csvLatitude": "緯度",
+    "csvLongitude": "経度",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "地域"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "name": "Générateur de Coordonnées Aléatoires",
+  "summary": "Générez des coordonnées GPS sphériques sans biais en DD, DMS et GeoJSON sur le globe, un continent ou une zone personnalisée.",
+  "seoKeywords": {
+    "primary": "générateur de coordonnées",
+    "secondary": [
+      "latitude et longitude aléatoires",
+      "coordonnées GPS aléatoires",
+      "échantillonnage sphérique uniforme",
+      "lieu aléatoire sur Terre"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Coordonnées Aléatoires – Latitude Longitude",
+    "description": "Générateur de coordonnées gratuit pour latitude et longitude aléatoires et GPS sans biais. Échantillonnez le globe ou un continent en DD, DMS et GeoJSON."
+  },
+  "title": "Générateur de Coordonnées Aléatoires",
+  "subtitle": "Échantillonnez des points uniformes sur la sphère terrestre avec aperçu SVG équirectangulaire hors ligne, zones régionales et export DD, DMS ou GeoJSON.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications de Latitude et Longitude Aléatoires",
+    "howTo": "Comment Générer des Coordonnées GPS Aléatoires",
+    "useCases": "Usages Courants pour un Lieu Aléatoire sur Terre",
+    "faq": "Questions Fréquentes du Générateur de Coordonnées"
+  },
+  "directAnswer": "Un générateur de coordonnées produit des paires de latitude et longitude sans biais sur la Terre par pondération surfacique sphérique. Contrairement au tirage linéaire, le moteur Web Crypto transforme le sinus sur [-90°, 90°] et [-180°, 180°], créant 1 à 50 points DD, DMS ou GeoJSON localement sans envoi.",
+  "features": [
+    "Échantillonnage sphérique équivalent via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "Flottants uniformes 53 bits issus de l’API Web Crypto (window.crypto.getRandomValues)",
+    "Préréglages monde et 6 continents plus cadre personnalisé validé en direct",
+    "Conversion instantanée Degrés Décimaux (DD), DMS et GeoJSON [lng, lat] sur 2 à 6 décimales",
+    "Carte SVG équirectangulaire sans requête externe, copie en un clic, export TXT et CSV UTF-8"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limites WGS 84",
+      "value": "[-90°, 90°] lat · [-180°, 180°] lng"
+    },
+    {
+      "label": "Distribution",
+      "value": "Sphérique équivalente (arcsin)"
+    },
+    {
+      "label": "Lot et Précision",
+      "value": "1 à 50 points · 2–6 décimales (~0,11 m)"
+    },
+    {
+      "label": "Moteur et Confidentialité",
+      "value": "Web Crypto 53 bits · 100 % local navigateur"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez une région ou un cadre personnalisé",
+      "description": "Sélectionnez Monde, six continents ou Zone personnalisée avec bornes validées de latitude ([-90°, 90°]) et longitude ([-180°, 180°])."
+    },
+    {
+      "title": "Réglez le format, la précision et le nombre",
+      "description": "Optez pour DD, DMS ou GeoJSON [lng, lat], de 2 à 6 décimales et 1 à 50 coordonnées."
+    },
+    {
+      "title": "Consultez la carte SVG et exportez",
+      "description": "Visualisez les points hors ligne, cliquez sur une ligne ou un marqueur pour copier, ou exportez en TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Latitude et longitude aléatoires pour tests SIG",
+      "description": "Alimentez bases spatiales, requêtes PostGIS par emprise et géocodeurs avec des chaînes DD ou tableaux GeoJSON [lng, lat]."
+    },
+    {
+      "title": "Coordonnées GPS aléatoires pour le Randonauting",
+      "description": "Définissez un cadre autour de votre ville pour tirer des points inattendus de balade ou de photo."
+    },
+    {
+      "title": "Exercices de géographie avec un lieu aléatoire sur Terre",
+      "description": "Tirez des coordonnées par continent pour des quiz d’atlas, la lecture d’hémisphères et le repérage cartographique."
+    },
+    {
+      "title": "Études Monte-Carlo par échantillonnage sphérique uniforme",
+      "description": "Estimez couverture planétaire ou ratio terre-océan sans distorsion polaire aux hautes latitudes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment l’échantillonnage sphérique uniforme évite-t-il l’accumulation polaire ?",
+      "answer": "L’échantillonnage sphérique uniforme transforme u (53 bits) via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Les parallèles rétrécissant en cos(φ), un tirage linéaire double la densité à 60°, alors que le sinus maintient une aire égale."
+    },
+    {
+      "question": "Pourquoi des latitude et longitude aléatoires diffèrent-elles d’une grille plane ?",
+      "answer": "Les méridiens convergent aux pôles : 1° de longitude passe de 111,32 km à l’équateur à 55,66 km à 60° et 0 km à 90°. Pondérer par cos(φ) offre une probabilité identique par km²."
+    },
+    {
+      "question": "Quel format choisir pour des coordonnées GPS aléatoires : DD, DMS ou GeoJSON ?",
+      "answer": "DD (35.68950, 139.69171) convient aux cartes web et tableurs. DMS (35°41'22.2\"N, 139°41'30.2\"E) sert à l’aviation et la marine, tandis que GeoJSON [lng, lat] place la longitude d’abord selon RFC 7946."
+    },
+    {
+      "question": "Quelle précision offrent 2 à 6 décimales en Degrés Décimaux ?",
+      "answer": "À l’équateur, 2 décimales valent ~1,11 km, 3 ~111 m, 4 ~11,1 m, 5 ~1,11 m et 6 ~0,11 m. Cinq décimales suffisent pour la QA de rue."
+    },
+    {
+      "question": "Comment le générateur de coordonnées élimine-t-il le biais modulo ?",
+      "answer": "Le générateur de coordonnées combine deux entiers issus par rejet de window.crypto.getRandomValues() (27 et 26 bits) en un flottant uniforme de 53 bits dans [0, 1)."
+    },
+    {
+      "question": "Le générateur de coordonnées envoie-t-il mes zones au serveur ?",
+      "answer": "Non. Tous les calculs trigonométriques, validations, le rendu SVG statique et les exports TXT ou CSV s’exécutent 100 % localement dans le navigateur, sans serveur ni tuile externe."
+    }
+  ],
+  "guide": {
+    "title": "Référence d’Échantillonnage Sphérique et Cadres Continentaux",
+    "intro": "Un tirage sphérique sans biais compense la convergence méridienne. Comparez les cadres WGS 84, le biais linéaire et les formats.",
+    "regionTableTitle": "Cadres Continentaux et Poids de Surface",
+    "regionTableIntro": "Les préréglages tirent dans des enveloppes WGS 84 dont la fraction de surface varie selon Δ(sin φ) × Δλ.",
+    "colRegion": "Région",
+    "colLatBounds": "Latitude (φ)",
+    "colLngBounds": "Longitude (λ)",
+    "colAreaWeight": "Part et Surface",
+    "regionRows": [
+      {
+        "region": "Monde",
+        "latBounds": "-90° à +90°",
+        "lngBounds": "-180° à +180°",
+        "areaWeight": "100,00 % (510,07M km²)"
+      },
+      {
+        "region": "Asie",
+        "latBounds": "-10° à +78°",
+        "lngBounds": "+26° à +180°",
+        "areaWeight": "24,64 % (125,66M km²)"
+      },
+      {
+        "region": "Amérique du Nord",
+        "latBounds": "+7° à +72°",
+        "lngBounds": "-168° à -52°",
+        "areaWeight": "13,36 % (68,14M km²)"
+      },
+      {
+        "region": "Afrique",
+        "latBounds": "-35° à +38°",
+        "lngBounds": "-18° à +52°",
+        "areaWeight": "11,56 % (58,97M km²)"
+      },
+      {
+        "region": "Océanie",
+        "latBounds": "-48° à 0°",
+        "lngBounds": "+110° à +180°",
+        "areaWeight": "7,23 % (36,85M km²)"
+      },
+      {
+        "region": "Amérique du Sud",
+        "latBounds": "-56° à +13°",
+        "lngBounds": "-82° à -34°",
+        "areaWeight": "7,03 % (35,84M km²)"
+      },
+      {
+        "region": "Europe",
+        "latBounds": "+35° à +71°",
+        "lngBounds": "-25° à +45°",
+        "areaWeight": "3,62 % (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Part sur une sphère de 510,07M km² :",
+    "biasTitle": "Sinus Sphérique arcsin(2u − 1) vs Biais Linéaire",
+    "biasIntro": "Un tirage linéaire de latitude regroupe les points vers les pôles à mesure que cos(φ) diminue.",
+    "sphericalFormulaLabel": "Sphérique Équivalent",
+    "linearFormulaLabel": "Latitude Linéaire Biaisée",
+    "linearWarningNote": "Surreprésente les hautes latitudes par 1 / cos(φ).",
+    "colLatitude": "Latitude |φ|",
+    "colCosScale": "Échelle cos(φ)",
+    "colLonKm": "1° Lon (km)",
+    "colLinearDensity": "Densité Linéaire",
+    "colSphericalDensity": "Sphérique",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0 %",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6 %",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7 %",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0 %",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9 %",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7 %",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "À 60° de latitude, le parallèle chute à cos(60°) = 50 %, causant une surdensité linéaire de 2,00× (33,3 % des points au-delà de 60° pour 13,4 % d’aire réelle).",
+    "formatTitle": "Choix entre DD, DMS et GeoJSON",
+    "formatIntro": "Basculez de format sans modifier le point tiré :",
+    "formatCards": [
+      {
+        "name": "Degrés Décimaux (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Cartes web, SQL et tableurs",
+        "notes": "Décimaux signés [lat, lng] (+N/+E, -S/-W) prêts pour le tri."
+      },
+      {
+        "name": "Degrés Minutes Secondes (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Aviation, marine et topographie",
+        "notes": "Découpe en 60' et 60\" avec hémisphères N/S/E/W explicites."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "API RFC 7946, Leaflet et PostGIS",
+        "notes": "Tableau JSON [X, Y] longitude d’abord pour charges SIG."
+      }
+    ],
+    "privacyTitle": "Aléa Web Crypto et Zéro Envoi",
+    "privacyBody": "L’échantillonnage Web Crypto 53 bits (window.crypto.getRandomValues), les validations et la carte SVG statique tournent 100 % localement dans le navigateur sans requête externe ni envoi serveur.",
+    "relatedLinksIntro": "Découvrez nos autres outils géographiques :",
+    "linkCountryGenerator": "Générateur de pays aléatoire",
+    "linkCityGenerator": "Générateur de Villes Aléatoires",
+    "linkStateGenerator": "État américain aléatoire"
+  },
+  "ui": {
+    "regionLabel": "Préréglage régional",
+    "regions": {
+      "global": "Monde (Global)",
+      "northAmerica": "Amérique du Nord",
+      "southAmerica": "Amérique du Sud",
+      "europe": "Europe",
+      "asia": "Asie",
+      "africa": "Afrique",
+      "oceania": "Océanie",
+      "custom": "Zone personnalisée"
+    },
+    "activeBoundsLabel": "Zone active :",
+    "customBoundsHint": "Saisissez latitude WGS 84 [-90, 90] et longitude [-180, 180] :",
+    "minLatLabel": "Lat. min (°)",
+    "maxLatLabel": "Lat. max (°)",
+    "minLngLabel": "Lng. min (°)",
+    "maxLngLabel": "Lng. max (°)",
+    "errorInvalidNumber": "Saisissez des nombres finis valides pour les quatre bornes.",
+    "errorLatRange": "La latitude doit rester comprise entre -90° et 90°.",
+    "errorLngRange": "La longitude doit rester comprise entre -180° et 180°.",
+    "errorLatOrder": "La latitude minimale doit être strictement inférieure à la maximale.",
+    "errorLngOrder": "La longitude minimale doit être strictement inférieure à la maximale.",
+    "formatLabel": "Format de sortie",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Précision décimale",
+    "countLabel": "Nombre de coordonnées (1–{max})",
+    "countHint": "Tirez jusqu’à {max} points sphériques indépendants par lot.",
+    "generateButton": "Générer des Coordonnées",
+    "regenerateButton": "Régénérer",
+    "clearButton": "Effacer",
+    "resultsTitle": "Coordonnées Générées",
+    "copyAll": "Tout copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "mapPreviewTitle": "Aperçu Équirectangulaire",
+    "mapProjectionNote": "SVG statique hors ligne · Aire sphérique égale",
+    "mapAriaLabel": "Projection mondiale équirectangulaire affichant {count} coordonnées aléatoires générées",
+    "selectedPointLabel": "Point sélectionné :",
+    "clickToCopyHint": "Cliquez sur une coordonnée ou un marqueur pour copier.",
+    "copySingle": "Copier",
+    "empty": "Choisissez une région ou une zone personnalisée puis cliquez sur « Générer des Coordonnées ».",
+    "csvLatitude": "Latitude",
+    "csvLongitude": "Longitude",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Région"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "name": "随机坐标生成器",
+  "summary": "基于球面等面积算法生成无偏随机经纬度与GPS坐标，支持全球、六大洲及自定义边界框，导出 DD、DMS 与 GeoJSON。",
+  "seoKeywords": {
+    "primary": "随机坐标生成器",
+    "secondary": [
+      "随机经纬度",
+      "随机GPS坐标",
+      "球面等面积采样",
+      "地球随机位置"
+    ]
+  },
+  "meta": {
+    "title": "随机坐标生成器 – 球面随机经纬度与GPS坐标",
+    "description": "免费在线随机坐标生成器，按球面权重抽取无偏随机经纬度与随机GPS坐标。支持全球、六大洲或自定义边界框，离线SVG散点预览并导出DD、DMS及GeoJSON。"
+  },
+  "title": "随机坐标生成器",
+  "subtitle": "在地球球面上按面积均匀采样经纬度坐标，内置离线等距圆柱 SVG 散点预览、区域预设及 DD、DMS、GeoJSON 导出。",
+  "sectionTitles": {
+    "quickFacts": "随机经纬度采样规格参数",
+    "howTo": "如何生成随机GPS坐标",
+    "useCases": "地球随机位置常见应用场景",
+    "faq": "随机坐标生成器常见问题"
+  },
+  "directAnswer": "随机坐标生成器按地球球面面积权重生成无偏经纬度坐标，消除极地聚集失真。浏览器本地调用 53 位 Web Crypto 随机数，通过反正弦变换在纬度 [-90°, 90°] 与经度 [-180°, 180°] 范围内生成 1 至 50 组 DD、DMS 或 GeoJSON 坐标，全程零上传。",
+  "features": [
+    "球面等面积公式 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53 位 Web Crypto 均匀随机数（window.crypto.getRandomValues）",
+    "全球、六大洲预设与实时校验的自定义经纬度边界框",
+    "十进制度（DD）、度分秒（DMS）与 GeoJSON [lng, lat] 即时切换，精度 2–6 位小数",
+    "零外链离线 SVG 散点图预览，支持单击复制与 TXT、UTF-8 CSV 导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "经纬度边界",
+      "value": "[-90°, 90°] 纬度 · [-180°, 180°] 经度"
+    },
+    {
+      "label": "采样分布",
+      "value": "球面等面积（arcsin 变换）"
+    },
+    {
+      "label": "数量与精度",
+      "value": "1–50 个点 · 2–6 位小数（约 0.11 m）"
+    },
+    {
+      "label": "引擎与隐私",
+      "value": "53 位 Web Crypto · 100% 浏览器本地"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择区域或自定义边界框",
+      "description": "点选全球、六大洲预设，或输入经校验的自定义纬度 [-90°, 90°] 与经度 [-180°, 180°]。"
+    },
+    {
+      "title": "设置格式、精度与数量",
+      "description": "在 DD、DMS 或 GeoJSON [lng, lat] 间切换，设定 2–6 位小数与 1–50 组坐标。"
+    },
+    {
+      "title": "查看 SVG 散点并导出",
+      "description": "在离线世界散点图预览分布，单击任意点或坐标行复制，或导出 TXT 与 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "GIS 与空间接口测试的随机经纬度",
+      "description": "为 PostGIS 空间索引、围栏查询与地理编码接口批量生成合法的 DD 或 GeoJSON [lng, lat] 坐标。"
+    },
+    {
+      "title": "户外探索与 Randonauting 随机GPS坐标",
+      "description": "围绕所在城市设定自定义经纬度范围，随机抽取周边徒步或摄影目的地。"
+    },
+    {
+      "title": "地理课堂测验中的地球随机位置",
+      "description": "按大洲边界框盲抽坐标，用于课堂地图册定位、半球判断与经纬网练习。"
+    },
+    {
+      "title": "蒙特卡洛研究中的球面等面积采样",
+      "description": "估算海陆比例或卫星覆盖率，避免高纬误差扭曲全球空间统计密度。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "球面等面积采样如何避免两极点位聚集？",
+      "answer": "球面等面积采样以 φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min) 映射 53 位均匀小数 u。纬圈按 cos(φ) 收缩，线性抽样在 60° 会产生 2 倍密度偏差，正弦加权则保持等面积均匀。"
+    },
+    {
+      "question": "为何均匀随机经纬度不同于平面网格？",
+      "answer": "经线向两极汇聚，1° 经度从赤道 111.32 km 缩至 60° 的 55.66 km 并在 90° 归零。按 cos(φ) 加权后每平方公里才享有同等抽中概率。"
+    },
+    {
+      "question": "随机GPS坐标选 DD、DMS 还是 GeoJSON？",
+      "answer": "DD（35.68950, 139.69171）适合网页地图与表格；DMS（35°41'22.2\"N, 139°41'30.2\"E）适合航空航海；GeoJSON [lng, lat] 遵循 RFC 7946 经度置前规范。"
+    },
+    {
+      "question": "DD 格式 2 到 6 位小数有多精确？",
+      "answer": "赤道处 2 位小数约 1.11 km，3 位约 111 m，4 位约 11.1 m，5 位约 1.11 m，6 位约 0.11 m。街道级测试常用 5 位小数。"
+    },
+    {
+      "question": "随机坐标生成器如何消除取模偏差？",
+      "answer": "随机坐标生成器通过 window.crypto.getRandomValues() 拒绝采样生成 27 位与 26 位无偏整数，合并为 53 位 [0, 1) 均匀浮点，单轴精度超 9×10^15 步。"
+    },
+    {
+      "question": "自定义边界框或结果会上传服务器吗？",
+      "answer": "不会。所有三角运算、边界校验、静态 SVG 渲染与 TXT/CSV 导出均 100% 在浏览器本地执行，零服务器上传且零外部瓦片请求。"
+    }
+  ],
+  "guide": {
+    "title": "球面采样与大洲边界框参考",
+    "intro": "无偏球面采样补偿经线收敛。以下对照大洲边界框、线性误差与格式。",
+    "regionTableTitle": "大洲边界框与面积权重",
+    "regionTableIntro": "区域预设在 WGS 84 经纬框内采样，占比按 Δ(sin φ) × Δλ 计算。",
+    "colRegion": "区域",
+    "colLatBounds": "纬度 (φ)",
+    "colLngBounds": "经度 (λ)",
+    "colAreaWeight": "球面占比与面积",
+    "regionRows": [
+      {
+        "region": "全球",
+        "latBounds": "-90° 至 +90°",
+        "lngBounds": "-180° 至 +180°",
+        "areaWeight": "100.00%（5.1007 亿 km²）"
+      },
+      {
+        "region": "亚洲",
+        "latBounds": "-10° 至 +78°",
+        "lngBounds": "+26° 至 +180°",
+        "areaWeight": "24.64%（1.2566 亿 km²）"
+      },
+      {
+        "region": "北美洲",
+        "latBounds": "+7° 至 +72°",
+        "lngBounds": "-168° 至 -52°",
+        "areaWeight": "13.36%（6,814 万 km²）"
+      },
+      {
+        "region": "非洲",
+        "latBounds": "-35° 至 +38°",
+        "lngBounds": "-18° 至 +52°",
+        "areaWeight": "11.56%（5,897 万 km²）"
+      },
+      {
+        "region": "大洋洲",
+        "latBounds": "-48° 至 0°",
+        "lngBounds": "+110° 至 +180°",
+        "areaWeight": "7.23%（3,685 万 km²）"
+      },
+      {
+        "region": "南美洲",
+        "latBounds": "-56° 至 +13°",
+        "lngBounds": "-82° 至 -34°",
+        "areaWeight": "7.03%（3,584 万 km²）"
+      },
+      {
+        "region": "欧洲",
+        "latBounds": "+35° 至 +71°",
+        "lngBounds": "-25° 至 +45°",
+        "areaWeight": "3.62%（1,844 万 km²）"
+      }
+    ],
+    "regionTableNote": "5.1007 亿 km² 球面面积权重：",
+    "biasTitle": "球面正弦 arcsin(2u − 1) 与线性纬度误差对比",
+    "biasIntro": "线性纬度抽样忽视 cos(φ) 纬圈收缩，造成高纬过度密集。",
+    "sphericalFormulaLabel": "等面积球面采样",
+    "linearFormulaLabel": "有偏线性纬度",
+    "linearWarningNote": "高纬密度按 1 / cos(φ) 倍数膨胀。",
+    "colLatitude": "纬度 |φ|",
+    "colCosScale": "cos(φ)",
+    "colLonKm": "1° 经度宽",
+    "colLinearDensity": "线性密度",
+    "colSphericalDensity": "球面密度",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100.0%",
+        "lonDegreeKm": "111.32 km",
+        "linearBias": "1.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86.6%",
+        "lonDegreeKm": "96.49 km",
+        "linearBias": "1.15×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70.7%",
+        "lonDegreeKm": "78.85 km",
+        "linearBias": "1.41×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50.0%",
+        "lonDegreeKm": "55.66 km",
+        "linearBias": "2.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25.9%",
+        "lonDegreeKm": "28.90 km",
+        "linearBias": "3.86×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8.7%",
+        "lonDegreeKm": "9.73 km",
+        "linearBias": "11.47×",
+        "sphericalDensity": "1.00×"
+      }
+    ],
+    "biasSummary": "60° 纬圈缩至 cos(60°) = 50%，线性密度高达 2.00×（33.3% 落于 60° 以上，实占 13.4% 面积）。",
+    "formatTitle": "DD、DMS 与 GeoJSON 格式",
+    "formatIntro": "切换格式仅改编码，不改原始点位：",
+    "formatCards": [
+      {
+        "name": "十进制度（DD）",
+        "example": "35.68950, 139.69171",
+        "bestFor": "网页地图、SQL 与表格",
+        "notes": "带符号 [纬度, 经度] 小数（+N/+E、-S/-W）。"
+      },
+      {
+        "name": "度分秒（DMS）",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "航空、海图与测绘",
+        "notes": "按 60'、60\" 细分并标注 N/S/E/W 半球。"
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946、Leaflet 与 PostGIS",
+        "notes": "经度在前 [X, Y] JSON 数组，直通 GIS 接口。"
+      }
+    ],
+    "privacyTitle": "Web Crypto 本地运行与零上传",
+    "privacyBody": "53 位 Web Crypto 采样（window.crypto.getRandomValues）、校验与 SVG 绘图 100% 本地运行，零瓦片请求、零上传。",
+    "relatedLinksIntro": "更多地理随机工具：",
+    "linkCountryGenerator": "随机国家生成器",
+    "linkCityGenerator": "随机城市生成器",
+    "linkStateGenerator": "随机美国州生成器"
+  },
+  "ui": {
+    "regionLabel": "区域预设",
+    "regions": {
+      "global": "全球（世界范围）",
+      "northAmerica": "北美洲",
+      "southAmerica": "南美洲",
+      "europe": "欧洲",
+      "asia": "亚洲",
+      "africa": "非洲",
+      "oceania": "大洋洲",
+      "custom": "自定义边界框"
+    },
+    "activeBoundsLabel": "当前边界框：",
+    "customBoundsHint": "请输入 WGS 84 纬度 [-90, 90] 与经度 [-180, 180] 范围：",
+    "minLatLabel": "最小纬度 (°)",
+    "maxLatLabel": "最大纬度 (°)",
+    "minLngLabel": "最小经度 (°)",
+    "maxLngLabel": "最大经度 (°)",
+    "errorInvalidNumber": "请为四个边界框坐标输入有效的有限数值。",
+    "errorLatRange": "纬度数值必须保持在 -90° 至 90° 之间。",
+    "errorLngRange": "经度数值必须保持在 -180° 至 180° 之间。",
+    "errorLatOrder": "最小纬度必须严格小于最大纬度。",
+    "errorLngOrder": "最小经度必须严格小于最大经度。",
+    "formatLabel": "输出格式",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "小数精度（位数）",
+    "countLabel": "生成坐标数量（1–{max}）",
+    "countHint": "每批最多独立采样 {max} 个球面等面积随机点。",
+    "generateButton": "生成随机坐标",
+    "regenerateButton": "重新生成坐标",
+    "clearButton": "清空",
+    "resultsTitle": "已生成的随机坐标",
+    "copyAll": "复制全部",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "mapPreviewTitle": "等距圆柱世界散点预览",
+    "mapProjectionNote": "静态离线 SVG · 球面等面积采样",
+    "mapAriaLabel": "等距圆柱世界投影图，展示 {count} 个已生成的随机坐标点",
+    "selectedPointLabel": "当前选中点位：",
+    "clickToCopyHint": "单击任意坐标卡片或地图圆点即可复制到剪贴板。",
+    "copySingle": "复制",
+    "empty": "请选择区域预设或自定义边界框，然后点击“生成随机坐标”。",
+    "csvLatitude": "纬度",
+    "csvLongitude": "经度",
+    "csvDms": "度分秒 (DMS)",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "所属区域"
+  }
+}

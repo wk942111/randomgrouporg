@@ -1,0 +1,300 @@
+{
+  "name": "Random Coordinate Generator",
+  "summary": "Generate unbiased spherical random GPS coordinates in DD, DMS, and GeoJSON formats across global or continental bounds.",
+  "seoKeywords": {
+    "primary": "random coordinate generator",
+    "secondary": [
+      "random latitude and longitude",
+      "random gps coordinates",
+      "random earth location generator",
+      "spherical coordinate sampling"
+    ]
+  },
+  "meta": {
+    "title": "Random Coordinate Generator – Latitude & Longitude GPS",
+    "description": "Free random coordinate generator for unbiased latitude and longitude GPS points. Sample global, continent, or custom boxes in DD, DMS, or GeoJSON locally."
+  },
+  "title": "Random Coordinate Generator",
+  "subtitle": "Sample mathematically uniform points on Earth’s sphere with an offline Equirectangular scatter preview, regional boxes, and DD, DMS, or GeoJSON export.",
+  "sectionTitles": {
+    "quickFacts": "Latitude and Longitude Sampling Specifications",
+    "howTo": "How to Generate Random GPS Coordinates",
+    "useCases": "Popular Uses for Random Earth Location Sampling",
+    "faq": "Random Coordinate Generator Frequently Asked Questions"
+  },
+  "directAnswer": "A random coordinate generator produces unbiased latitude and longitude pairs across Earth’s surface using spherical area weighting. Unlike naive linear sampling, this Web Crypto tool samples sine-transformed latitudes within [-90°, 90°] and longitudes in [-180°, 180°], generating 1 to 50 DD, DMS, or GeoJSON points locally with zero uploads.",
+  "features": [
+    "True spherical equal-area sampling via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53-bit uniform random deviates powered by browser Web Crypto API (window.crypto.getRandomValues)",
+    "Global, 6 continental presets, plus validated custom min/max latitude and longitude boxes",
+    "Instant switching across Decimal Degrees (DD), Degrees Minutes Seconds (DMS), and GeoJSON [lng, lat]",
+    "Zero-external-request SVG Equirectangular scatter map with one-click copy, TXT, and UTF-8 CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Coordinate Bounds",
+      "value": "[-90°, 90°] lat · [-180°, 180°] lng"
+    },
+    {
+      "label": "Distribution",
+      "value": "Spherical equal-area (arcsin transform)"
+    },
+    {
+      "label": "Batch & Precision",
+      "value": "1 to 50 points · 2–6 decimals (~0.11 m)"
+    },
+    {
+      "label": "Engine & Privacy",
+      "value": "53-bit Web Crypto · 100% browser-local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick a region or custom bounding box",
+      "description": "Select Global, six continent boxes, or Custom Box with validated latitude ([-90°, 90°]) and longitude ([-180°, 180°]) bounds."
+    },
+    {
+      "title": "Set format, precision, and count",
+      "description": "Choose DD, DMS, or GeoJSON [lng, lat], set 2 to 6 decimals, and roll 1 to 50 coordinates."
+    },
+    {
+      "title": "Inspect the SVG map and export",
+      "description": "Plot points on the offline Equirectangular preview, click any point or row to copy, or export TXT and CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sampling random latitude and longitude for GIS QA",
+      "description": "Seed spatial databases, PostGIS bounding-box queries, and geocoders with clean DD strings or GeoJSON [lng, lat] pairs."
+    },
+    {
+      "title": "Random GPS coordinates for outdoor Randonauting",
+      "description": "Constrain a custom latitude-longitude box around your town to pick unexpected local waypoints."
+    },
+    {
+      "title": "Geography drills with a random earth location generator",
+      "description": "Draw blind coordinates by continent for classroom atlas quizzes and hemisphere-reading practice."
+    },
+    {
+      "title": "Monte Carlo studies via spherical coordinate sampling",
+      "description": "Test planetary coverage or ocean-land ratios without polar distortion inflating high-latitude point density."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does spherical coordinate sampling prevent polar crowding?",
+      "answer": "Spherical coordinate sampling transforms a 53-bit uniform deviate u using φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Because parallel circumference shrinks by cos(φ), linear sampling doubles density at 60° latitude, whereas sine weighting preserves equal area."
+    },
+    {
+      "question": "Why does uniform random latitude and longitude differ from a flat grid?",
+      "answer": "Meridians converge toward the poles, shrinking 1° of longitude from 111.32 km at 0° to 55.66 km at 60° and 0 km at 90°. Weighting latitude by cos(φ) gives every square kilometer equal selection probability."
+    },
+    {
+      "question": "Which format fits random GPS coordinates: DD, DMS, or GeoJSON?",
+      "answer": "Decimal Degrees (DD, 35.68950, 139.69171) fits web maps and spreadsheets. Degrees Minutes Seconds (DMS, 35°41'22.2\"N, 139°41'30.2\"E) suits aviation and nautical charts, while GeoJSON [lng, lat] outputs longitude first per RFC 7946."
+    },
+    {
+      "question": "How accurate are 2 to 6 decimals in Decimal Degrees?",
+      "answer": "At the Equator, 2 decimals equal ~1.11 km, 3 equal ~111 m, 4 equal ~11.1 m, 5 equal ~1.11 m, and 6 equal ~0.11 m. Five decimals fit street-level QA without clutter."
+    },
+    {
+      "question": "How does the random coordinate generator avoid modulo bias?",
+      "answer": "Two rejection-sampled integers from window.crypto.getRandomValues() (27-bit and 26-bit) combine into a 53-bit IEEE-754 uniform float in [0, 1), yielding over nine quadrillion steps per axis."
+    },
+    {
+      "question": "Does this random coordinate generator upload my bounding boxes or picks?",
+      "answer": "No. Every calculation, validation check, static SVG scatter plot, and TXT or CSV export runs 100% locally inside your browser with zero server calls or external map tile requests."
+    }
+  ],
+  "guide": {
+    "title": "Spherical Coordinate Sampling & Continent Bounding Box Reference",
+    "intro": "Unbiased spherical sampling accounts for meridian convergence toward the poles. Compare continental bounding boxes, linear vs. spherical bias, and output formats below.",
+    "regionTableTitle": "Continental Bounding Boxes & Area Weights",
+    "regionTableIntro": "Regional presets sample inside WGS 84 degree envelopes whose Earth surface fraction scales with Δ(sin φ) × Δλ.",
+    "colRegion": "Region",
+    "colLatBounds": "Latitude (φ)",
+    "colLngBounds": "Longitude (λ)",
+    "colAreaWeight": "Surface Share & Area",
+    "regionRows": [
+      {
+        "region": "Global",
+        "latBounds": "-90° to +90°",
+        "lngBounds": "-180° to +180°",
+        "areaWeight": "100.00% (510.07M km²)"
+      },
+      {
+        "region": "Asia",
+        "latBounds": "-10° to +78°",
+        "lngBounds": "+26° to +180°",
+        "areaWeight": "24.64% (125.66M km²)"
+      },
+      {
+        "region": "North America",
+        "latBounds": "+7° to +72°",
+        "lngBounds": "-168° to -52°",
+        "areaWeight": "13.36% (68.14M km²)"
+      },
+      {
+        "region": "Africa",
+        "latBounds": "-35° to +38°",
+        "lngBounds": "-18° to +52°",
+        "areaWeight": "11.56% (58.97M km²)"
+      },
+      {
+        "region": "Oceania",
+        "latBounds": "-48° to 0°",
+        "lngBounds": "+110° to +180°",
+        "areaWeight": "7.23% (36.85M km²)"
+      },
+      {
+        "region": "South America",
+        "latBounds": "-56° to +13°",
+        "lngBounds": "-82° to -34°",
+        "areaWeight": "7.03% (35.84M km²)"
+      },
+      {
+        "region": "Europe",
+        "latBounds": "+35° to +71°",
+        "lngBounds": "-25° to +45°",
+        "areaWeight": "3.62% (18.44M km²)"
+      }
+    ],
+    "regionTableNote": "Area fraction on a 510.07M km² sphere:",
+    "biasTitle": "Spherical Sine arcsin(2u − 1) vs. Linear Latitude Bias",
+    "biasIntro": "Naive linear latitude sampling clusters points near the poles as parallel circles shrink by cos(φ).",
+    "sphericalFormulaLabel": "Equal-Area Spherical",
+    "linearFormulaLabel": "Biased Linear Latitude",
+    "linearWarningNote": "Oversamples high latitudes by 1 / cos(φ).",
+    "colLatitude": "Latitude |φ|",
+    "colCosScale": "Scale cos(φ)",
+    "colLonKm": "1° Lon Width",
+    "colLinearDensity": "Linear Density",
+    "colSphericalDensity": "Spherical",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100.0%",
+        "lonDegreeKm": "111.32 km",
+        "linearBias": "1.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86.6%",
+        "lonDegreeKm": "96.49 km",
+        "linearBias": "1.15×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70.7%",
+        "lonDegreeKm": "78.85 km",
+        "linearBias": "1.41×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50.0%",
+        "lonDegreeKm": "55.66 km",
+        "linearBias": "2.00×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25.9%",
+        "lonDegreeKm": "28.90 km",
+        "linearBias": "3.86×",
+        "sphericalDensity": "1.00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8.7%",
+        "lonDegreeKm": "9.73 km",
+        "linearBias": "11.47×",
+        "sphericalDensity": "1.00×"
+      }
+    ],
+    "biasSummary": "At 60° latitude, parallel circumference contracts to cos(60°) = 50%, giving naive linear sampling 2.00× overdensity (33.3% of global picks above 60° vs. 13.4% true area).",
+    "formatTitle": "DD vs. DMS vs. GeoJSON Format Selection",
+    "formatIntro": "Switch representations without altering the sampled point:",
+    "formatCards": [
+      {
+        "name": "Decimal Degrees (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Web maps, SQL & spreadsheets",
+        "notes": "Signed [lat, lng] decimals (+N/+E, -S/-W) for sorting and queries."
+      },
+      {
+        "name": "Degrees Minutes Seconds (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Aviation, marine & surveying",
+        "notes": "Splits degrees into 60' and 60\" with explicit N/S/E/W hemispheres."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946 APIs, Leaflet & PostGIS",
+        "notes": "Longitude-first [X, Y] JSON array order ready for GIS payloads."
+      }
+    ],
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Boundary",
+    "privacyBody": "All 53-bit Web Crypto sampling (window.crypto.getRandomValues), bounding-box checks, and static SVG map rendering run 100% locally in your browser with zero external tile requests or server uploads.",
+    "relatedLinksIntro": "Explore companion geographic tools:",
+    "linkCountryGenerator": "Random Country Generator",
+    "linkCityGenerator": "Random City Generator",
+    "linkStateGenerator": "Random US State Generator"
+  },
+  "ui": {
+    "regionLabel": "Region preset",
+    "regions": {
+      "global": "Global (World)",
+      "northAmerica": "North America",
+      "southAmerica": "South America",
+      "europe": "Europe",
+      "asia": "Asia",
+      "africa": "Africa",
+      "oceania": "Oceania",
+      "custom": "Custom Box"
+    },
+    "activeBoundsLabel": "Active box:",
+    "customBoundsHint": "Enter WGS 84 latitude [-90, 90] and longitude [-180, 180] bounds:",
+    "minLatLabel": "Min Latitude (°)",
+    "maxLatLabel": "Max Latitude (°)",
+    "minLngLabel": "Min Longitude (°)",
+    "maxLngLabel": "Max Longitude (°)",
+    "errorInvalidNumber": "Enter valid finite numbers for all four bounding-box coordinates.",
+    "errorLatRange": "Latitude values must remain between -90° and 90°.",
+    "errorLngRange": "Longitude values must remain between -180° and 180°.",
+    "errorLatOrder": "Minimum latitude must be strictly less than maximum latitude.",
+    "errorLngOrder": "Minimum longitude must be strictly less than maximum longitude.",
+    "formatLabel": "Output format",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Decimal precision",
+    "countLabel": "Number of coordinates (1–{max})",
+    "countHint": "Sample up to {max} independent spherical points per batch.",
+    "generateButton": "Generate Coordinates",
+    "regenerateButton": "Regenerate Coordinates",
+    "clearButton": "Clear",
+    "resultsTitle": "Generated Coordinates",
+    "copyAll": "Copy All",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "mapPreviewTitle": "Equirectangular Scatter Preview",
+    "mapProjectionNote": "Static offline SVG · Spherical equal-area",
+    "mapAriaLabel": "Equirectangular world projection plotting {count} generated random coordinates",
+    "selectedPointLabel": "Selected point:",
+    "clickToCopyHint": "Click any coordinate or map marker to copy it to your clipboard.",
+    "copySingle": "Copy",
+    "empty": "Choose a region or custom bounding box and click “Generate Coordinates”.",
+    "csvLatitude": "Latitude",
+    "csvLongitude": "Longitude",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Region"
+  }
+}

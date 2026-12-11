@@ -1,0 +1,300 @@
+{
+  "name": "Trình Tạo Tọa Độ Ngẫu Nhiên",
+  "summary": "Tạo tọa độ GPS ngẫu nhiên đều trên mặt cầu theo định dạng DD, DMS và GeoJSON cho toàn cầu, châu lục hoặc khung tùy chỉnh.",
+  "seoKeywords": {
+    "primary": "tạo tọa độ",
+    "secondary": [
+      "vĩ độ kinh độ ngẫu nhiên",
+      "tọa độ GPS ngẫu nhiên",
+      "lấy mẫu mặt cầu",
+      "vị trí ngẫu nhiên Trái Đất"
+    ]
+  },
+  "meta": {
+    "title": "Trình Tạo Tọa Độ Ngẫu Nhiên – Vĩ Độ, Kinh Độ & GPS",
+    "description": "Công cụ tạo tọa độ miễn phí cho vĩ độ kinh độ ngẫu nhiên và tọa độ GPS ngẫu nhiên không lệch cực. Chọn toàn cầu hoặc châu lục, xuất DD, DMS, GeoJSON cục bộ."
+  },
+  "title": "Trình Tạo Tọa Độ Ngẫu Nhiên",
+  "subtitle": "Lấy mẫu điểm đều trên Trái Đất với bản đồ SVG ngoại tuyến, khung châu lục và xuất DD, DMS, GeoJSON.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Vĩ Độ Kinh Độ Ngẫu Nhiên",
+    "howTo": "Cách Lấy Tọa Độ GPS Ngẫu Nhiên",
+    "useCases": "Ứng Dụng Vị Trí Ngẫu Nhiên Trái Đất",
+    "faq": "Câu Hỏi Thường Gặp Về Tạo Tọa Độ"
+  },
+  "directAnswer": "Công cụ tạo tọa độ sinh cặp vĩ độ và kinh độ chuẩn trên Trái Đất theo trọng số diện tích mặt cầu. Dùng Web Crypto 53-bit với biến đổi arcsin trong [-90°, 90°] và [-180°, 180°], trả về 1 đến 50 điểm DD, DMS, GeoJSON cục bộ, không gửi máy chủ.",
+  "features": [
+    "Lấy mẫu mặt cầu đều diện tích φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "Số ngẫu nhiên 53-bit qua Web Crypto API trình duyệt (window.crypto.getRandomValues)",
+    "Khung toàn cầu, 6 châu lục và khung vĩ độ, kinh độ tùy chỉnh có kiểm tra",
+    "Đổi nhanh giữa DD, DMS và GeoJSON [lng, lat] với 2–6 chữ số thập phân",
+    "Bản đồ SVG ngoại tuyến không tải ô ngoài, chép một chạm và xuất TXT, CSV UTF-8"
+  ],
+  "quickFacts": [
+    {
+      "label": "Giới hạn WGS 84",
+      "value": "[-90°, 90°] vĩ độ · [-180°, 180°] kinh độ"
+    },
+    {
+      "label": "Phân bố",
+      "value": "Đều diện tích mặt cầu (biến đổi arcsin)"
+    },
+    {
+      "label": "Số lượng & Độ chính xác",
+      "value": "1–50 điểm · 2–6 thập phân (~0,11 m)"
+    },
+    {
+      "label": "Thuật toán & Riêng tư",
+      "value": "Web Crypto 53-bit · 100% cục bộ trình duyệt"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn khu vực hoặc khung riêng",
+      "description": "Chọn Toàn cầu, 6 châu lục hoặc khung [-90°, 90°] vĩ độ và [-180°, 180°] kinh độ."
+    },
+    {
+      "title": "Đặt định dạng, độ chính xác",
+      "description": "Chọn DD, DMS hoặc GeoJSON [lng, lat], 2–6 thập phân và 1–50 điểm."
+    },
+    {
+      "title": "Xem SVG và xuất dữ liệu",
+      "description": "Xem điểm trên SVG ngoại tuyến, nhấp dòng để chép hoặc xuất TXT, CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Vĩ độ kinh độ ngẫu nhiên cho GIS",
+      "description": "Tạo DD hoặc GeoJSON [lng, lat] để kiểm thử PostGIS và API định vị."
+    },
+    {
+      "title": "Tọa độ GPS ngẫu nhiên Randonauting",
+      "description": "Giới hạn khung quanh thành phố để chọn điểm dạo bộ hay chụp ảnh."
+    },
+    {
+      "title": "Địa lý với vị trí ngẫu nhiên Trái Đất",
+      "description": "Rút tọa độ theo châu lục để luyện đọc bản đồ và bán cầu."
+    },
+    {
+      "title": "Monte Carlo bằng lấy mẫu mặt cầu",
+      "description": "Ước tính tỉ lệ đại dương hay vùng phủ vệ tinh không lệch cực."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Lấy mẫu mặt cầu tránh dồn điểm vùng cực ra sao?",
+      "answer": "Lấy mẫu mặt cầu đổi số u 53-bit qua φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Vĩ tuyến thu nhỏ theo cos(φ) nên cách tuyến tính gấp đôi mật độ ở 60°, còn hàm sin giữ đều diện tích."
+    },
+    {
+      "question": "Vì sao vĩ độ kinh độ ngẫu nhiên khác lưới phẳng?",
+      "answer": "Kinh tuyến hội tụ về cực khiến 1° giảm từ 111,32 km (0°) còn 55,66 km (60°) và 0 km (90°). Trọng số cos(φ) giúp mỗi km² công bằng."
+    },
+    {
+      "question": "Tọa độ GPS ngẫu nhiên chọn DD, DMS hay GeoJSON?",
+      "answer": "DD (35.68950, 139.69171) hợp bản đồ web; DMS (35°41'22.2\"N, 139°41'30.2\"E) dùng hàng hải; GeoJSON [lng, lat] chuẩn RFC 7946."
+    },
+    {
+      "question": "2 đến 6 chữ số thập phân DD chính xác bao nhiêu?",
+      "answer": "Ở xích đạo: 2 số ~1,11 km, 3 số ~111 m, 4 số ~11,1 m, 5 số ~1,11 m, 6 số ~0,11 m."
+    },
+    {
+      "question": "Thuật toán tạo tọa độ loại sai lệch modulo thế nào?",
+      "answer": "Thuật toán tạo tọa độ ghép hai số nguyên lấy mẫu loại trừ từ window.crypto.getRandomValues() (27 và 26 bit) thành số 53-bit đều trong [0, 1)."
+    },
+    {
+      "question": "Quá trình tạo tọa độ có gửi dữ liệu lên máy chủ không?",
+      "answer": "Không. Mọi phép tính, kiểm tra biên, SVG tĩnh và xuất TXT, CSV chạy 100% cục bộ trên trình duyệt, không gửi máy chủ."
+    }
+  ],
+  "guide": {
+    "title": "Tham Chiếu Mặt Cầu & Khung Châu Lục",
+    "intro": "Lấy mẫu mặt cầu bù hội tụ kinh tuyến. Xem khung WGS 84, sai số tuyến tính và định dạng bên dưới.",
+    "regionTableTitle": "Khung Châu Lục & Diện Tích",
+    "regionTableIntro": "Mỗi khu vực lấy mẫu trong khung WGS 84 theo tỉ lệ Δ(sin φ) × Δλ.",
+    "colRegion": "Khu vực",
+    "colLatBounds": "Vĩ độ (φ)",
+    "colLngBounds": "Kinh độ (λ)",
+    "colAreaWeight": "Tỉ lệ & Diện tích",
+    "regionRows": [
+      {
+        "region": "Toàn cầu",
+        "latBounds": "-90° đến +90°",
+        "lngBounds": "-180° đến +180°",
+        "areaWeight": "100,00% (510,07M km²)"
+      },
+      {
+        "region": "Châu Á",
+        "latBounds": "-10° đến +78°",
+        "lngBounds": "+26° đến +180°",
+        "areaWeight": "24,64% (125,66M km²)"
+      },
+      {
+        "region": "Bắc Mỹ",
+        "latBounds": "+7° đến +72°",
+        "lngBounds": "-168° đến -52°",
+        "areaWeight": "13,36% (68,14M km²)"
+      },
+      {
+        "region": "Châu Phi",
+        "latBounds": "-35° đến +38°",
+        "lngBounds": "-18° đến +52°",
+        "areaWeight": "11,56% (58,97M km²)"
+      },
+      {
+        "region": "Châu Đại Dương",
+        "latBounds": "-48° đến 0°",
+        "lngBounds": "+110° đến +180°",
+        "areaWeight": "7,23% (36,85M km²)"
+      },
+      {
+        "region": "Nam Mỹ",
+        "latBounds": "-56° đến +13°",
+        "lngBounds": "-82° đến -34°",
+        "areaWeight": "7,03% (35,84M km²)"
+      },
+      {
+        "region": "Châu Âu",
+        "latBounds": "+35° đến +71°",
+        "lngBounds": "-25° đến +45°",
+        "areaWeight": "3,62% (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Tỉ lệ diện tích mặt cầu 510,07M km²:",
+    "biasTitle": "Hàm Sin arcsin(2u − 1) vs. Sai Số Tuyến Tính",
+    "biasIntro": "Chọn vĩ độ tuyến tính dồn điểm về cực vì vĩ tuyến co theo cos(φ).",
+    "sphericalFormulaLabel": "Mặt Cầu Đều Diện Tích",
+    "linearFormulaLabel": "Vĩ Độ Tuyến Tính Lệch",
+    "linearWarningNote": "Tăng mật độ vĩ độ cao gấp 1 / cos(φ).",
+    "colLatitude": "Vĩ độ |φ|",
+    "colCosScale": "cos(φ)",
+    "colLonKm": "1° kinh độ",
+    "colLinearDensity": "Tuyến tính",
+    "colSphericalDensity": "Mặt cầu",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0%",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6%",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7%",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0%",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9%",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7%",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "Ở 60°, chu vi còn cos(60°) = 50% khiến mật độ tuyến tính đạt 2,00× (33,3% điểm trên 60° so với 13,4% diện tích thật).",
+    "formatTitle": "Chọn Định Dạng DD, DMS & GeoJSON",
+    "formatIntro": "Đổi định dạng hiển thị mà không đổi tọa độ gốc:",
+    "formatCards": [
+      {
+        "name": "Độ Thập Phân (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Bản đồ web, SQL & bảng tính",
+        "notes": "Số [lat, lng] có dấu (+N/+E, -S/-W), dễ sắp xếp."
+      },
+      {
+        "name": "Độ Phút Giây (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Hàng không, hàng hải & đo đạc",
+        "notes": "Chia 60' và 60\" kèm hướng bán cầu N/S/E/W."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "API RFC 7946, Leaflet & PostGIS",
+        "notes": "Mảng JSON [X, Y] đặt kinh độ trước cho GIS."
+      }
+    ],
+    "privacyTitle": "Web Crypto Cục Bộ & Không Gửi Máy Chủ",
+    "privacyBody": "Web Crypto 53-bit (window.crypto.getRandomValues), kiểm tra khung và SVG chạy 100% cục bộ trên trình duyệt, không gọi máy chủ.",
+    "relatedLinksIntro": "Công cụ địa lý khác:",
+    "linkCountryGenerator": "Chọn quốc gia ngẫu nhiên",
+    "linkCityGenerator": "Trình Tạo Thành Phố Ngẫu Nhiên",
+    "linkStateGenerator": "Chọn bang Mỹ ngẫu nhiên"
+  },
+  "ui": {
+    "regionLabel": "Khu vực mẫu",
+    "regions": {
+      "global": "Toàn cầu",
+      "northAmerica": "Bắc Mỹ",
+      "southAmerica": "Nam Mỹ",
+      "europe": "Châu Âu",
+      "asia": "Châu Á",
+      "africa": "Châu Phi",
+      "oceania": "Châu Đại Dương",
+      "custom": "Khung Tùy Chỉnh"
+    },
+    "activeBoundsLabel": "Khung hiện tại:",
+    "customBoundsHint": "Nhập vĩ độ WGS 84 [-90, 90] và kinh độ [-180, 180]:",
+    "minLatLabel": "Vĩ độ min (°)",
+    "maxLatLabel": "Vĩ độ max (°)",
+    "minLngLabel": "Kinh độ min (°)",
+    "maxLngLabel": "Kinh độ max (°)",
+    "errorInvalidNumber": "Vui lòng nhập số hữu hạn hợp lệ cho cả bốn giới hạn.",
+    "errorLatRange": "Vĩ độ phải nằm trong khoảng -90° đến 90°.",
+    "errorLngRange": "Kinh độ phải nằm trong khoảng -180° đến 180°.",
+    "errorLatOrder": "Vĩ độ tối thiểu phải nhỏ hơn hẳn vĩ độ tối đa.",
+    "errorLngOrder": "Kinh độ tối thiểu phải nhỏ hơn hẳn kinh độ tối đa.",
+    "formatLabel": "Định dạng xuất",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Chữ số thập phân",
+    "countLabel": "Số lượng tọa độ (1–{max})",
+    "countHint": "Lấy mẫu tối đa {max} điểm mặt cầu độc lập mỗi lượt.",
+    "generateButton": "Tạo Tọa Độ",
+    "regenerateButton": "Tạo Lại",
+    "clearButton": "Xóa",
+    "resultsTitle": "Tọa Độ Đã Tạo",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "mapPreviewTitle": "Bản Đồ Phân Bố SVG",
+    "mapProjectionNote": "SVG tĩnh ngoại tuyến · Đều diện tích",
+    "mapAriaLabel": "Bản đồ chiếu trụ đều hiển thị {count} tọa độ ngẫu nhiên đã tạo",
+    "selectedPointLabel": "Điểm đang chọn:",
+    "clickToCopyHint": "Nhấp vào tọa độ hoặc chấm trên bản đồ để sao chép.",
+    "copySingle": "Chép",
+    "empty": "Chọn khu vực hoặc khung tùy chỉnh rồi nhấn “Tạo Tọa Độ”.",
+    "csvLatitude": "Vĩ độ",
+    "csvLongitude": "Kinh độ",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Khu vực"
+  }
+}

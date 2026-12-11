@@ -1,0 +1,300 @@
+{
+  "name": "Willekeurige Coördinaten Generator",
+  "summary": "Genereer zuivere bolvormige GPS-coördinaten in DD, DMS en GeoJSON voor de hele wereld, continenten of een eigen begrenzingsvak.",
+  "seoKeywords": {
+    "primary": "willekeurige coördinaten generator",
+    "secondary": [
+      "willekeurige breedtegraad en lengtegraad",
+      "willekeurige GPS-coördinaten",
+      "bolvormige steekproef",
+      "willekeurige locatie op aarde"
+    ]
+  },
+  "meta": {
+    "title": "Willekeurige Coördinaten Generator – GPS Breedte & Lengte",
+    "description": "Gratis willekeurige coördinaten generator voor zuivere GPS-coördinaten en breedte- en lengtegraden. Wereldwijd of per continent in DD, DMS en GeoJSON lokaal."
+  },
+  "title": "Willekeurige Coördinaten Generator",
+  "subtitle": "Trek wiskundig gelijkmatige punten op de aardbol met offline SVG-spreidingskaart, continent-presets en DD-, DMS- of GeoJSON-export.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties voor Breedtegraad en Lengtegraad",
+    "howTo": "Hoe Willekeurige GPS-coördinaten Genereren",
+    "useCases": "Populaire Toepassingen voor Willekeurige Locatie op Aarde",
+    "faq": "Veelgestelde Vragen – Willekeurige Coördinaten Generator"
+  },
+  "directAnswer": "Een willekeurige coördinaten generator levert zuivere breedte- en lengtegraden op aarde via oppervlaktegewogen bolsampling. In tegenstelling tot lineair trekken gebruikt de Web Crypto-engine een arcsinus-transformatie in [-90°, 90°] en [-180°, 180°], en maakt 1 tot 50 DD-, DMS- of GeoJSON-punten lokaal zonder uploads.",
+  "features": [
+    "Oppervlaktegetrouwe bolvormige steekproef via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53-bits uniforme getallen via de Web Crypto API (window.crypto.getRandomValues)",
+    "Wereldwijde en 6 continent-presets plus gevalideerd eigen breedte- en lengtegraadvak",
+    "Direct schakelen tussen Decimale Graden (DD), DMS en GeoJSON [lng, lat] met 2–6 decimalen",
+    "Offline SVG-wereldkaart zonder externe tegels, klik-kopie en TXT- of UTF-8 CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "WGS 84-grenzen",
+      "value": "[-90°, 90°] breedte · [-180°, 180°] lengte"
+    },
+    {
+      "label": "Verdeling",
+      "value": "Oppervlaktegetrouw bol (arcsin-transformatie)"
+    },
+    {
+      "label": "Aantal & Precisie",
+      "value": "1 tot 50 punten · 2–6 decimalen (~0,11 m)"
+    },
+    {
+      "label": "Engine & Privacy",
+      "value": "53-bits Web Crypto · 100% lokaal in browser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies een regio of eigen vak",
+      "description": "Selecteer Wereldwijd, zes continenten of Eigen vak met gevalideerde breedtegraad ([-90°, 90°]) en lengtegraad ([-180°, 180°])."
+    },
+    {
+      "title": "Stel formaat, precisie en aantal in",
+      "description": "Kies DD, DMS of GeoJSON [lng, lat], stel 2 tot 6 decimalen in en genereer 1 tot 50 coördinaten."
+    },
+    {
+      "title": "Bekijk de SVG-kaart en exporteer",
+      "description": "Controleer de punten op de offline kaart, klik op een punt om te kopiëren of exporteer TXT en CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Willekeurige breedtegraad en lengtegraad voor GIS-QA",
+      "description": "Vul ruimtelijke databases, PostGIS-bounding-box-queries en geocoders met zuivere DD- of GeoJSON-[lng, lat]-paren."
+    },
+    {
+      "title": "Willekeurige GPS-coördinaten voor Randonauting",
+      "description": "Beperk een eigen vak rond je woonplaats om verrassende wandel- of fotolocaties te trekken."
+    },
+    {
+      "title": "Aardrijkskunde met een willekeurige locatie op aarde",
+      "description": "Trek blinde coördinaten per continent voor atlasquizzen, halfrondoefeningen en kaartlezen in de klas."
+    },
+    {
+      "title": "Monte Carlo-studies via bolvormige steekproef",
+      "description": "Test planetaire dekking of land-zeeverhoudingen zonder polaire vertekening op hoge breedtegraden."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe voorkomt een bolvormige steekproef ophoping bij de polen?",
+      "answer": "Een bolvormige steekproef transformeert een 53-bits uniforme waarde u via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Omdat breedtecirkels krimpen met cos(φ), verdubbelt lineair trekken de dichtheid op 60°, terwijl sinusweging gelijke oppervlakte behoudt."
+    },
+    {
+      "question": "Waarom wijken willekeurige breedtegraad en lengtegraad af van een vlak raster?",
+      "answer": "Meridianen komen samen bij de polen, waardoor 1° lengte krimpt van 111,32 km op 0° naar 55,66 km op 60° en 0 km op 90°. Wegen met cos(φ) geeft elke km² gelijke kans."
+    },
+    {
+      "question": "Welk formaat past bij willekeurige GPS-coördinaten: DD, DMS of GeoJSON?",
+      "answer": "DD (35.68950, 139.69171) past bij webkaarten en spreadsheets. DMS (35°41'22.2\"N, 139°41'30.2\"E) hoort bij lucht- en zeevaart, terwijl GeoJSON [lng, lat] volgens RFC 7946 lengte voorop zet."
+    },
+    {
+      "question": "Hoe nauwkeurig zijn 2 tot 6 decimalen in Decimale Graden?",
+      "answer": "Op de evenaar zijn 2 decimalen ~1,11 km, 3 ~111 m, 4 ~11,1 m, 5 ~1,11 m en 6 ~0,11 m. Vijf decimalen passen bij straatniveau-QA."
+    },
+    {
+      "question": "Hoe vermijdt de willekeurige coördinaten generator modulovertekening?",
+      "answer": "De willekeurige coördinaten generator combineert twee door afwijzing verkregen gehele getallen uit window.crypto.getRandomValues() (27 en 26 bits) tot één 53-bits float in [0, 1)."
+    },
+    {
+      "question": "Worden mijn vakken of uitkomsten naar een server geüpload?",
+      "answer": "Nee. Alle berekeningen, validaties, de statische SVG-kaart en TXT- of CSV-exports draaien 100% lokaal in je browser zonder serveraanroepen of externe kaarttegels."
+    }
+  ],
+  "guide": {
+    "title": "Naslagwerk Bolvormige Steekproef & Continent-vakken",
+    "intro": "Zuivere bolsampling compenseert meridiaanconvergentie naar de polen. Vergelijk continent-vakken, lineaire fouten en formaten.",
+    "regionTableTitle": "Continentale Begrenzingsvakken & Oppervlaktegewichten",
+    "regionTableIntro": "Presets werken binnen WGS 84-kaders waarvan het aardoppervlakaandeel schaalt met Δ(sin φ) × Δλ.",
+    "colRegion": "Regio",
+    "colLatBounds": "Breedte (φ)",
+    "colLngBounds": "Lengte (λ)",
+    "colAreaWeight": "Aandeel & Oppervlak",
+    "regionRows": [
+      {
+        "region": "Wereldwijd",
+        "latBounds": "-90° tot +90°",
+        "lngBounds": "-180° tot +180°",
+        "areaWeight": "100,00% (510,07M km²)"
+      },
+      {
+        "region": "Azië",
+        "latBounds": "-10° tot +78°",
+        "lngBounds": "+26° tot +180°",
+        "areaWeight": "24,64% (125,66M km²)"
+      },
+      {
+        "region": "Noord-Amerika",
+        "latBounds": "+7° tot +72°",
+        "lngBounds": "-168° tot -52°",
+        "areaWeight": "13,36% (68,14M km²)"
+      },
+      {
+        "region": "Afrika",
+        "latBounds": "-35° tot +38°",
+        "lngBounds": "-18° tot +52°",
+        "areaWeight": "11,56% (58,97M km²)"
+      },
+      {
+        "region": "Oceanië",
+        "latBounds": "-48° tot 0°",
+        "lngBounds": "+110° tot +180°",
+        "areaWeight": "7,23% (36,85M km²)"
+      },
+      {
+        "region": "Zuid-Amerika",
+        "latBounds": "-56° tot +13°",
+        "lngBounds": "-82° tot -34°",
+        "areaWeight": "7,03% (35,84M km²)"
+      },
+      {
+        "region": "Europa",
+        "latBounds": "+35° tot +71°",
+        "lngBounds": "-25° tot +45°",
+        "areaWeight": "3,62% (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Oppervlaktefractie op een bol van 510,07M km²:",
+    "biasTitle": "Bolvormig arcsin(2u − 1) vs. Lineaire Breedtegraadfout",
+    "biasIntro": "Lineair trekken van breedtegraden hoopt punten op bij de polen doordat parallellen krimpen met cos(φ).",
+    "sphericalFormulaLabel": "Oppervlaktegetrouw Bol",
+    "linearFormulaLabel": "Vertekende Lineaire Breedte",
+    "linearWarningNote": "Oververtegenwoordigt hoge breedtes met 1 / cos(φ).",
+    "colLatitude": "Breedte |φ|",
+    "colCosScale": "Schaal cos(φ)",
+    "colLonKm": "1° Lengte (km)",
+    "colLinearDensity": "Lineaire Dichtheid",
+    "colSphericalDensity": "Bolvormig",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0%",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6%",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7%",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0%",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9%",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7%",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "Op 60° breedte krimpt de omtrek tot cos(60°) = 50%, wat 2,00× lineaire overdichtheid geeft (33,3% van de punten boven 60° tegen 13,4% echt oppervlak).",
+    "formatTitle": "Formaatkeuze: DD, DMS en GeoJSON",
+    "formatIntro": "Wissel van notatie zonder het getrokken punt te veranderen:",
+    "formatCards": [
+      {
+        "name": "Decimale Graden (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Webkaarten, SQL & spreadsheets",
+        "notes": "Getekende [lat, lng]-decimalen (+N/+E, -S/-W) voor queries."
+      },
+      {
+        "name": "Graden Minuten Seconden (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Luchtvaart, scheepvaart & landmeting",
+        "notes": "Splitst graden in 60' en 60\" met expliciete N/S/E/W-aanduiding."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946 API's, Leaflet & PostGIS",
+        "notes": "JSON-array [X, Y] met lengte eerst voor GIS-payloads."
+      }
+    ],
+    "privacyTitle": "Web Crypto-willekeur & Zero-Upload-grens",
+    "privacyBody": "Alle 53-bits Web Crypto-berekeningen (window.crypto.getRandomValues), vakvalidaties en de statische SVG-kaart draaien 100% lokaal in je browser zonder uploads of externe kaartverzoeken.",
+    "relatedLinksIntro": "Ontdek verwante geografische tools:",
+    "linkCountryGenerator": "Willekeurig land generator",
+    "linkCityGenerator": "Willekeurige Stad Generator",
+    "linkStateGenerator": "Willekeurige Amerikaanse staat"
+  },
+  "ui": {
+    "regionLabel": "Regio-preset",
+    "regions": {
+      "global": "Wereldwijd",
+      "northAmerica": "Noord-Amerika",
+      "southAmerica": "Zuid-Amerika",
+      "europe": "Europa",
+      "asia": "Azië",
+      "africa": "Afrika",
+      "oceania": "Oceanië",
+      "custom": "Eigen Vak"
+    },
+    "activeBoundsLabel": "Actief vak:",
+    "customBoundsHint": "Voer WGS 84-breedte [-90, 90] en -lengte [-180, 180] in:",
+    "minLatLabel": "Min. breedte (°)",
+    "maxLatLabel": "Max. breedte (°)",
+    "minLngLabel": "Min. lengte (°)",
+    "maxLngLabel": "Max. lengte (°)",
+    "errorInvalidNumber": "Voer geldige eindige getallen in voor alle vier grenzen.",
+    "errorLatRange": "Breedtegraden moeten tussen -90° en 90° liggen.",
+    "errorLngRange": "Lengtegraden moeten tussen -180° en 180° liggen.",
+    "errorLatOrder": "Minimale breedte moet strikt kleiner zijn dan maximale breedte.",
+    "errorLngOrder": "Minimale lengte moet strikt kleiner zijn dan maximale lengte.",
+    "formatLabel": "Uitvoerformaat",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Aantal decimalen",
+    "countLabel": "Aantal coördinaten (1–{max})",
+    "countHint": "Trek tot {max} onafhankelijke bolpunten per reeks.",
+    "generateButton": "Genereer Coördinaten",
+    "regenerateButton": "Opnieuw Genereren",
+    "clearButton": "Wissen",
+    "resultsTitle": "Gegenereerde Coördinaten",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "mapPreviewTitle": "Equirectangulaire Spreidingskaart",
+    "mapProjectionNote": "Statische offline SVG · Oppervlaktegetrouw",
+    "mapAriaLabel": "Equirectangulaire wereldprojectie met {count} gegenereerde willekeurige coördinaten",
+    "selectedPointLabel": "Geselecteerd punt:",
+    "clickToCopyHint": "Klik op een coördinaat of kaartpunt om te kopiëren.",
+    "copySingle": "Kopieer",
+    "empty": "Kies een regio of eigen vak en klik op “Genereer Coördinaten”.",
+    "csvLatitude": "Breedtegraad",
+    "csvLongitude": "Lengtegraad",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Regio"
+  }
+}

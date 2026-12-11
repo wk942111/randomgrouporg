@@ -1,0 +1,300 @@
+{
+  "name": "Slumpa Koordinater",
+  "summary": "Slumpa ytriktiga sfäriska GPS-koordinater i DD, DMS och GeoJSON för hela världen, kontinenter eller egna gränsrutor.",
+  "seoKeywords": {
+    "primary": "slumpa koordinater",
+    "secondary": [
+      "slumpa latitud och longitud",
+      "slumpmässiga GPS-koordinater",
+      "sfärisk ytriktig sampling",
+      "slumpmässig plats på jorden"
+    ]
+  },
+  "meta": {
+    "title": "Slumpa Koordinater – GPS-koordinater, Latitud & Longitud",
+    "description": "Gratis verktyg för att slumpa koordinater, latitud och longitud samt GPS-koordinater utan polär snedvridning. Globalt eller per kontinent i DD, DMS, GeoJSON."
+  },
+  "title": "Slumpa Koordinater",
+  "subtitle": "Dra matematiskt likformiga punkter på jordklotet med offline SVG-spridningskarta, kontinentval och export i DD, DMS eller GeoJSON.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Latitud och Longitud",
+    "howTo": "Så Skapar du Slumpmässiga GPS-koordinater",
+    "useCases": "Vanliga Sätt att Slumpa en Plats på Jorden",
+    "faq": "Vanliga Frågor om att Slumpa Koordinater"
+  },
+  "directAnswer": "Att slumpa koordinater ger opartiska latitud- och longitudpar över jordytan genom sfärisk ytviktning. Till skillnad från linjär dragning använder Web Crypto-motorn arcsinus-omvandling inom [-90°, 90°] och [-180°, 180°] och skapar 1 till 50 DD-, DMS- eller GeoJSON-punkter lokalt i webbläsaren utan uppladdningar.",
+  "features": [
+    "Sfärisk ytriktig sampling via φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min)",
+    "53-bitars likformiga slumptal via webbläsarens Web Crypto API (window.crypto.getRandomValues)",
+    "Förval för hela världen och 6 kontinenter samt validerad egen koordinatruta",
+    "Snabb växling mellan Decimalgrader (DD), DMS och GeoJSON [lng, lat] med 2–6 decimaler",
+    "Offline SVG-världskarta utan externa kartrutor, klickkopiering samt TXT- och UTF-8 CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "WGS 84-gränser",
+      "value": "[-90°, 90°] lat · [-180°, 180°] lng"
+    },
+    {
+      "label": "Fördelning",
+      "value": "Sfärisk ytriktig (arcsin-transform)"
+    },
+    {
+      "label": "Antal & Precision",
+      "value": "1–50 punkter · 2–6 decimaler (~0,11 m)"
+    },
+    {
+      "label": "Motor & Integritet",
+      "value": "53-bitars Web Crypto · 100 % lokalt i webbläsaren"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj region eller egen gränsruta",
+      "description": "Välj Globalt, sex kontinenter eller Egen ruta med validerad latitud ([-90°, 90°]) och longitud ([-180°, 180°])."
+    },
+    {
+      "title": "Ställ in format, decimaler och antal",
+      "description": "Välj DD, DMS eller GeoJSON [lng, lat], ange 2 till 6 decimaler och slumpa 1 till 50 koordinater."
+    },
+    {
+      "title": "Granska SVG-kartan och exportera",
+      "description": "Se punkterna på den lokala kartan, klicka på en rad eller markör för att kopiera eller exportera TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Slumpa latitud och longitud för GIS-testning",
+      "description": "Fyll geodatabaser, PostGIS-frågor och geokodare med korrekta DD-strängar eller GeoJSON-[lng, lat]-par."
+    },
+    {
+      "title": "Slumpmässiga GPS-koordinater för Randonauting",
+      "description": "Avgränsa en egen ruta kring din stad för att hitta oväntade promenad- eller fotomål."
+    },
+    {
+      "title": "Geografilektioner med slumpmässig plats på jorden",
+      "description": "Dra blinda koordinater per kontinent för atlasövningar, halvklotsträning och kartläsning."
+    },
+    {
+      "title": "Monte Carlo-studier med sfärisk ytriktig sampling",
+      "description": "Uppskatta land-havsförhållanden eller satellittäckning utan polär övertäthet på höga breddgrader."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur förhindrar sfärisk ytriktig sampling trängsel vid polerna?",
+      "answer": "Sfärisk ytriktig sampling omvandlar ett 53-bitars tal u med φ = arcsin(u · (sin φ_max − sin φ_min) + sin φ_min). Eftersom breddcirklar krymper med cos(φ) dubblar linjär dragning tätheten vid 60°, medan sinusviktning bevarar lika yta."
+    },
+    {
+      "question": "Varför skiljer sig slumpa latitud och longitud från ett plant rutnät?",
+      "answer": "Meridianer möts vid polerna så att 1° longitud krymper från 111,32 km vid ekvatorn till 55,66 km vid 60° och 0 km vid 90°. Viktning med cos(φ) ger varje km² samma sannolikhet."
+    },
+    {
+      "question": "Vilket format passar slumpmässiga GPS-koordinater: DD, DMS eller GeoJSON?",
+      "answer": "DD (35.68950, 139.69171) passar webbkartor och kalkylblad. DMS (35°41'22.2\"N, 139°41'30.2\"E) används i flyg och sjöfart, medan GeoJSON [lng, lat] sätter longitud först enligt RFC 7946."
+    },
+    {
+      "question": "Hur noggranna är 2 till 6 decimaler i Decimalgrader?",
+      "answer": "Vid ekvatorn motsvarar 2 decimaler ~1,11 km, 3 ~111 m, 4 ~11,1 m, 5 ~1,11 m och 6 ~0,11 m. Fem decimaler räcker väl för gatunivå."
+    },
+    {
+      "question": "Hur undviker slumpa koordinater modulofel?",
+      "answer": "Slumpa koordinater slår ihop två heltal dragna via förkastning från window.crypto.getRandomValues() (27 och 26 bitar) till ett 53-bitars flyttal i [0, 1)."
+    },
+    {
+      "question": "Skickar slumpa koordinater rutor eller resultat till någon server?",
+      "answer": "Nej. Alla trigonometriska beräkningar, valideringar, statisk SVG-karta samt TXT- och CSV-export körs 100 % lokalt i webbläsaren utan serveranrop eller externa kartrutor."
+    }
+  ],
+  "guide": {
+    "title": "Referens för Sfärisk Sampling & Kontinentgränser",
+    "intro": "Opartisk sfärisk sampling kompenserar meridiankonvergens mot polerna. Jämför kontinentgränser, linjärt fel och format nedan.",
+    "regionTableTitle": "Kontinentalrutor & Ytvikter",
+    "regionTableIntro": "Förvalen samplar inom WGS 84-ramar vars andel av jordytan skalar med Δ(sin φ) × Δλ.",
+    "colRegion": "Region",
+    "colLatBounds": "Latitud (φ)",
+    "colLngBounds": "Longitud (λ)",
+    "colAreaWeight": "Andel & Yta",
+    "regionRows": [
+      {
+        "region": "Globalt",
+        "latBounds": "-90° till +90°",
+        "lngBounds": "-180° till +180°",
+        "areaWeight": "100,00 % (510,07M km²)"
+      },
+      {
+        "region": "Asien",
+        "latBounds": "-10° till +78°",
+        "lngBounds": "+26° till +180°",
+        "areaWeight": "24,64 % (125,66M km²)"
+      },
+      {
+        "region": "Nordamerika",
+        "latBounds": "+7° till +72°",
+        "lngBounds": "-168° till -52°",
+        "areaWeight": "13,36 % (68,14M km²)"
+      },
+      {
+        "region": "Afrika",
+        "latBounds": "-35° till +38°",
+        "lngBounds": "-18° till +52°",
+        "areaWeight": "11,56 % (58,97M km²)"
+      },
+      {
+        "region": "Oceanien",
+        "latBounds": "-48° till 0°",
+        "lngBounds": "+110° till +180°",
+        "areaWeight": "7,23 % (36,85M km²)"
+      },
+      {
+        "region": "Sydamerika",
+        "latBounds": "-56° till +13°",
+        "lngBounds": "-82° till -34°",
+        "areaWeight": "7,03 % (35,84M km²)"
+      },
+      {
+        "region": "Europa",
+        "latBounds": "+35° till +71°",
+        "lngBounds": "-25° till +45°",
+        "areaWeight": "3,62 % (18,44M km²)"
+      }
+    ],
+    "regionTableNote": "Ytandel på en sfär om 510,07M km²:",
+    "biasTitle": "Sfärisk arcsin(2u − 1) vs. Linjärt Latitudfel",
+    "biasIntro": "Linjär latituddragning samlar punkter kring polerna när paralleller krymper med cos(φ).",
+    "sphericalFormulaLabel": "Sfärisk Ytriktig",
+    "linearFormulaLabel": "Snedvriden Linjär Latitud",
+    "linearWarningNote": "Överrepresenterar höga breddgrader med 1 / cos(φ).",
+    "colLatitude": "Latitud |φ|",
+    "colCosScale": "Skala cos(φ)",
+    "colLonKm": "1° Lon (km)",
+    "colLinearDensity": "Linjär Täthet",
+    "colSphericalDensity": "Sfärisk",
+    "biasRows": [
+      {
+        "latitude": "0°",
+        "cosFactor": "100,0 %",
+        "lonDegreeKm": "111,32 km",
+        "linearBias": "1,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "30°",
+        "cosFactor": "86,6 %",
+        "lonDegreeKm": "96,49 km",
+        "linearBias": "1,15×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "45°",
+        "cosFactor": "70,7 %",
+        "lonDegreeKm": "78,85 km",
+        "linearBias": "1,41×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "60°",
+        "cosFactor": "50,0 %",
+        "lonDegreeKm": "55,66 km",
+        "linearBias": "2,00×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "75°",
+        "cosFactor": "25,9 %",
+        "lonDegreeKm": "28,90 km",
+        "linearBias": "3,86×",
+        "sphericalDensity": "1,00×"
+      },
+      {
+        "latitude": "85°",
+        "cosFactor": "8,7 %",
+        "lonDegreeKm": "9,73 km",
+        "linearBias": "11,47×",
+        "sphericalDensity": "1,00×"
+      }
+    ],
+    "biasSummary": "Vid 60° latitud krymper omkretsen till cos(60°) = 50 %, vilket ger 2,00× linjär övertäthet (33,3 % över 60° mot 13,4 % verklig yta).",
+    "formatTitle": "Formatval: DD, DMS och GeoJSON",
+    "formatIntro": "Växla format utan att ändra den dragna punkten:",
+    "formatCards": [
+      {
+        "name": "Decimalgrader (DD)",
+        "example": "35.68950, 139.69171",
+        "bestFor": "Webbkartor, SQL & kalkylblad",
+        "notes": "Tecknade [lat, lng]-decimaler (+N/+E, -S/-W) för sökning och sortering."
+      },
+      {
+        "name": "Grader Minuter Sekunder (DMS)",
+        "example": "35°41'22.2\"N, 139°41'30.2\"E",
+        "bestFor": "Flyg, sjöfart & lantmäteri",
+        "notes": "Delar grader i 60' och 60\" med tydliga N/S/E/W-väderstreck."
+      },
+      {
+        "name": "GeoJSON [lng, lat]",
+        "example": "[139.69171, 35.68950]",
+        "bestFor": "RFC 7946-API:er, Leaflet & PostGIS",
+        "notes": "JSON-array [X, Y] med longitud först redo för GIS-data."
+      }
+    ],
+    "privacyTitle": "Web Crypto-slump & Noll Uppladdning",
+    "privacyBody": "All 53-bitars Web Crypto-sampling (window.crypto.getRandomValues), validering och statisk SVG-karta körs 100 % lokalt i webbläsaren utan externa kartrutor eller serveruppladdning.",
+    "relatedLinksIntro": "Utforska fler geografiska slumpverktyg:",
+    "linkCountryGenerator": "Slumpa land",
+    "linkCityGenerator": "Slumpvis Stad-generator",
+    "linkStateGenerator": "Slumpa delstat i USA"
+  },
+  "ui": {
+    "regionLabel": "Regionförval",
+    "regions": {
+      "global": "Globalt (Världen)",
+      "northAmerica": "Nordamerika",
+      "southAmerica": "Sydamerika",
+      "europe": "Europa",
+      "asia": "Asien",
+      "africa": "Afrika",
+      "oceania": "Oceanien",
+      "custom": "Egen Ruta"
+    },
+    "activeBoundsLabel": "Aktiv ruta:",
+    "customBoundsHint": "Ange WGS 84-latitud [-90, 90] och longitud [-180, 180]:",
+    "minLatLabel": "Min. latitud (°)",
+    "maxLatLabel": "Max. latitud (°)",
+    "minLngLabel": "Min. longitud (°)",
+    "maxLngLabel": "Max. longitud (°)",
+    "errorInvalidNumber": "Ange giltiga ändliga tal för alla fyra gränser.",
+    "errorLatRange": "Latitud måste ligga mellan -90° och 90°.",
+    "errorLngRange": "Longitud måste ligga mellan -180° och 180°.",
+    "errorLatOrder": "Minsta latitud måste vara strikt mindre än största latitud.",
+    "errorLngOrder": "Minsta longitud måste vara strikt mindre än största longitud.",
+    "formatLabel": "Utdataformat",
+    "formats": {
+      "dd": "DD",
+      "dms": "DMS",
+      "geojson": "GeoJSON [lng, lat]"
+    },
+    "precisionLabel": "Decimalprecision",
+    "countLabel": "Antal koordinater (1–{max})",
+    "countHint": "Dra upp till {max} oberoende sfäriska punkter per omgång.",
+    "generateButton": "Slumpa Koordinater",
+    "regenerateButton": "Slumpa Igen",
+    "clearButton": "Rensa",
+    "resultsTitle": "Slumpade Koordinater",
+    "copyAll": "Kopiera Alla",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "mapPreviewTitle": "Ekvirektangulär Spridningsvy",
+    "mapProjectionNote": "Statisk offline-SVG · Sfärisk ytriktig",
+    "mapAriaLabel": "Ekvirektangulär världskarta som visar {count} slumpade koordinater",
+    "selectedPointLabel": "Vald punkt:",
+    "clickToCopyHint": "Klicka på en koordinat eller kartmarkör för att kopiera.",
+    "copySingle": "Kopiera",
+    "empty": "Välj en region eller egen ruta och klicka på ”Slumpa Koordinater”.",
+    "csvLatitude": "Latitud",
+    "csvLongitude": "Longitud",
+    "csvDms": "DMS",
+    "csvGeoJson": "GeoJSON [lng, lat]",
+    "csvRegion": "Region"
+  }
+}
