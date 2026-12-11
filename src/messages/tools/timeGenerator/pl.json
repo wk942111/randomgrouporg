@@ -1,0 +1,187 @@
+{
+  "name": "Generator Losowych Godzin",
+  "summary": "Wylosuj od 1 do 50 godzin w formacie 24h, 12h AM/PM lub ISO 8601, z obsługą przedziałów nocnych przez północ.",
+  "meta": {
+    "title": "Generator Losowych Godzin | 24h, 12h AM/PM i Nocne",
+    "description": "Darmowy generator losowych godzin: wylosuj 1–50 czasów w formacie 24h, 12h AM/PM lub ISO 8601, z zakresem przez północ (22:00–06:00), krokami i CSV."
+  },
+  "title": "Generator Losowych Godzin",
+  "subtitle": "Losuj godziny dnia w dowolnym własnym przedziale — także przechodzącym przez północ. Wybierz krok od sekundy do pełnej godziny, przełączaj format 24h, 12h AM/PM i ISO 8601 oraz kopiuj lub eksportuj jednym kliknięciem.",
+  "directAnswer": "Generator losowych godzin wybiera bezstronne pory dnia z dowolnego własnego lub nocnego zakresu, np. 09:00–17:00 albo 22:00–06:00, przy użyciu Web Crypto API przeglądarki. Pozwala wybrać krok od 1 sekundy do 1 godziny, wylosować 1–50 unikalnych lub uporządkowanych godzin w formacie 24h, 12h AM/PM i ISO 8601 oraz wyeksportować wyniki lokalnie.",
+  "features": [
+    "Dowolna godzina początkowa i końcowa z pełną obsługą przedziałów nocnych przez północ (np. 22:00–06:00) oraz 5 szybkimi presetami",
+    "Sześć kroków dokładności: co sekundę (86 400 slotów na dobę), 1 min, 5 min, 15 min, 30 min i 1 godzina",
+    "Natychmiastowe przełączanie między formatem 24-godzinnym (14:35), 12-godzinnym AM/PM (2:35 PM) i ISO 8601 (14:35:00)",
+    "Losowanie od 1 do 50 godzin z opcją bez powtórzeń oraz sortowaniem chronologicznym w obrębie zakresu",
+    "Lokalna losowość Web Crypto, kopiowanie pojedynczej karty kliknięciem, Kopiuj wszystko oraz eksport TXT i 3-kolumnowego CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Sloty w ciągu 24h",
+      "value": "86 400 (1 s) · 1 440 (1 min) · 24 (1 h)"
+    },
+    {
+      "label": "Liczba i losowanie",
+      "value": "1–50 godzin · Unikalne i chronologiczne"
+    },
+    {
+      "label": "Formaty zegara",
+      "value": "24-godzinny · 12-godzinny AM/PM · ISO 8601"
+    },
+    {
+      "label": "Noc i prywatność",
+      "value": "Zakres przez północ · 100% lokalnie"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ustaw zakres godzin i krok",
+      "description": "Wpisz „Godzina początkowa” i „Godzina końcowa” (w tym zakres nocny jak 22:00–06:00) lub kliknij preset, np. „Cała doba” czy „Godziny pracy”, a następnie wybierz „Krok czasu” od „Co sekundę” do „1 godzina”."
+    },
+    {
+      "title": "Wybierz liczbę wyników i zasady",
+      "description": "Ustaw od 1 do 50 w polu „Liczba godzin”, pozostaw zaznaczone „Bez powtórzeń”, aby uniknąć duplikatów, i włącz „Sortuj chronologicznie”, jeśli chcesz kolejność od najwcześniejszej."
+    },
+    {
+      "title": "Wylosuj, zmień format i wyeksportuj",
+      "description": "Kliknij „Generuj godziny”, dowolnie przełączaj „24-godzinny”, „12-godzinny” i „ISO 8601”, kliknij kartę, aby skopiować jedną godzinę, albo użyj „Kopiuj wszystko”, „Eksportuj TXT” lub „Eksportuj CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Testy oprogramowania i dane testowe",
+      "description": "Twórz realistyczne znaczniki czasu 24h lub ISO 8601 do testów jednostkowych, kalendarzy, grafików zmian, zadań cron i baz danych, z uwzględnieniem północy i południa."
+    },
+    {
+      "title": "Nauka odczytywania zegara na lekcji",
+      "description": "Nauczyciele mogą losować kroki co 5, 15 lub 30 minut do ćwiczeń odczytu zegara analogowego i przeliczania formatu 12- na 24-godzinny."
+    },
+    {
+      "title": "Losowe przypomnienia i kontrole",
+      "description": "Wylosuj nieprzewidywalne pory w godzinach pracy lub w ciągu całej doby do badań próbkowania doświadczeń, kontroli jakości lub przypomnień o przerwach."
+    },
+    {
+      "title": "Pisanie historii, zagadki i RPG",
+      "description": "Użyj presetów „Noc” lub „Wieczór”, aby nadać wiarygodne godziny alibi, logom monitoringu, nocnym wartom lub zdarzeniom w grach fabularnych."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator zapewnia uczciwe i bezstronne losowanie godzin?",
+      "answer": "Każdy poprawny slot czasowy w wybranym zakresie i kroku otrzymuje dokładnie takie samo prawdopodobieństwo 1 / N. Narzędzie wykorzystuje Web Crypto API przeglądarki (crypto.getRandomValues) z losowaniem przez odrzucanie oraz algorytm Floyda bez obciążenia modulo."
+    },
+    {
+      "question": "Jak działają przedziały nocne przechodzące przez północ, np. 22:00–06:00?",
+      "answer": "Gdy godzina początkowa jest późniejsza niż końcowa, narzędzie automatycznie traktuje przedział jako ciągły okres przechodzący przez 00:00. Zakres 22:00–06:00 z krokiem 1 min obejmuje równo 481 minut (22:00–23:59 oraz 00:00–06:00), a sortowanie chronologiczne umieszcza 22:xx przed 00:xx."
+    },
+    {
+      "question": "Czym różnią się formaty 24-godzinny, 12-godzinny AM/PM i ISO 8601?",
+      "answer": "Format 24-godzinny obejmuje 00:00–23:59 (np. 14:35), 12-godzinny stosuje AM i PM z północą jako 12:00 AM i południem jako 12:00 PM (np. 2:35 PM), a ISO 8601 zawsze podaje sekundy w zapisie HH:MM:SS (np. 14:35:00). Format można przełączać bez ponownego losowania."
+    },
+    {
+      "question": "Ile możliwych slotów czasowych jest w pełnej dobie 24-godzinnej?",
+      "answer": "Pełna doba (00:00:00–23:59:59) zawiera dokładnie 86 400 slotów sekundowych, 1 440 minutowych, 288 pięciominutowych, 96 kwadransowych, 48 półgodzinnych lub 24 pełne godziny. Dokładny wzór to 86 400 podzielone przez długość kroku w sekundach."
+    },
+    {
+      "question": "Czy mogę wylosować wiele unikalnych godzin i posortować je chronologicznie?",
+      "answer": "Tak. Zaznaczona opcja „Bez powtórzeń” gwarantuje do 50 różnych godzin (w granicach liczby slotów w zakresie), a „Sortuj chronologicznie” można włączyć przed lub po losowaniu."
+    },
+    {
+      "question": "Czy wylosowane godziny są prywatne i co zawiera plik CSV?",
+      "answer": "Całe losowanie, formatowanie i eksport działają w 100% lokalnie w przeglądarce bez wysyłania danych na serwer. Plik „Eksportuj CSV” w UTF-8 zawiera trzy kolumny: czas 24-godzinny, czas 12-godzinny AM/PM oraz porę dnia."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "Tabela Skali Dobowych Slotów Czasowych i Prawdopodobieństwa",
+    "slotsIntro": "Podzielenie doby 24-godzinnej (86 400 sekund) przez stały krok tworzy dokładnie N równoprawdopodobnych slotów. Przy równomiernym losowaniu Web Crypto każdy slot ma dokładną szansę 1 / N.",
+    "colStep": "Krok czasu",
+    "colSlots": "Sloty w 24h (N)",
+    "colExactProb": "Szansa na slot",
+    "colPercent": "Procent",
+    "colTypicalUse": "Typowe zastosowanie",
+    "step1s": "Co sekundę (1 s)",
+    "step1m": "1 minuta (60 s)",
+    "step5m": "5 minut (300 s)",
+    "step15m": "15 minut (900 s)",
+    "step30m": "30 minut (1 800 s)",
+    "step1h": "1 godzina (3 600 s)",
+    "use1s": "Znaczniki logów, testy API, dokładne symulacje",
+    "use1m": "Ogólne losowanie godzin, codzienne przypomnienia",
+    "use5m": "Ćwiczenia zegarowe w szkole, testy wizyt",
+    "use15m": "Harmonogramy kwadransowe, siatki rezerwacji",
+    "use30m": "Spotkania 30-minutowe, ramówki",
+    "use1h": "Przypomnienia o pełnej godzinie, zmiany, tury",
+    "slotsNote": "Wzór: N = 86 400 ÷ krok (w sekundach) dla pełnej doby (00:00–23:59:59). Dla przedziałów własnych i nocnych liczone są wyłącznie punkty wewnątrz wybranego okna.",
+    "conversionTitle": "Szybka Tabela Przeliczania Zegara 12h i 24h",
+    "conversionIntro": "Północ (00:00 = 12:00 AM) i południe (12:00 = 12:00 PM) to dwie najczęściej mylone godziny. Poniższa tabela zestawia kluczowe pory dnia w formatach 24h, 12h AM/PM i ISO 8601.",
+    "col24h": "24-godzinny",
+    "col12h": "12-godzinny (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Punkt odniesienia / Pora dnia",
+    "convMidnight": "Północ (początek doby · Noc)",
+    "convEarlyNight": "1 w nocy (Noc)",
+    "convMorningStart": "Początek presetu Rano (Rano)",
+    "convWorkStart": "Początek godzin pracy (Rano)",
+    "convNoon": "Południe 12:00 (Popołudnie)",
+    "convEarlyAfternoon": "13:00 / 1 po południu (Popołudnie)",
+    "convWorkEnd": "Koniec godzin pracy (Popołudnie)",
+    "convEveningStart": "Początek presetu Wieczór (Wieczór)",
+    "convOvernightStart": "Początek zakresu nocnego (Noc)",
+    "convEndOfDay": "Ostatnia minuta doby (Noc)",
+    "linkDateGenerator": "Potrzebujesz też losowej daty? Sprawdź Generator Losowych Dat →",
+    "linkClassroomTimer": "Prowadzisz ćwiczenia na czas? Otwórz Minutnik Klasowy →"
+  },
+  "ui": {
+    "startLabel": "Godzina początkowa",
+    "endLabel": "Godzina końcowa",
+    "overnightNotice": "Wykryto zakres nocny (przechodzi przez północ 00:00)",
+    "presetsLabel": "Szybkie przedziały",
+    "presetFullDay": "Cała doba (00:00–23:59)",
+    "presetWorkHours": "Godziny pracy (09:00–17:00)",
+    "presetMorning": "Rano (06:00–12:00)",
+    "presetEvening": "Wieczór (18:00–23:00)",
+    "presetOvernight": "Noc (22:00–06:00)",
+    "stepLabel": "Krok czasu",
+    "step1s": "Co sekundę",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 godzina",
+    "availableSlots": "Dostępne sloty czasowe w zakresie: {count}",
+    "countLabel": "Liczba godzin",
+    "countHint": "Od 1 do {max}",
+    "uniqueLabel": "Bez powtórzeń",
+    "uniqueHint": "Każda godzina pojawi się co najwyżej raz",
+    "sortLabel": "Sortuj chronologicznie",
+    "sortHint": "Uporządkuj wyniki od najwcześniejszej do najpóźniejszej w zakresie",
+    "generateButton": "Generuj godziny",
+    "regenerateButton": "Generuj ponownie",
+    "resultsTitle": "Twoje losowe godziny",
+    "empty": "Ustaw przedział i kliknij „Generuj godziny”, aby rozpocząć.",
+    "formatLabel": "Format wyświetlania",
+    "format24h": "24-godzinny (14:35)",
+    "format12h": "12-godzinny (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Możesz przełączać format lub sortowanie w dowolnej chwili bez ponownego losowania.",
+    "periodMorning": "Rano",
+    "periodAfternoon": "Popołudnie",
+    "periodEvening": "Wieczór",
+    "periodNight": "Noc",
+    "copyButton": "Kopiuj wszystko",
+    "copySingle": "Kopiuj",
+    "copied": "Skopiowano!",
+    "clickToCopy": "Kliknij dowolną kartę, aby skopiować pojedynczą godzinę",
+    "copyItemAria": "Kopiuj {time}",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "csv24h": "Format 24h",
+    "csv12h": "Format 12h",
+    "csvPeriod": "Pora dnia",
+    "summary": "Godziny: {count} · Zakres: {range} · Krok: {step}",
+    "errorInvalidTime": "Wpisz poprawną godzinę początkową i końcową.",
+    "errorInvalidCount": "Podaj liczbę godzin od 1 do {max}.",
+    "errorNoMatch": "Żaden slot o tym kroku nie mieści się w wybranym zakresie. Wybierz mniejszy krok lub szerszy przedział.",
+    "errorNotEnough": "W tym zakresie istnieje tylko {available} unikalnych slotów, a wybrano {count}. Zmniejsz liczbę, wybierz mniejszy krok lub wyłącz „Bez powtórzeń”."
+  }
+}

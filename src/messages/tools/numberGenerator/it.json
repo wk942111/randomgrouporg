@@ -158,6 +158,124 @@
       "resultSummary": "Quantità: {count} · Numeri possibili: {size}",
       "errorNotEnough": "Solo {size} numeri diversi rispettano queste impostazioni. Riduci la quantità o spunta “{option}”.",
       "pinNote": "Utile per lotterie, codici delle stanze, giochi ed esercizi. Se lo usi come PIN, spunta “Scarta i numeri facili da indovinare”, non dirlo a nessuno e non riutilizzarlo altrove."
+    },
+    "sixDigitNavLink": "6 cifre"
+  },
+  "sixDigit": {
+    "name": "Generatore di Numeri Casuali a 6 Cifre",
+    "title": "Generatore di Numeri Casuali a 6 Cifre",
+    "subtitle": "Genera da 1 a 50 numeri casuali a 6 cifre da 000000 a 999999 oppure interi rigorosi da 100000 a 999999. Senza duplicati, visualizzazione leggibile 3+3, copia in un clic ed export TXT/CSV.",
+    "metaTitle": "Generatore di Numeri a 6 Cifre | Codici 000000–999999",
+    "metaDescription": "Generatore gratuito di numeri casuali a 6 cifre con Web Crypto. Crea 1–50 codici (000000–999999 o 100000–999999), senza duplicati e con tabella esatta delle collisioni.",
+    "directAnswer": "Un generatore di numeri casuali a 6 cifre crea codici equiprobabili in locale tramite Web Crypto: da 000000 a 999999 ci sono esattamente 1.000.000 combinazioni (~19,93 bit di entropia) e da 100000 a 999999 esattamente 900.000 (~19,78 bit). Adatto a codici OTP temporanei, estrazioni e dati di test—non come password fissa.",
+    "features": [
+      "Genera da 1 a 50 numeri a 6 cifre senza distorsioni in un clic con Web Crypto",
+      "Scegli tra zeri iniziali (000000–999999, 1.000.000) e interi rigorosi (100000–999999, 900.000)",
+      "Opzione senza duplicati nel lotto e formato leggibile a blocchi 3+3 (482 910)",
+      "Clic su qualsiasi codice per copiare 6 cifre pure, più copia multipla ed export TXT/CSV",
+      "Esecuzione 100% locale nel browser con tabelle esatte di entropia e collisione"
+    ],
+    "quickFacts": [
+      {
+        "label": "Spazio 000000–999999",
+        "value": "1.000.000 (~19,93 bit)"
+      },
+      {
+        "label": "Spazio 100000–999999",
+        "value": "900.000 (~19,78 bit)"
+      },
+      {
+        "label": "Soglia collisione 50%",
+        "value": "N = 1.178 (50,02%)"
+      },
+      {
+        "label": "Lotto e RNG",
+        "value": "1–50 codici · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Imposta quantità e zeri iniziali",
+        "description": "Scegli quanti numeri a 6 cifre generare (da 1 a 50). Lascia attivo “Consenti zeri iniziali (000000–999999)” per codici completi, oppure disattivalo per interi da 100000 a 999999."
+      },
+      {
+        "title": "Scegli unicità e formato visivo",
+        "description": "Mantieni “Nessun duplicato” per evitare ripetizioni nello stesso lotto. Puoi attivare “Visualizzazione raggruppata (482 910)” per leggere meglio a schermo senza aggiungere spazi nella copia."
+      },
+      {
+        "title": "Genera, copia o esporta",
+        "description": "Fai clic su “Genera numero a 6 cifre” (o “Genera di nuovo”). Clicca un codice per copiare subito le 6 cifre pure, oppure usa “Copia tutto”, “Esporta TXT” ed “Esporta CSV”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Quanti numeri a 6 cifre esistono in totale?",
+        "answer": "Con zeri iniziali (000000–999999) esistono esattamente 1.000.000 di combinazioni (~19,93 bit di entropia). Senza zeri iniziali (100000–999999) ci sono esattamente 900.000 interi a 6 cifre (~19,78 bit), cioè 100 volte più dei codici a 4 cifre."
+      },
+      {
+        "question": "Dopo quante estrazioni iniziano le collisioni tra numeri a 6 cifre?",
+        "answer": "Per il paradosso del compleanno, estraendo N codici indipendenti con reinserimento da 1.000.000 combinazioni, la probabilità esatta di almeno un duplicato è 0,49% a N = 100, 11,73% a N = 500, 39,33% a N = 1.000 e supera il 50% a N = 1.178 (50,02%). Su 900.000 supera il 50% a N = 1.118 (50,05%)."
+      },
+      {
+        "question": "Un numero a 6 cifre è sicuro come password permanente?",
+        "answer": "No. Con al massimo ~19,93 bit di entropia (1 milione di combinazioni), un attacco offline lo viola in millisecondi. Usalo solo per codici OTP a breve scadenza con limite di tentativi, biglietti della lotteria o dati di test; per gli account scegli una password lunga."
+      },
+      {
+        "question": "La visualizzazione raggruppata (482 910) copia anche lo spazio?",
+        "answer": "No. La spaziatura 3+3 serve solo alla leggibilità sullo schermo. Il clic sul singolo codice, “Copia tutto” e l’export TXT/CSV producono sempre le 6 cifre pure (482910)."
+      },
+      {
+        "question": "Come impedire a Excel di eliminare gli zeri iniziali nel CSV?",
+        "answer": "Il file CSV conserva gli zeri iniziali (es. 004819), ma i fogli di calcolo spesso li convertono in numeri. Usa la procedura guidata Importa dati e imposta il tipo colonna su Testo."
+      },
+      {
+        "question": "I numeri generati sono davvero casuali e privati?",
+        "answer": "Sì. Ogni estrazione utilizza l’API crittografica Web Crypto del browser con campionamento a scarto per eliminare il bias di modulo. Tutto avviene localmente e nessun dato viene caricato."
+      }
+    ],
+    "ui": {
+      "countLabel": "Quanti numeri a 6 cifre",
+      "countHint": "Da 1 a {max} alla volta",
+      "leadingZeroLabel": "Consenti zeri iniziali (000000–999999)",
+      "leadingZeroHint": "Attivo: 1.000.000 codici ({on}). Disattivo: 900.000 interi ({off}).",
+      "uniqueLabel": "Nessun duplicato",
+      "uniqueHint": "Tutti i codici a 6 cifre dello stesso lotto sono unici",
+      "groupedLabel": "Visualizzazione raggruppata (482 910)",
+      "groupedHint": "Solo visivo; la copia mantiene sempre 6 cifre senza spazi",
+      "generateButton": "Genera numero a 6 cifre",
+      "regenerateButton": "Genera di nuovo",
+      "resultsTitle": "Numeri a 6 cifre generati",
+      "empty": "Fai clic su “Genera numero a 6 cifre” per creare un codice.",
+      "resultSummary": "Quantità: {count} · Spazio: {size} ({range})",
+      "clickToCopy": "Clicca su un codice per copiare le 6 cifre pure",
+      "copySingle": "Copia {code}",
+      "copyButton": "Copia tutto",
+      "copied": "Copiato!",
+      "exportTxt": "Esporta TXT",
+      "exportCsv": "Esporta CSV",
+      "csvIndex": "#",
+      "csvNumber": "Numero a 6 cifre",
+      "historyTitle": "Estrazioni recenti",
+      "clearHistory": "Cancella cronologia",
+      "securityTip": "Ideale per OTP temporanei, estrazioni, codici coda e test—non come password fissa a lungo termine."
+    },
+    "guide": {
+      "title": "Combinazioni a 6 Cifre e Matematica delle Collisioni",
+      "intro": "Con il campionamento uniforme Web Crypto ogni codice a 6 cifre ha la stessa probabilità. Di seguito trovi la dimensione esatta dello spazio, l’entropia e la probabilità di collisione con reinserimento.",
+      "spaceLeadingTitle": "Con zeri iniziali (000000–999999)",
+      "spaceLeadingDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "spaceStrictTitle": "Interi rigorosi a 6 cifre (100000–999999)",
+      "spaceStrictDetail": "{count} combinazioni esatte · ~{bits} bit di entropia · 50% collisione a N = {threshold}",
+      "tableTitle": "Probabilità di Collisione del Compleanno (Con Reinserimento)",
+      "tableCaption": "Probabilità esatta di almeno un duplicato estraendo N numeri indipendenti a 6 cifre con reinserimento.",
+      "colDraws": "Estrazioni (N)",
+      "colWithLeading": "000000–999999 (1.000.000)",
+      "colStrict": "100000–999999 (900.000)",
+      "thresholdBadge": "≥50%",
+      "safetyTitle": "Quando usare codici a 6 cifre rispetto a password lunghe",
+      "safetyBody": "Con ~19,93 bit di entropia (1.000.000 combinazioni), i codici a 6 cifre sono perfetti per codici monouso (OTP) a scadenza rapida con blocco dei tentativi, biglietti di estrazione e test QA—ma mai come password statica di lungo periodo.",
+      "linkPassword": "Ti serve una password forte? Apri il Generatore di Password",
+      "linkFourDigit": "Ti servono codici a 4 cifre? Apri il Generatore a 4 Cifre"
     }
   }
 }

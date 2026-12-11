@@ -19,6 +19,11 @@ interface FaqItem {
   answer: string;
 }
 
+export interface QuickFact {
+  label: string;
+  value: string;
+}
+
 /** 工具的子页面（如随机数预设页 /random-number-generator/1-100）覆盖的标题信息 */
 export interface ToolPageVariant {
   /** 站内路径，用于结构化数据与面包屑 */
@@ -32,6 +37,12 @@ export interface ToolPageVariant {
   faq?: FaqItem[];
   /** 子页面自己的使用步骤，不传则使用主工具的步骤 */
   howTo?: Step[];
+  /** 子页面专属的一句话结论先行定义（GEO 摘引段落） */
+  directAnswer?: string;
+  /** 子页面专属的核心规格/事实速览 */
+  quickFacts?: QuickFact[];
+  /** 子页面专属的功能列表（注入 WebApplication.featureList） */
+  features?: string[];
 }
 
 interface ToolPageProps {
@@ -44,9 +55,9 @@ interface ToolPageProps {
 
 /**
  * 所有工具页共用的页面模板：
- * 面包屑 → H1 与简介 → 工具区 → 使用步骤 → 使用场景 → FAQ → 相关工具，
+ * 面包屑 → H1 与简介 → 工具区 → GEO 核心速览（可选） → 使用步骤 → 使用场景 → FAQ → 相关工具，
  * 中间有 4 个固定广告位（在 config/ads.ts 中开启），
- * 并输出 WebApplication / BreadcrumbList / FAQPage 结构化数据。
+ * 并输出 WebApplication / BreadcrumbList / HowTo / FAQPage 结构化数据。
  */
 export async function ToolPage({ toolId, locale, variant, children }: ToolPageProps) {
   const tool = getToolById(toolId);
@@ -60,6 +71,24 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
   const howTo = variant?.howTo ?? (t.raw('howTo') as Step[]);
   const useCases = t.raw('useCases') as Step[];
   const faq = variant?.faq ?? (t.raw('faq') as FaqItem[]);
+  const toolRaw = (
+    messages as { tools?: Record<string, Record<string, unknown>> }
+  ).tools?.[toolId];
+  const directAnswer = variant
+    ? variant.directAnswer
+    : typeof toolRaw?.directAnswer === 'string'
+      ? toolRaw.directAnswer
+      : undefined;
+  const quickFacts = variant
+    ? variant.quickFacts
+    : Array.isArray(toolRaw?.quickFacts)
+      ? (toolRaw.quickFacts as QuickFact[])
+      : undefined;
+  const features = variant
+    ? variant.features
+    : Array.isArray(toolRaw?.features)
+      ? (toolRaw.features as string[])
+      : undefined;
   const relatedTools = getRelatedTools(toolId);
   const toolUrl = localizedUrl(locale, getToolPath(tool));
   const pageUrl = variant ? localizedUrl(locale, variant.path) : toolUrl;
@@ -73,7 +102,7 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: pageName,
-      description: pageDescription,
+      description: directAnswer ?? pageDescription,
       url: pageUrl,
       inLanguage: locale,
       applicationCategory: 'UtilitiesApplication',
@@ -81,6 +110,12 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
       browserRequirements: 'Requires JavaScript',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Random Group',
+        url: localizedUrl(locale, '/'),
+      },
+      ...(features && features.length > 0 ? { featureList: features } : {}),
     },
     {
       '@context': 'https://schema.org',
@@ -91,6 +126,19 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
         ...(variant ? [{ name: t('name'), item: toolUrl }] : []),
         { name: pageName, item: pageUrl },
       ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: `${tPage('howToTitle')}: ${pageName}`,
+      description: pageDescription,
+      inLanguage: locale,
+      step: howTo.map((step, index) => ({
+        '@type': 'HowToStep',
+        position: index + 1,
+        name: step.title,
+        text: step.description,
+      })),
     },
     {
       '@context': 'https://schema.org',
@@ -182,6 +230,48 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
         childDirected={tool.childDirected}
         className="pb-12 sm:pb-16"
       />
+
+      {/* GEO 核心规格与结论速览（可选，供用户与 AI 搜索引擎直接摘引） */}
+      {(directAnswer || (quickFacts && quickFacts.length > 0)) && (
+        <section className="section bg-neutral-50">
+          <div className="container">
+            <div className="max-w-4xl mx-auto min-w-0">
+              <h2 className="section-title">{tPage('quickFactsTitle')}</h2>
+              {directAnswer && (
+                <p
+                  dir="auto"
+                  className="mt-6 text-base sm:text-lg leading-relaxed text-neutral-700 text-center max-w-3xl mx-auto break-words"
+                >
+                  {directAnswer}
+                </p>
+              )}
+              {quickFacts && quickFacts.length > 0 && (
+                <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {quickFacts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="rounded-xl border border-neutral-200 bg-white p-4 min-w-0"
+                    >
+                      <dt
+                        dir="auto"
+                        className="text-xs font-semibold uppercase tracking-wide text-neutral-500 break-words"
+                      >
+                        {fact.label}
+                      </dt>
+                      <dd
+                        dir="auto"
+                        className="mt-1.5 text-sm sm:text-base font-semibold text-neutral-900 break-words"
+                      >
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* How to use */}
       <section className="section bg-white">

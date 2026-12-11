@@ -1,0 +1,187 @@
+{
+  "name": "Zufällige Uhrzeit Generator",
+  "summary": "Erzeuge 1 bis 50 zufällige Uhrzeiten im 24h-, 12h-AM/PM- oder ISO-8601-Format – inkl. Nachtzeiträumen und Schrittweiten.",
+  "meta": {
+    "title": "Zufällige Uhrzeit Generator | 24h, 12h AM/PM & Nacht-Zeiten",
+    "description": "Kostenloser Zufalls-Uhrzeit-Generator: 1–50 Uhrzeiten im 24h-, 12h-AM/PM- oder ISO-8601-Format mit Über-Mitternacht-Bereichen, Schrittweiten und CSV-Export."
+  },
+  "title": "Zufällige Uhrzeit Generator",
+  "subtitle": "Erzeuge faire zufällige Uhrzeiten in jedem benutzerdefinierten Zeitraum – auch über Mitternacht hinweg. Wähle Schrittweiten von jeder Sekunde bis zur vollen Stunde, wechsle zwischen 24h, 12h AM/PM und ISO 8601 und exportiere mit einem Klick.",
+  "directAnswer": "Ein Zufalls-Uhrzeit-Generator zieht unverzerrte Uhrzeiten in jedem beliebigen Tages- oder Nachtbereich, etwa 09:00–17:00 oder 22:00–06:00, direkt über die Web Crypto API des Browsers. Wähle Schrittweiten von 1 Sekunde bis 1 Stunde, erzeuge 1 bis 50 eindeutige oder chronologische Uhrzeiten im 24h-, 12h-AM/PM- oder ISO-8601-Format und exportiere lokal.",
+  "features": [
+    "Eigene Start- und Endzeiten mit voller Unterstützung für Nachtzeiträume über Mitternacht (z. B. 22:00–06:00) sowie 5 Schnellvorlagen",
+    "Sechs Schrittweiten von sekundengenau (86.400 Slots pro Tag) über 1, 5, 15 und 30 Minuten bis zur vollen Stunde",
+    "Sofortiges Umschalten zwischen 24-Stunden-Format (14:35), 12-Stunden-AM/PM (2:35 PM) und ISO 8601 (14:35:00)",
+    "Stapelgenerierung von 1 bis 50 Uhrzeiten mit Option ohne Duplikate und chronologischer Sortierung im Zeitraum",
+    "Lokale Web-Crypto-Zufallszahlen, Einzelklick-Kopieren, Alle kopieren sowie TXT- und 3-Spalten-CSV-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zeitslots pro 24h",
+      "value": "86.400 (1 s) · 1.440 (1 m) · 24 (1 h)"
+    },
+    {
+      "label": "Anzahl & Ziehung",
+      "value": "1–50 Zeiten · Eindeutig & Chronologisch"
+    },
+    {
+      "label": "Uhrzeitformate",
+      "value": "24-Stunden · 12-Stunden AM/PM · ISO 8601"
+    },
+    {
+      "label": "Über Mitternacht & Schutz",
+      "value": "Nachtbereiche aktiv · 100 % lokal"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Zeitraum und Schrittweite wählen",
+      "description": "Gib „Startzeit“ und „Endzeit“ ein (auch über Mitternacht wie 22:00 bis 06:00) oder tippe auf eine Vorlage wie „Ganzer Tag“ oder „Arbeitszeit“, und wähle dann unter „Schrittweite“ zwischen „Sekundengenau“ und „1 Stunde“."
+    },
+    {
+      "title": "Anzahl und Ziehungsregeln festlegen",
+      "description": "Stelle unter „Anzahl der Uhrzeiten“ 1 bis 50 ein, lasse „Keine doppelten Uhrzeiten“ für eindeutige Treffer aktiv und aktiviere bei Bedarf „Chronologisch sortieren“."
+    },
+    {
+      "title": "Erzeugen, Format wechseln und exportieren",
+      "description": "Klicke auf „Uhrzeiten generieren“, wechsle jederzeit zwischen „24-Stunden“, „12-Stunden“ und „ISO 8601“, klicke einzelne Karten zum Kopieren an oder nutze „Alle kopieren“, „TXT exportieren“ oder „CSV exportieren“."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Softwaretests und Mock-Zeitstempel",
+      "description": "Erzeuge realistische 24h- oder ISO-8601-Zeitstempel für Unit-Tests, Kalender-Apps, Schichtpläne, Cronjobs und Testdatenbanken inklusive Mitternacht- und Mittag-Grenzfällen."
+    },
+    {
+      "title": "Uhrzeit-Übungen im Unterricht",
+      "description": "Lehrkräfte können 5-, 15- oder 30-Minuten-Schritte generieren, um das Lesen analoger Uhren sowie die Umrechnung zwischen 12h- und 24h-System zu trainieren."
+    },
+    {
+      "title": "Zufällige Check-ins und Stichproben",
+      "description": "Ziehe unvorhersehbare Zeitpunkte in der Arbeitszeit oder rund um die Uhr für Experience-Sampling-Studien, Qualitätsstichproben oder Achtsamkeitserinnerungen."
+    },
+    {
+      "title": "Storytelling, Krimispiele und RPG",
+      "description": "Nutze die Vorlagen „Über Nacht“ oder „Abend“ für glaubwürdige Alibis, Sicherheitsprotokolle, Nachtwachen oder Zufallsbegegnungen im Rollenspiel."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie stellt der Generator faire und unverzerrte Zufallszeiten sicher?",
+      "answer": "Jeder gültige Zeitslot im gewählten Zeitraum und Schritt erhält exakt dieselbe Wahrscheinlichkeit von 1 / N. Der Generator nutzt die Web Crypto API (crypto.getRandomValues) mit Rejection Sampling und Floyds Algorithmus ohne Modulo-Verzerrung."
+    },
+    {
+      "question": "Wie funktionieren Nachtzeiträume über Mitternacht wie 22:00 bis 06:00?",
+      "answer": "Ist die Startzeit später als die Endzeit, erkennt das Tool automatisch einen zusammenhängenden Bereich über 00:00 hinweg. Bei 22:00–06:00 im 1-Minuten-Schritt werden alle 481 Minuten (22:00–23:59 und 00:00–06:00) gleichverteilt gezogen, und chronologisches Sortieren ordnet 22:xx vor 00:xx ein."
+    },
+    {
+      "question": "Was unterscheidet das 24-Stunden-, 12-Stunden-AM/PM- und ISO-8601-Format?",
+      "answer": "Das 24-Stunden-Format reicht von 00:00 bis 23:59 (z. B. 14:35), das 12-Stunden-Format nutzt AM/PM mit Mitternacht als 12:00 AM und Mittag als 12:00 PM (z. B. 2:35 PM), und ISO 8601 zeigt stets Sekunden als HH:MM:SS (z. B. 14:35:00). Der Formatwechsel klappt ohne Neuziehung."
+    },
+    {
+      "question": "Wie viele Zeitslots gibt es an einem 24-Stunden-Tag je Schrittweite?",
+      "answer": "Ein voller Tag (00:00:00–23:59:59) umfasst genau 86.400 Sekunden-Slots, 1.440 Minuten-Slots, 288 5-Minuten-Slots, 96 15-Minuten-Slots, 48 30-Minuten-Slots oder 24 volle Stunden. Die Formel lautet 86.400 geteilt durch die Schrittweite in Sekunden."
+    },
+    {
+      "question": "Kann ich mehrere eindeutige Uhrzeiten erzeugen und chronologisch sortieren?",
+      "answer": "Ja. Mit aktivierter Option „Keine doppelten Uhrzeiten“ erscheint jede Uhrzeit höchstens einmal (bis zu 50 Werte, sofern genügend Slots im Bereich liegen). „Chronologisch sortieren“ lässt sich vor oder nach dem Generieren umschalten."
+    },
+    {
+      "question": "Bleiben meine Uhrzeiten privat und welche Spalten enthält die CSV-Datei?",
+      "answer": "Alle Berechnungen und Exporte laufen zu 100 % lokal in deinem Browser ohne Serverübertragung. „CSV exportieren“ erstellt eine UTF-8-Datei mit drei Spalten: 24-Stunden-Format, 12-Stunden-AM/PM-Format und Tageszeit."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "24-Stunden-Zeitslot-Skala & Gleichverteilung",
+    "slotsIntro": "Teilt man einen 24-Stunden-Tag (86.400 Sekunden) durch eine feste Schrittweite, entsteht eine exakte Anzahl N gleich wahrscheinlicher Zeitslots. Jeder Slot hat die exakte Ziehungswahrscheinlichkeit 1 / N.",
+    "colStep": "Schrittweite",
+    "colSlots": "24h-Slots (N)",
+    "colExactProb": "Wahrscheinlichkeit",
+    "colPercent": "Prozent",
+    "colTypicalUse": "Typische Verwendung",
+    "step1s": "Sekundengenau (1 s)",
+    "step1m": "1 Minute (60 s)",
+    "step5m": "5 Minuten (300 s)",
+    "step15m": "15 Minuten (900 s)",
+    "step30m": "30 Minuten (1.800 s)",
+    "step1h": "1 Stunde (3.600 s)",
+    "use1s": "Log-Zeitstempel, API-Tests, präzise Simulationen",
+    "use1m": "Allgemeine Zufallszeiten, tägliche Check-ins",
+    "use5m": "Uhrzeit-Übungen in der Schule, Termintests",
+    "use15m": "Viertelstunden-Raster, Buchungskalender",
+    "use30m": "Halbstunden-Meetings, Sendepläne",
+    "use1h": "Stündliche Erinnerungen, Schichtbeginn, Runden",
+    "slotsNote": "Formel: N = 86.400 ÷ Schrittweite (in Sekunden) für den vollen Tag (00:00–23:59:59). Bei eigenen oder Nacht-Bereichen zählen nur Rasterpunkte innerhalb des Fensters.",
+    "conversionTitle": "Schnell-Umrechnungstabelle: 12-Stunden vs. 24-Stunden",
+    "conversionIntro": "Mitternacht (00:00 = 12:00 AM) und Mittag (12:00 = 12:00 PM) werden am häufigsten verwechselt. Diese Übersicht zeigt zentrale Tageszeiten im 24h-, 12h-AM/PM- und ISO-8601-Format.",
+    "col24h": "24-Stunden",
+    "col12h": "12-Stunden (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Bezugspunkt / Tageszeit",
+    "convMidnight": "Mitternacht (Tagesbeginn · Nacht)",
+    "convEarlyNight": "1 Uhr nachts (Nacht)",
+    "convMorningStart": "Beginn Vorlage Morgen (Morgen)",
+    "convWorkStart": "Beginn Arbeitszeit (Morgen)",
+    "convNoon": "Mittag 12 Uhr (Nachmittag)",
+    "convEarlyAfternoon": "13 Uhr / 1 Uhr nachmittags (Nachmittag)",
+    "convWorkEnd": "Ende Arbeitszeit (Nachmittag)",
+    "convEveningStart": "Beginn Vorlage Abend (Abend)",
+    "convOvernightStart": "Beginn Vorlage Über Nacht (Nacht)",
+    "convEndOfDay": "Letzte Minute des Tages (Nacht)",
+    "linkDateGenerator": "Auch ein zufälliges Datum nötig? Zum Zufallsdatum-Generator →",
+    "linkClassroomTimer": "Zeitgesteuerte Übungen geplant? Zum Klassen-Timer →"
+  },
+  "ui": {
+    "startLabel": "Startzeit",
+    "endLabel": "Endzeit",
+    "overnightNotice": "Nachtzeitraum über Mitternacht erkannt (über 00:00)",
+    "presetsLabel": "Schnellvorlagen",
+    "presetFullDay": "Ganzer Tag (00:00–23:59)",
+    "presetWorkHours": "Arbeitszeit (09:00–17:00)",
+    "presetMorning": "Morgen (06:00–12:00)",
+    "presetEvening": "Abend (18:00–23:00)",
+    "presetOvernight": "Über Nacht (22:00–06:00)",
+    "stepLabel": "Schrittweite",
+    "step1s": "Sekundengenau",
+    "step1m": "1 Min.",
+    "step5m": "5 Min.",
+    "step15m": "15 Min.",
+    "step30m": "30 Min.",
+    "step1h": "1 Stunde",
+    "availableSlots": "Verfügbare Zeitslots im Zeitraum: {count}",
+    "countLabel": "Anzahl der Uhrzeiten",
+    "countHint": "Von 1 bis {max}",
+    "uniqueLabel": "Keine doppelten Uhrzeiten",
+    "uniqueHint": "Jede Uhrzeit erscheint höchstens einmal",
+    "sortLabel": "Chronologisch sortieren",
+    "sortHint": "Ergebnisse von früh nach spät im Zeitraum ordnen",
+    "generateButton": "Uhrzeiten generieren",
+    "regenerateButton": "Erneut generieren",
+    "resultsTitle": "Deine zufälligen Uhrzeiten",
+    "empty": "Lege einen Zeitraum fest und klicke auf „Uhrzeiten generieren“.",
+    "formatLabel": "Anzeigeformat",
+    "format24h": "24-Stunden (14:35)",
+    "format12h": "12-Stunden (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Format oder Sortierung lassen sich jederzeit ohne Neuziehung umstellen.",
+    "periodMorning": "Morgen",
+    "periodAfternoon": "Nachmittag",
+    "periodEvening": "Abend",
+    "periodNight": "Nacht",
+    "copyButton": "Alle kopieren",
+    "copySingle": "Kopieren",
+    "copied": "Kopiert!",
+    "clickToCopy": "Klicke auf eine Uhrzeit-Karte, um sie einzeln zu kopieren",
+    "copyItemAria": "{time} kopieren",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "csv24h": "24-Stunden",
+    "csv12h": "12-Stunden",
+    "csvPeriod": "Tageszeit",
+    "summary": "Zeiten: {count} · Bereich: {range} · Schritt: {step}",
+    "errorInvalidTime": "Bitte gib eine gültige Start- und Endzeit ein.",
+    "errorInvalidCount": "Bitte gib eine Anzahl zwischen 1 und {max} ein.",
+    "errorNoMatch": "In diesem Zeitraum liegt kein Zeitslot für die gewählte Schrittweite. Wähle einen kleineren Schritt oder größeren Bereich.",
+    "errorNotEnough": "In diesem Bereich gibt es nur {available} eindeutige Zeitslots, du hast aber {count} angefordert. Verringere die Anzahl, wähle einen kleineren Schritt oder deaktiviere „Keine doppelten Uhrzeiten“."
+  }
+}

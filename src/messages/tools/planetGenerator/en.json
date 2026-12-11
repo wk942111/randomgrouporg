@@ -1,0 +1,479 @@
+{
+  "name": "Random Planet Generator",
+  "summary": "Generate sci-fi planets with procedural SVG visuals, realistic gravity, star types, atmospheres, landmarks and story hooks.",
+  "meta": {
+    "title": "Random Planet Generator — Sci-Fi Worlds & RPG Profiles",
+    "description": "Free random planet generator for sci-fi writers and RPG GMs. Create 1–6 worlds with SVG globes, plausible gravity, atmospheres, landmarks and story hooks."
+  },
+  "title": "Random Planet Generator",
+  "subtitle": "Build vivid sci-fi worlds and star systems for novels, tabletop RPGs and game lore. Filter by planet class, lock favorite traits, render live planetary globes and export Markdown or CSV dossiers.",
+  "directAnswer": "A random planet generator creates structured science-fiction world profiles combining procedural planet names, visual globe renders and physically plausible planetary parameters. This browser-based tool covers 7 planet classes—from terrestrial worlds to gas giants—rolls 1 to 6 planets per star system with constrained gravity (0.30g–2.60g), matched atmospheres, landmarks, ecologies and story hooks, and exports locally.",
+  "features": [
+    "7 distinct planet classes (Terrestrial, Ocean, Desert, Ice, Volcanic, Gas Giant, Exotic) with physically grounded gravity and atmosphere pairing",
+    "Live procedural SVG planet renderer with atmospheric glow, cloud bands, surface terrain, planetary rings and orbiting moons",
+    "Original sci-fi planet naming engine supporting lyrical names (e.g. Vaelora IV) and exoplanet catalog codes (e.g. Kepler-418c)",
+    "Per-field lock and single-trait reroll across name, class, star type, gravity, atmosphere, moons, landmarks, ecology and story hooks",
+    "Batch generation of 1–6 planets per star system, browser-local favorites (up to 30), one-click Markdown copy and TXT/CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Planet Classes",
+      "value": "7 physically bounded types"
+    },
+    {
+      "label": "Gravity Range",
+      "value": "0.30g to 2.60g by planet class"
+    },
+    {
+      "label": "Star System Batch",
+      "value": "1 to 6 unique planets per roll"
+    },
+    {
+      "label": "Export & Storage",
+      "value": "Markdown, TXT, CSV · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select planet class, naming style and system size",
+      "description": "Choose All Planet Types or narrow results to a specific world class such as Ocean World or Gas Giant. Pick Mixed, Sci-Fi Epic or Star Catalog naming and set how many planets (1–6) to roll at once."
+    },
+    {
+      "title": "Generate, lock favorites and reroll individual traits",
+      "description": "Click “Generate Planet” (or “Generate Star System” for multiple worlds) to build full profiles with live SVG visuals. Lock a planet name, class or any trait you love and reroll the rest without losing consistency."
+    },
+    {
+      "title": "Copy Markdown dossiers, save favorites or export",
+      "description": "Click “Copy Markdown” on any card for instant worldbuilding notes, star up to 30 worlds in your local favorites list, or click “Copy All”, “Export TXT” or “Export CSV” to archive an entire star system."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sci-fi novel & space opera worldbuilding",
+      "description": "Draft believable colony worlds, frontier mining moons and alien homeworlds where star color, gravity, air breathability and dramatic landmarks reinforce the story’s mood."
+    },
+    {
+      "title": "Tabletop RPG sector & campaign prep",
+      "description": "Roll a 4- to 6-planet star system in one click for Starfinder, Traveller, Mothership or Stars Without Number, complete with ready-to-run adventure hooks for every stop."
+    },
+    {
+      "title": "Video game lore & procedural level concepts",
+      "description": "Spark biome concepts, skybox palettes and environmental hazards for indie sci-fi games, strategy star maps or tabletop miniatures campaigns."
+    },
+    {
+      "title": "Creative writing prompts & classroom astronomy",
+      "description": "Combine realistic exoplanet traits—such as red dwarf tidal worlds or thick cloud-deck gas giants—with narrative hooks to inspire short stories and science-fiction workshops."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the Random Planet Generator keep planet traits physically plausible?",
+      "answer": "Each of the 7 planet classes uses its own constrained gravity window, star weighting, moon range, ring likelihood and paired atmosphere table. For example, Gas Giants always roll 1.35g–2.60g cloud-top gravity with hostile hydrogen-helium or ammonia atmospheres and multiple moons, while Ice Worlds stay in the 0.30g–0.95g range."
+    },
+    {
+      "question": "Can I lock a planet’s name or type and reroll only the other details?",
+      "answer": "Yes. Every field—including planet name, class, host star, gravity, atmosphere, moons and rings, landmark, ecology and story hook—has a lock toggle and single-field reroll button. Locking the name or class preserves it when you click “Reroll Planet”."
+    },
+    {
+      "question": "What happens if I change a planet’s class after locking other fields?",
+      "answer": "Changing a planet’s class keeps your locked name and host star, while automatically updating class-dependent physics such as gravity, atmosphere, rings, landmarks and ecology so a Volcanic World never inherits a breathable ocean biosphere."
+    },
+    {
+      "question": "How does the live SVG planet globe work?",
+      "answer": "Every generated planet renders a procedural SVG globe directly in your browser using its class palette, atmospheric halo, cloud opacity, surface landforms or lava rifts, optional planetary rings, star-tinted rim light and orbiting moons—with zero external image requests."
+    },
+    {
+      "question": "Can I use generated planets in published books, RPG modules or games?",
+      "answer": "Yes. All generated planet names, dossiers, story hooks and exported files are free to use in commercial or personal novels, tabletop campaigns, streams and games without attribution."
+    },
+    {
+      "question": "Where are my saved planets stored?",
+      "answer": "Everything runs locally inside your browser using Web Crypto randomness. Your saved favorites list is stored only in your device’s localStorage and is never uploaded to any server."
+    }
+  ],
+  "guide": {
+    "planetTableTitle": "7 Sci-Fi Planet Classes: Physical & Worldbuilding Quick Reference",
+    "planetTableIntro": "Compare typical gravity windows, atmospheric behavior, habitability potential and classic science-fiction roles across the seven planetary archetypes used by this generator.",
+    "colPlanetType": "Planet Class",
+    "colGravity": "Typical Gravity",
+    "colAtmosphere": "Atmospheric Profile",
+    "colHabitability": "Habitability Potential",
+    "colScifiUse": "Common Sci-Fi Role",
+    "planetRows": [
+      {
+        "type": "Terrestrial",
+        "gravity": "0.75g – 1.35g",
+        "atmosphere": "Nitrogen-oxygen balance with active water cycle and weather fronts",
+        "habitability": "High — breathable or light filtration on elevated plateaus",
+        "scifiUse": "Core colonies, diplomatic capitals, agrarian frontier worlds"
+      },
+      {
+        "type": "Ocean World",
+        "gravity": "0.85g – 1.55g",
+        "atmosphere": "Humid nitrogen-oxygen or dense marine vapor under strong tides",
+        "habitability": "Moderate to high — floating cities, archipelagos and abyssal domes",
+        "scifiUse": "Submarine research, biotech harvesting, tidal storm survival"
+      },
+      {
+        "type": "Desert & Arid",
+        "gravity": "0.45g – 1.15g",
+        "atmosphere": "Dry dust-laden air or thin CO₂ with sharp day-night temperature swings",
+        "habitability": "Low to moderate — oasis settlements, subterranean cisterns",
+        "scifiUse": "Trade crossroads, ancient ruins, resource-scarcity politics"
+      },
+      {
+        "type": "Ice & Cryo",
+        "gravity": "0.30g – 0.95g",
+        "atmosphere": "Frigid nitrogen-methane haze or thin frost-bound air",
+        "habitability": "Low — sealed thermal habitats or subsurface ocean stations",
+        "scifiUse": "Listening posts, cryo-vaults, sub-glacial alien ecosystems"
+      },
+      {
+        "type": "Volcanic & Lava",
+        "gravity": "0.70g – 1.75g",
+        "atmosphere": "Sulfur dioxide plumes, volcanic ash or superheated dense CO₂",
+        "habitability": "Very low — shielded geothermal rigs and orbital refineries",
+        "scifiUse": "Heavy-metal mining, penal stations, tidally heated inner worlds"
+      },
+      {
+        "type": "Gas Giant",
+        "gravity": "1.35g – 2.60g",
+        "atmosphere": "Deep hydrogen-helium envelopes with stratified ammonia cloud decks",
+        "habitability": "None at surface — cloud-skimming aerostats or habitable moons",
+        "scifiUse": "Fuel scooping, sky-ship ports, multi-moon political hubs"
+      },
+      {
+        "type": "Exotic & Ringed",
+        "gravity": "0.40g – 2.20g",
+        "atmosphere": "Ionized noble gases, hydrocarbon haze or dense exotic mixtures",
+        "habitability": "Specialized — sealed suits or adapted domed enclaves",
+        "scifiUse": "Precursor anomalies, ring-mining guilds, weird-science mysteries"
+      }
+    ],
+    "planetTableNote": "Note: Gravity values for Gas Giants refer to the standard 1-bar upper cloud-deck reference level used in planetary science (for comparison, Saturn is ~1.07g and Jupiter is ~2.53g at 1 bar).",
+    "starTableTitle": "Main-Sequence Star Classes (M, K, G, F, A) & Habitable Zone Guide",
+    "starTableIntro": "A planet’s host star dictates sky color, daylight intensity, orbital distance and even how plants evolve. Use this astronomical spectral reference to match starlight to your setting’s atmosphere.",
+    "colStarClass": "Spectral Class",
+    "colStarColorTemp": "Star Color & Surface Temp",
+    "colStarLuminosity": "Relative Luminosity & Habitable Zone",
+    "colStarMood": "Worldbuilding Lighting & Mood",
+    "starRows": [
+      {
+        "spectralClass": "M-type",
+        "colorTemp": "Red dwarf · 2,400 – 3,700 K",
+        "luminosityZone": "Very dim (< 0.08 L☉); tight habitable zone often causing tidal locking",
+        "lightingMood": "Perpetual amber-crimson dusk, dark-leafed flora, dramatic twilight belts"
+      },
+      {
+        "spectralClass": "K-type",
+        "colorTemp": "Orange dwarf · 3,700 – 5,200 K",
+        "luminosityZone": "Moderate (0.08 – 0.6 L☉); long-lived, stable habitable zone (~0.5–0.9 AU)",
+        "lightingMood": "Warm golden-hour light, rust-tinted sunsets, ancient enduring civilizations"
+      },
+      {
+        "spectralClass": "G-type",
+        "colorTemp": "Yellow-white · 5,200 – 6,000 K",
+        "luminosityZone": "Solar benchmark (0.6 – 1.5 L☉); temperate zone around ~0.9–1.5 AU",
+        "lightingMood": "Crisp white-gold daylight and familiar blue skies like Earth’s Sun"
+      },
+      {
+        "spectralClass": "F-type",
+        "colorTemp": "Yellow-white to white · 6,000 – 7,500 K",
+        "luminosityZone": "Bright (1.5 – 6 L☉); wider habitable zone (~1.5–2.5 AU) with higher UV",
+        "lightingMood": "Stark, dazzling white glare, deep indigo zeniths, UV-shielded cities"
+      },
+      {
+        "spectralClass": "A-type",
+        "colorTemp": "Blue-white · 7,500 – 10,000 K",
+        "luminosityZone": "Luminous (6 – 40 L☉); distant habitable zone, short stellar lifespan (< 1 Gyr)",
+        "lightingMood": "Electric sapphire illumination, young violent worlds, high-energy frontiers"
+      }
+    ],
+    "relatedLinksIntro": "Keep building your universe with our companion generators:",
+    "linkFantasyName": "Fantasy Name Generator",
+    "linkWritingPrompt": "Writing Prompt Generator"
+  },
+  "ui": {
+    "typeFilterLabel": "Planet class",
+    "types": {
+      "all": "All Planet Types",
+      "terrestrial": "Terrestrial",
+      "ocean": "Ocean World",
+      "desert": "Desert & Arid",
+      "ice": "Ice & Cryo",
+      "volcanic": "Volcanic & Lava",
+      "gasGiant": "Gas Giant",
+      "exotic": "Exotic & Ringed"
+    },
+    "nameStyleLabel": "Naming style",
+    "nameStyles": {
+      "mixed": "Mixed",
+      "lyrical": "Sci-Fi Epic",
+      "catalog": "Star Catalog"
+    },
+    "countLabel": "Planets in system (1–{max})",
+    "countHint": "Roll 1 detailed world or up to 6 planets to populate a complete star system.",
+    "generateButton": "Generate Planet",
+    "generateSystemButton": "Generate Star System",
+    "lockHint": "Tip: Lock any planet name, class or attribute to keep it while rerolling the rest.",
+    "clusterHint": "Building a full sci-fi setting?",
+    "clusterCharacterLink": "Random Character Generator",
+    "clusterNameLink": "Fantasy Name Generator",
+    "resultsTitle": "Generated Planet Profile",
+    "systemResultsTitle": "Generated Star System ({count} Planets)",
+    "clearButton": "Clear",
+    "empty": "Click “Generate Planet” to chart a brand-new sci-fi world.",
+    "copyAll": "Copy Markdown",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "rerollCard": "Reroll Planet",
+    "saveCard": "Save Planet",
+    "saved": "Saved",
+    "removeFavorite": "Remove",
+    "clearFavorites": "Clear all",
+    "favoritesTitle": "Saved Star Chart",
+    "favoritesEmpty": "Star any planet card to keep up to {max} worlds saved locally in this browser.",
+    "favoritesFull": "Your star chart is full ({max} planets). Remove a saved planet below to add another.",
+    "lockField": "Lock or unlock {field}",
+    "rerollField": "Reroll {field}",
+    "planetVisualLabel": "Procedural globe preview of {name}, a {type} planet",
+    "moonsZero": "No natural moons",
+    "moonsOne": "1 moon",
+    "moonsMany": "{count} moons",
+    "csvBreathability": "Breathability",
+    "csvMoons": "Moons",
+    "csvRings": "Planetary Rings",
+    "fields": {
+      "name": "Planet Name",
+      "type": "Planet Class",
+      "star": "Host Star",
+      "gravity": "Surface Gravity",
+      "atmosphere": "Atmosphere",
+      "moonsRings": "Moons & Rings",
+      "landmark": "Signature Landmark",
+      "ecology": "Biosphere & Ecology",
+      "hook": "Story Hook"
+    },
+    "stars": {
+      "M": "M-type Red Dwarf",
+      "K": "K-type Orange Dwarf",
+      "G": "G-type Yellow Main Sequence",
+      "F": "F-type White-Yellow Star",
+      "A": "A-type Blue-White Star",
+      "binary": "Binary Star System"
+    },
+    "atmospheres": {
+      "nitrogenOxygen": "Balanced Nitrogen–Oxygen",
+      "oxygenRich": "Oxygen-Rich Humid Air",
+      "thinNitrogen": "Thin High-Altitude Nitrogen–Oxygen",
+      "humidNitrogenOxygen": "Warm Marine Nitrogen–Oxygen",
+      "denseMist": "High-Pressure Water Vapor & Nitrogen",
+      "aridDusty": "Dry Dust-Laden Nitrogen–CO₂",
+      "thinCO2": "Thin Carbon Dioxide Envelope",
+      "dryOxygen": "Arid Low-Humidity Nitrogen–Oxygen",
+      "cryoNitrogen": "Cryogenic Nitrogen–Methane",
+      "thinFrost": "Frigid Trace Nitrogen–Oxygen",
+      "sulfurAsh": "Sulfur Dioxide & Ash Plumes",
+      "denseCO2": "Superheated High-Pressure CO₂",
+      "hydrogenHelium": "Deep Hydrogen–Helium Envelope",
+      "ammoniaBands": "Hydrogen–Helium with Ammonia Cloud Bands",
+      "ionizedNeon": "Ionized Neon–Argon Aurora Layer",
+      "methaneHaze": "Golden Hydrocarbon–Methane Haze",
+      "exoticXenon": "Dense Xenon–Nitrogen Mix"
+    },
+    "breathability": {
+      "breathable": "Breathable",
+      "filterMask": "Filter Mask Needed",
+      "respirator": "Respirator Required",
+      "sealedSuit": "Sealed Enviro-Suit",
+      "hostile": "Hostile / Unbreathable"
+    },
+    "rings": {
+      "none": "No planetary rings",
+      "faint": "Faint debris ring",
+      "dust": "Silicate dust ring",
+      "icy": "Reflective ice-crystal rings",
+      "broad": "Broad multi-band ring system",
+      "luminous": "Luminous ionized ring arc"
+    },
+    "bank": {
+      "terrestrial": {
+        "landmarks": [
+          "The Glassleaf Canopy — a 2,000 km equatorial rainforest whose translucent leaves refract sunlight into emerald rainbows",
+          "Sunken Rift Spire — a tectonic canyon lined with stepped cliff cities hanging above mist-filled waterfalls",
+          "Twin-Tide Archipelago — thousands of volcanic atolls joined by living coral bridges that flood every dusk",
+          "Aurelian Basalt Steps — hexagonal highland plateaus carved into terraced observatories and wind-harps",
+          "The Singing Salt Flats — a mirror-flat inland basin where thermal winds hum across crystalline ridges",
+          "Crownbreak Caldera — an ancient collapsed supervolcano now cradling a temperate sapphire inland sea"
+        ],
+        "ecologies": [
+          "Carbon-based megaflora with copper-rich blue foliage and migrating sky-jellyfish drifting on thermal updrafts",
+          "Dense mossy biomes where symbiotic lichen networks carry bio-electrical warning pulses across entire valleys",
+          "Savanna steppes grazed by six-limbed armored herbivores that shelter beneath umbrella-shaped stone trees",
+          "Temperate fjords teeming with bioluminescent shoals and cliff-nesting gliders with four-meter wingspans",
+          "Dual-season forests that shed luminous spores during eclipses, turning whole continents violet overnight"
+        ],
+        "hooks": [
+          "A century-old survey beacon just reactivated beneath the capital’s central plaza—transmitting coordinates to an uncharted moon.",
+          "Two rival colonial charters claim the same mineral-rich valley, and neutral mediators have vanished on the border road.",
+          "Local wildlife has begun migrating in exact geometric spirals toward a dormant monolith buried under a farming town.",
+          "A diplomatic shuttle crashed in the misty highlands carrying a sealed gene-vault that three off-world factions want quietly recovered.",
+          "Every harvest moon, orbital satellites lose telemetry over one archipelago for 47 minutes—and ships entering never report the same coast twice.",
+          "An independent terraforming guild discovered that the planet’s thriving biosphere was engineered long before human settlers arrived."
+        ]
+      },
+      "ocean": {
+        "landmarks": [
+          "The Abyssal Spire — a 14 km hydrothermal mountain rising from the trench floor to pierce the waves as a single fortified city",
+          "Kelp-Sargasso Ring — a continent-sized floating forest woven thick enough to support mobile trade barges",
+          "The Maelstrom Gate — a permanent twin-vortex sea lane where skilled pilots shave weeks off shipping routes",
+          "Chalk-Tide Arches — towering pale limestone sea stacks hollowed out into multi-level drydocks and lighthouse towers",
+          "Thermal Atoll Caldera — a warm ring-shaped lagoon heated by seabed vents, glowing cyan through monsoon nights",
+          "Sunken Orbit Yard — half-submerged ribs of an ancient colony ark now encrusted with luminescent reefs"
+        ],
+        "ecologies": [
+          "Pelagic leviathans whose hollow bone chambers act as ballast tanks, trailed by entire reef ecosystems on their backs",
+          "Floating mangrove islands propelled by gas bladders, hosting amphibious scavengers and gliding ray-flocks",
+          "Abyssal vent gardens powered by chemosynthesis where translucent crustaceans communicate via polarized light flashes",
+          "Surface plankton blooms so dense they shift sea color from turquoise to crimson whenever twin-moon spring tides peak",
+          "Symbiotic coral-squid colonies capable of mimicking sonar pings to lure passing submersibles off course"
+        ],
+        "hooks": [
+          "A deep-trench research dome went dark after reporting rhythmic metallic knocking from three kilometers below the seafloor.",
+          "A sudden red-tide bloom has poisoned the desalinated water supply of three floating cities, and someone is hoarding the antidote.",
+          "Salvagers pulled an intact flight recorder from the Sunken Orbit Yard—dated fifty years after the colony ship was supposedly lost.",
+          "Tidal smugglers offer high pay for an escort through the Maelstrom Gate before a category-six superstorm closes the channel.",
+          "A migratory leviathan surfaced wearing an active orbital transponder bolted to its dorsal ridge.",
+          "The ocean floor is rising measurably near the northern archipelago, threatening to expose an ancient sealed vault."
+        ]
+      },
+      "desert": {
+        "landmarks": [
+          "The Glass Sea of Khar — miles of fused obsidian dunes created by an ancient orbital bombardment",
+          "Wind-Carved Pillar Labyrinth — 400-meter sandstone needles threaded by cable-car settlements and shade markets",
+          "Dry-River Canyon — a 3,000 km fossil riverbed sheltering subterranean aquifers and carved cliff monasteries",
+          "Solar Mirror Basin — a salt-crusted depression ringed by derelict collector arrays that still focus blinding beams at noon",
+          "The Whispering Erg — singing dunes whose shifting crests periodically uncover bronze-era starship hull plates",
+          "Red Ochre Sinkhole — a sheer three-kilometer collapse pit holding the planet’s only open-air cloud forest"
+        ],
+        "ecologies": [
+          "Nocturnal burrowing reptiles with reflective scales that harvest morning dew along canyon rims",
+          "Deep-rooted desert cacti storing pressurized sap that erupts when sandstorms scrape away outer bark",
+          "Wind-borne seed pods and chitinous dune-skimmers that ride static-charged dust fronts across the flats",
+          "Subterranean blind aquifers harboring pale cave-fish and luminous fungal mats prized for medicine",
+          "Hard-shelled sand-striders that enter decades-long dormancy until rare flash floods sweep the wadis"
+        ],
+        "hooks": [
+          "A week-long dust storm stripped away a dune ridge, exposing an intact subterranean rail line leading nowhere on current maps.",
+          "Water-guild tankers have been hijacked along the Dry-River route, yet the raiders leave every crew member unharmed with extra rations.",
+          "An archaeologist hired your crew to map the Glass Sea before a mining conglomerate blasts the site for rare silicates.",
+          "Strange radio echoes bounce out of the Solar Mirror Basin at midnight—repeating distress calls recorded ten years ago.",
+          "The aquifer beneath the largest oasis has turned faintly luminescent and begun accelerating plant growth overnight.",
+          "A nomadic caravan claims to hold an authentic navigation star-chart predating the sector’s earliest known settlers."
+        ]
+      },
+      "ice": {
+        "landmarks": [
+          "The Shatter-Shelf Chasm — a 90 km glacial rift exposing pressurized blue ice strata and steaming geothermal vents",
+          "Cryo-Geyser Plains — frozen nitrogen plumes erupting kilometers skyward and freezing into diamond-dust halos",
+          "Sub-Glacial Cathedral — a vaulted meltwater cavern lit by bioluminescent ice-algae and suspended research catwalks",
+          "The Mirror Tundra — wind-polished glacier flats so smooth that land-yachts reach highway speeds on blade runners",
+          "Frost-Spire Ridge — jagged towers of frozen brine sculpted by katabatic gales into natural acoustic horns",
+          "The Dormant Icebreaker — a kilometers-long terraforming barge frozen upright in pack ice and converted into a freeport"
+        ],
+        "ecologies": [
+          "Sub-glacial ocean worms and armored ice-crabs clustered around deep volcanic chimneys beneath five kilometers of crust",
+          "Antifreeze-blooded tundra grazers with shaggy white-gold insulation fur that absorb faint red-dwarf light",
+          "Slow-growing crystalline lichens that crack basalt boulders over centuries to unlock trace minerals",
+          "Gelatinous brine-swimmers living inside microscopic liquid pockets within the shifting sea ice",
+          "Bioluminescent cave-moths swarming inside heated geothermal lava tubes far below the frozen surface"
+        ],
+        "hooks": [
+          "Core-drilling teams broke into a liquid cavern five kilometers down and lost contact moments after deploying their sonar drone.",
+          "An abandoned listening post on Frost-Spire Ridge just transmitted a single encrypted burst aimed outside the star system.",
+          "A corporate freighter carrying volatile reactor fuel skidded off the Mirror Tundra ice-way with a blizzard closing in fast.",
+          "Meltwater samples from the Shatter-Shelf Chasm contain synthetic micro-polymers that should not exist on an uncharted cryo-world.",
+          "The freeport inside the Dormant Icebreaker is rationing heat after sabotage crippled two of its three geothermal taps.",
+          "Locals swear the cryo-geysers have started erupting in a prime-number cadence since the last orbital eclipse."
+        ]
+      },
+      "volcanic": {
+        "landmarks": [
+          "The Obsidian Bridges — natural basalt arches spanning rivers of incandescent magma between shielded foundry spires",
+          "Sulfur-Crown Caldera — a glowing 80 km lava lake ringed by tethered thermal-collector platforms",
+          "Ash-Fall Necropolis — petrified forests of silicate trees buried in silver pumice and swept by dry lightning",
+          "Tidal-Crack Rift — a planetary seam that visibly widens during periastron, venting golden fire-fountains",
+          "Glass-Rain Badlands — razor-sharp volcanic glass plains formed where pyroclastic winds cool mid-air",
+          "The Forged Monolith — a towering iron-nickel spire extruded from the mantle and drilled into a fortified refinery"
+        ],
+        "ecologies": [
+          "Thermophilic bacterial mats painting cooler fumarole ridges in vivid streaks of saffron, cobalt and rust",
+          "Silicon-armored beetles that feed on sulfur crusts and seal their shells shut during ash storms",
+          "Heat-seeking cave serpents dwelling inside cooled lava tubes and navigating by infrared perception",
+          "Hardy wind-drifting spore sacs that germinate only in warm ash beds left behind by fresh eruptions",
+          "No macroscopic surface life—only extremophile microbes clinging to mineral-rich geothermal brine pools"
+        ],
+        "hooks": [
+          "Seismic sensors warn of a mantle surge in 36 hours, and a refinery crew is still trapped behind a collapsed lava-tube tunnel.",
+          "A rival mining syndicate is illegally dumping reactor slag into Sulfur-Crown Caldera—triggering unexpected magnetic storms.",
+          "Smugglers use the planet’s volcanic ash interference to hide a black-market shipyard inside an extinct crater.",
+          "A deep-bore drill struck an unnaturally smooth alloy bulkhead three hundred meters inside the Forged Monolith.",
+          "The governor’s courier vessel made an emergency landing in the Glass-Rain Badlands with a ticking cooling-core failure.",
+          "Rare super-conducting crystals only form along active magma vents here, sparking a fierce claim war among three guilds."
+        ]
+      },
+      "gasGiant": {
+        "landmarks": [
+          "The Amber Cyclone — an anticyclonic storm twice the width of a terrestrial continent, encircled by skimming fuel stations",
+          "Diamond-Rain Band — a high-pressure equatorial belt where lightning storms forge carbon crystals in the deep clouds",
+          "Cloud-Anchor Spire — a buoyant aerostat metropolis suspended by heated hydrogen envelopes at the 1-bar pressure deck",
+          "The Shepherd Gap — a clear lane carved through the planet’s broad rings by a metallic inner moonlet",
+          "Aurora Crown — permanent megawatt magnetic curtains flaring across both poles and interfering with short-range comms",
+          "The Drift Graveyard — a Lagrangian pocket inside the outer rings packed with decommissioned freighters and salvage skiffs"
+        ],
+        "ecologies": [
+          "Buoyant hydrogen-filled sky-mantas riding jet streams between ammonia cloud decks and harvesting lightning charge",
+          "Microscopic aerosol microbes drifting in the temperate 1-bar layer, tinting storm bands pale emerald",
+          "Gas-bag colonial floaters linked by conductive tendrils that pulse with static discharges to ward off predators",
+          "No native biosphere on the giant itself—though its tidally warmed icy moons harbor rich subsurface oceans",
+          "Airborne filter-feeders that ride rising convective plumes and dive into calmer strata before superstorms strike"
+        ],
+        "hooks": [
+          "One of Cloud-Anchor Spire’s ballast turbines failed, giving engineers twelve hours before the city sinks into crushing pressure.",
+          "A fuel-scooping tanker vanished inside the Amber Cyclone, yet its distress transponder keeps drifting steadily upward.",
+          "Pirates hiding in the Drift Graveyard have been ambushing helium-3 haulers using stealth tug-drones.",
+          "Scientists offer a generous bounty for a live tissue sample from a sky-manta—without harming the creature.",
+          "A sudden spike in the Aurora Crown knocked out navigation buoys across the Shepherd Gap, stranding a passenger liner.",
+          "An automated probe descending into the deep mantle beamed back a structured geometric echo before pressure crushed it."
+        ]
+      },
+      "exotic": {
+        "landmarks": [
+          "The Prism Ring Arc — crystalline planetary rings that split starlight into shifting nocturnal spectrum bands across the sky",
+          "Magneto-Arch Valley — floating ferrous boulders suspended above natural superconducting mineral veins",
+          "Harmonic Crystal Forest — kilometer-tall quartz spires that resonate with audible chords whenever atmospheric pressure shifts",
+          "The Mercury Mirror Lakes — heavy liquid-metal basins reflecting inverted starfields beneath neon auroras",
+          "Shattered Moon Causeway — an equatorial debris belt low enough to rain harmless glittering micrometeors every night",
+          "Chrono-Shadow Plateau — a high-albedo mesa where dual-star eclipses cast crisp double shadows of contrasting hues"
+        ],
+        "ecologies": [
+          "Electro-synthetic crystal ferns that absorb atmospheric static discharge rather than sunlight",
+          "Silicate-shelled floaters drifting along magnetic field lines in glowing indigo swarms",
+          "Chemosynthetic hydrocarbon pools supporting iridescent slime-webs that react to acoustic vibrations",
+          "Crystalline hive-colonies that refract light signals across valleys to coordinate foraging",
+          "Adaptive extremophiles thriving in ionized mist, leaving luminescent geometric trails across bare rock"
+        ],
+        "hooks": [
+          "Every ship entering orbit loses exactly four seconds on its atomic clocks—except one freighter that arrived two days early.",
+          "The Harmonic Crystal Forest suddenly changed pitch after a survey team drilled a sample core from the central spire.",
+          "Ring-miners uncovered a non-natural hollow sphere drifting cleanly inside the Prism Ring Arc.",
+          "A diplomatic summit hosted on Chrono-Shadow Plateau was cut short when all electronic comms began broadcasting mathematical primes.",
+          "Floating boulders in Magneto-Arch Valley have started slowly aligning into a pointing vector toward the northern pole.",
+          "An eccentric collector is paying triple rates to recover a lost rover from the Mercury Mirror Lakes before the next magnetic storm."
+        ]
+      }
+    }
+  }
+}

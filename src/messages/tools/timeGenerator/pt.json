@@ -1,0 +1,187 @@
+{
+  "name": "Gerador de Hora Aleatória",
+  "summary": "Gere de 1 a 50 horários aleatórios em formato 24h, 12h AM/PM ou ISO 8601, com intervalos noturnos e passos de 1s a 1h.",
+  "meta": {
+    "title": "Gerador de Hora Aleatória | Horários 24h, 12h e Madrugada",
+    "description": "Gerador de hora aleatória grátis: sorteie de 1 a 50 horários em 24h, 12h AM/PM ou ISO 8601, com intervalos pela madrugada, passos personalizados e CSV."
+  },
+  "title": "Gerador de Hora Aleatória",
+  "subtitle": "Sorteie horários aleatórios em qualquer intervalo personalizado ou que atravesse a meia-noite. Escolha precisão de segundos a horas cheias, alterne entre 24h, 12h AM/PM e ISO 8601, e copie ou exporte em um clique.",
+  "directAnswer": "Um gerador de hora aleatória sorteia horários do dia sem viés em qualquer intervalo personalizado ou noturno, como 09:00–17:00 ou 22:00–06:00, usando a Web Crypto API do navegador. Escolha passos de 1 segundo a 1 hora, gere de 1 a 50 horários únicos ou cronológicos em 24h, 12h AM/PM ou ISO 8601 e exporte localmente.",
+  "features": [
+    "Horário inicial e final personalizados com suporte a intervalos que cruzam a meia-noite (ex.: 22:00–06:00) e cinco atalhos rápidos",
+    "Seis passos de precisão: a cada segundo (86.400 slots diários), 1 min, 5 min, 15 min, 30 min e 1 hora",
+    "Alternância instantânea entre os formatos 24 horas (14:35), 12 horas AM/PM (2:35 PM) e ISO 8601 (14:35:00)",
+    "Geração em lote de 1 a 50 horários com opção sem repetições e ordenação cronológica ao longo do intervalo",
+    "Aleatoriedade local via Web Crypto, cópia com um clique por item, Copiar tudo e exportação em TXT ou CSV de 3 colunas"
+  ],
+  "quickFacts": [
+    {
+      "label": "Slots em 24 horas",
+      "value": "86.400 (1s) · 1.440 (1m) · 24 (1h)"
+    },
+    {
+      "label": "Lote e amostragem",
+      "value": "1–50 horários · Únicos e cronológicos"
+    },
+    {
+      "label": "Formatos de relógio",
+      "value": "24 horas · 12 horas AM/PM · ISO 8601"
+    },
+    {
+      "label": "Madrugada e privacidade",
+      "value": "Cruza meia-noite · 100% no navegador"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Defina o intervalo e o passo",
+      "description": "Informe a “Hora inicial” e a “Hora final” (incluindo intervalos noturnos como 22:00 até 06:00) ou clique em um atalho como “Dia inteiro” ou “Horário comercial”, depois escolha o “Intervalo de tempo” de “A cada segundo” a “1 hora”."
+    },
+    {
+      "title": "Escolha a quantidade e as regras",
+      "description": "Defina de 1 a 50 em “Quantidade de horários”, mantenha “Sem horários repetidos” ativo para resultados únicos e marque “Ordenar cronologicamente” para exibir do mais cedo ao mais tarde."
+    },
+    {
+      "title": "Gere, troque o formato e exporte",
+      "description": "Clique em “Gerar horários”, alterne entre “24 horas”, “12 horas” e “ISO 8601” quando quiser, clique em qualquer cartão para copiar um horário ou use “Copiar tudo”, “Exportar TXT” ou “Exportar CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Testes de software e dados fictícios",
+      "description": "Crie horários realistas em 24h ou ISO 8601 para testes unitários, agendas, escalas de turno, tarefas cron e bancos de dados, cobrindo limites como meia-noite e meio-dia."
+    },
+    {
+      "title": "Prática de leitura de relógio em aula",
+      "description": "Professores podem sortear intervalos de 5, 15 ou 30 minutos para treinar leitura de relógio analógico e conversão entre os formatos de 12 e 24 horas."
+    },
+    {
+      "title": "Check-ins aleatórios e lembretes",
+      "description": "Sorteie horários imprevisíveis no expediente ou ao longo do dia para estudos de amostragem de experiência, auditorias surpresa, pausas ou sorteios relâmpago."
+    },
+    {
+      "title": "Narrativas, jogos e RPG",
+      "description": "Use os atalhos “Madrugada” ou “Noite” para atribuir horários críveis a pistas policiais, registros de câmera, rondas noturnas ou encontros de RPG."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o gerador garante horários aleatórios justos e sem viés?",
+      "answer": "Cada slot válido no intervalo e no passo escolhidos recebe exatamente a probabilidade uniforme 1 / N. A ferramenta usa a Web Crypto API do navegador (crypto.getRandomValues) com amostragem por rejeição e o algoritmo de Floyd para evitar viés de módulo e repetições."
+    },
+    {
+      "question": "Como funcionam intervalos que atravessam a meia-noite, como 22:00 às 06:00?",
+      "answer": "Sempre que a hora inicial for maior que a hora final, o gerador reconhece automaticamente um período noturno contínuo passando por 00:00. Por exemplo, 22:00–06:00 em passos de 1 minuto sorteia entre 481 minutos (22:00–23:59 e 00:00–06:00), e a ordenação cronológica coloca 22:xx antes de 00:xx."
+    },
+    {
+      "question": "Qual é a diferença entre os formatos 24 horas, 12 horas AM/PM e ISO 8601?",
+      "answer": "O formato 24 horas vai de 00:00 a 23:59 (ex.: 14:35); o formato 12 horas divide o dia em AM e PM, sendo meia-noite 12:00 AM e meio-dia 12:00 PM (ex.: 2:35 PM); o ISO 8601 sempre inclui segundos em HH:MM:SS (ex.: 14:35:00). Você pode trocar de formato após gerar sem novo sorteio."
+    },
+    {
+      "question": "Quantos horários possíveis existem em um dia de 24 horas para cada passo?",
+      "answer": "Um dia completo (00:00:00–23:59:59) possui exatamente 86.400 slots de 1 segundo, 1.440 de 1 minuto, 288 de 5 minutos, 96 de 15 minutos, 48 de 30 minutos ou 24 horas inteiras. A fórmula exata é 86.400 dividido pelo passo em segundos."
+    },
+    {
+      "question": "Posso gerar vários horários únicos e ordená-los em ordem cronológica?",
+      "answer": "Sim. Mantenha “Sem horários repetidos” ativado para gerar até 50 horários distintos (respeitando o total de slots disponíveis no intervalo) e ative “Ordenar cronologicamente” antes ou depois de gerar."
+    },
+    {
+      "question": "Meus horários são privados e o que vem na exportação CSV?",
+      "answer": "Todo o processamento ocorre 100% no seu navegador, sem enviar nada para servidores. Ao clicar em “Exportar CSV”, o arquivo UTF-8 inclui três colunas: horário 24 horas, horário 12 horas AM/PM e período do dia."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "Escala de Slots de Tempo em 24 Horas e Probabilidade Uniforme",
+    "slotsIntro": "Dividir um dia de 24 horas (86.400 segundos) por um passo fixo cria um conjunto finito de N slots igualmente prováveis. Com amostragem Web Crypto uniforme, cada slot tem probabilidade exata de 1 / N.",
+    "colStep": "Passo de tempo",
+    "colSlots": "Slots em 24h (N)",
+    "colExactProb": "Probabilidade / slot",
+    "colPercent": "Percentual",
+    "colTypicalUse": "Uso típico",
+    "step1s": "A cada segundo (1 s)",
+    "step1m": "1 minuto (60 s)",
+    "step5m": "5 minutos (300 s)",
+    "step15m": "15 minutos (900 s)",
+    "step30m": "30 minutos (1.800 s)",
+    "step1h": "1 hora (3.600 s)",
+    "use1s": "Logs, testes de API, simulações precisas",
+    "use1m": "Sorteio geral de horários, check-ins diários",
+    "use5m": "Exercícios escolares de relógio, agendamentos",
+    "use15m": "Grades de reserva de 15 em 15 minutos",
+    "use30m": "Reuniões de meia hora, grades de transmissão",
+    "use1h": "Lembretes de hora cheia, turnos, rodadas",
+    "slotsNote": "Fórmula: N = 86.400 ÷ passo (em segundos) para o dia completo (00:00–23:59:59). Em intervalos personalizados ou noturnos, contam-se apenas os pontos dentro da janela escolhida.",
+    "conversionTitle": "Tabela Rápida de Conversão: Relógio 12h vs. 24h",
+    "conversionIntro": "Meia-noite (00:00 = 12:00 AM) e meio-dia (12:00 = 12:00 PM) são os dois pontos mais confundidos. Consulte abaixo os equivalentes em 24h, 12h AM/PM e ISO 8601.",
+    "col24h": "24 horas",
+    "col12h": "12 horas (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Referência / Período",
+    "convMidnight": "Meia-noite (início do dia · Noite)",
+    "convEarlyNight": "1 hora da madrugada (Noite)",
+    "convMorningStart": "Início do atalho Manhã (Manhã)",
+    "convWorkStart": "Início do horário comercial (Manhã)",
+    "convNoon": "Meio-dia (Tarde)",
+    "convEarlyAfternoon": "1 hora da tarde (Tarde)",
+    "convWorkEnd": "Fim do horário comercial (Tarde)",
+    "convEveningStart": "Início do atalho Anoitecer (Fim de tarde)",
+    "convOvernightStart": "Início do atalho Madrugada (Noite)",
+    "convEndOfDay": "Último minuto do dia (Noite)",
+    "linkDateGenerator": "Precisa de uma data aleatória também? Use o Gerador de Data Aleatória →",
+    "linkClassroomTimer": "Fazendo atividades cronometradas? Abra o Temporizador de Sala de Aula →"
+  },
+  "ui": {
+    "startLabel": "Hora inicial",
+    "endLabel": "Hora final",
+    "overnightNotice": "Intervalo noturno detectado (cruza a meia-noite 00:00)",
+    "presetsLabel": "Atalhos de período",
+    "presetFullDay": "Dia inteiro (00:00–23:59)",
+    "presetWorkHours": "Horário comercial (09:00–17:00)",
+    "presetMorning": "Manhã (06:00–12:00)",
+    "presetEvening": "Noite (18:00–23:00)",
+    "presetOvernight": "Madrugada (22:00–06:00)",
+    "stepLabel": "Intervalo de tempo",
+    "step1s": "A cada segundo",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 hora",
+    "availableSlots": "Slots disponíveis no intervalo: {count}",
+    "countLabel": "Quantidade de horários",
+    "countHint": "De 1 a {max}",
+    "uniqueLabel": "Sem horários repetidos",
+    "uniqueHint": "Cada horário aparece no máximo uma vez",
+    "sortLabel": "Ordenar cronologicamente",
+    "sortHint": "Exibe os resultados do mais cedo ao mais tarde no intervalo",
+    "generateButton": "Gerar horários",
+    "regenerateButton": "Gerar novamente",
+    "resultsTitle": "Seus horários aleatórios",
+    "empty": "Defina um intervalo e clique em “Gerar horários” para começar.",
+    "formatLabel": "Formato de exibição",
+    "format24h": "24 horas (14:35)",
+    "format12h": "12 horas (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Alterne o formato ou a ordenação a qualquer momento sem gerar novamente.",
+    "periodMorning": "Manhã",
+    "periodAfternoon": "Tarde",
+    "periodEvening": "Fim de tarde",
+    "periodNight": "Noite",
+    "copyButton": "Copiar tudo",
+    "copySingle": "Copiar",
+    "copied": "Copiado!",
+    "clickToCopy": "Clique em qualquer cartão para copiar um horário individual",
+    "copyItemAria": "Copiar {time}",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "csv24h": "24 Horas",
+    "csv12h": "12 Horas",
+    "csvPeriod": "Período do dia",
+    "summary": "Horários: {count} · Intervalo: {range} · Passo: {step}",
+    "errorInvalidTime": "Informe uma hora inicial e uma hora final válidas.",
+    "errorInvalidCount": "Informe uma quantidade entre 1 e {max}.",
+    "errorNoMatch": "Nenhum horário com este passo cai dentro do intervalo escolhido. Escolha um passo menor ou amplie o intervalo.",
+    "errorNotEnough": "Existem apenas {available} horários únicos neste intervalo, mas você pediu {count}. Reduza a quantidade, escolha um passo menor ou desative “Sem horários repetidos”."
+  }
+}

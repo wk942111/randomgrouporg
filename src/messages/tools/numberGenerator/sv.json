@@ -158,6 +158,124 @@
       "resultSummary": "Antal: {count} · Möjliga nummer: {size}",
       "errorNotEnough": "Bara {size} olika nummer passar de här inställningarna. Minska antalet eller kryssa i ”{option}”.",
       "pinNote": "Passar för lottnummer, rumskoder, spel och övningar. Om du använder ett nummer som PIN-kod bör du kryssa i ”Hoppa över nummer som är lätta att gissa”, hålla det för dig själv och inte använda det någon annanstans."
+    },
+    "sixDigitNavLink": "6 siffror"
+  },
+  "sixDigit": {
+    "name": "Slumpgenerator för 6-Siffriga Tal",
+    "title": "Slumpgenerator för 6-Siffriga Tal (000000–999999)",
+    "subtitle": "Generera 1 till 50 slumpmässiga 6-siffriga tal från 000000 till 999999 eller strikta heltal från 100000 till 999999. Med dublettskydd, läsbar 3+3-gruppering, ett-klick-kopiering och TXT/CSV-export.",
+    "metaTitle": "6-Siffrig Slumpgenerator | Slumpa Koder 000000–999999",
+    "metaDescription": "Gratis slumpgenerator för 6-siffriga tal med Web Crypto. Generera 1–50 koder (000000–999999 eller 100000–999999) utan dubbletter, med exakt kollisionstabell.",
+    "directAnswer": "En slumpgenerator för 6-siffriga tal skapar lokalt via Web Crypto likformiga 6-siffriga koder från 000000 till 999999 (1 000 000 kombinationer, ~19,93 bitar entropi) eller strikta heltal från 100000 till 999999 (900 000 kombinationer, ~19,78 bitar). Passar för kortlivade OTP-koder, lottnummer och testdata—inte fasta lösenord.",
+    "features": [
+      "Generera 1 till 50 opartiska 6-siffriga tal åt gången med Web Crypto",
+      "Växla mellan inledande nollor (000000–999999, 1 000 000) och strikta heltal (100000–999999, 900 000)",
+      "Valfri dublettfri dragning och läsbar 3+3-visning med mellanslag (482 910)",
+      "Klicka på en kod för att kopiera 6 rena siffror, plus batch-export till TXT och CSV",
+      "100 % lokal körning i webbläsaren med exakta kombinations- och födelsedagskollisionstabeller"
+    ],
+    "quickFacts": [
+      {
+        "label": "000000–999999 utrymme",
+        "value": "1 000 000 (~19,93 bitar)"
+      },
+      {
+        "label": "100000–999999 utrymme",
+        "value": "900 000 (~19,78 bitar)"
+      },
+      {
+        "label": "50 % kollisionsgräns",
+        "value": "N = 1 178 (50,02 %)"
+      },
+      {
+        "label": "Batch & slumpkälla",
+        "value": "1–50 koder · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Ställ in antal och inledande nollor",
+        "description": "Välj hur många 6-siffriga tal du vill skapa (1 till 50). Behåll ”Tillåt inledande nollor (000000–999999)” för fulla koder, eller avmarkera för heltal från 100000 till 999999."
+      },
+      {
+        "title": "Välj unikhet och visningsformat",
+        "description": "Låt ”Inga dubbletter” vara ikryssad för unika serier. Aktivera ”Grupperad visning (482 910)” för enklare läsning på skärmen utan att kopieringen får mellanslag."
+      },
+      {
+        "title": "Generera, kopiera eller exportera",
+        "description": "Klicka på ”Generera 6-siffrigt tal” (eller ”Generera igen”). Klicka på valfri kod för att kopiera 6 rena siffror, eller använd ”Kopiera alla”, ”Exportera TXT” och ”Exportera CSV”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hur många 6-siffriga tal finns det?",
+        "answer": "Med inledande nollor (000000–999999) finns exakt 1 000 000 kombinationer (~19,93 bitar entropi). Utan inledande nollor (100000–999999) finns exakt 900 000 strikta 6-siffriga heltal (~19,78 bitar)—100 gånger fler än 4-siffriga koder."
+      },
+      {
+        "question": "När börjar slumpmässiga 6-siffriga tal kollidera?",
+        "answer": "Enligt födelsedagsparadoxen är den exakta sannolikheten för minst en dubblett vid oberoende dragning med återläggning ur 1 000 000 koder 0,49 % vid N = 100, 11,73 % vid N = 500, 39,33 % vid N = 1 000 och passerar 50 % vid N = 1 178 (50,02 %). För 900 000 koder nås 50 % vid N = 1 118 (50,05 %)."
+      },
+      {
+        "question": "Är ett 6-siffrigt tal säkert som permanent lösenord?",
+        "answer": "Nej. Högst ~19,93 bitar entropi (1 miljon kombinationer) kan knäckas offline på millisekunder. Använd 6-siffriga koder enbart för tidsbegränsade engångskoder (OTP) med försöksgräns, lottnummer eller testdata—välj ett långt slumplösenord för fasta konton."
+      },
+      {
+        "question": "Kopierar grupperad visning (482 910) med mellanslag?",
+        "answer": "Nej. 3+3-uppdelningen är enbart visuell för lättare avläsning. Både klick på enskild kod, ”Kopiera alla” och TXT/CSV-export ger alltid rena 6 siffror utan mellanslag (482910)."
+      },
+      {
+        "question": "Hur förhindrar jag att Excel tar bort inledande nollor i CSV?",
+        "answer": "CSV-filen sparar koder som 004819 ordagrant, men kalkylprogram formaterar ofta kolumnen som tal. Importera CSV-filen via dataimportguiden och välj Text som kolumntyp."
+      },
+      {
+        "question": "Är talen verkligen slumpmässiga och privata?",
+        "answer": "Ja. Varje dragning använder webbläsarens kryptografiskt säkra Web Crypto API med förkastningssampling utan modulo-snedvridning. Allt körs lokalt utan att någon data skickas iväg."
+      }
+    ],
+    "ui": {
+      "countLabel": "Antal 6-siffriga tal",
+      "countHint": "1 till {max} åt gången",
+      "leadingZeroLabel": "Tillåt inledande nollor (000000–999999)",
+      "leadingZeroHint": "På: 1 000 000 koder ({on}). Av: 900 000 heltal ({off}).",
+      "uniqueLabel": "Inga dubbletter",
+      "uniqueHint": "Varje 6-siffrigt tal i samma serie är garanterat unikt",
+      "groupedLabel": "Grupperad visning (482 910)",
+      "groupedHint": "Endast för läsbarhet; kopiering ger alltid 6 rena siffror",
+      "generateButton": "Generera 6-siffrigt tal",
+      "regenerateButton": "Generera igen",
+      "resultsTitle": "Genererade 6-siffriga tal",
+      "empty": "Klicka på ”Generera 6-siffrigt tal” för att skapa en kod.",
+      "resultSummary": "Antal: {count} · Utrymme: {size} ({range})",
+      "clickToCopy": "Klicka på valfri kod för att kopiera 6 rena siffror",
+      "copySingle": "Kopiera {code}",
+      "copyButton": "Kopiera alla",
+      "copied": "Kopierad!",
+      "exportTxt": "Exportera TXT",
+      "exportCsv": "Exportera CSV",
+      "csvIndex": "#",
+      "csvNumber": "6-siffrigt tal",
+      "historyTitle": "Senaste dragningar",
+      "clearHistory": "Rensa historik",
+      "securityTip": "Perfekt för kortlivade OTP-koder, lottnummer, kölappar och testdata—inte som statiskt lösenord."
+    },
+    "guide": {
+      "title": "6-Siffriga Kombinationer & Kollisionsmatematik",
+      "intro": "Med likformig Web Crypto-dragning har varje 6-siffrigt tal exakt samma sannolikhet. Nedan visas exakta utrymmesstorlekar, entropi och kollisionsrisk vid dragning med återläggning.",
+      "spaceLeadingTitle": "Med inledande nollor (000000–999999)",
+      "spaceLeadingDetail": "Exakt {count} kombinationer · ~{bits} bitar entropi · 50 % kollision vid N = {threshold}",
+      "spaceStrictTitle": "Strikta 6-siffriga heltal (100000–999999)",
+      "spaceStrictDetail": "Exakt {count} kombinationer · ~{bits} bitar entropi · 50 % kollision vid N = {threshold}",
+      "tableTitle": "Födelsedagskollision (Med Återläggning)",
+      "tableCaption": "Exakt sannolikhet för minst en dubblett vid N oberoende dragningar av 6-siffriga tal med återläggning.",
+      "colDraws": "Dragningar (N)",
+      "colWithLeading": "000000–999999 (1 000 000)",
+      "colStrict": "100000–999999 (900 000)",
+      "thresholdBadge": "≥50 %",
+      "safetyTitle": "När 6-siffriga koder passar vs. starka lösenord",
+      "safetyBody": "Med ~19,93 bitar entropi (1 000 000 kombinationer) fungerar 6-siffriga koder utmärkt för tidsbegränsade engångskoder (OTP) med försöksgräns, lottnummer och QA-testdata—men använd dem aldrig som långsiktigt statiskt lösenord.",
+      "linkPassword": "Behöver du ett starkt lösenord? Öppna Lösenordsgeneratorn",
+      "linkFourDigit": "Behöver du 4-siffriga koder? Öppna 4-Siffrig Slumpgenerator"
     }
   }
 }

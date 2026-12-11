@@ -1,0 +1,187 @@
+{
+  "name": "Générateur d’Heure Aléatoire",
+  "summary": "Générez de 1 à 50 heures aléatoires en format 24h, 12h AM/PM ou ISO 8601 avec plages nocturnes et pas personnalisés.",
+  "meta": {
+    "title": "Générateur d’Heure Aléatoire | 24h, 12h AM/PM et Nuit",
+    "description": "Générateur d’heure aléatoire gratuit : tirez 1 à 50 horaires en 24h, 12h AM/PM ou ISO 8601, avec plages passant minuit (22:00–06:00), pas sur mesure et CSV."
+  },
+  "title": "Générateur d’Heure Aléatoire",
+  "subtitle": "Tirez des heures aléatoires sur n’importe quelle plage horaire, y compris de nuit en passant minuit. Réglez la précision de la seconde à l’heure pleine, basculez entre 24h, 12h AM/PM et ISO 8601, puis copiez ou exportez en un clic.",
+  "directAnswer": "Un générateur d’heure aléatoire tire des horaires sans biais dans toute plage personnalisée ou nocturne, comme 09:00–17:00 ou 22:00–06:00, grâce à la Web Crypto API du navigateur. Choisissez un pas de la seconde à l’heure, générez 1 à 50 heures uniques ou chronologiques en 24h, 12h AM/PM ou ISO 8601 et exportez localement.",
+  "features": [
+    "Heures de début et de fin personnalisées avec prise en charge native des plages nocturnes passant minuit (ex. 22:00–06:00) et 5 raccourcis",
+    "Six pas de précision : chaque seconde (86 400 créneaux/jour), 1 min, 5 min, 15 min, 30 min et 1 heure",
+    "Basculement instantané entre 24 heures (14:35), 12 heures AM/PM (2:35 PM) et ISO 8601 (14:35:00)",
+    "Génération par lot de 1 à 50 heures avec tirage sans doublon et tri chronologique sur la plage choisie",
+    "Aléa local Web Crypto, copie d’un clic par carte, Copier tout et export TXT ou CSV à 3 colonnes"
+  ],
+  "quickFacts": [
+    {
+      "label": "Créneaux sur 24 heures",
+      "value": "86 400 (1 s) · 1 440 (1 m) · 24 (1 h)"
+    },
+    {
+      "label": "Lot et tirage",
+      "value": "1–50 heures · Uniques et chronologiques"
+    },
+    {
+      "label": "Formats horaires",
+      "value": "24 heures · 12 heures AM/PM · ISO 8601"
+    },
+    {
+      "label": "Nuit et confidentialité",
+      "value": "Passage de minuit géré · 100 % local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Définissez la plage horaire et le pas",
+      "description": "Saisissez une « Heure de début » et une « Heure de fin » (y compris une plage nocturne comme 22:00 à 06:00) ou cliquez sur « Journée complète » ou « Heures de bureau », puis choisissez le « Pas de temps » de « Chaque seconde » à « 1 heure »."
+    },
+    {
+      "title": "Choisissez la quantité et les options",
+      "description": "Sélectionnez 1 à 50 dans « Nombre d’heures », gardez « Sans doublons » actif pour des horaires distincts et cochez « Trier par ordre chronologique » si besoin."
+    },
+    {
+      "title": "Générez, changez de format et exportez",
+      "description": "Cliquez sur « Générer des heures », passez à tout moment entre « 24 heures », « 12 heures » et « ISO 8601 », cliquez sur une carte pour la copier ou utilisez « Tout copier », « Exporter TXT » ou « Exporter CSV »."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tests logiciels et horodatages factices",
+      "description": "Produisez des horaires réalistes en 24h ou ISO 8601 pour tests unitaires, calendriers, plannings d’équipe, tâches cron et jeux de données, y compris minuit et midi."
+    },
+    {
+      "title": "Apprentissage de l’heure en classe",
+      "description": "Les enseignants peuvent générer des pas de 5, 15 ou 30 minutes pour exercer la lecture de l’horloge analogique et la conversion 12h / 24h."
+    },
+    {
+      "title": "Rappels aléatoires et sondages",
+      "description": "Tirez des moments imprévisibles en journée de travail ou sur 24h pour des études d’échantillonnage d’expérience, contrôles qualité ou tirages éclair."
+    },
+    {
+      "title": "Écriture, enquêtes et jeux de rôle",
+      "description": "Utilisez les raccourcis « Nuit » ou « Soirée » pour attribuer des heures plausibles à des alibis, journaux de sécurité, tours de garde ou événements de JDR."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce générateur assure-t-il un tirage d’heures équitable et sans biais ?",
+      "answer": "Chaque créneau valide dans la plage et le pas choisis possède exactement la même probabilité uniforme de 1 / N. L’outil emploie la Web Crypto API (crypto.getRandomValues) avec tirage par rejet et l’algorithme de Floyd pour éviter tout biais de modulo."
+    },
+    {
+      "question": "Comment fonctionnent les plages nocturnes passant minuit, comme 22:00–06:00 ?",
+      "answer": "Dès que l’heure de début est postérieure à l’heure de fin, le générateur traite automatiquement l’intervalle comme une plage continue traversant 00:00. Ainsi, 22:00–06:00 par pas d’une minute tire uniformément parmi 481 minutes (22:00–23:59 et 00:00–06:00) et trie 22:xx avant 00:xx."
+    },
+    {
+      "question": "Quelle est la différence entre les formats 24 heures, 12 heures AM/PM et ISO 8601 ?",
+      "answer": "Le format 24 heures va de 00:00 à 23:59 (ex. 14:35) ; le format 12 heures utilise AM et PM avec minuit à 12:00 AM et midi à 12:00 PM (ex. 2:35 PM) ; ISO 8601 affiche toujours les secondes en HH:MM:SS (ex. 14:35:00). Le changement se fait sans retirer au sort."
+    },
+    {
+      "question": "Combien de créneaux horaires existe-t-il sur 24 heures selon le pas ?",
+      "answer": "Une journée complète (00:00:00–23:59:59) compte exactement 86 400 créneaux d’1 seconde, 1 440 d’1 minute, 288 de 5 minutes, 96 de 15 minutes, 48 de 30 minutes ou 24 heures pleines, selon la formule 86 400 divisé par le pas en secondes."
+    },
+    {
+      "question": "Puis-je générer plusieurs heures uniques et les trier par ordre chronologique ?",
+      "answer": "Oui. Laissez « Sans doublons » coché pour obtenir jusqu’à 50 heures distinctes (dans la limite des créneaux disponibles) et activez « Trier par ordre chronologique » avant ou après la génération."
+    },
+    {
+      "question": "Mes résultats sont-ils privés et que contient l’export CSV ?",
+      "answer": "Tout s’exécute localement dans votre navigateur sans aucun envoi vers un serveur. « Exporter CSV » télécharge un fichier UTF-8 à trois colonnes : heure 24h, heure 12h AM/PM et moment de la journée."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "Nombre de Créneaux sur 24 Heures et Probabilité Uniforme",
+    "slotsIntro": "Diviser une journée de 24 heures (86 400 secondes) par un pas régulier donne un nombre exact N de créneaux équiprobables. Avec le tirage uniforme Web Crypto, chaque créneau a exactement une chance sur N d’être choisi.",
+    "colStep": "Pas de temps",
+    "colSlots": "Créneaux 24h (N)",
+    "colExactProb": "Probabilité / créneau",
+    "colPercent": "Pourcentage",
+    "colTypicalUse": "Usage courant",
+    "step1s": "Chaque seconde (1 s)",
+    "step1m": "1 minute (60 s)",
+    "step5m": "5 minutes (300 s)",
+    "step15m": "15 minutes (900 s)",
+    "step30m": "30 minutes (1 800 s)",
+    "step1h": "1 heure (3 600 s)",
+    "use1s": "Horodatages de logs, tests d’API, simulations fines",
+    "use1m": "Tirage général d’horaires, rappels quotidiens",
+    "use5m": "Exercices d’horloge en classe, tests de rendez-vous",
+    "use15m": "Créneaux au quart d’heure, grilles de réservation",
+    "use30m": "Réunions de 30 min, grilles de diffusion",
+    "use1h": "Rappels horaires, prises de poste, tours de jeu",
+    "slotsNote": "Formule : N = 86 400 ÷ pas (en secondes) pour une journée complète (00:00–23:59:59). Pour une plage personnalisée ou nocturne, seuls les repères situés dans la fenêtre sont comptés.",
+    "conversionTitle": "Tableau Rapide de Conversion : Horloge 12h vs 24h",
+    "conversionIntro": "Minuit (00:00 = 12:00 AM) et midi (12:00 = 12:00 PM) sont les deux repères les plus souvent confondus. Vérifiez ci-dessous les équivalences 24h, 12h AM/PM et ISO 8601.",
+    "col24h": "24 heures",
+    "col12h": "12 heures (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Repère / Moment",
+    "convMidnight": "Minuit (début de journée · Nuit)",
+    "convEarlyNight": "1 h du matin (Nuit)",
+    "convMorningStart": "Début du raccourci Matin (Matin)",
+    "convWorkStart": "Début des heures de bureau (Matin)",
+    "convNoon": "Midi (Après-midi)",
+    "convEarlyAfternoon": "13 h / 1 h de l’après-midi (Après-midi)",
+    "convWorkEnd": "Fin des heures de bureau (Après-midi)",
+    "convEveningStart": "Début du raccourci Soirée (Soirée)",
+    "convOvernightStart": "Début du raccourci Nuit (Nuit)",
+    "convEndOfDay": "Dernière minute de la journée (Nuit)",
+    "linkDateGenerator": "Besoin d’une date au hasard aussi ? Essayez le Générateur de Date Aléatoire →",
+    "linkClassroomTimer": "Besoin d’un minuteur d’activité ? Ouvrez le Minuteur de Classe →"
+  },
+  "ui": {
+    "startLabel": "Heure de début",
+    "endLabel": "Heure de fin",
+    "overnightNotice": "Plage nocturne détectée (passe minuit 00:00)",
+    "presetsLabel": "Plages rapides",
+    "presetFullDay": "Journée complète (00:00–23:59)",
+    "presetWorkHours": "Heures de bureau (09:00–17:00)",
+    "presetMorning": "Matin (06:00–12:00)",
+    "presetEvening": "Soirée (18:00–23:00)",
+    "presetOvernight": "Nuit (22:00–06:00)",
+    "stepLabel": "Pas de temps",
+    "step1s": "Chaque seconde",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 heure",
+    "availableSlots": "Créneaux disponibles dans la plage : {count}",
+    "countLabel": "Nombre d’heures",
+    "countHint": "De 1 à {max}",
+    "uniqueLabel": "Sans doublons",
+    "uniqueHint": "Chaque heure apparaît au plus une fois",
+    "sortLabel": "Trier par ordre chronologique",
+    "sortHint": "Classe les résultats du plus tôt au plus tard dans la plage",
+    "generateButton": "Générer des heures",
+    "regenerateButton": "Générer à nouveau",
+    "resultsTitle": "Vos heures aléatoires",
+    "empty": "Choisissez une plage horaire puis cliquez sur « Générer des heures ».",
+    "formatLabel": "Format d’affichage",
+    "format24h": "24 heures (14:35)",
+    "format12h": "12 heures (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Changez de format ou activez le tri à tout moment sans relancer le tirage.",
+    "periodMorning": "Matin",
+    "periodAfternoon": "Après-midi",
+    "periodEvening": "Soirée",
+    "periodNight": "Nuit",
+    "copyButton": "Tout copier",
+    "copySingle": "Copier",
+    "copied": "Copié !",
+    "clickToCopy": "Cliquez sur une carte pour copier l’heure individuellement",
+    "copyItemAria": "Copier {time}",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "csv24h": "24 Heures",
+    "csv12h": "12 Heures",
+    "csvPeriod": "Moment de la journée",
+    "summary": "Heures : {count} · Plage : {range} · Pas : {step}",
+    "errorInvalidTime": "Veuillez saisir une heure de début et une heure de fin valides.",
+    "errorInvalidCount": "Veuillez choisir un nombre d’heures compris entre 1 et {max}.",
+    "errorNoMatch": "Aucun créneau avec ce pas ne tombe dans la plage sélectionnée. Essayez un pas plus petit ou élargissez la plage.",
+    "errorNotEnough": "Seuls {available} créneaux uniques existent dans cette plage, mais vous en demandez {count}. Réduisez le nombre, choisissez un pas plus fin ou décochez « Sans doublons »."
+  }
+}

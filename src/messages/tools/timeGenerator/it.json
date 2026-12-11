@@ -1,0 +1,187 @@
+{
+  "name": "Generatore di Orari Casuali",
+  "summary": "Genera da 1 a 50 orari casuali in formato 24h, 12h AM/PM o ISO 8601, con fasce notturne a cavallo della mezzanotte.",
+  "meta": {
+    "title": "Generatore di Orari Casuali | 24h, 12h AM/PM e Notturni",
+    "description": "Generatore gratuito di orari casuali: scegli 1–50 orari in 24h, 12h AM/PM o ISO 8601, con fasce notturne (22:00–06:00), intervalli personalizzati ed export CSV."
+  },
+  "title": "Generatore di Orari Casuali",
+  "subtitle": "Estrai orari casuali equi in qualsiasi fascia personalizzata o notturna attraverso la mezzanotte. Regola il passo dal secondo all’ora intera, passa tra 24h, 12h AM/PM e ISO 8601 e copia o esporta in un clic.",
+  "directAnswer": "Un generatore di orari casuali estrae orari imparziali in qualsiasi intervallo personalizzato o notturno, come 09:00–17:00 o 22:00–06:00, tramite la Web Crypto API del browser. Offre passi da ogni secondo a ogni ora, genera da 1 a 50 orari unici o cronologici in formato 24h, 12h AM/PM o ISO 8601 ed esporta tutto in locale.",
+  "features": [
+    "Ora di inizio e fine personalizzabili con supporto nativo per fasce notturne oltre la mezzanotte (es. 22:00–06:00) e cinque preset rapidi",
+    "Sei passi di precisione: ogni secondo (86.400 slot giornalieri), 1 min, 5 min, 15 min, 30 min e 1 ora",
+    "Passaggio istantaneo tra formato 24 ore (14:35), 12 ore AM/PM (2:35 PM) e ISO 8601 (14:35:00)",
+    "Generazione in blocco da 1 a 50 orari con campionamento senza ripetizioni e ordinamento cronologico nella fascia",
+    "Casualità locale Web Crypto, copia singola al clic, Copia tutto ed esportazione TXT o CSV a 3 colonne"
+  ],
+  "quickFacts": [
+    {
+      "label": "Slot nelle 24 ore",
+      "value": "86.400 (1 s) · 1.440 (1 m) · 24 (1 h)"
+    },
+    {
+      "label": "Quantità e estrazione",
+      "value": "1–50 orari · Unici e cronologici"
+    },
+    {
+      "label": "Formati orario",
+      "value": "24 ore · 12 ore AM/PM · ISO 8601"
+    },
+    {
+      "label": "Notturno e privacy",
+      "value": "Oltre mezzanotte · 100% locale"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Imposta fascia oraria e passo",
+      "description": "Inserisci “Ora di inizio” e “Ora di fine” (anche fasce notturne come 22:00–06:00) oppure scegli un preset come “Giornata intera” o “Orario di lavoro”, poi seleziona il “Passo temporale” da “Ogni secondo” a “1 ora”."
+    },
+    {
+      "title": "Scegli quantità e regole di estrazione",
+      "description": "Imposta da 1 a 50 in “Numero di orari”, lascia attivo “Nessun orario ripetuto” per risultati distinti e attiva “Ordina cronologicamente” se desideri ordinarli dal primo all’ultimo."
+    },
+    {
+      "title": "Genera, cambia formato ed esporta",
+      "description": "Clicca su “Genera orari”, alterna liberamente “24 ore”, “12 ore” e “ISO 8601”, clicca su qualsiasi scheda per copiarla o usa “Copia tutto”, “Esporta TXT” o “Esporta CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Test software e timestamp di prova",
+      "description": "Genera orari realistici in 24h o ISO 8601 per unit test, app calendario, turni, cron job e database, includendo i casi limite di mezzanotte e mezzogiorno."
+    },
+    {
+      "title": "Esercizi di lettura dell’orologio a scuola",
+      "description": "Gli insegnanti possono generare intervalli di 5, 15 o 30 minuti per esercitare la lettura dell’orologio analogico e la conversione tra 12 e 24 ore."
+    },
+    {
+      "title": "Check-in casuali e promemoria",
+      "description": "Estrai momenti imprevedibili durante l’orario di lavoro o l’intera giornata per studi di campionamento dell’esperienza, controlli a campione o pause."
+    },
+    {
+      "title": "Narrativa, gialli e giochi di ruolo",
+      "description": "Usa i preset “Notte” o “Sera” per assegnare orari credibili ad alibi, registri di sicurezza, turni di guardia o incontri di ruolo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce questo generatore orari casuali equi e senza bias?",
+      "answer": "Ogni slot valido nell’intervallo e nel passo scelti riceve esattamente la stessa probabilità uniforme 1 / N. Lo strumento usa la Web Crypto API del browser (crypto.getRandomValues) con rejection sampling e l’algoritmo di Floyd senza bias di modulo."
+    },
+    {
+      "question": "Come funzionano le fasce notturne oltre la mezzanotte come 22:00–06:00?",
+      "answer": "Quando l’ora di inizio è successiva all’ora di fine, il generatore interpreta automaticamente l’intervallo come una fascia continua che attraversa le 00:00. Ad esempio, 22:00–06:00 con passo 1 minuto copre 481 minuti (22:00–23:59 e 00:00–06:00) e l’ordinamento cronologico pone 22:xx prima di 00:xx."
+    },
+    {
+      "question": "Qual è la differenza tra 24 ore, 12 ore AM/PM e ISO 8601?",
+      "answer": "Il formato 24 ore va da 00:00 a 23:59 (es. 14:35); il formato 12 ore usa AM e PM con mezzanotte 12:00 AM e mezzogiorno 12:00 PM (es. 2:35 PM); ISO 8601 mostra sempre i secondi come HH:MM:SS (es. 14:35:00). Puoi cambiare formato senza rigenerare."
+    },
+    {
+      "question": "Quanti slot orari esistono in una giornata completa di 24 ore?",
+      "answer": "Un’intera giornata (00:00:00–23:59:59) contiene esattamente 86.400 slot da 1 secondo, 1.440 da 1 minuto, 288 da 5 minuti, 96 da 15 minuti, 48 da 30 minuti o 24 ore intere. La formula è 86.400 diviso il passo in secondi."
+    },
+    {
+      "question": "Posso generare più orari unici e ordinarli cronologicamente?",
+      "answer": "Sì. Lascia attivo “Nessun orario ripetuto” per estrarre fino a 50 orari distinti (nel limite degli slot disponibili nella fascia) e attiva “Ordina cronologicamente” prima o dopo la generazione."
+    },
+    {
+      "question": "I miei orari restano privati e cosa include l’esportazione CSV?",
+      "answer": "Tutto viene elaborato al 100% localmente nel browser senza inviare dati a nessun server. “Esporta CSV” scarica un file UTF-8 con tre colonne: orario 24 ore, orario 12 ore AM/PM e fascia del giorno."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "Scala degli Slot Orari nelle 24 Ore e Probabilità Uniforme",
+    "slotsIntro": "Dividendo una giornata di 24 ore (86.400 secondi) per un passo fisso si ottiene un numero finito N di slot equiprobabili. Con il campionamento uniforme Web Crypto, ogni slot ha probabilità esatta 1 / N.",
+    "colStep": "Passo temporale",
+    "colSlots": "Slot 24h (N)",
+    "colExactProb": "Probabilità / slot",
+    "colPercent": "Percentuale",
+    "colTypicalUse": "Uso tipico",
+    "step1s": "Ogni secondo (1 s)",
+    "step1m": "1 minuto (60 s)",
+    "step5m": "5 minuti (300 s)",
+    "step15m": "15 minuti (900 s)",
+    "step30m": "30 minuti (1.800 s)",
+    "step1h": "1 ora (3.600 s)",
+    "use1s": "Timestamp di log, test API, simulazioni esatte",
+    "use1m": "Estrazioni generiche, check-in giornalieri",
+    "use5m": "Esercizi con l’orologio in classe, test appuntamenti",
+    "use15m": "Turni al quarto d’ora, griglie di prenotazione",
+    "use30m": "Riunioni da mezz’ora, palinsesti",
+    "use1h": "Promemoria orari, inizio turni, turni di gioco",
+    "slotsNote": "Formula: N = 86.400 ÷ passo (in secondi) per la giornata intera (00:00–23:59:59). Per fasce personalizzate o notturne si contano solo i punti interni alla finestra.",
+    "conversionTitle": "Tabella Rapida di Conversione: Orologio 12h vs 24h",
+    "conversionIntro": "Mezzanotte (00:00 = 12:00 AM) e mezzogiorno (12:00 = 12:00 PM) sono i due confini più spesso confusi. Consulta la tabella per verificare gli equivalenti 24h, 12h AM/PM e ISO 8601.",
+    "col24h": "24 ore",
+    "col12h": "12 ore (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Riferimento / Fascia",
+    "convMidnight": "Mezzanotte (inizio giornata · Notte)",
+    "convEarlyNight": "1 di notte (Notte)",
+    "convMorningStart": "Inizio preset Mattina (Mattina)",
+    "convWorkStart": "Inizio orario di lavoro (Mattina)",
+    "convNoon": "Mezzogiorno (Pomeriggio)",
+    "convEarlyAfternoon": "13:00 / 1 del pomeriggio (Pomeriggio)",
+    "convWorkEnd": "Fine orario di lavoro (Pomeriggio)",
+    "convEveningStart": "Inizio preset Sera (Sera)",
+    "convOvernightStart": "Inizio fascia notturna (Notte)",
+    "convEndOfDay": "Ultimo minuto del giorno (Notte)",
+    "linkDateGenerator": "Ti serve anche una data casuale? Prova il Generatore di Date Casuali →",
+    "linkClassroomTimer": "Svolgi esercizi a tempo? Apri il Timer da Classe →"
+  },
+  "ui": {
+    "startLabel": "Ora di inizio",
+    "endLabel": "Ora di fine",
+    "overnightNotice": "Fascia notturna rilevata (attraversa la mezzanotte 00:00)",
+    "presetsLabel": "Fasce rapide",
+    "presetFullDay": "Giornata intera (00:00–23:59)",
+    "presetWorkHours": "Orario di lavoro (09:00–17:00)",
+    "presetMorning": "Mattina (06:00–12:00)",
+    "presetEvening": "Sera (18:00–23:00)",
+    "presetOvernight": "Notte (22:00–06:00)",
+    "stepLabel": "Passo temporale",
+    "step1s": "Ogni secondo",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 ora",
+    "availableSlots": "Slot orari disponibili nella fascia: {count}",
+    "countLabel": "Numero di orari",
+    "countHint": "Da 1 a {max}",
+    "uniqueLabel": "Nessun orario ripetuto",
+    "uniqueHint": "Ogni orario compare al massimo una volta",
+    "sortLabel": "Ordina cronologicamente",
+    "sortHint": "Ordina i risultati dal più presto al più tardi nella fascia scelta",
+    "generateButton": "Genera orari",
+    "regenerateButton": "Genera di nuovo",
+    "resultsTitle": "I tuoi orari casuali",
+    "empty": "Imposta una fascia oraria e clicca su “Genera orari” per iniziare.",
+    "formatLabel": "Formato di visualizzazione",
+    "format24h": "24 ore (14:35)",
+    "format12h": "12 ore (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Cambia formato o ordinamento in qualsiasi momento senza rigenerare.",
+    "periodMorning": "Mattina",
+    "periodAfternoon": "Pomeriggio",
+    "periodEvening": "Sera",
+    "periodNight": "Notte",
+    "copyButton": "Copia tutto",
+    "copySingle": "Copia",
+    "copied": "Copiato!",
+    "clickToCopy": "Clicca su qualsiasi scheda per copiare un singolo orario",
+    "copyItemAria": "Copia {time}",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "csv24h": "24 Ore",
+    "csv12h": "12 Ore",
+    "csvPeriod": "Fascia del giorno",
+    "summary": "Orari: {count} · Fascia: {range} · Passo: {step}",
+    "errorInvalidTime": "Inserisci un’ora di inizio e un’ora di fine valide.",
+    "errorInvalidCount": "Inserisci un numero di orari compreso tra 1 e {max}.",
+    "errorNoMatch": "Nessuno slot con questo passo rientra nella fascia scelta. Prova un passo più piccolo o amplia l’intervallo.",
+    "errorNotEnough": "In questa fascia esistono solo {available} slot unici, ma ne hai chiesti {count}. Riduci la quantità, scegli un passo minore o disattiva “Nessun orario ripetuto”."
+  }
+}

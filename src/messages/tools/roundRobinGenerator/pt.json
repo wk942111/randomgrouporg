@@ -1,0 +1,205 @@
+{
+  "name": "Gerador de Tabela Todos Contra Todos",
+  "summary": "Crie tabelas de pontos corridos (turno único ou turno e returno) para 3–24 times com algoritmo de Berger, folga automática e classificação ao vivo.",
+  "meta": {
+    "title": "Gerador de Tabela Todos Contra Todos | Pontos Corridos",
+    "description": "Crie uma tabela justa de pontos corridos (turno único ou returno) para 3–24 times com método Berger, folga automática, classificação ao vivo e exportação CSV."
+  },
+  "title": "Gerador de Tabela Todos Contra Todos",
+  "subtitle": "Monte uma tabela equilibrada de pontos corridos (turno único ou turno e returno) para 3 a 24 times em segundos. Controle folgas automáticas para grupos ímpares, registre placares, veja a classificação ao vivo e exporte em TXT ou CSV.",
+  "directAnswer": "Um gerador de tabela todos contra todos cria o calendário de um campeonato de pontos corridos em que cada time enfrenta todos os outros uma vez (turno único) ou duas vezes invertendo mandos (turno e returno). Usando o método circular de Berger, equilibra jogos em casa e fora, define folgas em grupos ímpares e calcula a classificação no navegador.",
+  "features": [
+    "Aceita de 3 a 24 times ou jogadores com lista de exemplo e preenchimento rápido Time 1..N",
+    "Algoritmo circular de Berger (FIDE) garantindo mandos equilibrados e zero rodadas duplicadas",
+    "Alternância entre turno único e turno e returno com folga automática para número ímpar de times",
+    "Visualização por rodada, filtro individual por time e tabela de classificação automática",
+    "Cópia com um clique e exportação em TXT ou CSV com rodadas, mandante, visitante e placares"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidade",
+      "value": "3–24 times ou jogadores"
+    },
+    {
+      "label": "Algoritmo",
+      "value": "Método circular de Berger (FIDE)"
+    },
+    {
+      "label": "Fórmula de jogos",
+      "value": "N(N − 1)/2 turno · N(N − 1) returno"
+    },
+    {
+      "label": "Privacidade e exportação",
+      "value": "100% local no navegador · Copiar, TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Informe os times ou jogadores",
+      "description": "Digite ou cole de 3 a 24 nomes (um por linha), clique em «Usar times de exemplo» para testar ou use «Preencher 8 times» para gerar times numerados na hora."
+    },
+    {
+      "title": "Escolha o formato e o sorteio",
+      "description": "Selecione «Turno único» para um confronto por dupla ou «Turno e returno» com inversão de mandos. Escolha «Sortear ordem» ou «Manter ordem da lista»."
+    },
+    {
+      "title": "Gere, registre placares e exporte",
+      "description": "Clique em «Gerar tabela» para montar todas as rodadas. Alterne entre «Por rodada», «Por time» e «Classificação», informe placares opcionais e clique em «Copiar», «Exportar TXT» ou «Exportar CSV»."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Campeonatos de futebol, futsal e vôlei",
+      "description": "Organize ligas de futebol society, futsal, basquete, vôlei, beach tennis ou tênis de mesa garantindo o mesmo número de partidas para todos."
+    },
+    {
+      "title": "Xadrez, jogos de tabuleiro e esports",
+      "description": "Gere tabelas de Berger padrão FIDE para clubes de xadrez, ligas de EA FC/FIFA ou torneios de games com alternância equilibrada de mando."
+    },
+    {
+      "title": "Educação física e torneios escolares",
+      "description": "Mantenha todas as turmas jogando durante todo o evento sem eliminar ninguém na estreia, acompanhando a classificação ao vivo na tela."
+    },
+    {
+      "title": "Ligas de empresa e clubes recreativos",
+      "description": "Gerencie campeonatos de sinuca, pingue-pongue, dominó ou boliche com folgas justas para grupos ímpares e exporte em CSV para planilhas."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Quantos jogos tem um campeonato de pontos corridos?",
+      "answer": "Um campeonato de turno único com N times tem exatamente N × (N − 1) / 2 jogos, enquanto turno e returno tem N × (N − 1) jogos. Por exemplo, 8 times disputam 28 partidas em 7 rodadas (turno único) ou 56 partidas em 14 rodadas (turno e returno)."
+    },
+    {
+      "question": "Por que o método circular de Berger deixa a tabela mais justa?",
+      "answer": "O método de Berger fixa uma posição e rotaciona os demais times em passo equilibrado para que cada dupla se enfrente exatamente uma vez sem repetir jogos na mesma rodada. Ele também alterna jogos em casa e fora, reduzindo sequências seguidas de mando."
+    },
+    {
+      "question": "O que acontece quando há um número ímpar de times?",
+      "answer": "Quando o total de times é ímpar, o gerador inclui uma vaga virtual de folga (BYE) para que um time descanse por rodada. Ao final das N rodadas, cada participante joga N − 1 partidas e folga exatamente uma vez."
+    },
+    {
+      "question": "Qual é a diferença entre turno único e turno e returno?",
+      "answer": "No turno único, cada time enfrenta todos os adversários apenas uma vez. No turno e returno, toda a tabela se repete na segunda metade invertendo mandante e visitante, garantindo um jogo em casa e outro fora contra cada rival."
+    },
+    {
+      "question": "Como funciona o cálculo da classificação ao vivo?",
+      "answer": "Ao preencher o placar de casa e fora em uma partida, a classificação soma automaticamente 3 pontos por vitória, 1 por empate e 0 por derrota. Os critérios de desempate são saldo de gols (SG), gols pró (GP) e número de vitórias."
+    },
+    {
+      "question": "Os nomes dos times e placares são enviados para algum servidor?",
+      "answer": "Não. Toda a montagem das rodadas, o sorteio aleatório, o cálculo de classificação e a exportação em TXT ou CSV acontecem apenas no seu navegador, sem enviar dados pela rede."
+    }
+  ],
+  "guide": {
+    "title": "Fórmulas matemáticas e tabela rápida (3–16 times)",
+    "intro": "No sistema de pontos corridos, cada equipe enfrenta todas as outras a mesma quantidade de vezes. Veja abaixo as fórmulas exatas, o quadro de referência de 3 a 16 times e a comparação com o mata-mata.",
+    "formulaSingleLabel": "Jogos no turno único",
+    "formulaSingleValue": "N × (N − 1) / 2",
+    "formulaSingleDetail": "Cada dupla se enfrenta uma vez",
+    "formulaDoubleLabel": "Jogos em turno e returno",
+    "formulaDoubleValue": "N × (N − 1)",
+    "formulaDoubleDetail": "Jogos de ida e volta",
+    "formulaEvenLabel": "Times pares (N par)",
+    "formulaEvenValue": "N − 1 rodadas",
+    "formulaEvenDetail": "N / 2 jogos por rodada, sem folgas",
+    "formulaOddLabel": "Times ímpares (N ímpar)",
+    "formulaOddValue": "N rodadas",
+    "formulaOddDetail": "(N − 1) / 2 jogos por rodada + 1 folga",
+    "tableTitle": "Tabela de referência: 3–16 times todos contra todos",
+    "colTeams": "Times (N)",
+    "colMatchesPerRound": "Jogos / Rodada",
+    "colSingleRounds": "Rodadas (Turno)",
+    "colSingleMatches": "Jogos (Turno)",
+    "colDoubleMatches": "Jogos (Returno)",
+    "colHasBye": "Tem folga?",
+    "yes": "Sim",
+    "no": "Não",
+    "compareTitle": "Todos contra todos vs. Mata-mata (Eliminação simples)",
+    "compareIntro": "Escolha pontos corridos quando a justiça esportiva e o número garantido de jogos forem prioridade; prefira mata-mata quando precisar definir um campeão rapidamente.",
+    "compareColMetric": "Critério",
+    "compareColRoundRobin": "Todos contra todos",
+    "compareColBracket": "Mata-mata (Eliminação simples)",
+    "compareRowGamesLabel": "Total de jogos (N times)",
+    "compareRowGamesRR": "N × (N − 1) / 2 (turno único)",
+    "compareRowGamesBracket": "N − 1 jogos",
+    "compareRowGuaranteeLabel": "Jogos garantidos por time",
+    "compareRowGuaranteeRR": "N − 1 jogos (ninguém sai na 1ª derrota)",
+    "compareRowGuaranteeBracket": "1 jogo (uma derrota elimina)",
+    "compareRowBestForLabel": "Melhor para",
+    "compareRowBestForRR": "Ligas, fase de grupos, rankings, educação física",
+    "compareRowBestForBracket": "Playoffs, copas grandes, eventos com tempo curto",
+    "bracketLinkText": "Precisa de chaveamento mata-mata? Abra o Gerador de Chaveamento →"
+  },
+  "ui": {
+    "namesLabel": "Times ou jogadores",
+    "placeholder": "Digite um time ou jogador por linha (3–24)",
+    "lineCount": "{count} times",
+    "sampleButton": "Usar times de exemplo",
+    "sampleNames": "Falcões\nLobos\nTigres\nTubarões\nÁguias\nLeões",
+    "quickCountLabel": "Preenchimento rápido por quantidade",
+    "quickFillButton": "Preencher {count} times",
+    "quickTeamName": "Time {number}",
+    "titleLabel": "Nome da liga ou torneio (opcional)",
+    "titlePlaceholder": "Ex.: Copa Primavera 2026",
+    "formatLabel": "Formato da tabela",
+    "formatSingle": "Turno único",
+    "formatDouble": "Turno e returno",
+    "formatSingleHint": "Cada time enfrenta todos os outros uma vez.",
+    "formatDoubleHint": "Cada time joga duas vezes, invertendo mandante e visitante no returno.",
+    "seedingLabel": "Ordem dos times",
+    "seedRandom": "Sortear ordem",
+    "seedOrdered": "Manter ordem da lista",
+    "seedRandomHint": "Embaralha aleatoriamente os times antes do pareamento pelo método de Berger.",
+    "seedOrderedHint": "Usa a ordem exata da sua lista para montar as rodadas.",
+    "generateButton": "Gerar tabela",
+    "regenerateButton": "Gerar novamente",
+    "clearButton": "Limpar",
+    "resultsTitle": "Tabela todos contra todos",
+    "empty": "Digite de 3 a 24 times e clique em «Gerar tabela» para montar um calendário equilibrado.",
+    "summary": "Times: {teams} · Rodadas: {rounds} · Jogos: {matches}",
+    "summaryWithBye": "Times: {teams} · Rodadas: {rounds} · Jogos: {matches} · 1 folga por rodada",
+    "viewModeLabel": "Modo de exibição",
+    "viewByRound": "Por rodada",
+    "viewByTeam": "Por time",
+    "viewStandings": "Classificação",
+    "viewStandingsScored": "Classificação ({scored}/{total})",
+    "selectTeamLabel": "Filtrar tabela por time",
+    "roundTitle": "Rodada {number}",
+    "legLabel": "{leg}º turno",
+    "byeBadge": "FOLGA",
+    "byeNote": "{team} folga nesta rodada",
+    "homeBadge": "Casa",
+    "awayBadge": "Fora",
+    "vs": "x",
+    "scoreHint": "Opcional: insira placares em qualquer jogo para atualizar a classificação ao vivo (V 3 · E 1 · D 0).",
+    "homeScoreAria": "Placar de {team} (casa)",
+    "awayScoreAria": "Placar de {team} (fora)",
+    "resetScoresButton": "Zerar placares",
+    "standingsEmptyHint": "Digite placares nas abas «Por rodada» ou «Por time» para ver a classificação ser calculada automaticamente.",
+    "standingsRuleNote": "Pontos: Vitória = 3, Empate = 1, Derrota = 0. Desempate: Pontos → SG → GP → Vitórias.",
+    "colRank": "#",
+    "colTeam": "Time",
+    "colPlayed": "J",
+    "colWon": "V",
+    "colDrawn": "E",
+    "colLost": "D",
+    "colGoalsFor": "GP",
+    "colGoalsAgainst": "GC",
+    "colGoalDiff": "SG",
+    "colPoints": "Pts",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "csvRound": "Rodada",
+    "csvMatch": "Jogo",
+    "csvHome": "Casa",
+    "csvAway": "Fora",
+    "csvHomeScore": "Placar Casa",
+    "csvAwayScore": "Placar Fora",
+    "txtStandingsHeader": "Classificação",
+    "errorNotEnough": "Informe pelo menos 3 times ou jogadores.",
+    "errorTooMany": "A tabela aceita até 24 times. Você informou {count}."
+  }
+}

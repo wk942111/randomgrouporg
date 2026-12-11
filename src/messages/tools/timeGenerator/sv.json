@@ -1,0 +1,187 @@
+{
+  "name": "Slumpmässig Tidgenerator",
+  "summary": "Generera 1 till 50 slumpmässiga klockslag i 24-timmars-, 12-timmars AM/PM- eller ISO 8601-format med nattintervall.",
+  "meta": {
+    "title": "Slumpmässig Tidgenerator | 24h, 12h AM/PM & Nattintervall",
+    "description": "Gratis slumpmässig tidgenerator: välj 1–50 klockslag i 24h, 12h AM/PM eller ISO 8601, med intervall över midnatt (22:00–06:00), steg och CSV-export."
+  },
+  "title": "Slumpmässig Tidgenerator",
+  "subtitle": "Dra rättvisa slumpmässiga klockslag inom valfritt eget eller nattligt intervall över midnatt. Välj steg från varje sekund till hel timme, växla mellan 24h, 12h AM/PM och ISO 8601 och kopiera eller exportera med ett klick.",
+  "directAnswer": "En slumpmässig tidgenerator väljer opartiska klockslag inom valfritt eget eller nattligt intervall, som 09:00–17:00 eller 22:00–06:00, med webbläsarens Web Crypto API. Välj steg från varje sekund till varje timme, generera 1 till 50 unika eller kronologiska tider i 24h-, 12h AM/PM- eller ISO 8601-format och exportera lokalt.",
+  "features": [
+    "Egen start- och sluttid med fullt stöd för nattintervall över midnatt (t.ex. 22:00–06:00) och fem snabbval",
+    "Sex precisionssteg: varje sekund (86 400 tidssteg/dygn), 1 min, 5 min, 15 min, 30 min och 1 timme",
+    "Direkt växling mellan 24-timmars (14:35), 12-timmars AM/PM (2:35 PM) och ISO 8601 (14:35:00)",
+    "Generera 1 till 50 klockslag åt gången med urval utan dubbletter och kronologisk sortering i intervallet",
+    "Lokal Web Crypto-slump, klicka för att kopiera enskild tid, Kopiera alla samt TXT- och 3-kolumns CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tidssteg per dygn",
+      "value": "86 400 (1 s) · 1 440 (1 m) · 24 (1 h)"
+    },
+    {
+      "label": "Antal & urval",
+      "value": "1–50 tider · Unika & Kronologiska"
+    },
+    {
+      "label": "Klockformat",
+      "value": "24-timmars · 12-timmars AM/PM · ISO 8601"
+    },
+    {
+      "label": "Över midnatt & integritet",
+      "value": "Nattintervall stöds · 100 % lokalt"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ställ in tidsintervall och steg",
+      "description": "Ange ”Starttid” och ”Sluttid” (även över midnatt som 22:00 till 06:00) eller välj ett snabbval som ”Hela dygnet” eller ”Arbetstid”, och välj sedan ”Tidssteg” från ”Varje sekund” till ”1 timme”."
+    },
+    {
+      "title": "Välj antal och urvalsregler",
+      "description": "Ställ in 1 till 50 under ”Antal tider”, behåll ”Inga upprepade tider” för unika träffar och slå på ”Sortera kronologiskt” om resultaten ska ordnas från tidigast till senast."
+    },
+    {
+      "title": "Generera, byt format och exportera",
+      "description": "Klicka på ”Generera tider”, växla när som helst mellan ”24-timmars”, ”12-timmars” och ”ISO 8601”, klicka på ett kort för att kopiera en tid eller använd ”Kopiera alla”, ”Exportera TXT” eller ”Exportera CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Mjukvarutestning och testtidsstämplar",
+      "description": "Skapa realistiska 24h- eller ISO 8601-klockslag för enhetstester, kalenderappar, skiftscheman, cron-jobb och testdatabaser inklusive midnatt och kl. 12."
+    },
+    {
+      "title": "Klockträning i klassrummet",
+      "description": "Lärare kan generera 5-, 15- eller 30-minuterssteg för att öva analog klockläsning samt omvandling mellan 12- och 24-timmarsklocka."
+    },
+    {
+      "title": "Slumpmässiga avstämningar och påminnelser",
+      "description": "Dra oförutsägbara klockslag under arbetstid eller dygnet runt för erfarenhetsstudier, stickprovskontroller eller pauspåminnelser."
+    },
+    {
+      "title": "Berättande, mysterier och rollspel",
+      "description": "Använd snabbvalen ”Natt” eller ”Kväll” för att ge trovärdiga klockslag till alibin, säkerhetsloggar, nattvakter eller rollspelshändelser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer tidgeneratorn rättvisa, opartiska resultat?",
+      "answer": "Varje giltigt tidssteg i valt intervall har exakt samma sannolikhet 1 / N. Verktyget använder webbläsarens Web Crypto API (crypto.getRandomValues) med förkastningssampling och Floyds algoritm utan modulo-snedvridning."
+    },
+    {
+      "question": "Hur fungerar nattintervall över midnatt, som 22:00–06:00?",
+      "answer": "När starttiden är senare än sluttiden tolkar generatorn automatiskt fönstret som ett sammanhängande nattintervall över 00:00. Till exempel täcker 22:00–06:00 i 1-minutssteg exakt 481 minuter (22:00–23:59 och 00:00–06:00), och kronologisk sortering placerar 22:xx före 00:xx."
+    },
+    {
+      "question": "Vad är skillnaden mellan 24-timmars, 12-timmars AM/PM och ISO 8601?",
+      "answer": "24-timmarsformatet går från 00:00 till 23:59 (t.ex. 14:35), 12-timmarsformatet använder AM/PM med midnatt som 12:00 AM och middag som 12:00 PM (t.ex. 2:35 PM), och ISO 8601 visar alltid sekunder som HH:MM:SS (t.ex. 14:35:00). Format kan bytas utan omgenerering."
+    },
+    {
+      "question": "Hur många tidssteg finns det på ett helt 24-timmarsdygn?",
+      "answer": "Ett helt dygn (00:00:00–23:59:59) har exakt 86 400 sekundsteg, 1 440 minutsteg, 288 fem-minuterssteg, 96 kvartssteg, 48 halvtimmessteg eller 24 hela timmar. Formeln är 86 400 delat med steglängden i sekunder."
+    },
+    {
+      "question": "Kan jag generera flera unika tider och sortera dem kronologiskt?",
+      "answer": "Ja. Låt ”Inga upprepade tider” vara på för upp till 50 unika klockslag (inom antalet tillgängliga steg i intervallet) och växla ”Sortera kronologiskt” före eller efter generering."
+    },
+    {
+      "question": "Är mina genererade tider privata och vad ingår i CSV-exporten?",
+      "answer": "All slumpning, formatering och export körs 100 % lokalt i webbläsaren utan uppladdning. ”Exportera CSV” skapar en UTF-8-fil med tre kolumner: 24-timmarstid, 12-timmarstid AM/PM och tid på dygnet."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "Dygnets Diskreta Tidssteg & Likformig Sannolikhet",
+    "slotsIntro": "När ett 24-timmarsdygn (86 400 sekunder) delas med ett fast steg bildas exakt N likasannolika tidssteg. Med likformig Web Crypto-dragning har varje steg sannolikheten 1 / N.",
+    "colStep": "Tidssteg",
+    "colSlots": "24h-steg (N)",
+    "colExactProb": "Sannolikhet / steg",
+    "colPercent": "Procent",
+    "colTypicalUse": "Typisk användning",
+    "step1s": "Varje sekund (1 s)",
+    "step1m": "1 minut (60 s)",
+    "step5m": "5 minuter (300 s)",
+    "step15m": "15 minuter (900 s)",
+    "step30m": "30 minuter (1 800 s)",
+    "step1h": "1 timme (3 600 s)",
+    "use1s": "Loggtidsstämplar, API-tester, exakta simuleringar",
+    "use1m": "Allmän slumpning, dagliga avstämningar",
+    "use5m": "Klockövningar i skolan, bokningstester",
+    "use15m": "Kvartschema, bokningsrutnät",
+    "use30m": "Halvtimmesmöten, tablåblock",
+    "use1h": "Timvisa påminnelser, skiftstart, spelrundor",
+    "slotsNote": "Formel: N = 86 400 ÷ steg (i sekunder) för ett helt dygn (00:00–23:59:59). För egna eller nattliga intervall räknas bara punkter inom fönstret.",
+    "conversionTitle": "Snabbtabell: 12-timmars vs. 24-timmarsklocka",
+    "conversionIntro": "Midnatt (00:00 = 12:00 AM) och mitt på dagen (12:00 = 12:00 PM) blandas oftast ihop. Använd tabellen nedan för att verifiera 24h-, 12h AM/PM- och ISO 8601-motsvarigheter.",
+    "col24h": "24-timmars",
+    "col12h": "12-timmars (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Referenspunkt / Tid på dygnet",
+    "convMidnight": "Midnatt (dygnets start · Natt)",
+    "convEarlyNight": "Kl. 1 på natten (Natt)",
+    "convMorningStart": "Start snabbval Morgon (Morgon)",
+    "convWorkStart": "Start arbetstid (Morgon)",
+    "convNoon": "Kl. 12 mitt på dagen (Eftermiddag)",
+    "convEarlyAfternoon": "Kl. 13 / 1 på eftermiddagen (Eftermiddag)",
+    "convWorkEnd": "Slut arbetstid (Eftermiddag)",
+    "convEveningStart": "Start snabbval Kväll (Kväll)",
+    "convOvernightStart": "Start snabbval Natt (Natt)",
+    "convEndOfDay": "Dygnets sista minut (Natt)",
+    "linkDateGenerator": "Behöver du ett slumpmässigt datum också? Prova Slumpmässig Datumgenerator →",
+    "linkClassroomTimer": "Kör du tidsbestämda övningar? Öppna Klassrumstimer →"
+  },
+  "ui": {
+    "startLabel": "Starttid",
+    "endLabel": "Sluttid",
+    "overnightNotice": "Nattintervall över midnatt upptäckt (passerar 00:00)",
+    "presetsLabel": "Snabbval för tider",
+    "presetFullDay": "Hela dygnet (00:00–23:59)",
+    "presetWorkHours": "Arbetstid (09:00–17:00)",
+    "presetMorning": "Morgon (06:00–12:00)",
+    "presetEvening": "Kväll (18:00–23:00)",
+    "presetOvernight": "Natt (22:00–06:00)",
+    "stepLabel": "Tidssteg",
+    "step1s": "Varje sekund",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 timme",
+    "availableSlots": "Tillgängliga tidssteg i intervallet: {count}",
+    "countLabel": "Antal tider",
+    "countHint": "Från 1 till {max}",
+    "uniqueLabel": "Inga upprepade tider",
+    "uniqueHint": "Varje klockslag visas högst en gång",
+    "sortLabel": "Sortera kronologiskt",
+    "sortHint": "Ordna resultaten från tidigast till senast inom intervallet",
+    "generateButton": "Generera tider",
+    "regenerateButton": "Generera igen",
+    "resultsTitle": "Dina slumpmässiga tider",
+    "empty": "Välj ett intervall och klicka på ”Generera tider” för att börja.",
+    "formatLabel": "Visningsformat",
+    "format24h": "24-timmars (14:35)",
+    "format12h": "12-timmars (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Byt format eller sortering när som helst utan att generera om.",
+    "periodMorning": "Morgon",
+    "periodAfternoon": "Eftermiddag",
+    "periodEvening": "Kväll",
+    "periodNight": "Natt",
+    "copyButton": "Kopiera alla",
+    "copySingle": "Kopiera",
+    "copied": "Kopierat!",
+    "clickToCopy": "Klicka på valfritt tidskort för att kopiera det enskilt",
+    "copyItemAria": "Kopiera {time}",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "csv24h": "24-timmars",
+    "csv12h": "12-timmars",
+    "csvPeriod": "Tid på dygnet",
+    "summary": "Tider: {count} · Intervall: {range} · Steg: {step}",
+    "errorInvalidTime": "Ange en giltig start- och sluttid.",
+    "errorInvalidCount": "Ange ett antal mellan 1 och {max}.",
+    "errorNoMatch": "Inget tidssteg med den här steglängden faller inom intervallet. Prova ett mindre steg eller bredare intervall.",
+    "errorNotEnough": "Det finns bara {available} unika tidssteg i detta intervall, men du begärde {count}. Minska antalet, välj ett mindre steg eller stäng av ”Inga upprepade tider”."
+  }
+}

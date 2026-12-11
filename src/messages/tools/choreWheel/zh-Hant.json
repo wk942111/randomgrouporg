@@ -1,0 +1,250 @@
+{
+  "name": "家事分工轉盤",
+  "summary": "免費線上家事與值日分工轉盤及公平排班工具，支援轉盤抽籤、避開重複輪換、4 套情境預設與 TXT/CSV 匯出。",
+  "meta": {
+    "title": "家事分工轉盤 – 免費線上隨機值日排班與家事分配器",
+    "description": "轉動彩色家事轉盤逐人抽籤，或一鍵公平分配家庭、室友、班級與辦公室值日任務，支援避開上一輪重複並匯出 TXT/CSV。"
+  },
+  "title": "家事與值日分工轉盤",
+  "subtitle": "可轉動彩色轉盤為每位成員逐一隨機抽取家事，或一鍵把整份清單公平分配給所有人，並自動避開上一輪重複任務。",
+  "directAnswer": "家事分工轉盤是一款免費瀏覽器本機隨機分工工具，提供「轉盤抽取」與「一鍵公平排班」雙模式，適合家庭家事、合租室友、班級值日與團隊輪班。工具採用 Web Crypto API 確保無偏差隨機，每人任務數最多相差 1 項，支援避開上一輪重複項目，所有名單皆僅存於本機。",
+  "features": [
+    "雙模式切換：視覺化 SVG 彩色轉盤逐人抽籤，以及一鍵公平排班全量分配",
+    "智慧防重複輪換：運用二分圖最大匹配演算法，有解時保證無人連續兩輪抽中相同任務",
+    "內建家庭日常、合租室友、班級值日、辦公室團隊 4 套在地化生活預設清單",
+    "可選擇僅在本機儲存名單與上次排班紀錄，不上傳伺服器、不產生含隱私分享網址",
+    "支援一鍵複製排班表，並匯出含成員、任務、頻率與輪次的 TXT 及 UTF-8 CSV 檔案"
+  ],
+  "quickFacts": [
+    {
+      "label": "分工模式",
+      "value": "轉盤抽取 / 一鍵公平排班"
+    },
+    {
+      "label": "任務均衡度",
+      "value": "每人任務數相差 ≤ 1 項"
+    },
+    {
+      "label": "內建情境預設",
+      "value": "4 套清單（最多 60 項）"
+    },
+    {
+      "label": "隱私與隨機源",
+      "value": "純本機運算 · Web Crypto API"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇預設或輸入成員與任務",
+      "description": "點擊「家庭日常」「合租室友」「班級值日」或「辦公室團隊」快速載入範本，或依每行一項自由編輯成員名單與家事清單。"
+    },
+    {
+      "title": "選擇轉盤抽取或一鍵公平排班",
+      "description": "在「轉盤抽取」模式中點選成員並按下「轉動轉盤」逐一抽籤；在「一鍵公平排班」模式中點擊「一鍵分配全部任務」一次產出完整分工表。"
+    },
+    {
+      "title": "乾淨輪換並匯出公告",
+      "description": "保持勾選「避開上一輪同任務」，下週期點擊「產生下一輪排班」就能讓大家換新工作，再按「複製」「匯出 TXT」或「匯出 CSV」保存分享。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "家庭週末大掃除與親子家事表",
+      "description": "把洗碗、吸塵、倒垃圾與澆花放進彩色轉盤，讓孩子開心參與抽籤，或每週日一鍵產出公平清單，不再為了誰做得比較多爭執。"
+    },
+    {
+      "title": "合租室友公共區域打掃輪值",
+      "description": "透明隨機分配浴室刷洗、廚房清潔、倒垃圾與日用品採買，每一輪都有紀錄可查，維持合租和諧與居住品質。"
+    },
+    {
+      "title": "班級值日生與小幫手輪流表",
+      "description": "公平輪替擦黑板、掃地、收發作業、整理圖書角與檢查關燈等工作，還能直接匯出 CSV 列印張貼在教室布告欄。"
+    },
+    {
+      "title": "辦公室茶水間與團隊輪值排班",
+      "description": "快速安排站立會議主持、會議紀錄、整理咖啡機、週五清理公用冰箱與版本說明彙整，輪班透明不遺漏。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "家事分工轉盤如何確保每次分配都公平？",
+      "answer": "所有抽籤與洗牌皆使用瀏覽器加密等級的 Web Crypto API，搭配拒絕採樣消除取模偏差。在「一鍵公平排班」模式下，每人分得的任務數為 ⌊任務數 ÷ 人數⌋ 或 ⌈任務數 ÷ 人數⌉，任意兩人差距不超過 1 項。"
+    },
+    {
+      "question": "「避開上一輪同任務」是如何運作的？",
+      "answer": "啟用後，工具會比對上一輪的成員與任務配對，並執行隨機化二分圖最大匹配演算法。只要數學上存在零重複解（例如 2 人以上分擔不同任務），就保證沒人會連續兩輪做到同一件家事。"
+    },
+    {
+      "question": "任務比人多，或人比任務多時會怎麼分配？",
+      "answer": "當任務多於人數時，每人先平均分攤，多出來的名額會優先隨機分給上一輪任務較少的成員；當人數多於任務時，每項任務分給不同人，其餘成員標示為「本輪輪空」，並在下一輪優先派工。"
+    },
+    {
+      "question": "轉盤模式下可以避免同一項家事被重複抽到嗎？",
+      "answer": "可以。保持勾選「抽中後從轉盤移出本輪任務」，每次抽中的項目會先反灰顯示並在下次轉動時移出轉盤；全部抽完後，點擊「恢復全部任務」即可重啟新一輪。"
+    },
+    {
+      "question": "我輸入的家人或學生姓名會被上傳嗎？",
+      "answer": "不會。所有抽籤、排班與匯出都在瀏覽器本機完成，不發出網路請求，也不會產生內含名單的分享連結。開啟本機儲存時僅寫入目前裝置的 localStorage，取消勾選即刻刪除紀錄。"
+    },
+    {
+      "question": "排班表支援哪些匯出格式？",
+      "answer": "「轉盤抽取」與「一鍵公平排班」模式皆支援複製純文字、下載 TXT 檔（方便貼進 LINE 群組）以及下載含 UTF-8 BOM 的 CSV 試算表，內含成員、任務、頻率與輪次欄位。"
+    }
+  ],
+  "guide": {
+    "title": "公平家事與值日輪班實用指南",
+    "intro": "隨機轉盤搭配清楚的工作拆分與固定輪替節奏，才能讓家事表真正執行下去。參考以下 4 項原則與週期對照表，輕鬆建立長久制度。",
+    "principlesTitle": "公平輪值 4 項原則",
+    "principles": [
+      {
+        "title": "拆分對等的工作顆粒度",
+        "description": "將零碎小事合併或把耗時大掃除拆分為每項約 15–30 分鐘的單位，避免把「順手倒垃圾」與「深層刷洗浴室」放在同一格，才能讓大家心服口服。"
+      },
+      {
+        "title": "固定週期準時輪替",
+        "description": "設定明確的重置節點，例如每週日晚上更新家庭家事表、每週一早上切換班級值日生，讓每位成員都清楚交接時間。"
+      },
+      {
+        "title": "避免連續指派吃重工作",
+        "description": "刷浴室、拖全室或清理廚餘等費力家務若連兩輪落到同一人，最容易引發倦怠。啟用「避開上一輪同任務」就能讓重活平順輪流。"
+      },
+      {
+        "title": "公開張貼排班表",
+        "description": "將每輪結果匯出 TXT 貼群組或列印貼在冰箱門、教室牆面。由公開排班表而非個人口頭提醒來分工，能大幅降低溝通壓力。"
+      }
+    ],
+    "cadenceTable": {
+      "title": "家庭 / 室友 / 班級值日週期建議對照表",
+      "subtitle": "依每日、每週、每月彙整常見任務範例與建議輪換頻率。",
+      "colCadence": "執行週期",
+      "colFamily": "家庭日常",
+      "colRoommates": "合租室友",
+      "colClassroom": "班級值日",
+      "colRotation": "建議輪換頻率",
+      "rows": [
+        {
+          "cadence": "每日",
+          "family": "洗碗整理流理台、倒廚餘垃圾、餵寵物、睡前收拾客廳",
+          "roommates": "清洗水槽碗盤、擦拭瓦斯爐、倒滿袋垃圾、清掃廚房地面",
+          "classroom": "擦黑板與講桌、掃地倒垃圾、收發作業考卷、檢查關燈與投影機",
+          "rotation": "每日輪換或每週一統一更換"
+        },
+        {
+          "cadence": "每週",
+          "family": "全室吸塵拖地、刷洗浴室廁所、曬摺共用衣物、資源回收分類",
+          "roommates": "刷洗共用浴室、客廳吸塵拖地、清潔微波爐、採買共用日用品",
+          "classroom": "照顧教室盆栽、整理班級圖書角、消毒共用平板、整理失物招領",
+          "rotation": "每週日晚上或週一早上輪換"
+        },
+        {
+          "cadence": "每月",
+          "family": "清潔冰箱層架、擦洗窗戶紗窗、清理電扇冷氣濾網、整理儲藏櫃",
+          "roommates": "深層清潔冰箱與抽油煙機、清洗浴室踏墊、擦踢腳板、核對水電帳單",
+          "classroom": "更新教室布告欄、整理美術與器材櫃、清點收納箱、檢查課桌椅",
+          "rotation": "每月 1 號輪換一次"
+        }
+      ]
+    },
+    "relatedPrefix": "需要通用自訂轉盤或多人公平分隊？試試"
+  },
+  "ui": {
+    "modeLabel": "分工模式",
+    "modeSpin": "轉盤抽取",
+    "modeAssign": "一鍵公平排班",
+    "presetsLabel": "快速情境預設",
+    "presets": {
+      "family": {
+        "label": "家庭日常",
+        "people": "爸爸\n媽媽\n宇軒\n語彤",
+        "chores": "洗碗整理流理台\n客廳吸塵掃地\n倒垃圾與資源回收\n刷洗浴室廁所\n曬衣與摺衣服\n擦拭餐桌瓦斯爐\n全室拖地\n陽台盆栽澆水"
+      },
+      "roommates": {
+        "label": "合租室友",
+        "people": "柏翰\n品妍\n冠宇\n怡君",
+        "chores": "刷洗共用浴室\n清潔廚房與抽油煙機\n倒垃圾與回收分類\n客廳吸塵拖地\n整理玄關與擦餐桌\n採買共用日用品"
+      },
+      "classroom": {
+        "label": "班級值日",
+        "people": "宥廷\n品妤\n承翰\n詠晴\n宇恩\n思穎",
+        "chores": "擦黑板與講桌\n掃地倒垃圾\n收發作業與考卷\n整理班級圖書角\n照顧教室盆栽\n檢查關燈與投影機"
+      },
+      "office": {
+        "label": "辦公室團隊",
+        "people": "志豪\n雅婷\n家豪\n佳穎\n宗翰",
+        "chores": "站立會議主持\n整理茶水間與咖啡機\n會議紀錄整理\n週五清理公用冰箱\n版本更新說明彙整"
+      }
+    },
+    "listReplacedNotice": "已載入所選預設清單，要還原原本的名單嗎？",
+    "undoButton": "復原",
+    "wheelHeading": "家事分工轉盤",
+    "remainingChoresBadge": "剩餘 {remaining} / {total} 項",
+    "restoreChoresButton": "恢復全部任務",
+    "spinningForLabel": "目前為誰抽取",
+    "anyoneOption": "不指定成員",
+    "wheelAriaLabel": "點擊轉動家事分工轉盤",
+    "spinningButton": "轉動中…",
+    "spinForPersonButton": "為 {person} 轉動轉盤",
+    "spinButton": "轉動轉盤",
+    "spinResultForPerson": "{person} 抽中的任務",
+    "spinResultLabel": "本輪抽中任務",
+    "allDrawnMessage": "轉盤上的全部任務都已分配完成！點擊「恢復全部任務」即可開始新一輪。",
+    "spinningHint": "正在公平隨機轉動轉盤…",
+    "readyToSpinHint": "點擊轉盤或按下「轉動轉盤」抽取一項任務。",
+    "spinLogHeading": "本輪抽籤紀錄（{count} 筆）",
+    "clearLogButton": "清除紀錄",
+    "unassignedPerson": "未指定成員",
+    "peopleInputLabel": "成員名單（每行一人）",
+    "peoplePlaceholder": "爸爸\n媽媽\n宇軒\n語彤",
+    "peopleCount": "{count} 位成員",
+    "choresInputLabel": "家事 / 值日清單（每行一項）",
+    "choresPlaceholder": "洗碗整理流理台\n客廳吸塵掃地\n倒垃圾與資源回收",
+    "choresCount": "{count} 項任務",
+    "onePerLineHint": "重複行會自動去重合併。",
+    "clearListsButton": "清空名單",
+    "frequencyLabel": "排班週期標籤",
+    "frequencies": {
+      "daily": "每日",
+      "weekly": "每週",
+      "biweekly": "每兩週",
+      "monthly": "每月"
+    },
+    "removeDrawnLabel": "抽中後從轉盤移出本輪任務（防重複）",
+    "autoAdvanceLabel": "每次抽完自動切換到下一位成員",
+    "avoidRepeatLabel": "避開上一輪同任務",
+    "avoidRepeatHint": "啟用防連續重複輪換，下一輪盡量讓每人換新任務。",
+    "saveLocallyLabel": "僅在此裝置本機儲存清單與上次排班紀錄",
+    "clearSavedButton": "清除本機紀錄",
+    "assignAllButton": "一鍵分配全部任務",
+    "nextRoundButton": "產生下一輪排班",
+    "resetRotationButton": "重設輪次",
+    "scheduleHeading": "公平排班結果",
+    "roundBadge": "第 {round} 輪",
+    "balanceSummaryExact": "共 {chores} 項任務平均分配給 {people} 位成員（每人 {each} 項）。",
+    "balanceSummaryRange": "共 {chores} 項任務均衡分配給 {people} 位成員（每人 {min}–{max} 項）。",
+    "noRepeatsStatus": "與第 {previousRound} 輪相比，0 項任務重複。",
+    "someRepeatsStatus": "受限於目前人數與任務數，有 {count} 項任務無法避免重複。",
+    "assignedCountBadge": "{count} 項",
+    "offDutyLabel": "本輪輪空",
+    "repeatedTag": "沿用上輪",
+    "previousRoundSummary": "展開比對上一輪排班（第 {round} 輪）",
+    "emptyScheduleTitle": "準備好產生公平排班表了嗎",
+    "emptyScheduleDescription": "確認左側成員與任務清單後，點擊「一鍵分配全部任務」即可平均分攤所有工作。",
+    "savedHistoryReadyNotice": "已載入本機儲存的第 {round} 輪紀錄，下一輪排班將自動避開重複任務。",
+    "exportScheduleHeader": "家事與值日排班表 — 第 {round} 輪（{frequency}）",
+    "exportSpinHeader": "家事分工轉盤紀錄（{frequency}）",
+    "spinNumberLabel": "第 {number} 抽",
+    "csvPersonHeader": "成員",
+    "csvChoreHeader": "任務",
+    "csvFrequencyHeader": "頻率",
+    "csvRoundHeader": "輪次",
+    "copyButton": "複製",
+    "copiedButton": "已複製！",
+    "exportTxtButton": "匯出 TXT",
+    "exportCsvButton": "匯出 CSV",
+    "errorMaxPeople": "成員名單最多支援 {max} 個不重複名字。",
+    "errorMinPeople": "請至少輸入 1 位成員再進行排班。",
+    "errorMaxChores": "任務清單最多支援 {max} 項不重複任務。",
+    "errorMinWheelChores": "轉盤模式至少需要 {min} 項不同任務。",
+    "errorMinAssignChores": "請至少輸入 1 項家事或值日任務。"
+  }
+}

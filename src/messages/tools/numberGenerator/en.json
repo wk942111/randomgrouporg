@@ -158,6 +158,124 @@
       "resultSummary": "Count: {count} · Possible numbers: {size}",
       "errorNotEnough": "Only {size} different numbers match these settings. Lower the quantity or tick “{option}”.",
       "pinNote": "Handy for raffle numbers, room codes, games and practice. If you use one as a PIN, tick “Skip easy-to-guess numbers”, keep it to yourself and do not reuse it elsewhere."
+    },
+    "sixDigitNavLink": "6-digit"
+  },
+  "sixDigit": {
+    "name": "Random 6-Digit Number Generator",
+    "title": "Random 6-Digit Number Generator",
+    "subtitle": "Generate 1 to 50 random 6-digit numbers from 000000 to 999999 or strict 6-digit integers from 100000 to 999999. Toggle no duplicates, readable 3+3 spacing, one-click copy, and TXT/CSV export.",
+    "metaTitle": "Random 6-Digit Number Generator | 000000–999999 Codes",
+    "metaDescription": "Free random 6-digit number generator using Web Crypto. Generate 1–50 codes (000000–999999 or 100000–999999) without duplicates, with 3+3 readability and collision math.",
+    "directAnswer": "A random 6-digit number generator creates unbiased 6-digit codes from 000000 to 999999 (1,000,000 combinations, ~19.93 bits of entropy) or strict integers from 100000 to 999999 (900,000 combinations, ~19.78 bits) locally via Web Crypto. Use 6-digit codes for short-lived OTPs, raffle numbers, and QA data—not static passwords.",
+    "features": [
+      "Generate 1 to 50 unbiased 6-digit numbers at once using Web Crypto",
+      "Switch between leading zeros (000000–999999, 1,000,000 codes) and strict integers (100000–999999, 900,000 codes)",
+      "Optional duplicate-free batch generation and readable 3+3 space-grouped display",
+      "One-click single-code copy (always plain 6 digits) plus batch TXT and CSV export",
+      "100% browser-local execution with exact combination and birthday collision reference tables"
+    ],
+    "quickFacts": [
+      {
+        "label": "000000–999999 space",
+        "value": "1,000,000 (~19.93 bits)"
+      },
+      {
+        "label": "100000–999999 space",
+        "value": "900,000 (~19.78 bits)"
+      },
+      {
+        "label": "50% collision point",
+        "value": "N = 1,178 (50.02%)"
+      },
+      {
+        "label": "Batch size & RNG",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Set quantity and 6-digit rules",
+        "description": "Choose how many 6-digit numbers to draw (1 to 50). Keep “Allow leading zeros (000000–999999)” on for padded codes, or untick it for strict integers from 100000 to 999999."
+      },
+      {
+        "title": "Choose uniqueness and display format",
+        "description": "Keep “No duplicate numbers” ticked for unique batches. Optionally turn on “Space-grouped display (482 910)” to read codes easily on screen without changing the plain 6-digit clipboard output."
+      },
+      {
+        "title": "Generate, copy, or export",
+        "description": "Click “Generate 6-Digit Number” (or “Generate Again”). Click any code to copy its plain 6 digits immediately, or use “Copy All”, “Export TXT”, and “Export CSV” for batch workflows."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many 6-digit numbers exist?",
+        "answer": "There are exactly 1,000,000 six-digit codes from 000000 to 999999 when leading zeros are allowed (about 19.93 bits of entropy). If leading zeros are excluded, strict 6-digit integers from 100000 to 999999 give exactly 900,000 possibilities (about 19.78 bits)—100 times larger than 4-digit codes."
+      },
+      {
+        "question": "When do random 6-digit numbers start colliding?",
+        "answer": "By the birthday paradox, when drawing independently with replacement from 000000–999999 (1,000,000 codes), the chance of at least one duplicate is 0.49% at 100 draws, 11.73% at 500 draws, 39.33% at 1,000 draws, and crosses 50% at N = 1,178 (50.02%). In the 900,000 space, 50% is reached at N = 1,118 (50.05%)."
+      },
+      {
+        "question": "Is a 6-digit number safe as a password?",
+        "answer": "No. A 6-digit code carries at most 19.93 bits of entropy (1,000,000 combinations), which offline hardware can brute-force in milliseconds. It is suitable only for time-limited one-time passcodes (OTP) behind rate limits, raffle tickets, queue codes, or test fixtures—use a long random password for static accounts."
+      },
+      {
+        "question": "What does space-grouped display (482 910) copy to my clipboard?",
+        "answer": "It always copies the plain 6-digit number (482910) with no space. Space grouping is strictly a visual aid so you can read or dictate 6-digit codes without mixing up digits."
+      },
+      {
+        "question": "How do I prevent spreadsheets from dropping leading zeros in CSV?",
+        "answer": "Codes such as 004819 are exported verbatim in the CSV file, but Excel or Google Sheets may auto-format them as plain numbers and strip leading zeros. Import the CSV using the Data Import wizard and set the column type to Text."
+      },
+      {
+        "question": "Are the generated 6-digit numbers truly random and private?",
+        "answer": "Yes. Every draw uses your browser’s cryptographically secure Web Crypto API with rejection sampling to eliminate modulo bias, so all 1,000,000 (or 900,000) values have identical probability. Nothing is sent to or stored on a server."
+      }
+    ],
+    "ui": {
+      "countLabel": "How many 6-digit numbers",
+      "countHint": "From 1 to {max} at once",
+      "leadingZeroLabel": "Allow leading zeros (000000–999999)",
+      "leadingZeroHint": "On: 1,000,000 codes ({on}). Off: 900,000 strict integers ({off}).",
+      "uniqueLabel": "No duplicate numbers",
+      "uniqueHint": "Every 6-digit code in the same batch is guaranteed unique",
+      "groupedLabel": "Space-grouped display (482 910)",
+      "groupedHint": "Display only; copying always copies plain 6 digits",
+      "generateButton": "Generate 6-Digit Number",
+      "regenerateButton": "Generate Again",
+      "resultsTitle": "Generated 6-Digit Numbers",
+      "empty": "Click “Generate 6-Digit Number” to create a code.",
+      "resultSummary": "Count: {count} · Space: {size} ({range})",
+      "clickToCopy": "Click any code to copy plain 6 digits",
+      "copySingle": "Copy {code}",
+      "copyButton": "Copy All",
+      "copied": "Copied!",
+      "exportTxt": "Export TXT",
+      "exportCsv": "Export CSV",
+      "csvIndex": "#",
+      "csvNumber": "6-Digit Number",
+      "historyTitle": "Recent draws",
+      "clearHistory": "Clear history",
+      "securityTip": "Ideal for short-lived OTPs, raffle tickets, queue codes, and test data—not static long-term passwords."
+    },
+    "guide": {
+      "title": "6-Digit Number Combinations & Collision Math",
+      "intro": "With unbiased Web Crypto sampling, every 6-digit outcome has an equal chance. Use the exact keyspace sizes and birthday collision probabilities below when planning verification codes, ticket IDs, or test datasets.",
+      "spaceLeadingTitle": "With Leading Zeros (000000–999999)",
+      "spaceLeadingDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "spaceStrictTitle": "Strict 6-Digit Integers (100000–999999)",
+      "spaceStrictDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "tableTitle": "Birthday Collision Probability (With Replacement)",
+      "tableCaption": "Exact probability of at least one duplicate when drawing N independent 6-digit numbers with replacement.",
+      "colDraws": "Draws (N)",
+      "colWithLeading": "000000–999999 (1,000,000)",
+      "colStrict": "100000–999999 (900,000)",
+      "thresholdBadge": "≥50%",
+      "safetyTitle": "Use 6-Digit Codes for Short-Lived Flows, Not Static Passwords",
+      "safetyBody": "At ~19.93 bits of entropy (1,000,000 possibilities), 6-digit numbers are well suited for expiring one-time passcodes (OTP) paired with attempt limits, raffle numbers, pickup codes, and software QA. Never rely on a 6-digit number as a static long-term password or offline encryption key.",
+      "linkPassword": "Need a strong static password? Open Random Password Generator",
+      "linkFourDigit": "Need 4-digit PINs or codes? Open Random 4-Digit Number Generator"
     }
   }
 }

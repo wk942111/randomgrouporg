@@ -1,0 +1,250 @@
+{
+  "name": "家务分工转盘",
+  "summary": "免费在线家务与值日分工转盘及公平排班器，支持转盘抽取、防连续重复轮换、4 套生活预设与 TXT/CSV 导出。",
+  "meta": {
+    "title": "家务分工转盘 – 免费在线随机值日排班与家务分配器",
+    "description": "使用彩色家务转盘逐人抽签，或一键将家庭、室友、班级与办公室值日任务公平分配给每个人，支持避开上一轮同任务并导出 TXT/CSV。"
+  },
+  "title": "家务与值日分工转盘",
+  "subtitle": "既可以转动彩色转盘为每位成员随机抽取一项任务，也可以一键把整份家务或值日清单公平分配给所有人，并自动避开上一轮重复任务。",
+  "directAnswer": "家务分工转盘是一款免费浏览器本地随机分工工具，提供「转盘抽取」与「一键公平排班」双模式，适用于家庭家务、合租室友、班级值日和团队轮值。工具基于 Web Crypto API 实现无偏随机，确保每人任务数最多相差 1 项，支持避开上一轮重复任务，且全部数据仅保留在本地设备中。",
+  "features": [
+    "双模式切换：可视化 SVG 彩色转盘逐人抽取，以及一键公平排班全量分配",
+    "智能防重复轮换：基于二分图最大匹配，数学上有解时保证无人连续两轮抽中同一任务",
+    "内置家庭日常、合租室友、班级值日、办公室团队 4 套中文生活预设清单",
+    "可选仅在当前设备本地保存清单与上次排班记录，不上传服务器、不生成含隐私分享链接",
+    "支持一键复制排班表，并导出含成员、任务、频率与轮次的 TXT 及 UTF-8 CSV 文件"
+  ],
+  "quickFacts": [
+    {
+      "label": "分工模式",
+      "value": "转盘抽取 / 一键公平排班"
+    },
+    {
+      "label": "任务均衡度",
+      "value": "每人任务数相差 ≤ 1 项"
+    },
+    {
+      "label": "内置场景预设",
+      "value": "4 套清单（最多 60 项）"
+    },
+    {
+      "label": "隐私与随机源",
+      "value": "纯本地计算 · Web Crypto API"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择预设或输入成员与任务",
+      "description": "点击「家庭日常」「合租室友」「班级值日」或「办公室团队」一键载入示例，或按每行一项自由编辑成员名单与家务值日清单。"
+    },
+    {
+      "title": "选择转盘抽取或一键公平排班",
+      "description": "在「转盘抽取」模式下选中成员并点击「转动转盘」逐一抽签；在「一键公平排班」模式下点击「一键分配全部任务」一次生成完整分工表。"
+    },
+    {
+      "title": "轮换新周期并导出公示",
+      "description": "保持勾选「避开上一轮同任务」，下个周期点击「生成下一轮排班」即可让所有人换新任务，随后点击「复制」「导出 TXT」或「导出 CSV」保存发群。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "家庭周末大扫除与亲子家务表",
+      "description": "把洗碗、吸尘、倒垃圾、浇花放进彩色转盘，让孩子主动参与抽签，或每周日一键生成均衡分工表，告别“谁干得多”的争执。"
+    },
+    {
+      "title": "合租室友公共区域清洁排班",
+      "description": "把卫生间刷洗、厨房灶台、倒垃圾与采购日用品透明随机分配，轮换记录一目了然，减少合租摩擦、保持公共空间整洁。"
+    },
+    {
+      "title": "中小学班级值日表与小助手轮换",
+      "description": "公平轮换擦黑板、扫地、收发作业、整理图书角与关灯检查等岗位，支持一键导出 CSV 打印贴在教室公告栏。"
+    },
+    {
+      "title": "办公室茶水间与团队值班安排",
+      "description": "快速安排每日站会主持、会议纪要、整理咖啡区、周五清理公用冰箱及发版说明等团队杂务，周期轮值清晰可查。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "家务分工转盘如何保证分配结果绝对公平？",
+      "answer": "每次抽签与洗牌均调用浏览器加密级 Web Crypto API 并配合拒绝采样消除取模偏差。在「一键公平排班」模式下，每人分到的任务数严格为 ⌊任务数 ÷ 人数⌋ 或 ⌈任务数 ÷ 人数⌉，任意两人之间的任务数最多相差 1 项。"
+    },
+    {
+      "question": "「避开上一轮同任务」功能是如何实现的？",
+      "answer": "开启后，系统会读取上一轮的成员与任务对应关系，并使用随机化二分图最大匹配算法进行新一轮排班。只要在数学上存在零重复方案（例如 2 人及以上分摊不同任务），就能确保没有人连续两轮重复做同一项家务。"
+    },
+    {
+      "question": "任务数比人数多，或者人数比任务数多时怎么办？",
+      "answer": "当任务多于人数时，工具会先均分基础数量，再把余出的任务随机分给上一轮任务更少的成员；当人数多于任务时，每项任务各分给一位不同成员，其余成员标为「本轮轮空」，并在下一轮优先获得分配。"
+    },
+    {
+      "question": "转盘模式下如何防止同一项家务被重复抽中？",
+      "answer": "保持勾选「抽中后从转盘移出本轮任务」即可。每次停下后，刚抽中的扇区会置灰提示并在下一次转动时移出转盘；全部任务抽完后，点击「恢复全部任务」即可开启新一轮。"
+    },
+    {
+      "question": "输入的家人或学生姓名会上传到服务器吗？",
+      "answer": "不会。所有随机抽签、排班计算与文件导出全部在浏览器本地运行，不发送任何网络请求，也不会生成携带名单的分享链接。勾选本地保存时仅存于当前浏览器的 localStorage，取消勾选会立即清除已保存数据。"
+    },
+    {
+      "question": "排班结果可以导出哪些格式方便发群或打印？",
+      "answer": "「转盘抽取」与「一键公平排班」两种模式均支持一键复制纯文本、下载 TXT 文件（适合发微信/钉钉群）以及下载带 BOM 的 UTF-8 CSV 表格（包含成员、任务、频率与轮次四列，Excel 打开无乱码）。"
+    }
+  ],
+  "guide": {
+    "title": "公平家务与值日排班实用指南",
+    "intro": "好的随机分工不仅靠公平算法，还需要清晰的颗粒度拆分与固定的轮换节奏。结合下面 4 项原则与周期对照表，可以让家庭、合租屋或班级值日表长期坚持下去。",
+    "principlesTitle": "公平轮值 4 项原则",
+    "principles": [
+      {
+        "title": "任务颗粒度拆分对等",
+        "description": "把耗时相近的轻活合并，或把重活拆成 15–30 分钟一段的独立条目。不要把「顺手倒垃圾」与「彻底刷洗卫生间」放在同一权重里，否则即便随机抽签也会让人觉得不公平。"
+      },
+      {
+        "title": "固定周期准时轮换",
+        "description": "约定统一的交接时间点——例如每周日晚重置家庭家务表、每周一早自习前刷新班级值日表——让每个人清楚自己的起止边界，避免拖延和互相推诿。"
+      },
+      {
+        "title": "避免连续重复高强度重活",
+        "description": "刷卫生间、擦油烟机、拖全屋地等费力任务如果连续两轮落到同一人头上，最容易打击积极性。开启「避开上一轮同任务」即可确保重活稳定轮流分担。"
+      },
+      {
+        "title": "排班结果公开透明公示",
+        "description": "每次排班后导出 TXT 发群或打印贴在冰箱门、教室墙上。把分工标准交给公开排班表而不是个人反复催促，能显著减少沟通摩擦。"
+      }
+    ],
+    "cadenceTable": {
+      "title": "家庭 / 室友 / 班级值日周期建议对照表",
+      "subtitle": "按每日、每周、每月整理常见高频家务与值日事项及推荐轮换频率。",
+      "colCadence": "执行周期",
+      "colFamily": "家庭日常",
+      "colRoommates": "合租室友",
+      "colClassroom": "班级值日",
+      "colRotation": "推荐轮换频率",
+      "rows": [
+        {
+          "cadence": "每日",
+          "family": "洗碗整理台面、倒厨余垃圾、喂宠物、睡前收拾客厅杂物",
+          "roommates": "洗净水槽碗筷、擦灶台、及时倒满袋垃圾、清扫厨房地面",
+          "classroom": "擦黑板与讲台、扫地倒纸篓、收发作业、检查关灯与多媒体",
+          "rotation": "每天轮换或每周一统一切换"
+        },
+        {
+          "cadence": "每周",
+          "family": "全屋吸尘拖地、刷洗卫生间、晾叠公用衣物、整理可回收物",
+          "roommates": "刷洗公用浴室、客厅吸尘拖地、清洁微波炉、采购共用日用品",
+          "classroom": "给班级绿植浇水、整理图书角、消毒公用教具、清理失物角",
+          "rotation": "每周日晚上或周一早晨轮换"
+        },
+        {
+          "cadence": "每月",
+          "family": "清理冰箱隔板、擦洗窗户纱窗、清灰风扇空调滤网、整理储物柜",
+          "roommates": "深度清洁冰箱与油烟机、清洗地垫、擦踢脚线、核对水电网账单",
+          "classroom": "更新班级板报、整理美术与器材柜、清洗收纳箱、检查桌椅安全",
+          "rotation": "每月 1 日轮换一次"
+        }
+      ]
+    },
+    "relatedPrefix": "还需要通用自定义抽签转盘或多人公平分组？可以试试"
+  },
+  "ui": {
+    "modeLabel": "分工模式",
+    "modeSpin": "转盘抽取",
+    "modeAssign": "一键公平排班",
+    "presetsLabel": "快捷场景预设",
+    "presets": {
+      "family": {
+        "label": "家庭日常",
+        "people": "爸爸\n妈妈\n小宇\n朵朵",
+        "chores": "洗碗收拾厨房\n客厅吸尘扫地\n倒垃圾与分类\n打扫卫生间\n晾衣与叠衣服\n擦拭餐桌灶台\n全屋拖地\n给阳台绿植浇水"
+      },
+      "roommates": {
+        "label": "合租室友",
+        "people": "阿杰\n小林\n嘉豪\n思思",
+        "chores": "刷洗公用卫生间\n清理厨房与灶台\n倒垃圾与回收分类\n客厅扫地拖地\n擦餐桌与整理玄关\n采购公用日用品"
+      },
+      "classroom": {
+        "label": "班级值日",
+        "people": "陈浩\n林雨晴\n周子轩\n王思涵\n张明远\n李欣怡",
+        "chores": "擦黑板与讲台\n扫地清倒纸篓\n收发作业本\n整理班级图书角\n给教室绿植浇水\n检查关灯与多媒体"
+      },
+      "office": {
+        "label": "办公室团队",
+        "people": "王磊\n李敏\n张强\n赵婷\n孙博",
+        "chores": "每日站会主持\n整理茶水间与咖啡机\n会议纪要记录\n周五清理公用冰箱\n版本发布说明汇总"
+      }
+    },
+    "listReplacedNotice": "已载入所选预设清单，需要恢复之前的自定义名单吗？",
+    "undoButton": "撤销",
+    "wheelHeading": "家务分工转盘",
+    "remainingChoresBadge": "剩余 {remaining} / {total} 项",
+    "restoreChoresButton": "恢复全部任务",
+    "spinningForLabel": "当前为谁抽取",
+    "anyoneOption": "不指定成员",
+    "wheelAriaLabel": "点击转动家务分工转盘",
+    "spinningButton": "正在转动…",
+    "spinForPersonButton": "为 {person} 转动转盘",
+    "spinButton": "转动转盘",
+    "spinResultForPerson": "{person} 抽中的任务",
+    "spinResultLabel": "本轮抽中任务",
+    "allDrawnMessage": "本轮转盘上的全部任务都已分配完毕！点击「恢复全部任务」开始新一轮。",
+    "spinningHint": "正在公平随机转动转盘…",
+    "readyToSpinHint": "点击转盘盘面或「转动转盘」按钮即可抽取一项任务。",
+    "spinLogHeading": "本轮抽签记录（{count} 条）",
+    "clearLogButton": "清空记录",
+    "unassignedPerson": "未指定成员",
+    "peopleInputLabel": "成员名单（每行一人）",
+    "peoplePlaceholder": "爸爸\n妈妈\n小宇\n朵朵",
+    "peopleCount": "{count} 位成员",
+    "choresInputLabel": "家务 / 值日清单（每行一项）",
+    "choresPlaceholder": "洗碗收拾厨房\n客厅吸尘扫地\n倒垃圾与分类",
+    "choresCount": "{count} 项任务",
+    "onePerLineHint": "重复行会自动去重合并。",
+    "clearListsButton": "清空名单",
+    "frequencyLabel": "排班周期标签",
+    "frequencies": {
+      "daily": "每日",
+      "weekly": "每周",
+      "biweekly": "每两周",
+      "monthly": "每月"
+    },
+    "removeDrawnLabel": "抽中后从转盘移出本轮任务（防重复）",
+    "autoAdvanceLabel": "每次抽完自动切换到下一位成员",
+    "avoidRepeatLabel": "避开上一轮同任务",
+    "avoidRepeatHint": "启用防连续重复轮换，下一轮尽量给每人换新任务。",
+    "saveLocallyLabel": "仅在本设备本地保存清单与上次排班记录",
+    "clearSavedButton": "清除本地记录",
+    "assignAllButton": "一键分配全部任务",
+    "nextRoundButton": "生成下一轮排班",
+    "resetRotationButton": "重置轮次",
+    "scheduleHeading": "公平排班结果",
+    "roundBadge": "第 {round} 轮",
+    "balanceSummaryExact": "共 {chores} 项任务平均分配给 {people} 位成员（每人 {each} 项）。",
+    "balanceSummaryRange": "共 {chores} 项任务均衡分配给 {people} 位成员（每人 {min}–{max} 项）。",
+    "noRepeatsStatus": "与第 {previousRound} 轮相比，0 项任务重复。",
+    "someRepeatsStatus": "受当前人数与任务数限制，有 {count} 项任务无法避免重复。",
+    "assignedCountBadge": "{count} 项",
+    "offDutyLabel": "本轮轮空",
+    "repeatedTag": "沿用上轮",
+    "previousRoundSummary": "展开对比上一轮排班（第 {round} 轮）",
+    "emptyScheduleTitle": "准备好生成公平排班表了吗",
+    "emptyScheduleDescription": "确认左侧成员与任务清单后，点击「一键分配全部任务」即可自动均衡排班。",
+    "savedHistoryReadyNotice": "已读取本地保存的第 {round} 轮记录，下一轮排班将自动避开重复任务。",
+    "exportScheduleHeader": "家务与值日排班表 — 第 {round} 轮（{frequency}）",
+    "exportSpinHeader": "家务分工转盘记录（{frequency}）",
+    "spinNumberLabel": "第 {number} 抽",
+    "csvPersonHeader": "成员",
+    "csvChoreHeader": "任务",
+    "csvFrequencyHeader": "频率",
+    "csvRoundHeader": "轮次",
+    "copyButton": "复制",
+    "copiedButton": "已复制！",
+    "exportTxtButton": "导出 TXT",
+    "exportCsvButton": "导出 CSV",
+    "errorMaxPeople": "成员名单最多支持 {max} 个不重复名字。",
+    "errorMinPeople": "请至少输入 1 位成员后再进行排班。",
+    "errorMaxChores": "任务清单最多支持 {max} 项不重复任务。",
+    "errorMinWheelChores": "转盘模式至少需要 {min} 项不同任务。",
+    "errorMinAssignChores": "请至少输入 1 项家务或值日任务。"
+  }
+}

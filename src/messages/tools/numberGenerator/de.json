@@ -158,6 +158,124 @@
       "resultSummary": "Anzahl: {count} · Mögliche Zahlen: {size}",
       "errorNotEnough": "Zu diesen Einstellungen passen nur {size} verschiedene Zahlen. Verringere die Anzahl oder aktiviere „{option}“.",
       "pinNote": "Praktisch für Losnummern, Raumcodes, Spiele und Übungen. Wenn du eine Zahl als PIN nutzt, aktiviere „Leicht zu erratende Zahlen weglassen“, behalte sie für dich und verwende sie nirgends sonst."
+    },
+    "sixDigitNavLink": "6-stellig"
+  },
+  "sixDigit": {
+    "name": "6-stelliger Zufallszahlen-Generator",
+    "title": "6-stelliger Zufallszahlen-Generator",
+    "subtitle": "Erzeuge 1 bis 50 zufällige 6-stellige Zahlen von 000000 bis 999999 oder strikte Ganzzahlen von 100000 bis 999999. Mit Duplikat-Schutz, lesbarer 3+3-Gruppierung, Ein-Klick-Kopie und TXT/CSV-Export.",
+    "metaTitle": "6-stellige Zufallszahl generieren | 000000–999999 Codes",
+    "metaDescription": "Kostenloser 6-stelliger Zufallszahlen-Generator mit Web Crypto. 1–50 Codes (000000–999999 oder 100000–999999), ohne Duplikate, 3+3-Ansicht und exakte Kollisionstabelle.",
+    "directAnswer": "Ein 6-stelliger Zufallszahlen-Generator erzeugt lokal per Web Crypto unverzerrte 6-stellige Codes von 000000 bis 999999 (1.000.000 Kombinationen, ~19,93 Bit Entropie) oder strikte Ganzzahlen von 100000 bis 999999 (900.000 Kombinationen, ~19,78 Bit). Geeignet für kurzlebige OTPs, Losnummern und Testdaten—nicht als dauerhaftes Passwort.",
+    "features": [
+      "1 bis 50 unverzerrte 6-stellige Zahlen auf einmal per kryptografischer Web Crypto API",
+      "Umschaltbar zwischen führenden Nullen (000000–999999, 1.000.000) und strikten Ganzzahlen (100000–999999, 900.000)",
+      "Optionale duplikatfreie Stapelziehung und lesbare 3+3-Gruppierung (482 910)",
+      "Einzelklick kopiert stets reine 6 Ziffern; Sammelkopie sowie TXT- und CSV-Export inklusive",
+      "100 % lokale Ausführung im Browser mit exakter Kombinations- und Geburtstagskollisionstabelle"
+    ],
+    "quickFacts": [
+      {
+        "label": "Raum 000000–999999",
+        "value": "1.000.000 (~19,93 Bit)"
+      },
+      {
+        "label": "Raum 100000–999999",
+        "value": "900.000 (~19,78 Bit)"
+      },
+      {
+        "label": "50-%-Kollisionsgrenze",
+        "value": "N = 1.178 (50,02 %)"
+      },
+      {
+        "label": "Stapelgröße & RNG",
+        "value": "1–50 Codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Anzahl und führende Nullen festlegen",
+        "description": "Wähle 1 bis 50 gewünschte 6-stellige Zahlen. Mit „Führende Nullen erlauben (000000–999999)“ sind Codes ab 000000 möglich; ohne diese Option entstehen nur strikte Ganzzahlen von 100000 bis 999999."
+      },
+      {
+        "title": "Duplikate und Anzeigeformat wählen",
+        "description": "Lasse „Keine doppelten Zahlen“ aktiviert, damit jeder Code im Stapel eindeutig bleibt. „Gruppierte Anzeige (482 910)“ erleichtert das Ablesen, kopiert aber immer reine 6 Ziffern."
+      },
+      {
+        "title": "Generieren, kopieren oder exportieren",
+        "description": "Klicke auf „6-stellige Zahl generieren“ (oder „Erneut generieren“). Ein Klick auf einen Code kopiert sofort die 6 Ziffern; für Listen stehen „Alle kopieren“, „TXT exportieren“ und „CSV exportieren“ bereit."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Wie viele 6-stellige Zahlen gibt es insgesamt?",
+        "answer": "Mit führenden Nullen (000000–999999) gibt es exakt 1.000.000 Kombinationen (~19,93 Bit Entropie). Ohne führende Nullen (100000–999999) sind es exakt 900.000 strikte 6-stellige Ganzzahlen (~19,78 Bit)—hundertmal so viele wie bei 4-stelligen Codes."
+      },
+      {
+        "question": "Ab wie vielen Ziehungen treten bei 6-stelligen Zufallszahlen Kollisionen auf?",
+        "answer": "Nach dem Geburtstagsparadoxon liegt die exakte Wahrscheinlichkeit für mindestens ein Duplikat beim Ziehen mit Zurücklegen aus 1.000.000 Codes bei 0,49 % für N = 100, 11,73 % für N = 500, 39,33 % für N = 1.000 und überschreitet 50 % bei N = 1.178 (50,02 %). Bei 900.000 Codes wird 50 % bei N = 1.118 (50,05 %) überschritten."
+      },
+      {
+        "question": "Ist eine 6-stellige Zahl als dauerhaftes Passwort sicher?",
+        "answer": "Nein. Maximal 19,93 Bit Entropie (1 Million Möglichkeiten) lassen sich offline in Millisekunden durchprobieren. Verwende 6-stellige Codes nur für zeitlich begrenzte Einmalcodes (OTP) mit Fehlversuchslimit, Losnummern oder Testdaten—für Konten nutze ein langes Zufallspasswort."
+      },
+      {
+        "question": "Kopiert die gruppierte Anzeige (482 910) ein Leerzeichen mit?",
+        "answer": "Nein. Die 3+3-Gruppierung dient ausschließlich der besseren Lesbarkeit auf dem Bildschirm. Beim Einzelklick, bei „Alle kopieren“ sowie beim TXT- und CSV-Export werden stets die reinen 6 Ziffern (482910) ausgegeben."
+      },
+      {
+        "question": "Wie verhindere ich, dass Excel führende Nullen in der CSV-Datei entfernt?",
+        "answer": "Die CSV-Datei speichert Codes wie 004819 vollständig mit führenden Nullen. Öffne die Datei über den Datenimport-Assistenten von Excel oder Google Sheets und stelle den Spaltentyp auf „Text“ um."
+      },
+      {
+        "question": "Sind die erzeugten 6-stelligen Zahlen wirklich zufällig und privat?",
+        "answer": "Ja. Jede Ziehung nutzt die kryptografisch sichere Web Crypto API deines Browsers samt Verwerfungssampling ohne Modulo-Verzerrung. Alle Berechnungen laufen lokal auf deinem Gerät; es werden keine Daten hochgeladen."
+      }
+    ],
+    "ui": {
+      "countLabel": "Anzahl 6-stelliger Zahlen",
+      "countHint": "1 bis {max} auf einmal",
+      "leadingZeroLabel": "Führende Nullen erlauben (000000–999999)",
+      "leadingZeroHint": "An: 1.000.000 Codes ({on}). Aus: 900.000 strikte Ganzzahlen ({off}).",
+      "uniqueLabel": "Keine doppelten Zahlen",
+      "uniqueHint": "Jede 6-stellige Zahl im selben Stapel kommt nur einmal vor",
+      "groupedLabel": "Gruppierte Anzeige (482 910)",
+      "groupedHint": "Nur für die Anzeige; kopiert werden stets reine 6 Ziffern",
+      "generateButton": "6-stellige Zahl generieren",
+      "regenerateButton": "Erneut generieren",
+      "resultsTitle": "Generierte 6-stellige Zahlen",
+      "empty": "Klicke auf „6-stellige Zahl generieren“, um einen Code zu erstellen.",
+      "resultSummary": "Anzahl: {count} · Raum: {size} ({range})",
+      "clickToCopy": "Klicke auf einen Code, um reine 6 Ziffern zu kopieren",
+      "copySingle": "{code} kopieren",
+      "copyButton": "Alle kopieren",
+      "copied": "Kopiert!",
+      "exportTxt": "TXT exportieren",
+      "exportCsv": "CSV exportieren",
+      "csvIndex": "#",
+      "csvNumber": "6-stellige Zahl",
+      "historyTitle": "Letzte Ziehungen",
+      "clearHistory": "Verlauf löschen",
+      "securityTip": "Optimal für kurzlebige OTPs, Losnummern, Wartemarken und Testdaten—nicht für statische Langzeitpasswörter."
+    },
+    "guide": {
+      "title": "6-stellige Zahlen: Kombinationen & Kollisionsmathematik",
+      "intro": "Dank unverzerrter Web-Crypto-Ziehung ist jede 6-stellige Kombination gleich wahrscheinlich. Die folgenden Kennzahlen zeigen exakte Raumgrößen, Entropie und Geburtstagskollisionen beim Ziehen mit Zurücklegen.",
+      "spaceLeadingTitle": "Mit führenden Nullen (000000–999999)",
+      "spaceLeadingDetail": "Exakt {count} Kombinationen · ~{bits} Bit Entropie · 50 % Kollision ab N = {threshold}",
+      "spaceStrictTitle": "Strikte 6-stellige Ganzzahlen (100000–999999)",
+      "spaceStrictDetail": "Exakt {count} Kombinationen · ~{bits} Bit Entropie · 50 % Kollision ab N = {threshold}",
+      "tableTitle": "Geburtstagskollisions-Wahrscheinlichkeit (mit Zurücklegen)",
+      "tableCaption": "Exakte Wahrscheinlichkeit für mindestens eine Überschneidung bei N unabhängigen Ziehungen mit Zurücklegen.",
+      "colDraws": "Ziehungen (N)",
+      "colWithLeading": "000000–999999 (1.000.000)",
+      "colStrict": "100000–999999 (900.000)",
+      "thresholdBadge": "≥50 %",
+      "safetyTitle": "Einsatzgrenzen: Kurzzeit-Codes statt dauerhafter Passwörter",
+      "safetyBody": "Mit rund 19,93 Bit Entropie (1.000.000 Kombinationen) eignen sich 6-stellige Codes ideal für befristete Einmal-Codes (OTP) mit Ratenbegrenzung, Losnummern, Abholcodes und QA-Tests—jedoch niemals als statisches Langzeitpasswort oder Offline-Schlüssel.",
+      "linkPassword": "Starkes Langzeitpasswort benötigt? Passwort-Generator öffnen",
+      "linkFourDigit": "4-stellige Codes benötigt? 4-stelligen Zahlengenerator öffnen"
     }
   }
 }

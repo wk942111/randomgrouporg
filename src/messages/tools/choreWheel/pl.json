@@ -1,0 +1,250 @@
+{
+  "name": "Koło Obowiązków Domowych",
+  "summary": "Darmowe koło losowania obowiązków i sprawiedliwy grafik dla rodziny, współlokatorów lub klasy z rotacją bez powtórek i eksportem TXT/CSV.",
+  "meta": {
+    "title": "Koło Obowiązków Domowych – Losowy Podział Zadań i Dyżurów",
+    "description": "Zakręć kołem obowiązków lub rozdziel jednym kliknięciem zadania domowe, współlokatorów i dyżury szkolne bez powtórek z poprzedniej rundy + TXT/CSV."
+  },
+  "title": "Koło Obowiązków Domowych i Grafik Dyżurów",
+  "subtitle": "Zakręć kolorowym kołem, by wylosować jedno zadanie, albo jednym kliknięciem sprawiedliwie podziel całą listę bez powtarzania poprzedniej rundy.",
+  "directAnswer": "Koło Obowiązków Domowych to darmowe narzędzie przeglądarkowe do sprawiedliwego podziału prac domowych, dyżurów współlokatorów, klasy lub biura w dwóch trybach: interaktywnego koła losowania oraz automatycznego grafiku jednym kliknięciem. Korzysta z Web Crypto API, utrzymuje różnicę maksymalnie ±1 zadania na osobę, unika powtórek między rundami i działa w 100% lokalnie.",
+  "features": [
+    "Dwa tryby: interaktywne koło SVG na pojedyncze losowania i pełny grafik jednym kliknięciem",
+    "Rotacja bez powtórek oparta na maksymalnym skojarzeniu dwudzielnym między rundami",
+    "4 gotowe szablony: dom rodzinny, współlokatorzy, dyżury szkolne oraz biuro i zespół",
+    "Opcjonalny lokalny zapis w localStorage bez wysyłania danych i bez linków z imionami",
+    "Szybkie kopiowanie oraz eksport TXT i UTF-8 CSV z osobą, zadaniem, cyklem i rundą"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tryby podziału",
+      "value": "Koło i Przydziel wszystko"
+    },
+    {
+      "label": "Równość obciążenia",
+      "value": "Maks. ±1 zadanie różnicy"
+    },
+    {
+      "label": "Gotowe listy",
+      "value": "4 szablony (do 60 zadań)"
+    },
+    {
+      "label": "Prywatność i losowość",
+      "value": "100% lokalnie · Web Crypto API"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz szablon lub wpisz osoby i obowiązki",
+      "description": "Kliknij „Dom rodzinny”, „Współlokatorzy”, „Dyżury klasowe” lub „Biuro i zespół”, aby wczytać gotowy zestaw, albo wpisz własne imiona i zadania w kolejnych liniach."
+    },
+    {
+      "title": "Wybierz Koło lub Przydziel wszystko",
+      "description": "W trybie „Koło” wskaż osobę i kliknij „Zakręć kołem”. W trybie „Przydziel wszystko” kliknij „Przydziel wszystkie zadania”, aby od razu wygenerować cały grafik."
+    },
+    {
+      "title": "Rotuj bez powtórek i wyeksportuj grafik",
+      "description": "Zostaw zaznaczone „Unikaj powtórek z poprzedniej rundy”, aby w kolejnym cyklu każdy dostał nowe zadania, a potem kliknij „Kopiuj”, „Eksportuj TXT” lub „Eksportuj CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tygodniowy grafik obowiązków rodzinnych",
+      "description": "Zamień weekendowe porządki w sprawiedliwą zabawę z kołem dla dzieci i dorosłych albo ułóż równy plan na cały tydzień bez sporów."
+    },
+    {
+      "title": "Mieszkania studenckie i grafiki współlokatorów",
+      "description": "Dziel sprzątanie kuchni, łazienki, wynoszenie śmieci i wspólne zakupy w przejrzysty sposób, unikając napięć w mieszkaniu."
+    },
+    {
+      "title": "Dyżurni klasowi i pomocnicy w szkole",
+      "description": "Co tydzień sprawiedliwie zmieniaj dyżurnych od tablicy, rozdawania kart, podlewania kwiatów i kącika czytelniczego oraz drukuj listę z CSV."
+    },
+    {
+      "title": "Biuro, kuchnia firmowa i dyżury zespołu",
+      "description": "Sprawiedliwie rozdzielaj prowadzenie daily, notatki ze spotkań, porządek w strefie kawowej i piątkowy przegląd lodówki."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak Koło Obowiązków gwarantuje uczciwy podział?",
+      "answer": "Każde losowanie i tasowanie korzysta z kryptograficznie bezpiecznego Web Crypto API w przeglądarce z próbkowaniem odrzuceniowym, co eliminuje błędy modulo. W trybie „Przydziel wszystko” każda osoba dostaje bazową liczbę zadań lub dokładnie o 1 więcej."
+    },
+    {
+      "question": "Jak działa opcja „Unikaj powtórek z poprzedniej rundy”?",
+      "answer": "Gdy jest włączona, narzędzie porównuje obecną listę z poprzednią rundą i uruchamia losowy algorytm maksymalnego skojarzenia dwudzielnego. Jeśli matematycznie istnieje rozkład bez powtórek, gwarantuje, że nikt nie dostanie tego samego obowiązku dwa razy pod rząd."
+    },
+    {
+      "question": "Co się dzieje, gdy zadań jest więcej niż osób lub osób więcej niż zadań?",
+      "answer": "Przy nadwyżce zadań dodatkowe obowiązki trafiają najpierw do osób z mniejszą liczbą zadań w poprzedniej rundzie. Przy nadwyżce osób pozostałe otrzymują status „Wolne w tej rundzie” i mają pierwszeństwo w kolejnej."
+    },
+    {
+      "question": "Czy w trybie Koła można uniknąć ponownego wylosowania tego samego zadania?",
+      "answer": "Tak. Zostaw zaznaczoną opcję „Usuwaj wylosowane zadanie z koła w tej rundzie” — trafiony wycinek zostanie wyszarzony i usunięty przed kolejnym zakręceniem. Po wyczerpaniu listy kliknij „Przywróć wszystkie zadania”."
+    },
+    {
+      "question": "Czy imiona mojej rodziny lub uczniów są wysyłane na serwer?",
+      "answer": "Nie. Całe losowanie, układanie grafiku i eksport odbywają się lokalnie w przeglądarce bez zapytań sieciowych i bez udostępniania linków z imionami. Opcjonalny zapis działa tylko w localStorage urządzenia i można go natychmiast wyczyścić."
+    },
+    {
+      "question": "W jakich formatach można wyeksportować grafik obowiązków?",
+      "answer": "Oba tryby umożliwiają kopiowanie czystego tekstu do schowka, pobranie pliku .txt na komunikator oraz pobranie pliku .csv UTF-8 z kolumnami Osoba, Zadanie, Częstotliwość i Runda gotowego do Excela."
+    }
+  ],
+  "guide": {
+    "title": "Poradnik sprawiedliwej rotacji i tabela częstotliwości",
+    "intro": "Losowy grafik działa najlepiej wtedy, gdy zadania wymagają podobnego wysiłku, a zmiana odbywa się o stałej porze. Skorzystaj z czterech zasad i poniższej tabeli cyklów.",
+    "principlesTitle": "4 zasady sprawiedliwej rotacji",
+    "principles": [
+      {
+        "title": "Dziel obowiązki na porównywalne porcje pracy",
+        "description": "Łącz drobne czynności lub rozbijaj duże sprzątanie tak, by każda pozycja zajmowała około 15–30 minut. Zrównanie „wyniesienia śmieci” z „generalnym myciem łazienki” budzi poczucie niesprawiedliwości nawet po losowaniu."
+      },
+      {
+        "title": "Zmieniaj dyżury w stałym, przewidywalnym rytmie",
+        "description": "Ustal jeden moment resetu — np. niedzielny wieczór w domu lub poniedziałkowy poranek w klasie — aby każdy wiedział, kiedy kończy się jego tura."
+      },
+      {
+        "title": "Unikaj ciężkich zadań dwa razy z rzędu",
+        "description": "Szorowanie łazienki czy mycie podłóg przez dwa tygodnie pod rząd szybko zniechęca. Włącz rotację bez powtórek, by trudniejsze obowiązki zawsze przechodziły na kolejną osobę."
+      },
+      {
+        "title": "Wywieszaj grafik w widocznym miejscu",
+        "description": "Wyeksportuj rundę do TXT lub CSV i przypnij na lodówce, w czacie mieszkania albo na tablicy klasowej. Jawny grafik zastępuje osobiste przypominanie i ogranicza konflikty."
+      }
+    ],
+    "cadenceTable": {
+      "title": "Zalecana tabela obowiązków według cyklu",
+      "subtitle": "Przykładowe codzienne, cotygodniowe i comiesięczne zadania dla rodziny, współlokatorów i klasy.",
+      "colCadence": "Cykl",
+      "colFamily": "Dom rodzinny",
+      "colRoommates": "Współlokatorzy",
+      "colClassroom": "Dyżury klasowe",
+      "colRotation": "Zalecana rotacja",
+      "rows": [
+        {
+          "cadence": "Codziennie",
+          "family": "Zmywanie lub zmywarka, wycieranie blatów, karmienie zwierząt, ogarnięcie salonu",
+          "roommates": "Mycie naczyń w zlewie, przetarcie kuchenki, wyniesienie pełnego worka, zamiatanie kuchni",
+          "classroom": "Ścieranie tablicy, rozdawanie kart, zamiatanie, gaszenie świateł i sprzętu",
+          "rotation": "Zmiana codziennie lub w każdy poniedziałek"
+        },
+        {
+          "cadence": "Co tydzień",
+          "family": "Odkurzanie, sprzątanie łazienki, składanie prania, segregacja odpadów",
+          "roommates": "Mycie łazienki i prysznica, mycie podłóg wspólnych, czyszczenie mikrofalówki, wspólne zakupy",
+          "classroom": "Podlewanie roślin, porządkowanie biblioteczki, dezynfekcja tabletów, sprawdzenie rzeczy znalezionych",
+          "rotation": "Zmiana w każdą niedzielę lub poniedziałek"
+        },
+        {
+          "cadence": "Co miesiąc",
+          "family": "Mycie półek lodówki, mycie okien, odkurzanie kratek wentylacyjnych, porządek w spiżarni",
+          "roommates": "Dokładne mycie piekarnika i lodówki, pranie dywaników, wycieranie listew, rozliczenie rachunków",
+          "classroom": "Odświeżenie gazetki, porządek w szafce plastycznej, mycie pojemników, przegląd krzeseł",
+          "rotation": "Rotacja 1. dnia każdego miesiąca"
+        }
+      ]
+    },
+    "relatedPrefix": "Potrzebujesz ogólnego koła losowania albo sprawiedliwego podziału na drużyny? Wypróbuj"
+  },
+  "ui": {
+    "modeLabel": "Tryb podziału",
+    "modeSpin": "Koło",
+    "modeAssign": "Przydziel wszystko",
+    "presetsLabel": "Szybkie szablony",
+    "presets": {
+      "family": {
+        "label": "Dom rodzinny",
+        "people": "Jakub\nZuzanna\nAntoni\nMaja",
+        "chores": "Zmywanie naczyń\nOdkurzanie salonu\nWynoszenie śmieci i segregacja\nSprzątanie łazienki\nSkładanie prania\nWycieranie blatów w kuchni\nMycie podłóg\nPodlewanie roślin"
+      },
+      "roommates": {
+        "label": "Współlokatorzy",
+        "people": "Kacper\nJulia\nFilip\nWiktoria",
+        "chores": "Sprzątanie wspólnej łazienki\nCzyszczenie kuchni i kuchenki\nWynoszenie śmieci i segregacja\nOdkurzanie i mycie części wspólnych\nWycieranie stołu i blatów\nZakup wspólnych środków czystości"
+      },
+      "classroom": {
+        "label": "Dyżury klasowe",
+        "people": "Jan\nHanna\nSzymon\nZofia\nMikołaj\nOliwia",
+        "chores": "Prowadzenie pary / kolejki\nŚcieranie tablicy\nRozdawanie kart i zeszytów\nOpieka nad roślinami\nPorządek w kąciku czytelniczym\nKontrola świateł i rzutnika"
+      },
+      "office": {
+        "label": "Biuro i zespół",
+        "people": "Michał\nAnna\nPaweł\nKarolina\nTomasz",
+        "chores": "Prowadzenie daily\nPorządek w strefie kawowej\nNotatki ze spotkania\nPiątkowy przegląd lodówki\nPrzygotowanie notatek wydania"
+      }
+    },
+    "listReplacedNotice": "Wczytano szablon. Chcesz przywrócić poprzednią listę?",
+    "undoButton": "Cofnij",
+    "wheelHeading": "Koło obowiązków",
+    "remainingChoresBadge": "Pozostało {remaining} / {total}",
+    "restoreChoresButton": "Przywróć wszystkie zadania",
+    "spinningForLabel": "Losowanie dla",
+    "anyoneOption": "Bez osoby",
+    "wheelAriaLabel": "Zakręć kołem obowiązków",
+    "spinningButton": "Kręcenie…",
+    "spinForPersonButton": "Zakręć dla: {person}",
+    "spinButton": "Zakręć kołem",
+    "spinResultForPerson": "Zadanie dla: {person}",
+    "spinResultLabel": "Wylosowane zadanie",
+    "allDrawnMessage": "Wszystkie zadania na kole zostały przydzielone! Przywróć zadania, aby rozpocząć nową rundę.",
+    "spinningHint": "Koło obowiązków się kręci…",
+    "readyToSpinHint": "Kliknij koło lub przycisk „Zakręć kołem”, aby wylosować zadanie.",
+    "spinLogHeading": "Wylosowano w tej rundzie ({count})",
+    "clearLogButton": "Wyczyść historię",
+    "unassignedPerson": "Nieprzypisane",
+    "peopleInputLabel": "Osoby (po jednej w linii)",
+    "peoplePlaceholder": "Jakub\nZuzanna\nAntoni\nMaja",
+    "peopleCount": "{count} osób",
+    "choresInputLabel": "Obowiązki i dyżury (po jednym w linii)",
+    "choresPlaceholder": "Zmywanie naczyń\nOdkurzanie salonu\nWynoszenie śmieci",
+    "choresCount": "{count} zadań",
+    "onePerLineHint": "Zduplikowane wiersze są łączone automatycznie.",
+    "clearListsButton": "Wyczyść listy",
+    "frequencyLabel": "Częstotliwość grafiku",
+    "frequencies": {
+      "daily": "Codziennie",
+      "weekly": "Co tydzień",
+      "biweekly": "Co 2 tygodnie",
+      "monthly": "Co miesiąc"
+    },
+    "removeDrawnLabel": "Usuwaj wylosowane zadanie z koła w tej rundzie",
+    "autoAdvanceLabel": "Automatycznie przechodź do kolejnej osoby",
+    "avoidRepeatLabel": "Unikaj powtórek z poprzedniej rundy",
+    "avoidRepeatHint": "Zapewnia sprawiedliwą rotację nowych obowiązków w następnej rundzie.",
+    "saveLocallyLabel": "Zapisuj listy i ostatnią rundę tylko na tym urządzeniu",
+    "clearSavedButton": "Usuń zapisane",
+    "assignAllButton": "Przydziel wszystkie zadania",
+    "nextRoundButton": "Wygeneruj kolejną rundę",
+    "resetRotationButton": "Resetuj rundy",
+    "scheduleHeading": "Sprawiedliwy grafik zadań",
+    "roundBadge": "Runda {round}",
+    "balanceSummaryExact": "{chores} zadań podzielono równo między {people} osób (po {each}).",
+    "balanceSummaryRange": "{chores} zadań podzielono sprawiedliwie między {people} osób (po {min}–{max}).",
+    "noRepeatsStatus": "0 powtórzonych zadań względem Rundy {previousRound}.",
+    "someRepeatsStatus": "Nie udało się uniknąć {count} powtórki(ek) przy obecnej liczbie pozycji.",
+    "assignedCountBadge": "{count} zadań",
+    "offDutyLabel": "Wolne w tej rundzie",
+    "repeatedTag": "Powtórzone",
+    "previousRoundSummary": "Porównaj z poprzednią rundą (Runda {round})",
+    "emptyScheduleTitle": "Gotowe do ułożenia sprawiedliwego grafiku",
+    "emptyScheduleDescription": "Sprawdź listę osób i obowiązków po lewej, a potem kliknij „Przydziel wszystkie zadania”.",
+    "savedHistoryReadyNotice": "Zapisano lokalnie Rundę {round} — kolejna runda uniknie tych powtórek.",
+    "exportScheduleHeader": "Grafik Obowiązków — Runda {round} ({frequency})",
+    "exportSpinHeader": "Wyniki Koła Obowiązków ({frequency})",
+    "spinNumberLabel": "Losowanie #{number}",
+    "csvPersonHeader": "Osoba",
+    "csvChoreHeader": "Zadanie",
+    "csvFrequencyHeader": "Częstotliwość",
+    "csvRoundHeader": "Runda",
+    "copyButton": "Kopiuj",
+    "copiedButton": "Skopiowano!",
+    "exportTxtButton": "Eksportuj TXT",
+    "exportCsvButton": "Eksportuj CSV",
+    "errorMaxPeople": "Lista osób może zawierać maksymalnie {max} unikalnych pozycji.",
+    "errorMinPeople": "Dodaj co najmniej 1 osobę, aby przydzielić zadania.",
+    "errorMaxChores": "Lista zadań może zawierać maksymalnie {max} unikalnych pozycji.",
+    "errorMinWheelChores": "Dodaj co najmniej {min} różne zadania, aby zakręcić kołem.",
+    "errorMinAssignChores": "Dodaj co najmniej 1 zadanie do przydzielenia."
+  }
+}

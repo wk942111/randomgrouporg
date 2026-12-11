@@ -3,7 +3,7 @@ import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { DiceRoller } from '@/components/tools/dice-roller/DiceRoller';
-import { D20_PATH, TWO_DICE_PATH } from '@/config/tools';
+import { D20_PATH, THREE_DICE_PATH, TWO_DICE_PATH } from '@/config/tools';
 import { buildPageMetadata } from '@/lib/tool-metadata';
 
 const TOOL_ID = 'diceRoller';
@@ -19,6 +19,7 @@ export default async function DiceRollerPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
   const tD20 = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.d20` });
   const tTwoDice = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.twoDice` });
+  const tThreeDice = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.threeDice` });
 
   return (
     <ToolPage toolId={TOOL_ID} locale={locale}>
@@ -36,6 +37,12 @@ export default async function DiceRollerPage({ params: { locale } }: Props) {
           className="inline-block max-w-full break-words rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
         >
           {tTwoDice('title')}
+        </LocalizedLink>
+        <LocalizedLink
+          href={THREE_DICE_PATH}
+          className="inline-block max-w-full break-words rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
+        >
+          {tThreeDice('title')}
         </LocalizedLink>
       </div>
     </ToolPage>

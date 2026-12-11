@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
-import { FOUR_DIGIT_PATH, NUMBER_PRESETS, getNumberPresetPath } from '@/config/tools';
+import { FOUR_DIGIT_PATH, NUMBER_PRESETS, SIX_DIGIT_PATH, getNumberPresetPath } from '@/config/tools';
 
 const TOOL_PATH = '/random-number-generator';
 
@@ -11,7 +11,7 @@ interface NumberRangeNavProps {
   currentPath?: string;
 }
 
-/** 随机数各页面共用的「常用范围」快捷入口：预设范围、4 位数和自定义范围 */
+/** 随机数各页面共用的「常用范围」快捷入口：预设范围、4 位数、6 位数和自定义范围 */
 export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps) {
   const t = useTranslations('tools.numberGenerator.ui');
   const links = [
@@ -20,6 +20,7 @@ export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps)
       label: t('presetLink', { min: preset.min, max: preset.max }),
     })),
     { href: FOUR_DIGIT_PATH, label: t('fourDigit.navLink') },
+    { href: SIX_DIGIT_PATH, label: t('sixDigitNavLink') },
     { href: TOOL_PATH, label: t('customLink') },
   ];
 

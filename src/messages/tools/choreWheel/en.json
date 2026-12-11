@@ -1,0 +1,250 @@
+{
+  "name": "Chore Wheel",
+  "summary": "Free online chore wheel and fair chore assigner with spin mode, anti-repeat rotation, household presets, and TXT/CSV export.",
+  "meta": {
+    "title": "Chore Wheel – Free Online Random Chore Picker & Assigner",
+    "description": "Spin a colorful chore wheel or assign every household, roommate, or classroom chore fairly in one click—with anti-repeat rotation and TXT/CSV export."
+  },
+  "title": "Chore Wheel & Fair Chore Assigner",
+  "subtitle": "Spin a random chore wheel one person at a time, or assign your entire chore list fairly in one click while avoiding repeats from the previous round.",
+  "directAnswer": "A Chore Wheel is a free browser-based randomizer that assigns household, roommate, classroom, or office duties fairly using two modes: an interactive spin wheel for one-by-one draws and a one-click balanced assigner. It uses the Web Crypto API for unbiased selection, balances task counts within ±1 per person, avoids repeating last round’s chores, and keeps all data local.",
+  "features": [
+    "Dual modes: interactive SVG spin wheel and one-click balanced schedule assigner",
+    "Anti-repeat rotation using maximum bipartite matching to avoid consecutive identical chores",
+    "4 ready-to-use presets for families, roommates, classrooms, and office teams",
+    "Optional local-only saving of custom lists and previous round history with zero uploads",
+    "Instant clipboard copy plus TXT and UTF-8 CSV schedule export with frequency and round labels"
+  ],
+  "quickFacts": [
+    {
+      "label": "Assignment modes",
+      "value": "Spin Wheel & Assign All"
+    },
+    {
+      "label": "Workload balance",
+      "value": "±1 chore max difference"
+    },
+    {
+      "label": "Built-in presets",
+      "value": "4 lists (up to 60 items)"
+    },
+    {
+      "label": "Privacy & randomness",
+      "value": "100% local · Web Crypto API"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick a preset or enter people and chores",
+      "description": "Click “Family Home”, “Roommates”, “Classroom Jobs”, or “Office & Team” to load a ready-made list, or type your own members and chores one per line."
+    },
+    {
+      "title": "Choose Spin Wheel or Assign All",
+      "description": "In “Spin Wheel” mode, select a person and click “Spin wheel” to draw one chore at a time. In “Assign All” mode, click “Assign all chores” to split every task evenly at once."
+    },
+    {
+      "title": "Rotate cleanly and export your schedule",
+      "description": "Keep “Avoid repeating last round’s chore” checked so the next round gives everyone fresh tasks, then click “Copy”, “Export TXT”, or “Export CSV” to post or print the chart."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Weekly family chore charts",
+      "description": "Turn Sunday housecleaning into a game kids actually enjoy by spinning the wheel together or generating a balanced weekly list where nobody gets stuck with the same job twice."
+    },
+    {
+      "title": "Shared apartments and college roommates",
+      "description": "Split kitchen, bathroom, trash, and grocery duties transparently with verifiable randomness, so shared-house tension stays low and every roommate contributes equally."
+    },
+    {
+      "title": "Classroom helper and job boards",
+      "description": "Rotate line leader, board cleaner, plant helper, and supplies monitor every week without favoring anyone, and export the roster for your classroom bulletin board."
+    },
+    {
+      "title": "Office kitchen and team on-call duties",
+      "description": "Assign stand-up facilitation, coffee-area tidying, release notes, or fridge cleanouts across teammates fairly and track each cycle in CSV format."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the Chore Wheel keep assignments fair?",
+      "answer": "Every draw uses your browser’s cryptographically secure Web Crypto API with rejection sampling to eliminate modulo bias. In “Assign All” mode, chores are distributed so every member receives either floor(chores ÷ people) or ceil(chores ÷ people) tasks—never differing by more than one chore."
+    },
+    {
+      "question": "How does “Avoid repeating last round’s chore” work?",
+      "answer": "When enabled, the tool compares your current list against the previous round and runs a randomized maximum bipartite matching algorithm. Whenever a zero-repeat schedule is mathematically possible (for example, 2 or more people sharing distinct chores), it guarantees nobody receives the same chore two rounds in a row."
+    },
+    {
+      "question": "What happens when there are more chores than people—or more people than chores?",
+      "answer": "When chores outnumber people, everyone receives an equal share and any remainder is randomly given to members who had fewer chores in the prior round. When people outnumber chores, each chore goes to a different person and the remaining members are clearly marked as “Off duty this round”, then prioritized in the next round."
+    },
+    {
+      "question": "Can I prevent the same chore from being spun twice in Spin Wheel mode?",
+      "answer": "Yes. Keep “Remove chore from wheel after each spin” checked and each winning chore is grayed out after landing and removed before the next spin. Once all chores have been drawn, click “Restore all chores” to start a fresh round."
+    },
+    {
+      "question": "Are my family or student names uploaded to a server?",
+      "answer": "No. All spinning, balancing, and exporting run entirely inside your browser with zero network requests and no shareable URLs that could leak names. Optional saving stores your lists and previous round only in your browser’s localStorage, and unchecking it deletes the saved data immediately."
+    },
+    {
+      "question": "What formats can I export my chore schedule in?",
+      "answer": "Both “Spin Wheel” and “Assign All” modes let you copy a clean plain-text roster to your clipboard, download a .txt file for messaging apps, or download a UTF-8 .csv file containing Person, Chore, Frequency, and Round columns ready for Excel or Google Sheets."
+    }
+  ],
+  "guide": {
+    "title": "Fair Chore Rotation Guide & Cadence Chart",
+    "intro": "A random wheel works best when paired with clear task definitions and a predictable reset rhythm. Use the four principles and cadence table below to build a chore system that sticks.",
+    "principlesTitle": "4 Principles of a Fair Chore Rotation",
+    "principles": [
+      {
+        "title": "Split chores into comparable effort units",
+        "description": "Group quick jobs together or split marathon tasks so each line on your wheel takes roughly 15–30 minutes. Pairing “Take out trash” with “Deep-clean entire bathroom” feels unfair even with random draws."
+      },
+      {
+        "title": "Rotate on a fixed, predictable cadence",
+        "description": "Pick one reset anchor—such as Sunday evening for weekly home chores or Monday morning for classroom jobs—so everyone knows when their turn ends and when the next rotation begins."
+      },
+      {
+        "title": "Avoid consecutive heavy or unpopular tasks",
+        "description": "Heavy duties like scrubbing bathrooms, mopping, or emptying compost drain morale if the same person draws them twice in a row. Turn on anti-repeat rotation so high-effort chores always move to someone new."
+      },
+      {
+        "title": "Post the roster transparently",
+        "description": "Export the round to TXT or CSV and pin it to the fridge, roommate group chat, or classroom board. A visible list eliminates reminders that feel personal because the schedule—not one person—sets expectations."
+      }
+    ],
+    "cadenceTable": {
+      "title": "Recommended Chore Cadence by Setting",
+      "subtitle": "Typical daily, weekly, and monthly duties across family homes, shared apartments, and classrooms.",
+      "colCadence": "Cadence",
+      "colFamily": "Family Home",
+      "colRoommates": "Roommates",
+      "colClassroom": "Classroom Jobs",
+      "colRotation": "Recommended Rotation",
+      "rows": [
+        {
+          "cadence": "Daily",
+          "family": "Load/unload dishwasher, wipe kitchen counters, feed pets, tidy living room",
+          "roommates": "Wash sink dishes, wipe stove, take out full trash bag, sweep kitchen floor",
+          "classroom": "Erase whiteboard, lead line, hand out papers, turn off lights & devices",
+          "rotation": "Rotate daily or every Monday"
+        },
+        {
+          "cadence": "Weekly",
+          "family": "Vacuum floors, clean bathrooms, fold shared laundry, mow lawn, sort recycling",
+          "roommates": "Scrub bathroom & shower, mop common floors, clean microwave, buy shared supplies",
+          "classroom": "Water class plants, organize bookshelf, sanitize shared tablets, check lost & found",
+          "rotation": "Rotate every Sunday or Monday"
+        },
+        {
+          "cadence": "Monthly",
+          "family": "Clean refrigerator shelves, dust ceiling fans, wash windows, declutter pantry",
+          "roommates": "Deep-clean oven & fridge, wash bath mats, wipe baseboards, audit utility bills",
+          "classroom": "Refresh bulletin board, sort art cabinet, deep-tidy supply bins, inspect chairs",
+          "rotation": "Rotate on the 1st of each month"
+        }
+      ]
+    },
+    "relatedPrefix": "Need a general custom spinner or balanced team splits? Try"
+  },
+  "ui": {
+    "modeLabel": "Assignment mode",
+    "modeSpin": "Spin Wheel",
+    "modeAssign": "Assign All",
+    "presetsLabel": "Quick presets",
+    "presets": {
+      "family": {
+        "label": "Family Home",
+        "people": "Alex\nMaya\nLiam\nZoe",
+        "chores": "Wash dishes\nVacuum living room\nTake out trash & recycling\nClean bathroom\nFold laundry\nWipe kitchen counters\nMop floors\nWater plants"
+      },
+      "roommates": {
+        "label": "Roommates",
+        "people": "Jordan\nSam\nTaylor\nCasey",
+        "chores": "Scrub bathroom\nClean kitchen & stove\nTake out trash & recycling\nVacuum & mop common areas\nWipe dining table & counters\nRestock shared supplies"
+      },
+      "classroom": {
+        "label": "Classroom Jobs",
+        "people": "Emma\nNoah\nOlivia\nLucas\nSophia\nEthan",
+        "chores": "Line leader\nBoard cleaner\nPaper distributor\nPlant & pet helper\nBook corner organizer\nLights & tech monitor"
+      },
+      "office": {
+        "label": "Office & Team",
+        "people": "Hannah\nDavid\nPriya\nMarcus\nChloe",
+        "chores": "Stand-up host\nKitchen & coffee tidy\nMeeting note-taker\nFridge cleanout check\nRelease notes owner"
+      }
+    },
+    "listReplacedNotice": "Preset loaded. Want your previous list back?",
+    "undoButton": "Undo",
+    "wheelHeading": "Chore spin wheel",
+    "remainingChoresBadge": "{remaining} / {total} left",
+    "restoreChoresButton": "Restore all chores",
+    "spinningForLabel": "Spinning for",
+    "anyoneOption": "No person",
+    "wheelAriaLabel": "Spin the chore wheel",
+    "spinningButton": "Spinning…",
+    "spinForPersonButton": "Spin for {person}",
+    "spinButton": "Spin wheel",
+    "spinResultForPerson": "{person}’s chore",
+    "spinResultLabel": "Selected chore",
+    "allDrawnMessage": "Every chore on the wheel has been assigned! Restore all chores to start a new round.",
+    "spinningHint": "Spinning the chore wheel…",
+    "readyToSpinHint": "Click the wheel or press “Spin wheel” to assign a chore.",
+    "spinLogHeading": "Assigned this round ({count})",
+    "clearLogButton": "Clear log",
+    "unassignedPerson": "Unassigned",
+    "peopleInputLabel": "People (one per line)",
+    "peoplePlaceholder": "Alex\nMaya\nLiam\nZoe",
+    "peopleCount": "{count} people",
+    "choresInputLabel": "Chores & duties (one per line)",
+    "choresPlaceholder": "Wash dishes\nVacuum living room\nTake out trash",
+    "choresCount": "{count} chores",
+    "onePerLineHint": "Duplicate lines are merged automatically.",
+    "clearListsButton": "Clear lists",
+    "frequencyLabel": "Schedule cadence",
+    "frequencies": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "biweekly": "Biweekly",
+      "monthly": "Monthly"
+    },
+    "removeDrawnLabel": "Remove chore from wheel after each spin",
+    "autoAdvanceLabel": "Advance to next person after each spin",
+    "avoidRepeatLabel": "Avoid repeating last round’s chore",
+    "avoidRepeatHint": "Uses fair rotation so everyone gets fresh tasks next round.",
+    "saveLocallyLabel": "Save lists & last round on this device only",
+    "clearSavedButton": "Clear saved",
+    "assignAllButton": "Assign all chores",
+    "nextRoundButton": "Generate next round",
+    "resetRotationButton": "Reset rounds",
+    "scheduleHeading": "Fair chore schedule",
+    "roundBadge": "Round {round}",
+    "balanceSummaryExact": "{chores} chores split evenly across {people} people ({each} each).",
+    "balanceSummaryRange": "{chores} chores split fairly across {people} people ({min}–{max} each).",
+    "noRepeatsStatus": "0 chores repeated from Round {previousRound}.",
+    "someRepeatsStatus": "{count} repeat(s) could not be avoided with the current list sizes.",
+    "assignedCountBadge": "{count} tasks",
+    "offDutyLabel": "Off duty this round",
+    "repeatedTag": "Repeated",
+    "previousRoundSummary": "Compare with previous round (Round {round})",
+    "emptyScheduleTitle": "Ready to build a fair chore chart",
+    "emptyScheduleDescription": "Review your people and chores on the left, then click “Assign all chores” to distribute every task evenly.",
+    "savedHistoryReadyNotice": "Previous Round {round} saved locally—next round will avoid repeating those chores.",
+    "exportScheduleHeader": "Chore Schedule — Round {round} ({frequency})",
+    "exportSpinHeader": "Chore Wheel Assignments ({frequency})",
+    "spinNumberLabel": "Spin #{number}",
+    "csvPersonHeader": "Person",
+    "csvChoreHeader": "Chore",
+    "csvFrequencyHeader": "Frequency",
+    "csvRoundHeader": "Round",
+    "copyButton": "Copy",
+    "copiedButton": "Copied!",
+    "exportTxtButton": "Export TXT",
+    "exportCsvButton": "Export CSV",
+    "errorMaxPeople": "Please keep the people list to {max} unique names or fewer.",
+    "errorMinPeople": "Add at least 1 person to assign chores.",
+    "errorMaxChores": "Please keep the chore list to {max} unique chores or fewer.",
+    "errorMinWheelChores": "Add at least {min} distinct chores to spin the wheel.",
+    "errorMinAssignChores": "Add at least 1 chore to assign."
+  }
+}

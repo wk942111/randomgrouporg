@@ -158,6 +158,124 @@
       "resultSummary": "Cantidad: {count} · Números posibles: {size}",
       "errorNotEnough": "Solo {size} números distintos cumplen estos ajustes. Reduce la cantidad o marca “{option}”.",
       "pinNote": "Útil para rifas, códigos de sala, juegos y ejercicios. Si lo usas como PIN, marca “Descartar números fáciles de adivinar”, no se lo digas a nadie y no lo repitas en otro sitio."
+    },
+    "sixDigitNavLink": "6 cifras"
+  },
+  "sixDigit": {
+    "name": "Generador de Números Aleatorios de 6 Cifras",
+    "title": "Generador de Números Aleatorios de 6 Cifras",
+    "subtitle": "Genera de 1 a 50 números aleatorios de 6 cifras (000000–999999 con ceros iniciales o 100000–999999). Incluye modo sin duplicados, lectura agrupada 3+3, copia en un clic y exportación TXT/CSV.",
+    "metaTitle": "Generador de Números de 6 Cifras | Códigos 000000–999999",
+    "metaDescription": "Generador gratuito de números aleatorios de 6 cifras con Web Crypto. Crea de 1 a 50 códigos (000000–999999 o 100000–999999), sin repetidos y con tabla exacta de colisiones.",
+    "directAnswer": "Un generador de números aleatorios de 6 cifras produce códigos imparciales del 000000 al 999999 (1.000.000 combinaciones, ~19,93 bits de entropía) o enteros estrictos del 100000 al 999999 (900.000 combinaciones, ~19,78 bits) localmente con Web Crypto. Úsalo para códigos OTP temporales, sorteos y pruebas, nunca como contraseña fija.",
+    "features": [
+      "Genera de 1 a 50 números de 6 cifras sin sesgo en un clic con Web Crypto",
+      "Alterna entre ceros iniciales (000000–999999, 1.000.000) y enteros estrictos (100000–999999, 900.000)",
+      "Modo opcional sin duplicados y visualización legible agrupada 3+3 (482 910)",
+      "Copia individual de 6 cifras puras en un clic más exportación en lote a TXT y CSV",
+      "Ejecución 100% local en tu navegador con tabla exacta de entropía y colisiones"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espacio 000000–999999",
+        "value": "1.000.000 (~19,93 bits)"
+      },
+      {
+        "label": "Espacio 100000–999999",
+        "value": "900.000 (~19,78 bits)"
+      },
+      {
+        "label": "Umbral 50% colisión",
+        "value": "N = 1.178 (50,02%)"
+      },
+      {
+        "label": "Lote y generador",
+        "value": "1–50 códigos · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Elige la cantidad y los ceros iniciales",
+        "description": "Indica cuántos números de 6 cifras necesitas (de 1 a 50). Mantén marcada “Permitir ceros iniciales (000000–999999)” para códigos completos o desmárcala para enteros entre 100000 y 999999."
+      },
+      {
+        "title": "Ajusta unicidad y formato visual",
+        "description": "Deja activada “Sin números repetidos” para evitar duplicados en el mismo lote. Puedes activar “Vista agrupada (482 910)” para leer mejor en pantalla sin alterar la copia de 6 cifras puras."
+      },
+      {
+        "title": "Genera, copia o exporta",
+        "description": "Haz clic en “Generar número de 6 cifras” (o “Generar de nuevo”). Pulsa cualquier código para copiar sus 6 dígitos puros o usa “Copiar todo”, “Exportar TXT” y “Exportar CSV”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "¿Cuántos números de 6 cifras existen?",
+        "answer": "Del 000000 al 999999 hay exactamente 1.000.000 de combinaciones (~19,93 bits de entropía). Sin ceros iniciales, los enteros estrictos del 100000 al 999999 son exactamente 900.000 (~19,78 bits), es decir, 100 veces más que los códigos de 4 cifras."
+      },
+      {
+        "question": "¿Con cuántas extracciones empiezan a repetirse los números de 6 cifras?",
+        "answer": "Según la paradoja del cumpleaños, al extraer N códigos independientes con reemplazo en 1.000.000 de opciones, la probabilidad exacta de al menos una colisión es 0,49% con N = 100, 11,73% con N = 500, 39,33% con N = 1.000 y supera el 50% en N = 1.178 (50,02%). En 900.000 opciones alcanza el 50,05% en N = 1.118."
+      },
+      {
+        "question": "¿Sirve un número de 6 cifras como contraseña permanente?",
+        "answer": "No. Un código de 6 cifras aporta como máximo ~19,93 bits de entropía (1 millón de posibilidades) y puede forzarse sin conexión en milisegundos. Úsalo solo para códigos OTP temporales con límite de intentos, rifas, turnos o datos de prueba; para cuentas fijas usa una contraseña larga."
+      },
+      {
+        "question": "Si activo la vista agrupada (482 910), ¿se copia con espacio?",
+        "answer": "No. La separación 3+3 es únicamente visual para leer o dictar mejor el código. Al hacer clic en un número, pulsar “Copiar todo” o exportar TXT/CSV siempre se entregan los 6 dígitos seguidos (482910)."
+      },
+      {
+        "question": "¿Cómo evitar que Excel elimine los ceros iniciales del CSV?",
+        "answer": "El archivo CSV guarda el código completo (por ejemplo, 004819), pero las hojas de cálculo suelen convertirlo a número y borrar los ceros a la izquierda. Importa el CSV desde el asistente de datos configurando esa columna como Texto."
+      },
+      {
+        "question": "¿Los códigos son realmente aleatorios y privados?",
+        "answer": "Sí. Utilizamos la API Web Crypto del navegador con muestreo por rechazo para eliminar sesgos de módulo, garantizando la misma probabilidad para cada combinación. Todo se procesa localmente y nunca se sube a un servidor."
+      }
+    ],
+    "ui": {
+      "countLabel": "Cantidad de números de 6 cifras",
+      "countHint": "De 1 a {max} a la vez",
+      "leadingZeroLabel": "Permitir ceros iniciales (000000–999999)",
+      "leadingZeroHint": "Activado: 1.000.000 códigos ({on}). Desactivado: 900.000 enteros ({off}).",
+      "uniqueLabel": "Sin números repetidos",
+      "uniqueHint": "Todos los códigos del mismo lote serán distintos",
+      "groupedLabel": "Vista agrupada (482 910)",
+      "groupedHint": "Solo visual; al copiar se mantienen los 6 dígitos sin espacios",
+      "generateButton": "Generar número de 6 cifras",
+      "regenerateButton": "Generar de nuevo",
+      "resultsTitle": "Números de 6 cifras generados",
+      "empty": "Haz clic en “Generar número de 6 cifras” para crear un código.",
+      "resultSummary": "Cantidad: {count} · Espacio: {size} ({range})",
+      "clickToCopy": "Haz clic en cualquier código para copiar 6 cifras puras",
+      "copySingle": "Copiar {code}",
+      "copyButton": "Copiar todo",
+      "copied": "¡Copiado!",
+      "exportTxt": "Exportar TXT",
+      "exportCsv": "Exportar CSV",
+      "csvIndex": "#",
+      "csvNumber": "Número de 6 cifras",
+      "historyTitle": "Resultados recientes",
+      "clearHistory": "Borrar historial",
+      "securityTip": "Útil para códigos OTP temporales, sorteos, turnos y datos de prueba; no lo uses como contraseña permanente."
+    },
+    "guide": {
+      "title": "Combinaciones de 6 Cifras y Probabilidad de Colisión",
+      "intro": "Con muestreo uniforme mediante Web Crypto, cada número de 6 cifras tiene exactamente la misma probabilidad. Consulta el tamaño del espacio, la entropía y la probabilidad de colisión al extraer con reemplazo.",
+      "spaceLeadingTitle": "Con ceros iniciales (000000–999999)",
+      "spaceLeadingDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% de colisión en N = {threshold}",
+      "spaceStrictTitle": "Enteros estrictos de 6 cifras (100000–999999)",
+      "spaceStrictDetail": "{count} combinaciones exactas · ~{bits} bits de entropía · 50% de colisión en N = {threshold}",
+      "tableTitle": "Probabilidad de Colisión del Cumpleaños (Con Reemplazo)",
+      "tableCaption": "Probabilidad exacta de obtener al menos un duplicado al extraer N códigos independientes de 6 cifras con reemplazo.",
+      "colDraws": "Extracciones (N)",
+      "colWithLeading": "000000–999999 (1.000.000)",
+      "colStrict": "100000–999999 (900.000)",
+      "thresholdBadge": "≥50%",
+      "safetyTitle": "Cuándo usar códigos de 6 cifras y cuándo una contraseña larga",
+      "safetyBody": "Con ~19,93 bits de entropía (1.000.000 de combinaciones), los códigos de 6 cifras son adecuados para códigos de un solo uso (OTP) con caducidad y límite de intentos, boletos de rifa y pruebas de software, pero nunca para contraseñas estáticas a largo plazo ni claves de cifrado.",
+      "linkPassword": "¿Necesitas una contraseña segura? Abrir Generador de Contraseñas",
+      "linkFourDigit": "¿Necesitas códigos de 4 cifras? Abrir Generador de 4 Cifras"
     }
   }
 }

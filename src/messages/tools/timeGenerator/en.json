@@ -1,0 +1,187 @@
+{
+  "name": "Random Time Generator",
+  "summary": "Generate 1 to 50 random times in 24-hour, 12-hour AM/PM or ISO 8601 format with overnight ranges and custom steps.",
+  "meta": {
+    "title": "Random Time Generator | Pick 12h, 24h & Overnight Times",
+    "description": "Free random time generator: pick 1–50 random times in 24h, 12h AM/PM or ISO 8601 format, with overnight ranges, custom steps, and one-click CSV export."
+  },
+  "title": "Random Time Generator",
+  "subtitle": "Generate random times of day across any custom or overnight range. Choose precision from every second to whole hours, switch between 24-hour, 12-hour AM/PM and ISO 8601 formats, and copy or export in one click.",
+  "directAnswer": "A random time generator picks unbiased times of day within any custom or overnight range, such as 09:00–17:00 or 22:00–06:00, using your browser's Web Crypto API. Choose precision steps from every second to every hour, generate 1 to 50 unique or chronological times, switch between 24-hour, 12-hour AM/PM and ISO 8601 formats, and export locally.",
+  "features": [
+    "Custom start and end times with full cross-midnight overnight range support (e.g., 22:00–06:00) and five one-click presets",
+    "Six precision steps from every second (86,400 daily slots) to 1 min, 5 min, 15 min, 30 min and 1 hour",
+    "Instant switching between 24-hour (14:35), 12-hour AM/PM (2:35 PM) and ISO 8601 (14:35:00) formats",
+    "Batch generate 1 to 50 times with no-repeat sampling and chronological sorting along the chosen range",
+    "Client-side Web Crypto randomness with click-to-copy single times, Copy All, and TXT or 3-column CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Daily Time Slots",
+      "value": "86,400 (1s) · 1,440 (1m) · 24 (1h)"
+    },
+    {
+      "label": "Batch & Sampling",
+      "value": "1–50 times · Unique & Chronological"
+    },
+    {
+      "label": "Clock Formats",
+      "value": "24-hour · 12-hour AM/PM · ISO 8601"
+    },
+    {
+      "label": "Overnight & Privacy",
+      "value": "Cross-midnight supported · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Set your time range and step",
+      "description": "Enter a “Start time” and “End time” (including overnight windows like 22:00 to 06:00) or tap a preset such as “Full Day” or “Work Hours”, then choose a “Time step” from “Every second” to “1 hour”."
+    },
+    {
+      "title": "Choose quantity and sampling rules",
+      "description": "Select 1 to 50 under “Number of times”, keep “No repeated times” on for distinct picks, and enable “Sort chronologically” if you want results ordered from earliest to latest in the range."
+    },
+    {
+      "title": "Generate, switch format and export",
+      "description": "Click “Generate Times”, switch between “24-hour”, “12-hour AM/PM” and “ISO 8601” anytime, click any single card to copy it, or use “Copy”, “Export TXT” or “Export CSV”."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "QA testing and mock timestamps",
+      "description": "Generate realistic 24-hour or ISO 8601 timestamps for unit tests, calendar apps, shift schedulers, cron jobs and database seed files, including midnight and noon boundary checks."
+    },
+    {
+      "title": "Classroom clock-reading practice",
+      "description": "Teachers can generate 5-minute, 15-minute or 30-minute intervals to drill analog clock reading and 12-hour to 24-hour military time conversions with students."
+    },
+    {
+      "title": "Random check-ins and habit prompts",
+      "description": "Pick unexpected times during work hours or across the full day for experience-sampling studies, mindfulness reminders, quality audits or surprise giveaways."
+    },
+    {
+      "title": "Storytelling, games and role-play",
+      "description": "Assign believable timestamps to mystery clues, alibis, security logs, night-watch shifts or tabletop encounters using the “Overnight” or “Evening” presets."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this random time generator ensure fair, unbiased results?",
+      "answer": "Every valid time slot in your selected range and step size receives an exact uniform probability of 1 / N. The generator uses the browser's Web Crypto API (crypto.getRandomValues) with rejection sampling and Floyd's unique-subset algorithm, avoiding modulo bias and duplicate retries."
+    },
+    {
+      "question": "How do cross-midnight overnight time ranges like 22:00 to 06:00 work?",
+      "answer": "Whenever the start time is later than the end time, the generator automatically treats the window as an overnight span crossing midnight (00:00). For example, 22:00–06:00 at 1-minute steps samples uniformly across 481 minutes from 22:00 through 23:59 and 00:00 through 06:00, and chronological sorting places 22:xx before 00:xx."
+    },
+    {
+      "question": "What is the difference between 24-hour, 12-hour AM/PM and ISO 8601 formats?",
+      "answer": "24-hour format runs from 00:00 to 23:59 (e.g., 14:35), 12-hour format splits the day into AM and PM (e.g., 2:35 PM, with midnight as 12:00 AM and noon as 12:00 PM), and ISO 8601 always includes seconds in HH:MM:SS notation (e.g., 14:35:00). You can toggle formats after generating without rerolling."
+    },
+    {
+      "question": "How many possible time slots exist in a full 24-hour day?",
+      "answer": "A full 24-hour day (00:00 to 23:59:59) contains exactly 86,400 one-second slots, 1,440 one-minute slots, 288 five-minute slots, 96 fifteen-minute slots, 48 thirty-minute slots, or 24 whole-hour slots. The exact formula is 86,400 divided by the step length in seconds."
+    },
+    {
+      "question": "Can I generate unique random times and sort them in chronological order?",
+      "answer": "Yes. Keep “No repeated times” enabled to guarantee every generated timestamp appears at most once (up to the number of available slots in your range, maximum 50). Toggle “Sort chronologically” before or after generating to arrange the results in ascending order across your selected window."
+    },
+    {
+      "question": "Are my generated times private, and what is included in the CSV export?",
+      "answer": "All random generation, formatting and exports run 100% locally in your browser with zero server uploads. Clicking “Export CSV” downloads a UTF-8 spreadsheet containing three columns: 24-Hour time, 12-Hour AM/PM time, and Time of Day period label."
+    }
+  ],
+  "guide": {
+    "slotsTitle": "24-Hour Discrete Time Slot Scale & Uniform Probability",
+    "slotsIntro": "Dividing a 24-hour day (86,400 seconds) by a fixed step creates a finite set of equally likely time slots. Every slot has an exact selection probability of 1 / N under uniform Web Crypto sampling.",
+    "colStep": "Time Step",
+    "colSlots": "24h Slots (N)",
+    "colExactProb": "Probability / Slot",
+    "colPercent": "Percentage",
+    "colTypicalUse": "Typical Use",
+    "step1s": "Every second (1 s)",
+    "step1m": "1 minute (60 s)",
+    "step5m": "5 minutes (300 s)",
+    "step15m": "15 minutes (900 s)",
+    "step30m": "30 minutes (1,800 s)",
+    "step1h": "1 hour (3,600 s)",
+    "use1s": "Log timestamps, API fixtures, exact simulations",
+    "use1m": "General random clock picks, daily check-ins",
+    "use5m": "Classroom clock drills, appointment testing",
+    "use15m": "Quarter-hour scheduling, booking grids",
+    "use30m": "Half-hour meetings, broadcast blocks",
+    "use1h": "Hourly reminders, shift starts, game turns",
+    "slotsNote": "Formula: N = 86,400 ÷ step (in seconds) for a full day (00:00–23:59:59). For custom or overnight ranges, only grid points inside the chosen window are counted.",
+    "conversionTitle": "12-Hour vs. 24-Hour Clock Conversion Quick Reference",
+    "conversionIntro": "Midnight (00:00 = 12:00 AM) and noon (12:00 = 12:00 PM) are the two most commonly confused clock boundaries. Use this chart to verify 24-hour, 12-hour AM/PM and ISO 8601 equivalents.",
+    "col24h": "24-Hour",
+    "col12h": "12-Hour (AM/PM)",
+    "colIso": "ISO 8601",
+    "colMilestone": "Key Point / Period",
+    "convMidnight": "Midnight (start of day · Night)",
+    "convEarlyNight": "1 hour past midnight (Night)",
+    "convMorningStart": "Morning preset start (Morning)",
+    "convWorkStart": "Work Hours preset start (Morning)",
+    "convNoon": "Noon / Midday (Afternoon)",
+    "convEarlyAfternoon": "1 hour past noon (Afternoon)",
+    "convWorkEnd": "Work Hours preset end (Afternoon)",
+    "convEveningStart": "Evening preset start (Evening)",
+    "convOvernightStart": "Overnight preset start (Night)",
+    "convEndOfDay": "Last minute of the day (Night)",
+    "linkDateGenerator": "Need a random calendar day too? Try the Random Date Generator →",
+    "linkClassroomTimer": "Running timed drills or sessions? Open the Classroom Timer →"
+  },
+  "ui": {
+    "startLabel": "Start time",
+    "endLabel": "End time",
+    "overnightNotice": "Cross-midnight overnight range (wraps past 00:00)",
+    "presetsLabel": "Quick time presets",
+    "presetFullDay": "Full Day (00:00–23:59)",
+    "presetWorkHours": "Work Hours (09:00–17:00)",
+    "presetMorning": "Morning (06:00–12:00)",
+    "presetEvening": "Evening (18:00–23:00)",
+    "presetOvernight": "Overnight (22:00–06:00)",
+    "stepLabel": "Time step",
+    "step1s": "Every second",
+    "step1m": "1 min",
+    "step5m": "5 min",
+    "step15m": "15 min",
+    "step30m": "30 min",
+    "step1h": "1 hour",
+    "availableSlots": "Available time slots in range: {count}",
+    "countLabel": "Number of times",
+    "countHint": "From 1 to {max}",
+    "uniqueLabel": "No repeated times",
+    "uniqueHint": "Each time appears at most once",
+    "sortLabel": "Sort chronologically",
+    "sortHint": "Order results from earliest to latest in the selected range",
+    "generateButton": "Generate Times",
+    "regenerateButton": "Generate Again",
+    "resultsTitle": "Your Random Times",
+    "empty": "Set a time range and click “Generate Times” to pick random times.",
+    "formatLabel": "Display format",
+    "format24h": "24-hour (14:35)",
+    "format12h": "12-hour (2:35 PM)",
+    "formatIso": "ISO 8601 (14:35:00)",
+    "formatHint": "Switch formats or chronological sorting anytime without regenerating.",
+    "periodMorning": "Morning",
+    "periodAfternoon": "Afternoon",
+    "periodEvening": "Evening",
+    "periodNight": "Night",
+    "copyButton": "Copy All",
+    "copySingle": "Copy",
+    "copied": "Copied!",
+    "clickToCopy": "Click any time card to copy it individually",
+    "copyItemAria": "Copy {time}",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "csv24h": "24-Hour",
+    "csv12h": "12-Hour",
+    "csvPeriod": "Time of Day",
+    "summary": "Times: {count} · Range: {range} · Step: {step}",
+    "errorInvalidTime": "Please enter a valid start time and end time.",
+    "errorInvalidCount": "Please enter a number of times between 1 and {max}.",
+    "errorNoMatch": "No time slot at this step size falls inside the selected range. Try a smaller step or wider range.",
+    "errorNotEnough": "Only {available} unique time slots exist in this range, but you requested {count}. Reduce the count, pick a smaller step, or turn off “No repeated times”."
+  }
+}

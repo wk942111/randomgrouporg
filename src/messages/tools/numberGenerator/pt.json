@@ -158,6 +158,124 @@
       "resultSummary": "Quantidade: {count} · Números possíveis: {size}",
       "errorNotEnough": "Só {size} números diferentes atendem a estas opções. Reduza a quantidade ou marque “{option}”.",
       "pinNote": "Serve para rifas, códigos de sala, jogos e exercícios. Se for usar como PIN, marque “Evitar números fáceis de adivinhar”, não conte a ninguém e não repita o número em outro lugar."
+    },
+    "sixDigitNavLink": "6 dígitos"
+  },
+  "sixDigit": {
+    "name": "Gerador de Números Aleatórios de 6 Dígitos",
+    "title": "Gerador de Números Aleatórios de 6 Dígitos",
+    "subtitle": "Gere de 1 a 50 números aleatórios de 6 dígitos (000000–999999 com zeros à esquerda ou 100000–999999). Inclui modo sem repetições, exibição agrupada 3+3, cópia em um clique e exportação TXT/CSV.",
+    "metaTitle": "Gerador de Número Aleatório de 6 Dígitos | 000000–999999",
+    "metaDescription": "Gere de 1 a 50 números aleatórios de 6 dígitos grátis com Web Crypto (000000–999999 ou 100000–999999), sem duplicatas, cópia rápida e tabela exata de colisões.",
+    "directAnswer": "Um gerador de números aleatórios de 6 dígitos cria códigos imparciais de 000000 a 999999 (1.000.000 combinações, ~19,93 bits de entropia) ou inteiros estritos de 100000 a 999999 (900.000 combinações, ~19,78 bits) localmente via Web Crypto. Ideal para códigos OTP temporários, rifas e dados de teste—não para senhas fixas.",
+    "features": [
+      "Gere de 1 a 50 números de 6 dígitos sem viés de uma só vez via Web Crypto",
+      "Alterne entre zeros à esquerda (000000–999999, 1.000.000) e inteiros estritos (100000–999999, 900.000)",
+      "Modo opcional sem duplicatas e exibição legível em blocos 3+3 (482 910)",
+      "Clique em qualquer código para copiar 6 dígitos puros, além de exportar TXT e CSV",
+      "Execução 100% local no navegador com tabela exata de entropia e colisão do aniversário"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espaço 000000–999999",
+        "value": "1.000.000 (~19,93 bits)"
+      },
+      {
+        "label": "Espaço 100000–999999",
+        "value": "900.000 (~19,78 bits)"
+      },
+      {
+        "label": "Limiar de 50% colisão",
+        "value": "N = 1.178 (50,02%)"
+      },
+      {
+        "label": "Lote e gerador",
+        "value": "1–50 códigos · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Defina a quantidade e zeros à esquerda",
+        "description": "Escolha quantos números de 6 dígitos deseja gerar (1 a 50). Deixe “Permitir zeros à esquerda (000000–999999)” marcado para códigos completos ou desmarque para inteiros de 100000 a 999999."
+      },
+      {
+        "title": "Configure duplicatas e formato visual",
+        "description": "Mantenha “Sem números repetidos” ativado para lotes únicos. Se quiser leitura mais fácil na tela, ative “Exibição agrupada (482 910)”—a cópia continua sempre sem espaços."
+      },
+      {
+        "title": "Gere, copie ou exporte",
+        "description": "Clique em “Gerar número de 6 dígitos” (ou “Gerar novamente”). Clique em qualquer código para copiar os 6 dígitos puros ou use “Copiar tudo”, “Exportar TXT” e “Exportar CSV”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Quantos números de 6 dígitos existem?",
+        "answer": "De 000000 a 999999 existem exatamente 1.000.000 combinações (~19,93 bits de entropia). Sem zeros à esquerda, os inteiros estritos de 100000 a 999999 totalizam exatamente 900.000 combinações (~19,78 bits)—100 vezes mais do que códigos de 4 dígitos."
+      },
+      {
+        "question": "Quando começam a ocorrer colisões entre números aleatórios de 6 dígitos?",
+        "answer": "Pelo paradoxo do aniversário, ao sortear N códigos independentes com reposição em 1.000.000 possibilidades, a chance exata de ao menos uma repetição é 0,49% em N = 100, 11,73% em N = 500, 39,33% em N = 1.000 e supera 50% em N = 1.178 (50,02%). No espaço de 900.000, supera 50% em N = 1.118 (50,05%)."
+      },
+      {
+        "question": "Um número de 6 dígitos é seguro como senha permanente?",
+        "answer": "Não. Com no máximo ~19,93 bits de entropia (1 milhão de combinações), ataques offline quebram um código de 6 dígitos em milissegundos. Use-o apenas para códigos OTP de curta duração com limite de tentativas, sorteios, senhas de fila ou dados de teste."
+      },
+      {
+        "question": "A exibição agrupada (482 910) inclui espaço ao copiar?",
+        "answer": "Não. O agrupamento 3+3 serve apenas para facilitar a leitura visual. Copiar um código individual, usar “Copiar tudo” ou exportar TXT/CSV gera sempre os 6 dígitos puros (482910)."
+      },
+      {
+        "question": "Como manter zeros à esquerda ao abrir o CSV no Excel?",
+        "answer": "O arquivo CSV grava o código intacto (como 004819), mas planilhas costumam remover zeros iniciais ao interpretar a coluna como número. Importe o CSV pelo assistente de dados e defina a coluna como Texto."
+      },
+      {
+        "question": "Os números são realmente aleatórios e privados?",
+        "answer": "Sim. Cada sorteio usa a API Web Crypto do navegador com amostragem por rejeição (sem viés de módulo), dando chance idêntica a todos os valores. Tudo roda localmente no seu dispositivo e nada é enviado ao servidor."
+      }
+    ],
+    "ui": {
+      "countLabel": "Quantidade de números de 6 dígitos",
+      "countHint": "De 1 a {max} por vez",
+      "leadingZeroLabel": "Permitir zeros à esquerda (000000–999999)",
+      "leadingZeroHint": "Ativado: 1.000.000 códigos ({on}). Desativado: 900.000 inteiros ({off}).",
+      "uniqueLabel": "Sem números repetidos",
+      "uniqueHint": "Garante que todos os códigos do mesmo lote sejam únicos",
+      "groupedLabel": "Exibição agrupada (482 910)",
+      "groupedHint": "Apenas visual; a cópia sempre mantém os 6 dígitos puros",
+      "generateButton": "Gerar número de 6 dígitos",
+      "regenerateButton": "Gerar novamente",
+      "resultsTitle": "Números de 6 dígitos gerados",
+      "empty": "Clique em “Gerar número de 6 dígitos” para criar um código.",
+      "resultSummary": "Qtd.: {count} · Espaço: {size} ({range})",
+      "clickToCopy": "Clique em qualquer código para copiar 6 dígitos puros",
+      "copySingle": "Copiar {code}",
+      "copyButton": "Copiar tudo",
+      "copied": "Copiado!",
+      "exportTxt": "Exportar TXT",
+      "exportCsv": "Exportar CSV",
+      "csvIndex": "#",
+      "csvNumber": "Número de 6 dígitos",
+      "historyTitle": "Sorteios recentes",
+      "clearHistory": "Limpar histórico",
+      "securityTip": "Ideal para OTPs temporários, rifas, senhas de atendimento e dados de teste—não use como senha fixa de longo prazo."
+    },
+    "guide": {
+      "title": "Combinações de 6 Dígitos e Matemática de Colisão",
+      "intro": "Com amostragem uniforme via Web Crypto, todos os números de 6 dígitos têm a mesma probabilidade. Veja abaixo os tamanhos exatos de espaço, entropia e probabilidades de colisão em sorteios com reposição.",
+      "spaceLeadingTitle": "Com zeros à esquerda (000000–999999)",
+      "spaceLeadingDetail": "{count} combinações exatas · ~{bits} bits de entropia · 50% de colisão em N = {threshold}",
+      "spaceStrictTitle": "Inteiros estritos de 6 dígitos (100000–999999)",
+      "spaceStrictDetail": "{count} combinações exatas · ~{bits} bits de entropia · 50% de colisão em N = {threshold}",
+      "tableTitle": "Probabilidade de Colisão do Aniversário (Com Reposição)",
+      "tableCaption": "Probabilidade exata de ocorrer ao menos uma duplicata ao sortear N códigos independentes de 6 dígitos com reposição.",
+      "colDraws": "Sorteios (N)",
+      "colWithLeading": "000000–999999 (1.000.000)",
+      "colStrict": "100000–999999 (900.000)",
+      "thresholdBadge": "≥50%",
+      "safetyTitle": "Quando usar códigos de 6 dígitos vs. senhas longas",
+      "safetyBody": "Com cerca de 19,93 bits de entropia (1.000.000 combinações), códigos de 6 dígitos funcionam muito bem para verificação em duas etapas (OTP) com prazo curto e limite de tentativas, bilhetes de sorteio e testes de software—mas nunca como senha estática de longo prazo.",
+      "linkPassword": "Precisa de uma senha forte? Abrir Gerador de Senhas Aleatórias",
+      "linkFourDigit": "Precisa de códigos menores? Abrir Gerador de 4 Dígitos"
     }
   }
 }
