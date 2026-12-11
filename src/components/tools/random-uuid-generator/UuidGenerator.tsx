@@ -204,7 +204,7 @@ export function UuidGenerator() {
           <OptionToggle
             label={t('formatLabel')}
             value={format}
-            options={FORMAT_LIST.map((f) => ({ value: f, label: t(`formats.${f}`) }))}
+            options={FORMAT_LIST.map((f) => ({ value: f, label: t.raw(`formats.${f}`) as string }))}
             onChange={setFormat}
           />
 

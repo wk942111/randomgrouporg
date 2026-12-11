@@ -136,7 +136,7 @@ export async function UuidStructureGuide({ locale }: { locale: string }) {
             {t('formatNoteTitle')}
           </h3>
           <p dir="auto" className="mt-1 text-sm leading-relaxed text-neutral-600 break-words">
-            {t('formatNoteBody')}
+            {t.raw('formatNoteBody') as string}
           </p>
         </div>
       </div>
