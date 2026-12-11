@@ -1,0 +1,227 @@
+{
+  "name": "Selector con Peso",
+  "summary": "Asigna pesos personalizados, consulta probabilidades exactas al instante y extrae 1–100 opciones con o sin reemplazo usando Web Crypto.",
+  "seoKeywords": {
+    "primary": "selector con peso",
+    "secondary": [
+      "sorteo ponderado",
+      "probabilidad personalizada",
+      "muestreo sin reemplazo",
+      "rifa por boletos"
+    ]
+  },
+  "meta": {
+    "title": "Selector con Peso — Sorteo Ponderado Online Gratis",
+    "description": "Selector con peso gratis para sorteo ponderado, barras de probabilidad en vivo, Web Crypto de 53 bits y exportación CSV local en tu navegador."
+  },
+  "title": "Selector con Peso",
+  "subtitle": "Asigna pesos numéricos a cada opción, verifica porcentajes exactos en vivo y realiza extracciones imparciales con o sin reemplazo en tu navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Selector con Peso",
+    "howTo": "Cómo Hacer un Sorteo Ponderado",
+    "useCases": "Usos con Probabilidad Personalizada",
+    "faq": "Preguntas Frecuentes sobre Muestreo Ponderado"
+  },
+  "directAnswer": "Un selector con peso elige opciones en proporción exacta a sus pesos numéricos mediante aleatoriedad Web Crypto de 53 bits en el navegador. La probabilidad inicial equivale al peso dividido entre el total (ej.: 5:3:2 da 50%, 30% y 20%). Extrae de 1 a 100 resultados con o sin reemplazo y exporta CSV localmente.",
+  "features": [
+    "Editor estructurado para nombres y pesos enteros o decimales (0 a 1.000.000) con barras de porcentaje en vivo",
+    "Importación por pegado masivo con líneas Nombre, Peso separadas por coma, dos puntos, tabulador o barra",
+    "Muestreo Web Crypto de 53 bits sobre distribución acumulada (CDF) con búsqueda binaria O(log n)",
+    "Modos con reemplazo (cuotas constantes) y sin reemplazo (renormalización automática) para 1 a 100 extracciones",
+    "Barras de aciertos observados frente a expectativa teórica en lotes de 2+ sorteos y exportación TXT o CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Extracciones por Lote",
+      "value": "1 a 100 sorteos por ronda"
+    },
+    {
+      "label": "Precisión de Pesos",
+      "value": "0 a 1.000.000 (hasta 4 decimales)"
+    },
+    {
+      "label": "Motor Aleatorio",
+      "value": "Web Crypto 53 bits + búsqueda CDF"
+    },
+    {
+      "label": "Privacidad y Exportación",
+      "value": "100% local en navegador · TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ingresa opciones y pesos numéricos",
+      "description": "Escribe cada nombre y peso positivo en el editor o abre Pegado Masivo para cargar pares Nombre, Peso. Las barras de porcentaje se actualizan al instante."
+    },
+    {
+      "title": "Elige modo de reemplazo y cantidad",
+      "description": "Selecciona Con Reemplazo para mantener probabilidades constantes o Sin Reemplazo para retirar ganadores y renormalizar los pesos, ajustando de 1 a 100 extracciones."
+    },
+    {
+      "title": "Sortea, revisa estadísticas y exporta",
+      "description": "Pulsa Sortear para obtener resultados criptográficamente justos. Con 2 o más extracciones, compara aciertos reales con la expectativa teórica y exporta TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rifa por boletos y sorteo ponderado",
+      "description": "Asigna como peso el número de boletos de cada participante para que quien tiene 10 boletos obtenga exactamente diez veces la probabilidad de quien tiene 1."
+    },
+    {
+      "title": "Tablas de botín con probabilidad personalizada",
+      "description": "Modela tasas de aparición en RPG o gacha con decimales como 0.5, 4.5 y 95, y ejecuta 50 o 100 pruebas para observar la varianza."
+    },
+    {
+      "title": "Premios únicos y muestreo sin reemplazo",
+      "description": "Retira automáticamente a cada ganador y renormaliza los pesos restantes en sorteos multipremio o loterías de orden de draft."
+    },
+    {
+      "title": "Turnos de clase y sorteo ponderado equitativo",
+      "description": "Asigna mayor peso a estudiantes o integrantes que han participado menos, equilibrando las selecciones sin perder la imparcialidad."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo calcula las probabilidades exactas este selector con peso?",
+      "answer": "Cada opción activa recibe una probabilidad inicial igual a su peso dividido entre la suma de los pesos positivos. Con pesos 5, 3 y 2 (suma 10), las cuotas exactas son 50,0%, 30,0% y 20,0%."
+    },
+    {
+      "question": "¿Qué diferencia hay entre sorteo con reemplazo y sin reemplazo?",
+      "answer": "Con reemplazo, todas las opciones permanecen en la urna con cuotas fijas y pueden repetirse. Sin reemplazo, cada ganador sale del conjunto, el resto se renormaliza y el límite es el total de opciones activas."
+    },
+    {
+      "question": "¿Puedo introducir pesos decimales o peso cero?",
+      "answer": "El editor y el pegado masivo admiten hasta 4 decimales (como 0.25 o 12.75) y enteros hasta 1.000.000. Poner peso 0 excluye temporalmente la opción con 0,0% sin borrar su nombre."
+    },
+    {
+      "question": "¿Cómo se calcula la expectativa teórica en varias extracciones?",
+      "answer": "Con reemplazo, la expectativa equivale al número de extracciones por la cuota base. Sin reemplazo, el cálculo obtiene la probabilidad exacta de inclusión en k extracciones secuenciales."
+    },
+    {
+      "question": "¿Por qué usa Web Crypto de 53 bits en lugar de Math.random()?",
+      "answer": "Combinar enteros seguros de 21 y 32 bits de crypto.getRandomValues crea un flotante de 53 bits en [0, 1), eliminando sesgos de módulo y patrones predecibles incluso con pesos dispares."
+    },
+    {
+      "question": "¿Se suben mis listas o pesos a algún servidor?",
+      "answer": "Todos los cálculos de peso, búsquedas binarias, borradores locales y exportaciones TXT o CSV se ejecutan únicamente en tu navegador. Ningún dato sale hacia servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Algoritmos de Muestreo Ponderado y Referencia",
+    "intro": "Este selector con peso emplea función de distribución acumulada (CDF), búsqueda binaria y entropía Web Crypto de 53 bits. Compara aquí algoritmos y modos de extracción.",
+    "algoTableTitle": "Comparación de Complejidad de Algoritmos Ponderados",
+    "colAlgorithm": "Algoritmo",
+    "colPreprocess": "Preparación",
+    "colDrawTime": "Por Extracción",
+    "colWithoutReplacement": "Sin Reemplazo",
+    "colScale": "Uso Ideal",
+    "algos": {
+      "cdfLinear": {
+        "name": "Escaneo Lineal de CDF",
+        "withoutReplacement": "Fácil (borrar y reescanear)",
+        "scale": "Listas estáticas pequeñas (< 15 ítems)"
+      },
+      "cdfBinary": {
+        "name": "Suma Acumulada CDF + Búsqueda Binaria (Usado Aquí)",
+        "withoutReplacement": "Reconstruye prefijo restante",
+        "scale": "Edición interactiva y lotes de 1–100"
+      },
+      "voseAlias": {
+        "name": "Método Alias de Vose",
+        "withoutReplacement": "Requiere reconstruir toda la tabla",
+        "scale": "Millones de sorteos con pesos fijos y reemplazo"
+      },
+      "withoutRep": {
+        "name": "Renormalización Secuencial (o Efraimidis–Spirakis)",
+        "withoutReplacement": "Retiro secuencial exacto nativo",
+        "scale": "Premios únicos; flujos Top-k usan O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Selección Uniforme frente a Modos Ponderados",
+    "modeCompareIntro": "Elige selección uniforme si todos tienen igualdad de oportunidades, o modos ponderados cuando varían boletos, niveles o tasas.",
+    "modeColFactor": "Criterio",
+    "modeColUniform": "Selector Uniforme",
+    "modeColWithRep": "Ponderado (Con Reemplazo)",
+    "modeColWithoutRep": "Ponderado (Sin Reemplazo)",
+    "modeRows": {
+      "formula": {
+        "label": "Fórmula de Cuota",
+        "uniform": "1 / n para cada entrada",
+        "withRep": "wᵢ / Σw constante",
+        "withoutRep": "wᵢ / Σw_restante en cada turno"
+      },
+      "repeats": {
+        "label": "Repeticiones",
+        "uniform": "Interruptor opcional",
+        "withRep": "Permitidas en 1–100 sorteos",
+        "withoutRep": "Sin repetición (máx. = activos)"
+      },
+      "bestFor": {
+        "label": "Mejor Aplicación",
+        "uniform": "Turnos de aula y rifas 1:1",
+        "withRep": "Simulación de botín y ensayos independientes",
+        "withoutRep": "Sorteos multipremio y loterías de draft"
+      }
+    },
+    "exampleTitle": "Ejemplo Práctico de Renormalización 5 : 3 : 2",
+    "exampleBody": "Tres ítems con pesos 5, 3 y 2 suman 10, dando cuotas de 50,0%, 30,0% y 20,0%. Sin reemplazo, si w = 5 gana la ronda 1, la suma restante baja a 5: w = 3 sube de 30,0% a 60,0% y w = 2 sube de 20,0% a 40,0%.",
+    "privacyTitle": "Web Crypto 53 Bits y Cero Subidas",
+    "privacyBody": "Cada extracción forma una mantisa IEEE-754 completa mediante crypto.getRandomValues y muestreo por rechazo. Todo se procesa offline en la memoria del navegador sin envíos externos.",
+    "relatedToolsPrompt": "¿Necesitas selección uniforme, barajar listas u orden de draft?",
+    "linkNamePicker": "Selector de Nombres",
+    "linkListRandomizer": "Aleatorizador de Listas",
+    "linkDraftOrder": "Generador de Orden de Draft"
+  },
+  "ui": {
+    "itemsHeading": "Opciones y pesos",
+    "activeSummary": "{active} ítems · Peso total {total}",
+    "bulkPasteToggle": "Pegado masivo",
+    "bulkPasteClose": "Ocultar pegado",
+    "sampleButton": "Cargar ejemplo",
+    "equalWeightsButton": "Pesos iguales",
+    "bulkPasteLabel": "Pega una opción por línea (Nombre, Peso)",
+    "bulkPastePlaceholder": "Premio Mayor, 1\nCupón Segundo Lugar, 3\nPaquete Sorpresa, 6",
+    "bulkReplaceButton": "Reemplazar lista",
+    "bulkAppendButton": "Añadir filas",
+    "errorBulkEmpty": "Introduce al menos una línea con nombre para importar.",
+    "sampleItems": "Boleto VIP (5 entradas), 5\nPatrocinador Oro (3 entradas), 3\nMiembro Estándar (2 entradas), 2\nInvitado (1 entrada), 1",
+    "itemNameLabel": "Nombre de opción",
+    "itemNamePlaceholder": "Opción {index}",
+    "removeItemAria": "Eliminar opción {index}",
+    "weightLabel": "Peso",
+    "addOptionButton": "+ Añadir opción",
+    "modeLabel": "Modo de muestreo",
+    "modeWithReplacement": "Con reemplazo",
+    "modeWithoutReplacement": "Sin reemplazo",
+    "modeWithReplacementHint": "Las opciones permanecen en el sorteo; un mismo ítem puede salir varias veces con cuota fija.",
+    "modeWithoutReplacementHint": "Cada ganador se retira tras salir y los pesos restantes se renormalizan automáticamente.",
+    "drawCountLabel": "Número de extracciones",
+    "drawCountHint": "Extrae de 1 a 100 veces. Con 2+ se muestran aciertos reales vs. expectativa teórica.",
+    "drawCountCappedHint": "Sin reemplazo, el máximo es de {count} opciones activas únicas.",
+    "errorNoActiveItems": "Añade al menos una opción con nombre y peso mayor que 0.",
+    "pickButton": "Sortear con Peso",
+    "pickManyButton": "Sortear {count} Opciones",
+    "clearButton": "Limpiar",
+    "resultsTitle": "Resultados del sorteo",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "rollingLabel": "Sorteando…",
+    "winnerLabel": "Ganador elegido",
+    "winnerMeta": "Peso {weight} · {share} de probabilidad",
+    "batchSummary": "{draws} extracciones · {mode} · Peso total {total}",
+    "pickRowMeta": "p={weight} · {share}",
+    "statsHeading": "Aciertos observados vs. expectativa teórica",
+    "statsHitsLabel": "{hits} aciertos ({observedPct})",
+    "statsExpectedLabel": "esp. {expected} ({expectedPct})",
+    "emptyState": "Ajusta los pesos a la izquierda y pulsa Sortear para ejecutar una extracción ponderada justa en el navegador.",
+    "txtSummaryLine": "Sorteo ponderado ({mode}) — {draws} extracciones · Peso total {total}",
+    "csvIndex": "Turno",
+    "csvOption": "Opción",
+    "csvWeight": "Peso",
+    "csvShare": "Cuota (%)",
+    "csvObserved": "Aciertos Reales",
+    "csvExpected": "Expectativa"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "name": "加权随机抽签",
+  "summary": "为每个选项设置自定义权重，实时查看精确中签概率，基于浏览器 Web Crypto 随机数支持 1–100 次有放回或无放回加权抽样。",
+  "seoKeywords": {
+    "primary": "加权随机抽签",
+    "secondary": [
+      "按权重抽奖",
+      "自定义概率抽签",
+      "无放回加权抽样",
+      "权重随机选择器"
+    ]
+  },
+  "meta": {
+    "title": "加权随机抽签 — 自定义概率与按权重抽奖工具",
+    "description": "免费在线加权随机抽签工具，支持自定义概率比例条、1–100 次有放回或无放回抽样、53 位 Web Crypto 安全随机与 CSV 导出，全程浏览器本地运行按权重抽奖。"
+  },
+  "title": "加权随机抽签",
+  "subtitle": "为每个候选项设定整数或小数权重，实时核对精确中签百分比，在浏览器本地执行无偏的有放回或无放回加权抽样。",
+  "sectionTitles": {
+    "quickFacts": "加权随机抽签核心规格",
+    "howTo": "如何进行自定义概率抽签",
+    "useCases": "按权重抽奖与分配场景",
+    "faq": "权重随机选择器常见问题"
+  },
+  "directAnswer": "加权随机抽签是一种按选项数值权重比例分配中签概率的本地随机工具，基于浏览器 53 位 Web Crypto 加密随机数与前缀和二分查找运行。每个选项的首次概率等于自身权重除以总权重（例如 5:3:2 对应 50%、30% 与 20%），支持 1 至 100 次有放回或无放回抽样、实测期望对照及零上传导出。",
+  "features": [
+    "结构化选项编辑器支持 0 至 1,000,000 的整数或最多 4 位小数权重，并实时展示中签概率条",
+    "批量粘贴导入支持按逗号、冒号、分号、制表符或竖线解析“名称, 权重”格式数据",
+    "采用 53 位高精度 Web Crypto 均匀浮点数与 O(log n) 累计分布函数（CDF）二分查找",
+    "支持 1 至 100 次有放回恒定概率抽样与无放回自动重归一化抽样，避免重复中签",
+    "抽取 2 次及以上时自动呈现实际命中次数与理论期望对比条，并支持一键复制及 TXT/CSV 本地导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "单批抽取上限",
+      "value": "每次 1 至 100 轮抽样"
+    },
+    {
+      "label": "权重数值精度",
+      "value": "0 至 1,000,000（支持 4 位小数）"
+    },
+    {
+      "label": "核心随机算法",
+      "value": "53 位 Web Crypto + CDF 二分查找"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "录入选项名称与权重数值",
+      "description": "在结构化行编辑器中输入各候选项的名称与正数权重，或点击批量粘贴一次性导入“名称, 权重”列表。每行右侧的百分比与比例条会即时刷新，便于核对理论中签率。"
+    },
+    {
+      "title": "选择放回模式与抽取次数",
+      "description": "需要恒定概率模拟时选“有放回”，需要不重复中签时选“无放回”自动重归一化剩余权重，并将抽取次数设定在 1 至 100 之间。"
+    },
+    {
+      "title": "执行抽签、核对分布并导出",
+      "description": "点击抽取按钮即可生成无偏结果。抽取 2 次及以上时可查看实测命中与理论期望对照条，并通过工具栏一键复制或导出 TXT 与 CSV 文件。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "多票池与积分档位按权重抽奖",
+      "description": "在年会或社区活动中，将每位参与者持有的奖券数或积分直接填作权重，使持有 10 票者的中签机会严格等于 1 票者的 10 倍。"
+    },
+    {
+      "title": "游戏掉落率模拟与自定义概率抽签",
+      "description": "输入如 0.5、4.5、95 等小数权重来模拟 RPG 装备掉率、卡池保底或桌游事件表，连续抽取 50 至 100 次直观检验实际波动与理论期望。"
+    },
+    {
+      "title": "赞助商席位与无放回加权抽样",
+      "description": "在多奖项评选或选秀乐透中启用无放回模式，中签者自动移出池外且剩余权重即时重新归一化，确保每人最多获得一个席位。"
+    },
+    {
+      "title": "课堂轮值与团队权重随机选择器",
+      "description": "为近期发言较少或尚未值日的成员赋予更高权重，既保留随机新鲜感，又避免同一名学生或成员连续被抽中。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "加权随机抽签如何计算每个选项的精确中签概率？",
+      "answer": "加权随机抽签将每个有效选项的权重除以全部正数权重之和，得到首次抽取的精确概率。例如权重为 5、3、2（总权重 10）时，三项的中签率严格为 50.0%、30.0% 与 20.0%。"
+    },
+    {
+      "question": "有放回抽样与无放回加权抽样有什么核心区别？",
+      "answer": "有放回抽样每次抽取后将选项放回池中，各轮概率保持不变且允许重复中签；无放回抽样在每轮移出已中签选项并对剩余权重重新归一化，单批最多抽取当前有效选项数。"
+    },
+    {
+      "question": "可以输入小数权重或把某项权重设为 0 吗？",
+      "answer": "结构化输入框与批量粘贴均支持最高 4 位小数（如 0.25 或 12.75）及最高 1,000,000 的数值。将某项权重设为 0 会让其中签率变为 0.0% 并暂时排除在抽样池外，而无需删除该行。"
+    },
+    {
+      "question": "多轮抽签的理论期望命中次数是如何算出来的？",
+      "answer": "有放回模式下，每项理论期望命中次数等于总抽取次数乘以基础概率份额；无放回模式下，程序通过数值积分计算每个选项在前 k 轮顺序重归一化抽样中被选中的精确纳入概率。"
+    },
+    {
+      "question": "为什么使用 53 位 Web Crypto 随机数而不使用 Math.random()？",
+      "answer": "将 crypto.getRandomValues 生成的 21 位与 32 位安全无偏整数拼接为完整 53 位双精度浮点小数 [0, 1)，可消除常见取模偏差与伪随机周期规律，确保大小权重悬殊时仍严格按比例命中。"
+    },
+    {
+      "question": "录入的候选名单、权重和抽奖记录会上传到服务器吗？",
+      "answer": "所有权重解析、前缀和二分查找、本地草稿保存以及 TXT/CSV 导出均在浏览器内存中离线完成，任何名单、权重和抽签结果都不会上传至外部服务器。"
+    }
+  ],
+  "guide": {
+    "title": "加权随机算法选型与概率参考",
+    "intro": "这套加权随机抽签工具采用累计分布函数（CDF）前缀和结合二分查找与 53 位 Web Crypto 安全熵源。下表汇总了常见加权抽样算法复杂度与抽样模式选型要点。",
+    "algoTableTitle": "常见加权随机算法复杂度对比",
+    "colAlgorithm": "算法方案",
+    "colPreprocess": "预处理",
+    "colDrawTime": "单次抽取",
+    "colWithoutReplacement": "无放回支持",
+    "colScale": "适用规模与场景",
+    "algos": {
+      "cdfLinear": {
+        "name": "线性扫描 CDF",
+        "withoutReplacement": "较易（删项后重扫）",
+        "scale": "极小静态列表（小于 15 项）"
+      },
+      "cdfBinary": {
+        "name": "CDF 前缀和 + 二分查找（本站采用）",
+        "withoutReplacement": "重建剩余前缀和即可",
+        "scale": "实时编辑权重与 1–100 次交互抽样"
+      },
+      "voseAlias": {
+        "name": "Vose 别名法（Alias Method）",
+        "withoutReplacement": "需整体重建别名表",
+        "scale": "权重固定且需百万级有放回高频采样"
+      },
+      "withoutRep": {
+        "name": "无放回重归一化抽样（大流式可用 Efraimidis–Spirakis）",
+        "withoutReplacement": "原生支持精确顺序移出",
+        "scale": "多奖档不重复抽奖；海量流式 Top-k 用 O(n log k)"
+      }
+    },
+    "modeCompareTitle": "等概率点名 vs 有放回 / 无放回加权抽样选型对比",
+    "modeCompareIntro": "若所有参与者机会均等，优先使用等概率点名；若存在奖券数量、会员倍率或掉率差异，则根据是否允许重复中签选择对应加权模式。",
+    "modeColFactor": "对比维度",
+    "modeColUniform": "等概率点名",
+    "modeColWithRep": "有放回加权抽样",
+    "modeColWithoutRep": "无放回加权抽样",
+    "modeRows": {
+      "formula": {
+        "label": "概率计算公式",
+        "uniform": "每项恒为 1 / n",
+        "withRep": "每轮恒为 wᵢ / Σw",
+        "withoutRep": "每轮按剩余项重算 wᵢ / Σw_剩余"
+      },
+      "repeats": {
+        "label": "是否允许重复",
+        "uniform": "可按需开关去重",
+        "withRep": "允许重复（1–100 轮独立）",
+        "withoutRep": "绝不重复（上限为有效项数）"
+      },
+      "bestFor": {
+        "label": "典型适用场景",
+        "uniform": "课堂公平点名与单票抽奖",
+        "withRep": "掉率蒙特卡洛测试与独立试验",
+        "withoutRep": "多奖项乐透与选秀顺位抽签"
+      }
+    },
+    "exampleTitle": "5 : 3 : 2 精确概率与重归一化算例",
+    "exampleBody": "三项权重分别为 5、3、2（总权重 10），首轮理论概率为 50.0%、30.0% 与 20.0%。在无放回模式下若 w = 5 首轮中签移出，剩余总权重变为 5，此时 w = 3 立即升至 60.0%，w = 2 升至 40.0%。",
+    "privacyTitle": "53 位 Web Crypto 与零上传隐私边界",
+    "privacyBody": "每次抽取均通过浏览器 crypto.getRandomValues 拒绝采样拼接完整 53 位尾数浮点数。所有运算与导出严格限制在本机浏览器内，不向服务器发送任何名单或权重。",
+    "relatedToolsPrompt": "需要等概率点名、列表洗牌或选秀乐透顺位？",
+    "linkNamePicker": "随机点名器",
+    "linkListRandomizer": "列表随机排序",
+    "linkDraftOrder": "选秀顺位生成器"
+  },
+  "ui": {
+    "itemsHeading": "选项与权重设置",
+    "activeSummary": "{active} 个选项 · 总权重 {total}",
+    "bulkPasteToggle": "批量粘贴",
+    "bulkPasteClose": "收起批量粘贴",
+    "sampleButton": "载入示例",
+    "equalWeightsButton": "重置均等权重",
+    "bulkPasteLabel": "每行粘贴一项（格式：名称, 权重）",
+    "bulkPastePlaceholder": "一等奖, 1\n二等奖代金券, 3\n纪念周边礼包, 6",
+    "bulkReplaceButton": "替换列表",
+    "bulkAppendButton": "追加到末尾",
+    "errorBulkEmpty": "请至少输入一行包含名称的选项再导入。",
+    "sampleItems": "一等奖（5 票）, 5\n二等奖（3 票）, 3\n三等奖（2 票）, 2\n参与奖（1 票）, 1",
+    "itemNameLabel": "选项名称",
+    "itemNamePlaceholder": "选项 {index}",
+    "removeItemAria": "删除第 {index} 项",
+    "weightLabel": "权重",
+    "addOptionButton": "+ 添加选项",
+    "modeLabel": "抽样模式",
+    "modeWithReplacement": "有放回抽样",
+    "modeWithoutReplacement": "无放回抽样",
+    "modeWithReplacementHint": "每次抽中后选项留在池内，各轮中签概率保持不变且可重复抽中。",
+    "modeWithoutReplacementHint": "抽中后自动移出该选项，剩余选项的权重与中签概率即时重新归一化。",
+    "drawCountLabel": "抽取次数",
+    "drawCountHint": "支持 1 至 100 次；抽取 2 次及以上将展示实测命中与理论期望对照条。",
+    "drawCountCappedHint": "无放回模式最多抽取 {count} 个不重复有效选项。",
+    "errorNoActiveItems": "请至少保留一个名称非空且权重高于 0 的有效选项。",
+    "pickButton": "开始加权抽签",
+    "pickManyButton": "抽取 {count} 次",
+    "clearButton": "清空",
+    "resultsTitle": "抽签结果",
+    "copyButton": "复制结果",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "rollingLabel": "正在抽签…",
+    "winnerLabel": "中签结果",
+    "winnerMeta": "权重 {weight} · 当轮概率 {share}",
+    "batchSummary": "共抽取 {draws} 次 · {mode} · 总权重 {total}",
+    "pickRowMeta": "权重 {weight} · {share}",
+    "statsHeading": "实测命中次数 vs 理论期望对照",
+    "statsHitsLabel": "实测 {hits} 次 ({observedPct})",
+    "statsExpectedLabel": "期望 {expected} ({expectedPct})",
+    "emptyState": "在左侧编辑选项与权重后，点击抽签按钮即可在浏览器本地运行公平的加权随机抽样。",
+    "txtSummaryLine": "加权抽签结果（{mode}）— 共 {draws} 次 · 总权重 {total}",
+    "csvIndex": "轮次",
+    "csvOption": "选项名称",
+    "csvWeight": "权重",
+    "csvShare": "当轮概率 (%)",
+    "csvObserved": "实测命中",
+    "csvExpected": "理论期望"
+  }
+}

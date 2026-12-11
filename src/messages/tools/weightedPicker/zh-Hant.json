@@ -1,0 +1,227 @@
+{
+  "name": "加權隨機抽籤",
+  "summary": "為每個選項設定自訂權重，即時預覽精確中獎機率，採用瀏覽器 Web Crypto 隨機數支援 1–100 次有放回或無放回加權抽樣。",
+  "seoKeywords": {
+    "primary": "加權隨機抽籤",
+    "secondary": [
+      "按權重抽獎",
+      "自訂機率抽籤",
+      "無放回加權抽樣",
+      "權重隨機選擇器"
+    ]
+  },
+  "meta": {
+    "title": "加權隨機抽籤 — 自訂機率與按權重抽獎工具",
+    "description": "免費線上加權隨機抽籤工具，提供自訂機率比例條、1–100 次有放回或無放回抽樣、53 位元 Web Crypto 安全隨機與 CSV 匯出，全程於瀏覽器本機公平按權重抽獎。"
+  },
+  "title": "加權隨機抽籤",
+  "subtitle": "為每個候選項輸入整數或小數權重，即時核對精確中獎百分比，直接在瀏覽器本機執行無偏的有放回或無放回加權抽樣。",
+  "sectionTitles": {
+    "quickFacts": "加權隨機抽籤核心規格",
+    "howTo": "如何進行自訂機率抽籤",
+    "useCases": "按權重抽獎與實務場景",
+    "faq": "權重隨機選擇器常見問題"
+  },
+  "directAnswer": "加權隨機抽籤是依選項數值權重比例分配中獎機率的本機隨機工具，透過瀏覽器 53 位元 Web Crypto 加密隨機數與前綴和二分搜尋運作。每項首次機率等於自身權重除以總權重（如 5:3:2 對應 50%、30% 與 20%），支援 1 至 100 次有放回或無放回抽樣、實測期望對照與零上傳匯出。",
+  "features": [
+    "結構化選項編輯器支援 0 至 1,000,000 的整數或最多 4 位小數權重，並即時更新中獎機率條",
+    "批次貼上匯入支援以逗號、冒號、分號、Tab 或直線解析「名稱, 權重」清單資料",
+    "以 53 位元高精度 Web Crypto 均勻浮點數搭配 O(log n) 累計分布函數（CDF）二分搜尋",
+    "支援 1 至 100 次有放回固定機率抽樣與無放回自動重新歸一化抽樣，避免重複中獎",
+    "抽取 2 次以上自動顯示實測命中次數與理論期望對照條，並支援一鍵複製及 TXT/CSV 本機匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "單批抽取上限",
+      "value": "每次 1 至 100 輪抽樣"
+    },
+    {
+      "label": "權重數值精度",
+      "value": "0 至 1,000,000（支援 4 位小數）"
+    },
+    {
+      "label": "核心隨機演算法",
+      "value": "53 位元 Web Crypto + CDF 二分搜尋"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 瀏覽器本機 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "輸入選項名稱與權重數值",
+      "description": "在結構化編輯器填入候選項名稱與正數權重，或開啟批次貼上一次匯入「名稱, 權重」資料。每列右側的百分比與比例條會即時更新以利核對。"
+    },
+    {
+      "title": "選擇放回模式與抽取次數",
+      "description": "需要維持固定機率模擬時選「有放回」，需要不重複中獎時選「無放回」讓剩餘權重自動重新歸一化，並將抽取次數設為 1 至 100。"
+    },
+    {
+      "title": "執行抽籤、檢視統計並匯出",
+      "description": "點擊抽籤按鈕即可產生加密安全結果。抽取 2 次以上會列出實測命中與理論期望對照，並可透過工具列一鍵複製或匯出 TXT 與 CSV 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "多票券與積分等級按權重抽獎",
+      "description": "在尾牙、社團或募資活動中直接將每位參與者的抽獎券數設為權重，確保持有 10 張券者的中獎機率精確為 1 張券者的 10 倍。"
+    },
+    {
+      "title": "遊戲掉落率測試與自訂機率抽籤",
+      "description": "輸入如 0.5、4.5、95 等小數權重來模擬 RPG 寶物掉率、轉蛋池或桌遊事件表，連抽 50 至 100 次即可觀察實測分布與理論期望差異。"
+    },
+    {
+      "title": "贊助名額與無放回加權抽樣",
+      "description": "在多獎項發放或選秀樂透啟用無放回模式，抽中者即刻移出並重新歸一化剩餘權重，確保單一參加者不會重複占據多個席次。"
+    },
+    {
+      "title": "課堂輪流發言與團隊權重隨機選擇器",
+      "description": "替近期較少上台或尚未輪值的成員設定較高權重，在維持隨機性的同時讓發言與工作分配更貼近長期公平。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "加權隨機抽籤如何計算每個選項的精確中獎機率？",
+      "answer": "加權隨機抽籤會將每個有效選項的權重除以全部正數權重總和，得出首次抽取的精確機率。例如權重為 5、3、2（總權重 10）時，三者中獎率嚴格為 50.0%、30.0% 與 20.0%。"
+    },
+    {
+      "question": "有放回抽樣與無放回加權抽樣有何差異？",
+      "answer": "有放回抽樣每輪抽取後會保留所有選項，各輪機率維持不變且允許重複抽中；無放回抽樣則在抽中後移除該項並重新歸一化剩餘權重，上限為有效選項總數。"
+    },
+    {
+      "question": "可以輸入小數權重或將選項權重設為 0 嗎？",
+      "answer": "編輯器與批次匯入均支援最多 4 位小數（如 0.25 或 12.75）及最高 1,000,000 的正數權重。將某項權重設為 0 會暫時將其中獎率降為 0.0%，無須刪除該列。"
+    },
+    {
+      "question": "多輪抽籤的理論期望命中次數是怎麼算出來的？",
+      "answer": "有放回模式下，每項理論期望等於總抽取次數乘以基礎機率比例；無放回模式下，系統透過數值積分精確求得每項在前 k 輪順序重新歸一化抽樣中被選中的納入機率。"
+    },
+    {
+      "question": "為何採用 53 位元 Web Crypto 隨機數而非 Math.random()？",
+      "answer": "結合 crypto.getRandomValues 產生的 21 位元與 32 位元安全整數可構成完整 53 位元 [0, 1) 浮點數，能徹底消除取模偏差與偽隨機規律，在權重差距懸殊時依然嚴格精準。"
+    },
+    {
+      "question": "我輸入的候選名單、權重與結果會上傳到伺服器嗎？",
+      "answer": "所有權重計算、前綴和二分搜尋、本機草稿暫存以及 TXT/CSV 匯出均完全在瀏覽器記憶體離線執行，不會將任何名單、權重或抽籤結果傳送至外部伺服器。"
+    }
+  ],
+  "guide": {
+    "title": "加權隨機演算法選型與機率參考",
+    "intro": "這套加權隨機抽籤工具以累計分布函數（CDF）前綴和搭配二分搜尋及 53 位元 Web Crypto 隨機熵運作。以下整理主流加權抽樣演算法複雜度與抽樣模式對照。",
+    "algoTableTitle": "常見加權隨機演算法複雜度比較",
+    "colAlgorithm": "演算法方案",
+    "colPreprocess": "預處理",
+    "colDrawTime": "單次抽取",
+    "colWithoutReplacement": "無放回支援",
+    "colScale": "適用規模與場景",
+    "algos": {
+      "cdfLinear": {
+        "name": "線性掃描 CDF",
+        "withoutReplacement": "容易（刪項後重掃）",
+        "scale": "極小靜態清單（少於 15 項）"
+      },
+      "cdfBinary": {
+        "name": "CDF 前綴和 + 二分搜尋（本站採用）",
+        "withoutReplacement": "重建剩餘前綴和即可",
+        "scale": "即時編輯權重與 1–100 次互動抽樣"
+      },
+      "voseAlias": {
+        "name": "Vose 別名法（Alias Method）",
+        "withoutReplacement": "需整體重建別名表",
+        "scale": "權重固定且需百萬級有放回高頻取樣"
+      },
+      "withoutRep": {
+        "name": "無放回重歸一化抽樣（串流可用 Efraimidis–Spirakis）",
+        "withoutReplacement": "原生支援精確順序移出",
+        "scale": "多獎項不重複抽獎；大量串流 Top-k 用 O(n log k)"
+      }
+    },
+    "modeCompareTitle": "等機率點名 vs 有放回 / 無放回加權抽樣選型比較",
+    "modeCompareIntro": "若所有參加者機會完全相同，請選等機率點名；若牽涉票券數、會員倍率或掉率權重，再依是否允許重複中獎選擇合適模式。",
+    "modeColFactor": "比較維度",
+    "modeColUniform": "等機率點名",
+    "modeColWithRep": "有放回加權抽樣",
+    "modeColWithoutRep": "無放回加權抽樣",
+    "modeRows": {
+      "formula": {
+        "label": "機率計算公式",
+        "uniform": "每項固定為 1 / n",
+        "withRep": "每輪固定為 wᵢ / Σw",
+        "withoutRep": "每輪按剩餘項重算 wᵢ / Σw_剩餘"
+      },
+      "repeats": {
+        "label": "是否允許重複",
+        "uniform": "可自由切換去重",
+        "withRep": "允許重複（1–100 輪獨立）",
+        "withoutRep": "絕不重複（上限為有效項數）"
+      },
+      "bestFor": {
+        "label": "典型應用場景",
+        "uniform": "課堂公平點名與單票抽獎",
+        "withRep": "掉落率蒙地卡羅測試與獨立試驗",
+        "withoutRep": "多獎項樂透與選秀順位抽籤"
+      }
+    },
+    "exampleTitle": "5 : 3 : 2 精確機率與重歸一化範例",
+    "exampleBody": "三項權重分別為 5、3、2（總權重 10），首輪理論機率為 50.0%、30.0% 與 20.0%。若在無放回模式下 w = 5 首輪中獎移出，剩餘總權重降為 5，w = 3 會立即升至 60.0%，w = 2 升至 40.0%。",
+    "privacyTitle": "53 位元 Web Crypto 與零上傳隱私邊界",
+    "privacyBody": "每次抽取皆透過瀏覽器 crypto.getRandomValues 拒絕採樣組合完整 53 位元尾數浮點數。所有計算與檔案匯出嚴格侷限在本機瀏覽器內，不傳送任何名單或權重。",
+    "relatedToolsPrompt": "需要等機率點名、清單洗牌或選秀樂透順位？",
+    "linkNamePicker": "隨機點名器",
+    "linkListRandomizer": "清單隨機排序",
+    "linkDraftOrder": "選秀順位產生器"
+  },
+  "ui": {
+    "itemsHeading": "選項與權重設定",
+    "activeSummary": "{active} 個選項 · 總權重 {total}",
+    "bulkPasteToggle": "批次貼上",
+    "bulkPasteClose": "收起批次貼上",
+    "sampleButton": "載入範例",
+    "equalWeightsButton": "重設均等權重",
+    "bulkPasteLabel": "每行貼上一項（格式：名稱, 權重）",
+    "bulkPastePlaceholder": "頭獎, 1\n貳獎禮券, 3\n紀念週邊組, 6",
+    "bulkReplaceButton": "取代清單",
+    "bulkAppendButton": "附加至尾端",
+    "errorBulkEmpty": "請至少輸入一行包含名稱的選項再匯入。",
+    "sampleItems": "頭獎票池（5 票）, 5\n貳獎票池（3 票）, 3\n參獎票池（2 票）, 2\n參加獎（1 票）, 1",
+    "itemNameLabel": "選項名稱",
+    "itemNamePlaceholder": "選項 {index}",
+    "removeItemAria": "移除第 {index} 項",
+    "weightLabel": "權重",
+    "addOptionButton": "+ 新增選項",
+    "modeLabel": "抽樣模式",
+    "modeWithReplacement": "有放回抽樣",
+    "modeWithoutReplacement": "無放回抽樣",
+    "modeWithReplacementHint": "每次抽中後選項保留在池內，各輪機率維持固定且可重複中獎。",
+    "modeWithoutReplacementHint": "抽中後自動移出該選項，剩餘選項的權重與中獎機率即時重新歸一化。",
+    "drawCountLabel": "抽取次數",
+    "drawCountHint": "支援 1 至 100 次；抽取 2 次以上會顯示實測命中與理論期望對照條。",
+    "drawCountCappedHint": "無放回模式最多抽取 {count} 個不重複有效選項。",
+    "errorNoActiveItems": "請至少保留一個名稱非空且權重大於 0 的有效選項。",
+    "pickButton": "開始加權抽籤",
+    "pickManyButton": "抽取 {count} 次",
+    "clearButton": "清空",
+    "resultsTitle": "抽籤結果",
+    "copyButton": "複製結果",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "rollingLabel": "正在抽籤…",
+    "winnerLabel": "中獎結果",
+    "winnerMeta": "權重 {weight} · 當輪機率 {share}",
+    "batchSummary": "共抽取 {draws} 次 · {mode} · 總權重 {total}",
+    "pickRowMeta": "權重 {weight} · {share}",
+    "statsHeading": "實測命中次數 vs 理論期望對照",
+    "statsHitsLabel": "實測 {hits} 次 ({observedPct})",
+    "statsExpectedLabel": "期望 {expected} ({expectedPct})",
+    "emptyState": "於左側編輯選項與權重後，點擊抽籤按鈕即可在瀏覽器本機執行公平的加權隨機抽樣。",
+    "txtSummaryLine": "加權抽籤結果（{mode}）— 共 {draws} 次 · 總權重 {total}",
+    "csvIndex": "輪次",
+    "csvOption": "選項名稱",
+    "csvWeight": "權重",
+    "csvShare": "當輪機率 (%)",
+    "csvObserved": "實測命中",
+    "csvExpected": "理論期望"
+  }
+}

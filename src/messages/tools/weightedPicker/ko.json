@@ -1,0 +1,227 @@
+{
+  "name": "가중치 랜덤 추첨기",
+  "summary": "항목별 가중치를 입력해 정확한 당첨 확률을 실시간으로 확인하고, Web Crypto 난수로 1~100회 복원·비복원 추출을 실행하세요.",
+  "seoKeywords": {
+    "primary": "가중치 랜덤 추첨기",
+    "secondary": [
+      "확률 설정 추첨",
+      "가중치 뽑기",
+      "비복원 가중 추출",
+      "확률 비율 시뮬레이션"
+    ]
+  },
+  "meta": {
+    "title": "가중치 랜덤 추첨기 — 확률 설정 추첨 및 가중치 뽑기",
+    "description": "무료 가중치 랜덤 추첨기로 확률 설정 추첨과 실시간 백분율 막대를 확인하세요. 53비트 Web Crypto 난수로 1~100회 추출과 CSV 내보내기를 브라우저에서 안전하게 실행합니다."
+  },
+  "title": "가중치 랜덤 추첨기",
+  "subtitle": "항목마다 정수 또는 소수 가중치를 지정해 실시간 당첨 확률을 확인하고, 브라우저 로컬에서 공정한 복원·비복원 가중 추출을 실행하세요.",
+  "sectionTitles": {
+    "quickFacts": "가중치 랜덤 추첨기 핵심 사양",
+    "howTo": "확률 설정 추첨 실행 방법",
+    "useCases": "가중치 뽑기 주요 활용 사례",
+    "faq": "비복원 가중 추출 자주 묻는 질문"
+  },
+  "directAnswer": "가중치 랜덤 추첨기는 각 항목의 수치 가중치 비율에 정확히 비례하는 확률로 당첨자를 선택하는 브라우저 로컬 도구입니다. 첫 추첨 확률은 항목 가중치÷전체 가중치(예: 5:3:2는 50%, 30%, 20%)로 계산되며, 53비트 Web Crypto 난수와 이진 탐색으로 1~100회 복원·비복원 추출과 기대치 비교, CSV 내보내기를 지원합니다.",
+  "features": [
+    "0~1,000,000 정수 및 소수점 4자리 가중치 편집기와 실시간 당첨 확률 막대 제공",
+    "쉼표·콜론·세미콜론·탭·세로줄 구분 '항목명, 가중치' 일괄 붙여넣기 가져오기 지원",
+    "53비트 정밀 Web Crypto 균일 부동소수점과 O(log n) 누적분포(CDF) 이진 탐색 적용",
+    "일정 확률 복원 추출과 당첨 항목 제외 후 남은 가중치 재정규화 비복원 추출(1~100회) 지원",
+    "2회 이상 다중 추첨 시 실측 당첨 횟수 대 이론 기대치 비교 막대와 TXT·CSV 로컬 내보내기 지원"
+  ],
+  "quickFacts": [
+    {
+      "label": "회당 추출 수량",
+      "value": "1~100회 일괄 추첨 지원"
+    },
+    {
+      "label": "가중치 입력 범위",
+      "value": "0~1,000,000 (소수 4자리)"
+    },
+    {
+      "label": "샘플링 엔진",
+      "value": "53비트 Web Crypto + CDF 이진 탐색"
+    },
+    {
+      "label": "보안 및 내보내기",
+      "value": "100% 브라우저 로컬 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "항목 이름과 가중치 입력하기",
+      "description": "편집기 행마다 항목명과 양수 가중치를 입력하거나 일괄 붙여넣기로 '이름, 가중치' 목록을 한 번에 가져오세요. 오른쪽의 백분율과 막대가 즉시 갱신됩니다."
+    },
+    {
+      "title": "추출 모드와 추첨 횟수 설정하기",
+      "description": "확률을 유지한 채 중복을 허용하려면 복원 추출을, 중복 없이 남은 가중치를 재계산하려면 비복원 추출을 선택하고 1~100회 중 원하는 횟수를 고르세요."
+    },
+    {
+      "title": "추첨 실행 후 분포 확인 및 내보내기",
+      "description": "추첨 버튼을 누르면 암호학적으로 안전한 난수로 결과가 생성됩니다. 2회 이상 추첨 시 실측 대 이론 기대치를 검토하고 TXT·CSV로 저장할 수 있습니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "응모권 수량 기반 이벤트 가중치 뽑기",
+      "description": "경품 행사나 후원자 추첨에서 참가자의 응모권 수를 가중치로 입력하면, 10장 보유자가 1장 보유자보다 정확히 10배 높은 당첨 확률을 갖습니다."
+    },
+    {
+      "title": "게임 드랍 테이블과 확률 설정 추첨",
+      "description": "0.5, 4.5, 95 같은 소수 가중치로 RPG 아이템 드랍률이나 뽑기 배너를 구성하고 50~100회 연속 추첨으로 체감 분포를 점검하세요."
+    },
+    {
+      "title": "중복 당첨을 막는 비복원 가중 추출",
+      "description": "다중 수상자 선정이나 드래프트 순번 로터리에서 비복원 모드를 켜면 당첨자를 제외하고 남은 가중치를 자동 재정규화해 중복 당첨을 방지합니다."
+    },
+    {
+      "title": "수업 통계 실험과 확률 비율 시뮬레이션",
+      "description": "5:3:2 같은 가중치 모델을 설정해 100회 시험 추첨을 실행하고, 실측 횟수와 이론 기대치 막대를 비교하며 확률과 기댓값 개념을 설명할 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "가중치 랜덤 추첨기는 각 항목의 정확한 확률을 어떻게 계산하나요?",
+      "answer": "유효한 각 항목의 가중치를 양수 가중치 총합으로 나누어 첫 추첨 확률을 계산합니다. 가중치가 5, 3, 2(합계 10)이면 확률은 정확히 50.0%, 30.0%, 20.0%입니다."
+    },
+    {
+      "question": "복원 추출과 비복원 가중 추출의 차이는 무엇인가요?",
+      "answer": "복원 추출은 당첨된 항목을 풀에 남겨 모든 회차에서 확률이 동일하고 중복 당첨을 허용합니다. 비복원 추출은 뽑힌 항목을 제외하고 남은 가중치를 재정규화하며 최대 추첨 수는 유효 항목 수로 제한됩니다."
+    },
+    {
+      "question": "소수점 가중치나 0 가중치도 입력할 수 있나요?",
+      "answer": "구조화 입력란과 일괄 붙여넣기 모두 소수 4자리(예: 0.25, 12.75)와 최대 1,000,000까지 지원합니다. 가중치를 0으로 설정하면 행을 삭제하지 않고 당첨 확률 0.0%로 임시 제외할 수 있습니다."
+    },
+    {
+      "question": "다중 추첨에서 이론 기대치 횟수는 어떻게 산출되나요?",
+      "answer": "복원 추출에서는 전체 추첨 횟수에 항목별 기본 확률을 곱해 기대치를 계산합니다. 비복원 추출에서는 순차 재정규화 모델의 수치 적분으로 k회 내 포함 확률을 정밀 산출합니다."
+    },
+    {
+      "question": "Math.random() 대신 53비트 Web Crypto 난수를 사용하는 이유는 무엇인가요?",
+      "answer": "crypto.getRandomValues에서 얻은 21비트와 32비트 안전 정수를 결합해 완전한 53비트 [0, 1) 부동소수점을 만들면 나머지 편향과 의사난수 예측 가능성을 원천 차단할 수 있습니다."
+    },
+    {
+      "question": "입력한 후보 목록과 가중치 정보가 서버로 전송되나요?",
+      "answer": "모든 가중치 연산, 누적 이진 탐색, 브라우저 저장, TXT·CSV 내보내기는 사용자 브라우저 메모리에서 오프라인으로 처리되며 어떤 목록이나 결과도 외부 서버로 업로드되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "가중치 샘플링 알고리즘 및 확률 레퍼런스",
+    "intro": "이 가중치 랜덤 추첨기는 누적분포함수(CDF) 이진 탐색과 53비트 Web Crypto 엔트로피를 사용합니다. 주요 가중 샘플링 알고리즘 복잡도와 추출 모드를 비교해 보세요.",
+    "algoTableTitle": "가중치 랜덤 알고리즘 복잡도 비교",
+    "colAlgorithm": "알고리즘",
+    "colPreprocess": "전처리",
+    "colDrawTime": "회당 추출",
+    "colWithoutReplacement": "비복원 지원",
+    "colScale": "적합한 규모와 용도",
+    "algos": {
+      "cdfLinear": {
+        "name": "선형 CDF 스캔",
+        "withoutReplacement": "간단함 (삭제 후 재스캔)",
+        "scale": "소규모 고정 목록 (15개 미만)"
+      },
+      "cdfBinary": {
+        "name": "CDF 누적합 + 이진 탐색 (본 도구 적용)",
+        "withoutReplacement": "남은 누적합 재계산으로 처리",
+        "scale": "실시간 가중치 편집 및 1~100회 추첨"
+      },
+      "voseAlias": {
+        "name": "Vose Alias Method (별칭 테이블)",
+        "withoutReplacement": "전체 테이블 재구축 필요",
+        "scale": "고정 가중치 수백만 회 복원 샘플링"
+      },
+      "withoutRep": {
+        "name": "순차 재정규화 추출 (대규모는 Efraimidis–Spirakis)",
+        "withoutReplacement": "정확한 순차 제외 기본 지원",
+        "scale": "중복 없는 다중 추첨; 스트리밍 Top-k는 O(n log k)"
+      }
+    },
+    "modeCompareTitle": "균등 추첨 vs 복원·비복원 가중 추출 선택 기준",
+    "modeCompareIntro": "모든 참가자에게 동일한 기회를 주려면 균등 추첨을, 응모권 수나 등급 배수가 다르면 중복 허용 여부에 맞춰 가중 모드를 선택하세요.",
+    "modeColFactor": "비교 항목",
+    "modeColUniform": "균등 이름 추첨",
+    "modeColWithRep": "가중치 (복원 추출)",
+    "modeColWithoutRep": "가중치 (비복원 추출)",
+    "modeRows": {
+      "formula": {
+        "label": "확률 공식",
+        "uniform": "모든 항목 동일 1 / n",
+        "withRep": "매 회차 일정한 wᵢ / Σw",
+        "withoutRep": "매 회차 남은 합계로 재정규화 wᵢ / Σw_잔여"
+      },
+      "repeats": {
+        "label": "중복 당첨",
+        "uniform": "옵션으로 전환 가능",
+        "withRep": "1~100회 전체 중복 허용",
+        "withoutRep": "중복 불가 (최대＝유효 항목 수)"
+      },
+      "bestFor": {
+        "label": "추천 용도",
+        "uniform": "수업 발표자 선정·1인 1표 추첨",
+        "withRep": "아이템 드랍 테스트·독립 시행",
+        "withoutRep": "다중 경품 추첨·드래프트 순번 결정"
+      }
+    },
+    "exampleTitle": "5 : 3 : 2 정확 확률 및 재정규화 예시",
+    "exampleBody": "가중치가 5, 3, 2(합계 10)이면 첫 회차 확률은 50.0%, 30.0%, 20.0%입니다. 비복원 모드에서 w = 5가 먼저 뽑히면 남은 총가중치가 5가 되어 w = 3은 30.0%에서 60.0%로, w = 2는 20.0%에서 40.0%로 올라갑니다.",
+    "privacyTitle": "53비트 Web Crypto 및 제로 업로드 원칙",
+    "privacyBody": "매 추첨마다 crypto.getRandomValues 기각 샘플링으로 완전한 53비트 부동소수점을 생성합니다. 모든 연산과 내보내기는 로컬 브라우저에서 완결되며 서버 전송은 없습니다.",
+    "relatedToolsPrompt": "균등 이름 뽑기, 목록 섞기, 드래프트 순번 도구가 필요하신가요?",
+    "linkNamePicker": "랜덤 이름 추첨기",
+    "linkListRandomizer": "목록 무작위 정렬기",
+    "linkDraftOrder": "드래프트 순번 생성기"
+  },
+  "ui": {
+    "itemsHeading": "항목 및 가중치 설정",
+    "activeSummary": "{active}개 항목 · 총 가중치 {total}",
+    "bulkPasteToggle": "일괄 붙여넣기",
+    "bulkPasteClose": "일괄 붙여넣기 닫기",
+    "sampleButton": "예시 불러오기",
+    "equalWeightsButton": "균등 가중치 초기화",
+    "bulkPasteLabel": "한 줄에 하나씩 붙여넣기 (항목명, 가중치)",
+    "bulkPastePlaceholder": "대상 상품권, 1\n우수상 쿠폰, 3\n참가 기념품, 6",
+    "bulkReplaceButton": "목록 교체",
+    "bulkAppendButton": "행 추가",
+    "errorBulkEmpty": "가져올 항목 이름을 한 줄 이상 입력해 주세요.",
+    "sampleItems": "VIP 티켓 (5장), 5\n골드 회원 (3장), 3\n일반 회원 (2장), 2\n게스트 참여 (1장), 1",
+    "itemNameLabel": "항목 이름",
+    "itemNamePlaceholder": "항목 {index}",
+    "removeItemAria": "{index}번 항목 삭제",
+    "weightLabel": "가중치",
+    "addOptionButton": "+ 항목 추가",
+    "modeLabel": "추출 모드",
+    "modeWithReplacement": "복원 추출",
+    "modeWithoutReplacement": "비복원 추출",
+    "modeWithReplacementHint": "뽑힌 항목이 풀에 남아 매 회차 확률이 일정하며 중복 당첨될 수 있습니다.",
+    "modeWithoutReplacementHint": "당첨된 항목을 제외하고 남은 항목의 가중치와 확률을 즉시 재정규화합니다.",
+    "drawCountLabel": "추첨 횟수",
+    "drawCountHint": "1~100회 설정 가능. 2회 이상 추첨 시 실측 대 이론 기대치 막대가 표시됩니다.",
+    "drawCountCappedHint": "비복원 추출은 유효한 고유 항목 {count}개까지만 추첨됩니다.",
+    "errorNoActiveItems": "이름이 있고 가중치가 0보다 큰 항목을 하나 이상 입력해 주세요.",
+    "pickButton": "가중치 추첨 시작",
+    "pickManyButton": "{count}회 가중치 추첨",
+    "clearButton": "초기화",
+    "resultsTitle": "추첨 결과",
+    "copyButton": "복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "rollingLabel": "추첨 중…",
+    "winnerLabel": "당첨 항목",
+    "winnerMeta": "가중치 {weight} · 당첨 확률 {share}",
+    "batchSummary": "{draws}회 추첨 · {mode} · 총 가중치 {total}",
+    "pickRowMeta": "가중치 {weight} · {share}",
+    "statsHeading": "실측 당첨 횟수 vs 이론 기대치",
+    "statsHitsLabel": "실측 {hits}회 ({observedPct})",
+    "statsExpectedLabel": "기대 {expected} ({expectedPct})",
+    "emptyState": "왼쪽에서 항목과 가중치를 설정한 뒤 추첨 버튼을 누르면 브라우저 로컬에서 공정하게 추첨됩니다.",
+    "txtSummaryLine": "가중치 추첨 ({mode}) — {draws}회 · 총 가중치 {total}",
+    "csvIndex": "회차",
+    "csvOption": "항목명",
+    "csvWeight": "가중치",
+    "csvShare": "추첨 확률 (%)",
+    "csvObserved": "실측 횟수",
+    "csvExpected": "이론 기대치"
+  }
+}

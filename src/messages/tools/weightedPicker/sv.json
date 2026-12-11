@@ -1,0 +1,227 @@
+{
+  "name": "Viktad Slumpdragning",
+  "summary": "Tilldela egna vikter till varje alternativ, se exakta vinstchanser direkt och dra 1–100 vinnare med eller utan återläggning via Web Crypto.",
+  "seoKeywords": {
+    "primary": "viktad slumpdragning",
+    "secondary": [
+      "anpassad sannolikhet",
+      "dragning utan återläggning",
+      "lotteri med lotter",
+      "viktad väljare"
+    ]
+  },
+  "meta": {
+    "title": "Viktad Slumpdragning — Anpassad Sannolikhet Online",
+    "description": "Gratis viktad slumpdragning med anpassad sannolikhet i live-staplar, 53-bitars Web Crypto och CSV-export. Kör rättvisa dragningar lokalt i webbläsaren."
+  },
+  "title": "Viktad Slumpdragning",
+  "subtitle": "Ange numeriska vikter för varje alternativ, granska exakta procentandelar i realtid och kör opartiska dragningar med eller utan återläggning lokalt.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Viktad Slumpdragning",
+    "howTo": "Så Ställer du in Anpassad Sannolikhet",
+    "useCases": "Lotteri med Lotter och Vanliga Användningar",
+    "faq": "Vanliga Frågor om Viktad Väljare"
+  },
+  "directAnswer": "En viktad slumpdragning väljer alternativ i exakt proportion till deras numeriska vikter med lokal 53-bitars Web Crypto-slump i webbläsaren. Startchansen för varje post är dess vikt delat med totalvikten (t.ex. 5:3:2 ger 50 %, 30 % och 20 %). Dra 1 till 100 gånger med eller utan återläggning och exportera CSV lokalt.",
+  "features": [
+    "Strukturerad radredigerare för namn och hel- eller decimalvikter (0–1 000 000, upp till 4 decimaler) med live-staplar",
+    "Massinklistring i formatet Namn, Vikt med kommatecken, kolon, semikolon, tabb eller lodstreck",
+    "53-bitars likformigt Web Crypto-urval över en kumulativ fördelning (CDF) med O(log n) binärsökning",
+    "Både med återläggning (fasta odds) och utan återläggning (automatisk renormering) för 1–100 dragningar",
+    "Jämförelsestaplar för observerade träffar mot teoretisk förväntan från 2 dragningar plus kopiering, TXT och CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Dragningar per Omgång",
+      "value": "1 till 100 dragningar åt gången"
+    },
+    {
+      "label": "Viktprecision",
+      "value": "0 till 1 000 000 (4 decimaler)"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "53-bit Web Crypto + CDF binärsökning"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100 % lokalt i webbläsaren · TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Lägg till alternativ och vikter",
+      "description": "Skriv varje namn och positiv vikt i redigeraren eller öppna Massinklistring för Namn, Vikt-rader. Live-staplarna visar varje andel direkt."
+    },
+    {
+      "title": "Välj återläggningsläge och antal",
+      "description": "Välj Med återläggning för konstanta odds eller Utan återläggning för att ta bort vinnare och renormera resten, med 1 till 100 dragningar."
+    },
+    {
+      "title": "Dra, granska statistik och exportera",
+      "description": "Klicka på Dra för kryptografiskt säkra resultat. Vid 2+ dragningar jämförs utfall med teoretisk förväntan och allt kan sparas som TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Lotteri med lotter och insamlingar",
+      "description": "Ange deltagarens antal lotter som vikt så att en person med 10 lotter får exakt tio gånger så hög chans som en person med 1 lott."
+    },
+    {
+      "title": "Speltabeller med anpassad sannolikhet",
+      "description": "Testa RPG-droprates eller gacha-tabeller med decimaler som 0.5, 4.5 och 95 och kör 50 eller 100 testdragningar för att se spridningen."
+    },
+    {
+      "title": "Flera priser med dragning utan återläggning",
+      "description": "Ta bort varje vinnare automatiskt och renormera återstående vikter i tävlingar med flera priser eller draftlotterier utan dubbletter."
+    },
+    {
+      "title": "Klassrumsrotation med viktad väljare",
+      "description": "Ge elever eller kollegor som presenterat mer sällan högre vikt så att urvalet förblir slumpmässigt men rättvist över tid."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur beräknar en viktad slumpdragning exakta vinstchanser?",
+      "answer": "Varje aktivt alternativ får en inledande sannolikhet lika med sin vikt delat med summan av alla positiva vikter. Med vikterna 5, 3 och 2 (summa 10) blir oddsen exakt 50,0 %, 30,0 % och 20,0 %."
+    },
+    {
+      "question": "Vad är skillnaden mellan med och utan återläggning?",
+      "answer": "Med återläggning stannar alla alternativ kvar med konstanta odds och kan väljas flera gånger. Utan återläggning tas varje vinnare bort, resten renormeras och maxantalet är antalet aktiva alternativ."
+    },
+    {
+      "question": "Kan jag ange decimalvikter eller nollvikt?",
+      "answer": "Både redigeraren och massinklistring stöder upp till 4 decimaler (t.ex. 0.25 eller 12.75) och heltal upp till 1 000 000. Vikt 0 pausar alternativet på 0,0 % utan att radera namnet."
+    },
+    {
+      "question": "Hur räknas teoretiskt förväntade träffar ut för flera dragningar?",
+      "answer": "Med återläggning är förväntan lika med antal dragningar gånger grundandelen. Utan återläggning beräknas varje alternativs exakta inklusionssannolikhet över k sekventiella dragningar numeriskt."
+    },
+    {
+      "question": "Varför används 53-bitars Web Crypto istället för Math.random()?",
+      "answer": "Genom att kombinera 21- och 32-bitars kryptografiska heltal från crypto.getRandomValues skapas ett 53-bitars flyttal i [0, 1), helt utan modulofel eller förutsägbarhet."
+    },
+    {
+      "question": "Skickas mina listor eller vikter till någon server?",
+      "answer": "Alla viktberäkningar, binärsökningar, localStorage-utkast samt TXT- och CSV-exporter körs helt lokalt i webbläsarens minne utan att skicka data till någon server."
+    }
+  ],
+  "guide": {
+    "title": "Algoritmer för Viktat Urval & Sannolikhetsreferens",
+    "intro": "Bakom denna viktade slumpdragning arbetar en kumulativ fördelningsfunktion (CDF) med binärsökning och 53-bitars Web Crypto-entropi. Jämför algoritmer och lägen nedan.",
+    "algoTableTitle": "Komplexitetsjämförelse för Viktade Algoritmer",
+    "colAlgorithm": "Algoritm",
+    "colPreprocess": "Förberedelse",
+    "colDrawTime": "Per Dragning",
+    "colWithoutReplacement": "Utan Återläggning",
+    "colScale": "Bästa Användning",
+    "algos": {
+      "cdfLinear": {
+        "name": "Linjär CDF-genomsökning",
+        "withoutReplacement": "Enkel (ta bort & skanna igen)",
+        "scale": "Mycket små statiska listor (< 15 poster)"
+      },
+      "cdfBinary": {
+        "name": "CDF-prefixsumma + Binärsökning (Används Här)",
+        "withoutReplacement": "Bygg om återstående prefix",
+        "scale": "Live-redigering & serier om 1–100"
+      },
+      "voseAlias": {
+        "name": "Vose Alias-metod",
+        "withoutReplacement": "Kräver hel tabellombyggnad",
+        "scale": "Miljontals dragningar med fasta vikter"
+      },
+      "withoutRep": {
+        "name": "Sekventiell Renormering (eller Efraimidis–Spirakis)",
+        "withoutReplacement": "Exakt inbyggd sekventiell borttagning",
+        "scale": "Unika prisnivåer; strömmar Top-k i O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Likformigt Urval vs. Viktade Lägen",
+    "modeCompareIntro": "Välj likformigt urval när alla ska ha identisk chans, eller viktat läge när antal lotter, nivåer eller droprates varierar.",
+    "modeColFactor": "Jämförelsepunkt",
+    "modeColUniform": "Likformigt Urval",
+    "modeColWithRep": "Viktat (Med Återläggning)",
+    "modeColWithoutRep": "Viktat (Utan Återläggning)",
+    "modeRows": {
+      "formula": {
+        "label": "Sannolikhetsformel",
+        "uniform": "1 / n för varje post",
+        "withRep": "wᵢ / Σw konstant",
+        "withoutRep": "wᵢ / Σw_kvar efter varje dragning"
+      },
+      "repeats": {
+        "label": "Dubbletter",
+        "uniform": "Valfri växel",
+        "withRep": "Tillåtna i alla 1–100 dragningar",
+        "withoutRep": "Aldrig dubbletter (max = aktiva)"
+      },
+      "bestFor": {
+        "label": "Bästa Scenarier",
+        "uniform": "Klassrumsupprop & 1:1-lotterier",
+        "withRep": "Lootsimulering & oberoende försök",
+        "withoutRep": "Flera vinnare & draftordningar"
+      }
+    },
+    "exampleTitle": "Räkneexempel 5 : 3 : 2 med Renormering",
+    "exampleBody": "Tre poster med vikterna 5, 3 och 2 har summan 10, vilket ger 50,0 %, 30,0 % och 20,0 %. Om w = 5 vinner runda 1 utan återläggning sjunker summan till 5: w = 3 stiger till 60,0 % och w = 2 till 40,0 %.",
+    "privacyTitle": "53-Bit Web Crypto & Noll Uppladdning",
+    "privacyBody": "Varje dragning bygger en fullständig 53-bitars IEEE-754-mantissa via crypto.getRandomValues med förkastningssampling. Allt sker offline i webbläsaren utan serveruppladdning.",
+    "relatedToolsPrompt": "Behöver du likformig namndragning, listblandning eller draftordning?",
+    "linkNamePicker": "Slumpmässig Namnväljare",
+    "linkListRandomizer": "Listblandare",
+    "linkDraftOrder": "Draftordningsgenerator"
+  },
+  "ui": {
+    "itemsHeading": "Alternativ & vikter",
+    "activeSummary": "{active} poster · Totalvikt {total}",
+    "bulkPasteToggle": "Klistra in lista",
+    "bulkPasteClose": "Dölj inklistring",
+    "sampleButton": "Ladda exempel",
+    "equalWeightsButton": "Lika vikter",
+    "bulkPasteLabel": "Klistra in ett alternativ per rad (Namn, Vikt)",
+    "bulkPastePlaceholder": "Förstapris, 1\nPresentkort, 3\nGoodiebag, 6",
+    "bulkReplaceButton": "Ersätt lista",
+    "bulkAppendButton": "Lägg till rader",
+    "errorBulkEmpty": "Ange minst en rad med ett namn för att importera.",
+    "sampleItems": "VIP-lott (5 andelar), 5\nGuldsupporter (3 andelar), 3\nStandardmedlem (2 andelar), 2\nGäst (1 andel), 1",
+    "itemNameLabel": "Alternativnamn",
+    "itemNamePlaceholder": "Alternativ {index}",
+    "removeItemAria": "Ta bort alternativ {index}",
+    "weightLabel": "Vikt",
+    "addOptionButton": "+ Lägg till alternativ",
+    "modeLabel": "Urvalsläge",
+    "modeWithReplacement": "Med återläggning",
+    "modeWithoutReplacement": "Utan återläggning",
+    "modeWithReplacementHint": "Alternativen ligger kvar; samma post kan vinna flera gånger med oförändrad chans.",
+    "modeWithoutReplacementHint": "Varje vinnare tas bort efter dragning och kvarvarande vikter renormeras direkt.",
+    "drawCountLabel": "Antal dragningar",
+    "drawCountHint": "Dra 1 till 100 gånger. Vid 2+ dragningar visas utfall mot teoretisk förväntan.",
+    "drawCountCappedHint": "Utan återläggning begränsas antalet till {count} unika aktiva alternativ.",
+    "errorNoActiveItems": "Lägg till minst ett namngivet alternativ med vikt större än 0.",
+    "pickButton": "Gör Viktad Dragning",
+    "pickManyButton": "Dra {count} Alternativ",
+    "clearButton": "Rensa",
+    "resultsTitle": "Dragningsresultat",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "rollingLabel": "Drar…",
+    "winnerLabel": "Vald vinnare",
+    "winnerMeta": "Vikt {weight} · {share} chans",
+    "batchSummary": "{draws} dragningar · {mode} · Totalvikt {total}",
+    "pickRowMeta": "v={weight} · {share}",
+    "statsHeading": "Observerade träffar vs. teoretisk förväntan",
+    "statsHitsLabel": "{hits} träffar ({observedPct})",
+    "statsExpectedLabel": "förv. {expected} ({expectedPct})",
+    "emptyState": "Justera vikterna till vänster och klicka på Dra för en kryptografiskt rättvis viktad dragning.",
+    "txtSummaryLine": "Viktad dragning ({mode}) — {draws} utfall · Totalvikt {total}",
+    "csvIndex": "Dragning",
+    "csvOption": "Alternativ",
+    "csvWeight": "Vikt",
+    "csvShare": "Andel (%)",
+    "csvObserved": "Träffar",
+    "csvExpected": "Förväntat"
+  }
+}

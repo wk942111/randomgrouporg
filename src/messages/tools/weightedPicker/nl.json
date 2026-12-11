@@ -1,0 +1,227 @@
+{
+  "name": "Gewogen Loting",
+  "summary": "Ken eigen gewichten toe aan opties, zie direct exacte winkansen en trek 1–100 winnaars met of zonder teruglegging via Web Crypto.",
+  "seoKeywords": {
+    "primary": "gewogen loting",
+    "secondary": [
+      "aangepaste kansen",
+      "trekken zonder teruglegging",
+      "loterij op lootjes",
+      "gewogen kiezer"
+    ]
+  },
+  "meta": {
+    "title": "Gewogen Loting — Aangepaste Kansen Online Trekken",
+    "description": "Gratis gewogen loting met aangepaste kansen in live balken, 53-bit Web Crypto en CSV-export. Voer elke eerlijke trekking volledig lokaal in je browser uit."
+  },
+  "title": "Gewogen Loting",
+  "subtitle": "Wijs numerieke gewichten toe aan elke optie, bekijk live exacte percentages en voer eerlijke trekkingen uit met of zonder teruglegging in je browser.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de Gewogen Loting",
+    "howTo": "Zo Stel je Aangepaste Kansen in",
+    "useCases": "Populaire Toepassingen voor Loterij op Lootjes",
+    "faq": "Veelgestelde Vragen over de Gewogen Kiezer"
+  },
+  "directAnswer": "Een gewogen loting selecteert opties exact naar verhouding van hun numerieke gewichten via lokale 53-bit Web Crypto-willekeur in de browser. De startkans van elk item is het eigen gewicht gedeeld door het totaal (bijv. 5:3:2 geeft 50%, 30% en 20%). Trek 1 tot 100 keer met of zonder teruglegging en exporteer CSV lokaal.",
+  "features": [
+    "Gestructureerde rij-editor voor namen en gehele of decimale gewichten (0 tot 1.000.000) met live kansbalken",
+    "Massa-import via plakken in het formaat Naam, Gewicht gescheiden door komma, dubbele punt, puntkomma, tab of streep",
+    "53-bit uniforme Web Crypto-steekproef op een cumulatieve verdelingsfunctie (CDF) met O(log n) binair zoeken",
+    "Zowel met teruglegging (vaste kansen) als zonder teruglegging (automatische hernormalisatie) voor 1 tot 100 trekkingen",
+    "Vergelijkingsbalken voor behaalde treffers tegen theoretische verwachting vanaf 2 trekkingen plus kopieer-, TXT- en CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Trekkingen per Reeks",
+      "value": "1 tot 100 trekkingen ineens"
+    },
+    {
+      "label": "Gewichtsnauwkeurigheid",
+      "value": "0 tot 1.000.000 (4 decimalen)"
+    },
+    {
+      "label": "Steekproefmotor",
+      "value": "53-bit Web Crypto + CDF binair zoeken"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% lokaal in browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Voer opties en gewichten in",
+      "description": "Vul elke naam en positief gewicht in de editor in, of gebruik Massa plakken voor paren van Naam, Gewicht. De live kansbalken tonen direct ieders aandeel."
+    },
+    {
+      "title": "Kies terugleggingsmodus en aantal",
+      "description": "Kies Met teruglegging voor constante kansen of Zonder teruglegging om winnaars te verwijderen en de rest te hernormaliseren, met 1 tot 100 trekkingen."
+    },
+    {
+      "title": "Trek, controleer statistieken en exporteer",
+      "description": "Klik op Trekken voor cryptografisch eerlijke uitkomsten. Vanaf 2 trekkingen vergelijk je behaalde treffers met de verwachting en exporteer je TXT of CSV lokaal."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Loterij op lootjes en donatieacties",
+      "description": "Vul het aantal lootjes per deelnemer in als gewicht zodat iemand met 10 loten exact tien keer zoveel kans heeft als iemand met 1 lot."
+    },
+    {
+      "title": "Game-loottabellen met aangepaste kansen",
+      "description": "Modelleer RPG-droprates of gacha-kansen met decimalen zoals 0.5, 4.5 en 95 en draai 50 of 100 proeftrekkingen om de spreiding te testen."
+    },
+    {
+      "title": "Meerdere prijzen via trekken zonder teruglegging",
+      "description": "Verwijder elke winnaar automatisch en hernormaliseer de resterende gewichten bij prijsuitreikingen of draft-loterijen zonder dubbele winnaars."
+    },
+    {
+      "title": "Klasbeurten en eerlijke gewogen kiezer",
+      "description": "Geef leerlingen of teamleden die minder vaak aan de beurt kwamen een hoger gewicht om variatie en eerlijkheid in balans te houden."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe berekent de gewogen loting de exacte winkansen?",
+      "answer": "Elke actieve optie krijgt als eerste trekkingskans zijn gewicht gedeeld door de som van alle positieve gewichten. Bij gewichten 5, 3 en 2 (som 10) zijn de kansen exact 50,0%, 30,0% en 20,0%."
+    },
+    {
+      "question": "Wat is het verschil tussen met en zonder teruglegging trekken?",
+      "answer": "Met teruglegging blijven alle opties met vaste kansen in de pot en zijn herhalingen toegestaan. Zonder teruglegging wordt elke winnaar verwijderd, hernormaliseert de rest en is het maximum gelijk aan de actieve opties."
+    },
+    {
+      "question": "Kan ik decimale gewichten of gewicht 0 invoeren?",
+      "answer": "Zowel de editor als massa plakken ondersteunen tot 4 decimalen (zoals 0.25 of 12.75) en gehele getallen tot 1.000.000. Gewicht 0 zet een optie tijdelijk op 0,0% zonder deze te verwijderen."
+    },
+    {
+      "question": "Hoe wordt de theoretische verwachting bij meerdere trekkingen berekend?",
+      "answer": "Met teruglegging is de verwachting gelijk aan het aantal trekkingen maal het basisaandeel. Zonder teruglegging berekent de engine numeriek de exacte insluitkans over k opeenvolgende trekkingen."
+    },
+    {
+      "question": "Waarom gebruikt de kiezer 53-bit Web Crypto in plaats van Math.random()?",
+      "answer": "Het combineren van een 21-bit en 32-bit cryptografisch geheel getal uit crypto.getRandomValues levert een nauwkeurige 53-bit waarde in [0, 1) zonder modulo-afwijking of voorspelbaarheid."
+    },
+    {
+      "question": "Worden mijn namenlijsten of gewichten naar een server geüpload?",
+      "answer": "Alle gewichtsberekeningen, binaire zoekacties, localStorage-concepten en TXT- of CSV-exports draaien volledig offline in het geheugen van je browser zonder serveruploads."
+    }
+  ],
+  "guide": {
+    "title": "Algoritmen voor Gewogen Steekproeven & Kansreferentie",
+    "intro": "Achter deze gewogen loting werkt een cumulatieve verdelingsfunctie (CDF) met binair zoeken en 53-bit Web Crypto-entropie. Vergelijk hieronder de gangbare algoritmen en modi.",
+    "algoTableTitle": "Complexiteitsvergelijking van Gewogen Algoritmen",
+    "colAlgorithm": "Algoritme",
+    "colPreprocess": "Opbouwtijd",
+    "colDrawTime": "Per Trekking",
+    "colWithoutReplacement": "Zonder Teruglegging",
+    "colScale": "Beste Toepassing",
+    "algos": {
+      "cdfLinear": {
+        "name": "Lineaire CDF-scan",
+        "withoutReplacement": "Eenvoudig (verwijderen & herscannen)",
+        "scale": "Zeer kleine vaste lijsten (< 15 items)"
+      },
+      "cdfBinary": {
+        "name": "CDF-prefixsom + Binair Zoeken (Hier Gebruikt)",
+        "withoutReplacement": "Resterende prefix herbouwen",
+        "scale": "Live bewerken en 1–100 trekkingen"
+      },
+      "voseAlias": {
+        "name": "Vose Alias-methode",
+        "withoutReplacement": "Volledige tabel opnieuw opbouwen",
+        "scale": "Miljoenen trekkingen met vaste gewichten"
+      },
+      "withoutRep": {
+        "name": "Sequentiële Hernormalisatie (of Efraimidis–Spirakis)",
+        "withoutReplacement": "Exacte native sequentiële verwijdering",
+        "scale": "Unieke prijscategorieën; streams in O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Gelijke Kansen vs. Gewogen Modi",
+    "modeCompareIntro": "Kies een uniforme trekking bij gelijke kansen, of een gewogen modus wanneer aantallen loten, niveaus of dropkansen verschillen.",
+    "modeColFactor": "Criterium",
+    "modeColUniform": "Uniforme Kiezer",
+    "modeColWithRep": "Gewogen (Met Teruglegging)",
+    "modeColWithoutRep": "Gewogen (Zonder Teruglegging)",
+    "modeRows": {
+      "formula": {
+        "label": "Kansformule",
+        "uniform": "1 / n voor elk item",
+        "withRep": "wᵢ / Σw blijft constant",
+        "withoutRep": "wᵢ / Σw_over na elke trekking"
+      },
+      "repeats": {
+        "label": "Dubbele Winnaars",
+        "uniform": "Optionele schakelaar",
+        "withRep": "Toegestaan in 1–100 trekkingen",
+        "withoutRep": "Nooit dubbel (max = actieve opties)"
+      },
+      "bestFor": {
+        "label": "Ideaal Voor",
+        "uniform": "Klasbeurten en 1-op-1 loterijen",
+        "withRep": "Lootsimulaties en onafhankelijke proeven",
+        "withoutRep": "Meerdere prijzen en draft-volgordes"
+      }
+    },
+    "exampleTitle": "Rekenvoorbeeld 5 : 3 : 2 met Hernormalisatie",
+    "exampleBody": "Drie opties met gewichten 5, 3 en 2 hebben som 10, dus startkansen van 50,0%, 30,0% en 20,0%. Wint w = 5 ronde 1 zonder teruglegging, dan daalt de som naar 5: w = 3 stijgt naar 60,0% en w = 2 naar 40,0%.",
+    "privacyTitle": "53-Bit Web Crypto & Zero-Upload Grens",
+    "privacyBody": "Elke trekking bouwt via crypto.getRandomValues en afwijzingssteekproef een volledige 53-bit IEEE-754 mantisse. Alle berekeningen draaien lokaal in je browser zonder gegevensverzending.",
+    "relatedToolsPrompt": "Gelijke naamloting, lijst schudden of draft-volgorde nodig?",
+    "linkNamePicker": "Willekeurige Naamkiezer",
+    "linkListRandomizer": "Lijst Schudden",
+    "linkDraftOrder": "Draft-volgorde Generator"
+  },
+  "ui": {
+    "itemsHeading": "Opties & gewichten",
+    "activeSummary": "{active} opties · Totaalgewicht {total}",
+    "bulkPasteToggle": "Massa plakken",
+    "bulkPasteClose": "Plakken verbergen",
+    "sampleButton": "Voorbeeld laden",
+    "equalWeightsButton": "Gelijke gewichten",
+    "bulkPasteLabel": "Plak één optie per regel (Naam, Gewicht)",
+    "bulkPastePlaceholder": "Hoofdprijs, 1\nCadeaubon, 3\nGoodiebag, 6",
+    "bulkReplaceButton": "Lijst vervangen",
+    "bulkAppendButton": "Rijen toevoegen",
+    "errorBulkEmpty": "Voer minstens één regel met een optienaam in om te importeren.",
+    "sampleItems": "VIP-lot (5 loten), 5\nGouden Supporter (3 loten), 3\nStandaardlid (2 loten), 2\nGastdeelnemer (1 lot), 1",
+    "itemNameLabel": "Optienaam",
+    "itemNamePlaceholder": "Optie {index}",
+    "removeItemAria": "Optie {index} verwijderen",
+    "weightLabel": "Gewicht",
+    "addOptionButton": "+ Optie toevoegen",
+    "modeLabel": "Steekproefmodus",
+    "modeWithReplacement": "Met teruglegging",
+    "modeWithoutReplacement": "Zonder teruglegging",
+    "modeWithReplacementHint": "Opties blijven in de pot; hetzelfde item kan meerdere keren winnen met vaste kans.",
+    "modeWithoutReplacementHint": "Elke winnaar wordt verwijderd en overgebleven gewichten hernormaliseren direct.",
+    "drawCountLabel": "Aantal trekkingen",
+    "drawCountHint": "Trek 1 tot 100 keer. Bij 2+ trekkingen zie je behaalde treffers vs. verwachting.",
+    "drawCountCappedHint": "Zonder teruglegging geldt een maximum van {count} unieke actieve opties.",
+    "errorNoActiveItems": "Voeg minstens één benoemde optie toe met een gewicht groter dan 0.",
+    "pickButton": "Gewogen Trekking",
+    "pickManyButton": "Trek {count} Opties",
+    "clearButton": "Wissen",
+    "resultsTitle": "Trekkingsresultaten",
+    "copyButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "rollingLabel": "Bezig met trekken…",
+    "winnerLabel": "Gekozen winnaar",
+    "winnerMeta": "Gewicht {weight} · {share} kans",
+    "batchSummary": "{draws} trekkingen · {mode} · Totaalgewicht {total}",
+    "pickRowMeta": "g={weight} · {share}",
+    "statsHeading": "Behaalde treffers vs. theoretische verwachting",
+    "statsHitsLabel": "{hits} treffers ({observedPct})",
+    "statsExpectedLabel": "verw. {expected} ({expectedPct})",
+    "emptyState": "Stel links je opties en gewichten in en klik op Trekken voor een cryptografisch eerlijke loting.",
+    "txtSummaryLine": "Gewogen loting ({mode}) — {draws} trekkingen · Totaalgewicht {total}",
+    "csvIndex": "Trekking",
+    "csvOption": "Optie",
+    "csvWeight": "Gewicht",
+    "csvShare": "Kans (%)",
+    "csvObserved": "Behaald",
+    "csvExpected": "Verwacht"
+  }
+}

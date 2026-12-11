@@ -1,0 +1,227 @@
+{
+  "name": "Losowanie Ważone",
+  "summary": "Przypisz własne wagi opcjom, sprawdzaj dokładne szanse na żywo i wylosuj 1–100 pozycji ze zwracaniem lub bez dzięki Web Crypto.",
+  "seoKeywords": {
+    "primary": "losowanie ważone",
+    "secondary": [
+      "własne prawdopodobieństwo",
+      "losowanie bez zwracania",
+      "loteria z losami",
+      "selektor z wagami"
+    ]
+  },
+  "meta": {
+    "title": "Losowanie Ważone — Własne Prawdopodobieństwo Online",
+    "description": "Darmowe losowanie ważone z paskami własnego prawdopodobieństwa, 53-bitowym Web Crypto i eksportem CSV. Uruchamiaj uczciwe losowania lokalnie w przeglądarce."
+  },
+  "title": "Losowanie Ważone",
+  "subtitle": "Nadaj każdej opcji wagę liczbową, sprawdź dokładne udziały procentowe na żywo i wykonuj uczciwe losowania ze zwracaniem lub bez w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Losowania Ważonego",
+    "howTo": "Jak Ustawić Własne Prawdopodobieństwo",
+    "useCases": "Loteria z Losami i Popularne Zastosowania",
+    "faq": "Pytania o Selektor z Wagami i Zwracanie"
+  },
+  "directAnswer": "Losowanie ważone wybiera opcje dokładnie proporcjonalnie do ich wag liczbowych z użyciem lokalnej losowości 53-bit Web Crypto w przeglądarce. Szansa każdej pozycji to jej waga podzielona przez sumę wag (np. 5:3:2 daje 50%, 30% i 20%). Wylosuj 1–100 wyników ze zwracaniem lub bez i eksportuj CSV lokalnie.",
+  "features": [
+    "Edytor wierszy dla nazw oraz wag całkowitych i dziesiętnych (0 do 1 000 000, do 4 miejsc po przecinku) z paskami szans",
+    "Zbiorcze wklejanie linii Nazwa, Waga rozdzielonych przecinkiem, dwukropkiem, średnikiem, tabulatorem lub kreską",
+    "Jednorodne próbkowanie 53-bit Web Crypto na tablicy dystrybuanty (CDF) z wyszukiwaniem binarnym O(log n)",
+    "Tryb ze zwracaniem (stałe szanse) oraz bez zwracania (automatyczna renormalizacja) dla 1–100 losowań",
+    "Paski porównujące trafienia rzeczywiste z wartością oczekiwaną od 2 losowań oraz kopiowanie, TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Liczba Losowań",
+      "value": "1 do 100 losowań w serii"
+    },
+    {
+      "label": "Precyzja Wag",
+      "value": "0 do 1 000 000 (4 miejsca dziesiętne)"
+    },
+    {
+      "label": "Silnik Losujący",
+      "value": "53-bit Web Crypto + binarna CDF"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Dodaj opcje i wagi liczbowe",
+      "description": "Wpisz nazwy i dodatnie wagi w edytorze albo wklej zbiorczo pary Nazwa, Waga. Paski procentowe na żywo natychmiast pokażą dokładny udział każdej pozycji."
+    },
+    {
+      "title": "Wybierz tryb zwracania i liczbę losowań",
+      "description": "Wybierz Ze zwracaniem dla stałych szans lub Bez zwracania, aby usuwać wylosowanych i renormalizować resztę, a następnie ustaw od 1 do 100 losowań."
+    },
+    {
+      "title": "Wylosuj, sprawdź rozkład i eksportuj",
+      "description": "Kliknij przycisk losowania, aby uzyskać bezpieczne kryptograficznie wyniki. Przy 2+ losowaniach porównaj trafienia z teorią i zapisz plik TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Loteria z losami i pule wielokrotne",
+      "description": "Wpisz liczbę losów uczestnika jako jego wagę, aby osoba z 10 losami miała dokładnie dziesięciokrotnie większą szansę niż uczestnik z 1 losem."
+    },
+    {
+      "title": "Tabele łupów i własne prawdopodobieństwo",
+      "description": "Modeluj szanse dropu w grach RPG lub gacha wagami dziesiętnymi takimi jak 0.5, 4.5 i 95, a potem uruchom 50 lub 100 prób testowych."
+    },
+    {
+      "title": "Nagrody bez powtórzeń i losowanie bez zwracania",
+      "description": "Automatycznie wykluczaj zwycięzców i renormalizuj pozostałe wagi w konkursach wielonagrodowych lub loteriach kolejności draftu."
+    },
+    {
+      "title": "Dyżury w klasie i sprawiedliwy selektor z wagami",
+      "description": "Przypisz wyższe wagi uczniom lub członkom zespołu rzadziej wybieranym ostatnio, łącząc losowość z równomierną rotacją."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak losowanie ważone oblicza dokładne szanse wygranej?",
+      "answer": "Każda aktywna pozycja ma w pierwszej rundzie szansę równą swojej wadze podzielonej przez sumę wszystkich dodatnich wag. Dla wag 5, 3 i 2 (suma 10) daje to dokładnie 50,0%, 30,0% i 20,0%."
+    },
+    {
+      "question": "Czym różni się losowanie ze zwracaniem od losowania bez zwracania?",
+      "answer": "Ze zwracaniem wszystkie pozycje zostają w puli ze stałymi szansami i mogą się powtarzać. Bez zwracania każdy zwycięzca znika, reszta ulega renormalizacji, a limit to liczba aktywnych pozycji."
+    },
+    {
+      "question": "Czy można wpisać wagi dziesiętne lub wagę zero?",
+      "answer": "Edytor i wklejanie zbiorcze obsługują do 4 miejsc po przecinku (np. 0.25 lub 12.75) oraz liczby do 1 000 000. Waga 0 tymczasowo wyłącza pozycję (0,0%) bez usuwania wiersza."
+    },
+    {
+      "question": "Jak obliczana jest teoretyczna wartość oczekiwana w serii losowań?",
+      "answer": "Ze zwracaniem wartość oczekiwana to liczba losowań razy udział bazowy. Bez zwracania algorytm numerycznie wyznacza dokładne prawdopodobieństwo trafienia danej opcji w k kolejnych krokach."
+    },
+    {
+      "question": "Dlaczego stosuje się 53-bit Web Crypto zamiast Math.random()?",
+      "answer": "Połączenie bezpiecznych liczb całkowitych 21-bit i 32-bit z crypto.getRandomValues tworzy pełny 53-bitowy ułamek w [0, 1), eliminując błąd modulo i przewidywalność."
+    },
+    {
+      "question": "Czy moje listy kandydatów lub wagi są wysyłane na serwer?",
+      "answer": "Wszystkie obliczenia wag, wyszukiwanie binarne, kopie w localStorage oraz eksport TXT i CSV wykonują się w pełni lokalnie w przeglądarce bez wysyłania danych na serwery."
+    }
+  ],
+  "guide": {
+    "title": "Algorytmy Próbkowania Ważonego i Referencja Szans",
+    "intro": "Podstawą tego losowania ważonego jest dystrybuanta (CDF) z wyszukiwaniem binarnym i 53-bitową entropią Web Crypto. Poniżej porównano główne algorytmy i tryby.",
+    "algoTableTitle": "Porównanie Złożoności Algorytmów Losowania Ważonego",
+    "colAlgorithm": "Algorytm",
+    "colPreprocess": "Przygotowanie",
+    "colDrawTime": "Jedno Losowanie",
+    "colWithoutReplacement": "Bez Zwracania",
+    "colScale": "Najlepsze Zastosowanie",
+    "algos": {
+      "cdfLinear": {
+        "name": "Liniowe Skanowanie CDF",
+        "withoutReplacement": "Proste (usuń i przeskanuj)",
+        "scale": "Bardzo małe stałe listy (< 15 pozycji)"
+      },
+      "cdfBinary": {
+        "name": "Sumy Prefiksowe CDF + Wyszukiwanie Binarne (Używane Tutaj)",
+        "withoutReplacement": "Odbudowa prefiksów reszty",
+        "scale": "Edycja na żywo i serie 1–100 losowań"
+      },
+      "voseAlias": {
+        "name": "Metoda Aliasów Vose'a",
+        "withoutReplacement": "Wymaga przebudowy całej tablicy",
+        "scale": "Miliony losowań przy stałych wagach"
+      },
+      "withoutRep": {
+        "name": "Renormalizacja Sekwencyjna (lub Efraimidis–Spirakis)",
+        "withoutReplacement": "Dokładne natywne usuwanie krokowe",
+        "scale": "Unikalne nagrody; strumienie Top-k O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Wybór Równomierny vs. Tryby Ważone",
+    "modeCompareIntro": "Stosuj wybór równomierny przy równych szansach, a tryby ważone przy zróżnicowanej liczbie losów, rangach lub współczynnikach dropu.",
+    "modeColFactor": "Kryterium",
+    "modeColUniform": "Wybór Równomierny",
+    "modeColWithRep": "Ważony (Ze Zwracaniem)",
+    "modeColWithoutRep": "Ważony (Bez Zwracania)",
+    "modeRows": {
+      "formula": {
+        "label": "Wzór Szansy",
+        "uniform": "1 / n dla każdej pozycji",
+        "withRep": "wᵢ / Σw stale niezmienne",
+        "withoutRep": "wᵢ / Σw_pozostałych w każdej rundzie"
+      },
+      "repeats": {
+        "label": "Powtórzenia",
+        "uniform": "Opcjonalny przełącznik",
+        "withRep": "Dozwolone w 1–100 losowaniach",
+        "withoutRep": "Brak powtórzeń (maks. = aktywne)"
+      },
+      "bestFor": {
+        "label": "Najlepsze Użycie",
+        "uniform": "Odpytywanie w klasie i loterie 1:1",
+        "withRep": "Symulacje dropu i niezależne próby",
+        "withoutRep": "Wiele nagród i loterie draftowe"
+      }
+    },
+    "exampleTitle": "Przykład Renormalizacji 5 : 3 : 2",
+    "exampleBody": "Trzy pozycje o wagach 5, 3 i 2 dają sumę 10, czyli 50,0%, 30,0% i 20,0%. Jeśli bez zwracania rundę 1 wygra w = 5, pozostała suma spada do 5: w = 3 rośnie do 60,0%, a w = 2 do 40,0%.",
+    "privacyTitle": "53-Bit Web Crypto i Zero Wysyłania",
+    "privacyBody": "Każde losowanie buduje pełną 53-bitową mantysę IEEE-754 z crypto.getRandomValues metodą odrzucania. Całość działa lokalnie w przeglądarce bez wysyłania danych.",
+    "relatedToolsPrompt": "Potrzebujesz równego losowania imion, tasowania listy lub kolejności draftu?",
+    "linkNamePicker": "Losowanie Imion",
+    "linkListRandomizer": "Tasowanie Listy",
+    "linkDraftOrder": "Generator Kolejności Draftu"
+  },
+  "ui": {
+    "itemsHeading": "Opcje i wagi",
+    "activeSummary": "{active} opcji · Suma wag {total}",
+    "bulkPasteToggle": "Wklej zbiorczo",
+    "bulkPasteClose": "Ukryj wklejanie",
+    "sampleButton": "Wczytaj przykład",
+    "equalWeightsButton": "Równe wagi",
+    "bulkPasteLabel": "Wklej jedną opcję w wierszu (Nazwa, Waga)",
+    "bulkPastePlaceholder": "Nagroda Główna, 1\nBon Podarunkowy, 3\nZestaw Gadżetów, 6",
+    "bulkReplaceButton": "Zastąp listę",
+    "bulkAppendButton": "Dopisz wiersze",
+    "errorBulkEmpty": "Wpisz co najmniej jedną linię z nazwą opcji do zaimportowania.",
+    "sampleItems": "Bilet VIP (5 losów), 5\nZłoty Patron (3 losy), 3\nCzłonek Standard (2 losy), 2\nGość (1 los), 1",
+    "itemNameLabel": "Nazwa opcji",
+    "itemNamePlaceholder": "Opcja {index}",
+    "removeItemAria": "Usuń opcję {index}",
+    "weightLabel": "Waga",
+    "addOptionButton": "+ Dodaj opcję",
+    "modeLabel": "Tryb próbkowania",
+    "modeWithReplacement": "Ze zwracaniem",
+    "modeWithoutReplacement": "Bez zwracania",
+    "modeWithReplacementHint": "Opcje zostają w puli; ta sama pozycja może wygrać wielokrotnie przy stałej szansie.",
+    "modeWithoutReplacementHint": "Każdy zwycięzca jest usuwany, a pozostałe wagi automatycznie się renormalizują.",
+    "drawCountLabel": "Liczba losowań",
+    "drawCountHint": "Wylosuj 1–100 razy. Od 2 losowań wyświetlane są paski trafień i wartości oczekiwanej.",
+    "drawCountCappedHint": "Tryb bez zwracania ma limit {count} unikalnych aktywnych opcji.",
+    "errorNoActiveItems": "Dodaj co najmniej jedną nazwaną opcję z wagą większą niż 0.",
+    "pickButton": "Losuj z Wagami",
+    "pickManyButton": "Wylosuj {count} Pozycji",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wyniki losowania",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "rollingLabel": "Losowanie…",
+    "winnerLabel": "Wylosowany zwycięzca",
+    "winnerMeta": "Waga {weight} · {share} szansy",
+    "batchSummary": "{draws} losowań · {mode} · Suma wag {total}",
+    "pickRowMeta": "w={weight} · {share}",
+    "statsHeading": "Trafienia rzeczywiste vs. wartość oczekiwana",
+    "statsHitsLabel": "{hits} trafień ({observedPct})",
+    "statsExpectedLabel": "oczek. {expected} ({expectedPct})",
+    "emptyState": "Ustaw wagi po lewej stronie i kliknij Losuj, aby uruchomić uczciwe kryptograficznie losowanie ważone.",
+    "txtSummaryLine": "Losowanie ważone ({mode}) — {draws} wyników · Suma wag {total}",
+    "csvIndex": "Runda",
+    "csvOption": "Opcja",
+    "csvWeight": "Waga",
+    "csvShare": "Szansa (%)",
+    "csvObserved": "Trafienia",
+    "csvExpected": "Oczekiwane"
+  }
+}

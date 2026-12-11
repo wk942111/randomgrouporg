@@ -1,0 +1,227 @@
+{
+  "name": "Gewichteter Zufallsgenerator",
+  "summary": "Weisen Sie Optionen eigene Gewichte zu, prüfen Sie exakte Gewinnchancen live und ziehen Sie 1–100 Treffer mit oder ohne Zurücklegen per Web Crypto.",
+  "seoKeywords": {
+    "primary": "gewichteter zufallsgenerator",
+    "secondary": [
+      "gewichtete auslosung",
+      "individuelle wahrscheinlichkeit",
+      "ziehen ohne zurücklegen",
+      "gewichtetes gewinnspiel"
+    ]
+  },
+  "meta": {
+    "title": "Gewichteter Zufallsgenerator — Gewichtete Auslosung",
+    "description": "Kostenloser gewichteter Zufallsgenerator mit Live-Wahrscheinlichkeiten, 53-Bit Web Crypto und CSV-Export für jede gewichtete Auslosung direkt im Browser."
+  },
+  "title": "Gewichteter Zufallsgenerator",
+  "subtitle": "Vergeben Sie numerische Gewichte pro Eintrag, prüfen Sie exakte Prozentanteile live und starten Sie faire Ziehungen mit oder ohne Zurücklegen im Browser.",
+  "sectionTitles": {
+    "quickFacts": "Gewichteter Zufallsgenerator im Überblick",
+    "howTo": "So starten Sie eine gewichtete Auslosung",
+    "useCases": "Beliebte Einsatzbereiche mit individueller Wahrscheinlichkeit",
+    "faq": "Häufige Fragen zum Ziehen ohne Zurücklegen & Gewichten"
+  },
+  "directAnswer": "Ein gewichteter Zufallsgenerator wählt Einträge exakt proportional zu ihren numerischen Gewichten mit lokaler 53-Bit-Web-Crypto-Zufälligkeit im Browser aus. Die Chance jedes Eintrags entspricht seinem Gewicht geteilt durch die Summe (z. B. 5:3:2 ergibt 50 %, 30 % und 20 %). Ziehen Sie 1 bis 100 Ergebnisse mit oder ohne Zurücklegen und exportieren Sie CSV lokal.",
+  "features": [
+    "Strukturierter Zeileneditor für Namen sowie Ganz- und Dezimalgewichte (0 bis 1.000.000) mit Live-Prozentbalken",
+    "Masseneinfügen für Listen im Format Name, Gewicht mit Komma, Doppelpunkt, Semikolon, Tabulator oder Pipe",
+    "53-Bit-Web-Crypto-Gleichverteilung auf einer kumulativen Verteilungsfunktion (CDF) mit O(log n)-Binärsuche",
+    "Ziehen mit Zurücklegen (konstante Quoten) und ohne Zurücklegen (automatische Renormierung) für 1 bis 100 Ziehungen",
+    "Vergleichsbalken für beobachtete Treffer gegen theoretische Erwartung ab 2 Ziehungen plus Kopieren, TXT und CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ziehungen pro Lauf",
+      "value": "1 bis 100 Treffer je Durchgang"
+    },
+    {
+      "label": "Gewichtspräzision",
+      "value": "0 bis 1.000.000 (4 Dezimalstellen)"
+    },
+    {
+      "label": "Zufallsmotor",
+      "value": "53-Bit Web Crypto + CDF-Binärsuche"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100 % lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Einträge und Gewichte erfassen",
+      "description": "Geben Sie jeden Namen und ein positives Gewicht zeilenweise ein oder nutzen Sie Masseneinfügen für Name, Gewicht-Paare. Die Prozentbalken aktualisieren sich sofort."
+    },
+    {
+      "title": "Ziehungsmodus und Anzahl wählen",
+      "description": "Wählen Sie Mit Zurücklegen für konstante Quoten oder Ohne Zurücklegen für automatische Renormierung ohne Doppelte und stellen Sie 1 bis 100 Ziehungen ein."
+    },
+    {
+      "title": "Ziehen, Verteilung prüfen und exportieren",
+      "description": "Starten Sie die kryptografisch faire Ziehung. Ab 2 Ziehungen sehen Sie beobachtete Treffer neben dem Erwartungswert und können alles als TXT oder CSV speichern."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Los-Töpfe und gewichtete Auslosung",
+      "description": "Tragen Sie die Losanzahl jeder Person als Gewicht ein, sodass 10 Lose exakt die zehnfache Gewinnchance gegenüber einem einzelnen Los erhalten."
+    },
+    {
+      "title": "Community-Aktionen und gewichtetes Gewinnspiel",
+      "description": "Vergeben Sie Bonus-Lose an Unterstützer oder Mitgliederstufen und dokumentieren Sie jede Ziehung transparent per CSV-Export."
+    },
+    {
+      "title": "Loot-Tabellen mit individueller Wahrscheinlichkeit",
+      "description": "Testen Sie RPG-Dropraten oder Gacha-Quoten mit Dezimalwerten wie 0.5, 4.5 und 95 über 50 oder 100 Testläufe gegen den Erwartungswert."
+    },
+    {
+      "title": "Unterricht & Ziehen ohne Zurücklegen",
+      "description": "Geben Sie seltener aufgerufenen Personen höhere Gewichte und ziehen Sie mehrere eindeutige Namen ohne doppelte Auswahl."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet der gewichtete Zufallsgenerator die genauen Chancen?",
+      "answer": "Jede aktive Option erhält als Erstziehungsquote ihr Gewicht geteilt durch die Summe aller positiven Gewichte. Bei den Gewichten 5, 3 und 2 (Summe 10) betragen die Quoten exakt 50,0 %, 30,0 % und 20,0 %."
+    },
+    {
+      "question": "Worin unterscheiden sich Ziehen mit und ohne Zurücklegen?",
+      "answer": "Beim Ziehen mit Zurücklegen bleiben alle Einträge mit festen Quoten im Pool und Mehrfachtreffer sind erlaubt. Ohne Zurücklegen wird jeder Gewinner entfernt, der Rest renormiert und die Anzahl auf aktive Einträge begrenzt."
+    },
+    {
+      "question": "Sind Dezimalgewichte oder Gewicht 0 erlaubt?",
+      "answer": "Editor und Masseneinfügen verarbeiten bis zu 4 Nachkommastellen (z. B. 0.25 oder 12.75) sowie ganze Zahlen bis 1.000.000. Gewicht 0 pausiert einen Eintrag mit 0,0 % Chance ohne ihn zu löschen."
+    },
+    {
+      "question": "Wie werden theoretische Erwartungswerte bei Mehrfachziehungen ermittelt?",
+      "answer": "Mit Zurücklegen entspricht der Erwartungswert der Ziehungszahl mal Grundanteil. Ohne Zurücklegen berechnet das Verfahren numerisch die exakte Einschlusswahrscheinlichkeit über k aufeinanderfolgende Ziehungen."
+    },
+    {
+      "question": "Warum nutzt der Generator 53-Bit Web Crypto statt Math.random()?",
+      "answer": "Die Kombination aus einem 21-Bit- und einem 32-Bit-Wert aus crypto.getRandomValues liefert eine präzise 53-Bit-Gleitkommazahl in [0, 1) und vermeidet Modulo-Verzerrungen sowie vorhersehbare Muster."
+    },
+    {
+      "question": "Werden meine Listen oder Gewichte an einen Server hochgeladen?",
+      "answer": "Sämtliche Gewichtsberechnungen, CDF-Binärsuchen, localStorage-Entwürfe und TXT- oder CSV-Exporte laufen vollständig offline im Arbeitsspeicher Ihres Browsers ohne Datenübertragung."
+    }
+  ],
+  "guide": {
+    "title": "Gewichtete Sampling-Algorithmen & Wahrscheinlichkeits-Referenz",
+    "intro": "Hinter diesem gewichteten Zufallsgenerator arbeitet eine kumulative Verteilungsfunktion (CDF) mit Binärsuche und 53-Bit-Web-Crypto-Entropie. Vergleichen Sie hier gängige Algorithmen und Modi.",
+    "algoTableTitle": "Komplexitätsvergleich gewichteter Zufallsalgorithmen",
+    "colAlgorithm": "Algorithmus",
+    "colPreprocess": "Vorbereitung",
+    "colDrawTime": "Pro Ziehung",
+    "colWithoutReplacement": "Ohne Zurücklegen",
+    "colScale": "Optimales Szenario",
+    "algos": {
+      "cdfLinear": {
+        "name": "Linearer CDF-Scan",
+        "withoutReplacement": "Einfach (entfernen & neu scannen)",
+        "scale": "Sehr kleine feste Listen (< 15 Einträge)"
+      },
+      "cdfBinary": {
+        "name": "CDF-Präfixsumme + Binärsuche (hier genutzt)",
+        "withoutReplacement": "Rest-Präfixsumme neu aufbauen",
+        "scale": "Interaktive Editoren & 1–100 Ziehungen"
+      },
+      "voseAlias": {
+        "name": "Vose-Alias-Methode",
+        "withoutReplacement": "Kompletter Tabellen-Neuaufbau nötig",
+        "scale": "Millionen Ziehungen bei festen Gewichten"
+      },
+      "withoutRep": {
+        "name": "Sequenzielle Renormierung (oder Efraimidis–Spirakis)",
+        "withoutReplacement": "Exakte native Entnahme pro Runde",
+        "scale": "Mehrstufige Gewinne; Streams nutzen O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Gleichverteilte Auswahl vs. gewichtete Modi",
+    "modeCompareIntro": "Nutzen Sie Gleichverteilung bei identischen Chancen oder gewichtete Modi bei unterschiedlichen Losmengen, Stufen oder Dropraten.",
+    "modeColFactor": "Kriterium",
+    "modeColUniform": "Gleichverteilt",
+    "modeColWithRep": "Gewichtet (Mit Zurücklegen)",
+    "modeColWithoutRep": "Gewichtet (Ohne Zurücklegen)",
+    "modeRows": {
+      "formula": {
+        "label": "Wahrscheinlichkeitsformel",
+        "uniform": "1 / n für jeden Eintrag",
+        "withRep": "wᵢ / Σw bleibt konstant",
+        "withoutRep": "wᵢ / Σw_rest nach jeder Ziehung"
+      },
+      "repeats": {
+        "label": "Doppelte Treffer",
+        "uniform": "Optional umschaltbar",
+        "withRep": "Erlaubt in allen 1–100 Ziehungen",
+        "withoutRep": "Ausgeschlossen (Max. = aktive Einträge)"
+      },
+      "bestFor": {
+        "label": "Typischer Einsatz",
+        "uniform": "Unterrichtsaufruf & 1-Los-Verlosung",
+        "withRep": "Loot-Simulationen & unabhängige Versuche",
+        "withoutRep": "Mehrfach-Gewinnspiele & Draft-Lotterien"
+      }
+    },
+    "exampleTitle": "Rechenbeispiel 5 : 3 : 2 mit Renormierung",
+    "exampleBody": "Drei Optionen mit Gewichten 5, 3 und 2 ergeben die Summe 10 und Startquoten von 50,0 %, 30,0 % und 20,0 %. Gewinnt w = 5 Runde 1 ohne Zurücklegen, sinkt die Restsumme auf 5: w = 3 steigt auf 60,0 % und w = 2 auf 40,0 %.",
+    "privacyTitle": "53-Bit Web Crypto & Zero-Upload-Grenze",
+    "privacyBody": "Jede Ziehung bildet per Verwerfungssampling aus crypto.getRandomValues eine volle 53-Bit-Mantisse. Alle Berechnungen bleiben lokal im Browser ohne Server-Uploads.",
+    "relatedToolsPrompt": "Gleichverteilte Namenswahl, Listenmischer oder Draft-Reihenfolge gesucht?",
+    "linkNamePicker": "Zufälliger Namenswähler",
+    "linkListRandomizer": "Listen-Zufallsgenerator",
+    "linkDraftOrder": "Draft-Reihenfolge-Generator"
+  },
+  "ui": {
+    "itemsHeading": "Optionen & Gewichte",
+    "activeSummary": "{active} Einträge · Gesamtgewicht {total}",
+    "bulkPasteToggle": "Masseneinfügen",
+    "bulkPasteClose": "Masseneinfügen schließen",
+    "sampleButton": "Beispiel laden",
+    "equalWeightsButton": "Gleiche Gewichte",
+    "bulkPasteLabel": "Eine Option pro Zeile einfügen (Name, Gewicht)",
+    "bulkPastePlaceholder": "Hauptpreis, 1\nGutschein, 3\nÜberraschungspaket, 6",
+    "bulkReplaceButton": "Liste ersetzen",
+    "bulkAppendButton": "Zeilen anhängen",
+    "errorBulkEmpty": "Bitte geben Sie mindestens eine Zeile mit Namen zum Importieren ein.",
+    "sampleItems": "VIP-Los (5 Anteile), 5\nGold-Förderer (3 Anteile), 3\nStandard-Mitglied (2 Anteile), 2\nGast-Teilnahme (1 Anteil), 1",
+    "itemNameLabel": "Optionsname",
+    "itemNamePlaceholder": "Option {index}",
+    "removeItemAria": "Option {index} entfernen",
+    "weightLabel": "Gewicht",
+    "addOptionButton": "+ Option hinzufügen",
+    "modeLabel": "Ziehungsmodus",
+    "modeWithReplacement": "Mit Zurücklegen",
+    "modeWithoutReplacement": "Ohne Zurücklegen",
+    "modeWithReplacementHint": "Einträge bleiben im Pool; derselbe Eintrag kann bei konstanter Chance mehrfach gewinnen.",
+    "modeWithoutReplacementHint": "Jeder Gewinner wird entfernt und die verbleibenden Gewichte werden automatisch renormiert.",
+    "drawCountLabel": "Anzahl der Ziehungen",
+    "drawCountHint": "1 bis 100 Ziehungen. Ab 2 Ziehungen mit Treffer- vs. Erwartungsbalken.",
+    "drawCountCappedHint": "Ohne Zurücklegen auf {count} eindeutige aktive Optionen begrenzt.",
+    "errorNoActiveItems": "Bitte mindestens eine benannte Option mit Gewicht größer als 0 anlegen.",
+    "pickButton": "Gewichtet ziehen",
+    "pickManyButton": "{count} Treffer ziehen",
+    "clearButton": "Leeren",
+    "resultsTitle": "Ziehungsergebnis",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "rollingLabel": "Ziehung läuft…",
+    "winnerLabel": "Ausgewählter Gewinner",
+    "winnerMeta": "Gewicht {weight} · {share} Chance",
+    "batchSummary": "{draws} Ziehungen · {mode} · Gesamtgewicht {total}",
+    "pickRowMeta": "g={weight} · {share}",
+    "statsHeading": "Beobachtete Treffer vs. theoretische Erwartung",
+    "statsHitsLabel": "{hits} Treffer ({observedPct})",
+    "statsExpectedLabel": "Erw. {expected} ({expectedPct})",
+    "emptyState": "Passen Sie links Optionen und Gewichte an und klicken Sie auf Ziehen für eine kryptografisch faire Auslosung.",
+    "txtSummaryLine": "Gewichtete Ziehung ({mode}) — {draws} Treffer · Gesamtgewicht {total}",
+    "csvIndex": "Ziehung",
+    "csvOption": "Option",
+    "csvWeight": "Gewicht",
+    "csvShare": "Anteil (%)",
+    "csvObserved": "Treffer",
+    "csvExpected": "Erwartung"
+  }
+}

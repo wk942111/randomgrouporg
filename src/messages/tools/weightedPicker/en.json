@@ -1,0 +1,227 @@
+{
+  "name": "Weighted Random Picker",
+  "summary": "Assign custom weights to options, preview exact win percentages, and draw 1–100 items with or without replacement using Web Crypto randomness.",
+  "seoKeywords": {
+    "primary": "weighted random picker",
+    "secondary": [
+      "weighted raffle draw",
+      "custom probability picker",
+      "sampling without replacement",
+      "weighted giveaway selector"
+    ]
+  },
+  "meta": {
+    "title": "Weighted Random Picker — Custom Probability Draw Tool",
+    "description": "Free weighted random picker with custom probability bars, Web Crypto 53-bit draws, and CSV export. Run fair weighted raffle draws locally in your browser."
+  },
+  "title": "Weighted Random Picker",
+  "subtitle": "Assign numeric weights to every option, inspect live probability percentages, and run unbiased draws with or without replacement directly in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Weighted Random Picker Specifications",
+    "howTo": "How to Run Custom Probability Draws",
+    "useCases": "Popular Weighted Raffle & Giveaway Uses",
+    "faq": "Weighted Sampling Frequently Asked Questions"
+  },
+  "directAnswer": "A weighted random picker selects items in exact proportion to their numeric weights using browser-local Web Crypto 53-bit randomness. Each entry's odds equal its weight divided by total weight (for example, 5:3:2 gives 50%, 30%, and 20%). Draw 1 to 100 picks with or without replacement, compare expected hits, and export CSV locally.",
+  "features": [
+    "Structured row editor for option labels and decimal or integer weights (0 to 1,000,000) with real-time percentage bars",
+    "Bulk paste importer accepting Name, Weight lines separated by commas, colons, tabs, semicolons, or pipes",
+    "53-bit uniform Web Crypto sampling over a cumulative distribution array with O(log n) binary search",
+    "Both with-replacement and without-replacement sequential re-normalized draws for 1 to 100 picks",
+    "Observed-vs-expected hit comparison bars for multi-draw batches plus one-click copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Draw Capacity",
+      "value": "1 to 100 picks per batch"
+    },
+    {
+      "label": "Weight Precision",
+      "value": "0 to 1,000,000 (up to 4 decimals)"
+    },
+    {
+      "label": "Sampling Engine",
+      "value": "53-bit Web Crypto + CDF binary search"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add options and numeric weights",
+      "description": "Type each entry name and positive weight in the structured editor, or open Bulk Paste to import Name, Weight pairs in one step. Live percentage bars update immediately to verify every share."
+    },
+    {
+      "title": "Choose replacement mode and batch size",
+      "description": "Select With Replacement to keep odds constant across draws, or Without Replacement to remove each winner and re-normalize remaining weights. Set the draw count anywhere from 1 to 100."
+    },
+    {
+      "title": "Draw, inspect stats, and export",
+      "description": "Click Pick to generate cryptographically secure results. For batches of 2 or more picks, review observed hits against theoretical expectations, then copy or export TXT and CSV files locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tiered weighted raffle draw & donor tickets",
+      "description": "Enter each participant's ticket count as their weight so someone holding 10 entries receives exactly ten times the selection probability of a single-ticket entrant."
+    },
+    {
+      "title": "Sponsor perks & weighted giveaway selector",
+      "description": "Reward community subscribers, guild members, or loyalty tiers with multiplier entries while keeping a transparent, exportable audit trail of every winner."
+    },
+    {
+      "title": "Game loot tables & custom probability picker",
+      "description": "Model RPG drop rates, gacha banners, or tabletop encounter tables using decimal weights such as 0.5, 4.5, and 95, then run 50 or 100 test draws to inspect variance."
+    },
+    {
+      "title": "Classroom tasks & sampling without replacement",
+      "description": "Give students who have not presented recently higher weights and draw multiple unique presenters in one batch so no single student is selected twice."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the weighted random picker compute exact odds?",
+      "answer": "Every active option's first-draw probability equals its weight divided by the sum of all positive weights. For weights 5, 3, and 2 (sum 10), the exact odds are 50.0%, 30.0%, and 20.0%."
+    },
+    {
+      "question": "What is the difference between with-replacement and without-replacement draws?",
+      "answer": "With-replacement sampling keeps every option in the pool so weights stay fixed and repeats are allowed across all draws. Without-replacement sampling removes each selected item and re-normalizes remaining weights, capping the batch at the number of active items."
+    },
+    {
+      "question": "Can I enter decimal weights or zero weights?",
+      "answer": "Decimal weights up to 4 decimal places (such as 0.25 or 12.75) are fully supported alongside whole numbers up to 1,000,000. Setting an entry's weight to 0 temporarily excludes it with a 0.0% chance without deleting its label."
+    },
+    {
+      "question": "How are theoretical expected hits calculated for multi-draw batches?",
+      "answer": "Under with-replacement sampling, each option's expected hits equal draws multiplied by its base probability share. Under without-replacement sampling, the tool computes each option's exact inclusion probability across k sequential draws."
+    },
+    {
+      "question": "Why does the picker use 53-bit Web Crypto values instead of Math.random()?",
+      "answer": "Combining a 21-bit and 32-bit cryptographically secure integer from crypto.getRandomValues produces a full-precision 53-bit float in [0, 1), eliminating modulo bias and pseudo-random predictability across uneven weight ratios."
+    },
+    {
+      "question": "Are my candidate lists or weights uploaded to any server?",
+      "answer": "All weight calculations, cumulative binary searches, localStorage drafts, and CSV exports run entirely inside your browser. Zero candidate names, weights, or draw results are ever sent to an external server."
+    }
+  ],
+  "guide": {
+    "title": "Weighted Sampling Algorithm & Probability Reference",
+    "intro": "Behind this weighted random picker is a cumulative distribution function (CDF) paired with binary search and 53-bit Web Crypto entropy. Compare standard weighted sampling algorithms and modes below.",
+    "algoTableTitle": "Weighted Sampling Algorithm Complexity Comparison",
+    "colAlgorithm": "Algorithm",
+    "colPreprocess": "Build Time",
+    "colDrawTime": "Per Draw",
+    "colWithoutReplacement": "Without Replacement",
+    "colScale": "Best Workload",
+    "algos": {
+      "cdfLinear": {
+        "name": "Linear CDF Scan",
+        "withoutReplacement": "Easy (delete & rescan)",
+        "scale": "Tiny static lists (< 15 items)"
+      },
+      "cdfBinary": {
+        "name": "CDF Prefix Sum + Binary Search (Used Here)",
+        "withoutReplacement": "Rebuild remaining prefix",
+        "scale": "Interactive editors & 1–100 batch draws"
+      },
+      "voseAlias": {
+        "name": "Vose Alias Method",
+        "withoutReplacement": "Requires full table rebuild",
+        "scale": "Millions of fixed-weight draws with replacement"
+      },
+      "withoutRep": {
+        "name": "Sequential Re-Normalized Draw (or Efraimidis–Spirakis)",
+        "withoutReplacement": "Exact native sequential removal",
+        "scale": "Unique prize tiers; streaming top-k uses O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Uniform Name Picking vs. Weighted Sampling Modes",
+    "modeCompareIntro": "Choose equal-odds selection when every entrant deserves identical chances, or weighted modes when tickets, tiers, or drop rates differ.",
+    "modeColFactor": "Comparison Factor",
+    "modeColUniform": "Uniform Picker",
+    "modeColWithRep": "Weighted (With Replacement)",
+    "modeColWithoutRep": "Weighted (Without Replacement)",
+    "modeRows": {
+      "formula": {
+        "label": "Selection Formula",
+        "uniform": "1 / n for every entry",
+        "withRep": "wᵢ / Σw stays constant",
+        "withoutRep": "wᵢ / Σw_remaining after each pick"
+      },
+      "repeats": {
+        "label": "Duplicate Winners",
+        "uniform": "Optional toggle",
+        "withRep": "Allowed across all 1–100 draws",
+        "withoutRep": "Never repeats (max = active options)"
+      },
+      "bestFor": {
+        "label": "Ideal Use Cases",
+        "uniform": "Fair classroom cold calls & equal raffles",
+        "withRep": "Loot-drop simulations & independent trials",
+        "withoutRep": "Multi-winner raffles & draft lottery orders"
+      }
+    },
+    "exampleTitle": "Worked 5 : 3 : 2 Re-Normalization Example",
+    "exampleBody": "Three items with weights 5, 3, and 2 sum to 10, yielding initial shares of 50.0%, 30.0%, and 20.0%. If the w = 5 item wins round 1 without replacement, the remaining sum drops to 5, so w = 3 rises from 30.0% to 60.0% and w = 2 rises from 20.0% to 40.0%.",
+    "privacyTitle": "53-Bit Web Crypto & Zero-Upload Boundary",
+    "privacyBody": "Every draw constructs a full IEEE-754 mantissa value from crypto.getRandomValues via rejection sampling. Calculations run offline in browser memory with zero server uploads or tracking.",
+    "relatedToolsPrompt": "Need uniform picking, list shuffling, or draft orders?",
+    "linkNamePicker": "Random Name Picker",
+    "linkListRandomizer": "List Randomizer",
+    "linkDraftOrder": "Draft Order Generator"
+  },
+  "ui": {
+    "itemsHeading": "Options & weights",
+    "activeSummary": "{active} items · Total weight {total}",
+    "bulkPasteToggle": "Bulk paste",
+    "bulkPasteClose": "Hide bulk paste",
+    "sampleButton": "Load sample",
+    "equalWeightsButton": "Equal weights",
+    "bulkPasteLabel": "Paste one option per line (Name, Weight)",
+    "bulkPastePlaceholder": "Grand Prize, 1\nRunner-Up Voucher, 3\nBonus Swag Pack, 6",
+    "bulkReplaceButton": "Replace list",
+    "bulkAppendButton": "Append rows",
+    "errorBulkEmpty": "Enter at least one line with an option name to import.",
+    "sampleItems": "VIP Ticket (5 entries), 5\nGold Supporter (3 entries), 3\nStandard Member (2 entries), 2\nCommunity Guest (1 entry), 1",
+    "itemNameLabel": "Option name",
+    "itemNamePlaceholder": "Option {index}",
+    "removeItemAria": "Remove option {index}",
+    "weightLabel": "Weight",
+    "addOptionButton": "+ Add option",
+    "modeLabel": "Sampling mode",
+    "modeWithReplacement": "With replacement",
+    "modeWithoutReplacement": "Without replacement",
+    "modeWithReplacementHint": "Options stay in the pool; the same item can be drawn multiple times with constant odds.",
+    "modeWithoutReplacementHint": "Each winner is removed after being drawn, and remaining weights re-normalize automatically.",
+    "drawCountLabel": "Number of draws",
+    "drawCountHint": "Draw 1 to 100 times. Batches of 2+ include observed vs. expected hit bars.",
+    "drawCountCappedHint": "Without replacement is capped at {count} unique active options.",
+    "errorNoActiveItems": "Add at least one named option with a weight greater than 0.",
+    "pickButton": "Pick Weighted Winner",
+    "pickManyButton": "Draw {count} Weighted Picks",
+    "clearButton": "Clear",
+    "resultsTitle": "Draw results",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "rollingLabel": "Drawing…",
+    "winnerLabel": "Selected winner",
+    "winnerMeta": "Weight {weight} · {share} chance",
+    "batchSummary": "{draws} draws · {mode} · Total weight {total}",
+    "pickRowMeta": "w={weight} · {share}",
+    "statsHeading": "Observed hits vs. theoretical expectation",
+    "statsHitsLabel": "{hits} hits ({observedPct})",
+    "statsExpectedLabel": "exp {expected} ({expectedPct})",
+    "emptyState": "Adjust your option weights on the left, then click Pick to run a cryptographically fair weighted draw.",
+    "txtSummaryLine": "Weighted draw ({mode}) — {draws} picks · Total weight {total}",
+    "csvIndex": "Draw",
+    "csvOption": "Option",
+    "csvWeight": "Weight",
+    "csvShare": "Draw Share (%)",
+    "csvObserved": "Observed Hits",
+    "csvExpected": "Expected Hits"
+  }
+}

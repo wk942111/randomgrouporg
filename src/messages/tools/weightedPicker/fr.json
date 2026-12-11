@@ -1,0 +1,227 @@
+{
+  "name": "Tirage Pondéré",
+  "summary": "Attribuez des poids personnalisés à vos options, vérifiez les probabilités exactes en direct et tirez 1 à 100 gagnants avec ou sans remise via Web Crypto.",
+  "seoKeywords": {
+    "primary": "tirage pondéré",
+    "secondary": [
+      "probabilité personnalisée",
+      "tirage sans remise",
+      "tombola par tickets",
+      "sélecteur pondéré"
+    ]
+  },
+  "meta": {
+    "title": "Tirage Pondéré — Probabilité Personnalisée en Ligne",
+    "description": "Outil de tirage pondéré gratuit avec probabilité personnalisée, entropie Web Crypto 53 bits, modes avec ou sans remise et export CSV dans le navigateur."
+  },
+  "title": "Tirage Pondéré",
+  "subtitle": "Associez un poids numérique à chaque choix, visualisez les pourcentages exacts et lancez des tirages impartiaux avec ou sans remise dans votre navigateur.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Tirage Pondéré",
+    "howTo": "Comment Configurer une Probabilité Personnalisée",
+    "useCases": "Usages de Tombola par Tickets et Concours",
+    "faq": "Questions Fréquentes sur le Sélecteur Pondéré"
+  },
+  "directAnswer": "Un tirage pondéré sélectionne des options en proportion exacte de leurs poids numériques grâce à l'aléa local Web Crypto sur 53 bits. Chaque chance initiale égale son poids divisé par le total (ex. : 5:3:2 donne 50 %, 30 % et 20 %). Lancez 1 à 100 tirages avec ou sans remise et exportez en CSV localement.",
+  "features": [
+    "Éditeur ligne par ligne acceptant des poids entiers ou décimaux (0 à 1 000 000) avec barres de pourcentage en direct",
+    "Import en masse au format Nom, Poids séparé par virgule, deux-points, point-virgule, tabulation ou barre",
+    "Échantillonnage Web Crypto 53 bits sur fonction de répartition cumulée (CDF) par recherche binaire O(log n)",
+    "Modes avec remise (chances fixes) et sans remise (renormalisation immédiate) pour 1 à 100 tirages",
+    "Barres comparant coups observés et espérance théorique dès 2 tirages, avec copie, TXT et export CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité par Lot",
+      "value": "1 à 100 tirages par série"
+    },
+    {
+      "label": "Précision des Poids",
+      "value": "0 à 1 000 000 (4 décimales)"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Web Crypto 53 bits + recherche CDF"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100 % local navigateur · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez vos options et leurs poids",
+      "description": "Indiquez chaque nom et son poids positif dans l'éditeur ou ouvrez le collage en masse pour importer vos lignes Nom, Poids. Les pourcentages se mettent à jour aussitôt."
+    },
+    {
+      "title": "Choisissez la remise et le nombre de tirages",
+      "description": "Sélectionnez Avec remise pour garder des chances fixes, ou Sans remise pour retirer chaque gagnant et renormaliser le reste, puis réglez de 1 à 100 tirages."
+    },
+    {
+      "title": "Tirez, comparez les statistiques et exportez",
+      "description": "Lancez le tirage cryptographique. Dès 2 résultats, comparez la fréquence réelle à l'espérance théorique, puis copiez ou exportez en TXT et CSV localement."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tombola par tickets et participations multiples",
+      "description": "Saisissez le nombre de tickets achetés comme poids afin qu'un participant doté de 10 billets possède exactement dix fois plus de chances qu'un billet unique."
+    },
+    {
+      "title": "Tables de butin à probabilité personnalisée",
+      "description": "Simulez des taux de drop RPG ou gacha avec des décimales comme 0.5, 4.5 et 95, puis effectuez 50 ou 100 essais pour observer la variance."
+    },
+    {
+      "title": "Lots multiples avec tirage sans remise",
+      "description": "Retirez automatiquement chaque gagnant et renormalisez les poids restants lors de concours multi-prix ou de loteries d'ordre de draft."
+    },
+    {
+      "title": "Rotation équitable via sélecteur pondéré",
+      "description": "Attribuez un poids supérieur aux élèves ou collègues ayant moins participé récemment afin d'équilibrer les tours tout en gardant le hasard."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le tirage pondéré calcule-t-il les probabilités exactes ?",
+      "answer": "Chaque option active obtient une probabilité initiale égale à son poids divisé par la somme de tous les poids positifs. Pour des poids 5, 3 et 2 (somme 10), les chances exactes sont 50,0 %, 30,0 % et 20,0 %."
+    },
+    {
+      "question": "Quelle différence entre tirage avec remise et tirage sans remise ?",
+      "answer": "Avec remise, toutes les options restent dans l'urne à chances constantes et peuvent gagner plusieurs fois. Sans remise, chaque gagnant sort du bassin, le reste se renormalise et le plafond égale le nombre d'options actives."
+    },
+    {
+      "question": "Puis-je saisir des poids décimaux ou un poids égal à zéro ?",
+      "answer": "L'éditeur et le collage en masse acceptent jusqu'à 4 décimales (ex. : 0.25 ou 12.75) et jusqu'à 1 000 000. Mettre un poids à 0 suspend l'option à 0,0 % sans effacer son libellé."
+    },
+    {
+      "question": "Comment est calculée l'espérance théorique sur plusieurs tirages ?",
+      "answer": "Avec remise, l'espérance vaut le nombre de tirages multiplié par la part initiale. Sans remise, le calcul détermine la probabilité exacte d'inclusion sur k tirages séquentiels."
+    },
+    {
+      "question": "Pourquoi employer Web Crypto 53 bits au lieu de Math.random() ?",
+      "answer": "Combiner des entiers sûrs de 21 et 32 bits issus de crypto.getRandomValues génère un flottant 53 bits dans [0, 1), supprimant biais de modulo et prévisibilité sur les rapports déséquilibrés."
+    },
+    {
+      "question": "Mes listes ou mes poids sont-ils envoyés vers un serveur ?",
+      "answer": "Tous les calculs de poids, recherches binaires, sauvegardes localStorage et exports TXT ou CSV tournent entièrement dans votre navigateur sans aucun transfert vers un serveur externe."
+    }
+  ],
+  "guide": {
+    "title": "Algorithmes d'Échantillonnage Pondéré et Référence",
+    "intro": "Ce tirage pondéré repose sur une fonction de répartition cumulée (CDF) avec recherche binaire et entropie Web Crypto 53 bits. Comparez ci-dessous algorithmes et modes.",
+    "algoTableTitle": "Comparatif de Complexité des Algorithmes Pondérés",
+    "colAlgorithm": "Algorithme",
+    "colPreprocess": "Préparation",
+    "colDrawTime": "Par Tirage",
+    "colWithoutReplacement": "Sans Remise",
+    "colScale": "Cas Idéal",
+    "algos": {
+      "cdfLinear": {
+        "name": "Balayage Linéaire CDF",
+        "withoutReplacement": "Simple (supprimer et rebalayer)",
+        "scale": "Très petites listes fixes (< 15 choix)"
+      },
+      "cdfBinary": {
+        "name": "Somme Cumulée CDF + Recherche Binaire (Utilisé Ici)",
+        "withoutReplacement": "Reconstruit le préfixe restant",
+        "scale": "Édition en direct et lots de 1–100 tirages"
+      },
+      "voseAlias": {
+        "name": "Méthode Alias de Vose",
+        "withoutReplacement": "Impose de rebâtir toute la table",
+        "scale": "Millions de tirages à poids fixes avec remise"
+      },
+      "withoutRep": {
+        "name": "Renormalisation Séquentielle (ou Efraimidis–Spirakis)",
+        "withoutReplacement": "Retrait séquentiel exact natif",
+        "scale": "Lots multiples uniques ; flux Top-k en O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Tirage Uniforme vs Modes Pondérés",
+    "modeCompareIntro": "Optez pour un tirage uniforme à chances égales, ou un mode pondéré lorsque tickets, paliers ou taux de drop varient.",
+    "modeColFactor": "Critère",
+    "modeColUniform": "Tirage Uniforme",
+    "modeColWithRep": "Pondéré (Avec Remise)",
+    "modeColWithoutRep": "Pondéré (Sans Remise)",
+    "modeRows": {
+      "formula": {
+        "label": "Formule de Chance",
+        "uniform": "1 / n pour chaque choix",
+        "withRep": "wᵢ / Σw constant",
+        "withoutRep": "wᵢ / Σw_restant à chaque tour"
+      },
+      "repeats": {
+        "label": "Doublons",
+        "uniform": "Option activable",
+        "withRep": "Autorisés sur 1–100 tirages",
+        "withoutRep": "Interdits (max = choix actifs)"
+      },
+      "bestFor": {
+        "label": "Meilleur Usage",
+        "uniform": "Appel en classe et tombolas 1:1",
+        "withRep": "Simulations de drop et essais indépendants",
+        "withoutRep": "Concours multi-lots et loteries de draft"
+      }
+    },
+    "exampleTitle": "Exemple Chiffré de Renormalisation 5 : 3 : 2",
+    "exampleBody": "Trois options de poids 5, 3 et 2 totalisent 10, donnant 50,0 %, 30,0 % et 20,0 %. Sans remise, si w = 5 gagne au tour 1, le total restant passe à 5 : w = 3 monte à 60,0 % et w = 2 à 40,0 %.",
+    "privacyTitle": "Web Crypto 53 Bits et Zéro Envoi",
+    "privacyBody": "Chaque tirage assemble une mantisse IEEE-754 complète via crypto.getRandomValues par échantillonnage par rejet. Tout reste hors ligne en mémoire locale, sans envoi serveur.",
+    "relatedToolsPrompt": "Besoin d'un tirage égalitaire, d'un mélangeur de liste ou d'un ordre de draft ?",
+    "linkNamePicker": "Sélecteur de Noms",
+    "linkListRandomizer": "Mélangeur de Liste",
+    "linkDraftOrder": "Générateur d'Ordre de Draft"
+  },
+  "ui": {
+    "itemsHeading": "Options et poids",
+    "activeSummary": "{active} choix · Poids total {total}",
+    "bulkPasteToggle": "Collage en masse",
+    "bulkPasteClose": "Masquer le collage",
+    "sampleButton": "Charger un exemple",
+    "equalWeightsButton": "Poids égaux",
+    "bulkPasteLabel": "Collez une option par ligne (Nom, Poids)",
+    "bulkPastePlaceholder": "Grand Prix, 1\nBon d'Achat, 3\nPack Cadeau, 6",
+    "bulkReplaceButton": "Remplacer la liste",
+    "bulkAppendButton": "Ajouter en bas",
+    "errorBulkEmpty": "Saisissez au moins une ligne contenant un nom à importer.",
+    "sampleItems": "Ticket VIP (5 parts), 5\nMembre Or (3 parts), 3\nMembre Standard (2 parts), 2\nInvité (1 part), 1",
+    "itemNameLabel": "Nom de l'option",
+    "itemNamePlaceholder": "Option {index}",
+    "removeItemAria": "Supprimer l'option {index}",
+    "weightLabel": "Poids",
+    "addOptionButton": "+ Ajouter une option",
+    "modeLabel": "Mode d'échantillonnage",
+    "modeWithReplacement": "Avec remise",
+    "modeWithoutReplacement": "Sans remise",
+    "modeWithReplacementHint": "Les options restent dans l'urne ; un même choix peut sortir plusieurs fois à chance constante.",
+    "modeWithoutReplacementHint": "Chaque gagnant est retiré après tirage et les poids restants se renormalisent aussitôt.",
+    "drawCountLabel": "Nombre de tirages",
+    "drawCountHint": "De 1 à 100 tirages. Dès 2 tirages, comparaison entre coups réels et espérance théorique.",
+    "drawCountCappedHint": "Sans remise, le tirage est limité à {count} options actives uniques.",
+    "errorNoActiveItems": "Ajoutez au moins une option nommée avec un poids supérieur à 0.",
+    "pickButton": "Lancer le Tirage",
+    "pickManyButton": "Tirer {count} Options",
+    "clearButton": "Effacer",
+    "resultsTitle": "Résultats du tirage",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "rollingLabel": "Tirage en cours…",
+    "winnerLabel": "Gagnant sélectionné",
+    "winnerMeta": "Poids {weight} · {share} de chance",
+    "batchSummary": "{draws} tirages · {mode} · Poids total {total}",
+    "pickRowMeta": "p={weight} · {share}",
+    "statsHeading": "Coups observés vs espérance théorique",
+    "statsHitsLabel": "{hits} fois ({observedPct})",
+    "statsExpectedLabel": "esp. {expected} ({expectedPct})",
+    "emptyState": "Ajustez vos poids à gauche puis cliquez sur Lancer pour exécuter un tirage pondéré équitable dans votre navigateur.",
+    "txtSummaryLine": "Tirage pondéré ({mode}) — {draws} tirages · Poids total {total}",
+    "csvIndex": "Tour",
+    "csvOption": "Option",
+    "csvWeight": "Poids",
+    "csvShare": "Part (%)",
+    "csvObserved": "Coups Réels",
+    "csvExpected": "Espérance"
+  }
+}

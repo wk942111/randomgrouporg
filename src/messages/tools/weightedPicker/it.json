@@ -1,0 +1,227 @@
+{
+  "name": "Estrazione Ponderata",
+  "summary": "Assegna pesi personalizzati a ogni opzione, verifica le percentuali esatte in diretta ed estrai 1–100 vincitori con o senza reinserimento via Web Crypto.",
+  "seoKeywords": {
+    "primary": "estrazione ponderata",
+    "secondary": [
+      "probabilità personalizzata",
+      "estrazione senza reinserimento",
+      "lotteria a biglietti",
+      "selettore con pesi"
+    ]
+  },
+  "meta": {
+    "title": "Estrazione Ponderata — Probabilità Personalizzata",
+    "description": "Strumento gratuito di estrazione ponderata con probabilità personalizzata in tempo reale, Web Crypto 53-bit ed export CSV locale nel browser."
+  },
+  "title": "Estrazione Ponderata",
+  "subtitle": "Imposta pesi numerici per ciascuna voce, controlla le percentuali esatte in diretta ed esegui estrazioni eque con o senza reinserimento nel browser.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche dell'Estrazione Ponderata",
+    "howTo": "Come Impostare una Probabilità Personalizzata",
+    "useCases": "Usi per Lotteria a Biglietti e Concorsi",
+    "faq": "Domande Frequenti sul Selettore con Pesi"
+  },
+  "directAnswer": "Un'estrazione ponderata sceglie le opzioni in proporzione esatta ai pesi numerici usando casualità Web Crypto a 53 bit in locale nel browser. La quota iniziale di ogni voce è il suo peso diviso per il totale (es. 5:3:2 dà 50%, 30% e 20%). Estrai da 1 a 100 risultati con o senza reinserimento ed esporta CSV localmente.",
+  "features": [
+    "Editor strutturato per nomi e pesi interi o decimali (0–1.000.000, fino a 4 decimali) con barre percentuali in diretta",
+    "Incolla in blocco nel formato Nome, Peso separato da virgola, due punti, punto e virgola, tabulazione o barra",
+    "Campionamento Web Crypto a 53 bit su distribuzione cumulata (CDF) con ricerca binaria O(log n)",
+    "Modalità con reinserimento (quote costanti) e senza reinserimento (rinormalizzazione immediata) per 1–100 estrazioni",
+    "Barre di confronto tra uscite osservate e attesa teorica da 2 estrazioni in su, con copia, TXT e CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacità per Serie",
+      "value": "1 a 100 estrazioni per ciclo"
+    },
+    {
+      "label": "Precisione dei Pesi",
+      "value": "0 a 1.000.000 (4 decimali)"
+    },
+    {
+      "label": "Motore Casuale",
+      "value": "Web Crypto 53-bit + ricerca CDF"
+    },
+    {
+      "label": "Privacy ed Export",
+      "value": "100% locale nel browser · TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Inserisci opzioni e pesi numerici",
+      "description": "Digita ogni nome e peso positivo nell'editor oppure apri Incolla in blocco per importare righe Nome, Peso. Le barre percentuali si aggiornano subito."
+    },
+    {
+      "title": "Scegli il reinserimento e il numero di estrazioni",
+      "description": "Seleziona Con reinserimento per quote fisse o Senza reinserimento per escludere ogni vincitore e rinormalizzare il resto, impostando da 1 a 100 estrazioni."
+    },
+    {
+      "title": "Estrai, confronta le statistiche ed esporta",
+      "description": "Avvia l'estrazione crittograficamente equa. Da 2 estrazioni in poi confronta le uscite reali con l'attesa teorica e salva i risultati in TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Lotteria a biglietti e raccolte fondi",
+      "description": "Inserisci come peso il numero di biglietti acquistati da ciascun partecipante, così chi possiede 10 quote ha esattamente dieci volte le probabilità di 1 quota."
+    },
+    {
+      "title": "Tabelle loot con probabilità personalizzata",
+      "description": "Simula percentuali di drop RPG o gacha con pesi decimali come 0.5, 4.5 e 95, eseguendo 50 o 100 prove per verificare la varianza."
+    },
+    {
+      "title": "Premi unici tramite estrazione senza reinserimento",
+      "description": "Rimuovi automaticamente ogni vincitore e rinormalizza i pesi rimanenti nei concorsi multipremio o nelle lotterie di ordine draft."
+    },
+    {
+      "title": "Turni di classe con selettore con pesi",
+      "description": "Assegna pesi maggiori a studenti o colleghi estratti meno di recente per bilanciare la rotazione mantenendo la casualità."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come calcola le quote esatte questa estrazione ponderata?",
+      "answer": "Ogni voce attiva ottiene una probabilità iniziale pari al proprio peso diviso per la somma dei pesi positivi. Con pesi 5, 3 e 2 (somma 10), le quote sono esattamente 50,0%, 30,0% e 20,0%."
+    },
+    {
+      "question": "Che differenza c'è tra estrazione con e senza reinserimento?",
+      "answer": "Con reinserimento tutte le voci restano nell'urna con probabilità fisse e possono ripetersi. Senza reinserimento ogni estratto esce, il resto si rinormalizza e il limite è il numero di voci attive."
+    },
+    {
+      "question": "Posso usare pesi decimali o impostare un peso pari a zero?",
+      "answer": "Editor e incolla in blocco accettano fino a 4 decimali (es. 0.25 o 12.75) e valori fino a 1.000.000. Impostare peso 0 esclude temporaneamente la voce allo 0,0% senza eliminarla."
+    },
+    {
+      "question": "Come viene calcolata l'attesa teorica per estrazioni multiple?",
+      "answer": "Con reinserimento l'attesa equivale al numero di estrazioni moltiplicato per la quota base. Senza reinserimento viene calcolata numericamente la probabilità esatta di inclusione su k estrazioni sequenziali."
+    },
+    {
+      "question": "Perché usa Web Crypto a 53 bit invece di Math.random()?",
+      "answer": "Combinando interi sicuri a 21 e 32 bit da crypto.getRandomValues si ottiene un valore a 53 bit in [0, 1), eliminando distorsioni di modulo e prevedibilità anche con pesi molto diversi."
+    },
+    {
+      "question": "Le mie liste o i pesi vengono caricati su un server?",
+      "answer": "Tutti i calcoli, le ricerche binarie, le bozze in localStorage e gli export TXT o CSV vengono eseguiti esclusivamente in locale nel browser, senza alcun invio a server esterni."
+    }
+  ],
+  "guide": {
+    "title": "Algoritmi di Campionamento Ponderato e Guida alle Probabilità",
+    "intro": "Questa estrazione ponderata combina una funzione di distribuzione cumulata (CDF) con ricerca binaria ed entropia Web Crypto a 53 bit. Confronta di seguito algoritmi e modalità.",
+    "algoTableTitle": "Confronto Complessità degli Algoritmi Ponderati",
+    "colAlgorithm": "Algoritmo",
+    "colPreprocess": "Preparazione",
+    "colDrawTime": "Per Estrazione",
+    "colWithoutReplacement": "Senza Reinserimento",
+    "colScale": "Caso Ideale",
+    "algos": {
+      "cdfLinear": {
+        "name": "Scansione Lineare CDF",
+        "withoutReplacement": "Semplice (rimuovi e riscansiona)",
+        "scale": "Liste statiche molto piccole (< 15 voci)"
+      },
+      "cdfBinary": {
+        "name": "Somma Cumulata CDF + Ricerca Binaria (Usato Qui)",
+        "withoutReplacement": "Ricostruisce il prefisso restante",
+        "scale": "Modifica in diretta e serie 1–100"
+      },
+      "voseAlias": {
+        "name": "Metodo Alias di Vose",
+        "withoutReplacement": "Richiede ricostruzione completa",
+        "scale": "Milioni di estrazioni a pesi fissi"
+      },
+      "withoutRep": {
+        "name": "Rinormalizzazione Sequenziale (o Efraimidis–Spirakis)",
+        "withoutReplacement": "Rimozione sequenziale esatta nativa",
+        "scale": "Premi unici multipli; flussi Top-k in O(n log k)"
+      }
+    },
+    "modeCompareTitle": "Scelta Uniforme vs. Modalità Ponderate",
+    "modeCompareIntro": "Usa la selezione uniforme quando tutti hanno pari opportunità, o le modalità ponderate quando variano biglietti, livelli o tassi di drop.",
+    "modeColFactor": "Criterio",
+    "modeColUniform": "Selezione Uniforme",
+    "modeColWithRep": "Ponderata (Con Reinserimento)",
+    "modeColWithoutRep": "Ponderata (Senza Reinserimento)",
+    "modeRows": {
+      "formula": {
+        "label": "Formula di Quota",
+        "uniform": "1 / n per ogni voce",
+        "withRep": "wᵢ / Σw costante",
+        "withoutRep": "wᵢ / Σw_restanti a ogni turno"
+      },
+      "repeats": {
+        "label": "Ripetizioni",
+        "uniform": "Opzione attivabile",
+        "withRep": "Consentite su 1–100 estrazioni",
+        "withoutRep": "Vietate (max = voci attive)"
+      },
+      "bestFor": {
+        "label": "Uso Ideale",
+        "uniform": "Interrogazioni in classe e lotterie 1:1",
+        "withRep": "Simulazioni drop e prove indipendenti",
+        "withoutRep": "Concorsi multipremio e ordini draft"
+      }
+    },
+    "exampleTitle": "Esempio Pratico di Rinormalizzazione 5 : 3 : 2",
+    "exampleBody": "Tre voci con pesi 5, 3 e 2 sommano 10, dando quote del 50,0%, 30,0% e 20,0%. Senza reinserimento, se w = 5 vince il turno 1, il totale residuo scende a 5: w = 3 sale al 60,0% e w = 2 al 40,0%.",
+    "privacyTitle": "Web Crypto 53-Bit e Zero Upload",
+    "privacyBody": "Ogni estrazione costruisce una mantissa IEEE-754 completa da crypto.getRandomValues tramite campionamento con rifiuto. Tutto resta offline nel browser senza invii al server.",
+    "relatedToolsPrompt": "Cerchi estrazione equa di nomi, mescolamento liste o ordine draft?",
+    "linkNamePicker": "Selettore di Nomi",
+    "linkListRandomizer": "Mescolatore di Liste",
+    "linkDraftOrder": "Generatore Ordine Draft"
+  },
+  "ui": {
+    "itemsHeading": "Opzioni e pesi",
+    "activeSummary": "{active} voci · Peso totale {total}",
+    "bulkPasteToggle": "Incolla in blocco",
+    "bulkPasteClose": "Nascondi incolla",
+    "sampleButton": "Carica esempio",
+    "equalWeightsButton": "Pesi uguali",
+    "bulkPasteLabel": "Incolla una voce per riga (Nome, Peso)",
+    "bulkPastePlaceholder": "Primo Premio, 1\nBuono Regalo, 3\nKit Gadget, 6",
+    "bulkReplaceButton": "Sostituisci lista",
+    "bulkAppendButton": "Aggiungi righe",
+    "errorBulkEmpty": "Inserisci almeno una riga con un nome da importare.",
+    "sampleItems": "Biglietto VIP (5 quote), 5\nSostenitore Oro (3 quote), 3\nMembro Standard (2 quote), 2\nOspite (1 quota), 1",
+    "itemNameLabel": "Nome opzione",
+    "itemNamePlaceholder": "Opzione {index}",
+    "removeItemAria": "Rimuovi opzione {index}",
+    "weightLabel": "Peso",
+    "addOptionButton": "+ Aggiungi opzione",
+    "modeLabel": "Modalità di campionamento",
+    "modeWithReplacement": "Con reinserimento",
+    "modeWithoutReplacement": "Senza reinserimento",
+    "modeWithReplacementHint": "Le opzioni restano nell'urna; la stessa voce può uscire più volte con quota costante.",
+    "modeWithoutReplacementHint": "Ogni vincitore viene escluso dopo l'estrazione e i pesi rimanenti si rinormalizzano subito.",
+    "drawCountLabel": "Numero di estrazioni",
+    "drawCountHint": "Da 1 a 100 estrazioni. Da 2 in su mostra uscite reali vs. attesa teorica.",
+    "drawCountCappedHint": "Senza reinserimento il limite è di {count} opzioni attive uniche.",
+    "errorNoActiveItems": "Aggiungi almeno un'opzione con nome e peso maggiore di 0.",
+    "pickButton": "Estrai con Peso",
+    "pickManyButton": "Estrai {count} Voci",
+    "clearButton": "Pulisci",
+    "resultsTitle": "Risultati dell'estrazione",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "rollingLabel": "Estrazione…",
+    "winnerLabel": "Vincitore estratto",
+    "winnerMeta": "Peso {weight} · {share} di probabilità",
+    "batchSummary": "{draws} estrazioni · {mode} · Peso totale {total}",
+    "pickRowMeta": "p={weight} · {share}",
+    "statsHeading": "Uscite osservate vs. attesa teorica",
+    "statsHitsLabel": "{hits} uscite ({observedPct})",
+    "statsExpectedLabel": "att. {expected} ({expectedPct})",
+    "emptyState": "Imposta i pesi a sinistra e clicca Estrai per eseguire un'estrazione ponderata equa nel browser.",
+    "txtSummaryLine": "Estrazione ponderata ({mode}) — {draws} voci · Peso totale {total}",
+    "csvIndex": "Turno",
+    "csvOption": "Opzione",
+    "csvWeight": "Peso",
+    "csvShare": "Quota (%)",
+    "csvObserved": "Uscite Reali",
+    "csvExpected": "Attesa"
+  }
+}

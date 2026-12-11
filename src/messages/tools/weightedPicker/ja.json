@@ -1,0 +1,227 @@
+{
+  "name": "重み付き抽選",
+  "summary": "各項目に自由な重みを設定して正確な当選確率を確認し、Web Crypto 乱数で1〜100回の復元・非復元抽出を行える無料ツールです。",
+  "seoKeywords": {
+    "primary": "重み付き抽選",
+    "secondary": [
+      "確率設定ガチャ",
+      "重み付けランダム選択",
+      "非復元抽出",
+      "当選確率シミュレーション"
+    ]
+  },
+  "meta": {
+    "title": "重み付き抽選 — 確率設定ガチャ・重み付け選択ツール",
+    "description": "無料の重み付き抽選ツール。確率設定バーで割合をリアルタイム表示し、53ビット Web Crypto 乱数で1〜100回の復元・非復元抽出と CSV 出力をブラウザ内で完結できます。"
+  },
+  "title": "重み付き抽選",
+  "subtitle": "項目ごとに整数や小数の重みを設定し、正確な当選確率を確認しながらブラウザ内で公平な復元・非復元サンプリングを実行できます。",
+  "sectionTitles": {
+    "quickFacts": "重み付き抽選の主な仕様",
+    "howTo": "確率設定ガチャ・重み付き抽出の使い方",
+    "useCases": "重み付けランダム選択の活用シーン",
+    "faq": "当選確率シミュレーションよくある質問"
+  },
+  "directAnswer": "重み付き抽選とは、各項目の数値ウェイトに厳密比例した確率で当選者を抽出するブラウザ完結型ツールです。各候補の初回確率は重み÷総重み（例：5:3:2なら50%・30%・20%）で算出され、53ビット Web Crypto 乱数と累積分布二分探索により1〜100回の復元・非復元抽出、期待値比較、CSV出力をローカル実行します。",
+  "features": [
+    "0〜1,000,000の整数・小数第4位までの重み編集と、リアルタイム確率バー表示に対応",
+    "「項目名, 重み」形式の一括貼り付け（カンマ・コロン・タブ・セミコロン区切り）に対応",
+    "53ビット Web Crypto 一様浮動小数点数と O(log n) 累積分布（CDF）二分探索を採用",
+    "確率一定で重複を許す復元抽出と、当選後に残り重みを再正規化する非復元抽出（1〜100回）",
+    "2回以上の抽出で実測ヒット数と理論期待値を並べて比較でき、コピーや TXT/CSV 出力が可能"
+  ],
+  "quickFacts": [
+    {
+      "label": "連続抽出回数",
+      "value": "1〜100回まで一括抽選"
+    },
+    {
+      "label": "重み設定範囲",
+      "value": "0〜1,000,000（小数4桁対応）"
+    },
+    {
+      "label": "乱数エンジン",
+      "value": "53ビット Web Crypto + CDF 二分探索"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100% ブラウザ内完結 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "項目名と重みを入力する",
+      "description": "各行に項目名と正の重みを入力するか、一括貼り付けから「名前, 重み」リストを読み込みます。入力と同時に右側の当選確率と比率バーが更新されます。"
+    },
+    {
+      "title": "抽出モードと回数を選ぶ",
+      "description": "確率を固定したまま重複ありで引く「復元抽出」、または重複なしで残り確率を再計算する「非復元抽出」を選び、1〜100回の抽選回数を指定します。"
+    },
+    {
+      "title": "抽選を実行し分布確認・出力する",
+      "description": "抽選ボタンを押すと暗号論的に安全な乱数で結果が表示されます。2回以上引いた場合は実測回数と理論期待値を比較し、TXT や CSV で保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "複数口応募イベントの重み付けランダム選択",
+      "description": "キャンペーンや配信企画で参加者の応募口数をそのまま重みに設定すれば、10口応募者は1口応募者の正確に10倍の確率で当選します。"
+    },
+    {
+      "title": "ゲームドロップ検証と確率設定ガチャ",
+      "description": "SSR 0.5・SR 4.5・R 95 のような小数比率でガチャやドロップテーブルを再現し、50回や100回の連続抽選で偏りを確認できます。"
+    },
+    {
+      "title": "重複当選を防ぐ非復元抽出による順位決定",
+      "description": "賞品枠やドラフト順位の決定で非復元抽出を使えば、当選項目を自動除外しながら残りの重みを即座に再正規化できます。"
+    },
+    {
+      "title": "授業や会議での当選確率シミュレーション",
+      "description": "統計の授業で5:3:2などのモデルを設定し、複数回の試行結果と理論期待値バーを見比べて大数の法則や無作為抽出を解説できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "重み付き抽選では各項目の当選確率をどのように計算しますか？",
+      "answer": "重み付き抽選は、各有効項目の重みを全項目の正の重み合計で割って初回当選確率を算出します。重みが 5・3・2（合計10）の場合、確率は厳密に 50.0%・30.0%・20.0% です。"
+    },
+    {
+      "question": "復元抽出と非復元抽出の違いは何ですか？",
+      "answer": "復元抽出は当選した項目を戻すため確率が変わらず重複当選を許容します。非復元抽出は当選項目を除外して残り重みを再正規化し、上限は有効項目数までとなります。"
+    },
+    {
+      "question": "小数の重みや 0 の重みは設定できますか？",
+      "answer": "編集欄と一括貼り付けの両方で小数第4位（例：0.25 や 12.75）から 1,000,000 まで設定できます。重みを 0 にすると項目を削除せず確率 0.0% として一時除外できます。"
+    },
+    {
+      "question": "複数回抽選の理論期待値はどのように計算されますか？",
+      "answer": "復元抽出では抽選回数×基本確率で期待値を算出します。非復元抽出では順序再正規化モデルに基づく数値積分で、k 回以内に各項目が選ばれる正確な包含確率を求めます。"
+    },
+    {
+      "question": "Math.random() ではなく 53ビット Web Crypto 乱数を使う理由は何ですか？",
+      "answer": "crypto.getRandomValues から得た 21ビットと 32ビットの安全整数を結合して高精度 53ビット浮動小数点 [0, 1) を生成することで、剰余バイアスや予測可能性を排除します。"
+    },
+    {
+      "question": "入力した候補リストや重みデータはサーバーへ送信されますか？",
+      "answer": "重み集計、CDF 二分探索、ブラウザ保存、TXT/CSV 出力はすべて端末のブラウザメモリ内でオフライン処理され、外部サーバーへの送信や記録は一切行われません。"
+    }
+  ],
+  "guide": {
+    "title": "重み付きサンプリングアルゴリズムと確率リファレンス",
+    "intro": "この重み付き抽選は累積分布関数（CDF）の二分探索と 53ビット Web Crypto 乱数を組み合わせています。代表的な重み付きサンプリング手法と抽出モードを比較します。",
+    "algoTableTitle": "重み付きランダムアルゴリズム計算量比較",
+    "colAlgorithm": "アルゴリズム",
+    "colPreprocess": "前処理",
+    "colDrawTime": "1回あたり",
+    "colWithoutReplacement": "非復元への適性",
+    "colScale": "適した規模・用途",
+    "algos": {
+      "cdfLinear": {
+        "name": "線形スキャン CDF",
+        "withoutReplacement": "容易（削除後に再走査）",
+        "scale": "ごく小規模な固定リスト（15件未満）"
+      },
+      "cdfBinary": {
+        "name": "CDF 累積和 + 二分探索（本サイト採用）",
+        "withoutReplacement": "残り項目の累積和を再構築",
+        "scale": "リアルタイム編集と 1〜100回抽選"
+      },
+      "voseAlias": {
+        "name": "Vose エイリアス法（Alias Method）",
+        "withoutReplacement": "テーブル全体の再構築が必要",
+        "scale": "固定重みでの数百万回・復元サンプリング"
+      },
+      "withoutRep": {
+        "name": "逐次再正規化抽出（大規模は Efraimidis–Spirakis）",
+        "withoutReplacement": "厳密な逐次除外をネイティブ実装",
+        "scale": "重複なし複数当選；大規模ストリームは O(n log k)"
+      }
+    },
+    "modeCompareTitle": "均等抽選 vs 復元・非復元重み付き抽選の選び方",
+    "modeCompareIntro": "全員同じ確率にしたい場合は均等抽選、応募口数やレア度で差を付けたい場合は重複可否に応じて復元・非復元を選びます。",
+    "modeColFactor": "比較項目",
+    "modeColUniform": "均等ランダム選択",
+    "modeColWithRep": "重み付き（復元抽出）",
+    "modeColWithoutRep": "重み付き（非復元抽出）",
+    "modeRows": {
+      "formula": {
+        "label": "当選確率式",
+        "uniform": "全項目一律 1 / n",
+        "withRep": "毎回一定の wᵢ / Σw",
+        "withoutRep": "毎回残り合計で再正規化 wᵢ / Σw_残"
+      },
+      "repeats": {
+        "label": "重複当選",
+        "uniform": "設定で切替可能",
+        "withRep": "1〜100回すべて重複許可",
+        "withoutRep": "重複なし（最大＝有効項目数）"
+      },
+      "bestFor": {
+        "label": "向いている用途",
+        "uniform": "授業の指名や1人1票の抽選",
+        "withRep": "ガチャ確率検証や独立試行",
+        "withoutRep": "複数賞の抽選やドラフト順決定"
+      }
+    },
+    "exampleTitle": "5 : 3 : 2 の正確な確率と再正規化例",
+    "exampleBody": "重み 5・3・2（合計10）の初回確率は 50.0%・30.0%・20.0% です。非復元抽出で w = 5 が1回目に選ばれると残り合計は 5 になり、w = 3 は 30.0% から 60.0% へ、w = 2 は 20.0% から 40.0% へ即座に上昇します。",
+    "privacyTitle": "53ビット Web Crypto とゼロアップロード設計",
+    "privacyBody": "すべての抽選で crypto.getRandomValues による棄却サンプリングから完全な 53ビット精度の小数を生成します。処理と出力はすべてローカル実行され外部送信はありません。",
+    "relatedToolsPrompt": "均等な名前抽選、リストシャッフル、ドラフト順決定が必要ですか？",
+    "linkNamePicker": "ランダム名前抽選",
+    "linkListRandomizer": "リストシャッフル",
+    "linkDraftOrder": "ドラフト順決定ツール"
+  },
+  "ui": {
+    "itemsHeading": "項目と重み設定",
+    "activeSummary": "{active} 件 · 総重み {total}",
+    "bulkPasteToggle": "一括貼り付け",
+    "bulkPasteClose": "一括貼り付けを閉じる",
+    "sampleButton": "サンプル読込",
+    "equalWeightsButton": "重みを均等化",
+    "bulkPasteLabel": "1行につき1項目を入力（項目名, 重み）",
+    "bulkPastePlaceholder": "特賞, 1\n準賞クーポン, 3\nオリジナルグッズ, 6",
+    "bulkReplaceButton": "リストを置換",
+    "bulkAppendButton": "末尾に追加",
+    "errorBulkEmpty": "取り込む項目名を1行以上入力してください。",
+    "sampleItems": "VIP 応募（5口）, 5\nゴールド会員（3口）, 3\n一般会員（2口）, 2\nゲスト応募（1口）, 1",
+    "itemNameLabel": "項目名",
+    "itemNamePlaceholder": "項目 {index}",
+    "removeItemAria": "項目 {index} を削除",
+    "weightLabel": "重み",
+    "addOptionButton": "+ 項目を追加",
+    "modeLabel": "抽出モード",
+    "modeWithReplacement": "復元抽出（重複あり）",
+    "modeWithoutReplacement": "非復元抽出（重複なし）",
+    "modeWithReplacementHint": "選ばれた項目はリストに残り、毎回同じ確率で複数回当選する可能性があります。",
+    "modeWithoutReplacementHint": "当選項目を毎回除外し、残りの項目の重みと確率を自動で再計算します。",
+    "drawCountLabel": "抽選回数",
+    "drawCountHint": "1〜100回まで指定可能。2回以上では実測回数と理論期待値バーを表示します。",
+    "drawCountCappedHint": "非復元抽出では有効項目数の {count} 回が上限になります。",
+    "errorNoActiveItems": "名前があり重みが 0 より大きい項目を1件以上入力してください。",
+    "pickButton": "重み付き抽選を実行",
+    "pickManyButton": "{count} 回まとめて抽選",
+    "clearButton": "クリア",
+    "resultsTitle": "抽選結果",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "rollingLabel": "抽選中…",
+    "winnerLabel": "当選項目",
+    "winnerMeta": "重み {weight} · 当選確率 {share}",
+    "batchSummary": "{draws} 回抽出 · {mode} · 総重み {total}",
+    "pickRowMeta": "重み {weight} · {share}",
+    "statsHeading": "実測ヒット数 vs 理論期待値",
+    "statsHitsLabel": "実測 {hits} 回 ({observedPct})",
+    "statsExpectedLabel": "期待 {expected} ({expectedPct})",
+    "emptyState": "左で項目と重みを設定し、抽選ボタンを押すとブラウザ内で公平な重み付き抽選を実行します。",
+    "txtSummaryLine": "重み付き抽選（{mode}）— {draws} 回 · 総重み {total}",
+    "csvIndex": "回数",
+    "csvOption": "項目名",
+    "csvWeight": "重み",
+    "csvShare": "抽選時確率 (%)",
+    "csvObserved": "実測回数",
+    "csvExpected": "理論期待値"
+  }
+}
