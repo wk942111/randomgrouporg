@@ -18,10 +18,13 @@ export default function RandomDrawingGeneratorPage({ params: { locale } }: Props
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部题目与画法限制：服务端渲染，便于搜索引擎收录
+      reference={<IdeaList locale={locale} />}
+    >
       <DrawingGenerator />
-      {/* 全部题目与画法限制：服务端渲染，便于搜索引擎收录 */}
-      <IdeaList locale={locale} />
     </ToolPage>
   );
 }

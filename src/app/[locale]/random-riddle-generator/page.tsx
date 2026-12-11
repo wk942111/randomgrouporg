@@ -18,9 +18,8 @@ export default function RandomRiddleGeneratorPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<RiddleGuide locale={locale} />}>
       <RiddleGenerator />
-      <RiddleGuide locale={locale} />
     </ToolPage>
   );
 }

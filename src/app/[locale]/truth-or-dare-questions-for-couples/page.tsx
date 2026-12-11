@@ -18,10 +18,13 @@ export default function TruthOrDareCouplesPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部题目列表：服务端渲染，便于搜索引擎收录
+      reference={<CouplesPromptList locale={locale} />}
+    >
       <CouplesTruthOrDare />
-      {/* 全部题目列表：服务端渲染，便于搜索引擎收录 */}
-      <CouplesPromptList locale={locale} />
     </ToolPage>
   );
 }

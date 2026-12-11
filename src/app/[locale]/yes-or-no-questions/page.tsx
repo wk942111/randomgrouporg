@@ -19,11 +19,18 @@ export default function YesNoQuestionsPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 完整题目列表与提问方法：服务端渲染，便于搜索引擎收录
+      reference={
+        <>
+          <QuestionList locale={locale} />
+          <QuestionGuide locale={locale} />
+        </>
+      }
+    >
       <YesNoQuestions />
-      {/* 完整题目列表与提问方法：服务端渲染，便于搜索引擎收录 */}
-      <QuestionList locale={locale} />
-      <QuestionGuide locale={locale} />
     </ToolPage>
   );
 }

@@ -18,9 +18,8 @@ export default function RockPaperScissorsPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<RpsRulesMatrix locale={locale} />}>
       <RockPaperScissors />
-      <RpsRulesMatrix locale={locale} />
     </ToolPage>
   );
 }

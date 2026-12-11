@@ -26,10 +26,13 @@ export default async function YesOrNoTarotPage({ params: { locale } }: Props) {
   );
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 78 张牌的是 / 否 / 也许对照表：服务端渲染，便于搜索引擎收录
+      reference={<AnswerTable locale={locale} texts={texts} />}
+    >
       <YesNoTarot cards={cards} />
-      {/* 78 张牌的是 / 否 / 也许对照表：服务端渲染，便于搜索引擎收录 */}
-      <AnswerTable locale={locale} texts={texts} />
     </ToolPage>
   );
 }

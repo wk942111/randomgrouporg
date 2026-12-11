@@ -18,10 +18,13 @@ export default function RandomVerbGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部动词：服务端渲染，便于搜索引擎收录
+      reference={<VerbList locale={locale} />}
+    >
       <VerbGenerator />
-      {/* 全部动词：服务端渲染，便于搜索引擎收录 */}
-      <VerbList locale={locale} />
     </ToolPage>
   );
 }

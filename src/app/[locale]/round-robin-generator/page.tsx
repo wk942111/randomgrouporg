@@ -18,9 +18,8 @@ export default function RoundRobinGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<RoundRobinGuide locale={locale} />}>
       <RoundRobinGenerator />
-      <RoundRobinGuide locale={locale} />
     </ToolPage>
   );
 }

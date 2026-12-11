@@ -18,10 +18,13 @@ export default function FunnyWouldYouRatherPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部问题列表：服务端渲染，便于搜索引擎收录
+      reference={<FunnyQuestionList locale={locale} />}
+    >
       <FunnyWouldYouRather />
-      {/* 全部问题列表：服务端渲染，便于搜索引擎收录 */}
-      <FunnyQuestionList locale={locale} />
     </ToolPage>
   );
 }

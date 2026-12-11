@@ -18,10 +18,13 @@ export default function RandomPowerGeneratorPage({ params: { locale } }: Props) 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 按类型列出全部超能力和弱点：服务端渲染，便于搜索引擎收录
+      reference={<PowerList locale={locale} />}
+    >
       <PowerGenerator />
-      {/* 按类型列出全部超能力和弱点：服务端渲染，便于搜索引擎收录 */}
-      <PowerList locale={locale} />
     </ToolPage>
   );
 }

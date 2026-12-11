@@ -18,10 +18,13 @@ export default function RandomCityGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 按大洲分组的全球城市一览表：服务端渲染，利于搜索引擎收录
+      reference={<CityTable locale={locale} />}
+    >
       <CityGenerator />
-      {/* 按大洲分组的全球城市一览表：服务端渲染，利于搜索引擎收录 */}
-      <CityTable locale={locale} />
     </ToolPage>
   );
 }

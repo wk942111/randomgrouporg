@@ -18,10 +18,13 @@ export default function ThisOrThatQuestionsPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 服务端渲染的 This or That vs. Would You Rather 对比表与 90 组分类目录
+      reference={<ThisOrThatGuide locale={locale} />}
+    >
       <ThisOrThatGenerator />
-      {/* 服务端渲染的 This or That vs. Would You Rather 对比表与 90 组分类目录 */}
-      <ThisOrThatGuide locale={locale} />
     </ToolPage>
   );
 }

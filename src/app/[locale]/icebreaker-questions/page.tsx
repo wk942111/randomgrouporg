@@ -18,10 +18,13 @@ export default function IcebreakerQuestionsPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 按场景分组的精选破冰问题列表：服务端渲染，便于搜索引擎收录
+      reference={<QuestionList locale={locale} />}
+    >
       <IcebreakerQuestions />
-      {/* 按场景分组的精选破冰问题列表：服务端渲染，便于搜索引擎收录 */}
-      <QuestionList locale={locale} />
     </ToolPage>
   );
 }

@@ -18,9 +18,8 @@ export default function ChoreWheelPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<ChoreScheduleGuide locale={locale} />}>
       <ChoreWheel />
-      <ChoreScheduleGuide locale={locale} />
     </ToolPage>
   );
 }

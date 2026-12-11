@@ -18,9 +18,8 @@ export default function RandomTimeGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<TimeReferenceGuide locale={locale} />}>
       <TimeGenerator />
-      <TimeReferenceGuide locale={locale} />
     </ToolPage>
   );
 }

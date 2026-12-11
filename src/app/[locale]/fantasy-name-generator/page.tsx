@@ -18,10 +18,13 @@ export default function FantasyNameGeneratorPage({ params: { locale } }: Props) 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 7 类奇幻命名风格说明与精选样例：服务端渲染，便于搜索引擎收录
+      reference={<CategoryGuide locale={locale} />}
+    >
       <FantasyNameGenerator />
-      {/* 7 类奇幻命名风格说明与精选样例：服务端渲染，便于搜索引擎收录 */}
-      <CategoryGuide locale={locale} />
     </ToolPage>
   );
 }

@@ -21,7 +21,12 @@ export default async function RandomStringGeneratorPage({ params: { locale } }: 
   const t = await getTranslations({ locale, namespace: 'tools.numberGenerator.fourDigit' });
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 字符集与长度参考表：服务端渲染，便于搜索引擎收录
+      reference={<CharsetReference locale={locale} />}
+    >
       <StringGenerator />
       {/* 4 位数子页面入口 */}
       <p className="mt-4">
@@ -32,8 +37,6 @@ export default async function RandomStringGeneratorPage({ params: { locale } }: 
           {t('title')}
         </LocalizedLink>
       </p>
-      {/* 字符集与长度参考表：服务端渲染，便于搜索引擎收录 */}
-      <CharsetReference locale={locale} />
     </ToolPage>
   );
 }

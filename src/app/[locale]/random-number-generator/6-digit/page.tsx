@@ -44,6 +44,7 @@ export default async function SixDigitNumberPage({ params: { locale } }: Props) 
         howTo: t.raw('howTo'),
         faq: t.raw('faq'),
       }}
+      reference={<SixDigitGuide locale={locale} />}
     >
       <NextIntlClientProvider
         locale={locale}
@@ -54,7 +55,6 @@ export default async function SixDigitNumberPage({ params: { locale } }: Props) 
       >
         <SixDigitGenerator />
       </NextIntlClientProvider>
-      <SixDigitGuide locale={locale} />
     </ToolPage>
   );
 }

@@ -18,10 +18,13 @@ export default function RandomSentenceGeneratorPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部句子列表：服务端渲染，便于搜索引擎收录
+      reference={<SentenceList locale={locale} />}
+    >
       <SentenceGenerator />
-      {/* 全部句子列表：服务端渲染，便于搜索引擎收录 */}
-      <SentenceList locale={locale} />
     </ToolPage>
   );
 }

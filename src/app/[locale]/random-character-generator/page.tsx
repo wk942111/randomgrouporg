@@ -18,10 +18,13 @@ export default function RandomCharacterGeneratorPage({ params: { locale } }: Pro
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 各题材的角色灵感与情节提示列表：服务端渲染，便于搜索引擎收录
+      reference={<CharacterIdeas locale={locale} />}
+    >
       <CharacterGenerator />
-      {/* 各题材的角色灵感与情节提示列表：服务端渲染，便于搜索引擎收录 */}
-      <CharacterIdeas locale={locale} />
     </ToolPage>
   );
 }

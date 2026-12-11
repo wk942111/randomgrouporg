@@ -101,7 +101,19 @@ export type ToolIconName =
   | 'swatches'
   | 'clock'
   | 'briefcase'
-  | 'planet';
+  | 'planet'
+  | 'giftSwap'
+  | 'listOrder'
+  | 'hashId'
+  | 'network'
+  | 'chip'
+  | 'compass'
+  | 'donut'
+  | 'dumbbell'
+  | 'calculator'
+  | 'bookOpen'
+  | 'bingoGrid'
+  | 'chessKnight';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -847,6 +859,91 @@ export const TOOLS: ToolConfig[] = [
     icon: 'pencil',
     related: ['drawingGenerator', 'charadesGenerator', 'objectGenerator', 'teamGenerator'],
   },
+  {
+    id: 'giftExchange',
+    slug: 'gift-exchange-generator',
+    category: 'grouping',
+    icon: 'giftSwap',
+    related: ['secretSanta', 'namePicker', 'pairGenerator', 'draftOrderGenerator', 'groupGenerator'],
+  },
+  {
+    id: 'draftOrderGenerator',
+    slug: 'draft-order-generator',
+    category: 'grouping',
+    icon: 'listOrder',
+    related: ['roundRobinGenerator', 'bracketGenerator', 'teamGenerator', 'weightedPicker', 'giftExchange'],
+  },
+  {
+    id: 'uuidGenerator',
+    slug: 'random-uuid-generator',
+    category: 'random',
+    icon: 'hashId',
+    related: ['stringGenerator', 'passwordGenerator', 'ipGenerator', 'macAddressGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'ipGenerator',
+    slug: 'random-ip-generator',
+    category: 'random',
+    icon: 'network',
+    related: ['macAddressGenerator', 'uuidGenerator', 'stringGenerator', 'coordinateGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'macAddressGenerator',
+    slug: 'random-mac-address-generator',
+    category: 'random',
+    icon: 'chip',
+    related: ['ipGenerator', 'uuidGenerator', 'stringGenerator', 'passwordGenerator', 'letterGenerator'],
+  },
+  {
+    id: 'coordinateGenerator',
+    slug: 'random-coordinate-generator',
+    category: 'random',
+    icon: 'compass',
+    related: ['countryGenerator', 'cityGenerator', 'stateGenerator', 'planetGenerator', 'dateGenerator'],
+  },
+  {
+    id: 'weightedPicker',
+    slug: 'weighted-random-picker',
+    category: 'random',
+    icon: 'donut',
+    related: ['namePicker', 'listRandomizer', 'spinWheel', 'draftOrderGenerator', 'lotteryNumberGenerator'],
+  },
+  {
+    id: 'workoutGenerator',
+    slug: 'random-workout-generator',
+    category: 'random',
+    icon: 'dumbbell',
+    related: ['classroomTimer', 'foodGenerator', 'choreWheel', 'spinWheel', 'timeGenerator'],
+  },
+  {
+    id: 'mathProblemGenerator',
+    slug: 'random-math-problem-generator',
+    category: 'classroom',
+    icon: 'calculator',
+    childDirected: true,
+    related: ['numberGenerator', 'riddleGenerator', 'triviaGenerator', 'classroomTimer', 'bingoCardGenerator'],
+  },
+  {
+    id: 'bookGenerator',
+    slug: 'random-book-generator',
+    category: 'classroom',
+    icon: 'bookOpen',
+    related: ['writingPromptGenerator', 'quoteGenerator', 'movieGenerator', 'topicGenerator', 'paragraphGenerator'],
+  },
+  {
+    id: 'bingoCardGenerator',
+    slug: 'bingo-card-generator',
+    category: 'games',
+    icon: 'bingoGrid',
+    related: ['bingoNumberGenerator', 'namePicker', 'wordGenerator', 'numberGenerator', 'lotteryNumberGenerator'],
+  },
+  {
+    id: 'chess960Generator',
+    slug: 'chess960-generator',
+    category: 'games',
+    icon: 'chessKnight',
+    related: ['bracketGenerator', 'roundRobinGenerator', 'diceRoller', 'dndDiceRoller', 'cardGenerator'],
+  },
 ];
 
 /**
@@ -875,8 +972,14 @@ export function getNumberPresetPath(preset: { min: number; max: number }): strin
   return `/random-number-generator/${preset.min}-${preset.max}`;
 }
 
+/** 随机数工具的 3 位数子页面（含前导零），从随机数页进入，不进导航 */
+export const THREE_DIGIT_PATH = '/random-number-generator/3-digit';
+
 /** 随机数工具的 4 位数子页面（含前导零），从随机数页和字符串页进入，不进导航 */
 export const FOUR_DIGIT_PATH = '/random-number-generator/4-digit';
+
+/** 随机数工具的 5 位数子页面（含前导零），从随机数页进入，不进导航 */
+export const FIVE_DIGIT_PATH = '/random-number-generator/5-digit';
 
 /** 随机数工具的 6 位数子页面（含前导零），从随机数页进入，不进导航 */
 export const SIX_DIGIT_PATH = '/random-number-generator/6-digit';
@@ -890,8 +993,11 @@ export const TWO_DICE_PATH = '/dice-roller/2-dice';
 /** 骰子工具的 3 颗骰子（3d6）子页面，从骰子页进入，不进导航 */
 export const THREE_DICE_PATH = '/dice-roller/3-dice';
 
+/** 骰子工具的 5 颗骰子（5d6）子页面，从骰子页进入，不进导航 */
+export const FIVE_DICE_PATH = '/dice-roller/5-dice';
+
 /** 抛硬币工具的固定次数子页面，从抛硬币页进入，不进导航 */
-export const COIN_FLIP_PRESETS = [3, 100] as const;
+export const COIN_FLIP_PRESETS = [3, 10, 100] as const;
 
 export function getCoinPresetPath(times: number): string {
   return `/flip-a-coin/${times}-times`;
@@ -900,11 +1006,14 @@ export function getCoinPresetPath(times: number): string {
 /** 除工具页外，其他需要注册路由和写入 sitemap 的子页面 */
 export const EXTRA_TOOL_PATHS: string[] = [
   ...NUMBER_PRESETS.map(getNumberPresetPath),
+  THREE_DIGIT_PATH,
   FOUR_DIGIT_PATH,
+  FIVE_DIGIT_PATH,
   SIX_DIGIT_PATH,
   D20_PATH,
   TWO_DICE_PATH,
   THREE_DICE_PATH,
+  FIVE_DICE_PATH,
   ...COIN_FLIP_PRESETS.map(getCoinPresetPath),
 ];
 

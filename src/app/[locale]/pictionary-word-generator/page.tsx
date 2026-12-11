@@ -18,10 +18,13 @@ export default function PictionaryWordGeneratorPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 完整词表：服务端渲染，便于搜索引擎收录
+      reference={<WordList locale={locale} />}
+    >
       <PictionaryWords />
-      {/* 完整词表：服务端渲染，便于搜索引擎收录 */}
-      <WordList locale={locale} />
     </ToolPage>
   );
 }

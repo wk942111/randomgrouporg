@@ -18,9 +18,8 @@ export default function TruthOrDareQuestionsPage({ params: { locale } }: Props) 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<QuestionList locale={locale} />}>
       <TruthOrDare />
-      <QuestionList locale={locale} />
     </ToolPage>
   );
 }

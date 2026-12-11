@@ -18,10 +18,13 @@ export default function WouldYouRatherCouplesPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部问题列表：服务端渲染，便于搜索引擎收录
+      reference={<CouplesQuestionList locale={locale} />}
+    >
       <CouplesWouldYouRather />
-      {/* 全部问题列表：服务端渲染，便于搜索引擎收录 */}
-      <CouplesQuestionList locale={locale} />
     </ToolPage>
   );
 }

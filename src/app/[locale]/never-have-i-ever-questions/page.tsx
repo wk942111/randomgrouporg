@@ -18,10 +18,13 @@ export default function NeverHaveIEverQuestionsPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 精选分类题目列表：服务端渲染，便于搜索引擎收录
+      reference={<QuestionList locale={locale} />}
+    >
       <NeverHaveIEver />
-      {/* 精选分类题目列表：服务端渲染，便于搜索引擎收录 */}
-      <QuestionList locale={locale} />
     </ToolPage>
   );
 }

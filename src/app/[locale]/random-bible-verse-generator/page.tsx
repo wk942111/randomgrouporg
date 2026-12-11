@@ -18,9 +18,8 @@ export default function RandomBibleVerseGeneratorPage({ params: { locale } }: Pr
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<VerseList locale={locale} />}>
       <BibleVerseGenerator />
-      <VerseList locale={locale} />
     </ToolPage>
   );
 }

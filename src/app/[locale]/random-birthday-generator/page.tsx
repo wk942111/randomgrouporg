@@ -19,11 +19,14 @@ export default function RandomBirthdayGeneratorPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 星座日期表与撞生日概率表：服务端渲染，便于搜索引擎收录
+      reference={<BirthdayTables locale={locale} />}
+    >
       <BirthdayGenerator />
       <SharedBirthday />
-      {/* 星座日期表与撞生日概率表：服务端渲染，便于搜索引擎收录 */}
-      <BirthdayTables locale={locale} />
     </ToolPage>
   );
 }

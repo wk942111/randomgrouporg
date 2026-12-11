@@ -18,10 +18,13 @@ export default function RandomPlanetGeneratorPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 7 大行星类型物理特征速查表与主序星光谱分类对照（服务端渲染 GEO 信息增益）
+      reference={<PlanetTypesGuide locale={locale} />}
+    >
       <PlanetGenerator />
-      {/* 7 大行星类型物理特征速查表与主序星光谱分类对照（服务端渲染 GEO 信息增益） */}
-      <PlanetTypesGuide locale={locale} />
     </ToolPage>
   );
 }

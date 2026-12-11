@@ -21,10 +21,13 @@ export default function RandomCelebrityGeneratorPage({ params: { locale } }: Pro
   const regions = getRegionLabels(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 完整名单：服务端渲染，便于搜索引擎收录
+      reference={<CelebrityList locale={locale} regions={regions} />}
+    >
       <CelebrityGenerator regions={regions} />
-      {/* 完整名单：服务端渲染，便于搜索引擎收录 */}
-      <CelebrityList locale={locale} regions={regions} />
     </ToolPage>
   );
 }

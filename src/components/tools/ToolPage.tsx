@@ -24,6 +24,14 @@ export interface QuickFact {
   value: string;
 }
 
+/** 语义化 H2 标题的可选覆盖（为空时回退到 toolPage.*Heading 默认参数化模板） */
+export interface SectionTitles {
+  quickFacts?: string;
+  howTo?: string;
+  useCases?: string;
+  faq?: string;
+}
+
 /** 工具的子页面（如随机数预设页 /random-number-generator/1-100）覆盖的标题信息 */
 export interface ToolPageVariant {
   /** 站内路径，用于结构化数据与面包屑 */
@@ -43,23 +51,37 @@ export interface ToolPageVariant {
   quickFacts?: QuickFact[];
   /** 子页面专属的功能列表（注入 WebApplication.featureList） */
   features?: string[];
+  /** 子页面专属的语义化 H2 标题覆盖 */
+  sectionTitles?: SectionTitles;
 }
 
 interface ToolPageProps {
   toolId: string;
   locale: string;
   variant?: ToolPageVariant;
+  /** 独立的服务端深度参考模块槽位（渲染在 GEO 核心速览下方、使用步骤上方；向后兼容不传的页面） */
+  reference?: ReactNode;
   /** 工具的交互组件（客户端组件），可使用 tools.<toolId>.ui 文案 */
   children: ReactNode;
 }
 
 /**
  * 所有工具页共用的页面模板：
- * 面包屑 → H1 与简介 → 工具区 → GEO 核心速览（可选） → 使用步骤 → 使用场景 → FAQ → 相关工具，
- * 中间有 4 个固定广告位（在 config/ads.ts 中开启），
- * 并输出 WebApplication / BreadcrumbList / HowTo / FAQPage 结构化数据。
+ * 1. 面包屑 + H1 + 副标题（Hero）
+ * 2. top 广告位
+ * 3. 工具交互主卡片 + 更多免费工具入口
+ * 4. belowTool 广告位
+ * 5. GEO 核心定义与规格速览（directAnswer + quickFacts，可选）
+ * 6. 专属服务端深度参考模块（reference 槽位，可选）
+ * 7. 如何使用（3 步）
+ * 8. inContent 广告位
+ * 9. 典型场景（4 个）
+ * 10. 常见问题 FAQ（5–6 条）
+ * 11. bottom 广告位
+ * 12. 相关工具集群互链
+ * 并输出 WebApplication / BreadcrumbList / HowTo / FAQPage 结构化数据（HowTo.name 与可见 H2 1:1 一致）。
  */
-export async function ToolPage({ toolId, locale, variant, children }: ToolPageProps) {
+export async function ToolPage({ toolId, locale, variant, reference, children }: ToolPageProps) {
   const tool = getToolById(toolId);
   if (!tool) throw new Error(`Unknown tool: ${toolId}`);
 
@@ -97,6 +119,32 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
   const pageSubtitle = variant?.subtitle ?? t('subtitle');
   const pageDescription = variant?.description ?? t('meta.description');
 
+  const rawSectionTitles = variant
+    ? variant.sectionTitles
+    : toolRaw?.sectionTitles &&
+        typeof toolRaw.sectionTitles === 'object' &&
+        !Array.isArray(toolRaw.sectionTitles)
+      ? (toolRaw.sectionTitles as SectionTitles)
+      : undefined;
+
+  const pickHeading = (
+    custom: unknown,
+    fallbackKey: 'quickFactsHeading' | 'howToHeading' | 'useCasesHeading' | 'faqHeading'
+  ) => {
+    if (typeof custom === 'string' && custom.trim().length > 0) {
+      return custom.trim();
+    }
+    return tPage(fallbackKey, { tool: pageName });
+  };
+
+  const quickFactsHeading = pickHeading(rawSectionTitles?.quickFacts, 'quickFactsHeading');
+  const howToHeading = pickHeading(rawSectionTitles?.howTo, 'howToHeading');
+  const useCasesHeading = pickHeading(rawSectionTitles?.useCases, 'useCasesHeading');
+  const faqHeading = pickHeading(rawSectionTitles?.faq, 'faqHeading');
+
+  const hasGeoOverview = Boolean(directAnswer || (quickFacts && quickFacts.length > 0));
+  const hasReference = Boolean(reference);
+
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -130,7 +178,7 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
     {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
-      name: `${tPage('howToTitle')}: ${pageName}`,
+      name: howToHeading,
       description: pageDescription,
       inLanguage: locale,
       step: howTo.map((step, index) => ({
@@ -232,11 +280,19 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
       />
 
       {/* GEO 核心规格与结论速览（可选，供用户与 AI 搜索引擎直接摘引） */}
-      {(directAnswer || (quickFacts && quickFacts.length > 0)) && (
-        <section className="section bg-neutral-50">
+      {hasGeoOverview && (
+        <section
+          className={
+            hasReference
+              ? 'pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 bg-neutral-50'
+              : 'section bg-neutral-50'
+          }
+        >
           <div className="container">
             <div className="max-w-4xl mx-auto min-w-0">
-              <h2 className="section-title">{tPage('quickFactsTitle')}</h2>
+              <h2 dir="auto" className="section-title">
+                {quickFactsHeading}
+              </h2>
               {directAnswer && (
                 <p
                   dir="auto"
@@ -273,10 +329,25 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
         </section>
       )}
 
+      {/* 专属服务端深度参考模块（可选） */}
+      {hasReference && (
+        <section
+          className={
+            hasGeoOverview ? 'pt-2 pb-12 sm:pb-16 lg:pb-20 bg-neutral-50' : 'section bg-neutral-50'
+          }
+        >
+          <div className="container">
+            <div className="space-y-8 [&>*:first-child]:mt-0">{reference}</div>
+          </div>
+        </section>
+      )}
+
       {/* How to use */}
       <section className="section bg-white">
         <div className="container">
-          <h2 className="section-title">{tPage('howToTitle')}</h2>
+          <h2 dir="auto" className="section-title">
+            {howToHeading}
+          </h2>
           <ol className="grid md:grid-cols-3 gap-8 mt-12">
             {howTo.map((step, index) => (
               <li key={step.title} className="feature-card">
@@ -301,7 +372,9 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
       {/* Use cases */}
       <section className="section bg-neutral-50">
         <div className="container">
-          <h2 className="section-title">{tPage('useCasesTitle')}</h2>
+          <h2 dir="auto" className="section-title">
+            {useCasesHeading}
+          </h2>
           <div className="grid md:grid-cols-2 gap-8 mt-12">
             {useCases.map((item) => (
               <div key={item.title} className="feature-card">
@@ -316,7 +389,9 @@ export async function ToolPage({ toolId, locale, variant, children }: ToolPagePr
       {/* FAQ */}
       <section className="section bg-white">
         <div className="container">
-          <h2 className="section-title">{tPage('faqTitle')}</h2>
+          <h2 dir="auto" className="section-title">
+            {faqHeading}
+          </h2>
           <div className="max-w-3xl mx-auto divide-y divide-neutral-200 mt-8">
             {faq.map((item) => (
               <div key={item.question} className="faq-item">

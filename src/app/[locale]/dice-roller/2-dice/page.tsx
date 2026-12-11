@@ -38,9 +38,9 @@ export default async function TwoDiceRollerPage({ params: { locale } }: Props) {
         howTo: t.raw('howTo'),
         faq: t.raw('faq'),
       }}
+      reference={<TwoDiceOdds locale={locale} />}
     >
       <DiceRoller initialSides="6" initialCount={2} actionsFirst />
-      <TwoDiceOdds locale={locale} />
     </ToolPage>
   );
 }

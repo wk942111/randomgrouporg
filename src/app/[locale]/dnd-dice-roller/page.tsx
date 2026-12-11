@@ -18,10 +18,13 @@ export default function DndDiceRollerPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 常见掷骰速查与属性修正值表：服务端渲染，便于搜索引擎收录
+      reference={<RollReference locale={locale} />}
+    >
       <DndDiceRoller />
-      {/* 常见掷骰速查与属性修正值表：服务端渲染，便于搜索引擎收录 */}
-      <RollReference locale={locale} />
     </ToolPage>
   );
 }

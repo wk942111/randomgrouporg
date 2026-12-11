@@ -18,10 +18,13 @@ export default function RandomQuestionGeneratorPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部问题列表：服务端渲染，便于搜索引擎收录
+      reference={<QuestionList locale={locale} />}
+    >
       <QuestionGenerator />
-      {/* 全部问题列表：服务端渲染，便于搜索引擎收录 */}
-      <QuestionList locale={locale} />
     </ToolPage>
   );
 }

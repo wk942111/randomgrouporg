@@ -18,10 +18,13 @@ export default function RandomTarotCardGeneratorPage({ params: { locale } }: Pro
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 78 张牌含义：服务端渲染，便于搜索引擎收录
+      reference={<MeaningList locale={locale} />}
+    >
       <TarotGenerator />
-      {/* 78 张牌含义：服务端渲染，便于搜索引擎收录 */}
-      <MeaningList locale={locale} />
     </ToolPage>
   );
 }

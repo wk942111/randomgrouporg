@@ -18,10 +18,13 @@ export default function DebateTopicGeneratorPage({ params: { locale } }: Props) 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 服务端渲染的辩论赛制对照表与 60 条精选辩题目录，提升课堂实用性与搜索引擎收录
+      reference={<DebateGuide locale={locale} />}
+    >
       <DebateTopicGenerator />
-      {/* 服务端渲染的辩论赛制对照表与 60 条精选辩题目录，提升课堂实用性与搜索引擎收录 */}
-      <DebateGuide locale={locale} />
     </ToolPage>
   );
 }

@@ -19,10 +19,13 @@ export default function RandomUsernameGeneratorPage({ params: { locale } }: Prop
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 各风格的示例用户名：服务端渲染，便于搜索引擎收录
+      reference={<UsernameExamples locale={locale} />}
+    >
       <UsernameGenerator localBank={getLocalBank(locale)} />
-      {/* 各风格的示例用户名：服务端渲染，便于搜索引擎收录 */}
-      <UsernameExamples locale={locale} />
     </ToolPage>
   );
 }

@@ -18,9 +18,8 @@ export default function RandomColorPaletteGeneratorPage({ params: { locale } }: 
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<ColorHarmonyGuide locale={locale} />}>
       <ColorPaletteGenerator />
-      <ColorHarmonyGuide locale={locale} />
     </ToolPage>
   );
 }

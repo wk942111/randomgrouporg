@@ -18,10 +18,13 @@ export default function TeamNameGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 按风格列出全部现成队名：服务端渲染，便于搜索引擎收录
+      reference={<NameList locale={locale} />}
+    >
       <TeamNameGenerator />
-      {/* 按风格列出全部现成队名：服务端渲染，便于搜索引擎收录 */}
-      <NameList locale={locale} />
     </ToolPage>
   );
 }

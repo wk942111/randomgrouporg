@@ -18,10 +18,13 @@ export default function RandomTriviaGeneratorPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 全部题目与答案：服务端渲染，便于搜索引擎收录
+      reference={<TriviaList locale={locale} />}
+    >
       <TriviaGenerator />
-      {/* 全部题目与答案：服务端渲染，便于搜索引擎收录 */}
-      <TriviaList locale={locale} />
     </ToolPage>
   );
 }

@@ -18,10 +18,13 @@ export default function RandomFoodGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 完整食物列表：服务端渲染，便于搜索引擎收录
+      reference={<FoodList locale={locale} />}
+    >
       <FoodGenerator />
-      {/* 完整食物列表：服务端渲染，便于搜索引擎收录 */}
-      <FoodList locale={locale} />
     </ToolPage>
   );
 }

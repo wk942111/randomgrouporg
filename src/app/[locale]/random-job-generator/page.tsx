@@ -18,10 +18,13 @@ export default function RandomJobGeneratorPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 8 大职业领域概览表与 160 个职业服务端完整目录
+      reference={<JobDirectoryGuide locale={locale} />}
+    >
       <JobGenerator />
-      {/* 8 大职业领域概览表与 160 个职业服务端完整目录 */}
-      <JobDirectoryGuide locale={locale} />
     </ToolPage>
   );
 }

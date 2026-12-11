@@ -18,10 +18,13 @@ export default function RandomParagraphGeneratorPage({ params: { locale } }: Pro
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 服务端渲染的段落长度参考表与真实文本 vs Lorem Ipsum 对比说明
+      reference={<ParagraphMetricsGuide locale={locale} />}
+    >
       <ParagraphGenerator />
-      {/* 服务端渲染的段落长度参考表与真实文本 vs Lorem Ipsum 对比说明 */}
-      <ParagraphMetricsGuide locale={locale} />
     </ToolPage>
   );
 }

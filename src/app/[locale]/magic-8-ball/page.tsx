@@ -18,9 +18,8 @@ export default function Magic8BallPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<AnswerList locale={locale} />}>
       <Magic8Ball />
-      <AnswerList locale={locale} />
     </ToolPage>
   );
 }

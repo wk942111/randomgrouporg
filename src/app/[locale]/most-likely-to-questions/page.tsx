@@ -18,10 +18,13 @@ export default function MostLikelyToQuestionsPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 服务端渲染的玩法变体对照表与 80 条精选分类问题目录，提升聚会实用性与搜索引擎收录
+      reference={<MostLikelyToGuide locale={locale} />}
+    >
       <MostLikelyTo />
-      {/* 服务端渲染的玩法变体对照表与 80 条精选分类问题目录，提升聚会实用性与搜索引擎收录 */}
-      <MostLikelyToGuide locale={locale} />
     </ToolPage>
   );
 }

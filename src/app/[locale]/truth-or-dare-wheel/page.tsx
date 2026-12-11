@@ -18,9 +18,8 @@ export default function TruthOrDareWheelPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<PromptList locale={locale} />}>
       <TruthOrDareWheel />
-      <PromptList locale={locale} />
     </ToolPage>
   );
 }

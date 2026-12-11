@@ -18,10 +18,13 @@ export default function WritingPromptGeneratorPage({ params: { locale } }: Props
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      // 按题材分类的精选写作提示：服务端渲染，利于搜索引擎收录
+      reference={<PromptShowcase locale={locale} />}
+    >
       <WritingPromptGenerator />
-      {/* 按题材分类的精选写作提示：服务端渲染，利于搜索引擎收录 */}
-      <PromptShowcase locale={locale} />
     </ToolPage>
   );
 }
