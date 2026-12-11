@@ -1,0 +1,231 @@
+{
+  "name": "Sorteo de Draft",
+  "summary": "Genera un orden de draft justo para ligas fantasy y torneos con barajado Fisher-Yates igualitario, lotería ponderada y tablas Serpiente, 3RR y Lineal.",
+  "meta": {
+    "title": "Sorteo de Draft | Orden Fantasy, Serpiente y Lotería",
+    "description": "Realiza un sorteo de draft gratis para 2–32 equipos con lotería de draft ponderada, tablero serpiente, 3RR o lineal de hasta 15 rondas y descarga CSV."
+  },
+  "seoKeywords": {
+    "primary": "sorteo de draft",
+    "secondary": [
+      "orden de draft fantasy",
+      "draft serpiente tabla de turnos",
+      "lotería de draft ponderada",
+      "reversión en tercera ronda"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Especificaciones y Reglas del Draft",
+    "howTo": "Cómo Configurar el Sorteo de Draft",
+    "useCases": "Usos en Ligas Fantasy y Torneos",
+    "faq": "Preguntas Frecuentes sobre el Sorteo de Draft"
+  },
+  "title": "Sorteo de Draft",
+  "subtitle": "Genera un orden de selección imparcial para 2 a 32 equipos con barajado Fisher-Yates o lotería ponderada. Crea tableros Serpiente, Reversión en 3ª Ronda (3RR) y Lineal con revelación regresiva y exportación CSV.",
+  "directAnswer": "Un sorteo de draft asigna turnos imparciales para 2 a 32 equipos en 1 a 15 rondas mediante aleatoriedad Web Crypto API en el navegador. Permite ejecutar barajado Fisher-Yates igualitario o lotería ponderada sin reemplazo de 53 bits, construir tableros Serpiente, 3RR o Lineal y exportar resultados TXT o CSV localmente sin subir datos.",
+  "features": [
+    "Admite de 2 a 32 equipos con liga de ejemplo, relleno rápido y pegado en bloque",
+    "Barajado igualitario Web Crypto Fisher-Yates o lotería ponderada sin reemplazo de 53 bits",
+    "Porcentajes en vivo de la 1ª selección calculados al instante según los boletos de cada equipo",
+    "Tableros multirronda de 1 a 15 rondas en formatos Serpiente (Snake), 3RR y Lineal",
+    "Revelación con suspenso desde el último turno hasta el #1 general más exportación TXT y CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidad de Liga",
+      "value": "2–32 equipos · 1–15 rondas"
+    },
+    {
+      "label": "Motor Aleatorio",
+      "value": "Web Crypto Fisher-Yates y 53 bits ponderado"
+    },
+    {
+      "label": "Formatos de Draft",
+      "value": "Serpiente (Snake), 3RR y Lineal"
+    },
+    {
+      "label": "Privacidad y Exportación",
+      "value": "100% local en navegador · Copiar, TXT y CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Añade equipos y boletos de lotería",
+      "description": "Ingresa de 2 a 32 equipos en la lista o por texto en bloque, carga ejemplos o rellena por cantidad. En modo lotería, asigna boletos y revisa el porcentaje del turno #1."
+    },
+    {
+      "title": "Elige método, formato y rondas",
+      "description": "Escoge entre barajado igualitario o lotería ponderada, selecciona Serpiente, 3RR o Lineal y fija entre 1 y 15 rondas. Activa la revelación inversa para dar emoción."
+    },
+    {
+      "title": "Sortea, revela turnos y exporta",
+      "description": "Pulsa Generar Orden para sortear localmente. Destapa del último lugar al #1 o muestra todo a la vez, consulta la tabla completa y exporta a TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Orden de draft fantasy para ligas anuales",
+      "description": "Arranca temporadas fantasy de NFL, NBA o fútbol con sorteos transparentes. Comparte pantalla en la revelación inversa para que cada mánager siga el turno #1 en vivo."
+    },
+    {
+      "title": "Draft serpiente tabla de turnos multirronda",
+      "description": "Planifica tableros de 10, 12 o 14 equipos hasta 15 rondas con el número global de cada selección y el promedio por equipo antes del draft."
+    },
+    {
+      "title": "Lotería de draft ponderada para ligas dinastía",
+      "description": "Asigna más boletos a equipos fuera de playoffs mientras frenas el tanking. Las probabilidades en vivo muestran cada cuota antes del sorteo sin reemplazo."
+    },
+    {
+      "title": "Reversión en tercera ronda y torneos de esports",
+      "description": "Equilibra ligas competitivas, partidos con capitanes y torneos amateurs de esports donde la primera selección ofrece una ventaja desproporcionada."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo garantiza el sorteo de draft una aleatoriedad sin sesgo?",
+      "answer": "El modo igualitario usa Fisher-Yates con Web Crypto API (crypto.getRandomValues) y muestreo por rechazo para eliminar sesgos de módulo. En lotería, un umbral uniforme de 53 bits respeta con precisión cada boleto."
+    },
+    {
+      "question": "¿Qué es la reversión en tercera ronda (3RR) y por qué usarla?",
+      "answer": "La reversión en tercera ronda invierte tanto la ronda 2 como la ronda 3 antes de alternar en la 4, otorgando al 10º equipo los turnos #10, #11 y #21 en ligas de 10 clubes para compensar el valor del #1."
+    },
+    {
+      "question": "¿Cómo funciona la lotería de draft ponderada sin reemplazo?",
+      "answer": "El muestreo ponderado sin reemplazo extrae el turno #1 según todos los boletos activos, retira al ganador y recalcula las probabilidades condicionales del turno #2 hasta asignar todos los puestos."
+    },
+    {
+      "question": "¿Cómo crear suspenso durante la noche del sorteo?",
+      "answer": "Activar la revelación regresiva oculta el orden tras el sorteo para destapar cada puesto desde el último lugar hasta el #1, manteniendo bloqueada la tabla multirronda sin adelantos."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre draft Serpiente y Lineal?",
+      "answer": "El draft Serpiente invierte el orden en rondas pares para equilibrar plantillas en ligas anuales, mientras que el Lineal repite siempre la secuencia inicial, ideal para drafts de novatos en dinastía."
+    },
+    {
+      "question": "¿Se suben los nombres de equipos o resultados a algún servidor?",
+      "answer": "Ningún nombre, boleto ni tabla sale de tu dispositivo. Todo el barajado, cálculo de probabilidades y exportación TXT o CSV ocurre localmente en tu navegador sin almacenamiento remoto."
+    }
+  ],
+  "guide": {
+    "title": "Comparativa Matemática: Lineal vs. Serpiente vs. 3RR (10 Equipos)",
+    "intro": "Cada formato multirronda cambia el balance inicial de las plantillas. El modelo determinista de 10 equipos en las 3 primeras rondas muestra cada turno global y el promedio exacto para elegir la regla más justa.",
+    "cardLinearLabel": "Lineal (promedio R1–R3)",
+    "cardLinearValue": "11.00 vs 20.00",
+    "cardLinearDetail": "Brecha media de 9.00 turnos entre el puesto #1 y el #10",
+    "cardSnakeLabel": "Serpiente (promedio R1–R3)",
+    "cardSnakeValue": "14.00 vs 17.00",
+    "cardSnakeDetail": "El puesto #1 aún conserva 3.00 turnos de ventaja media",
+    "card3rrLabel": "3RR (promedio R1–R3)",
+    "card3rrValue": "17.00 vs 14.00",
+    "card3rrDetail": "Compensa al #1; al acabar la ronda 4 todos igualan en 20.50",
+    "tableTitle": "10 Equipos: Turnos Exactos y Promedio en las 3 Primeras Rondas",
+    "colSlot": "Turno R1",
+    "colLinearPicks": "Lineal (R1–R3)",
+    "colLinearAvg": "Media Lineal",
+    "colSnakePicks": "Serpiente (R1–R3)",
+    "colSnakeAvg": "Media Serp.",
+    "col3rrPicks": "3RR (R1–R3)",
+    "col3rrAvg": "Media 3RR",
+    "tableCaption": "Nota: Al terminar la ronda 4 (40 turnos), Serpiente y 3RR suman exactamente 82 para cada puesto (media 20.50), mientras Lineal amplía la brecha a 36 turnos (54 frente a 90).",
+    "modeCompareTitle": "Sorteo Igualitario vs. Lotería Ponderada",
+    "modeCompareIntro": "Elige barajado igualitario en ligas nuevas o activa la lotería ponderada cuando la clasificación previa define probabilidades distintas.",
+    "modeColFactor": "Criterio",
+    "modeColEqual": "Sorteo Igualitario",
+    "modeColLottery": "Lotería Ponderada",
+    "modeRowAlgoLabel": "Algoritmo",
+    "modeRowAlgoEqual": "Barajado Web Crypto Fisher-Yates",
+    "modeRowAlgoLottery": "Muestreo ponderado 53 bits sin reemplazo",
+    "modeRowOddsLabel": "Probabilidad del #1",
+    "modeRowOddsEqual": "Idéntica para todos (1 / N)",
+    "modeRowOddsLottery": "Proporcional a peso / boletos totales",
+    "modeRowUseLabel": "Ideal para",
+    "modeRowUseEqual": "Ligas fantasy anuales, grupos y amistosos",
+    "modeRowUseLottery": "Ligas dinastía, keeper y loterías tipo NBA",
+    "modeRowFairnessLabel": "Control de tanking",
+    "modeRowFairnessEqual": "Sin incentivo para perder partidos",
+    "modeRowFairnessLottery": "Ayuda a los últimos sin asegurar el #1",
+    "privacyTitle": "Aleatoriedad Criptográfica y Privacidad Local",
+    "privacyBody": "Este sorteo de draft funciona 100% localmente en tu navegador con crypto.getRandomValues, muestreo por rechazo y extracciones ponderadas de 53 bits. Equipos, boletos y archivos TXT o CSV nunca se envían a ningún servidor.",
+    "clusterTitle": "Más Herramientas para Ligas y Torneos",
+    "linkRoundRobin": "Generador de Todos contra Todos →",
+    "linkBracket": "Generador de Llaves de Torneo →",
+    "linkWeighted": "Selector Aleatorio Ponderado →"
+  },
+  "ui": {
+    "teamsLabel": "Equipos",
+    "teamCount": "{count} equipos",
+    "sampleButton": "Cargar liga de ejemplo",
+    "sampleTeams": "Halcones\nTitanes\nLobos\nÁguilas\nTruenos\nCometas\nTiburones\nLeones",
+    "quickCountLabel": "Relleno rápido",
+    "quickFillButton": "Crear {count} equipos",
+    "quickTeamName": "Equipo {number}",
+    "editModeList": "Lista y pesos",
+    "editModePaste": "Pegar en bloque",
+    "pastePlaceholder": "Un equipo por línea (peso opcional: Halcones, 10)",
+    "addTeamPlaceholder": "Añadir nombre del equipo",
+    "addTeamButton": "Añadir",
+    "removeTeamAria": "Eliminar {team}",
+    "weightAria": "Boletos de lotería de {team}",
+    "presetTieredWeights": "Pesos escalonados (N..1)",
+    "presetEqualWeights": "Restablecer todos a 1",
+    "totalTicketsLabel": "Total de boletos: {total}",
+    "leagueTitleLabel": "Nombre de la liga (opcional)",
+    "leagueTitlePlaceholder": "ej.: Liga Fantasy 2026",
+    "drawModeLabel": "Modo de sorteo",
+    "drawModeEqual": "Aleatorio igual",
+    "drawModeLottery": "Lotería ponderada",
+    "drawModeEqualHint": "Aplica Fisher-Yates con Web Crypto para dar a cada equipo la misma probabilidad 1/N.",
+    "drawModeLotteryHint": "Asigna boletos por equipo; el muestreo ponderado de 53 bits sin reemplazo define cada puesto.",
+    "draftStyleLabel": "Formato de draft",
+    "styleSnake": "Serpiente",
+    "style3rr": "3RR",
+    "styleLinear": "Lineal",
+    "styleSnakeHint": "Las rondas impares avanzan (1→N) y las pares se invierten (N→1).",
+    "style3rrHint": "La ronda 1 avanza, las rondas 2 y 3 se invierten, y desde la 4 alterna en serpiente.",
+    "styleLinearHint": "Todas las rondas repiten el orden exacto de la primera ronda.",
+    "roundsLabel": "Rondas (1–15)",
+    "revealSuspenseLabel": "Revelación regresiva (destapar del último puesto al #1)",
+    "generateButton": "Generar Orden de Draft",
+    "regenerateButton": "Sortear de Nuevo",
+    "clearButton": "Limpiar",
+    "resultsTitle": "Resultados del Draft",
+    "empty": "Agrega de 2 a 32 equipos, elige el modo y formato y pulsa “Generar Orden de Draft”.",
+    "summaryEqual": "{teams} equipos · {rounds} rondas · {style} · Fisher-Yates igualitario",
+    "summaryLottery": "{teams} equipos · {rounds} rondas · {style} · Lotería ponderada",
+    "tabFirstRound": "Orden Ronda 1",
+    "tabFullBoard": "Tabla Completa ({rounds}R)",
+    "revealProgress": "{revealed} de {total} puestos revelados",
+    "revealNextButton": "Revelar Turno #{pick}",
+    "revealAllButton": "Mostrar Todo",
+    "restartRevealButton": "Repetir cuenta regresiva",
+    "pickBadge": "#{pick}",
+    "firstPickCrown": "1ª Selección",
+    "hiddenSlot": "Turno oculto",
+    "teamPicksLabel": "Turnos: {picks}",
+    "teamAvgPick": "Media: {avg}",
+    "lotteryWeightBadge": "{weight} boletos · {pct}%",
+    "boardLockedHint": "Revelación regresiva activa ({revealed}/{total}). Pulsa “Mostrar Todo” para ver la tabla completa.",
+    "colRound": "Ronda",
+    "colDirection": "Sentido",
+    "colSlot": "Turno {number}",
+    "roundShort": "R{round}",
+    "dirForward": "Directo",
+    "dirReverse": "Inverso",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "txtFirstRoundHeader": "Orden de la Ronda 1",
+    "txtFullBoardHeader": "Tabla Completa de Rondas",
+    "csvRound": "Ronda",
+    "csvPickInRound": "Turno en Ronda",
+    "csvOverallPick": "Turno Global",
+    "csvTeam": "Equipo",
+    "csvFirstRoundSlot": "Puesto R1",
+    "csvLotteryWeight": "Boletos",
+    "csvFirstPickOdds": "Probabilidad #1 (%)",
+    "errorNotEnough": "Introduce al menos 2 equipos.",
+    "errorTooMany": "Se admiten hasta 32 equipos. Actualmente tienes {count}.",
+    "errorInvalidWeights": "En modo lotería se requieren al menos 2 equipos con peso mayor que 0."
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "name": "Draft Order Generator",
+  "summary": "Randomize fair fantasy sports and league draft picks with equal Fisher-Yates shuffling, weighted lottery odds, Snake, 3RR and Linear multi-round boards.",
+  "meta": {
+    "title": "Draft Order Generator | Free Snake & Lottery Randomizer",
+    "description": "Free draft order generator for 2–32 teams. Run equal or weighted draft lottery draws, build Snake, 3RR or Linear boards up to 15 rounds, and export CSV."
+  },
+  "seoKeywords": {
+    "primary": "draft order generator",
+    "secondary": [
+      "fantasy football draft order randomizer",
+      "snake draft order generator",
+      "weighted draft lottery simulator",
+      "third round reversal draft"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Draft Order Specifications & Key Rules",
+    "howTo": "How to Set Up Your Draft Order Generator",
+    "useCases": "Popular League & Fantasy Draft Scenarios",
+    "faq": "Draft Order Generator Questions & Answers"
+  },
+  "title": "Draft Order Generator",
+  "subtitle": "Generate an unbiased draft order for 2 to 32 teams using equal Fisher-Yates shuffling or weighted lottery odds. Build multi-round Snake, Third Round Reversal (3RR), and Linear boards with countdown reveals and CSV export.",
+  "directAnswer": "A draft order generator assigns fair picking slots for 2 to 32 teams across 1 to 15 rounds using Web Crypto API randomness in your browser. Leagues can run equal Fisher-Yates shuffles or 53-bit weighted lottery draws, generate Snake, 3RR, or Linear multi-round boards, and export results locally without uploading data.",
+  "features": [
+    "Supports 2 to 32 teams with one-click sample leagues, quick fill, and bulk paste editing",
+    "Equal Web Crypto Fisher-Yates shuffle or 53-bit weighted lottery drawing without replacement",
+    "Live first-overall pick probability percentages calculated automatically from team lottery tickets",
+    "Multi-round draft boards from 1 to 15 rounds supporting Snake, Third Round Reversal (3RR), and Linear rules",
+    "Suspenseful reverse-order countdown reveal from the last slot to pick #1 plus instant TXT and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "League Capacity",
+      "value": "2–32 teams · 1–15 rounds"
+    },
+    {
+      "label": "Random Engine",
+      "value": "Web Crypto Fisher-Yates & 53-bit weighted"
+    },
+    {
+      "label": "Draft Formats",
+      "value": "Snake, 3RR (Third Round Reversal) & Linear"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · Copy, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add teams and optional lottery tickets",
+      "description": "Enter 2 to 32 teams via the roster editor or bulk paste, load a sample league, or quick-fill teams. In lottery mode, set ticket counts and check live pick #1 odds."
+    },
+    {
+      "title": "Choose draw method, format, and rounds",
+      "description": "Pick equal shuffling or weighted lottery, select Snake, 3RR, or Linear rules, and set 1 to 15 rounds. Enable reverse countdown mode for draft-night suspense."
+    },
+    {
+      "title": "Draw, reveal picks, and export boards",
+      "description": "Click Generate Draft Order to draw locally. Reveal slots from the last pick down to #1 or show all at once, view the multi-round board, and export TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Fantasy football draft order randomizer for redraft leagues",
+      "description": "Launch NFL, NBA, MLB, or soccer fantasy seasons with transparent commissioner draws. Screen-share the reverse countdown so every manager watches pick #1 unfold fairly."
+    },
+    {
+      "title": "Snake draft order generator for balanced multi-round drafts",
+      "description": "Build 10-team, 12-team, or 14-team snake boards up to 15 rounds so managers see exact overall pick numbers and average draft positions before draft night."
+    },
+    {
+      "title": "Weighted draft lottery simulator for dynasty and keeper leagues",
+      "description": "Reward non-playoff teams with tiered lottery tickets while curbing tanking. Live odds display every club's share before running one unbiased draw."
+    },
+    {
+      "title": "Third round reversal draft planning and esports player pools",
+      "description": "Balance top-heavy talent pools in competitive leagues, pickup sports, and esports drafts where the first overall pick carries outsized early value."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a draft order generator guarantee unbiased randomness?",
+      "answer": "Equal draws run Fisher-Yates shuffling via Web Crypto API (crypto.getRandomValues) with rejection sampling to remove modulo bias. Weighted lotteries build a 53-bit uniform threshold so every team's chance strictly matches its ticket share."
+    },
+    {
+      "question": "What is a third round reversal draft (3RR) and why use it?",
+      "answer": "Third round reversal reverses both round 2 and round 3 before alternating from round 4, giving slot #10 picks #10, #11, and #21 in a 10-team league. Because elite player value drops sharply, 3RR offsets pick #1's edge while keeping 4-round totals equal at 82."
+    },
+    {
+      "question": "How does the weighted draft lottery simulator draw without replacement?",
+      "answer": "Weighted lottery sampling draws pick #1 from all active tickets, removes that team, and recalculates conditional odds for pick #2 from the remaining pool until every team has one slot."
+    },
+    {
+      "question": "How can commissioners build suspense on draft night?",
+      "answer": "Enabling reverse countdown mode hides drawn slots so commissioners can reveal picks one by one from last place up to #1 overall while keeping the multi-round table masked."
+    },
+    {
+      "question": "What is the difference between Snake and Linear draft formats?",
+      "answer": "Snake drafts reverse order on even rounds to balance rosters in redraft leagues, whereas Linear drafts repeat the round-1 sequence every round to help rebuilding dynasty franchises."
+    },
+    {
+      "question": "Are league rosters and draft results uploaded to any server?",
+      "answer": "No team names, ticket weights, or draft boards leave your device. Shuffling, probability math, and TXT or CSV exports run locally in your browser with zero server storage."
+    }
+  ],
+  "guide": {
+    "title": "Linear vs. Snake vs. 3RR Math Comparison (10-Team Model)",
+    "intro": "Different multi-round rules shift early roster strength dramatically. The deterministic 10-team, 3-round comparison below calculates every exact overall pick number and 3-round average so commissioners can pick the fairest format for their league.",
+    "cardLinearLabel": "Linear (R1–R3 spread)",
+    "cardLinearValue": "11.00 vs 20.00",
+    "cardLinearDetail": "9.00 average pick gap between slot #1 and slot #10",
+    "cardSnakeLabel": "Snake (R1–R3 spread)",
+    "cardSnakeValue": "14.00 vs 17.00",
+    "cardSnakeDetail": "Slot #1 still holds a 3.00 average advantage after 3 rounds",
+    "card3rrLabel": "3RR (R1–R3 spread)",
+    "card3rrValue": "17.00 vs 14.00",
+    "card3rrDetail": "Offsets #1 pick value; all 10 slots tie at 20.50 after round 4",
+    "tableTitle": "10-Team First 3 Rounds Exact Picks & Average Position",
+    "colSlot": "R1 Slot",
+    "colLinearPicks": "Linear (R1–R3)",
+    "colLinearAvg": "Linear Avg",
+    "colSnakePicks": "Snake (R1–R3)",
+    "colSnakeAvg": "Snake Avg",
+    "col3rrPicks": "3RR (R1–R3)",
+    "col3rrAvg": "3RR Avg",
+    "tableCaption": "Note: Through round 4 (40 total picks), both Snake and 3RR give every slot an identical pick sum of 82 (mean 20.50), whereas Linear widens to a 36-pick gap (54 vs 90).",
+    "modeCompareTitle": "Equal Random Draw vs. Weighted Lottery",
+    "modeCompareIntro": "Select equal shuffling when every franchise starts fresh, or switch to weighted lottery mode when prior standings determine odds for top picks.",
+    "modeColFactor": "Criterion",
+    "modeColEqual": "Equal Random Draw",
+    "modeColLottery": "Weighted Lottery Draw",
+    "modeRowAlgoLabel": "Algorithm",
+    "modeRowAlgoEqual": "Web Crypto Fisher-Yates shuffle",
+    "modeRowAlgoLottery": "53-bit weighted sampling without replacement",
+    "modeRowOddsLabel": "Pick #1 odds",
+    "modeRowOddsEqual": "Identical 1/N chance per team",
+    "modeRowOddsLottery": "Proportional to weight / total tickets",
+    "modeRowUseLabel": "Best suited for",
+    "modeRowUseEqual": "Redraft fantasy leagues, office pools, pickup games",
+    "modeRowUseLottery": "Dynasty & keeper leagues, NBA-style lotteries",
+    "modeRowFairnessLabel": "Anti-tanking balance",
+    "modeRowFairnessEqual": "Zero incentive to lose games",
+    "modeRowFairnessLottery": "Helps bottom teams without guaranteeing #1",
+    "privacyTitle": "Cryptographic Randomness & Local Privacy Boundary",
+    "privacyBody": "All draft drawings execute 100% locally in your browser using crypto.getRandomValues with rejection sampling and 53-bit floating-point weighted draws. Team names, custom lottery tickets, and exported TXT or CSV boards are never transmitted to any remote server.",
+    "clusterTitle": "More League & Tournament Planning Tools",
+    "linkRoundRobin": "Round Robin Schedule Generator →",
+    "linkBracket": "Tournament Bracket Generator →",
+    "linkWeighted": "Weighted Random Picker →"
+  },
+  "ui": {
+    "teamsLabel": "Teams",
+    "teamCount": "{count} teams",
+    "sampleButton": "Load sample league",
+    "sampleTeams": "Falcons\nTitans\nMavericks\nVipers\nComets\nKnights\nRaptors\nSpartans",
+    "quickCountLabel": "Quick fill teams",
+    "quickFillButton": "Fill {count} teams",
+    "quickTeamName": "Team {number}",
+    "editModeList": "Roster & weights",
+    "editModePaste": "Bulk paste",
+    "pastePlaceholder": "Enter one team per line (optional weight: Team Name, 10)",
+    "addTeamPlaceholder": "Add a team name",
+    "addTeamButton": "Add",
+    "removeTeamAria": "Remove {team}",
+    "weightAria": "Lottery tickets for {team}",
+    "presetTieredWeights": "Tiered weights (N..1)",
+    "presetEqualWeights": "Reset all to 1",
+    "totalTicketsLabel": "Total tickets: {total}",
+    "leagueTitleLabel": "League name (optional)",
+    "leagueTitlePlaceholder": "e.g. 2026 Fantasy League",
+    "drawModeLabel": "Draw method",
+    "drawModeEqual": "Equal random",
+    "drawModeLottery": "Weighted lottery",
+    "drawModeEqualHint": "Uses Web Crypto Fisher-Yates shuffling so every team has an identical 1/N chance for pick #1.",
+    "drawModeLotteryHint": "Assign lottery tickets per team; 53-bit weighted sampling without replacement determines every slot.",
+    "draftStyleLabel": "Draft format",
+    "styleSnake": "Snake",
+    "style3rr": "3RR",
+    "styleLinear": "Linear",
+    "styleSnakeHint": "Odd rounds run forward (1→N) and even rounds reverse (N→1).",
+    "style3rrHint": "Round 1 runs forward, rounds 2 and 3 both reverse, then alternating snake resumes from round 4.",
+    "styleLinearHint": "Every round uses the exact same first-round picking order.",
+    "roundsLabel": "Draft rounds (1–15)",
+    "revealSuspenseLabel": "Countdown reveal mode (reveal from last pick down to #1)",
+    "generateButton": "Generate Draft Order",
+    "regenerateButton": "Redraw Order",
+    "clearButton": "Clear",
+    "resultsTitle": "Draft Order Results",
+    "empty": "Add 2 to 32 teams, pick your draw method and format, then click “Generate Draft Order”.",
+    "summaryEqual": "{teams} teams · {rounds} rounds · {style} · Equal Fisher-Yates",
+    "summaryLottery": "{teams} teams · {rounds} rounds · {style} · Weighted Lottery",
+    "tabFirstRound": "Round 1 Order",
+    "tabFullBoard": "Full Board ({rounds}R)",
+    "revealProgress": "Revealed {revealed} of {total} slots",
+    "revealNextButton": "Reveal Pick #{pick}",
+    "revealAllButton": "Reveal All",
+    "restartRevealButton": "Replay reverse countdown",
+    "pickBadge": "#{pick}",
+    "firstPickCrown": "1st Overall",
+    "hiddenSlot": "Hidden pick",
+    "teamPicksLabel": "Picks: {picks}",
+    "teamAvgPick": "Avg: {avg}",
+    "lotteryWeightBadge": "{weight} tickets · {pct}%",
+    "boardLockedHint": "Reverse countdown is active ({revealed}/{total} revealed). Click “Reveal All” to inspect the full multi-round board.",
+    "colRound": "Round",
+    "colDirection": "Dir",
+    "colSlot": "Pick {number}",
+    "roundShort": "R{round}",
+    "dirForward": "Forward",
+    "dirReverse": "Reverse",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "txtFirstRoundHeader": "Round 1 Draft Order",
+    "txtFullBoardHeader": "Full Multi-Round Draft Board",
+    "csvRound": "Round",
+    "csvPickInRound": "Pick In Round",
+    "csvOverallPick": "Overall Pick",
+    "csvTeam": "Team",
+    "csvFirstRoundSlot": "Round 1 Slot",
+    "csvLotteryWeight": "Lottery Tickets",
+    "csvFirstPickOdds": "Pick 1 Odds (%)",
+    "errorNotEnough": "Please enter at least 2 teams.",
+    "errorTooMany": "Up to 32 teams are supported. You currently have {count}.",
+    "errorInvalidWeights": "Weighted lottery mode requires at least 2 teams with ticket weights above 0."
+  }
+}
