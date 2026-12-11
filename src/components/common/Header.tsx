@@ -29,12 +29,12 @@ function getPanelAlign(toolCount: number, isLate: boolean): keyof typeof PANEL_P
 }
 
 const PANEL_POSITION_CLASSES = {
-  left: 'left-0',
-  right: 'right-0',
-  // 三列面板：从按钮左侧开始展开，避免超出屏幕右侧
-  wide: '-left-48',
-  // 靠后分类的三列面板：向左展开并略微右移，避免超出屏幕任意一侧
-  wideRight: '-right-24',
+  left: 'start-0',
+  right: 'end-0',
+  // 三列面板：从按钮起始侧偏移展开，避免超出屏幕末端（使用逻辑属性兼容 RTL）
+  wide: '-start-48',
+  // 靠后分类的三列面板：向起始侧展开并略微偏移，避免超出屏幕任意一侧
+  wideRight: '-end-24',
   // 相对 <header> 定位，在页眉内容区居中展开，避免多列面板超出屏幕
   full: 'inset-x-0 flex justify-center px-4',
 };
