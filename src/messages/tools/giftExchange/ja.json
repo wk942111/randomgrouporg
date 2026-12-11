@@ -1,0 +1,253 @@
+{
+  "name": "プレゼント交換順番抽選",
+  "summary": "ホワイトエレファントや忘年会・クリスマス会に最適な無料プレゼント交換順番抽選ツール。横取り回数上限、1番のラストスワップ、即取り返し禁止に対応。",
+  "meta": {
+    "title": "プレゼント交換順番抽選 – ホワイトエレファント対応",
+    "description": "無料のプレゼント交換順番抽選ツール。ホワイトエレファント向けに横取り回数上限（1〜3回・無制限）、1番の最後交換、1人ずつめくる演出とTXT/CSV出力に対応。"
+  },
+  "seoKeywords": {
+    "primary": "プレゼント交換",
+    "secondary": [
+      "ホワイトエレファント",
+      "順番抽選ルール",
+      "横取り回数上限",
+      "パーティー交換会"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "プレゼント交換ツール仕様まとめ",
+    "howTo": "パーティー交換会の順番抽選ステップ",
+    "useCases": "人気のプレゼント交換活用シーン",
+    "faq": "ホワイトエレファントと順番抽選ルールのFAQ"
+  },
+  "title": "プレゼント交換順番抽選ツール",
+  "subtitle": "忘年会やクリスマス会の公平な順番を一括シャッフル。横取り上限、1番のラストスワップ、1人ずつめくる演出、進行チェックに対応します。",
+  "directAnswer": "プレゼント交換の順番抽選ツールは、ブラウザ内蔵の Web Crypto API と Fisher–Yates シャッフルを用いて全参加者に厳密な 1/N の確率で #1〜#N の順番を割り当てます。1〜3回または無制限の横取り上限、1番のラストスワップ、即取り返し禁止を設定でき、名簿はすべてローカル処理でサーバー送信ゼロです。",
+  "features": [
+    "Web Crypto API による偏りのない Fisher–Yates シャッフルで全参加者が厳密に 1/N の等確率",
+    "プレゼント1個あたりの横取り回数上限（1回・2回・3回・無制限）と最大行動数の自動表示",
+    "1番の最後スワップ（ラストスワップ）と即取り返し禁止ルールをワンクリック切替",
+    "会場スクリーン向けの1人ずつカードめくり発表とリアルタイム進行チェック機能",
+    "日本の一般的な名前サンプル読込、重複自動除外、テキストコピー・TXT/CSV出力"
+  ],
+  "quickFacts": [
+    {
+      "label": "順番の公平確率",
+      "value": "各枠 #1〜#N に当たる確率は厳密に 1/N"
+    },
+    {
+      "label": "横取り回数上限",
+      "value": "1回・2回・3回・無制限から選択可能"
+    },
+    {
+      "label": "総アクション上界",
+      "value": "最大 N + (N − 1) × k 回（最後交換で +1）"
+    },
+    {
+      "label": "プライバシーと出力",
+      "value": "100% ブラウザ内処理・コピー / TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "参加者名を入力またはサンプル読込",
+      "description": "1行に1名ずつ入力します（最低2名）。サンプル読込で試すこともでき、重複した名前は自動で1枠に統合されます。"
+    },
+    {
+      "title": "横取り上限とハウスルールを設定",
+      "description": "予定時間に合わせて横取り回数上限（1〜3回・無制限）を選び、1番の最後交換や即取り返し禁止をオン・オフします。"
+    },
+    {
+      "title": "シャッフル・1人ずつ発表・進行管理",
+      "description": "順番を生成し、スクリーンでは「次を公開」で1名ずつ発表。終わった人にチェックを入れ、TXTやCSVで保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "忘年会・オフィスのパーティー交換会",
+      "description": "順番一覧と有効ルールを会議室モニターに映すことで、全員が同じ横取り上限を守って時間内に終了できます。"
+    },
+    {
+      "title": "家族や友人のホワイトエレファント",
+      "description": "紙くじの代わりに1人ずつカードをめくる演出を使えば、子どもから大人まで順番発表から盛り上がります。"
+    },
+    {
+      "title": "公平な順番抽選ルールでのギフト企画",
+      "description": "横取り2〜3回上限と1番のラストスワップを事前に明示しておけば、熱い駆け引きとテンポの良さを両立できます。"
+    },
+    {
+      "title": "オンライン飲み会・リモートチームの交換会",
+      "description": "画面共有で順番を抽選し進行をチェック。終了後はテキストコピーでチャットへ結果をそのまま貼り付けられます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "プレゼント交換の順番抽選はどうやって公平性を保証していますか？",
+      "answer": "ブラウザの暗号論的乱数（Web Crypto API・crypto.getRandomValues）と棄却サンプリングによる Fisher–Yates シャッフルを採用しており、剰余の偏りを排除して全員に厳密な 1/N の確率を保証します。"
+    },
+    {
+      "question": "参加人数に対して最適な横取り回数上限は何度ですか？",
+      "answer": "6〜10人の少人数なら3回上限で盛り上がりやすく、12〜20人では2回上限が軽快です。24人以上の大人数では1〜2回上限にするか2グループに分けると時間管理が容易になります。"
+    },
+    {
+      "question": "ホワイトエレファントで「1番の最後交換」を入れる理由は？",
+      "answer": "1番目の参加者は最初に未開封の包みを1つ開けるしかなく横取り権がないため、全員終了後に1番が最後にもう一度だけ交換できる特権（ラストスワップ）を設けるのが定番ルールです。"
+    },
+    {
+      "question": "「即取り返し禁止」の順番抽選ルールは何を防ぎますか？",
+      "answer": "即取り返し禁止は、プレゼントを横取りされた直後のターンで全く同じ品を相手から即座に取り返す行為を禁じるルールです。2人だけの往復ループを防ぎます。"
+    },
+    {
+      "question": "入力した参加者の名前は外部サーバーに保存されますか？",
+      "answer": "参加者名・ルール設定・チェック状態はすべてお使いのブラウザのローカルメモリ上だけで動作し、サーバーへ一切アップロードされません。ページ更新やクリアで即座に消去されます。"
+    }
+  ],
+  "guide": {
+    "title": "4大ギフト交換形式のルール比較（White Elephant / Secret Santa / Yankee Swap / Left-Right）",
+    "intro": "パーティーの雰囲気や制限時間によって最適な形式は異なります。代表的な4つのギフト交換ルールを匿名性・横取り・人数・時間制御の観点で比較します。",
+    "colFormat": "形式",
+    "colAnonymity": "匿名性",
+    "colStealing": "横取り可否",
+    "colGroupSize": "推奨人数",
+    "colTimeControl": "時間管理",
+    "colBestFor": "向いているシーン",
+    "formatRows": [
+      {
+        "format": "White Elephant",
+        "anonymity": "共通プール・その場で開封",
+        "stealing": "あり（1品2〜3回）",
+        "groupSize": "6–20名",
+        "timeControl": "高い（上限設定時）",
+        "bestFor": "ウケ狙いや賑やかな忘年会・家族会"
+      },
+      {
+        "format": "Secret Santa",
+        "anonymity": "非常に高い（1対1秘密）",
+        "stealing": "なし",
+        "groupSize": "4–50+名",
+        "timeControl": "非常に高い（固定）",
+        "bestFor": "欲しい物リストに合わせた丁寧な贈り物"
+      },
+      {
+        "format": "Yankee Swap",
+        "anonymity": "共通プール・その場で開封",
+        "stealing": "あり（最後交換付き多め）",
+        "groupSize": "8–24名",
+        "timeControl": "高い（上限設定時）",
+        "bestFor": "実用的な人気ギフトが揃うパーティー"
+      },
+      {
+        "format": "Left-Right Game",
+        "anonymity": "物語終了まで未開封",
+        "stealing": "なし（合図で左右移動）",
+        "groupSize": "8–30名",
+        "timeControl": "正確（5〜10分）",
+        "bestFor": "大人数・子ども参加・短時間イベント"
+      }
+    ],
+    "boundsTitle": "人数 × 横取り上限ごとの最大総アクション数（確定上界）",
+    "boundsIntro": "参加者 N 名・1品あたり最大 k 回横取りのとき、新規開封はちょうど N 回、横取りは最大 (N − 1) × k 回となるため、総アクション数は必ず N + (N − 1) × k 回以下に収まります。",
+    "colPlayers": "人数 (N)",
+    "colSteals1": "上限1回",
+    "colSteals2": "上限2回",
+    "colSteals3": "上限3回",
+    "colRecommendation": "進行おすすめ設定",
+    "boundRows": [
+      {
+        "players": "8名",
+        "steals1": "≤ 15回",
+        "steals2": "≤ 22回",
+        "steals3": "≤ 29回",
+        "recommendation": "上限3回＋1番最後交換で白熱"
+      },
+      {
+        "players": "12名",
+        "steals1": "≤ 23回",
+        "steals2": "≤ 34回",
+        "steals3": "≤ 45回",
+        "recommendation": "上限2〜3回＋即取り返し禁止"
+      },
+      {
+        "players": "16名",
+        "steals1": "≤ 31回",
+        "steals2": "≤ 46回",
+        "steals3": "≤ 61回",
+        "recommendation": "上限2回（目安35〜45分）"
+      },
+      {
+        "players": "24名",
+        "steals1": "≤ 47回",
+        "steals2": "≤ 70回",
+        "steals3": "≤ 93回",
+        "recommendation": "上限1〜2回、または12名×2卓"
+      }
+    ],
+    "boundsNote": "※「1番の最後交換」を有効にした場合、上記の上界に最大1回の最終交換が加わります。",
+    "fairnessTitle": "Web Crypto 無偏シャッフルとブラウザローカル処理",
+    "fairnessBody": "このプレゼント交換抽選はブラウザ内の Web Crypto API（crypto.getRandomValues）と Fisher–Yates アルゴリズムでローカル計算を行い、全員へ厳密な 1/N の順番確率を保証します。サーバーへのデータ送信は一切ありません。",
+    "relatedIntro": "他の抽選ツールも併用しますか？",
+    "linkSecretSanta": "シークレットサンタ抽選",
+    "linkNamePicker": "ランダム名前抽選",
+    "linkDraftOrder": "ドラフト順番抽選"
+  },
+  "ui": {
+    "inputHint": "1行に1名ずつ参加者名を入力してください（最低2名）。",
+    "loadSample": "サンプル読込",
+    "clearList": "クリア",
+    "participantsLabel": "参加者リスト",
+    "participantsPlaceholder": "佐藤陽菜\n鈴木蓮\n高橋結衣\n田中湊\n伊藤美咲\n渡辺大翔\n山本さくら\n中村悠真",
+    "sampleNames": "佐藤陽菜\n鈴木蓮\n高橋結衣\n田中湊\n伊藤美咲\n渡辺大翔\n山本さくら\n中村悠真",
+    "participantCount": "{count} 名",
+    "duplicatesRemoved": "重複した名前 {count} 件を自動で除外しました",
+    "maxStealsLabel": "1品あたりの最大横取り回数",
+    "stealOption1": "1回",
+    "stealOption2": "2回",
+    "stealOption3": "3回",
+    "stealOptionUnlimited": "無制限",
+    "revealModeLabel": "発表モード",
+    "revealModeAll": "すべて表示",
+    "revealModeStep": "1人ずつめくる",
+    "lastSwapLabel": "1番の最後交換（ラストスワップ）を許可",
+    "lastSwapHelp": "全員が開封した後、1番の参加者が最後にもう一度だけ交換できます。",
+    "noSwapBackLabel": "即取り返し禁止",
+    "noSwapBackHelp": "横取りされた直後のターンで同じプレゼントを即座に取り返せません。",
+    "generateButton": "順番を抽選する",
+    "reshuffleButton": "もう一度シャッフル",
+    "staleWarning": "名簿またはルールが変更されました。「もう一度シャッフル」で更新できます。",
+    "errorMinParticipants": "重複を除いて最低 {min} 名の参加者を入力してください。",
+    "resultHeading": "プレゼント交換の順番（{count} 名）",
+    "rulesSummaryTitle": "適用中のルール概要",
+    "summaryPlayers": "参加人数",
+    "summaryMaxSteals": "最大横取り回数",
+    "summaryLastSwap": "1番の最後交換",
+    "summarySwapBack": "即取り返し禁止",
+    "summaryMaxActions": "最大総アクション数",
+    "ruleEnabled": "有効",
+    "ruleDisabled": "無効",
+    "maxActionsValue": "≤ {count} 回",
+    "maxActionsUnlimited": "上限なし",
+    "revealNext": "次を公開 ({next}/{total})",
+    "revealAll": "すべて公開",
+    "hideAll": "すべて伏せる",
+    "resetProgress": "進行リセット",
+    "progressLabel": "完了：{done}/{total}",
+    "hiddenSlotLabel": "未公開 — タップしてめくる",
+    "tapToReveal": "公開",
+    "firstPlayerLastSwapNote": "最初に開封・全員終了後に最後交換権あり",
+    "firstPlayerStandardNote": "最初の未開封プレゼントを開封",
+    "finalSwapBadge": "最終交換",
+    "finalSwapShort": "最終交換 (#1)",
+    "finalSwapDesc": "ボーナスターン：1番は今の品を維持するか最後に1回交換できます。",
+    "statusDone": "完了",
+    "statusPending": "待機中",
+    "copy": "コピー",
+    "copied": "コピー済み",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "exportTitle": "プレゼント交換の順番リスト",
+    "finalSwapExportLine": "最終交換：{name}（1番は最後に1回交換可能）",
+    "csvColTurn": "順番",
+    "csvColParticipant": "参加者",
+    "csvColStatus": "状態"
+  }
+}

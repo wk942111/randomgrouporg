@@ -1,0 +1,253 @@
+{
+  "name": "Generator Losowania Kolejności Prezentów",
+  "summary": "Wylosuj sprawiedliwą kolejność do gry Biały Słoń i wymiany prezentów z limitem kradzieży, ostatnią zamianą gracza #1, odkrywaniem kart i eksportem TXT/CSV.",
+  "meta": {
+    "title": "Losowanie Kolejności Prezentów – Biały Słoń Zasady",
+    "description": "Darmowe losowanie kolejności prezentów dla gry Biały Słoń. Sprawiedliwe tasowanie w przeglądarce z odkrywaniem kart po kolei, listą postępu i eksportem CSV."
+  },
+  "seoKeywords": {
+    "primary": "losowanie kolejności prezentów",
+    "secondary": [
+      "biały słoń zasady",
+      "limit kradzieży prezentu",
+      "ostatnia zamiana gracz",
+      "wymiana prezentów impreza"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Parametry Losowania Kolejności Prezentów",
+    "howTo": "Jak Przygotować Wymiana Prezentów Impreza",
+    "useCases": "Popularne Scenariusze Losowania",
+    "faq": "Pytania o Biały Słoń Zasady i Limity"
+  },
+  "title": "Losowanie Kolejności Prezentów",
+  "subtitle": "Wylosuj bezstronną kolejność do Białego Słonia i świątecznych spotkań z limitem kradzieży, ostatnią zamianą gracza #1, odkrywaniem kart i eksportem.",
+  "directAnswer": "Losowanie kolejności prezentów wykorzystuje algorytm Fisher–Yates z Web Crypto, aby każdemu uczestnikowi dać dokładnie 1/N szansy na każde miejsce (#1 do #N), pilnując limitu kradzieży (1–3 lub bez limitu), ostatniej zamiany i zakazu natychmiastowego odbicia. Wszystko działa 100% lokalnie w przeglądarce.",
+  "features": [
+    "Bezstronne tasowanie Fisher–Yates przez Web Crypto API z dokładnym prawdopodobieństwem 1/N",
+    "Konfigurowalny limit kradzieży prezentu (1, 2, 3 lub bez limitu) z górnym limitem ruchów",
+    "Przełączniki dla Ostatniej Zamiany gracza #1 oraz Zakazu Natychmiastowego Odbicia",
+    "Tryb odkrywania kart po kolei i lista odhaczania tur na żywo na ekranie",
+    "Polska lista przykładowa, usuwanie duplikatów, kopiowanie tekstu oraz eksport TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Prawdopodobieństwo",
+      "value": "Dokładnie 1/N na każdą pozycję przez Fisher–Yates"
+    },
+    {
+      "label": "Limit Kradzieży",
+      "value": "1, 2, 3 lub bez limitu na jeden prezent"
+    },
+    {
+      "label": "Górna Granica Ruchów",
+      "value": "Maksymalnie N + (N − 1) × k ruchów (+1 zamiana)"
+    },
+    {
+      "label": "Prywatność",
+      "value": "100% lokalnie w przeglądarce · Kopiuj, TXT, CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz uczestników lub załaduj przykład",
+      "description": "Podaj jedno imię w wierszu (minimum 2 osoby) lub użyj listy przykładowej. Powtórzone imiona są automatycznie scalane."
+    },
+    {
+      "title": "Ustaw limit kradzieży i zasady gry",
+      "description": "Wybierz maksymalną liczbę kradzieży (1, 2, 3 lub bez limitu) i włącz Ostatnią Zamianę gracza #1 oraz zakaz natychmiastowego odbicia."
+    },
+    {
+      "title": "Tasuj, odkrywaj po kolei i odhaczaj",
+      "description": "Kliknij Generuj Kolejność, odkrywaj karty pojedynczo na ekranie, odhaczaj zakończone tury i wyeksportuj listę do TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Wigilia firmowa i wymiana prezentów impreza",
+      "description": "Wyświetl kolejność i kartę zasad na rzutniku, aby cały zespół trzymał się jednego limitu i zmieścił się w planie spotkania."
+    },
+    {
+      "title": "Rodzinna gra Biały Słoń zasady na ekranie",
+      "description": "Zastąp karteczki w misce bezstronnym losowaniem cyfrowym, w którym stopniowe odkrywanie kart wciąga każdego gościa."
+    },
+    {
+      "title": "Spotkania znajomych z limit kradzieży prezentu",
+      "description": "Ustal z góry limit 2 lub 3 kradzieży, aby emocjonujące podbieranie nie przeciągnęło wieczoru do późna."
+    },
+    {
+      "title": "Zespoły zdalne i hybrydowe",
+      "description": "Udostępnij ekran na wideorozmowie, odhaczaj rozpakowane paczki na żywo i wklej podsumowanie TXT na czat."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak losowanie kolejności prezentów zapewnia uczciwy wynik bez przekłamań?",
+      "answer": "Każde losowanie wykorzystuje tasowanie Fisher–Yates oparte na Web Crypto API (crypto.getRandomValues) z próbkowaniem odrzucającym bez błędu modulo, zapewniając dokładnie 1/N szansy."
+    },
+    {
+      "question": "Jaki limit kradzieży prezentu wybrać dla danej wielkości grupy?",
+      "answer": "Dla 6–10 osób świetnie sprawdzają się 3 kradzieże, natomiast dla 12–20 osób najlepszy rytm dają 2 kradzieże. Powyżej 24 graczy lepiej ustawić 1–2."
+    },
+    {
+      "question": "Jak działa ostatnia zamiana gracz #1 w grze Biały Słoń?",
+      "answer": "Gracz #1 otwiera pierwszy prezent bez możliwości kradzieży, dlatego klasyczna reguła przyznaje mu jedną końcową zamianę po turze ostatniego gracza."
+    },
+    {
+      "question": "Dlaczego warto włączyć zakaz natychmiastowego odbicia?",
+      "answer": "Zakaz natychmiastowego odbicia blokuje natychmiastowe odebranie tego samego prezentu w kolejnym ruchu, co zapobiega zapętleniu między dwiema osobami."
+    },
+    {
+      "question": "Czy imiona uczestników są wysyłane na zewnętrzny serwer?",
+      "answer": "Wszystkie imiona, ustawienia zasad i odhaczone tury pozostają wyłącznie w lokalnej pamięci przeglądarki i nigdy nie są przesyłane na serwer."
+    }
+  ],
+  "guide": {
+    "title": "White Elephant vs Secret Santa vs Yankee Swap vs Left-Right",
+    "intro": "Porównaj cztery najpopularniejsze formaty wymiany prezentów pod kątem anonimowości, kradzieży, liczby osób i kontroli czasu.",
+    "colFormat": "Format",
+    "colAnonymity": "Anonimowość",
+    "colStealing": "Kradzież",
+    "colGroupSize": "Liczba osób",
+    "colTimeControl": "Kontrola czasu",
+    "colBestFor": "Najlepszy wybór",
+    "formatRows": [
+      {
+        "format": "White Elephant (Biały Słoń)",
+        "anonymity": "Wspólna pula, otwieranie na żywo",
+        "stealing": "Tak (2–3 kradzieże)",
+        "groupSize": "6–20",
+        "timeControl": "Wysoka z limitem",
+        "bestFor": "Zabawne imprezy firmowe i rodzinne"
+      },
+      {
+        "format": "Secret Santa (Tajny Mikołaj)",
+        "anonymity": "Wysoka (1 do 1 tajne)",
+        "stealing": "Nie",
+        "groupSize": "4–50+",
+        "timeControl": "Bardzo wysoka (1:1)",
+        "bestFor": "Spersonalizowane prezenty z listy"
+      },
+      {
+        "format": "Yankee Swap",
+        "anonymity": "Wspólna pula, otwieranie na żywo",
+        "stealing": "Tak (z ostatnią zamianą)",
+        "groupSize": "8–24",
+        "timeControl": "Wysoka z limitem",
+        "bestFor": "Praktyczne prezenty i dynamiczne wymiany"
+      },
+      {
+        "format": "Left-Right (Lewo-Prawo)",
+        "anonymity": "Zakryte do końca opowieści",
+        "stealing": "Nie (przekazywanie)",
+        "groupSize": "8–30",
+        "timeControl": "Dokładna (5–10 min)",
+        "bestFor": "Duże grupy, dzieci, krótki czas"
+      }
+    ],
+    "boundsTitle": "Maksymalna Liczba Ruchów wg Wielkości Grupy i Limitu",
+    "boundsIntro": "Przy N graczach i limicie k kradzieży na każdy prezent w całej rozgrywce następuje dokładnie N nowych otwarć oraz najwyżej (N − 1) × k przejęć, dzięki czemu łączna liczba akcji nigdy nie przekracza N + (N − 1) × k ruchów i łatwo zaplanować czas spotkania.",
+    "colPlayers": "Gracze (N)",
+    "colSteals1": "Maks. 1",
+    "colSteals2": "Maks. 2",
+    "colSteals3": "Maks. 3",
+    "colRecommendation": "Rekomendacja prowadzącego",
+    "boundRows": [
+      {
+        "players": "8 osób",
+        "steals1": "≤ 15",
+        "steals2": "≤ 22",
+        "steals3": "≤ 29",
+        "recommendation": "Limit 3 + ostatnia zamiana dla #1"
+      },
+      {
+        "players": "12 osób",
+        "steals1": "≤ 23",
+        "steals2": "≤ 34",
+        "steals3": "≤ 45",
+        "recommendation": "Limit 2–3 + bez natychmiastowego odbicia"
+      },
+      {
+        "players": "16 osób",
+        "steals1": "≤ 31",
+        "steals2": "≤ 46",
+        "steals3": "≤ 61",
+        "recommendation": "Limit 2 (ok. 35–45 min)"
+      },
+      {
+        "players": "24 osoby",
+        "steals1": "≤ 47",
+        "steals2": "≤ 70",
+        "steals3": "≤ 93",
+        "recommendation": "Limit 1–2 lub dwa stoły po 12 osób"
+      }
+    ],
+    "boundsNote": "Uwaga: Włączenie Ostatniej Zamiany dla gracza #1 dodaje maksymalnie 1 dodatkowy ruch do każdej granicy.",
+    "fairnessTitle": "Uczciwe Tasowanie Fisher–Yates i Lokalna Prywatność",
+    "fairnessBody": "Generator wykonuje losowanie kolejności prezentów lokalnie w przeglądarce za pomocą Web Crypto (crypto.getRandomValues) i Fisher–Yates, zapewniając dokładną szansę 1/N bez wysyłania danych na serwer.",
+    "relatedIntro": "Planujesz kolejne losowanie?",
+    "linkSecretSanta": "Generator Tajnego Mikołaja",
+    "linkNamePicker": "Losowanie Imion",
+    "linkDraftOrder": "Generator Kolejności Draftu"
+  },
+  "ui": {
+    "inputHint": "Wpisz jednego uczestnika w wierszu (minimum 2 imiona).",
+    "loadSample": "Wczytaj przykład",
+    "clearList": "Wyczyść",
+    "participantsLabel": "Uczestnicy",
+    "participantsPlaceholder": "Zuzanna Nowak\nAntoni Kowalski\nJulia Wiśniewska\nJan Wójcik\nMaja Kamińska\nFranciszek Lewandowski\nHanna Zielińska\nJakub Szymański",
+    "sampleNames": "Zuzanna Nowak\nAntoni Kowalski\nJulia Wiśniewska\nJan Wójcik\nMaja Kamińska\nFranciszek Lewandowski\nHanna Zielińska\nJakub Szymański",
+    "participantCount": "{count} uczestników",
+    "duplicatesRemoved": "Pominięto {count} powtarzających się imion",
+    "maxStealsLabel": "Maks. liczba kradzieży na prezent",
+    "stealOption1": "1 kradzież",
+    "stealOption2": "2 kradzieże",
+    "stealOption3": "3 kradzieże",
+    "stealOptionUnlimited": "Bez limitu",
+    "revealModeLabel": "Tryb odkrywania",
+    "revealModeAll": "Pokaż wszystko",
+    "revealModeStep": "Odkrywaj po kolei",
+    "lastSwapLabel": "Pozwól na Ostatnią Zamianę gracza #1",
+    "lastSwapHelp": "Gracz #1 może dokonać jednej końcowej zamiany po wszystkich turach.",
+    "noSwapBackLabel": "Zakaz natychmiastowego odbicia",
+    "noSwapBackHelp": "Właśnie skradzionego prezentu nie można odebrać w kolejnym ruchu.",
+    "generateButton": "Generuj kolejność",
+    "reshuffleButton": "Tasuj ponownie",
+    "staleWarning": "Lista lub zasady uległy zmianie — kliknij Tasuj ponownie, aby zaktualizować.",
+    "errorMinParticipants": "Wpisz co najmniej {min} unikalnych uczestników.",
+    "resultHeading": "Kolejność losowania prezentów ({count})",
+    "rulesSummaryTitle": "Podsumowanie aktywnych zasad",
+    "summaryPlayers": "Uczestnicy",
+    "summaryMaxSteals": "Maks. kradzieży",
+    "summaryLastSwap": "Ostatnia zamiana #1",
+    "summarySwapBack": "Zakaz odbicia",
+    "summaryMaxActions": "Maks. ruchów",
+    "ruleEnabled": "Włączone",
+    "ruleDisabled": "Wyłączone",
+    "maxActionsValue": "≤ {count} ruchów",
+    "maxActionsUnlimited": "Bez limitu",
+    "revealNext": "Odkryj kolejną ({next}/{total})",
+    "revealAll": "Odkryj wszystkie",
+    "hideAll": "Ukryj wszystkie",
+    "resetProgress": "Resetuj postęp",
+    "progressLabel": "Ukończono: {done}/{total}",
+    "hiddenSlotLabel": "Ukryte — kliknij, aby odkryć",
+    "tapToReveal": "Odkryj",
+    "firstPlayerLastSwapNote": "Otwiera 1. prezent · prawo do Ostatniej Zamiany",
+    "firstPlayerStandardNote": "Otwiera pierwszy zapakowany prezent",
+    "finalSwapBadge": "Ostatnia zamiana",
+    "finalSwapShort": "Ostatnia zamiana (#1)",
+    "finalSwapDesc": "Runda bonusowa: gracz #1 zachowuje prezent lub robi ostatnią zamianę.",
+    "statusDone": "Gotowe",
+    "statusPending": "Czeka",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "exportTitle": "Kolejność losowania prezentów",
+    "finalSwapExportLine": "Ostatnia zamiana: {name} (Gracz #1 może dokonać ostatniej zamiany)",
+    "csvColTurn": "Tura",
+    "csvColParticipant": "Uczestnik",
+    "csvColStatus": "Status"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "name": "Julklappsspel Ordning Generator",
+  "summary": "Lotta en rättvis turordning för julklappsspelet och White Elephant med gräns för stöld, sista bytet för spelare #1, kortvändning och TXT/CSV-export.",
+  "meta": {
+    "title": "Julklappsspel Ordning – Julklappsleken Regler & Lott",
+    "description": "Gratis julklappsspel ordning generator för julklappsleken och White Elephant. Rättvis turordning med stöldgräns, sista bytet för #1, kort och CSV."
+  },
+  "seoKeywords": {
+    "primary": "julklappsspel ordning",
+    "secondary": [
+      "julklappsleken regler",
+      "stjäla klappar gräns",
+      "sista bytet spelare",
+      "julfest paketlek"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Julklappsspel Ordning Specifikationer",
+    "howTo": "Så Ställer Du In Julklappsleken Regler",
+    "useCases": "Populära Sätt att Köra Paketleken",
+    "faq": "Vanliga Frågor om Julklappsspelet"
+  },
+  "title": "Julklappsspel Ordning Generator",
+  "subtitle": "Lotta en opartisk turordning för julklappsspelet och White Elephant med stöldgräns, sista bytet för #1, stegvis kortvändning och export.",
+  "directAnswer": "En generator för julklappsspel ordning använder Web Crypto Fisher–Yates-blandning för att ge varje deltagare exakt 1/N chans på varje plats (#1 till #N), med stöldgräns (1–3 eller obegränsat), sista bytet för #1 och stopp mot direkt motstöld. Alla namn stannar 100% lokalt i webbläsaren utan serveruppladdning.",
+  "features": [
+    "Opartisk Fisher–Yates-blandning via webbläsarens Web Crypto API med exakt 1/N chans",
+    "Inställbar gräns för stöld per klapp (1, 2, 3 eller obegränsat) med tydligt maxantal drag",
+    "Valbara regler för Sista Bytet (#1) och Förbud mot Direkt Återstöld",
+    "Stegvis kortvändning och direkt avbockningslista för skärmvisning på festen",
+    "Svenska exempelnamn, automatisk dubblettrensning, textkopiering samt TXT- och CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rättvis Chans",
+      "value": "Exakt 1/N per plats via Web Crypto Fisher–Yates"
+    },
+    {
+      "label": "Stöldgränser",
+      "value": "1, 2, 3 eller obegränsat antal stölder per klapp"
+    },
+    {
+      "label": "Maxantal Drag",
+      "value": "Högst N + (N − 1) × k drag (+1 sista bytet)"
+    },
+    {
+      "label": "Integritet",
+      "value": "100% lokalt i webbläsaren · Kopiera, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Skriv in deltagare eller ladda exempel",
+      "description": "Ange ett namn per rad (minst 2 deltagare) eller ladda svenska exempelnamn. Dubbletter slås ihop automatiskt så alla får en tur."
+    },
+    {
+      "title": "Välj stöldgräns och husregler",
+      "description": "Ställ in max antal stölder per paket (1, 2, 3 eller obegränsat) och välj om Sista Bytet för #1 och stopp mot direkt återstöld ska gälla."
+    },
+    {
+      "title": "Blanda, vänd kort stegvis och bocka av",
+      "description": "Klicka på Lotta Ordning, vänd ett kort i taget på skärmen, bocka av avklarade turer live och exportera till TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kontorets julfest paketlek och julbord",
+      "description": "Visa turordningen och regelkortet på konferensskärmen så alla kollegor följer samma gräns och hinner klart i tid."
+    },
+    {
+      "title": "Julklappsleken regler hemma med familjen",
+      "description": "Ersätt papperslappar i en skål med en opartisk digital lottning där stegvis kortvändning engagerar både barn och vuxna."
+    },
+    {
+      "title": "Kompisgäng med stjäla klappar gräns",
+      "description": "Bestäm 2 eller 3 stölder i förväg så att intensiva byten blir roliga utan att dra ut långt in på natten."
+    },
+    {
+      "title": "Distans- och hybridteam",
+      "description": "Dela skärmen i videosamtalet, bocka av kollegor allteftersom de öppnar och klistra in TXT-sammanfattningen i chatten."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer verktyget en rättvis julklappsspel ordning?",
+      "answer": "Varje lottning kör Fisher–Yates-blandning via Web Crypto API (crypto.getRandomValues) med förkastningssampling utan modulofel, vilket ger exakt 1/N sannolikhet för varje plats."
+    },
+    {
+      "question": "Vilken stjäla klappar gräns passar vår gruppstorlek?",
+      "answer": "Grupper på 6–10 personer får härlig energi med 3 stölder, medan 12–20 personer flyter bäst med 2 stölder. För 24 eller fler rekommenderas 1–2."
+    },
+    {
+      "question": "Hur fungerar sista bytet spelare #1 i julklappsspelet?",
+      "answer": "Spelare #1 öppnar det första paketet utan något att stjäla, så klassiska regler ger #1 ett sista byte efter att spelare #N är klar."
+    },
+    {
+      "question": "Varför ska man förbjuda direkt återstöld?",
+      "answer": "Förbud mot direkt återstöld hindrar en bestulen spelare från att direkt ta tillbaka exakt samma paket i nästa drag, vilket stoppar låsta rundor."
+    },
+    {
+      "question": "Skickas deltagarnas namn till någon server?",
+      "answer": "Deltagarnamn, regler och avbockningar lagras enbart lokalt i webbläsarens minne och skickas aldrig till någon extern server."
+    }
+  ],
+  "guide": {
+    "title": "White Elephant vs Secret Santa vs Yankee Swap vs Left-Right",
+    "intro": "Jämför de fyra klassiska formaten för paketlekar utifrån anonymitet, stöldregler, gruppstorlek och tidskontroll.",
+    "colFormat": "Format",
+    "colAnonymity": "Anonymitet",
+    "colStealing": "Stöld tillåten",
+    "colGroupSize": "Gruppstorlek",
+    "colTimeControl": "Tidskontroll",
+    "colBestFor": "Bäst för",
+    "formatRows": [
+      {
+        "format": "White Elephant (Julklappsspelet)",
+        "anonymity": "Gemensam hög, öppnas live",
+        "stealing": "Ja (2–3 stölder/paket)",
+        "groupSize": "6–20",
+        "timeControl": "Hög med gräns",
+        "bestFor": "Roliga kontors- och familjefester"
+      },
+      {
+        "format": "Secret Santa (Hemlig Tomte)",
+        "anonymity": "Hög (1-till-1 hemlig)",
+        "stealing": "Nej",
+        "groupSize": "4–50+",
+        "timeControl": "Mycket hög (1:1)",
+        "bestFor": "Personliga klappar enligt önskelista"
+      },
+      {
+        "format": "Yankee Swap",
+        "anonymity": "Gemensam hög, öppnas live",
+        "stealing": "Ja (med sista bytet)",
+        "groupSize": "8–24",
+        "timeControl": "Hög med gräns",
+        "bestFor": "Användbara klappar med livliga byten"
+      },
+      {
+        "format": "Left-Right (Vänster-Höger)",
+        "anonymity": "Stängda tills sagan slutar",
+        "stealing": "Nej (skickas vidare)",
+        "groupSize": "8–30",
+        "timeControl": "Exakt (5–10 min)",
+        "bestFor": "Stora sällskap, barn, tajt schema"
+      }
+    ],
+    "boundsTitle": "Maxantal Drag per Gruppstorlek & Stöldgräns",
+    "boundsIntro": "Med N spelare och max k stölder per paket blir det N öppningar och högst (N − 1) × k stölder — totalt aldrig fler än N + (N − 1) × k drag.",
+    "colPlayers": "Spelare (N)",
+    "colSteals1": "Max 1 stöld",
+    "colSteals2": "Max 2 stölder",
+    "colSteals3": "Max 3 stölder",
+    "colRecommendation": "Tips för lekledaren",
+    "boundRows": [
+      {
+        "players": "8 spelare",
+        "steals1": "≤ 15",
+        "steals2": "≤ 22",
+        "steals3": "≤ 29",
+        "recommendation": "3 stölder + sista bytet för #1"
+      },
+      {
+        "players": "12 spelare",
+        "steals1": "≤ 23",
+        "steals2": "≤ 34",
+        "steals3": "≤ 45",
+        "recommendation": "2–3 stölder + ingen direkt återstöld"
+      },
+      {
+        "players": "16 spelare",
+        "steals1": "≤ 31",
+        "steals2": "≤ 46",
+        "steals3": "≤ 61",
+        "recommendation": "2 stölder (ca 35–45 min)"
+      },
+      {
+        "players": "24 spelare",
+        "steals1": "≤ 47",
+        "steals2": "≤ 70",
+        "steals3": "≤ 93",
+        "recommendation": "1–2 stölder eller två bord om 12"
+      }
+    ],
+    "boundsNote": "Obs: Om Sista Bytet för spelare #1 är aktivt tillkommer högst 1 extra byte till varje gräns.",
+    "fairnessTitle": "Opartisk Fisher–Yates-blandning & Lokal Integritet",
+    "fairnessBody": "Denna generator för julklappsspel ordning körs helt lokalt i webbläsaren med Web Crypto (crypto.getRandomValues) och Fisher–Yates för exakt 1/N sannolikhet utan att ladda upp data.",
+    "relatedIntro": "Planerar du en annan lottning?",
+    "linkSecretSanta": "Secret Santa-generator",
+    "linkNamePicker": "Slumpmässig Namnväljare",
+    "linkDraftOrder": "Draftordning-generator"
+  },
+  "ui": {
+    "inputHint": "Ange en deltagare per rad (minst 2 namn).",
+    "loadSample": "Ladda exempel",
+    "clearList": "Rensa",
+    "participantsLabel": "Deltagare",
+    "participantsPlaceholder": "Astrid Andersson\nWilliam Johansson\nMaja Karlsson\nLucas Nilsson\nAlma Eriksson\nLiam Larsson\nElla Olsson\nNoah Persson",
+    "sampleNames": "Astrid Andersson\nWilliam Johansson\nMaja Karlsson\nLucas Nilsson\nAlma Eriksson\nLiam Larsson\nElla Olsson\nNoah Persson",
+    "participantCount": "{count, plural, one {# deltagare} other {# deltagare}}",
+    "duplicatesRemoved": "{count, plural, one {# dubblettnamn ignorerat} other {# dubblettnamn ignorerade}}",
+    "maxStealsLabel": "Max antal stölder per klapp",
+    "stealOption1": "1 stöld",
+    "stealOption2": "2 stölder",
+    "stealOption3": "3 stölder",
+    "stealOptionUnlimited": "Obegränsat",
+    "revealModeLabel": "Visningsläge",
+    "revealModeAll": "Visa alla",
+    "revealModeStep": "Vänd ett i taget",
+    "lastSwapLabel": "Tillåt Sista Bytet för spelare #1",
+    "lastSwapHelp": "Spelare #1 får göra ett sista byte när alla har öppnat sina paket.",
+    "noSwapBackLabel": "Förbjud direkt återstöld",
+    "noSwapBackHelp": "Ett nystulet paket får inte tas tillbaka direkt i nästa drag.",
+    "generateButton": "Lotta turordning",
+    "reshuffleButton": "Blanda igen",
+    "staleWarning": "Lista eller regler har ändrats — klicka på Blanda igen för att uppdatera.",
+    "errorMinParticipants": "Ange minst {min} unika deltagare.",
+    "resultHeading": "Turordning för julklappsspelet ({count})",
+    "rulesSummaryTitle": "Sammanfattning av aktiva regler",
+    "summaryPlayers": "Deltagare",
+    "summaryMaxSteals": "Max stölder / klapp",
+    "summaryLastSwap": "Sista bytet (#1)",
+    "summarySwapBack": "Ingen återstöld",
+    "summaryMaxActions": "Max antal drag",
+    "ruleEnabled": "Aktiv",
+    "ruleDisabled": "Avstängd",
+    "maxActionsValue": "≤ {count} drag",
+    "maxActionsUnlimited": "Obegränsat",
+    "revealNext": "Visa nästa ({next}/{total})",
+    "revealAll": "Visa alla",
+    "hideAll": "Dölj alla",
+    "resetProgress": "Återställ framsteg",
+    "progressLabel": "Klart: {done}/{total}",
+    "hiddenSlotLabel": "Dold — tryck för att vända kort",
+    "tapToReveal": "Visa",
+    "firstPlayerLastSwapNote": "Öppnar 1:a klappen · rätt till Sista Bytet",
+    "firstPlayerStandardNote": "Öppnar första inslagna paketet",
+    "finalSwapBadge": "Sista bytet",
+    "finalSwapShort": "Sista bytet (#1)",
+    "finalSwapDesc": "Bonustur: spelare #1 behåller sin klapp eller gör ett sista byte.",
+    "statusDone": "Klar",
+    "statusPending": "Väntar",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportTitle": "Turordning för julklappsspelet",
+    "finalSwapExportLine": "Sista bytet: {name} (Spelare #1 får göra ett sista byte)",
+    "csvColTurn": "Tur",
+    "csvColParticipant": "Deltagare",
+    "csvColStatus": "Status"
+  }
+}
