@@ -1,0 +1,437 @@
+{
+  "name": "Random Book Generator",
+  "summary": "Draw 1 to 5 curated books across 6 genres and 3 length tiers with reading-time estimates, no-repeat pool tracking and local reading lists.",
+  "seoKeywords": {
+    "primary": "random book generator",
+    "secondary": [
+      "random book picker",
+      "what book should I read",
+      "book club picker",
+      "reading challenge generator"
+    ]
+  },
+  "meta": {
+    "title": "Random Book Generator — Curated Random Book Picker",
+    "description": "Free random book generator and random book picker across 48 classics in 6 genres. Filter by page length, view 250 wpm time estimates, and export TXT or CSV."
+  },
+  "title": "Random Book Generator",
+  "subtitle": "Pick 1 to 5 curated world classics and acclaimed nonfiction books by genre and page length, complete with 250 wpm reading-time estimates and local TXT/CSV export.",
+  "sectionTitles": {
+    "quickFacts": "Random Book Generator Specifications at a Glance",
+    "howTo": "How to Use the Random Book Generator",
+    "useCases": "Book Club Picker & Reading Challenge Use Cases",
+    "faq": "Random Book Picker FAQ"
+  },
+  "directAnswer": "A random book generator draws unbiased reading recommendations from a structured catalog filtered by genre and page count. This browser-based picker covers 48 curated works across 6 genres and 3 length tiers, shuffles 1 to 5 titles using Web Crypto Fisher-Yates sampling with 250 wpm reading-time estimates, and runs locally with zero uploads.",
+  "features": [
+    "48 curated world classics and acclaimed nonfiction titles organized across 6 genres and 3 page-length tiers",
+    "Unbiased Web Crypto API Fisher-Yates shuffling for 1 to 5 non-repeating picks per draw",
+    "Deterministic reading-time estimates calculated at 275 words per page and 250 words per minute",
+    "No-repeat pool tracking to exclude drawn titles plus one-click single-book swap",
+    "Browser-local reading list storage with instant copy, TXT export and UTF-8 CSV download"
+  ],
+  "quickFacts": [
+    {
+      "label": "Curated Catalog",
+      "value": "48 books across 6 genres"
+    },
+    {
+      "label": "Length Filters",
+      "value": "Short (<200p), Medium (200–400p), Long (>400p)"
+    },
+    {
+      "label": "Draw & Algorithm",
+      "value": "1–5 picks · Web Crypto Fisher-Yates"
+    },
+    {
+      "label": "Reading Speed & Privacy",
+      "value": "250 wpm benchmark · 100% browser-local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Filter by genre, page length and draw count",
+      "description": "Select All Genres or narrow to Classics, Sci-Fi & Fantasy, Mystery, History, Science & Nonfiction, or Adventure. Choose a page-length tier and set the draw size between 1 and 5 books."
+    },
+    {
+      "title": "Draw unbiased picks and manage the active pool",
+      "description": "Click the draw button to shuffle matching titles with zero duplicates. Keep the exclude-drawn toggle enabled for multi-round sessions, swap any single pick, or reset the drawn pool at any time."
+    },
+    {
+      "title": "Save to your reading list or export TXT and CSV",
+      "description": "Bookmark favorites to your browser-local reading list with estimated hours at 250 wpm, then copy the formatted list or download a TXT or CSV file for book clubs and syllabi."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Book club picker for monthly group votes",
+      "description": "Draw 3 to 5 balanced candidates from a chosen genre and page range so book club members can vote without personal bias or repeated suggestions."
+    },
+    {
+      "title": "Reading challenge generator for yearly TBR goals",
+      "description": "Turn on no-repeat pool tracking to assign one classic, mystery, or nonfiction book each month and track realistic reading hours before committing."
+    },
+    {
+      "title": "Classroom independent reading and literature circles",
+      "description": "Teachers can filter by short or medium page counts to assign accessible titles for literature circles, book reports and semester reading logs."
+    },
+    {
+      "title": "Solving what book should I read next paralysis",
+      "description": "Replace endless scrolling through booklists with a single unbiased draw that shows page count, publication year, genre and a spoiler-free overview."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random book generator ensure fair, unbiased selection?",
+      "answer": "Every draw runs the Fisher-Yates shuffle backed by the browser Web Crypto API (crypto.getRandomValues) with rejection sampling to eliminate modulo bias. Each eligible title in the active filter has an identical probability of being drawn."
+    },
+    {
+      "question": "How can a random book picker help decide what book should I read next?",
+      "answer": "Filtering by genre and page length narrows the 48-title catalog to options that match your current mood and schedule. Each result displays exact page count, estimated reading hours at 250 wpm and a spoiler-free summary so you can commit quickly."
+    },
+    {
+      "question": "How are the reading hours calculated for each book?",
+      "answer": "Estimated reading hours use a deterministic formula based on a 275-word standard page benchmark divided by a 250 words-per-minute reading speed. For example, a 250-page book equals roughly 68,750 words, or 4.6 hours at 250 wpm."
+    },
+    {
+      "question": "Can I use this tool as a book club picker or reading challenge generator without repeats?",
+      "answer": "Enabling the exclude-drawn option tracks every title drawn in your browser so subsequent draws never repeat earlier picks. When all titles in a filter have been drawn, a single click resets the pool for a fresh cycle."
+    },
+    {
+      "question": "Is my reading list uploaded or stored on a remote server?",
+      "answer": "All shuffling, filtering, reading-list saving and TXT or CSV exports execute locally inside your browser. Saved bookmarks and excluded titles remain only in your device localStorage and are never uploaded to any server."
+    }
+  ],
+  "guide": {
+    "title": "Book Length, Reading Time & Selection Guide",
+    "intro": "Plan realistic reading schedules before you draw. The deterministic reference table below converts standard page counts into estimated word totals and reading hours across three common reading speeds.",
+    "tableTitle": "Deterministic Page Count to Reading Time Reference (275 Words/Page)",
+    "colPages": "Page Count",
+    "colWords": "Estimated Words",
+    "colSpeed200": "Careful (200 wpm)",
+    "colSpeed250": "Standard (250 wpm)",
+    "colSpeed300": "Brisk (300 wpm)",
+    "pagesUnit": "{pages} pages",
+    "hoursUnit": "{hours} h",
+    "tableNote": "Formula: Hours = (Pages × 275 words/page) ÷ (Reading Speed wpm × 60). Values are rounded to one decimal place; dense philosophy or technical nonfiction may take longer than narrative fiction.",
+    "comparisonTitle": "Blind Genre Challenge vs. Classroom Curated Selection",
+    "labelBestFor": "Best for",
+    "labelSetup": "Recommended setup",
+    "labelBenefit": "Key advantage",
+    "modes": [
+      {
+        "mode": "Blind Genre Challenge Draw",
+        "bestFor": "Solo readers breaking out of comfort zones or running a yearly reading challenge.",
+        "setup": "Keep All Genres and All Lengths active, draw 1 title at a time, and keep exclude-drawn enabled.",
+        "benefit": "Surfaces classics, history and science works you might overlook when browsing manually."
+      },
+      {
+        "mode": "Classroom & Book Club Directed Draw",
+        "bestFor": "Teachers organizing literature circles or book clubs balancing schedules.",
+        "setup": "Lock a target genre or Short/Medium tier (<400 pages), draw 3 to 5 candidates, and export CSV.",
+        "benefit": "Keeps page counts aligned with semester deadlines while preserving fair, unbiased selection."
+      }
+    ],
+    "methodTitle": "Web Crypto Fisher-Yates Fairness & Local Privacy Boundary",
+    "methodBody": "Randomness is powered exclusively by the browser Web Crypto API (crypto.getRandomValues) combined with rejection sampling and Fisher-Yates shuffling, ensuring every eligible book has equal weight without pseudo-random modulo skew. No filters, reading lists, or exported files ever leave your browser.",
+    "relatedLinksIntro": "Explore related reading & writing tools:",
+    "linkWritingPrompt": "Writing Prompt Generator",
+    "linkRandomQuote": "Random Quote Generator",
+    "linkRandomMovie": "Random Movie Generator"
+  },
+  "ui": {
+    "genreLabel": "Genre",
+    "lengthLabel": "Book Length",
+    "countLabel": "Books per Draw",
+    "genres": {
+      "all": "All Genres",
+      "classics": "Classics",
+      "scifi": "Sci-Fi & Fantasy",
+      "mystery": "Mystery & Thriller",
+      "history": "History & Biography",
+      "nonfiction": "Science & Nonfiction",
+      "adventure": "Adventure & Coming-of-Age"
+    },
+    "lengths": {
+      "all": "Any Length",
+      "short": "Short (<200p)",
+      "medium": "Medium (200–400p)",
+      "long": "Long (>400p)"
+    },
+    "excludeDrawnLabel": "Exclude already drawn books",
+    "poolStatus": "{available} / {total} available in pool",
+    "resetPool": "Reset drawn ({count})",
+    "resetFilters": "Reset Filters",
+    "drawButton": "Pick {count, plural, one {# Random Book} other {# Random Books}}",
+    "resetAndDrawButton": "Reset Pool & Draw",
+    "poolExhaustedNotice": "All {count} matching books have been drawn. Click Reset Pool & Draw to start a fresh cycle.",
+    "emptyTitle": "Ready to draw from {total} curated books",
+    "emptyHint": "Choose a genre and page length above, then click Pick Random Book to begin.",
+    "resultsHeading": "Your Random {count, plural, one {Book Pick} other {Book Picks ({count})}}",
+    "pagesCount": "{pages} pages",
+    "readingHours": "~{hours} h at 250 wpm",
+    "addToReadingList": "Add to Reading List",
+    "inReadingList": "In Reading List",
+    "swapBook": "Swap This Book",
+    "excludeThisBook": "Exclude Book",
+    "alreadyExcluded": "Excluded",
+    "readingListToggle": "My Reading List ({count})",
+    "clearReadingList": "Clear List",
+    "readingListEmpty": "No saved books yet. Click \"Add to Reading List\" on any draw to build your local list.",
+    "removeFromReadingList": "Remove",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "csvTitle": "Title",
+    "csvAuthor": "Author",
+    "csvYear": "Year",
+    "csvGenre": "Genre",
+    "csvLength": "Length Tier",
+    "csvPages": "Pages",
+    "csvHours": "Est. Hours (250 wpm)",
+    "csvSummary": "Summary",
+    "books": {
+      "metamorphosis": {
+        "title": "The Metamorphosis",
+        "author": "Franz Kafka",
+        "summary": "A traveling salesman wakes up transformed into a giant insect, forcing his family to confront obligation, isolation and quiet cruelty."
+      },
+      "great-gatsby": {
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "summary": "In Jazz Age Long Island, a mysterious millionaire throws dazzling parties in pursuit of a past love and an elusive American dream."
+      },
+      "picture-of-dorian-gray": {
+        "title": "The Picture of Dorian Gray",
+        "author": "Oscar Wilde",
+        "summary": "A handsome young Londoner remains eternally youthful while his hidden painted portrait absorbs every trace of age and moral decay."
+      },
+      "wuthering-heights": {
+        "title": "Wuthering Heights",
+        "author": "Emily Brontë",
+        "summary": "On the windswept Yorkshire moors, a turbulent obsession between Heathcliff and Catherine reverberates across two generations."
+      },
+      "pride-and-prejudice": {
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "summary": "Sharp-witted Elizabeth Bennet navigates family pressure, social snobbery and first impressions in Regency-era rural England."
+      },
+      "jane-eyre": {
+        "title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "summary": "An independent orphan becomes governess at a brooding country estate where romance collides with a closely guarded secret."
+      },
+      "crime-and-punishment": {
+        "title": "Crime and Punishment",
+        "author": "Fyodor Dostoevsky",
+        "summary": "An impoverished student in St. Petersburg commits a calculated crime and endures an intense psychological reckoning with guilt."
+      },
+      "anna-karenina": {
+        "title": "Anna Karenina",
+        "author": "Leo Tolstoy",
+        "summary": "Parallel stories of aristocratic society and rural life examine love, marriage, integrity and social convention in imperial Russia."
+      },
+      "time-machine": {
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "summary": "A Victorian inventor travels hundreds of thousands of years ahead to discover a strangely divided future for humankind."
+      },
+      "alice-in-wonderland": {
+        "title": "Alice's Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "summary": "Following a hurried white rabbit down a burrow, a curious girl enters a whimsical realm governed by riddles and upside-down logic."
+      },
+      "war-of-the-worlds": {
+        "title": "The War of the Worlds",
+        "author": "H. G. Wells",
+        "summary": "Mysterious metallic cylinders land in southern England, launching a sudden alien invasion that tests human resilience."
+      },
+      "frankenstein": {
+        "title": "Frankenstein",
+        "author": "Mary Shelley",
+        "summary": "An ambitious scientist assembles a living creature from inanimate matter, setting off a tragic struggle over creation and responsibility."
+      },
+      "brave-new-world": {
+        "title": "Brave New World",
+        "author": "Aldous Huxley",
+        "summary": "In a sleek future state engineered for effortless comfort and conformity, an outsider questions the price of manufactured happiness."
+      },
+      "nineteen-eighty-four": {
+        "title": "1984",
+        "author": "George Orwell",
+        "summary": "Under constant surveillance and rewritten history, a low-ranking records clerk quietly risks everything for independent thought."
+      },
+      "twenty-thousand-leagues": {
+        "title": "Twenty Thousand Leagues Under the Seas",
+        "author": "Jules Verne",
+        "summary": "A marine naturalist boards the enigmatic submarine Nautilus for a breathtaking voyage across Earth's deepest ocean wonders."
+      },
+      "dune": {
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "summary": "On a harsh desert planet rich in a vital resource, a noble heir must survive political betrayal and learn the ways of the sand."
+      },
+      "jekyll-and-hyde": {
+        "title": "Strange Case of Dr Jekyll and Mr Hyde",
+        "author": "Robert Louis Stevenson",
+        "summary": "A London lawyer investigates the disturbing connection between his respected doctor friend and a sinister nocturnal stranger."
+      },
+      "study-in-scarlet": {
+        "title": "A Study in Scarlet",
+        "author": "Arthur Conan Doyle",
+        "summary": "Dr. John Watson meets eccentric consulting detective Sherlock Holmes during an enigmatic murder investigation in foggy London."
+      },
+      "hound-of-the-baskervilles": {
+        "title": "The Hound of the Baskervilles",
+        "author": "Arthur Conan Doyle",
+        "summary": "Sherlock Holmes and Dr. Watson probe an ancient curse haunting a misty Devonshire moor after a wealthy landowner dies mysteriously."
+      },
+      "murder-on-orient-express": {
+        "title": "Murder on the Orient Express",
+        "author": "Agatha Christie",
+        "summary": "When a luxury train stops in a snowdrift and a passenger is found dead, Hercule Poirot questions a carriage full of guarded suspects."
+      },
+      "and-then-there-were-none": {
+        "title": "And Then There Were None",
+        "author": "Agatha Christie",
+        "summary": "Ten strangers invited to an isolated coastal island face an unseen host and an unsettling nursery-rhyme countdown."
+      },
+      "rebecca": {
+        "title": "Rebecca",
+        "author": "Daphne du Maurier",
+        "summary": "A young bride arrives at her husband's grand Cornish estate only to feel overshadowed by the lingering presence of his late first wife."
+      },
+      "dracula": {
+        "title": "Dracula",
+        "author": "Bram Stoker",
+        "summary": "Told through diaries and letters, a small group traces an ancient Transylvanian nobleman spreading quiet dread across Victorian England."
+      },
+      "woman-in-white": {
+        "title": "The Woman in White",
+        "author": "Wilkie Collins",
+        "summary": "A late-night encounter with a frightened woman dressed in white draws a young drawing master into an intricate inheritance conspiracy."
+      },
+      "frederick-douglass": {
+        "title": "Narrative of the Life of Frederick Douglass",
+        "author": "Frederick Douglass",
+        "summary": "A powerful firsthand memoir recounting the path from enslavement to literacy, self-emancipation and abolitionist advocacy."
+      },
+      "the-prince": {
+        "title": "The Prince",
+        "author": "Niccolò Machiavelli",
+        "summary": "A concise Renaissance treatise analyzing statecraft, political realism and how leaders gain and maintain authority."
+      },
+      "benjamin-franklin": {
+        "title": "The Autobiography of Benjamin Franklin",
+        "author": "Benjamin Franklin",
+        "summary": "A candid account of how a self-taught printer became a civic organizer, inventor and diplomat in eighteenth-century America."
+      },
+      "meditations": {
+        "title": "Meditations",
+        "author": "Marcus Aurelius",
+        "summary": "Private philosophical notebooks written by a Roman emperor reflecting on duty, composure, mortality and Stoic self-discipline."
+      },
+      "twelve-years-a-slave": {
+        "title": "Twelve Years a Slave",
+        "author": "Solomon Northup",
+        "summary": "The true memoir of a free New York violinist kidnapped and sold into slavery, documenting endurance and his struggle to return home."
+      },
+      "diary-of-anne-frank": {
+        "title": "The Diary of a Young Girl",
+        "author": "Anne Frank",
+        "summary": "Wartime journal entries written from a hidden Amsterdam annex capturing everyday courage, curiosity and hope during occupation."
+      },
+      "guns-of-august": {
+        "title": "The Guns of August",
+        "author": "Barbara W. Tuchman",
+        "summary": "A vivid narrative history examining the diplomatic miscalculations and opening month of military campaigns in World War I."
+      },
+      "long-walk-to-freedom": {
+        "title": "Long Walk to Freedom",
+        "author": "Nelson Mandela",
+        "summary": "An inspiring autobiography tracing a rural childhood, decades of imprisonment and the democratic transition of South Africa."
+      },
+      "on-liberty": {
+        "title": "On Liberty",
+        "author": "John Stuart Mill",
+        "summary": "A foundational essay defending freedom of thought, open debate and the boundaries between individual autonomy and social power."
+      },
+      "six-easy-pieces": {
+        "title": "Six Easy Pieces",
+        "author": "Richard P. Feynman",
+        "summary": "Six accessible introductory physics lectures illuminating atoms, energy conservation, gravity and quantum behavior without heavy math."
+      },
+      "brief-history-of-time": {
+        "title": "A Brief History of Time",
+        "author": "Stephen Hawking",
+        "summary": "An approachable tour of modern cosmology exploring the Big Bang, black holes, spacetime and the nature of the universe."
+      },
+      "walden": {
+        "title": "Walden",
+        "author": "Henry David Thoreau",
+        "summary": "Reflective essays documenting two years of simple, self-reliant living beside a quiet Massachusetts woodland pond."
+      },
+      "silent-spring": {
+        "title": "Silent Spring",
+        "author": "Rachel Carson",
+        "summary": "A landmark environmental investigation revealing how widespread chemical pesticides ripple through ecosystems and food chains."
+      },
+      "sapiens": {
+        "title": "Sapiens: A Brief History of Humankind",
+        "author": "Yuval Noah Harari",
+        "summary": "A sweeping narrative connecting cognitive, agricultural and scientific revolutions to explain how human societies organized the world."
+      },
+      "thinking-fast-and-slow": {
+        "title": "Thinking, Fast and Slow",
+        "author": "Daniel Kahneman",
+        "summary": "A psychologist's clear guide to fast intuitive judgment versus slow deliberate reasoning and the everyday cognitive biases we share."
+      },
+      "origin-of-species": {
+        "title": "On the Origin of Species",
+        "author": "Charles Darwin",
+        "summary": "The pioneering natural-history work presenting detailed field evidence for evolution through variation and natural selection."
+      },
+      "the-little-prince": {
+        "title": "The Little Prince",
+        "author": "Antoine de Saint-Exupéry",
+        "summary": "A stranded desert pilot meets a gentle traveler from a tiny asteroid whose stories illuminate friendship, wonder and responsibility."
+      },
+      "old-man-and-the-sea": {
+        "title": "The Old Man and the Sea",
+        "author": "Ernest Hemingway",
+        "summary": "Far off the Cuban coast, an aging fisherman tests his quiet determination against an extraordinary marlin in the open Gulf Stream."
+      },
+      "call-of-the-wild": {
+        "title": "The Call of the Wild",
+        "author": "Jack London",
+        "summary": "Taken from a comfortable California home to the Yukon gold rush, a steadfast sled dog awakens to ancestral instincts in the wilderness."
+      },
+      "treasure-island": {
+        "title": "Treasure Island",
+        "author": "Robert Louis Stevenson",
+        "summary": "Discovering a weathered pirate map sends young Jim Hawkins on a high-seas voyage filled with mutiny, riddles and buried gold."
+      },
+      "around-the-world": {
+        "title": "Around the World in Eighty Days",
+        "author": "Jules Verne",
+        "summary": "Methodical Londoner Phileas Fogg accepts a bold wager to circle the globe by steamship and rail while racing the clock."
+      },
+      "little-women": {
+        "title": "Little Women",
+        "author": "Louisa May Alcott",
+        "summary": "Four spirited sisters grow up in New England, balancing creative ambition, family devotion and the passage into adulthood."
+      },
+      "three-musketeers": {
+        "title": "The Three Musketeers",
+        "author": "Alexandre Dumas",
+        "summary": "Dashing young d'Artagnan arrives in seventeenth-century Paris and joins three royal guardsmen amid court intrigue and duels."
+      },
+      "moby-dick": {
+        "title": "Moby-Dick",
+        "author": "Herman Melville",
+        "summary": "Sailor Ishmael signs aboard the whaling ship Pequod, whose relentless captain sails across the oceans chasing a legendary white whale."
+      }
+    }
+  }
+}
