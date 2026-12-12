@@ -1,0 +1,229 @@
+{
+  "name": "Schweiziskt Turneringsschema Generator",
+  "summary": "Skapa rättvisa schweiziska lottningar utan utslagning för 4–64 spelare med automatisk frirond (BYE), live Buchholz-särskiljning och lokal CSV-export.",
+  "seoKeywords": {
+    "primary": "schweiziskt turneringsschema",
+    "secondary": [
+      "schweizisk lottning",
+      "Buchholz-särskiljning",
+      "turneringstabell",
+      "frirond"
+    ]
+  },
+  "meta": {
+    "title": "Schweiziskt Turneringsschema — Lottning & Buchholz",
+    "description": "Gratis schweiziskt turneringsschema för 4–64 spelare: rättvis schweizisk lottning utan utslagning, live Buchholz-särskiljning och lokal CSV-export."
+  },
+  "title": "Schweiziskt Turneringsschema Generator",
+  "subtitle": "Para ihop 4 till 64 spelare eller lag utan utslagning, registrera resultat rond för rond, beräkna Buchholz-särskiljning direkt och exportera lokalt i webbläsaren.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Schweiziskt Turneringsschema",
+    "howTo": "Så kör du en schweizisk lottning",
+    "useCases": "Turneringstabell och frirond i praktiken",
+    "faq": "Vanliga frågor om Buchholz-särskiljning"
+  },
+  "directAnswer": "Ett schweiziskt turneringsschema parar 4 till 64 spelare över ⌈log₂ N⌉ ronder utan utslagning, där deltagare med samma eller närliggande poäng möts utan returmöten. Med lokal Web Crypto-lottning i rond 1, automatisk frirond (BYE) vid udda antal och live Buchholz-särskiljning driver du schack-, TCG- och esportturneringar privat med CSV-export.",
+  "features": [
+    "Stödjer 4 till 64 spelare eller lag med automatisk rekommendation på ⌈log₂ N⌉ ronder och manuellt val av 1–10 ronder",
+    "Rond 1 via kryptografiskt opartisk Web Crypto Fisher–Yates-blandning eller seedad vikning (1 mot N/2+1)",
+    "Poänggruppsparning med backtracking som undviker returmöten samt automatisk frirond till lägst rankad berättigad spelare",
+    "Två poängsystem (1/0,5/0 för schack & TCG eller 3/1/0 för ligor) med direkta Buchholz-motståndarpoäng",
+    "100 % lokal körning i webbläsaren med privat hash-delningslänk, snabbkopiering samt TXT- och CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Spelarkapacitet",
+      "value": "4 till 64 spelare (jämnt eller udda med BYE)"
+    },
+    {
+      "label": "Antal ronder",
+      "value": "Auto ⌈log₂ N⌉ · manuellt 1 till 10 ronder"
+    },
+    {
+      "label": "Poäng & Särskiljning",
+      "value": "1/0,5/0 eller 3/1/0 · Live Buchholz"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100 % lokalt · TXT, CSV & privat länk"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Fyll i deltagare och välj regler",
+      "description": "Klistra in 4 till 64 spelar- eller lagnamn (ett per rad) eller ladda exempellistan med 8 deltagare. Behåll rekommendationen ⌈log₂ N⌉ eller välj 1–10 ronder, sätt poängsystem 1/0,5/0 eller 3/1/0 och välj slumpad eller seedad rond 1."
+    },
+    {
+      "title": "Registrera matchresultat i varje rond",
+      "description": "Klicka på Starta turnering för att skapa borden för rond 1. Markera vinst S1, oavgjort eller vinst S2 efter varje match; vid udda antal får spelaren med frirond automatisk vinst och tabell samt Buchholz räknas om direkt."
+    },
+    {
+      "title": "Generera nästa rond och exportera",
+      "description": "När alla matcher i aktuell rond är registrerade skapar Nästa rond nya poängbaserade möten utan returmöten. Växla mellan rondflikar för historik eller exportera hela schemat och sluttabellen till TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Schackklubbar och snabb schweizisk lottning",
+      "description": "Perfekt för snabb-, blixt- och klubbkvällar där alla medlemmar spelar samtliga ronder även efter en tidig förlust, med balanserad växling av vit och svart."
+    },
+    {
+      "title": "Samlarkortspel med automatisk frirond",
+      "description": "Kör butiksturneringar i Magic, Pokémon TCG, Lorcana eller Yu-Gi-Oh! för 8 till 64 spelare där udda deltagarantal smidigt tilldelas en rättvis frirond utan manuellt krångel."
+    },
+    {
+      "title": "Esportkval och exakt turneringstabell",
+      "description": "Låt 16 till 64 lag spela 4 till 6 schweiziska ronder i Counter-Strike, Rocket League eller fightingspel för att kora topp 8 till slutspel utan långa seriescheman."
+    },
+    {
+      "title": "Brädspelsligor med Buchholz-särskiljning",
+      "description": "Skilj spelare på samma poäng i Go, Scrabble, Catan eller figurspel genom att automatiskt premiera dem som mött starkast motstånd."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur lottar ett schweiziskt turneringsschema spelarna i varje rond?",
+      "answer": "Rond 1 använder kryptografiskt opartisk Web Crypto Fisher–Yates-blandning eller seedad vikning av övre mot nedre halvan. Från rond 2 sorteras tabellen på poäng och Buchholz, varefter backtracking söker parningar utan returmöten och balanserar hemma/borta."
+    },
+    {
+      "question": "Hur många ronder rekommenderas för N spelare?",
+      "answer": "Standardformeln rekommenderar ⌈log₂ N⌉ ronder för att matematiskt kunna utse en ensam obesegrad vinnare: 2 ronder för 4 spelare, 3 för 8, 4 för 9–16, 5 för 17–32 samt 6 ronder för 33–64 spelare."
+    },
+    {
+      "question": "Hur beräknas Buchholz-särskiljning i en turneringstabell?",
+      "answer": "Buchholz-poängen är summan av de aktuella totalpoängen för alla verkliga motståndare som en deltagare mött hittills. När två spelare slutar på samma poäng placeras spelaren med högre Buchholz före tack vare tuffare motstånd."
+    },
+    {
+      "question": "Hur tilldelas en frirond vid udda antal deltagare?",
+      "answer": "Vid udda deltagarantal tilldelas varje rond en frirond (BYE) till den lägst placerade spelaren som ännu inte fått någon frirond. Spelaren får full vinstpoäng (1 eller 3) utan dubbla frironder så länge antalet ronder inte överstiger N."
+    },
+    {
+      "question": "När ska man välja 1/0,5/0 jämfört med 3/1/0 poäng?",
+      "answer": "Schack, Go och många brädspel använder 1 poäng för vinst, 0,5 för remi och 0 för förlust så att två remier motsvarar en vinst. Fotboll, esport och kortligor använder ofta 3/1/0 för att belöna avgörande vinster."
+    },
+    {
+      "question": "Skickas deltagarlistor eller matchresultat till någon server?",
+      "answer": "All Web Crypto-blandning, backtracking-lottning, Buchholz-beräkning och CSV-export sker 100 % lokalt i webbläsarens minne. Inga namn eller resultat skickas någonsin till externa servrar."
+    }
+  ],
+  "guide": {
+    "title": "Rondtabell och jämförelse av turneringsformat",
+    "intro": "Bakom detta schweiziskt turneringsschema finns en logaritmisk rondformel, backtracking mot returmöten och Buchholz-motståndarpoäng. Använd de exakta matematiska tabellerna nedan för att planera ronder och välja rätt tävlingsformat.",
+    "scaleTableTitle": "Exakta schweiziska ronder och matcher jämfört med enkelserie (4–64 spelare)",
+    "colPlayers": "Spelare (N)",
+    "colRounds": "Ronder ⌈log₂ N⌉",
+    "colPerRound": "Matcher / Rond",
+    "colSwissTotal": "Totalt Schweiz",
+    "colRoundRobinTotal": "Serie N(N−1)/2",
+    "compareTitle": "Schweiziskt system vs. Utslagning vs. Alla möter alla",
+    "compareIntro": "Valet mellan schweiziskt system, utslagsträd och enkelserie beror på antalet deltagare, tidsramen och om utslagna spelare ska få fortsätta spela.",
+    "compareColFactor": "Jämförelsepunkt",
+    "compareColSwiss": "Schweiziskt system",
+    "compareColElimination": "Utslagning (Knockout)",
+    "compareColRoundRobin": "Alla möter alla (Round Robin)",
+    "compareRows": {
+      "rounds": {
+        "label": "Ronder som krävs",
+        "swiss": "⌈log₂ N⌉ (t.ex. 4 för 16 spelare)",
+        "elimination": "⌈log₂ N⌉ (4 för 16 spelare)",
+        "roundRobin": "N − 1 jämnt / N udda (15 för 16)"
+      },
+      "elimination": {
+        "label": "Utslagningsregel",
+        "swiss": "Ingen — alla spelar samtliga ronder",
+        "elimination": "Utslagen direkt efter 1 förlust",
+        "roundRobin": "Ingen — alla möter varandra"
+      },
+      "matches16": {
+        "label": "Totalt matcher (16 spelare)",
+        "swiss": "32 matcher totalt",
+        "elimination": "15 matcher totalt",
+        "roundRobin": "120 matcher totalt"
+      },
+      "tiebreaker": {
+        "label": "Tabellprecision",
+        "swiss": "Stark topp-ranking via Buchholz",
+        "elimination": "Fastställer strikt endast vinnaren",
+        "roundRobin": "Fullständig inbördes rangordning"
+      },
+      "bestFor": {
+        "label": "Bästa användning",
+        "swiss": "Schack, TCG och esportkval (8–64)",
+        "elimination": "Snabba cuper och slutspelsträd",
+        "roundRobin": "Mindre ligor med 4–12 lag"
+      }
+    },
+    "algorithmTitle": "Opartisk lottning & Buchholz-beräkningsformel",
+    "algorithmBody": "Slumpade förstaronder använder window.crypto.getRandomValues() med förkastningssampling och Fisher–Yates-blandning. Senare ronder sorterar på poäng och Buchholz, kör backtracking för att undvika returmöten och växlar hemma/borta.",
+    "privacyTitle": "100 % lokalt i webbläsaren utan uppladdning",
+    "privacyBody": "Varje deltagarlista, rondlottning, poänguppdatering och CSV-fil bearbetas helt i webbläsarens lokala minne. Ingenting sänds till externa servrar och delningslänkar använder privata klient-hashar.",
+    "relatedToolsPrompt": "Behöver du utslagsträd, enkelserie, Chess960 eller draftordning?",
+    "linkBracket": "Turneringsträd Generator",
+    "linkRoundRobin": "Spelschema Generator (Round Robin)",
+    "linkChess960": "Chess960 Generator",
+    "linkDraftOrder": "Draftordning Generator"
+  },
+  "ui": {
+    "setupHeading": "Turneringsinställningar",
+    "playersLabel": "Spelare eller lag (ett per rad, 4–64)",
+    "playersPlaceholder": "Spelare 1\nSpelare 2\nSpelare 3\nSpelare 4\nSpelare 5\nSpelare 6\nSpelare 7\nSpelare 8",
+    "playerCount": "{count} spelare",
+    "sampleButton": "Ladda exempel",
+    "samplePlayers": "Erik Lindqvist\nAstrid Holm\nOscar Berg\nMaja Nyström\nViktor Ek\nElla Sandberg\nHugo Forsberg\nAlice Wallin",
+    "clearButton": "Rensa",
+    "roundsLabel": "Antal ronder",
+    "roundsHint": "Rekommenderat för {count} spelare: {recommended} ronder (⌈log₂ N⌉)",
+    "scoringLabel": "Poängsystem",
+    "scoringChess": "1 / 0,5 / 0 (Schack & TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Sport & Liga)",
+    "pairingLabel": "Rond 1-lottning",
+    "pairingRandom": "Slumpmässig blandning",
+    "pairingSeeded": "Seedad vikning (1 mot N/2+1)",
+    "startButton": "Starta turnering",
+    "restartButton": "Starta om",
+    "shareButton": "Dela inställning",
+    "shareCopied": "Länk kopierad!",
+    "sharedLoadedBanner": "Delad turneringskonfiguration laddad lokalt från privat länk. Klicka på Starta turnering när du är redo.",
+    "errorTooFew": "Ange minst {min} spelare eller lag för att starta turneringen.",
+    "errorTooMany": "Max {max} spelare stöds (för närvarande {count}).",
+    "tournamentHeading": "Aktiv schweizisk turnering",
+    "roundProgress": "Rond {current} av {total}",
+    "matchesProgress": "{completed}/{total} matcher registrerade",
+    "resetButton": "Återställ",
+    "roundTab": "R{round}",
+    "roundHeading": "Lottning — Rond {round}",
+    "boardLabel": "Bord {board}",
+    "vsLabel": "mot",
+    "byeBadge": "Frirond BYE",
+    "byeAutoWin": "Auto-vinst (+{points})",
+    "resultHomeWin": "S1 Vinst",
+    "resultDraw": "Oavgjort",
+    "resultAwayWin": "S2 Vinst",
+    "nextRoundButton": "Generera rond {round}",
+    "completeRoundHint": "Registrera de återstående {remaining} matcherna i rond {round} för att generera nästa rond.",
+    "tournamentCompleteBanner": "Alla {total} ronder är klara! Sluttabellen och Buchholz-poängen finns nedan.",
+    "standingsHeading": "Livetabell",
+    "colRank": "#",
+    "colPlayer": "Spelare / Lag",
+    "colPoints": "P",
+    "colRecord": "V-O-F",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Ange 4 till 64 spelare till vänster, välj ronder och poängsystem och klicka på Starta turnering.",
+    "copyButton": "Kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "txtTitle": "Schweizisk Turnering — {players} spelare · {rounds} ronder",
+    "txtStandingsHeader": "Tabell",
+    "txtRoundHeader": "Rond {round}",
+    "txtPending": "Ej spelad",
+    "csvSection": "Sektion",
+    "csvRound": "Rond",
+    "csvBoard": "Bord / Plats",
+    "csvPlayerA": "Spelare 1",
+    "csvPlayerB": "Spelare 2",
+    "csvResult": "Resultat / Poäng",
+    "csvRecord": "V-O-F",
+    "csvBuchholz": "Buchholz"
+  }
+}

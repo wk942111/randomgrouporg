@@ -1,0 +1,229 @@
+{
+  "name": "Swiss Tournament Generator",
+  "summary": "Pair 4–64 players across non-elimination Swiss rounds with automatic score-bracket matching, odd-player BYEs, live Buchholz tiebreakers, and CSV export.",
+  "seoKeywords": {
+    "primary": "swiss tournament generator",
+    "secondary": [
+      "swiss pairing",
+      "buchholz tiebreaker",
+      "tournament standings",
+      "swiss bracket"
+    ]
+  },
+  "meta": {
+    "title": "Swiss Tournament Generator — Live Swiss Pairing & Standings",
+    "description": "Free Swiss tournament generator for 4–64 players. Run fair Swiss pairing rounds, track Buchholz tiebreaker scores, and export CSV locally in your browser."
+  },
+  "title": "Swiss Tournament Generator",
+  "subtitle": "Pair 4 to 64 players or teams without elimination, record round-by-round results, compute live Buchholz tiebreakers, and export schedules locally in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Swiss Tournament Generator Specifications",
+    "howTo": "How to Run Swiss Pairing Rounds",
+    "useCases": "Swiss Bracket & Competitive Event Uses",
+    "faq": "Buchholz Tiebreaker & Tournament Standings FAQ"
+  },
+  "directAnswer": "A Swiss tournament generator pairs 4 to 64 players across ⌈log₂ N⌉ rounds without elimination, matching competitors with identical or adjacent scores while avoiding rematches. Using browser-local Web Crypto shuffling for Round 1, automatic lowest-rank BYE handling, and live Buchholz tiebreaker standings, organizers run chess, TCG, and esports events privately with CSV export.",
+  "features": [
+    "Supports 4 to 64 players or teams with automatic ⌈log₂ N⌉ round recommendations and manual 1–10 round overrides",
+    "Web Crypto Fisher–Yates random Round 1 draw or classic Dutch seeded fold pairing (1 vs N/2+1)",
+    "Automatic score-bracket matching with backtracking rematch avoidance and lowest-rank odd-player BYE assignment",
+    "Real-time leaderboard with 1/0.5/0 chess scoring or 3/1/0 league scoring plus live Buchholz opponent score tiebreakers",
+    "100% browser-local execution with private hash config sharing, one-click copy, and TXT or CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Player Capacity",
+      "value": "4 to 64 players (even or odd with BYE)"
+    },
+    {
+      "label": "Round Range",
+      "value": "Auto ⌈log₂ N⌉ · manual 1 to 10 rounds"
+    },
+    {
+      "label": "Scoring & Tiebreaker",
+      "value": "1/0.5/0 or 3/1/0 · Live Buchholz"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT, CSV & hash share"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Enter players and configure rules",
+      "description": "Paste 4 to 64 participant or team names, one per line, or load the 8-player sample roster. Keep the automatic ⌈log₂ N⌉ round recommendation or adjust between 1 and 10 rounds, then pick 1/0.5/0 or 3/1/0 scoring and random or seeded Round 1 pairing."
+    },
+    {
+      "title": "Record match outcomes each round",
+      "description": "Click Start Tournament to build Round 1 boards. After each game finishes, select Player 1 Win, Draw, or Player 2 Win; odd rosters automatically award a full-point BYE. Points, win-draw-loss records, and Buchholz scores recalculate immediately."
+    },
+    {
+      "title": "Advance rounds and export final tables",
+      "description": "Once every board in the current round is recorded, click Generate Next Round to pair same-score opponents without rematches. Switch tabs to review earlier rounds at any time, or copy and export complete schedules and standings to TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Chess clubs & live Swiss pairing rounds",
+      "description": "Organize weekend rapid, blitz, or classical club nights where every member plays all scheduled games regardless of an early loss, with home/away side balancing across rounds."
+    },
+    {
+      "title": "Trading card games & no-elimination Swiss bracket",
+      "description": "Run local Friday Night Magic, Pokémon TCG, Lorcana, or Yu-Gi-Oh! store events for 8 to 64 duelists, keeping casual and top-cut contenders engaged until the final round."
+    },
+    {
+      "title": "Esports qualifiers & accurate tournament standings",
+      "description": "Seed 16 to 64 rosters through 4 to 6 Swiss stages for Counter-Strike, Rocket League, or fighting game majors to determine fair top-8 playoff qualifiers without endless round-robin schedules."
+    },
+    {
+      "title": "Board game leagues with Buchholz tiebreaker rankings",
+      "description": "Resolve tied point totals in Scrabble, Go, Catan, or tabletop wargaming tournaments by rewarding players who faced stronger opponents throughout the event."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the Swiss tournament generator pair players each round?",
+      "answer": "Round 1 uses either a Web Crypto Fisher–Yates unbiased shuffle or a seeded top-half versus bottom-half fold. Every subsequent round groups competitors by current points, applies Dutch-style bracket pairing, runs backtracking search to prevent rematches, and balances first-player sides."
+    },
+    {
+      "question": "How many rounds should a Swiss event use for N players?",
+      "answer": "Standard Swiss rules recommend ⌈log₂ N⌉ rounds so a unique undefeated winner can emerge mathematically: 3 rounds for 8 players, 4 rounds for 9 to 16 players, 5 rounds for 17 to 32 players, and 6 rounds for 33 to 64 players."
+    },
+    {
+      "question": "How is the Buchholz tiebreaker calculated in tournament standings?",
+      "answer": "Buchholz equals the sum of the current total points of every real opponent a competitor has faced so far. When two players finish on identical points, the player with the higher Buchholz score faced tougher opposition and ranks higher."
+    },
+    {
+      "question": "What happens when the player count is odd?",
+      "answer": "Odd player counts automatically assign one BYE per round to the lowest-ranked participant who has not yet received a BYE. That player receives full win points (1 in chess scoring or 3 in league scoring) while avoiding duplicate BYEs whenever rounds do not exceed player count."
+    },
+    {
+      "question": "When should I choose 1/0.5/0 versus 3/1/0 scoring?",
+      "answer": "Chess, Go, and many tabletop systems use 1 point for a win, 0.5 for a draw, and 0 for a loss so two draws equal one win. Football, esports, and trading card leagues often prefer 3/1/0 scoring to incentivize decisive victories over draws."
+    },
+    {
+      "question": "Are player rosters and match results uploaded to a server?",
+      "answer": "All Web Crypto shuffling, pairing backtracking, Buchholz tiebreaker math, and CSV exports run 100% locally inside your browser memory. Zero player names or match scores are transmitted to external servers, and optional share links use private client-side URL hashes."
+    }
+  ],
+  "guide": {
+    "title": "Swiss System Round Table & Format Comparison",
+    "intro": "Behind this Swiss tournament generator is a logarithmic round formula, backtracking rematch avoidance, and Buchholz opponent strength scoring. Use the exact mathematical tables below to plan rounds and select the best tournament format.",
+    "scaleTableTitle": "Exact Swiss Rounds & Match Count vs. Single Round Robin (4–64 Players)",
+    "colPlayers": "Players (N)",
+    "colRounds": "Swiss Rounds ⌈log₂ N⌉",
+    "colPerRound": "Matches / Round",
+    "colSwissTotal": "Total Swiss Matches",
+    "colRoundRobinTotal": "Round Robin N(N−1)/2",
+    "compareTitle": "Swiss System vs. Single Elimination vs. Round Robin",
+    "compareIntro": "Selecting between Swiss, knockout brackets, and full round-robin leagues depends on participant count, available time slots, and whether eliminated players should keep playing.",
+    "compareColFactor": "Comparison Factor",
+    "compareColSwiss": "Swiss System",
+    "compareColElimination": "Single Elimination",
+    "compareColRoundRobin": "Single Round Robin",
+    "compareRows": {
+      "rounds": {
+        "label": "Rounds Required",
+        "swiss": "⌈log₂ N⌉ (e.g. 4 for 16 players)",
+        "elimination": "⌈log₂ N⌉ (4 for 16 players)",
+        "roundRobin": "N − 1 even / N odd (15 for 16)"
+      },
+      "elimination": {
+        "label": "Elimination Rule",
+        "swiss": "None — everyone plays all rounds",
+        "elimination": "Out immediately after 1 loss",
+        "roundRobin": "None — everyone faces everyone"
+      },
+      "matches16": {
+        "label": "Total Matches (16 Players)",
+        "swiss": "32 matches total",
+        "elimination": "15 matches total",
+        "roundRobin": "120 matches total"
+      },
+      "tiebreaker": {
+        "label": "Ranking Accuracy",
+        "swiss": "Strong top ranks via Buchholz",
+        "elimination": "Strictly identifies #1 only",
+        "roundRobin": "Complete pairwise ordering"
+      },
+      "bestFor": {
+        "label": "Best Use Cases",
+        "swiss": "Chess, TCG, esports qualifiers (8–64)",
+        "elimination": "Fast knockout cups & playoff brackets",
+        "roundRobin": "Small leagues of 4–12 teams"
+      }
+    },
+    "algorithmTitle": "Unbiased Pairing & Buchholz Tiebreaker Formula",
+    "algorithmBody": "Round 1 random draws use window.crypto.getRandomValues() rejection sampling with Fisher–Yates shuffling. Later rounds sort standings by points and Buchholz, group equal scores, and run backtracking search to prevent rematches while alternating home and away sides.",
+    "privacyTitle": "100% Browser-Local & Zero-Upload Boundary",
+    "privacyBody": "Every player roster, round pairing, score update, and CSV download executes locally in browser memory. Nothing is sent to any backend server, and shareable configuration links store rosters strictly in client-side private URL hashes stripped before analytics.",
+    "relatedToolsPrompt": "Planning knockouts, full leagues, Chess960, or draft seeds?",
+    "linkBracket": "Tournament Bracket Generator",
+    "linkRoundRobin": "Round Robin Generator",
+    "linkChess960": "Chess960 Position Generator",
+    "linkDraftOrder": "Draft Order Generator"
+  },
+  "ui": {
+    "setupHeading": "Tournament setup",
+    "playersLabel": "Players or teams (one per line, 4–64)",
+    "playersPlaceholder": "Magnus\nHikaru\nFabiano\nDing\nAlireza\nNodirbek\nGukesh\nPragg",
+    "playerCount": "{count} players",
+    "sampleButton": "Load sample",
+    "samplePlayers": "Alex Rivera\nBrianna Chen\nCarlos Mendez\nDevon Patel\nElena Novak\nFarid Hassan\nGrace Kim\nHenry Okafor",
+    "clearButton": "Clear",
+    "roundsLabel": "Number of rounds",
+    "roundsHint": "Recommended for {count} players: {recommended} rounds (⌈log₂ N⌉)",
+    "scoringLabel": "Scoring system",
+    "scoringChess": "1 / 0.5 / 0 (Chess & TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Sports & League)",
+    "pairingLabel": "Round 1 pairing",
+    "pairingRandom": "Random shuffle",
+    "pairingSeeded": "Seeded fold (1 vs N/2+1)",
+    "startButton": "Start Tournament",
+    "restartButton": "Restart Tournament",
+    "shareButton": "Share config",
+    "shareCopied": "Link copied!",
+    "sharedLoadedBanner": "Loaded shared tournament setup locally from private link. Click Start Tournament when ready.",
+    "errorTooFew": "Enter at least {min} players or teams to start a Swiss tournament.",
+    "errorTooMany": "Maximum {max} players supported (currently {count}).",
+    "tournamentHeading": "Active Swiss tournament",
+    "roundProgress": "Round {current} of {total}",
+    "matchesProgress": "{completed}/{total} matches recorded",
+    "resetButton": "Reset",
+    "roundTab": "R{round}",
+    "roundHeading": "Round {round} Pairings",
+    "boardLabel": "Board {board}",
+    "vsLabel": "vs",
+    "byeBadge": "BYE",
+    "byeAutoWin": "Auto win (+{points})",
+    "resultHomeWin": "P1 Win",
+    "resultDraw": "Draw",
+    "resultAwayWin": "P2 Win",
+    "nextRoundButton": "Generate Round {round}",
+    "completeRoundHint": "Record {remaining} remaining match(es) in Round {round} to generate the next round.",
+    "tournamentCompleteBanner": "All {total} rounds completed! Final standings and Buchholz tiebreakers are ready below.",
+    "standingsHeading": "Live standings",
+    "colRank": "#",
+    "colPlayer": "Player",
+    "colPoints": "Pts",
+    "colRecord": "W-D-L",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Enter 4 to 64 players on the left, adjust rounds and scoring, then click Start Tournament to generate Round 1 pairings.",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "txtTitle": "Swiss Tournament — {players} players · {rounds} rounds",
+    "txtStandingsHeader": "Standings",
+    "txtRoundHeader": "Round {round}",
+    "txtPending": "Pending",
+    "csvSection": "Section",
+    "csvRound": "Round",
+    "csvBoard": "Board / Rank",
+    "csvPlayerA": "Player 1",
+    "csvPlayerB": "Player 2",
+    "csvResult": "Result / Points",
+    "csvRecord": "W-D-L",
+    "csvBuchholz": "Buchholz"
+  }
+}

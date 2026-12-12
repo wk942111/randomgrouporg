@@ -1,0 +1,229 @@
+{
+  "name": "Generatore di Torneo Sistema Svizzero",
+  "summary": "Genera abbinamenti svizzeri senza eliminazione per 4–64 giocatori con gestione automatica del BYE, spareggio Buchholz in tempo reale ed esportazione CSV locale.",
+  "seoKeywords": {
+    "primary": "torneo sistema svizzero",
+    "secondary": [
+      "abbinamenti svizzeri",
+      "spareggio Buchholz",
+      "classifica torneo",
+      "turni senza eliminazione"
+    ]
+  },
+  "meta": {
+    "title": "Torneo Sistema Svizzero — Abbinamenti e Spareggio Buchholz",
+    "description": "Generatore gratuito di torneo sistema svizzero per 4–64 giocatori: abbinamenti svizzeri equi, spareggio Buchholz in diretta ed export CSV locale nel browser."
+  },
+  "title": "Generatore di Torneo Sistema Svizzero",
+  "subtitle": "Abbina da 4 a 64 giocatori o squadre senza eliminazione diretta, registra i risultati turno per turno, calcola lo spareggio Buchholz dal vivo ed esporta in locale.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Torneo Sistema Svizzero",
+    "howTo": "Come gestire gli abbinamenti svizzeri",
+    "useCases": "Turni senza eliminazione e scenari competitivi",
+    "faq": "Domande su spareggio Buchholz e classifica torneo"
+  },
+  "directAnswer": "Un generatore di torneo sistema svizzero abbina da 4 a 64 partecipanti su ⌈log₂ N⌉ turni senza eliminazione, contrapponendo giocatori con punteggi uguali o vicini ed evitando rivincite. Con mescolamento Web Crypto locale al turno 1, assegnazione automatica del BYE nei gruppi dispari e spareggio Buchholz in diretta, organizza scacchi, TCG ed esport senza invii al server.",
+  "features": [
+    "Supporta da 4 a 64 giocatori o squadre con calcolo automatico di ⌈log₂ N⌉ turni consigliati e regolazione manuale da 1 a 10",
+    "Turno 1 con estrazione crittografica Web Crypto Fisher–Yates imparziale o incrocio per teste di serie (1 contro N/2+1)",
+    "Abbinamento per fasce di punteggio con backtracking anti-rivincita e assegnazione automatica del BYE al rango più basso idoneo",
+    "Due sistemi di punteggio (1/0,5/0 per scacchi e carte oppure 3/1/0 per campionati) con calcolo istantaneo del Buchholz",
+    "Esecuzione 100 % locale nel browser con condivisione privata tramite hash, copia rapida ed esportazione TXT o CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacità giocatori",
+      "value": "4–64 partecipanti (pari o dispari con BYE)"
+    },
+    {
+      "label": "Numero di turni",
+      "value": "Auto ⌈log₂ N⌉ · manuale 1–10 turni"
+    },
+    {
+      "label": "Punteggio e spareggio",
+      "value": "1/0,5/0 o 3/1/0 · Buchholz dal vivo"
+    },
+    {
+      "label": "Privacy ed esportazione",
+      "value": "100 % locale · TXT, CSV e link privato"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Inserisci i partecipanti e imposta le regole",
+      "description": "Incolla da 4 a 64 nomi di giocatori o squadre o carica l'esempio da 8 nomi. Usa i ⌈log₂ N⌉ turni consigliati (o 1–10 manuali), scegli il punteggio 1/0,5/0 o 3/1/0 e seleziona sorteggio casuale o teste di serie."
+    },
+    {
+      "title": "Registra i risultati di ciascun turno",
+      "description": "Avvia il torneo per creare il turno 1, poi registra Vittoria G1, Pareggio o Vittoria G2 per ogni tavolo. Con partecipanti dispari il BYE assegna vittoria automatica e classifica e Buchholz si aggiornano subito."
+    },
+    {
+      "title": "Genera il turno successivo ed esporta",
+      "description": "Completato il turno attivo, genera il successivo tra pari punteggio senza rivincite. Rivedi i turni passati dalle schede o esporta calendario e classifica finale in TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Circoli di scacchi e abbinamenti svizzeri in diretta",
+      "description": "Organizza tornei rapid, blitz o classici in cui tutti i soci giocano ogni turno previsto senza uscire dopo una sconfitta iniziale, mantenendo equilibrata l'alternanza dei colori."
+    },
+    {
+      "title": "Giochi di carte collezionabili in turni senza eliminazione",
+      "description": "Gestisci eventi di negozio per Magic, Pokémon TCG, Lorcana o Yu-Gi-Oh! da 8 a 64 giocatori, coinvolgendo sia i principianti sia i candidati alla top 8 fino all'ultimo round."
+    },
+    {
+      "title": "Qualificazioni esport e classifica torneo accurata",
+      "description": "Seleziona i migliori 8 team tra 16 e 64 squadre in 4–6 turni per Counter-Strike, Rocket League o picchiaduro senza la durata eccessiva di un girone completo."
+    },
+    {
+      "title": "Leghe di giochi da tavolo con spareggio Buchholz",
+      "description": "Risolvi le parità di punti a Go, Scrabble, Catan o wargame premiando con trasparenza i partecipanti che hanno affrontato gli avversari più forti."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come genera gli scontri il generatore di torneo sistema svizzero a ogni turno?",
+      "answer": "Il turno 1 esegue un mescolamento imparziale Web Crypto Fisher–Yates oppure un incrocio per teste di serie tra metà alta e metà bassa. Dal turno 2 l'algoritmo raggruppa per punti e Buchholz, usa il backtracking per evitare rivincite e bilancia casa/trasferta."
+    },
+    {
+      "question": "Quanti turni servono per N giocatori nel formato svizzero?",
+      "answer": "La formula standard consiglia ⌈log₂ N⌉ turni per determinare matematicamente un unico vincitore imbattuto: 2 turni per 4 giocatori, 3 per 8, 4 per 9–16, 5 per 17–32 e 6 turni per 33–64 giocatori."
+    },
+    {
+      "question": "Come si calcola lo spareggio Buchholz nella classifica torneo?",
+      "answer": "Il punteggio Buchholz è la somma dei punti totali attuali di tutti gli avversari reali affrontati da un giocatore. A parità di punti in classifica, chi ottiene un Buchholz più alto ha superato un percorso più difficile e si piazza davanti."
+    },
+    {
+      "question": "Cosa succede se il numero di partecipanti è dispari?",
+      "answer": "Con un numero dispari viene assegnato un turno di riposo (BYE) al giocatore con posizione più bassa che non ne ha ancora ricevuto uno, con punti pieni di vittoria (1 o 3) senza doppi BYE finché i turni non superano N."
+    },
+    {
+      "question": "Quando scegliere il punteggio 1/0,5/0 rispetto a 3/1/0?",
+      "answer": "Il punteggio 1/0,5/0 è standard negli scacchi, nel Go e nei giochi da tavolo dove due patte equivalgono a una vittoria. Il punteggio 3/1/0 è ideale per calcio, esport e leghe di carte per premiare maggiormente le vittorie nette."
+    },
+    {
+      "question": "I nomi dei giocatori e i risultati vengono caricati su un server?",
+      "answer": "Ogni mescolamento Web Crypto, calcolo di abbinamento con backtracking, punteggio Buchholz ed export CSV viene elaborato al 100 % localmente nella memoria del browser. Nessun elenco o risultato viene inviato a server esterni."
+    }
+  ],
+  "guide": {
+    "title": "Tabella dei turni e confronto tra i formati di torneo",
+    "intro": "Questo generatore di torneo sistema svizzero combina la formula logaritmica dei turni, il backtracking anti-rivincita e il criterio Buchholz. Consulta le tabelle matematiche qui sotto per pianificare le giornate e scegliere la formula migliore.",
+    "scaleTableTitle": "Turni e partite esatte: Sistema Svizzero vs. Girone all'italiana (4–64 giocatori)",
+    "colPlayers": "Giocatori (N)",
+    "colRounds": "Turni ⌈log₂ N⌉",
+    "colPerRound": "Partite / Turno",
+    "colSwissTotal": "Totale Svizzero",
+    "colRoundRobinTotal": "Girone N(N−1)/2",
+    "compareTitle": "Sistema Svizzero vs. Eliminazione Diretta vs. Girone all'italiana",
+    "compareIntro": "La scelta tra svizzero, tabellone a eliminazione diretta e girone unico dipende dal numero di iscritti, dal tempo disponibile e dal desiderio di far giocare tutti fino alla fine.",
+    "compareColFactor": "Fattore di confronto",
+    "compareColSwiss": "Sistema Svizzero",
+    "compareColElimination": "Eliminazione diretta",
+    "compareColRoundRobin": "Girone all'italiana",
+    "compareRows": {
+      "rounds": {
+        "label": "Turni richiesti",
+        "swiss": "⌈log₂ N⌉ (es. 4 per 16 giocatori)",
+        "elimination": "⌈log₂ N⌉ (4 per 16 giocatori)",
+        "roundRobin": "N − 1 pari / N dispari (15 per 16)"
+      },
+      "elimination": {
+        "label": "Regola eliminazione",
+        "swiss": "Nessuna — tutti disputano ogni turno",
+        "elimination": "Fuori subito dopo 1 sconfitta",
+        "roundRobin": "Nessuna — tutti sfidano tutti"
+      },
+      "matches16": {
+        "label": "Partite totali (16 gioc.)",
+        "swiss": "32 partite totali",
+        "elimination": "15 partite totali",
+        "roundRobin": "120 partite totali"
+      },
+      "tiebreaker": {
+        "label": "Precisione classifica",
+        "swiss": "Elevata nelle prime posizioni con Buchholz",
+        "elimination": "Identifica con certezza solo il 1°",
+        "roundRobin": "Ordinamento completo coppia per coppia"
+      },
+      "bestFor": {
+        "label": "Utilizzo ideale",
+        "swiss": "Scacchi, TCG, qualificazioni esport (8–64)",
+        "elimination": "Coppe rapide e playoff finali",
+        "roundRobin": "Piccoli campionati da 4–12 squadre"
+      }
+    },
+    "algorithmTitle": "Abbinamento imparziale e formula Buchholz",
+    "algorithmBody": "I sorteggi casuali del turno 1 utilizzano window.crypto.getRandomValues() con campionamento a rigetto e mescolamento Fisher–Yates. I turni successivi ordinano per punti e Buchholz, applicano backtracking anti-rivincita e alternano i lati.",
+    "privacyTitle": "Esecuzione 100 % locale e confine zero-upload",
+    "privacyBody": "Ogni elenco iscritti, abbinamento, punteggio e file CSV è elaborato interamente nella memoria del browser. Nessun dato raggiunge server remoti e i link condivisi usano hash privati rimossi prima delle statistiche.",
+    "relatedToolsPrompt": "Cerchi tabelloni a eliminazione, gironi all'italiana, Chess960 o ordini di draft?",
+    "linkBracket": "Generatore Tabellone Torneo",
+    "linkRoundRobin": "Generatore Girone all'italiana",
+    "linkChess960": "Generatore Chess960",
+    "linkDraftOrder": "Generatore Ordine Draft"
+  },
+  "ui": {
+    "setupHeading": "Impostazioni torneo",
+    "playersLabel": "Giocatori o squadre (uno per riga, 4–64)",
+    "playersPlaceholder": "Giocatore 1\nGiocatore 2\nGiocatore 3\nGiocatore 4\nGiocatore 5\nGiocatore 6\nGiocatore 7\nGiocatore 8",
+    "playerCount": "{count} giocatori",
+    "sampleButton": "Carica esempio",
+    "samplePlayers": "Marco Rossi\nGiulia Bianchi\nLuca Ferrari\nSofia Esposito\nMatteo Romano\nChiara Colombo\nDavide Ricci\nElena Marino",
+    "clearButton": "Pulisci",
+    "roundsLabel": "Numero di turni",
+    "roundsHint": "Consigliati per {count} giocatori: {recommended} turni (⌈log₂ N⌉)",
+    "scoringLabel": "Sistema di punteggio",
+    "scoringChess": "1 / 0,5 / 0 (Scacchi e TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Sport e Campionati)",
+    "pairingLabel": "Abbinamento turno 1",
+    "pairingRandom": "Sorteggio casuale",
+    "pairingSeeded": "Teste di serie (1 vs N/2+1)",
+    "startButton": "Avvia torneo",
+    "restartButton": "Riavvia torneo",
+    "shareButton": "Condividi setup",
+    "shareCopied": "Link copiato!",
+    "sharedLoadedBanner": "Configurazione condivisa caricata localmente dal link privato. Clicca su Avvia torneo per iniziare.",
+    "errorTooFew": "Inserisci almeno {min} giocatori o squadre per avviare il torneo.",
+    "errorTooMany": "Massimo {max} giocatori supportati (attualmente {count}).",
+    "tournamentHeading": "Torneo svizzero attivo",
+    "roundProgress": "Turno {current} di {total}",
+    "matchesProgress": "{completed}/{total} partite registrate",
+    "resetButton": "Reimposta",
+    "roundTab": "T{round}",
+    "roundHeading": "Abbinamenti — Turno {round}",
+    "boardLabel": "Tavolo {board}",
+    "vsLabel": "vs",
+    "byeBadge": "Riposo BYE",
+    "byeAutoWin": "Vittoria auto (+{points})",
+    "resultHomeWin": "Vince G1",
+    "resultDraw": "Pareggio",
+    "resultAwayWin": "Vince G2",
+    "nextRoundButton": "Genera turno {round}",
+    "completeRoundHint": "Registra le {remaining} partite rimanenti del turno {round} per generare il successivo.",
+    "tournamentCompleteBanner": "Tutti i {total} turni sono conclusi! La classifica finale e lo spareggio Buchholz sono pronti qui sotto.",
+    "standingsHeading": "Classifica in diretta",
+    "colRank": "#",
+    "colPlayer": "Giocatore / Squadra",
+    "colPoints": "Pti",
+    "colRecord": "V-P-S",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Inserisci 4–64 giocatori a sinistra, imposta turni e punteggio e clicca su Avvia torneo.",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "txtTitle": "Torneo Svizzero — {players} giocatori · {rounds} turni",
+    "txtStandingsHeader": "Classifica",
+    "txtRoundHeader": "Turno {round}",
+    "txtPending": "In attesa",
+    "csvSection": "Sezione",
+    "csvRound": "Turno",
+    "csvBoard": "Tavolo / Pos.",
+    "csvPlayerA": "Giocatore 1",
+    "csvPlayerB": "Giocatore 2",
+    "csvResult": "Risultato / Punti",
+    "csvRecord": "V-P-S",
+    "csvBuchholz": "Buchholz"
+  }
+}

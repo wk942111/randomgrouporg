@@ -1,0 +1,229 @@
+{
+  "name": "Generador de Torneo Sistema Suizo",
+  "summary": "Crea emparejamientos suizos sin eliminación para 4 a 64 jugadores con descanso BYE automático, desempate Buchholz en vivo y exportación CSV local.",
+  "seoKeywords": {
+    "primary": "torneo sistema suizo",
+    "secondary": [
+      "emparejamiento suizo",
+      "desempate Buchholz",
+      "tabla de posiciones",
+      "rondas sin eliminación"
+    ]
+  },
+  "meta": {
+    "title": "Torneo Sistema Suizo — Emparejamiento y Desempate Buchholz",
+    "description": "Generador gratis de torneo sistema suizo para 4–64 jugadores: emparejamiento suizo justo, desempate Buchholz en vivo y exportación CSV local."
+  },
+  "title": "Generador de Torneo Sistema Suizo",
+  "subtitle": "Empareja de 4 a 64 jugadores o equipos sin eliminación directa, registra resultados ronda a ronda, calcula el desempate Buchholz al instante y exporta en local.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Torneo Sistema Suizo",
+    "howTo": "Cómo organizar un emparejamiento suizo",
+    "useCases": "Rondas sin eliminación y usos competitivos",
+    "faq": "Preguntas sobre desempate Buchholz y tabla de posiciones"
+  },
+  "directAnswer": "Un generador de torneo sistema suizo empareja de 4 a 64 jugadores en ⌈log₂ N⌉ rondas sin eliminación, enfrentando puntajes similares sin revanchas. Con barajado Web Crypto local en ronda 1, descanso BYE automático y desempate Buchholz en vivo, organiza ajedrez, TCG y esports sin subir datos a servidores.",
+  "features": [
+    "Admite de 4 a 64 jugadores o equipos con cálculo automático de ⌈log₂ N⌉ rondas recomendadas y ajuste manual de 1 a 10 rondas",
+    "Primera ronda por sorteo aleatorio Web Crypto Fisher–Yates sin sesgo o cruce por cabezas de serie (1 contra N/2+1)",
+    "Emparejamiento por grupos de puntuación con búsqueda por retroceso para evitar revanchas y asignación justa de descanso BYE",
+    "Dos sistemas de puntuación (1/0,5/0 para ajedrez y cartas o 3/1/0 para ligas) con cálculo inmediato de tabla y Buchholz",
+    "Ejecución 100 % local en el navegador con enlace privado por hash, copia en un clic y exportación a TXT o CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidad de jugadores",
+      "value": "4 a 64 participantes (pares o impares con BYE)"
+    },
+    {
+      "label": "Rango de rondas",
+      "value": "Auto ⌈log₂ N⌉ · manual de 1 a 10 rondas"
+    },
+    {
+      "label": "Puntuación y desempate",
+      "value": "1/0,5/0 o 3/1/0 · Buchholz en vivo"
+    },
+    {
+      "label": "Privacidad y exportación",
+      "value": "100 % local · TXT, CSV y enlace privado"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ingresa jugadores y configura las reglas",
+      "description": "Ingresa 4–64 nombres o carga la muestra de 8 jugadores. Usa las ⌈log₂ N⌉ rondas sugeridas (o 1–10 manuales), elige puntuación 1/0,5/0 o 3/1/0 y sorteo aleatorio o por semillas."
+    },
+    {
+      "title": "Registra los resultados de cada ronda",
+      "description": "Inicia el torneo para crear la ronda 1 y marca victoria J1, empate o victoria J2 por mesa; en listas impares el BYE suma victoria automática y la tabla se actualiza al instante."
+    },
+    {
+      "title": "Genera la siguiente ronda y exporta",
+      "description": "Al completar la ronda actual, genera la siguiente entre puntajes iguales sin repetir rivales. Revisa rondas previas o exporta calendario y posiciones a TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Clubes de ajedrez y emparejamiento suizo en vivo",
+      "description": "Gestiona torneos rápidos, blitz o clásicos donde cada socio juega todas las rondas sin quedar eliminado tras una derrota inicial, equilibrando blancas y negras."
+    },
+    {
+      "title": "Juegos de cartas coleccionables en rondas sin eliminación",
+      "description": "Organiza eventos de tienda de Magic, Pokémon TCG o Yu-Gi-Oh! para 8–64 jugadores, manteniendo activos a casuales y aspirantes al top 8 hasta la última ronda."
+    },
+    {
+      "title": "Clasificatorios de esports y tabla de posiciones precisa",
+      "description": "Evalúa 16–64 equipos en 4–6 rondas de Counter-Strike, Rocket League o lucha para definir el top 8 sin la duración de una liga completa."
+    },
+    {
+      "title": "Ligas de juegos de mesa con desempate Buchholz",
+      "description": "Resuelve igualdades de puntos en Go, Scrabble, Catán o wargames premiando objetivamente a los jugadores que enfrentaron a rivales con mayor puntaje acumulado."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo realiza los cruces el generador de torneo sistema suizo en cada ronda?",
+      "answer": "La ronda 1 utiliza un barajado Web Crypto Fisher–Yates sin sesgo o un cruce por cabezas de serie entre la mitad superior e inferior. Desde la ronda 2, el algoritmo agrupa por puntos y Buchholz, aplica búsqueda por retroceso para evitar revanchas y equilibra localías."
+    },
+    {
+      "question": "¿Cuántas rondas se recomiendan según el número de participantes?",
+      "answer": "La fórmula estándar establece ⌈log₂ N⌉ rondas para obtener matemáticamente un ganador invicto único: 2 rondas para 4 jugadores, 3 para 8 jugadores, 4 para 9 a 16, 5 para 17 a 32 y 6 rondas para 33 a 64 participantes."
+    },
+    {
+      "question": "¿Cómo se calcula el desempate Buchholz en la tabla de posiciones?",
+      "answer": "El valor Buchholz equivale a la suma de los puntos totales actuales de todos los rivales reales contra los que jugó un participante. Ante un empate en puntos, quien posee un Buchholz más alto enfrentó un cuadro más exigente y ocupa el puesto superior."
+    },
+    {
+      "question": "¿Qué ocurre cuando hay un número impar de jugadores?",
+      "answer": "Con listas impares se asigna un descanso (BYE) por ronda al jugador peor clasificado que aún no lo recibió, sumando victoria completa (1 o 3 puntos) sin repetir BYE mientras las rondas no superen N."
+    },
+    {
+      "question": "¿Cuándo conviene elegir puntuación 1/0,5/0 frente a 3/1/0?",
+      "answer": "El esquema 1/0,5/0 es estándar en ajedrez, Go y juegos de mesa donde dos empates igualan una victoria. El esquema 3/1/0 se prefiere en fútbol, esports y ligas de cartas para incentivar victorias decisivas por encima de los empates."
+    },
+    {
+      "question": "¿Se suben los nombres de jugadores o resultados a algún servidor?",
+      "answer": "Todo el barajado Web Crypto, búsqueda sin revanchas, cálculo Buchholz y exportación CSV se ejecutan 100 % en local en tu navegador; ningún dato viaja a servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Tabla de rondas y comparativa de formatos de torneo",
+    "intro": "Este generador de torneo sistema suizo combina la fórmula logarítmica de rondas, retroceso anti-revanchas y desempate Buchholz. Utiliza las tablas exactas siguientes para planificar el calendario y elegir el formato ideal.",
+    "scaleTableTitle": "Rondas y partidas exactas: Sistema Suizo frente a Todos contra Todos (4–64 jugadores)",
+    "colPlayers": "Jugadores (N)",
+    "colRounds": "Rondas ⌈log₂ N⌉",
+    "colPerRound": "Partidas / Ronda",
+    "colSwissTotal": "Total Suizo",
+    "colRoundRobinTotal": "Liga N(N−1)/2",
+    "compareTitle": "Sistema Suizo vs. Eliminación Directa vs. Todos contra Todos",
+    "compareIntro": "Elegir entre suizo, cuadro eliminatorio o liga completa depende del número de participantes, el tiempo disponible y si deseas que todos jueguen hasta el final.",
+    "compareColFactor": "Criterio de comparación",
+    "compareColSwiss": "Sistema Suizo",
+    "compareColElimination": "Eliminación directa",
+    "compareColRoundRobin": "Todos contra todos",
+    "compareRows": {
+      "rounds": {
+        "label": "Rondas necesarias",
+        "swiss": "⌈log₂ N⌉ (p. ej. 4 para 16 jugadores)",
+        "elimination": "⌈log₂ N⌉ (4 para 16 jugadores)",
+        "roundRobin": "N − 1 par / N impar (15 para 16)"
+      },
+      "elimination": {
+        "label": "Regla de eliminación",
+        "swiss": "Ninguna — todos juegan todas las rondas",
+        "elimination": "Eliminado tras la primera derrota",
+        "roundRobin": "Ninguna — todos enfrentan a todos"
+      },
+      "matches16": {
+        "label": "Total de partidas (16 jug.)",
+        "swiss": "32 partidas en total",
+        "elimination": "15 partidas en total",
+        "roundRobin": "120 partidas en total"
+      },
+      "tiebreaker": {
+        "label": "Precisión del ranking",
+        "swiss": "Alta en los primeros puestos con Buchholz",
+        "elimination": "Determina estrictamente solo al campeón",
+        "roundRobin": "Ordenamiento completo entre todos"
+      },
+      "bestFor": {
+        "label": "Mejor caso de uso",
+        "swiss": "Ajedrez, TCG y clasificatorios esports (8–64)",
+        "elimination": "Copas rápidas y playoffs finales",
+        "roundRobin": "Ligas pequeñas de 4 a 12 equipos"
+      }
+    },
+    "algorithmTitle": "Emparejamiento sin sesgo y fórmula Buchholz",
+    "algorithmBody": "Los sorteos aleatorios de ronda 1 emplean window.crypto.getRandomValues() con muestreo por rechazo y barajado Fisher–Yates. Las rondas posteriores ordenan por puntos y Buchholz, aplican búsqueda con retroceso para evitar revanchas y alternan localías.",
+    "privacyTitle": "Ejecución 100 % local y límite de cero envíos",
+    "privacyBody": "Todas las listas, rondas, marcadores y descargas CSV se procesan en la memoria local del navegador. Ningún dato se envía a servidores y los enlaces usan hashes privados.",
+    "relatedToolsPrompt": "¿Necesitas cuadros eliminatorios, calendarios todos contra todos, Chess960 u orden de draft?",
+    "linkBracket": "Generador de cuadros de torneo",
+    "linkRoundRobin": "Generador de todos contra todos",
+    "linkChess960": "Generador de Chess960",
+    "linkDraftOrder": "Generador de orden de draft"
+  },
+  "ui": {
+    "setupHeading": "Configuración del torneo",
+    "playersLabel": "Jugadores o equipos (uno por línea, 4–64)",
+    "playersPlaceholder": "Jugador 1\nJugador 2\nJugador 3\nJugador 4\nJugador 5\nJugador 6\nJugador 7\nJugador 8",
+    "playerCount": "{count} jugadores",
+    "sampleButton": "Cargar ejemplo",
+    "samplePlayers": "Sofía Morales\nMateo Vargas\nLucía Herrera\nDiego Castillo\nValentina Ruiz\nAlejandro Ortiz\nCamila Navarro\nDaniel Silva",
+    "clearButton": "Limpiar",
+    "roundsLabel": "Número de rondas",
+    "roundsHint": "Recomendado para {count} jugadores: {recommended} rondas (⌈log₂ N⌉)",
+    "scoringLabel": "Sistema de puntuación",
+    "scoringChess": "1 / 0,5 / 0 (Ajedrez y TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Deportes y Liga)",
+    "pairingLabel": "Emparejamiento ronda 1",
+    "pairingRandom": "Sorteo aleatorio",
+    "pairingSeeded": "Cruce por semillas (1 vs N/2+1)",
+    "startButton": "Iniciar torneo",
+    "restartButton": "Reiniciar torneo",
+    "shareButton": "Compartir config",
+    "shareCopied": "¡Enlace copiado!",
+    "sharedLoadedBanner": "Configuración compartida cargada localmente desde enlace privado. Pulsa Iniciar torneo cuando estés listo.",
+    "errorTooFew": "Introduce al menos {min} jugadores o equipos para iniciar el torneo.",
+    "errorTooMany": "Se admiten hasta {max} jugadores como máximo (actualmente {count}).",
+    "tournamentHeading": "Torneo suizo en curso",
+    "roundProgress": "Ronda {current} de {total}",
+    "matchesProgress": "{completed}/{total} partidas registradas",
+    "resetButton": "Reiniciar",
+    "roundTab": "R{round}",
+    "roundHeading": "Emparejamientos — Ronda {round}",
+    "boardLabel": "Mesa {board}",
+    "vsLabel": "vs",
+    "byeBadge": "Descanso BYE",
+    "byeAutoWin": "Victoria auto (+{points})",
+    "resultHomeWin": "Gana J1",
+    "resultDraw": "Empate",
+    "resultAwayWin": "Gana J2",
+    "nextRoundButton": "Generar ronda {round}",
+    "completeRoundHint": "Registra las {remaining} partida(s) pendiente(s) de la ronda {round} para generar la siguiente.",
+    "tournamentCompleteBanner": "¡Las {total} rondas han concluido! La clasificación final y el desempate Buchholz están listos abajo.",
+    "standingsHeading": "Tabla en vivo",
+    "colRank": "#",
+    "colPlayer": "Jugador / Equipo",
+    "colPoints": "Pts",
+    "colRecord": "G-E-P",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Ingresa entre 4 y 64 jugadores a la izquierda, ajusta rondas y puntuación y pulsa Iniciar torneo.",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "txtTitle": "Torneo Suizo — {players} jugadores · {rounds} rondas",
+    "txtStandingsHeader": "Clasificación",
+    "txtRoundHeader": "Ronda {round}",
+    "txtPending": "Pendiente",
+    "csvSection": "Sección",
+    "csvRound": "Ronda",
+    "csvBoard": "Mesa / Puesto",
+    "csvPlayerA": "Jugador 1",
+    "csvPlayerB": "Jugador 2",
+    "csvResult": "Resultado / Puntos",
+    "csvRecord": "G-E-P",
+    "csvBuchholz": "Buchholz"
+  }
+}

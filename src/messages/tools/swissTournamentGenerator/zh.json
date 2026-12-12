@@ -1,0 +1,229 @@
+{
+  "name": "瑞士轮赛程生成器",
+  "summary": "为 4–64 名选手在线编排不淘汰瑞士轮对阵，支持同分优先防重复配对、奇数自动轮空、实时 Buchholz 对手分积分榜与 CSV 导出。",
+  "seoKeywords": {
+    "primary": "瑞士轮赛程",
+    "secondary": [
+      "瑞士制编排",
+      "对手分计算",
+      "积分榜排名",
+      "不淘汰赛制"
+    ]
+  },
+  "meta": {
+    "title": "瑞士轮赛程生成器 — 在线瑞士制编排与对手分积分榜",
+    "description": "免费在线瑞士轮赛程生成器，支持 4–64 名选手瑞士制编排、奇数自动轮空、1/0.5/0 或 3/1/0 计分与实时对手分计算，全程浏览器本地运行并支持 CSV 导出。"
+  },
+  "title": "瑞士轮赛程生成器",
+  "subtitle": "在浏览器本地为 4 至 64 名选手或队伍编排公平的不淘汰多轮对阵，实时录入胜平负、计算 Buchholz 对手分并导出完整赛程。",
+  "sectionTitles": {
+    "quickFacts": "瑞士轮赛程核心规格",
+    "howTo": "如何在线完成瑞士制编排",
+    "useCases": "不淘汰赛制与竞技赛事场景",
+    "faq": "对手分计算与积分榜排名常见问题"
+  },
+  "directAnswer": "瑞士轮赛程生成器可为 4 至 64 名选手按 ⌈log₂ N⌉ 推荐轮次编排不淘汰多轮对阵，每轮依据实时积分分档匹配实力接近的对手并尽力避免重复交手。首轮提供基于浏览器本地 Web Crypto 的无偏随机抽签或种子对折配对，支持奇数轮空与 Buchholz 对手分实时结算，数据零上传且可一键导出 CSV。",
+  "features": [
+    "支持 4 至 64 名选手或队伍，自动按 ⌈log₂ N⌉ 计算推荐轮次并允许 1 至 10 轮手动微调",
+    "首轮支持 Web Crypto 无偏 Fisher–Yates 随机洗牌或经典荷兰式种子对折配对（1 对 N/2+1）",
+    "后续轮次自动按积分分档并回溯规避重复交手，奇数人数优先为未轮空且排名靠后的选手分配轮空",
+    "内置棋牌 1/0.5/0 与联赛 3/1/0 两套计分制，录入赛果后即时刷新排名、胜平负与 Buchholz 对手分",
+    "全程 100% 浏览器本地计算，支持隐私哈希分享配置、一键复制及 TXT/CSV 赛果与积分榜导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "参赛规模",
+      "value": "4 至 64 名选手（支持奇数轮空）"
+    },
+    {
+      "label": "轮次设置",
+      "value": "自动推荐 ⌈log₂ N⌉ · 手动 1–10 轮"
+    },
+    {
+      "label": "计分与破同分",
+      "value": "1/0.5/0 或 3/1/0 · 实时 Buchholz"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV / 哈希分享"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "录入参赛名单并设定赛制参数",
+      "description": "每行输入 4 至 64 名选手或战队名称，或载入 8 人示例名单。系统按 ⌈log₂ N⌉ 自动推荐轮次（可手动调至 1–10 轮），选好 1/0.5/0 或 3/1/0 计分制及首轮配对方式。"
+    },
+    {
+      "title": "逐轮录入胜平负并查看实时排名",
+      "description": "点击开始赛事生成第 1 轮对阵，每局结束后点击主胜、平局或客胜（奇数人数轮空自动计胜），积分榜与 Buchholz 对手分随即实时刷新。"
+    },
+    {
+      "title": "生成下一轮并导出完整战报",
+      "description": "本轮录完后点击生成下一轮，系统将按最新积分分档且避免重赛生成对阵；可随时切回历史轮次或导出 TXT/CSV 完整战报。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "国际象棋与围棋俱乐部的瑞士制编排",
+      "description": "适合周末快棋赛、超快棋赛及校际棋类联赛。所有棋手都能打满全部预定轮次，不会因首轮失利被提前淘汰，同时自动平衡先后手次数。"
+    },
+    {
+      "title": "集换式卡牌店赛与不淘汰赛制活动",
+      "description": "用于万智牌、宝可梦卡牌、游戏王或洛卡纳 8 至 64 人店赛，让休闲玩家与冲击八强的选手都能持续与同积分段对手切磋至最后一轮。"
+    },
+    {
+      "title": "电竞海选与精准积分榜排名",
+      "description": "在 CS2、火箭联盟或格斗游戏等 16 至 64 队预选赛中，仅需 4 至 6 轮即可高效筛选出八强晋级名单，大幅节省单循环所需的冗长赛程。"
+    },
+    {
+      "title": "桌游联盟赛与 Buchholz 对手分计算",
+      "description": "在卡坦岛、拼字或战棋积分赛中，面对多名同分选手时直接依据所遇对手总分自动排序，客观奖励签运更硬的参赛者。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "瑞士轮赛程每轮是如何自动完成配对的？",
+      "answer": "瑞士轮首轮通过浏览器 Web Crypto Fisher–Yates 无偏洗牌或种子半区对折完成对阵。从第 2 轮起，算法先按当前积分与 Buchholz 对手分排序分档，在同分档内优先采用荷兰式对折配对，并通过回溯搜索尽可能避免重复交手，同时均衡主客先后手。"
+    },
+    {
+      "question": "不同参赛人数应该设置多少轮比赛？",
+      "answer": "标准数学推荐轮次为 ⌈log₂ N⌉，足以在理论上产生唯一全胜冠军：4 人赛推荐 2 轮，8 人赛推荐 3 轮，9 至 16 人赛推荐 4 轮，17 至 32 人赛推荐 5 轮，33 至 64 人赛推荐 6 轮。"
+    },
+    {
+      "question": "积分榜排名中的 Buchholz 对手分计算规则是什么？",
+      "answer": "Buchholz 对手分等于一名选手迄今实际交手过的所有对手当前总积分之和（轮空不计虚构对手分）。当两位选手总积分相同时，对手分更高意味着其对阵路径更强，因此在积分榜上排名靠前。"
+    },
+    {
+      "question": "参赛人数为奇数时轮空（BYE）如何处理？",
+      "answer": "奇数人数时每轮会自动产生一名轮空选手，规则优先选择当前积分榜最靠后且尚未轮空过的参赛者。轮空选手自动获得完整胜分（棋牌制加 1 分，联赛制加 3 分），在总轮次不超过人数时不会重复轮空。"
+    },
+    {
+      "question": "1/0.5/0 与 3/1/0 两套计分制该如何选择？",
+      "answer": "1/0.5/0（胜 1 分、平 0.5 分、负 0 分）是国际象棋、围棋与桌面竞技的标准计分，两场平局等价于一场胜利；3/1/0（胜 3 分、平 1 分、负 0 分）常见于足球、电竞与卡牌联赛，用于鼓励积极争胜而非保守求和。"
+    },
+    {
+      "question": "参赛名单、赛果和导出表格会上传到服务器吗？",
+      "answer": "全部 Web Crypto 洗牌、防重复配对、对手分计算及 CSV 导出均在本地浏览器内存中完成，不向外部服务器上传任何名单或比分；分享链接仅用客户端隐私哈希。"
+    }
+  ],
+  "guide": {
+    "title": "瑞士轮次速查表与主流赛制选型对比",
+    "intro": "这套瑞士轮赛程引擎结合了对数轮次公式、同分档回溯防重排与 Buchholz 对手分评估。下方精确数学对照表可帮助你快速规划 4 至 64 人赛事轮次，并与单淘汰及单循环赛制作出理性取舍。",
+    "scaleTableTitle": "4–64 名选手标准瑞士轮推荐轮次与单循环总场次精确对比",
+    "colPlayers": "选手人数 (N)",
+    "colRounds": "推荐轮次 ⌈log₂ N⌉",
+    "colPerRound": "每轮对阵数",
+    "colSwissTotal": "瑞士轮总场次",
+    "colRoundRobinTotal": "单循环 N(N−1)/2",
+    "compareTitle": "瑞士轮（Swiss System）vs 单淘汰 vs 单循环选型对比",
+    "compareIntro": "不同参赛规模与场地时间决定了最佳赛制：既希望无人早退又无法打满全员循环时，瑞士制是最均衡的方案。",
+    "compareColFactor": "对比维度",
+    "compareColSwiss": "瑞士轮（Swiss System）",
+    "compareColElimination": "单淘汰（Single Elimination）",
+    "compareColRoundRobin": "单循环（Round Robin）",
+    "compareRows": {
+      "rounds": {
+        "label": "所需轮次",
+        "swiss": "⌈log₂ N⌉ 轮（16 人仅需 4 轮）",
+        "elimination": "⌈log₂ N⌉ 轮（16 人需 4 轮）",
+        "roundRobin": "偶数 N−1 / 奇数 N 轮（16 人需 15 轮）"
+      },
+      "elimination": {
+        "label": "淘汰机制",
+        "swiss": "全程不淘汰，所有选手打满轮次",
+        "elimination": "输掉 1 场即立即出局",
+        "roundRobin": "不淘汰，每两人均交手一次"
+      },
+      "matches16": {
+        "label": "16 人总场次",
+        "swiss": "共 32 场",
+        "elimination": "共 15 场",
+        "roundRobin": "共 120 场"
+      },
+      "tiebreaker": {
+        "label": "排名区分度",
+        "swiss": "高分梯队区分准，Buchholz 破同分",
+        "elimination": "仅严格决出第 1 名冠军",
+        "roundRobin": "全员两两交手，名次最完整"
+      },
+      "bestFor": {
+        "label": "典型适用场景",
+        "swiss": "8–64 人棋牌、TCG 卡牌与电竞预选",
+        "elimination": "时间紧张的杯赛与淘汰季后赛",
+        "roundRobin": "4–12 支队伍的小型循环联赛"
+      }
+    },
+    "algorithmTitle": "Web Crypto 无偏配对与 Buchholz 对手分机制",
+    "algorithmBody": "首轮随机模式调用浏览器 window.crypto.getRandomValues() 执行拒绝采样与 Fisher–Yates 洗牌；次轮起依据实时积分和 Buchholz 对手分排序分档，采用回溯搜索规避重复交手，并自动平衡主客先后手台次。",
+    "privacyTitle": "100% 浏览器本地计算与零上传隐私边界",
+    "privacyBody": "所有参赛名单、胜平负结果、积分结算与 CSV 导出均运行在本地浏览器内存中，不向服务器发送数据；分享链接仅使用客户端隐私哈希。",
+    "relatedToolsPrompt": "需要单淘汰树状图、全员单循环、Chess960 或选秀顺位抽签？",
+    "linkBracket": "淘汰赛对阵图生成器",
+    "linkRoundRobin": "单循环赛程生成器",
+    "linkChess960": "Chess960 随机棋局生成器",
+    "linkDraftOrder": "选秀顺位生成器"
+  },
+  "ui": {
+    "setupHeading": "赛事参数与名单",
+    "playersLabel": "选手或队伍名单（每行一个，4–64 人）",
+    "playersPlaceholder": "选手 1\n选手 2\n选手 3\n选手 4\n选手 5\n选手 6\n选手 7\n选手 8",
+    "playerCount": "{count} 名选手",
+    "sampleButton": "载入示例",
+    "samplePlayers": "林致远\n陈思涵\n周明轩\n赵婉清\n吴浩然\n郑佳宁\n孙宇航\n许诺",
+    "clearButton": "清空",
+    "roundsLabel": "比赛轮次",
+    "roundsHint": "{count} 名选手推荐 {recommended} 轮（⌈log₂ N⌉）",
+    "scoringLabel": "计分制度",
+    "scoringChess": "1 / 0.5 / 0（棋牌与卡牌）",
+    "scoringSoccer": "3 / 1 / 0（体育与联赛）",
+    "pairingLabel": "首轮配对方式",
+    "pairingRandom": "随机洗牌配对",
+    "pairingSeeded": "种子对折配对（1 对 N/2+1）",
+    "startButton": "生成第 1 轮对阵",
+    "restartButton": "按当前配置重开",
+    "shareButton": "复制配置链接",
+    "shareCopied": "已复制链接！",
+    "sharedLoadedBanner": "已从隐私分享链接本地还原赛事配置，确认参数后点击生成第 1 轮即可开始。",
+    "errorTooFew": "请至少输入 {min} 名选手或队伍再开始瑞士轮赛事。",
+    "errorTooMany": "最多支持 {max} 名选手（当前已输入 {count} 名）。",
+    "tournamentHeading": "进行中的瑞士轮赛事",
+    "roundProgress": "第 {current} / {total} 轮",
+    "matchesProgress": "已录入 {completed}/{total} 场",
+    "resetButton": "重置赛事",
+    "roundTab": "第 {round} 轮",
+    "roundHeading": "第 {round} 轮对阵表",
+    "boardLabel": "第 {board} 台",
+    "vsLabel": "vs",
+    "byeBadge": "轮空 BYE",
+    "byeAutoWin": "自动计胜 (+{points})",
+    "resultHomeWin": "主胜",
+    "resultDraw": "平局",
+    "resultAwayWin": "客胜",
+    "nextRoundButton": "生成第 {round} 轮对阵",
+    "completeRoundHint": "请先录入第 {round} 轮剩余 {remaining} 场赛果，再生成下一轮对阵。",
+    "tournamentCompleteBanner": "全部 {total} 轮比赛已完成！最终积分榜与 Buchholz 对手分排名已更新。",
+    "standingsHeading": "实时积分榜",
+    "colRank": "排名",
+    "colPlayer": "选手 / 队伍",
+    "colPoints": "积分",
+    "colRecord": "胜-平-负",
+    "colBuchholz": "对手分",
+    "emptyState": "在左侧录入 4 至 64 名选手、设定轮次与计分制，点击按钮即可在浏览器本地生成第 1 轮对阵。",
+    "copyButton": "复制赛程与榜单",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "txtTitle": "瑞士轮赛程 — {players} 名选手 · 共 {rounds} 轮",
+    "txtStandingsHeader": "实时积分榜",
+    "txtRoundHeader": "第 {round} 轮",
+    "txtPending": "未录入",
+    "csvSection": "分区",
+    "csvRound": "轮次",
+    "csvBoard": "台次 / 排名",
+    "csvPlayerA": "主方 / 选手",
+    "csvPlayerB": "客方",
+    "csvResult": "赛果 / 积分",
+    "csvRecord": "胜-平-负",
+    "csvBuchholz": "Buchholz 对手分"
+  }
+}

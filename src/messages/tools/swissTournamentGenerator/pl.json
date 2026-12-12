@@ -1,0 +1,229 @@
+{
+  "name": "Generator Turnieju Systemem Szwajcarskim",
+  "summary": "Twórz kojarzenia dla 4–64 graczy bez eliminacji z automatyczną pauzą BYE, punktacją Buchholza na żywo i lokalnym eksportem CSV w przeglądarce.",
+  "seoKeywords": {
+    "primary": "turniej systemem szwajcarskim",
+    "secondary": [
+      "kojarzenie szwajcarskie",
+      "punktacja Buchholza",
+      "tabela wyników",
+      "pauza BYE"
+    ]
+  },
+  "meta": {
+    "title": "Turniej Systemem Szwajcarskim — Kojarzenie i Buchholz",
+    "description": "Darmowy generator: turniej systemem szwajcarskim dla 4–64 graczy. Kojarzenie szwajcarskie bez rewanżów, punktacja Buchholza i eksport CSV lokalnie."
+  },
+  "title": "Generator Turnieju Systemem Szwajcarskim",
+  "subtitle": "Kojarz od 4 do 64 zawodników lub drużyn bez odpadania, wprowadzaj wyniki runda po rundzie, licz punktację Buchholza na żywo i eksportuj lokalnie.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja: Turniej Systemem Szwajcarskim",
+    "howTo": "Jak przeprowadzić kojarzenie szwajcarskie",
+    "useCases": "Tabela wyników i pauza BYE w praktyce",
+    "faq": "Pytania o punktację Buchholza i zasady kojarzeń"
+  },
+  "directAnswer": "Generator na turniej systemem szwajcarskim kojarzy od 4 do 64 zawodników przez ⌈log₂ N⌉ rund bez eliminacji, zestawiając graczy o takim samym lub zbliżonym dorobku punktowym bez powtórek. Dzięki lokalnemu tasowaniu Web Crypto w 1. rundzie, automatycznej pauzie BYE i wartościowaniu Buchholza na żywo przeprowadzisz turnieje szachowe, karciane i esportowe bez wysyłania danych na serwer.",
+  "features": [
+    "Obsługa 4 do 64 graczy lub drużyn z automatyczną rekomendacją ⌈log₂ N⌉ rund i ręcznym wyborem 1–10 rund",
+    "1. runda losowana kryptograficznie przez Web Crypto Fisher–Yates lub parowana wg rozstawienia (1 z N/2+1)",
+    "Kojarzenie w grupach punktowych z przeszukiwaniem z nawrotami unikającym rewanżów oraz sprawiedliwą pauzą BYE",
+    "Dwa systemy punktacji (1/0,5/0 szachowo-karciany lub 3/1/0 ligowy) oraz bieżące wyliczanie punktacji Buchholza",
+    "W 100% lokalne działanie w przeglądarce, prywatny link z hashem konfiguracji oraz eksport do TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Liczba uczestników",
+      "value": "4 do 64 graczy (parzysta i nieparzysta)"
+    },
+    {
+      "label": "Zakres rund",
+      "value": "Auto ⌈log₂ N⌉ · ręcznie 1–10 rund"
+    },
+    {
+      "label": "Punktacja i dogrywka",
+      "value": "1/0,5/0 lub 3/1/0 · Buchholz na żywo"
+    },
+    {
+      "label": "Prywatność i eksport",
+      "value": "100% lokalnie · TXT, CSV i link prywatny"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz listę graczy i ustaw zasady",
+      "description": "Wklej od 4 do 64 nazw zawodników lub drużyn (po jednej w linii) albo wczytaj przykładową listę 8 osób. Pozostaw zalecane ⌈log₂ N⌉ rund lub zmień w zakresie 1–10, a następnie wybierz punktację 1/0,5/0 lub 3/1/0 oraz tryb 1. rundy."
+    },
+    {
+      "title": "Wprowadzaj wyniki po każdej rundzie",
+      "description": "Kliknij Rozpocznij turniej, aby utworzyć pary 1. rundy. Przy każdej szachownicy zaznacz wygraną G1, remis lub wygraną G2; przy nieparzystej liczbie graczy pauza BYE dolicza wygraną automatycznie, a tabela i Buchholz odświeżają się natychmiast."
+    },
+    {
+      "title": "Generuj kolejne rundy i eksportuj raport",
+      "description": "Po uzupełnieniu wszystkich partii bieżącej rundy kliknij Generuj następną rundę, aby skojarzyć graczy o zbliżonych punktach bez rewanżów. Przełączaj zakładki rund historycznych oraz kopiuj lub eksportuj zestawienia do TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kluby szachowe i szybkie kojarzenie szwajcarskie",
+      "description": "Prowadź weekendowe turnieje szachów szybkich, błyskawicznych i klasycznych, w których każdy zawodnik rozgrywa wszystkie rundy bez odpadania po jednej porażce, z wyrównywaniem kolorów."
+    },
+    {
+      "title": "Gry karciane TCG i automatyczna pauza BYE",
+      "description": "Organizuj lokalne turnieje Magic, Pokémon TCG, Lorcana czy Yu-Gi-Oh! dla 8–64 graczy, gdzie przy nieparzystej frekwencji pauzę automatycznie otrzymuje najniżej sklasyfikowany gracz bez wcześniejszej pauzy."
+    },
+    {
+      "title": "Kwalifikacje esportowe i przejrzysta tabela wyników",
+      "description": "Wyłoń czołową ósemkę z 16–64 drużyn w 4–6 rundach Counter-Strike, Rocket League lub bijatyk bez przeciągania rozgrywek systemem każdy z każdym."
+    },
+    {
+      "title": "Ligi planszowe z punktacją Buchholza",
+      "description": "Rozstrzygaj remisy punktowe w Go, Scrabble, Catan czy bitewniakach, nagradzając graczy, którzy mierzyli się z silniejszymi przeciwnikami."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator na turniej systemem szwajcarskim dobiera pary w kolejnych rundach?",
+      "answer": "Pierwsza runda korzysta z kryptograficznego tasowania Web Crypto Fisher–Yates lub parowania wg rozstawienia górnej połowy z dolną. Od 2. rundy algorytm sortuje po punktach i Buchholzu, unika rewanżów przeszukiwaniem z nawrotami oraz wyrównuje grę gospodarzem i gościem."
+    },
+    {
+      "question": "Ile rund warto rozegrać dla N zawodników?",
+      "answer": "Matematyczny standard zaleca ⌈log₂ N⌉ rund, co pozwala wyłonić jednego niepokonanego zwycięzcę: 2 rundy dla 4 graczy, 3 dla 8, 4 dla 9–16, 5 dla 17–32 oraz 6 rund dla 33–64 uczestników."
+    },
+    {
+      "question": "Jak wyliczana jest punktacja Buchholza w tabeli wyników?",
+      "answer": "Wartość Buchholza to suma bieżących punktów wszystkich rzeczywistych przeciwników, z którymi dany zawodnik dotychczas zagrał. Przy równej liczbie punktów wyższe miejsce zajmuje gracz z wyższym Buchholzem, ponieważ pokonywał trudniejszą ścieżkę."
+    },
+    {
+      "question": "Jak przydzielana jest pauza BYE przy nieparzystej liczbie graczy?",
+      "answer": "Przy nieparzystej obsadzie w każdej rundzie jedna pauza (BYE) trafia automatycznie do najniżej sklasyfikowanego zawodnika, który jeszcze nie pauzował. Otrzymuje on pełne punkty za wygraną (1 lub 3) bez podwójnych pauz, dopóki liczba rund nie przekroczy N."
+    },
+    {
+      "question": "Kiedy wybrać punktację 1/0,5/0, a kiedy 3/1/0?",
+      "answer": "System 1/0,5/0 jest standardem w szachach, Go i grach planszowych, gdzie dwa remisy równają się jednemu zwycięstwu. System 3/1/0 preferuje się w piłce nożnej, esporcie i ligach karcianych, by mocniej premiować wygrane."
+    },
+    {
+      "question": "Czy listy zawodników i wyniki są wysyłane na zewnętrzny serwer?",
+      "answer": "Wszystkie losowania Web Crypto, obliczenia kojarzeń, punktacja Buchholza i eksport CSV działają w 100% lokalnie w pamięci przeglądarki. Żadne nazwiska ani wyniki nie trafiają na serwer, a linki konfiguracji używają prywatnego hasha po stronie klienta."
+    }
+  ],
+  "guide": {
+    "title": "Tabela rund i porównanie najpopularniejszych systemów rozgrywek",
+    "intro": "Ten generator wspierający turniej systemem szwajcarskim łączy wzór logarytmiczny na liczbę rund, algorytm bez rewanżów i punktację Buchholza. Poniższe tabele matematyczne ułatwią zaplanowanie harmonogramu i dobór formatu.",
+    "scaleTableTitle": "Dokładna liczba rund i partii: System Szwajcarski vs. Każdy z każdym (4–64 graczy)",
+    "colPlayers": "Gracze (N)",
+    "colRounds": "Rundy ⌈log₂ N⌉",
+    "colPerRound": "Partie / Runda",
+    "colSwissTotal": "Łącznie Szwajcar",
+    "colRoundRobinTotal": "Liga N(N−1)/2",
+    "compareTitle": "System szwajcarski vs. Pucharowy (KO) vs. Każdy z każdym",
+    "compareIntro": "Wybór między systemem szwajcarskim, drabinką pucharową a ligą zależy od liczby uczestników, limitu czasu i tego, czy gracze mają rozegrać pełny dystans.",
+    "compareColFactor": "Kryterium porównania",
+    "compareColSwiss": "System szwajcarski",
+    "compareColElimination": "System pucharowy (KO)",
+    "compareColRoundRobin": "Każdy z każdym (Round Robin)",
+    "compareRows": {
+      "rounds": {
+        "label": "Wymagane rundy",
+        "swiss": "⌈log₂ N⌉ (np. 4 dla 16 graczy)",
+        "elimination": "⌈log₂ N⌉ (4 dla 16 graczy)",
+        "roundRobin": "N − 1 parz. / N nieparz. (15 dla 16)"
+      },
+      "elimination": {
+        "label": "Eliminacja",
+        "swiss": "Brak — wszyscy grają do końca",
+        "elimination": "Odpadnięcie po 1. porażce",
+        "roundRobin": "Brak — każdy gra z każdym"
+      },
+      "matches16": {
+        "label": "Liczba partii (16 graczy)",
+        "swiss": "32 partie łącznie",
+        "elimination": "15 partii łącznie",
+        "roundRobin": "120 partii łącznie"
+      },
+      "tiebreaker": {
+        "label": "Dokładność rankingu",
+        "swiss": "Wysoka w czołówce dzięki Buchholzowi",
+        "elimination": "Pewnie wyłania wyłącznie 1. miejsce",
+        "roundRobin": "Pełna klasyfikacja każdy z każdym"
+      },
+      "bestFor": {
+        "label": "Najlepsze zastosowanie",
+        "swiss": "Szachy, TCG i kwalifikacje esport (8–64)",
+        "elimination": "Szybkie puchary i fazy play-off",
+        "roundRobin": "Małe ligi od 4 do 12 drużyn"
+      }
+    },
+    "algorithmTitle": "Bezstronne kojarzenie i wzór Buchholza",
+    "algorithmBody": "Losowanie 1. rundy wykorzystuje window.crypto.getRandomValues() z próbkowaniem odrzucającym i tasowaniem Fisher–Yates. Kolejne rundy sortują graczy po punktach i Buchholzu, zapobiegają rewanżom metodą nawrotów i równoważą strony.",
+    "privacyTitle": "100% obliczeń lokalnie bez wysyłania danych",
+    "privacyBody": "Wszystkie listy uczestników, pary rund, wyniki i pliki CSV powstają wyłącznie w pamięci Twojej przeglądarki. Żadne dane nie są przesyłane na serwery, a linki konfiguracyjne zapisują ustawienia w prywatnym hashu URL.",
+    "relatedToolsPrompt": "Potrzebujesz drabinki pucharowej, tabeli każdy z każdym, Chess960 albo kolejności draftu?",
+    "linkBracket": "Generator Drabinki Turniejowej",
+    "linkRoundRobin": "Generator Każdy z Każdym",
+    "linkChess960": "Generator Chess960",
+    "linkDraftOrder": "Generator Kolejności Draftu"
+  },
+  "ui": {
+    "setupHeading": "Konfiguracja turnieju",
+    "playersLabel": "Gracze lub drużyny (po jednym w linii, 4–64)",
+    "playersPlaceholder": "Gracz 1\nGracz 2\nGracz 3\nGracz 4\nGracz 5\nGracz 6\nGracz 7\nGracz 8",
+    "playerCount": "{count} graczy",
+    "sampleButton": "Wczytaj przykład",
+    "samplePlayers": "Jan Kowalski\nAnna Nowak\nPiotr Wiśniewski\nKatarzyna Wójcik\nMichał Kamiński\nZuzanna Zielińska\nJakub Szymański\nMaja Woźniak",
+    "clearButton": "Wyczyść",
+    "roundsLabel": "Liczba rund",
+    "roundsHint": "Zalecane dla {count} graczy: {recommended} rund (⌈log₂ N⌉)",
+    "scoringLabel": "System punktacji",
+    "scoringChess": "1 / 0,5 / 0 (Szachy i TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Sport i Liga)",
+    "pairingLabel": "Kojarzenie 1. rundy",
+    "pairingRandom": "Losowe tasowanie",
+    "pairingSeeded": "Rozstawienie (1 vs N/2+1)",
+    "startButton": "Rozpocznij turniej",
+    "restartButton": "Uruchom ponownie",
+    "shareButton": "Udostępnij konfigurację",
+    "shareCopied": "Skopiowano link!",
+    "sharedLoadedBanner": "Wczytano udostępnioną konfigurację lokalnie z prywatnego linku. Kliknij Rozpocznij turniej, aby zacząć.",
+    "errorTooFew": "Wpisz co najmniej {min} graczy lub drużyn, aby rozpocząć turniej.",
+    "errorTooMany": "Obsługiwane maksimum to {max} graczy (obecnie {count}).",
+    "tournamentHeading": "Aktywny turniej szwajcarski",
+    "roundProgress": "Runda {current} z {total}",
+    "matchesProgress": "Zapisano {completed}/{total} partii",
+    "resetButton": "Resetuj",
+    "roundTab": "R{round}",
+    "roundHeading": "Pary — Runda {round}",
+    "boardLabel": "Stół {board}",
+    "vsLabel": "vs",
+    "byeBadge": "Pauza BYE",
+    "byeAutoWin": "Auto-wygrana (+{points})",
+    "resultHomeWin": "G1 Wygrywa",
+    "resultDraw": "Remis",
+    "resultAwayWin": "G2 Wygrywa",
+    "nextRoundButton": "Generuj rundę {round}",
+    "completeRoundHint": "Wprowadź pozostałe {remaining} partii w rundzie {round}, aby wygenerować następną rundę.",
+    "tournamentCompleteBanner": "Wszystkie {total} rund zakończone! Końcowa tabela wyników i punktacja Buchholza są gotowe poniżej.",
+    "standingsHeading": "Tabela na żywo",
+    "colRank": "#",
+    "colPlayer": "Gracz / Drużyna",
+    "colPoints": "Pkt",
+    "colRecord": "Z-R-P",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Wpisz 4–64 graczy po lewej, ustaw rundy i punktację, a następnie kliknij Rozpocznij turniej.",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "txtTitle": "Turniej Szwajcarski — {players} graczy · {rounds} rund",
+    "txtStandingsHeader": "Tabela",
+    "txtRoundHeader": "Runda {round}",
+    "txtPending": "Oczekuje",
+    "csvSection": "Sekcja",
+    "csvRound": "Runda",
+    "csvBoard": "Stół / Miejsce",
+    "csvPlayerA": "Gracz 1",
+    "csvPlayerB": "Gracz 2",
+    "csvResult": "Wynik / Punkty",
+    "csvRecord": "Z-R-P",
+    "csvBuchholz": "Buchholz"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "name": "Trình Tạo Lịch Giải Thụy Sĩ",
+  "summary": "Tạo lịch thi đấu hệ Thụy Sĩ không loại trực tiếp cho 4–64 người chơi, tự động miễn đấu BYE khi lẻ người, tính hệ số Buchholz trực tiếp và xuất CSV cục bộ.",
+  "seoKeywords": {
+    "primary": "giải Thụy Sĩ",
+    "secondary": [
+      "ghép cặp Thụy Sĩ",
+      "hệ số Buchholz",
+      "bảng xếp hạng",
+      "không loại trực tiếp"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Lịch Giải Thụy Sĩ — Ghép Cặp & Hệ Số Buchholz",
+    "description": "Công cụ tạo lịch giải Thụy Sĩ miễn phí cho 4–64 người: ghép cặp Thụy Sĩ tránh tái đấu, tính hệ số Buchholz trực tiếp và xuất CSV ngay trên trình duyệt."
+  },
+  "title": "Trình Tạo Lịch Giải Thụy Sĩ",
+  "subtitle": "Ghép cặp 4–64 người chơi không loại trực tiếp, nhập kết quả từng vòng, tính Buchholz trực tiếp và xuất CSV cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Tạo Lịch Giải Thụy Sĩ",
+    "howTo": "Cách Vận Hành Ghép Cặp Thụy Sĩ",
+    "useCases": "Ứng Dụng Thi Đấu Không Loại Trực Tiếp",
+    "faq": "Câu Hỏi Về Hệ Số Buchholz & Bảng Xếp Hạng"
+  },
+  "directAnswer": "Trình tạo lịch giải Thụy Sĩ ghép 4–64 người chơi qua ⌈log₂ N⌉ vòng không loại trực tiếp, ưu tiên đồng điểm và tránh tái đấu. Vòng 1 xáo trộn Web Crypto cục bộ, tự xử lý BYE và tính Buchholz trực tiếp trên trình duyệt không tải lên máy chủ.",
+  "features": [
+    "Hỗ trợ 4 đến 64 kỳ thủ hoặc đội với gợi ý tự động ⌈log₂ N⌉ vòng và tùy chỉnh thủ công từ 1 đến 10 vòng",
+    "Vòng 1 hỗ trợ bốc thăm ngẫu nhiên Web Crypto Fisher–Yates công bằng hoặc xếp hạt giống gập nửa (1 gặp N/2+1)",
+    "Các vòng sau tự nhóm theo điểm số, tìm kiếm quay lui tránh trùng đối thủ và tự động trao BYE cho hạng cuối chưa nhận",
+    "Tích hợp hai thang điểm 1/0,5/0 (cờ vua, thẻ bài) và 3/1/0 (thể thao, giải đấu) kèm hệ số Buchholz cập nhật trực tiếp",
+    "Chạy 100% cục bộ trong trình duyệt, chia sẻ cấu hình qua hash riêng tư, sao chép nhanh và xuất tệp TXT hoặc CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Quy mô người chơi",
+      "value": "4 đến 64 đấu thủ (chẵn hoặc lẻ có BYE)"
+    },
+    {
+      "label": "Số vòng thi đấu",
+      "value": "Tự động ⌈log₂ N⌉ · chỉnh tay 1–10 vòng"
+    },
+    {
+      "label": "Thang điểm & Phụ số",
+      "value": "1/0,5/0 hoặc 3/1/0 · Buchholz trực tiếp"
+    },
+    {
+      "label": "Riêng tư & Xuất tệp",
+      "value": "100% cục bộ · TXT, CSV & liên kết hash"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Nhập danh sách đấu thủ và chọn luật",
+      "description": "Nhập 4–64 tên người chơi hoặc tải mẫu 8 người. Dùng ⌈log₂ N⌉ vòng gợi ý (chỉnh tay 1–10), chọn điểm 1/0,5/0 hay 3/1/0 và kiểu bốc thăm vòng 1."
+    },
+    {
+      "title": "Ghi nhận kết quả từng ván đấu",
+      "description": "Nhấn Bắt đầu giải để tạo vòng 1 rồi chọn P1 Thắng, Hòa hoặc P2 Thắng; số lẻ tự cộng thắng BYE và cập nhật điểm, Buchholz tức thì."
+    },
+    {
+      "title": "Tạo vòng kế tiếp và xuất báo cáo",
+      "description": "Hoàn tất vòng hiện tại rồi nhấn Tạo vòng tiếp theo để ghép cùng điểm không tái đấu. Xem lại vòng cũ hoặc xuất TXT và CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Câu lạc bộ cờ vua và ghép cặp Thụy Sĩ nhanh",
+      "description": "Tổ chức cờ nhanh, cờ chớp nơi mọi kỳ thủ đánh đủ vòng dù thua sớm và cân bằng lượt đi tiên."
+    },
+    {
+      "title": "Giải thẻ bài TCG theo thể thức không loại trực tiếp",
+      "description": "Chạy sự kiện Pokémon TCG, Magic, Yu-Gi-Oh! 8–64 người, giữ người mới lẫn ứng viên top 8 đấu tới vòng cuối."
+    },
+    {
+      "title": "Vòng loại eSports với bảng xếp hạng minh bạch",
+      "description": "Lọc top 8 từ 16–64 đội Counter-Strike hoặc Rocket League trong 4–6 vòng nhanh gọn hơn vòng tròn."
+    },
+    {
+      "title": "Giải board game phân hạng bằng hệ số Buchholz",
+      "description": "Phá thế đồng điểm trong Cờ vây, Catan, Scrabble bằng tổng điểm đối thủ để thưởng lịch đấu khó."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo lịch giải Thụy Sĩ sắp xếp cặp đấu từng vòng như thế nào?",
+      "answer": "Vòng 1 dùng xáo trộn Web Crypto Fisher–Yates hoặc hạt giống gập đôi. Từ vòng 2, thuật toán xếp theo điểm và Buchholz, quay lui tránh tái đấu và cân bằng lượt đi."
+    },
+    {
+      "question": "Với N người tham gia nên tổ chức bao nhiêu vòng?",
+      "answer": "Công thức chuẩn là ⌈log₂ N⌉ vòng: 4 người 2 vòng, 8 người 3 vòng, 9–16 người 4 vòng, 17–32 người 5 vòng và 33–64 người 6 vòng."
+    },
+    {
+      "question": "Hệ số Buchholz trong bảng xếp hạng được tính ra sao?",
+      "answer": "Buchholz là tổng điểm hiện tại của tất cả đối thủ thực tế đã gặp (không tính BYE). Khi đồng điểm, người có Buchholz cao hơn sẽ xếp trên."
+    },
+    {
+      "question": "Điều gì xảy ra khi số lượng người chơi là số lẻ?",
+      "answer": "Số lẻ tự trao 1 suất BYE mỗi vòng cho hạng thấp nhất chưa nhận BYE, cộng điểm thắng trọn vẹn (1 hoặc 3) và không lặp khi vòng không vượt N."
+    },
+    {
+      "question": "Nên chọn thang điểm 1/0,5/0 hay 3/1/0?",
+      "answer": "Thang 1/0,5/0 chuẩn cho cờ vua, cờ vây (2 hòa bằng 1 thắng); thang 3/1/0 hợp bóng đá, eSports và thẻ bài để khuyến khích thắng trực diện."
+    },
+    {
+      "question": "Danh sách vận động viên và tỷ số có bị gửi lên máy chủ không?",
+      "answer": "Mọi xáo trộn Web Crypto, quay lui tránh tái đấu, tính Buchholz và xuất CSV chạy 100% cục bộ trong trình duyệt, không gửi dữ liệu lên máy chủ."
+    }
+  ],
+  "guide": {
+    "title": "Bảng Tra Số Vòng & So Sánh Các Thể Thức Thi Đấu",
+    "intro": "Bộ máy tạo lịch giải Thụy Sĩ kết hợp công thức logarit, quay lui tránh tái đấu và chỉ số Buchholz. Xem bảng toán học dưới đây để chọn thể thức phù hợp.",
+    "scaleTableTitle": "So sánh số vòng & tổng số trận chính xác: Hệ Thụy Sĩ vs Vòng Tròn Một Lượt (4–64 người)",
+    "colPlayers": "Số người (N)",
+    "colRounds": "Số vòng ⌈log₂ N⌉",
+    "colPerRound": "Trận / Vòng",
+    "colSwissTotal": "Tổng trận Thụy Sĩ",
+    "colRoundRobinTotal": "Vòng tròn N(N−1)/2",
+    "compareTitle": "Hệ Thụy Sĩ vs Loại Trực Tiếp vs Đấu Vòng Tròn",
+    "compareIntro": "Chọn thể thức phù hợp tùy vào số người chơi, thời gian tổ chức và trải nghiệm không bị loại sớm.",
+    "compareColFactor": "Tiêu chí so sánh",
+    "compareColSwiss": "Hệ Thụy Sĩ (Swiss)",
+    "compareColElimination": "Loại trực tiếp (Knockout)",
+    "compareColRoundRobin": "Vòng tròn một lượt",
+    "compareRows": {
+      "rounds": {
+        "label": "Số vòng cần thiết",
+        "swiss": "⌈log₂ N⌉ (vd. 4 vòng cho 16 người)",
+        "elimination": "⌈log₂ N⌉ (4 vòng cho 16 người)",
+        "roundRobin": "N − 1 chẵn / N lẻ (15 vòng cho 16)"
+      },
+      "elimination": {
+        "label": "Luật loại trừ",
+        "swiss": "Không loại — ai cũng đánh hết vòng",
+        "elimination": "Thua 1 trận bị loại ngay lập tức",
+        "roundRobin": "Không loại — gặp toàn bộ đối thủ"
+      },
+      "matches16": {
+        "label": "Tổng số trận (16 người)",
+        "swiss": "Tổng cộng 32 trận",
+        "elimination": "Tổng cộng 15 trận",
+        "roundRobin": "Tổng cộng 120 trận"
+      },
+      "tiebreaker": {
+        "label": "Độ chính xác thứ hạng",
+        "swiss": "Rất cao ở nhóm đầu nhờ Buchholz",
+        "elimination": "Chỉ xác định chặt chẽ ngôi vô địch",
+        "roundRobin": "Phân định thứ hạng đầy đủ mọi cặp"
+      },
+      "bestFor": {
+        "label": "Phù hợp nhất cho",
+        "swiss": "Cờ vua, TCG, vòng loại eSports (8–64)",
+        "elimination": "Cúp ngắn ngày và vòng play-off",
+        "roundRobin": "Giải đấu nhỏ từ 4–12 đội"
+      }
+    },
+    "algorithmTitle": "Thuật Toán Ghép Cặp Không Thiên Lệch & Công Thức Buchholz",
+    "algorithmBody": "Vòng 1 ngẫu nhiên dùng window.crypto.getRandomValues() và Fisher–Yates. Các vòng sau xếp theo điểm, Buchholz và quay lui tránh tái đấu.",
+    "privacyTitle": "Chạy 100% Cục Bộ & Biên Giới Không Tải Lên",
+    "privacyBody": "Danh sách, lịch đấu, điểm số và tệp CSV chạy hoàn toàn trong bộ nhớ trình duyệt, không gửi máy chủ; liên kết chia sẻ chỉ dùng hash riêng tư.",
+    "relatedToolsPrompt": "Cần nhánh đấu loại trực tiếp, lịch vòng tròn, Chess960 hoặc thứ tự draft?",
+    "linkBracket": "Tạo Nhánh Đấu Loại Trực Tiếp",
+    "linkRoundRobin": "Tạo Lịch Đấu Vòng Tròn",
+    "linkChess960": "Tạo Thế Cờ Chess960",
+    "linkDraftOrder": "Tạo Thứ Tự Draft"
+  },
+  "ui": {
+    "setupHeading": "Thiết lập giải đấu",
+    "playersLabel": "Vận động viên hoặc đội (mỗi dòng một tên, 4–64)",
+    "playersPlaceholder": "Kỳ thủ 1\nKỳ thủ 2\nKỳ thủ 3\nKỳ thủ 4\nKỳ thủ 5\nKỳ thủ 6\nKỳ thủ 7\nKỳ thủ 8",
+    "playerCount": "{count} người chơi",
+    "sampleButton": "Tải mẫu",
+    "samplePlayers": "Nguyễn Minh Anh\nTrần Gia Bảo\nLê Thu Hà\nPhạm Đức Huy\nHoàng Khánh Linh\nVũ Quang Minh\nĐặng Ngọc Nhi\nBùi Tuấn Kiệt",
+    "clearButton": "Xóa",
+    "roundsLabel": "Số vòng đấu",
+    "roundsHint": "Gợi ý cho {count} người: {recommended} vòng (⌈log₂ N⌉)",
+    "scoringLabel": "Thang tính điểm",
+    "scoringChess": "1 / 0,5 / 0 (Cờ vua & TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Thể thao & Giải đấu)",
+    "pairingLabel": "Ghép cặp vòng 1",
+    "pairingRandom": "Xáo trộn ngẫu nhiên",
+    "pairingSeeded": "Hạt giống gập đôi (1 vs N/2+1)",
+    "startButton": "Bắt đầu giải",
+    "restartButton": "Khởi tạo lại",
+    "shareButton": "Chia sẻ cấu hình",
+    "shareCopied": "Đã sao chép liên kết!",
+    "sharedLoadedBanner": "Đã nạp cấu hình giải đấu cục bộ từ liên kết riêng tư. Nhấn Bắt đầu giải khi sẵn sàng.",
+    "errorTooFew": "Nhập ít nhất {min} người chơi hoặc đội để bắt đầu giải đấu.",
+    "errorTooMany": "Hỗ trợ tối đa {max} người chơi (hiện tại {count}).",
+    "tournamentHeading": "Giải Thụy Sĩ đang diễn ra",
+    "roundProgress": "Vòng {current} / {total}",
+    "matchesProgress": "Đã nhập {completed}/{total} trận",
+    "resetButton": "Đặt lại",
+    "roundTab": "V{round}",
+    "roundHeading": "Cặp đấu — Vòng {round}",
+    "boardLabel": "Bàn {board}",
+    "vsLabel": "vs",
+    "byeBadge": "Miễn đấu BYE",
+    "byeAutoWin": "Tự thắng (+{points})",
+    "resultHomeWin": "P1 Thắng",
+    "resultDraw": "Hòa",
+    "resultAwayWin": "P2 Thắng",
+    "nextRoundButton": "Tạo vòng {round}",
+    "completeRoundHint": "Nhập nốt {remaining} trận còn lại của vòng {round} để tạo vòng tiếp theo.",
+    "tournamentCompleteBanner": "Đã hoàn thành cả {total} vòng đấu! Bảng xếp hạng chung cuộc và hệ số Buchholz đã sẵn sàng bên dưới.",
+    "standingsHeading": "Bảng xếp hạng trực tiếp",
+    "colRank": "#",
+    "colPlayer": "Đấu thủ / Đội",
+    "colPoints": "Điểm",
+    "colRecord": "T-H-B",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Nhập 4–64 người chơi ở khung bên trái, chọn số vòng và thang điểm rồi nhấn Bắt đầu giải.",
+    "copyButton": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "txtTitle": "Giải Thụy Sĩ — {players} người chơi · {rounds} vòng",
+    "txtStandingsHeader": "Bảng xếp hạng",
+    "txtRoundHeader": "Vòng {round}",
+    "txtPending": "Chưa có",
+    "csvSection": "Mục",
+    "csvRound": "Vòng",
+    "csvBoard": "Bàn / Hạng",
+    "csvPlayerA": "Đấu thủ 1",
+    "csvPlayerB": "Đấu thủ 2",
+    "csvResult": "Kết quả / Điểm",
+    "csvRecord": "T-H-B",
+    "csvBuchholz": "Buchholz"
+  }
+}

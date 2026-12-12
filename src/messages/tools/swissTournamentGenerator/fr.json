@@ -1,0 +1,229 @@
+{
+  "name": "Générateur de Tournoi Système Suisse",
+  "summary": "Créez des appariements suisses sans élimination pour 4 à 64 joueurs avec gestion automatique des exempts (BYE), départage Buchholz en direct et export CSV local.",
+  "seoKeywords": {
+    "primary": "tournoi système suisse",
+    "secondary": [
+      "appariement suisse",
+      "départage Buchholz",
+      "classement tournoi",
+      "rondes sans élimination"
+    ]
+  },
+  "meta": {
+    "title": "Tournoi Système Suisse — Appariement & Départage Buchholz",
+    "description": "Générateur gratuit de tournoi système suisse pour 4–64 joueurs : appariement suisse équitable, départage Buchholz en direct et export CSV local."
+  },
+  "title": "Générateur de Tournoi Système Suisse",
+  "subtitle": "Appariez 4 à 64 joueurs ou équipes sans élimination directe, saisissez les scores ronde par ronde, calculez le départage Buchholz en direct et exportez localement.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Tournoi Système Suisse",
+    "howTo": "Comment gérer un appariement suisse",
+    "useCases": "Rondes sans élimination et usages compétitifs",
+    "faq": "Questions sur le départage Buchholz et le classement tournoi"
+  },
+  "directAnswer": "Un générateur de tournoi système suisse apparie 4 à 64 joueurs sur ⌈log₂ N⌉ rondes sans élimination, en opposant des scores proches sans revanches. Grâce au mélange Web Crypto local en ronde 1, aux exempts BYE automatiques et au départage Buchholz en direct, organisez échecs, TCG et esport sans envoi serveur.",
+  "features": [
+    "Prend en charge 4 à 64 joueurs ou équipes avec recommandation automatique de ⌈log₂ N⌉ rondes et réglage manuel de 1 à 10 rondes",
+    "Tirage de ronde 1 par mélange cryptographique Web Crypto Fisher–Yates ou pliage par têtes de série (1 contre N/2+1)",
+    "Appariement par groupe de points avec recherche par retour arrière pour éviter les revanches et attribution automatique de l'exempt",
+    "Barème échecs/TCG (1 / 0,5 / 0) ou barème ligue (3 / 1 / 0) avec calcul instantané du classement et du départage Buchholz",
+    "Exécution 100 % locale dans le navigateur avec partage privé par hash, copie rapide et export TXT ou CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité joueurs",
+      "value": "4 à 64 joueurs (pair ou impair avec BYE)"
+    },
+    {
+      "label": "Nombre de rondes",
+      "value": "Auto ⌈log₂ N⌉ · manuel 1 à 10 rondes"
+    },
+    {
+      "label": "Barème & Départage",
+      "value": "1/0,5/0 ou 3/1/0 · Buchholz en direct"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100 % local · TXT, CSV et lien privé"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisir la liste des participants et les règles",
+      "description": "Collez 4 à 64 noms ou chargez l'exemple de 8 joueurs. Gardez les ⌈log₂ N⌉ rondes recommandées (ou 1–10), choisissez 1/0,5/0 ou 3/1/0 et le tirage aléatoire ou par têtes de série."
+    },
+    {
+      "title": "Enregistrer les résultats de chaque ronde",
+      "description": "Démarrez le tournoi pour créer la ronde 1, puis cliquez victoire J1, nul ou victoire J2 ; en effectif impair, l'exempt BYE gagne automatiquement et le tableau s'actualise."
+    },
+    {
+      "title": "Générer la ronde suivante et exporter",
+      "description": "Une fois la ronde complète, générez la suivante par groupes de points sans revanches. Parcourez l'historique par onglet et exportez appariements et classement en TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Clubs d'échecs et appariement suisse en direct",
+      "description": "Organisez des tournois rapides, blitz ou classiques où chaque joueur dispute toutes les rondes malgré une défaite initiale, avec équilibrage des côtés."
+    },
+    {
+      "title": "Jeux de cartes à collectionner en rondes sans élimination",
+      "description": "Animez des tournois Magic, Pokémon TCG ou Yu-Gi-Oh! de 8 à 64 joueurs pour garder débutants et prétendants au top 8 en lice jusqu'à la fin."
+    },
+    {
+      "title": "Qualifications esport et classement tournoi précis",
+      "description": "Qualifiez un top 8 parmi 16 à 64 équipes en 4 à 6 rondes sur Counter-Strike, Rocket League ou jeux de combat sans la lourdeur d'un championnat intégral."
+    },
+    {
+      "title": "Ligues de jeux de société avec départage Buchholz",
+      "description": "Tranchez les égalités de points au Go, Scrabble, Catane ou wargames sur table en valorisant les joueurs ayant affronté les adversaires les mieux classés."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur de tournoi système suisse apparie-t-il chaque ronde ?",
+      "answer": "La ronde 1 utilise un mélange sans biais Web Crypto Fisher–Yates ou un pliage par têtes de série moitié haute contre moitié basse. Dès la ronde 2, les joueurs sont triés par points et Buchholz, regroupés par score et appariés par retour arrière sans revanche tout en équilibrant les côtés."
+    },
+    {
+      "question": "Combien de rondes faut-il prévoir pour N joueurs ?",
+      "answer": "La règle mathématique recommande ⌈log₂ N⌉ rondes afin de dégager théoriquement un unique vainqueur invaincu : 2 rondes pour 4 joueurs, 3 pour 8 joueurs, 4 pour 9 à 16 joueurs, 5 pour 17 à 32 joueurs et 6 rondes pour 33 à 64 joueurs."
+    },
+    {
+      "question": "Comment est calculé le départage Buchholz dans le classement tournoi ?",
+      "answer": "Le score Buchholz correspond à la somme des points totaux actuels de tous les adversaires réellement affrontés par un joueur. En cas d'égalité de points, le compétiteur au Buchholz supérieur a affronté une opposition plus relevée et prend l'avantage."
+    },
+    {
+      "question": "Que se passe-t-il lorsque le nombre de joueurs est impair ?",
+      "answer": "Un effectif impair attribue un exempt (BYE) par ronde au joueur le moins bien classé n'en ayant pas encore eu, avec victoire complète (1 ou 3 points) sans doublon tant que les rondes ne dépassent pas N."
+    },
+    {
+      "question": "Faut-il choisir le barème 1/0,5/0 ou le barème 3/1/0 ?",
+      "answer": "Le barème 1/0,5/0 est la norme aux échecs, au Go et dans de nombreux jeux de table où deux nuls équivalent à une victoire. Le barème 3/1/0 convient mieux au football, à l'esport et aux ligues de cartes souhaitant récompenser davantage les victoires franches."
+    },
+    {
+      "question": "Mes listes de joueurs et scores sont-ils envoyés sur un serveur ?",
+      "answer": "Tous les tirages Web Crypto, appariements sans revanche, scores Buchholz et exports CSV tournent 100 % localement dans votre navigateur ; aucune donnée n'est envoyée à un serveur."
+    }
+  ],
+  "guide": {
+    "title": "Table des rondes et comparaison des formats de compétition",
+    "intro": "Ce générateur de tournoi système suisse combine formule logarithmique des rondes, algorithme sans revanche et évaluation Buchholz. Consultez les tableaux mathématiques ci-dessous pour dimensionner vos rondes et comparer les formats.",
+    "scaleTableTitle": "Nombre exact de rondes et de matchs : Système Suisse vs Championnat intégral (4–64 joueurs)",
+    "colPlayers": "Joueurs (N)",
+    "colRounds": "Rondes ⌈log₂ N⌉",
+    "colPerRound": "Matchs / Ronde",
+    "colSwissTotal": "Total matchs Suisse",
+    "colRoundRobinTotal": "Championnat N(N−1)/2",
+    "compareTitle": "Système Suisse vs Élimination Directe vs Championnat (Round Robin)",
+    "compareIntro": "Le choix entre suisse, arbre à élimination directe et toutes rondes dépend de l'effectif, du temps disponible et de la volonté de maintenir tous les joueurs en lice.",
+    "compareColFactor": "Critère de comparaison",
+    "compareColSwiss": "Système Suisse",
+    "compareColElimination": "Élimination directe",
+    "compareColRoundRobin": "Championnat simple",
+    "compareRows": {
+      "rounds": {
+        "label": "Rondes nécessaires",
+        "swiss": "⌈log₂ N⌉ (ex. 4 rondes pour 16 joueurs)",
+        "elimination": "⌈log₂ N⌉ (4 rondes pour 16 joueurs)",
+        "roundRobin": "N − 1 pair / N impair (15 pour 16)"
+      },
+      "elimination": {
+        "label": "Règle d'élimination",
+        "swiss": "Aucune — tous jouent chaque ronde",
+        "elimination": "Éliminé dès la première défaite",
+        "roundRobin": "Aucune — chacun affronte tous les autres"
+      },
+      "matches16": {
+        "label": "Total matchs (16 joueurs)",
+        "swiss": "32 matchs au total",
+        "elimination": "15 matchs au total",
+        "roundRobin": "120 matchs au total"
+      },
+      "tiebreaker": {
+        "label": "Précision du classement",
+        "swiss": "Très fiable en tête grâce au Buchholz",
+        "elimination": "Désigne strictement le 1er uniquement",
+        "roundRobin": "Classement complet deux à deux"
+      },
+      "bestFor": {
+        "label": "Cas d'usage idéaux",
+        "swiss": "Échecs, TCG, qualifications esport (8–64)",
+        "elimination": "Coupes rapides et phases finales",
+        "roundRobin": "Petites ligues de 4 à 12 équipes"
+      }
+    },
+    "algorithmTitle": "Appariement sans biais et formule de départage Buchholz",
+    "algorithmBody": "Le tirage aléatoire de la ronde 1 repose sur window.crypto.getRandomValues() avec échantillonnage par rejet et mélange Fisher–Yates. Les rondes suivantes trient par points et Buchholz, appliquent une recherche par retour arrière anti-revanche et alternent les côtés domicile/extérieur.",
+    "privacyTitle": "Exécution 100 % locale et confidentialité zéro envoi",
+    "privacyBody": "Listes de joueurs, rondes, scores et fichiers CSV sont traités uniquement dans la mémoire locale du navigateur. Aucun transfert serveur n'a lieu et les liens utilisent un hash privé.",
+    "relatedToolsPrompt": "Besoin d'un arbre à élimination, d'un championnat toutes rondes, de Chess960 ou d'un ordre de draft ?",
+    "linkBracket": "Générateur d'arbre de tournoi",
+    "linkRoundRobin": "Générateur de championnat",
+    "linkChess960": "Générateur Chess960",
+    "linkDraftOrder": "Générateur d'ordre de draft"
+  },
+  "ui": {
+    "setupHeading": "Configuration du tournoi",
+    "playersLabel": "Joueurs ou équipes (un par ligne, 4–64)",
+    "playersPlaceholder": "Joueur 1\nJoueur 2\nJoueur 3\nJoueur 4\nJoueur 5\nJoueur 6\nJoueur 7\nJoueur 8",
+    "playerCount": "{count} joueurs",
+    "sampleButton": "Charger un exemple",
+    "samplePlayers": "Camille Laurent\nLucas Moreau\nChloé Bernard\nHugo Dubois\nLéa Thomas\nNathan Robert\nManon Richard\nThéo Petit",
+    "clearButton": "Effacer",
+    "roundsLabel": "Nombre de rondes",
+    "roundsHint": "Recommandé pour {count} joueurs : {recommended} rondes (⌈log₂ N⌉)",
+    "scoringLabel": "Barème de points",
+    "scoringChess": "1 / 0,5 / 0 (Échecs & TCG)",
+    "scoringSoccer": "3 / 1 / 0 (Sports & Ligue)",
+    "pairingLabel": "Appariement ronde 1",
+    "pairingRandom": "Tirage aléatoire",
+    "pairingSeeded": "Têtes de série (1 vs N/2+1)",
+    "startButton": "Démarrer le tournoi",
+    "restartButton": "Redémarrer",
+    "shareButton": "Partager la config",
+    "shareCopied": "Lien copié !",
+    "sharedLoadedBanner": "Configuration partagée chargée localement depuis le lien privé. Cliquez sur Démarrer le tournoi pour lancer.",
+    "errorTooFew": "Saisissez au moins {min} joueurs ou équipes pour lancer le tournoi.",
+    "errorTooMany": "Maximum {max} joueurs pris en charge (actuellement {count}).",
+    "tournamentHeading": "Tournoi suisse en cours",
+    "roundProgress": "Ronde {current} sur {total}",
+    "matchesProgress": "{completed}/{total} matchs saisis",
+    "resetButton": "Réinitialiser",
+    "roundTab": "R{round}",
+    "roundHeading": "Appariements — Ronde {round}",
+    "boardLabel": "Table {board}",
+    "vsLabel": "vs",
+    "byeBadge": "Exempt BYE",
+    "byeAutoWin": "Victoire auto (+{points})",
+    "resultHomeWin": "J1 Gagne",
+    "resultDraw": "Nul",
+    "resultAwayWin": "J2 Gagne",
+    "nextRoundButton": "Générer la ronde {round}",
+    "completeRoundHint": "Saisissez les {remaining} match(s) restant(s) de la ronde {round} pour générer la suivante.",
+    "tournamentCompleteBanner": "Les {total} rondes sont terminées ! Le classement final et le départage Buchholz sont prêts ci-dessous.",
+    "standingsHeading": "Classement en direct",
+    "colRank": "#",
+    "colPlayer": "Joueur / Équipe",
+    "colPoints": "Pts",
+    "colRecord": "V-N-D",
+    "colBuchholz": "Buchholz",
+    "emptyState": "Entrez 4 à 64 joueurs à gauche, choisissez les rondes et le barème, puis cliquez sur Démarrer le tournoi.",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "txtTitle": "Tournoi Suisse — {players} joueurs · {rounds} rondes",
+    "txtStandingsHeader": "Classement",
+    "txtRoundHeader": "Ronde {round}",
+    "txtPending": "En attente",
+    "csvSection": "Section",
+    "csvRound": "Ronde",
+    "csvBoard": "Table / Rang",
+    "csvPlayerA": "Joueur 1",
+    "csvPlayerB": "Joueur 2",
+    "csvResult": "Résultat / Points",
+    "csvRecord": "V-N-D",
+    "csvBuchholz": "Buchholz"
+  }
+}
