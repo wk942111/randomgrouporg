@@ -103,20 +103,30 @@ function Coin({ rotation, transition, large, shortLabels, labels }: CoinProps) {
   );
 }
 
-export function CoinFlip() {
+export interface CoinFlipProps {
+  initialMode?: CoinMode;
+  initialCount?: number;
+}
+
+export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipProps = {}) {
   const t = useTranslations('tools.coinFlip.ui');
   const locale = useLocale();
 
-  const [mode, setMode] = useState<CoinMode>('free');
-  const [count, setCount] = useState(1);
-  const [rotations, setRotations] = useState<number[]>([0]);
+  const startCount = Math.min(MAX_COUNT, Math.max(MIN_COUNT, Math.round(initialCount)));
+  const startCoinCount = initialMode === 'free' ? startCount : 1;
+
+  const [mode, setMode] = useState<CoinMode>(initialMode);
+  const [count, setCount] = useState(startCount);
+  const [rotations, setRotations] = useState<number[]>(() =>
+    Array.from({ length: startCoinCount }, () => 0)
+  );
   const [isFlipping, setIsFlipping] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [series, setSeries] = useState<SeriesProgress | null>(null);
   const [stats, setStats] = useState<CoinStats>(EMPTY_STATS);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
 
-  const rotationsRef = useRef<number[]>([0]);
+  const rotationsRef = useRef<number[]>(Array.from({ length: startCoinCount }, () => 0));
   const timersRef = useRef<number[]>([]);
   const historyIdRef = useRef(0);
 
