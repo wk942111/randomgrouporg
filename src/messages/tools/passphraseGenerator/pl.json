@@ -1,0 +1,224 @@
+{
+  "name": "Generator Fraz Hasłowych Diceware",
+  "summary": "Twórz bezpieczne frazy Diceware z listy 2 048 angielskich słów (11 bitów/słowo) z entropią Shannona na żywo i losowaniem Web Crypto w 100% lokalnie.",
+  "seoKeywords": {
+    "primary": "generator fraz hasłowych",
+    "secondary": [
+      "metoda Diceware",
+      "łatwe do zapamiętania hasło",
+      "obliczanie entropii",
+      "hasło offline"
+    ]
+  },
+  "meta": {
+    "title": "Generator Fraz Hasłowych — Darmowa Metoda Diceware",
+    "description": "Darmowy generator fraz hasłowych z listy 2 048 słów (11 bitów/słowo) i Web Crypto. Wykorzystaj metodę Diceware z entropią na żywo lokalnie w przeglądarce."
+  },
+  "title": "Generator Fraz Hasłowych Diceware",
+  "subtitle": "Łącz przejrzyste słowa ze słownika 2 048 wyrazów dzięki lokalnemu losowaniu Web Crypto, tworząc mocne frazy z separatorami, wielkością liter i entropią.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja: Generator Fraz Hasłowych",
+    "howTo": "Jak Tworzyć Klucze: Metoda Diceware",
+    "useCases": "Zastosowania: Łatwe do Zapamiętania Hasło",
+    "faq": "Pytania o Obliczanie Entropii i Prywatność"
+  },
+  "directAnswer": "Generator fraz hasłowych łączy od 3 do 10 niezależnie wylosowanych słów z przejrzystej listy 2 048 wyrazów (11,00 bitów na słowo) metodą odrzucania Web Crypto lokalnie w przeglądarce. Pięć słów daje 55,00 bitów (~3,60 × 10¹⁶ kombinacji), a 6–8 słów sięga 66–88 bitów bez wysyłania danych.",
+  "features": [
+    "Wyselekcjonowany słownik 2 048 angielskich wyrazów (2¹¹ = 2 048) dający dokładnie 11,00 bitów entropii Shannona na słowo",
+    "Zakres długości od 3 do 10 słów oraz pakiety od 1 do 10 fraz z kopiowaniem pojedynczym, zbiorczym i eksportem TXT",
+    "Sześć separatorów (myślnik, podkreślnik, spacja, kropka, brak lub losowe cyfry) oraz cztery style wielkości liter",
+    "Opcjonalny dodatek 1 cyfry (+3,32 bitów) lub symbolu (+4,00 bitów) na końcu losowego słowa ze wskaźnikiem siły",
+    "Bezstronne losowanie window.crypto.getRandomValues() wyłącznie w pamięci RAM przeglądarki bez sieci i localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rozmiar słownika",
+      "value": "2 048 słów (11,00 bitów/słowo)"
+    },
+    {
+      "label": "Liczba słów",
+      "value": "3–10 słów (domyślnie 5 · 55 bitów)"
+    },
+    {
+      "label": "Silnik losowania",
+      "value": "Web Crypto z metodą odrzucania"
+    },
+    {
+      "label": "Prywatność lokalna",
+      "value": "100% RAM przeglądarki · zero wysyłki"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz liczbę słów i separator",
+      "description": "Ustaw od 3 do 10 słów (5 słów = 55 bitów; 6–8 = 66–88 bitów) oraz wybierz myślnik, podkreślnik, spację, kropkę, brak lub cyfry."
+    },
+    {
+      "title": "Dostosuj wielkość liter i dodatki",
+      "description": "Wybierz małe litery, Wielkie Początkowe, WIELKIE LITERY lub jedno losowe słowo wielkimi. Włącz opcjonalnie 1 cyfrę (+3,32 bitów) lub symbol (+4,00 bitów)."
+    },
+    {
+      "title": "Sprawdź entropię i skopiuj lokalnie",
+      "description": "Zweryfikuj entropię Shannona i liczbę kombinacji na żywo, po czym skopiuj jedną frazę, cały zestaw lub pobierz plik TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Klucze główne oparte na metodzie Diceware",
+      "description": "Menedżery haseł, szyfrowanie dysków (FileVault, BitLocker, LUKS) i klucze SSH wymagają sekretu z 6–8 słów zapamiętanego na stałe."
+    },
+    {
+      "title": "Wi-Fi i telewizory z łatwym do zapamiętania hasłem",
+      "description": "Krótkie wyrazy 4–8 liter łatwo podyktować i wpisać na telefonie, telewizorze czy konsoli bez mylenia litery O z cyfrą 0."
+    },
+    {
+      "title": "Audyt polityk przez obliczanie entropii",
+      "description": "Porównaj bezpośrednio siłę bitową i przestrzeń kombinacji od 3 do 8 słów, zanim ustalisz firmowe wymogi dostępu."
+    },
+    {
+      "title": "Kody odzyskiwania jako hasło offline",
+      "description": "Każde losowanie działa w pamięci przeglądarki bez zapytań sieciowych — załaduj stronę, odłącz internet i wygeneruj klucze zapasowe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator fraz hasłowych wyznacza dokładną entropię Shannona?",
+      "answer": "Każde słowo jest losowane niezależnie i równomiernie spośród 2 048 pozycji, co daje dokładnie log₂(2 048) = 11,00 bitów. Pomnożenie n przez 11 daje 55 bitów dla 5 słów (~3,60 × 10¹⁶ kombinacji) plus bity za cyfry lub symbole."
+    },
+    {
+      "question": "Ile słów zaleca metoda Diceware dla wysokiej ochrony?",
+      "answer": "Cztery słowa (44 bity) sprawdzają się przy logowaniu z limitem prób, a pięć słów (55 bitów) w codziennych kontach. Dla kluczy głównych i szyfrowania dysku zalecane jest od 6 słów (66 bitów) do 8 słów (88 bitów)."
+    },
+    {
+      "question": "Dlaczego łatwe do zapamiętania hasło wygrywa z losowym ciągiem znaków?",
+      "answer": "Losowy ciąg 16 symboli jest niemal nie do zapamiętania i uciążliwy na ekranie dotykowym, podczas gdy 5–6 zwykłych słów daje równorzędną entropię przy szybkim i bezbłędnym wpisywaniu."
+    },
+    {
+      "question": "Czym różni się obliczanie entropii dla 2 048 słów i listy EFF 7 776 słów?",
+      "answer": "Lista 2 048 słów dostarcza 11,00 bitów na wyraz wobec 12,925 bitów listy EFF (7 776 = 6⁵). Dodanie jednego wyrazu w liście 2 048 przewyższa krótszą frazę EFF przy prostszej pisowni."
+    },
+    {
+      "question": "O ile rośnie bezpieczeństwo po dodaniu cyfry lub symbolu na końcu?",
+      "answer": "Dodanie losowej cyfry (0–9) zwiększa entropię o 3,32 bita (10× kombinacji), a symbolu z 16 o 4,00 bity (16×). Jedno dodatkowe słowo daje aż 11,00 bitów (2 048×), więc długość w słowach ma największy wpływ."
+    },
+    {
+      "question": "Czy hasło offline trafia na serwer lub do pamięci przeglądarki?",
+      "answer": "Wszystkie indeksy słów powstają przez window.crypto.getRandomValues() wyłącznie w ulotnej pamięci RAM przeglądarki. Wygenerowane frazy nigdy nie są wysyłane w sieć, logowane ani zapisywane w localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Matematyka Entropii Diceware i Porównanie Bezpieczeństwa",
+    "intro": "Generator fraz hasłowych gwarantuje mierzalną siłę kryptograficzną dzięki niezależnemu równomiernemu losowaniu. Poniżej porównano dokładną entropię dla 3–8 słów oraz frazę z hasłem znakowym.",
+    "entropyTableTitle": "Liczba Słów vs. Entropia Shannona (Lista 2 048 vs. EFF 7 776)",
+    "colWords": "Słowa",
+    "colBits2048": "Lista 2 048",
+    "colCombos2048": "Kombinacje",
+    "colBitsEff": "EFF 7 776",
+    "colUseCase": "Zalecane zastosowanie",
+    "entropyRows": {
+      "w3": {
+        "label": "3 słowa",
+        "useCase": "Tylko kody tymczasowe lub Wi-Fi dla gości"
+      },
+      "w4": {
+        "label": "4 słowa",
+        "useCase": "Logowania z limitem prób lub linki czasowe"
+      },
+      "w5": {
+        "label": "5 słów (Domyślne)",
+        "useCase": "Codzienne konta web z ochroną przed brute-force"
+      },
+      "w6": {
+        "label": "6 słów",
+        "useCase": "Główna poczta, bankowość i klucz główny sejfu"
+      },
+      "w7": {
+        "label": "7 słów",
+        "useCase": "Klucze SSH, hasła PGP i zaszyfrowane archiwa"
+      },
+      "w8": {
+        "label": "8 słów",
+        "useCase": "Pełne szyfrowanie dysku i zimne kopie zapasowe"
+      }
+    },
+    "compareTitle": "Fraza Diceware vs. Losowe Hasło Znakowe",
+    "compareIntro": "Wybierz frazę słowną, gdy hasło musi zapamiętać lub wpisać człowiek; wybierz losowe znaki, gdy menedżer automatycznie wypełnia krótkie pola.",
+    "compareColFactor": "Kryterium",
+    "compareColPassphrase": "Fraza Diceware",
+    "compareColPassword": "Hasło znakowe",
+    "compareRows": {
+      "memorability": {
+        "label": "Łatwość zapamiętania",
+        "passphrase": "Wysoka — 5–6 słów tworzy wyraźny obraz w pamięci",
+        "password": "Bardzo niska — wymaga menedżera haseł"
+      },
+      "entropy": {
+        "label": "Wzór entropii",
+        "passphrase": "n × log₂(W) (np. 6 × 11 = 66 bitów)",
+        "password": "L × log₂(C) (np. 12 × 6,55 ≈ 78,6 bitów)"
+      },
+      "typing": {
+        "label": "Wpisywanie mobilne",
+        "passphrase": "Szybkie — małe litery z jednym separatorem",
+        "password": "Wolne — częste przełączanie i mylenie 0/O/l/1"
+      },
+      "bestFor": {
+        "label": "Najlepsze scenariusze",
+        "passphrase": "Klucze główne, szyfrowanie dysku, dyktowane Wi-Fi",
+        "password": "Autouzupełnianie web i stare krótkie formularze"
+      }
+    },
+    "formulaTitle": "Dokładna Entropia i Przestrzeń Kombinacji",
+    "formulaBody": "Przy W = 2 048 niezależnych wyrazach każdy daje 11,00 bitów. Pięć słów tworzy 2 048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ układów, a każde dodatkowe słowo mnoży przestrzeń przez 2 048.",
+    "privacyTitle": "Metoda Odrzucania Web Crypto i Zero Wysyłki",
+    "privacyBody": "Każdy indeks powstaje przez bezstronne odrzucanie z window.crypto.getRandomValues(), eliminując błąd modulo i Math.random(). Wszystko działa w 100% lokalnie w pamięci RAM bez wysyłania i localStorage.",
+    "relatedToolsPrompt": "Potrzebujesz haseł znakowych, losowych ciągów, UUID lub nazw użytkownika?",
+    "linkPassword": "Generator Haseł",
+    "linkString": "Generator Ciągów",
+    "linkUuid": "Generator UUID",
+    "linkUsername": "Generator Nazw Użytkownika"
+  },
+  "ui": {
+    "wordCountLabel": "Liczba słów",
+    "wordCountBadge": "{count} słów",
+    "separatorLabel": "Separator",
+    "separators": {
+      "hyphen": "Myślnik (-)",
+      "underscore": "Podkreślnik (_)",
+      "space": "Spacja",
+      "dot": "Kropka (.)",
+      "none": "Brak",
+      "digit": "Cyfra (0–9)"
+    },
+    "caseFormatLabel": "Wielkość liter",
+    "caseFormats": {
+      "lower": "małe litery",
+      "title": "Wielkie Początkowe",
+      "upper": "WIELKIE",
+      "randomWordUpper": "1 Słowo WIELKIE"
+    },
+    "extrasLabel": "Opcjonalny dodatek na końcu losowego słowa",
+    "appendDigitLabel": "Dodaj 1 losową cyfrę",
+    "appendSymbolLabel": "Dodaj 1 losowy symbol",
+    "batchCountLabel": "Liczba fraz",
+    "generateButton": "Generuj Frazy Hasłowe",
+    "resultsTitle": "Wygenerowane frazy",
+    "copyAll": "Kopiuj wszystko",
+    "copyOne": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "entropyMeterHeading": "Szacowana siła kryptograficzna",
+    "entropyLabel": "Entropia Shannona",
+    "bitsValue": "{bits} bitów",
+    "combinationsLabel": "Liczba kombinacji",
+    "strength": {
+      "weak": "Słaba (<44 bitów)",
+      "fair": "Średnia (44–65 bitów)",
+      "strong": "Silna (66–87 bitów)",
+      "veryStrong": "Bardzo silna (≥88 bitów)"
+    },
+    "charCount": "{chars} znaków",
+    "emptyState": "Kliknij Generuj Frazy Hasłowe, aby utworzyć klucze Diceware lokalnie.",
+    "privacyNote": "Generowane lokalnie w pamięci RAM przez Web Crypto — nigdy nie wysyłane na serwer ani zapisywane w przeglądarce."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "name": "Diceware Passphrase Generator",
+  "summary": "Erstelle sichere Diceware-Passphrasen aus 2.048 klaren englischen Wörtern (11 Bit/Wort) mit Live-Shannon-Entropie und 100 % lokaler Web-Crypto-Zufälligkeit.",
+  "seoKeywords": {
+    "primary": "Passphrase Generator",
+    "secondary": [
+      "Diceware Verfahren",
+      "merkbares Passwort",
+      "Entropie Rechner",
+      "Offline Passwort"
+    ]
+  },
+  "meta": {
+    "title": "Passphrase Generator — Kostenloses Diceware Verfahren",
+    "description": "Kostenloser Passphrase Generator mit 2.048-Wörter-Liste (11 Bit/Wort) und Web Crypto. Nutze das Diceware Verfahren mit Live-Entropie lokal im Browser."
+  },
+  "title": "Diceware Passphrase Generator",
+  "subtitle": "Kombiniere eindeutige Wörter aus einer 2.048-Wörter-Liste per lokalem Web-Crypto-Sampling zu starken Passphrasen mit Trennzeichen, Großschreibung und exakter Entropie.",
+  "sectionTitles": {
+    "quickFacts": "Passphrase Generator Spezifikationen",
+    "howTo": "Starke Schlüssel per Diceware Verfahren erstellen",
+    "useCases": "Einsatzgebiete für ein merkbares Passwort",
+    "faq": "Entropie Rechner & Sicherheits-FAQ"
+  },
+  "directAnswer": "Ein Passphrase Generator kombiniert 3 bis 10 unabhängig gezogene Wörter aus einer sauberen 2.048-Wörter-Liste (11,00 Bit pro Wort) über lokales Web-Crypto-Verwerfungssampling. Fünf Wörter liefern 55,00 Bit (~3,60 × 10¹⁶ Kombinationen) und 6 bis 8 Wörter erreichen 66 bis 88 Bit ohne Server-Uploads.",
+  "features": [
+    "Gepflegte 2.048-Wörter-Liste ohne verwechselbare Begriffe (2¹¹ = 2.048) mit exakt 11,00 Bit Shannon-Entropie pro Wort",
+    "Länge von 3 bis 10 Wörtern und Stapel von 1 bis 10 Phrasen mit Einzelkopie, Gesamtkopie und lokalem TXT-Export",
+    "Sechs Trennzeichen (Bindestrich, Unterstrich, Leerzeichen, Punkt, keines, Zufallsziffern) sowie vier Schreibweisen",
+    "Optionale Ziffer (+3,32 Bit) oder Sonderzeichen (+4,00 Bit) an einem Zufallswort samt Echtzeit-Stärkeanzeige",
+    "Verzerrungsfreies window.crypto.getRandomValues()-Sampling ausschließlich im Browser-RAM ohne Netz oder localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Wortlistengröße",
+      "value": "2.048 Wörter (11,00 Bit/Wort)"
+    },
+    {
+      "label": "Wortanzahl",
+      "value": "3 bis 10 Wörter (Standard 5 · 55 Bit)"
+    },
+    {
+      "label": "Zufalls-Engine",
+      "value": "Web Crypto Verwerfungssampling"
+    },
+    {
+      "label": "Datenschutz",
+      "value": "100 % Browser-RAM · keine Uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wortanzahl und Trennzeichen wählen",
+      "description": "Stelle 3 bis 10 Wörter ein (5 Wörter = 55 Bit; 6–8 = 66–88 Bit) und wähle Bindestrich, Unterstrich, Leerzeichen, Punkt, keines oder Ziffern."
+    },
+    {
+      "title": "Schreibweise und Zusätze festlegen",
+      "description": "Wähle Kleinbuchstaben, Großer Anfang, GROSSBUCHSTABEN oder ein zufälliges Großwort. Ergänze bei Bedarf 1 Ziffer (+3,32 Bit) oder Symbol (+4,00 Bit)."
+    },
+    {
+      "title": "Entropie prüfen und lokal kopieren",
+      "description": "Kontrolliere Shannon-Entropie und Kombinationszahl in Echtzeit und kopiere einzelne Phrasen, den ganzen Stapel oder exportiere eine TXT-Datei."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Master-Schlüssel nach dem Diceware Verfahren",
+      "description": "Passwortmanager, Festplattenverschlüsselung (FileVault, BitLocker, LUKS) und SSH-Schlüssel brauchen ein im Kopf gemerktes Geheimnis aus 6 bis 8 Wörtern."
+    },
+    {
+      "title": "WLAN und TV-Geräte mit einem merkbaren Passwort",
+      "description": "Kurze Wörter mit 4 bis 8 Buchstaben lassen sich schnell ansagen und auf Smartphone, TV oder Konsole fehlerfrei ohne 0/O-Verwechslung eintippen."
+    },
+    {
+      "title": "Sicherheitsrichtlinien mit integriertem Entropie Rechner",
+      "description": "Vergleiche Bit-Stärke und Suchraum für 3 bis 8 Wörter direkt nebeneinander, bevor du firmenweite Kennwortregeln festlegst."
+    },
+    {
+      "title": "Notfallschlüssel als Offline Passwort im Browser",
+      "description": "Da jede Ziehung ohne Netzwerkverkehr im Browser-RAM läuft, kannst du die Seite laden, das Internet trennen und Wiederherstellungsschlüssel erzeugen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet ein Passphrase Generator die exakte Shannon-Entropie?",
+      "answer": "Jedes Wort wird unabhängig und gleichverteilt aus 2.048 Einträgen gezogen und liefert exakt log₂(2.048) = 11,00 Bit. Multipliziert mit n Wörtern ergeben 5 Wörter 55 Bit (~3,60 × 10¹⁶ Kombinationen) zuzüglich etwaiger Ziffern oder Zusätze."
+    },
+    {
+      "question": "Wie viele Wörter empfiehlt das Diceware Verfahren für hohe Sicherheit?",
+      "answer": "Vier Wörter (44 Bit) genügen für geschützte Logins mit Fehlversuchssperre, fünf Wörter (55 Bit) decken Alltagskonten ab. Für Master-Passwörter oder Disk-Verschlüsselung empfehlen sich 6 Wörter (66 Bit) bis 8 Wörter (88 Bit)."
+    },
+    {
+      "question": "Warum ist ein merkbares Passwort oft praktischer als zufällige Zeichenfolgen?",
+      "answer": "Zufällige 16-Zeichen-Symbolfolgen sind kaum merkbar und mobil mühsam einzutippen, während 5 bis 6 einfache Wörter gleichwertige Entropie bei deutlich schnellerer, fehlerfreier Eingabe erreichen."
+    },
+    {
+      "question": "Was unterscheidet im Entropie Rechner 2.048 Wörter von der EFF-Liste mit 7.776 Wörtern?",
+      "answer": "Eine 2.048-Wörter-Liste liefert 11,00 Bit pro Wort, die EFF-Großliste (7.776 = 6⁵) dagegen 12,925 Bit. Ein zusätzliches Wort auf der 2.048-Liste übertrifft eine kürzere EFF-Phrase bei kürzerer, einfacherer Schreibweise."
+    },
+    {
+      "question": "Wie stark erhöhen eine angehängte Ziffer oder ein Symbol die Sicherheit?",
+      "answer": "Eine zufällige Ziffer (0–9) ergänzt 3,32 Bit (10× Kombinationen) und ein Symbol aus 16 ergänzt 4,00 Bit (16×). Ein zusätzliches Wort bringt 11,00 Bit (2.048×) und bleibt der stärkste Hebel."
+    },
+    {
+      "question": "Speichert oder überträgt der Generator mein Offline Passwort an Server?",
+      "answer": "Jede Wortauswahl nutzt window.crypto.getRandomValues() ausschließlich im flüchtigen Arbeitsspeicher des Browsers. Erzeugte Phrasen werden niemals übertragen, serverseitig protokolliert oder im localStorage abgelegt."
+    }
+  ],
+  "guide": {
+    "title": "Diceware Entropie-Mathematik & Sicherheitsreferenz",
+    "intro": "Ein Passphrase Generator erzielt berechenbare kryptografische Stärke durch unabhängiges Gleichverteilungssampling. Unten findest du die exakten Bit-Werte für 3 bis 8 Wörter im Vergleich zu Zeichenpasswörtern.",
+    "entropyTableTitle": "Wortanzahl vs. exakte Shannon-Entropie (2.048 Wörter vs. EFF 7.776)",
+    "colWords": "Wörter",
+    "colBits2048": "2.048-Liste",
+    "colCombos2048": "Kombinationen",
+    "colBitsEff": "EFF 7.776",
+    "colUseCase": "Empfohlener Einsatz",
+    "entropyRows": {
+      "w3": {
+        "label": "3 Wörter",
+        "useCase": "Nur temporäre Codes oder risikoarmes Gäste-WLAN"
+      },
+      "w4": {
+        "label": "4 Wörter",
+        "useCase": "Logins mit Ratenbegrenzung oder Kurzzeit-Links"
+      },
+      "w5": {
+        "label": "5 Wörter (Standard)",
+        "useCase": "Alltägliche Webkonten mit Brute-Force-Schutz"
+      },
+      "w6": {
+        "label": "6 Wörter",
+        "useCase": "Haupt-E-Mail, Banking und Passwortmanager-Masterkey"
+      },
+      "w7": {
+        "label": "7 Wörter",
+        "useCase": "SSH-Schlüssel, PGP-Passphrasen und verschlüsselte Archive"
+      },
+      "w8": {
+        "label": "8 Wörter",
+        "useCase": "Vollverschlüsselung und langfristige Cold-Backups"
+      }
+    },
+    "compareTitle": "Diceware-Passphrase vs. Zufälliges Zeichenpasswort",
+    "compareIntro": "Wähle Wortphrasen, wenn Menschen den Schlüssel merken oder abtippen müssen; wähle Zeichenpasswörter, wenn ein Manager kurze Felder automatisch ausfüllt.",
+    "compareColFactor": "Kriterium",
+    "compareColPassphrase": "Diceware-Passphrase",
+    "compareColPassword": "Zeichenpasswort",
+    "compareRows": {
+      "memorability": {
+        "label": "Merkbarkeit",
+        "passphrase": "Hoch — 5–6 Wörter bilden ein klares Kopfbild",
+        "password": "Sehr gering — erfordert Passwortmanager"
+      },
+      "entropy": {
+        "label": "Entropieformel",
+        "passphrase": "n × log₂(W) (z. B. 6 × 11 = 66 Bit)",
+        "password": "L × log₂(C) (z. B. 12 × 6,55 ≈ 78,6 Bit)"
+      },
+      "typing": {
+        "label": "Mobile Eingabe",
+        "passphrase": "Schnell — Kleinbuchstaben und ein Trennzeichen",
+        "password": "Langsam — häufige Wechsel und 0/O/l/1-Verwechslung"
+      },
+      "bestFor": {
+        "label": "Optimal für",
+        "passphrase": "Master-Keys, Disk-Verschlüsselung, angesagtes WLAN",
+        "password": "Auto-Fill-Webkonten und kurze Altsysteme"
+      }
+    },
+    "formulaTitle": "Exakte Entropie & Kombinationsraum",
+    "formulaBody": "Bei W = 2.048 unabhängigen Wörtern liefert jedes Wort exakt 11,00 Bit. Fünf Wörter ergeben 2.048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ Varianten; jedes weitere Wort vervielfacht den Raum um 2.048.",
+    "privacyTitle": "Web-Crypto-Verwerfungssampling & Zero-Upload-Grenze",
+    "privacyBody": "Jeder Index entsteht durch verzerrungsfreies Verwerfungssampling über window.crypto.getRandomValues() ohne Modulo-Bias oder Math.random(). Die Erzeugung bleibt 100 % lokal im Browser-RAM ohne Uploads oder localStorage.",
+    "relatedToolsPrompt": "Benötigst du Zeichenpasswörter, Strings, UUIDs oder Benutzernamen?",
+    "linkPassword": "Passwort-Generator",
+    "linkString": "Zufallsstring-Generator",
+    "linkUuid": "UUID-Generator",
+    "linkUsername": "Benutzernamen-Generator"
+  },
+  "ui": {
+    "wordCountLabel": "Anzahl der Wörter",
+    "wordCountBadge": "{count} Wörter",
+    "separatorLabel": "Trennzeichen",
+    "separators": {
+      "hyphen": "Bindestrich (-)",
+      "underscore": "Unterstrich (_)",
+      "space": "Leerzeichen",
+      "dot": "Punkt (.)",
+      "none": "Keines",
+      "digit": "Ziffer (0–9)"
+    },
+    "caseFormatLabel": "Schreibweise",
+    "caseFormats": {
+      "lower": "klein",
+      "title": "Großer Anfang",
+      "upper": "GROSS",
+      "randomWordUpper": "1 Wort GROSS"
+    },
+    "extrasLabel": "Optionaler Zusatz an einem Zufallswort",
+    "appendDigitLabel": "1 Zufallsziffer anhängen",
+    "appendSymbolLabel": "1 Zufallssymbol anhängen",
+    "batchCountLabel": "Anzahl Passphrasen",
+    "generateButton": "Passphrasen generieren",
+    "resultsTitle": "Erzeugte Passphrasen",
+    "copyAll": "Alle kopieren",
+    "copyOne": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "entropyMeterHeading": "Geschätzte kryptografische Stärke",
+    "entropyLabel": "Shannon-Entropie",
+    "bitsValue": "{bits} Bit",
+    "combinationsLabel": "Kombinationen gesamt",
+    "strength": {
+      "weak": "Schwach (<44 Bit)",
+      "fair": "Mittel (44–65 Bit)",
+      "strong": "Stark (66–87 Bit)",
+      "veryStrong": "Sehr stark (≥88 Bit)"
+    },
+    "charCount": "{chars} Zeichen",
+    "emptyState": "Klicke auf Passphrasen generieren, um lokal Diceware-Schlüssel zu erstellen.",
+    "privacyNote": "Lokal im Browser-RAM per Web Crypto erzeugt — niemals an Server gesendet oder im Browser gespeichert."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "name": "Generador de Frases Clave Aleatorias",
+  "summary": "Crea frases clave aleatorias estilo Diceware con 2.048 palabras en inglés (11 bits/palabra), entropía Shannon en vivo y muestreo Web Crypto 100 % local.",
+  "seoKeywords": {
+    "primary": "frases clave aleatorias",
+    "secondary": [
+      "método Diceware",
+      "contraseña fácil de recordar",
+      "cálculo de entropía",
+      "generador sin conexión"
+    ]
+  },
+  "meta": {
+    "title": "Frases Clave Aleatorias — Generador Método Diceware Gratis",
+    "description": "Genera frases clave aleatorias gratis con lista de 2.048 palabras (11 bits/palabra) y Web Crypto. Usa el método Diceware con entropía local en tu navegador."
+  },
+  "title": "Generador de Frases Clave Aleatorias",
+  "subtitle": "Combina palabras claras de un diccionario de 2.048 términos con muestreo Web Crypto local para crear claves seguras con separadores, mayúsculas y entropía exacta.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones de Frases Clave Aleatorias",
+    "howTo": "Cómo Crear Claves con el Método Diceware",
+    "useCases": "Usos de una Contraseña Fácil de Recordar",
+    "faq": "Preguntas sobre Cálculo de Entropía"
+  },
+  "directAnswer": "Un generador de frases clave aleatorias combina de 3 a 10 palabras independientes de una lista limpia de 2.048 términos (11,00 bits por palabra) mediante muestreo por rechazo Web Crypto local. Cinco palabras aportan 55,00 bits (~3,60 × 10¹⁶ combinaciones) y 6 a 8 palabras alcanzan 66 a 88 bits sin subir datos.",
+  "features": [
+    "Diccionario depurado de 2.048 palabras en inglés (2¹¹ = 2.048) que entrega exactamente 11,00 bits de entropía por palabra",
+    "Longitud configurable de 3 a 10 palabras y lotes de 1 a 10 resultados con copia individual, copia total y exportación TXT",
+    "Seis separadores (guion, guion bajo, espacio, punto, ninguno o dígitos aleatorios) y cuatro estilos de mayúsculas",
+    "Sufijo opcional de 1 dígito (+3,32 bits) o 1 símbolo (+4,00 bits) con medidor de entropía y combinaciones en tiempo real",
+    "Muestreo sin sesgo con window.crypto.getRandomValues() solo en memoria RAM del navegador, sin red ni localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tamaño del diccionario",
+      "value": "2.048 palabras (11,00 bits/palabra)"
+    },
+    {
+      "label": "Rango de longitud",
+      "value": "3 a 10 palabras (base 5 · 55 bits)"
+    },
+    {
+      "label": "Motor criptográfico",
+      "value": "Web Crypto con muestreo por rechazo"
+    },
+    {
+      "label": "Privacidad local",
+      "value": "100 % RAM del navegador · cero envíos"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Elige número de palabras y separador",
+      "description": "Ajusta entre 3 y 10 palabras (5 palabras = 55 bits; 6 a 8 = 66 a 88 bits) y elige guion, guion bajo, espacio, punto, sin separador o dígitos aleatorios."
+    },
+    {
+      "title": "Configura mayúsculas y sufijos",
+      "description": "Selecciona minúsculas, Tipo Título, MAYÚSCULAS o una palabra en mayúscula al azar. Activa 1 dígito (+3,32 bits) o símbolo (+4,00 bits) si un sitio lo exige."
+    },
+    {
+      "title": "Verifica la entropía y copia localmente",
+      "description": "Revisa los bits Shannon y combinaciones totales en vivo; luego copia una línea, copia el lote completo o exporta un archivo TXT local."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Claves maestras con el método Diceware",
+      "description": "Los gestores de contraseñas, el cifrado de disco (FileVault, BitLocker, LUKS) y las llaves SSH exigen una clave memorizable de 6 a 8 palabras."
+    },
+    {
+      "title": "Wi-Fi y equipos con contraseña fácil de recordar",
+      "description": "Las palabras de 4 a 8 letras se dictan y escriben sin errores en móviles, televisores o consolas, evitando confundir la letra O con el cero."
+    },
+    {
+      "title": "Auditorías mediante cálculo de entropía",
+      "description": "Compara de inmediato la fuerza en bits y el espacio de búsqueda de 3 a 8 palabras antes de definir normas corporativas de acceso."
+    },
+    {
+      "title": "Claves de recuperación en un generador sin conexión",
+      "description": "Como cada selección corre en memoria del navegador sin tráfico externo, puedes cargar la página y desconectar internet para crear códigos de respaldo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo miden los generadores de frases clave aleatorias la entropía Shannon?",
+      "answer": "Cada palabra se extrae de forma independiente y uniforme entre 2.048 entradas, aportando log₂(2.048) = 11,00 bits exactos. Multiplicar n por 11 da 55 bits con 5 palabras (~3,60 × 10¹⁶ combinaciones), más los bits de dígitos o sufijos."
+    },
+    {
+      "question": "¿Cuántas palabras conviene usar con el método Diceware?",
+      "answer": "Cuatro palabras (44 bits) bastan en accesos con límite de intentos y cinco palabras (55 bits) cubren cuentas cotidianas. Para claves maestras o cifrado de disco se recomiendan 6 palabras (66 bits) hasta 8 palabras (88 bits)."
+    },
+    {
+      "question": "¿Por qué preferir una contraseña fácil de recordar frente a caracteres aleatorios?",
+      "answer": "Una cadena de 16 símbolos arbitrarios resulta casi imposible de memorizar y lenta en pantallas táctiles, mientras que 5 o 6 palabras logran entropía equivalente con escritura ágil y precisa."
+    },
+    {
+      "question": "¿Qué diferencia muestra el cálculo de entropía entre 2.048 palabras y la lista EFF de 7.776?",
+      "answer": "Una lista de 2.048 palabras entrega 11,00 bits por palabra frente a 12,925 bits de la lista EFF (7.776 = 6⁵). Añadir una palabra extra en 2.048 supera una frase EFF más corta con ortografía más simple."
+    },
+    {
+      "question": "¿Cuánto refuerza la seguridad añadir un dígito o símbolo al final?",
+      "answer": "Agregar un dígito (0–9) suma 3,32 bits (10× combinaciones) y un símbolo entre 16 suma 4,00 bits (16×). Añadir una palabra extra suma 11,00 bits (2.048×), siendo el ajuste más potente."
+    },
+    {
+      "question": "¿Funciona como generador sin conexión que protege mi privacidad?",
+      "answer": "Todas las elecciones usan window.crypto.getRandomValues() únicamente dentro de la memoria RAM del navegador. Ninguna frase se envía por internet ni se guarda en servidores ni en localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Matemática de Entropía Diceware y Guía de Seguridad",
+    "intro": "Las frases clave aleatorias alcanzan fuerza criptográfica verificable gracias al muestreo uniforme independiente. Consulta la tabla exacta de 3 a 8 palabras y su comparación con claves de caracteres.",
+    "entropyTableTitle": "Palabras vs. Entropía Shannon Exacta (Lista 2.048 vs. EFF 7.776)",
+    "colWords": "Palabras",
+    "colBits2048": "Entropía 2.048",
+    "colCombos2048": "Combinaciones",
+    "colBitsEff": "EFF 7.776",
+    "colUseCase": "Uso recomendado",
+    "entropyRows": {
+      "w3": {
+        "label": "3 palabras",
+        "useCase": "Solo códigos temporales o Wi-Fi de invitados"
+      },
+      "w4": {
+        "label": "4 palabras",
+        "useCase": "Accesos con bloqueo por intentos o enlaces temporales"
+      },
+      "w5": {
+        "label": "5 palabras (Base)",
+        "useCase": "Cuentas web diarias con protección contra fuerza bruta"
+      },
+      "w6": {
+        "label": "6 palabras",
+        "useCase": "Correo principal, banca y clave maestra de bóveda"
+      },
+      "w7": {
+        "label": "7 palabras",
+        "useCase": "Llaves SSH, claves PGP y archivos cifrados"
+      },
+      "w8": {
+        "label": "8 palabras",
+        "useCase": "Cifrado total de disco y respaldos en frío"
+      }
+    },
+    "compareTitle": "Frase Clave Diceware vs. Contraseña de Caracteres Aleatorios",
+    "compareIntro": "Usa palabras cuando una persona deba memorizar o teclear la clave manualmente; usa caracteres aleatorios cuando un gestor autocompleta formularios con límite corto.",
+    "compareColFactor": "Criterio",
+    "compareColPassphrase": "Frase Clave Diceware",
+    "compareColPassword": "Contraseña de Caracteres",
+    "compareRows": {
+      "memorability": {
+        "label": "Facilidad de memoria",
+        "passphrase": "Alta — 5–6 palabras forman una imagen mental clara",
+        "password": "Muy baja — exige un gestor de contraseñas"
+      },
+      "entropy": {
+        "label": "Fórmula de entropía",
+        "passphrase": "n × log₂(W) (ej. 6 × 11 = 66 bits)",
+        "password": "L × log₂(C) (ej. 12 × 6,55 ≈ 78,6 bits)"
+      },
+      "typing": {
+        "label": "Escritura móvil",
+        "passphrase": "Rápida — letras minúsculas con un solo separador",
+        "password": "Lenta — cambios constantes y confusión 0/O/l/1"
+      },
+      "bestFor": {
+        "label": "Mejor escenario",
+        "passphrase": "Claves maestras, cifrado de disco, Wi-Fi dictado",
+        "password": "Autocompletado web y sistemas con límites cortos"
+      }
+    },
+    "formulaTitle": "Entropía Exacta y Espacio Combinatorio",
+    "formulaBody": "Con W = 2.048 palabras seleccionadas de forma independiente, cada término aporta 11,00 bits. Cinco palabras cubren 2.048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ opciones y cada palabra adicional multiplica el espacio por 2.048.",
+    "privacyTitle": "Muestreo por Rechazo Web Crypto y Cero Envíos",
+    "privacyBody": "Cada índice se obtiene mediante muestreo por rechazo sin sesgo sobre window.crypto.getRandomValues(), eliminando el sesgo de módulo y Math.random(). Corre 100 % local en RAM del navegador sin envíos ni localStorage.",
+    "relatedToolsPrompt": "¿Necesitas contraseñas de caracteres, cadenas, UUID o usuarios?",
+    "linkPassword": "Generador de Contraseñas",
+    "linkString": "Generador de Cadenas",
+    "linkUuid": "Generador de UUID",
+    "linkUsername": "Generador de Usuarios"
+  },
+  "ui": {
+    "wordCountLabel": "Número de palabras",
+    "wordCountBadge": "{count} palabras",
+    "separatorLabel": "Separador",
+    "separators": {
+      "hyphen": "Guion (-)",
+      "underscore": "Guion bajo (_)",
+      "space": "Espacio",
+      "dot": "Punto (.)",
+      "none": "Ninguno",
+      "digit": "Dígito (0–9)"
+    },
+    "caseFormatLabel": "Mayúsculas",
+    "caseFormats": {
+      "lower": "minúsculas",
+      "title": "Tipo Título",
+      "upper": "MAYÚSCULAS",
+      "randomWordUpper": "1 Palabra MAYÚS"
+    },
+    "extrasLabel": "Sufijo opcional en una palabra al azar",
+    "appendDigitLabel": "Añadir 1 dígito aleatorio",
+    "appendSymbolLabel": "Añadir 1 símbolo aleatorio",
+    "batchCountLabel": "Cantidad a generar",
+    "generateButton": "Generar Frases Clave",
+    "resultsTitle": "Frases generadas",
+    "copyAll": "Copiar todo",
+    "copyOne": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "entropyMeterHeading": "Fuerza criptográfica estimada",
+    "entropyLabel": "Entropía Shannon",
+    "bitsValue": "{bits} bits",
+    "combinationsLabel": "Combinaciones totales",
+    "strength": {
+      "weak": "Débil (<44 bits)",
+      "fair": "Media (44–65 bits)",
+      "strong": "Fuerte (66–87 bits)",
+      "veryStrong": "Muy fuerte (≥88 bits)"
+    },
+    "charCount": "{chars} caracteres",
+    "emptyState": "Pulsa Generar Frases Clave para crear claves Diceware localmente.",
+    "privacyNote": "Generado localmente en la RAM del navegador con Web Crypto: nunca se envía a servidores ni se guarda en el navegador."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "name": "Générateur de Phrase Secrète Aléatoire",
+  "summary": "Créez une phrase secrète aléatoire Diceware depuis 2 048 mots anglais (11 bits/mot) avec calcul d'entropie Shannon en direct et Web Crypto 100 % local.",
+  "seoKeywords": {
+    "primary": "phrase secrète aléatoire",
+    "secondary": [
+      "méthode Diceware",
+      "mot de passe mémorisable",
+      "calcul d'entropie",
+      "générateur hors ligne"
+    ]
+  },
+  "meta": {
+    "title": "Phrase Secrète Aléatoire — Générateur Méthode Diceware",
+    "description": "Créez une phrase secrète aléatoire avec 2 048 mots (11 bits/mot) et Web Crypto. Appliquez la méthode Diceware avec entropie en direct dans votre navigateur."
+  },
+  "title": "Générateur de Phrase Secrète Aléatoire",
+  "subtitle": "Assemblez des mots simples d'un dictionnaire de 2 048 entrées via Web Crypto local pour obtenir des phrases de passe fortes avec séparateurs, casse et entropie.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications de Phrase Secrète Aléatoire",
+    "howTo": "Créer une Clé selon la Méthode Diceware",
+    "useCases": "Usages d'un Mot de Passe Mémorisable",
+    "faq": "FAQ sur le Calcul d'Entropie et Sécurité"
+  },
+  "directAnswer": "Une phrase secrète aléatoire associe 3 à 10 mots tirés indépendamment d'une liste propre de 2 048 mots (11,00 bits par mot) par échantillonnage par rejet Web Crypto local. Cinq mots offrent 55,00 bits (~3,60 × 10¹⁶ combinaisons) et 6 à 8 mots atteignent 66 à 88 bits sans envoi serveur.",
+  "features": [
+    "Liste épurée de 2 048 mots anglais (2¹¹ = 2 048) apportant exactement 11,00 bits d'entropie Shannon par mot",
+    "Longueur de 3 à 10 mots et lots de 1 à 10 phrases avec copie unitaire, copie globale et export TXT local",
+    "Six séparateurs (tiret, souligné, espace, point, aucun ou chiffres aléatoires) et quatre styles de casse",
+    "Suffixe optionnel d'un chiffre (+3,32 bits) ou symbole (+4,00 bits) avec jauge d'entropie en temps réel",
+    "Tirage sans biais via window.crypto.getRandomValues() uniquement en RAM navigateur, sans réseau ni localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Taille du dictionnaire",
+      "value": "2 048 mots (11,00 bits/mot)"
+    },
+    {
+      "label": "Nombre de mots",
+      "value": "3 à 10 mots (défaut 5 · 55 bits)"
+    },
+    {
+      "label": "Moteur cryptographique",
+      "value": "Web Crypto par échantillonnage de rejet"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100 % RAM navigateur · zéro envoi"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez la longueur et le séparateur",
+      "description": "Réglez de 3 à 10 mots (5 mots = 55 bits ; 6 à 8 = 66 à 88 bits) puis sélectionnez tiret, souligné, espace, point, aucun ou chiffres."
+    },
+    {
+      "title": "Ajustez la casse et les suffixes",
+      "description": "Sélectionnez minuscules, Majuscule Initiale, MAJUSCULES ou un mot en majuscules. Activez 1 chiffre (+3,32 bits) ou symbole (+4,00 bits) si requis."
+    },
+    {
+      "title": "Vérifiez l'entropie et copiez localement",
+      "description": "Contrôlez les bits Shannon et les combinaisons totales, puis copiez une phrase, tout le lot ou exportez un fichier TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Clés maîtresses via la méthode Diceware",
+      "description": "Les gestionnaires de mots de passe, le chiffrement de disque (FileVault, BitLocker, LUKS) et les clés SSH demandent un secret retenu de 6 à 8 mots."
+    },
+    {
+      "title": "Wi-Fi et écrans avec mot de passe mémorisable",
+      "description": "Des mots de 4 à 8 lettres se dictent et se saisissent vite sur mobile, TV ou console sans confondre la lettre O et le chiffre 0."
+    },
+    {
+      "title": "Politiques de sécurité et calcul d'entropie",
+      "description": "Comparez instantanément la robustesse en bits et l'espace de recherche de 3 à 8 mots avant de fixer vos exigences d'accès."
+    },
+    {
+      "title": "Codes de secours avec un générateur hors ligne",
+      "description": "Chaque tirage s'exécute en mémoire navigateur sans requête réseau : chargez la page puis coupez internet pour créer des clés hors connexion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment une phrase secrète aléatoire obtient-elle son entropie Shannon exacte ?",
+      "answer": "Chaque mot est tiré indépendamment et uniformément parmi 2 048 entrées, apportant log₂(2 048) = 11,00 bits exacts. Multiplier n par 11 donne 55 bits pour 5 mots (~3,60 × 10¹⁶ combinaisons), plus les bits des chiffres ou suffixes."
+    },
+    {
+      "question": "Combien de mots recommander avec la méthode Diceware ?",
+      "answer": "Quatre mots (44 bits) conviennent aux connexions limitées en essais et cinq mots (55 bits) aux comptes quotidiens. Pour une clé maîtresse ou un disque chiffré, privilégiez 6 mots (66 bits) à 8 mots (88 bits)."
+    },
+    {
+      "question": "Pourquoi choisir un mot de passe mémorisable plutôt que des caractères aléatoires ?",
+      "answer": "Une suite de 16 symboles aléatoires est presque impossible à retenir et pénible sur mobile, tandis que 5 à 6 mots courants offrent une entropie comparable avec une saisie fluide."
+    },
+    {
+      "question": "Que change le calcul d'entropie entre 2 048 mots et la liste EFF de 7 776 mots ?",
+      "answer": "Une liste de 2 048 mots fournit 11,00 bits par mot contre 12,925 bits pour la liste EFF (7 776 = 6⁵). Ajouter un mot sur la liste de 2 048 dépasse une phrase EFF plus courte tout en restant facile à épeler."
+    },
+    {
+      "question": "Ajouter un chiffre ou un symbole renforce-t-il fortement la sécurité ?",
+      "answer": "Ajouter un chiffre aléatoire (0–9) ajoute 3,32 bits (10× combinaisons) et un symbole parmi 16 ajoute 4,00 bits (16×). Un mot supplémentaire ajoute 11,00 bits (2 048×), restant le levier majeur."
+    },
+    {
+      "question": "Un générateur hors ligne conserve-t-il ou transmet-il mes phrases ?",
+      "answer": "Tous les indices sont produits par window.crypto.getRandomValues() uniquement en mémoire RAM volatile. Aucune phrase n'est envoyée sur le réseau, journalisée ou écrite dans localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Mathématiques d'Entropie Diceware et Guide de Sécurité",
+    "intro": "Une phrase secrète aléatoire atteint une force cryptographique prévisible par tirage uniforme indépendant. Consultez le tableau exact de 3 à 8 mots et la comparaison ci-dessous.",
+    "entropyTableTitle": "Mots vs. Entropie Shannon Exacte (Liste 2 048 vs. EFF 7 776)",
+    "colWords": "Mots",
+    "colBits2048": "Entropie 2 048",
+    "colCombos2048": "Combinaisons",
+    "colBitsEff": "EFF 7 776",
+    "colUseCase": "Usage recommandé",
+    "entropyRows": {
+      "w3": {
+        "label": "3 mots",
+        "useCase": "Codes temporaires ou Wi-Fi invité uniquement"
+      },
+      "w4": {
+        "label": "4 mots",
+        "useCase": "Connexions avec limite d'essais ou liens temporaires"
+      },
+      "w5": {
+        "label": "5 mots (Défaut)",
+        "useCase": "Comptes web quotidiens protégés contre la force brute"
+      },
+      "w6": {
+        "label": "6 mots",
+        "useCase": "Messagerie principale, banque et clé maîtresse"
+      },
+      "w7": {
+        "label": "7 mots",
+        "useCase": "Clés SSH, phrases PGP et archives chiffrées"
+      },
+      "w8": {
+        "label": "8 mots",
+        "useCase": "Chiffrement complet de disque et sauvegardes à froid"
+      }
+    },
+    "compareTitle": "Phrase Secrète Diceware vs. Mot de Passe de Caractères",
+    "compareIntro": "Préférez les mots lorsqu'un humain doit retenir ou taper la clé ; choisissez des caractères aléatoires pour les formulaires courts remplis par un coffre-fort.",
+    "compareColFactor": "Critère",
+    "compareColPassphrase": "Phrase Secrète Diceware",
+    "compareColPassword": "Mot de Passe Caractères",
+    "compareRows": {
+      "memorability": {
+        "label": "Mémorisation",
+        "passphrase": "Élevée — 5 à 6 mots forment une image mentale nette",
+        "password": "Très faible — coffre-fort indispensable"
+      },
+      "entropy": {
+        "label": "Formule d'entropie",
+        "passphrase": "n × log₂(W) (ex. 6 × 11 = 66 bits)",
+        "password": "L × log₂(C) (ex. 12 × 6,55 ≈ 78,6 bits)"
+      },
+      "typing": {
+        "label": "Saisie mobile",
+        "passphrase": "Rapide — minuscules simples et un séparateur",
+        "password": "Lente — bascules fréquentes et confusion 0/O/l/1"
+      },
+      "bestFor": {
+        "label": "Meilleurs usages",
+        "passphrase": "Clés maîtresses, chiffrement disque, Wi-Fi",
+        "password": "Remplissage automatique web et sites courts"
+      }
+    },
+    "formulaTitle": "Entropie Exacte et Espace Combinatoire",
+    "formulaBody": "Avec W = 2 048 mots indépendants, chaque mot vaut 11,00 bits. Cinq mots couvrent 2 048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ issues et chaque mot ajouté multiplie l'espace par 2 048.",
+    "privacyTitle": "Échantillonnage par Rejet Web Crypto et Zéro Envoi",
+    "privacyBody": "Chaque index repose sur l'échantillonnage par rejet sans biais via window.crypto.getRandomValues(), supprimant le biais modulo et Math.random(). Exécution 100 % locale en RAM navigateur sans envoi ni localStorage.",
+    "relatedToolsPrompt": "Besoin de mots de passe, chaînes, UUID ou pseudos ?",
+    "linkPassword": "Générateur de Mot de Passe",
+    "linkString": "Générateur de Chaînes",
+    "linkUuid": "Générateur d'UUID",
+    "linkUsername": "Générateur de Pseudos"
+  },
+  "ui": {
+    "wordCountLabel": "Nombre de mots",
+    "wordCountBadge": "{count} mots",
+    "separatorLabel": "Séparateur",
+    "separators": {
+      "hyphen": "Tiret (-)",
+      "underscore": "Souligné (_)",
+      "space": "Espace",
+      "dot": "Point (.)",
+      "none": "Aucun",
+      "digit": "Chiffre (0–9)"
+    },
+    "caseFormatLabel": "Casse",
+    "caseFormats": {
+      "lower": "minuscules",
+      "title": "Majuscule Initiale",
+      "upper": "MAJUSCULES",
+      "randomWordUpper": "1 Mot MAJUSCULE"
+    },
+    "extrasLabel": "Suffixe optionnel sur un mot aléatoire",
+    "appendDigitLabel": "Ajouter 1 chiffre aléatoire",
+    "appendSymbolLabel": "Ajouter 1 symbole aléatoire",
+    "batchCountLabel": "Quantité à générer",
+    "generateButton": "Générer des Phrases",
+    "resultsTitle": "Phrases générées",
+    "copyAll": "Tout copier",
+    "copyOne": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "entropyMeterHeading": "Robustesse cryptographique estimée",
+    "entropyLabel": "Entropie Shannon",
+    "bitsValue": "{bits} bits",
+    "combinationsLabel": "Combinaisons totales",
+    "strength": {
+      "weak": "Faible (<44 bits)",
+      "fair": "Moyenne (44–65 bits)",
+      "strong": "Forte (66–87 bits)",
+      "veryStrong": "Très forte (≥88 bits)"
+    },
+    "charCount": "{chars} caractères",
+    "emptyState": "Cliquez sur Générer des Phrases pour créer des clés Diceware localement.",
+    "privacyNote": "Généré localement en RAM navigateur via Web Crypto — jamais envoyé à un serveur ni stocké localement."
+  }
+}

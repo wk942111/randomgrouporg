@@ -1,0 +1,224 @@
+{
+  "name": "Diceware Lösenordsfras Generator",
+  "summary": "Skapa säkra Diceware-lösenordsfraser från 2 048 tydliga engelska ord (11 bitar/ord) med direkt Shannon-entropi och 100 % lokal Web Crypto-slump i webbläsaren.",
+  "seoKeywords": {
+    "primary": "lösenordsfras generator",
+    "secondary": [
+      "Diceware metod",
+      "minnesvärt lösenord",
+      "entropi beräkning",
+      "offline lösenord"
+    ]
+  },
+  "meta": {
+    "title": "Lösenordsfras Generator — Gratis Diceware Metod Verktyg",
+    "description": "Gratis lösenordsfras generator med 2 048 ord (11 bitar/ord) och Web Crypto. Använd vår Diceware metod med direkt entropi helt lokalt i din webbläsare."
+  },
+  "title": "Diceware Lösenordsfras Generator",
+  "subtitle": "Kombinera tydliga ord ur en 2 048-ordslista med lokal Web Crypto-slump för starka lösenordsfraser med avgränsare, skiftläge och exakt bitstyrka.",
+  "sectionTitles": {
+    "quickFacts": "Lösenordsfras Generator Specifikationer",
+    "howTo": "Skapa Nycklar med Diceware Metod",
+    "useCases": "Användningsområden för Minnesvärt Lösenord",
+    "faq": "Vanliga Frågor om Entropi Beräkning"
+  },
+  "directAnswer": "En lösenordsfras generator kombinerar 3 till 10 oberoende dragna ord från en ren ordlista med 2 048 engelska ord (11,00 bitar per ord) via lokal Web Crypto-förkastningssampling. Fem ord ger 55,00 bitar (~3,60 × 10¹⁶ kombinationer) och 6–8 ord når 66–88 bitar utan serveruppladdning.",
+  "features": [
+    "Urvald lista med 2 048 tydliga engelska ord (2¹¹ = 2 048) som ger exakt 11,00 bitar Shannon-entropi per ord",
+    "Längd från 3 till 10 ord och satser på 1 till 10 fraser med enkelkopiering, totalkopiering och lokal TXT-export",
+    "Sex avgränsare (bindestreck, understreck, mellanslag, punkt, ingen eller slumpsiffror) samt fyra skiftlägesval",
+    "Valfri slumpsiffra (+3,32 bitar) eller symbol (+4,00 bitar) på ett slumpat ord med realtidsmätare för styrka",
+    "Opartisk window.crypto.getRandomValues()-sampling helt i webbläsarens RAM utan nätverk eller localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ordlistans storlek",
+      "value": "2 048 ord (11,00 bitar/ord)"
+    },
+    {
+      "label": "Ordlängd",
+      "value": "3–10 ord (standard 5 · 55 bitar)"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto förkastningssampling"
+    },
+    {
+      "label": "Integritet",
+      "value": "100 % webbläsar-RAM · inga uppladdningar"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj antal ord och avgränsare",
+      "description": "Ställ in 3 till 10 ord (5 ord = 55 bitar; 6–8 = 66–88 bitar) och välj bindestreck, understreck, mellanslag, punkt, ingen eller siffror."
+    },
+    {
+      "title": "Anpassa skiftläge och tillägg",
+      "description": "Välj gemener, Inledande Versal, VERSALER eller ett slumpat versalord. Lägg till 1 siffra (+3,32 bitar) eller symbol (+4,00 bitar) vid behov."
+    },
+    {
+      "title": "Granska entropi och kopiera lokalt",
+      "description": "Kontrollera Shannon-entropi och totala kombinationer direkt, kopiera en fras, kopiera hela listan eller exportera en lokal TXT-fil."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Huvudnycklar enligt vår Diceware metod",
+      "description": "Lösenordshanterare, diskkryptering (FileVault, BitLocker, LUKS) och SSH-nycklar kräver en hemlighet på 6–8 ord som du kan skriva ur minnet."
+    },
+    {
+      "title": "Wi-Fi och TV med ett minnesvärt lösenord",
+      "description": "Korta ord på 4–8 bokstäver är lätta att läsa upp och knappa in på mobil, smart-TV eller konsol utan att blanda ihop O och 0."
+    },
+    {
+      "title": "Säkerhetsrevision med exakt entropi beräkning",
+      "description": "Jämför bitstyrka och sökrymd från 3 till 8 ord sida vid sida innan ni fastställer interna krav för återställningskoder."
+    },
+    {
+      "title": "Återställningsnycklar som offline lösenord",
+      "description": "Eftersom varje dragning körs i webbläsarens RAM utan nätverkstrafik kan du ladda sidan, koppla bort internet och generera nycklar helt offline."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur räknar en lösenordsfras generator ut exakt Shannon-entropi?",
+      "answer": "Varje ord dras oberoende och likformigt bland 2 048 poster, vilket ger exakt log₂(2 048) = 11,00 bitar per ord. Multiplicerat med n ger 5 ord 55 bitar (~3,60 × 10¹⁶ kombinationer), plus bitar för sifferavgränsare eller tillägg."
+    },
+    {
+      "question": "Hur många ord bör man välja med en Diceware metod?",
+      "answer": "Fyra ord (44 bitar) räcker för inloggningar med försöksgräns och fem ord (55 bitar) passar vardagskonton. För huvudlösenord och diskkryptering rekommenderas 6 ord (66 bitar) upp till 8 ord (88 bitar)."
+    },
+    {
+      "question": "Varför fungerar ett minnesvärt lösenord bättre än slumpade teckensträngar?",
+      "answer": "En sträng på 16 slumpade symboler är nästan omöjlig att memorera och seg på mobilen, medan 5–6 vanliga ord ger minst lika hög entropi med snabb och säker inmatning."
+    },
+    {
+      "question": "Hur skiljer sig entropi beräkning för 2 048 ord jämfört med EFF:s 7 776 ord?",
+      "answer": "En lista på 2 048 ord ger 11,00 bitar per ord medan EFF Large (7 776 = 6⁵) ger 12,925 bitar. Ett extra ord på 2 048-listan överträffar en kortare EFF-fras med kortare och enklare ord."
+    },
+    {
+      "question": "Hur mycket starkare blir frasen med en siffra eller symbol i slutet?",
+      "answer": "En slumpsiffra (0–9) lägger till 3,32 bitar (10× kombinationer) och en av 16 symboler lägger till 4,00 bitar (16×). Ett extra ord ger hela 11,00 bitar (2 048×) och är den kraftigaste förstärkningen."
+    },
+    {
+      "question": "Lagras eller skickas mitt offline lösenord till någon server?",
+      "answer": "Alla ordindex skapas med window.crypto.getRandomValues() enbart i webbläsarens flyktiga arbetsminne. Genererade fraser skickas aldrig över nätverket, loggas inte och sparas inte i localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Diceware Entropimatematik & Säkerhetsreferens",
+    "intro": "En lösenordsfras generator uppnår verifierbar kryptografisk styrka genom oberoende likformig slumpning. Nedan jämförs exakt entropi för 3–8 ord samt ordfraser mot teckenlösenord.",
+    "entropyTableTitle": "Antal Ord vs. Exakt Shannon-Entropi (2 048 Ord vs. EFF 7 776)",
+    "colWords": "Ord",
+    "colBits2048": "2 048-lista",
+    "colCombos2048": "Kombinationer",
+    "colBitsEff": "EFF 7 776",
+    "colUseCase": "Rekommenderad användning",
+    "entropyRows": {
+      "w3": {
+        "label": "3 ord",
+        "useCase": "Endast tillfälliga koder eller gäst-Wi-Fi med låg risk"
+      },
+      "w4": {
+        "label": "4 ord",
+        "useCase": "Inloggningar med försöksgräns eller tillfälliga länkar"
+      },
+      "w5": {
+        "label": "5 ord (Standard)",
+        "useCase": "Vardagliga webbkonton med skydd mot råstyrkeattacker"
+      },
+      "w6": {
+        "label": "6 ord",
+        "useCase": "Huvudmejl, bank och huvudnyckel för lösenordsvalv"
+      },
+      "w7": {
+        "label": "7 ord",
+        "useCase": "SSH-nycklar, PGP-fraser och krypterade arkiv"
+      },
+      "w8": {
+        "label": "8 ord",
+        "useCase": "Heldiskkryptering och långsiktiga kalla säkerhetskopior"
+      }
+    },
+    "compareTitle": "Diceware-Lösenordsfras vs. Slumpmässigt Teckenlösenord",
+    "compareIntro": "Välj ordfraser när en människa måste minnas eller skriva nyckeln manuellt; välj slumpade tecken när en hanterare fyller i korta fält automatiskt.",
+    "compareColFactor": "Faktor",
+    "compareColPassphrase": "Diceware-lösenordsfras",
+    "compareColPassword": "Teckenlösenord",
+    "compareRows": {
+      "memorability": {
+        "label": "Minnesbarhet",
+        "passphrase": "Hög — 5–6 ord skapar en tydlig mental bild",
+        "password": "Mycket låg — kräver lösenordshanterare"
+      },
+      "entropy": {
+        "label": "Entropiformel",
+        "passphrase": "n × log₂(W) (t.ex. 6 × 11 = 66 bitar)",
+        "password": "L × log₂(C) (t.ex. 12 × 6,55 ≈ 78,6 bitar)"
+      },
+      "typing": {
+        "label": "Mobil inmatning",
+        "passphrase": "Snabb — gemener med en enkel avgränsare",
+        "password": "Långsam — täta växlingar och 0/O/l/1-förväxling"
+      },
+      "bestFor": {
+        "label": "Bäst för",
+        "passphrase": "Huvudnycklar, diskkryptering, talat Wi-Fi",
+        "password": "Autofyllda webbkonton och korta äldre system"
+      }
+    },
+    "formulaTitle": "Exakt Entropi & Kombinationsrymd",
+    "formulaBody": "Med W = 2 048 oberoende ord ger varje ord exakt 11,00 bitar. Fem ord omfattar 2 048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ utfall och varje tillagt ord multiplicerar sökrymden med 2 048.",
+    "privacyTitle": "Web Crypto Förkastningssampling & Noll Uppladdning",
+    "privacyBody": "Varje index tas fram via opartisk förkastningssampling med window.crypto.getRandomValues(), utan modulobias eller Math.random(). Allt körs 100 % lokalt i webbläsarens RAM utan uppladdningar eller localStorage.",
+    "relatedToolsPrompt": "Behöver du teckenlösenord, strängar, UUID eller användarnamn?",
+    "linkPassword": "Lösenordsgenerator",
+    "linkString": "Stränggenerator",
+    "linkUuid": "UUID-generator",
+    "linkUsername": "Användarnamnsgenerator"
+  },
+  "ui": {
+    "wordCountLabel": "Antal ord",
+    "wordCountBadge": "{count} ord",
+    "separatorLabel": "Avgränsare",
+    "separators": {
+      "hyphen": "Bindestreck (-)",
+      "underscore": "Understreck (_)",
+      "space": "Mellanslag",
+      "dot": "Punkt (.)",
+      "none": "Ingen",
+      "digit": "Siffra (0–9)"
+    },
+    "caseFormatLabel": "Skiftläge",
+    "caseFormats": {
+      "lower": "gemener",
+      "title": "Inledande Versal",
+      "upper": "VERSALER",
+      "randomWordUpper": "1 Slumpat VERSAL"
+    },
+    "extrasLabel": "Valfritt tillägg på ett slumpat ord",
+    "appendDigitLabel": "Lägg till 1 slumpsiffra",
+    "appendSymbolLabel": "Lägg till 1 slumpsymbol",
+    "batchCountLabel": "Antal att generera",
+    "generateButton": "Generera Lösenordsfraser",
+    "resultsTitle": "Genererade lösenordsfraser",
+    "copyAll": "Kopiera alla",
+    "copyOne": "Kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "entropyMeterHeading": "Beräknad kryptografisk styrka",
+    "entropyLabel": "Shannon-entropi",
+    "bitsValue": "{bits} bitar",
+    "combinationsLabel": "Totala kombinationer",
+    "strength": {
+      "weak": "Svag (<44 bitar)",
+      "fair": "Medel (44–65 bitar)",
+      "strong": "Stark (66–87 bitar)",
+      "veryStrong": "Mycket stark (≥88 bitar)"
+    },
+    "charCount": "{chars} tecken",
+    "emptyState": "Klicka på Generera Lösenordsfraser för att skapa Diceware-fraser lokalt.",
+    "privacyNote": "Genereras lokalt i webbläsarens RAM via Web Crypto — skickas aldrig till servrar och sparas inte lokalt."
+  }
+}

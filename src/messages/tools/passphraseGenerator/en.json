@@ -1,0 +1,224 @@
+{
+  "name": "Random Passphrase Generator",
+  "summary": "Generate Diceware passphrases from a clean 2,048-word list with live Shannon entropy, custom separators, casing, and 100% browser-local Web Crypto randomness.",
+  "seoKeywords": {
+    "primary": "random passphrase generator",
+    "secondary": [
+      "diceware passphrase",
+      "memorable password generator",
+      "passphrase entropy calculator",
+      "offline passphrase tool"
+    ]
+  },
+  "meta": {
+    "title": "Random Passphrase Generator — Free Diceware Word Tool",
+    "description": "Free random passphrase generator with 2,048 words (11 bits/word) and Web Crypto. Build a strong Diceware passphrase with live strength in your browser."
+  },
+  "title": "Random Passphrase Generator",
+  "subtitle": "Create memorable, high-entropy Diceware passphrases from 2,048 clean English words with custom separators, casing, and instant bit-strength analysis in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random Passphrase Generator Specifications",
+    "howTo": "How to Build a Strong Diceware Passphrase",
+    "useCases": "Memorable Password Generator Use Cases",
+    "faq": "Passphrase Entropy & Security FAQ"
+  },
+  "directAnswer": "A random passphrase generator combines 3 to 10 independently sampled words from a clean 2,048-word list (11.00 bits per word) using browser-local Web Crypto rejection sampling. A 5-word phrase yields 55.00 bits of entropy (~3.60 × 10¹⁶ combinations), while 6 to 8 words reach 66 to 88 bits with zero server uploads.",
+  "features": [
+    "Curated 2,048-word unambiguous English dictionary (2¹¹ = 2,048) delivering an exact 11.00 bits of Shannon entropy per word",
+    "Configurable length from 3 to 10 words and batch sizes of 1 to 10 phrases with one-click copy and TXT export",
+    "Six separator options (hyphen, underscore, space, dot, none, or random digits) plus four casing modes including one random uppercase word",
+    "Optional random-word digit (+3.32 bits) or symbol (+4.00 bits) suffix with real-time entropy meter and total combination readout",
+    "Unbiased window.crypto.getRandomValues() rejection sampling running strictly in browser RAM with zero localStorage or network calls"
+  ],
+  "quickFacts": [
+    {
+      "label": "Wordlist Size",
+      "value": "2,048 clean words (11.00 bits/word)"
+    },
+    {
+      "label": "Word Length Range",
+      "value": "3 to 10 words (default 5 · 55 bits)"
+    },
+    {
+      "label": "Randomness Engine",
+      "value": "Web Crypto unbiased rejection sampling"
+    },
+    {
+      "label": "Privacy Boundary",
+      "value": "100% browser-local RAM · zero uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick word count and separator",
+      "description": "Set the length between 3 and 10 words (5 words = 55 bits; 6 to 8 words = 66 to 88 bits) and pick hyphen, underscore, space, dot, none, or random digits."
+    },
+    {
+      "title": "Customize casing and optional extras",
+      "description": "Choose lowercase, Title Case, UPPERCASE, or one random uppercase word. Toggle an optional digit (+3.32 bits) or symbol (+4.00 bits) for strict forms."
+    },
+    {
+      "title": "Inspect entropy and copy locally",
+      "description": "Check the live Shannon entropy and total combinations, then copy one phrase, copy the batch, or export TXT locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Master vault keys with a Diceware passphrase",
+      "description": "Password managers, full-disk encryption (FileVault, BitLocker, LUKS), and SSH keys require a secret you must type from memory without looking it up."
+    },
+    {
+      "title": "Wi-Fi & shared accounts via a memorable password generator",
+      "description": "Clean 4-to-8-letter dictionary words separated by hyphens are easy to read aloud or enter on TV remotes, game consoles, and mobile keyboards without mistaking O for 0."
+    },
+    {
+      "title": "Security audits with a passphrase entropy calculator",
+      "description": "Compare 3-word through 8-word bit strength and total search space side by side before setting corporate authentication policies or recovery codes."
+    },
+    {
+      "title": "Air-gapped credentials using an offline passphrase tool",
+      "description": "Because every word draw happens inside browser memory with zero network traffic, teams can load the page once and generate recovery keys completely offline."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a random passphrase generator calculate exact Shannon entropy?",
+      "answer": "Every word is drawn independently from 2,048 entries, giving log₂(2,048) = 11.00 bits per word. Multiplying n words by 11 yields 55 bits at 5 words (~3.60 × 10¹⁶ combinations), plus exact bits for digit separators, random uppercasing, or suffixes."
+    },
+    {
+      "question": "How many words should a Diceware passphrase contain for strong protection?",
+      "answer": "Four words (44 bits) fit rate-limited logins, while five words (55 bits) suit everyday accounts. Six words (66 bits) or seven to eight words (77–88 bits) are best for password-manager vaults and disk encryption."
+    },
+    {
+      "question": "Why use a memorable password generator instead of a random character string?",
+      "answer": "Random 16-character symbol strings are hard to memorize and slow to type on mobile, whereas five or six common English words match or exceed their entropy while remaining easy to recall."
+    },
+    {
+      "question": "How does this passphrase entropy calculator compare 2,048 words to the EFF 7,776-word list?",
+      "answer": "A 2,048-word list yields 11.00 bits per word, while the EFF Large Wordlist (7,776 words = 6⁵) yields 12.925 bits. One extra word on the 2,048-word list surpasses a shorter EFF phrase with simpler spelling."
+    },
+    {
+      "question": "Does adding a digit or symbol meaningfully increase security?",
+      "answer": "Appending one random digit (0–9) adds 3.32 bits (10× space) and one of 16 symbols adds 4.00 bits (16×). One extra dictionary word adds 11.00 bits (2,048×), making word count the main lever."
+    },
+    {
+      "question": "Is this an offline passphrase tool that keeps my phrases private?",
+      "answer": "Every draw calls window.crypto.getRandomValues() strictly inside browser RAM. Generated phrases are never sent over the network, logged on servers, or written to localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Diceware Entropy Math & Security Reference",
+    "intro": "A random passphrase generator achieves predictable cryptographic strength through uniform independent sampling. Review exact Shannon entropy across 3 to 8 words and compare word-based phrases against character passwords below.",
+    "entropyTableTitle": "Word Count vs. Exact Shannon Entropy (2,048-Word vs. EFF 7,776-Word List)",
+    "colWords": "Words",
+    "colBits2048": "2,048-Word Entropy",
+    "colCombos2048": "Total Combinations",
+    "colBitsEff": "EFF 7,776-Word",
+    "colUseCase": "Recommended Use Case",
+    "entropyRows": {
+      "w3": {
+        "label": "3 words",
+        "useCase": "Temporary PINs or low-stakes Wi-Fi guest codes only"
+      },
+      "w4": {
+        "label": "4 words",
+        "useCase": "Rate-limited logins or disposable share links"
+      },
+      "w5": {
+        "label": "5 words (Default)",
+        "useCase": "Everyday web accounts protected by login throttling"
+      },
+      "w6": {
+        "label": "6 words",
+        "useCase": "Email, banking, and password-manager master keys"
+      },
+      "w7": {
+        "label": "7 words",
+        "useCase": "SSH keys, PGP passphrases, and encrypted archives"
+      },
+      "w8": {
+        "label": "8 words",
+        "useCase": "Full-disk encryption and long-term cold backups"
+      }
+    },
+    "compareTitle": "Diceware Passphrase vs. Random Character Password",
+    "compareIntro": "Choose word phrases when a human must memorize or manually type the secret; choose random character strings when a password manager auto-fills strict length-capped fields.",
+    "compareColFactor": "Comparison Factor",
+    "compareColPassphrase": "Diceware Passphrase",
+    "compareColPassword": "Random Character Password",
+    "compareRows": {
+      "memorability": {
+        "label": "Human Memorability",
+        "passphrase": "High — 5–6 vivid words form a quick mental image",
+        "password": "Very low — arbitrary symbols require a vault"
+      },
+      "entropy": {
+        "label": "Entropy Formula",
+        "passphrase": "n × log₂(W) (e.g., 6 × 11 = 66 bits)",
+        "password": "L × log₂(C) (e.g., 12 × 6.55 ≈ 78.6 bits)"
+      },
+      "typing": {
+        "label": "Mobile & Manual Typing",
+        "passphrase": "Fast — lowercase letters with one simple separator",
+        "password": "Slow — frequent keyboard shifts and look-alike glyphs"
+      },
+      "bestFor": {
+        "label": "Best Scenarios",
+        "passphrase": "Master keys, OS login, disk encryption, spoken Wi-Fi",
+        "password": "Auto-filled web logins and short-length legacy sites"
+      }
+    },
+    "formulaTitle": "Exact Entropy & Combinatorial Space",
+    "formulaBody": "With W = 2,048 distinct words sampled independently, each word yields 11.00 bits. Five words span 2,048⁵ = 2⁵⁵ ≈ 3.60 × 10¹⁶ outcomes; each added word multiplies the space by 2,048.",
+    "privacyTitle": "Web Crypto Rejection Sampling & Zero-Upload Boundary",
+    "privacyBody": "Each index uses unbiased rejection sampling over window.crypto.getRandomValues(), removing modulo bias and Math.random() flaws. Generation stays 100% local in browser RAM with zero uploads or localStorage writes.",
+    "relatedToolsPrompt": "Need character passwords, raw tokens, UUIDs, or usernames?",
+    "linkPassword": "Random Password Generator",
+    "linkString": "Random String Generator",
+    "linkUuid": "Random UUID Generator",
+    "linkUsername": "Random Username Generator"
+  },
+  "ui": {
+    "wordCountLabel": "Number of words",
+    "wordCountBadge": "{count} words",
+    "separatorLabel": "Word separator",
+    "separators": {
+      "hyphen": "Hyphen (-)",
+      "underscore": "Underscore (_)",
+      "space": "Space",
+      "dot": "Dot (.)",
+      "none": "None",
+      "digit": "Digit (0–9)"
+    },
+    "caseFormatLabel": "Letter casing",
+    "caseFormats": {
+      "lower": "lowercase",
+      "title": "Title Case",
+      "upper": "UPPERCASE",
+      "randomWordUpper": "Random UPPER"
+    },
+    "extrasLabel": "Optional suffix on a random word",
+    "appendDigitLabel": "Append 1 random digit",
+    "appendSymbolLabel": "Append 1 random symbol",
+    "batchCountLabel": "Passphrases to generate",
+    "generateButton": "Generate Passphrases",
+    "resultsTitle": "Generated passphrases",
+    "copyAll": "Copy all",
+    "copyOne": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "entropyMeterHeading": "Estimated cryptographic strength",
+    "entropyLabel": "Shannon entropy",
+    "bitsValue": "{bits} bits",
+    "combinationsLabel": "Total combinations",
+    "strength": {
+      "weak": "Weak (<44 bits)",
+      "fair": "Fair (44–65 bits)",
+      "strong": "Strong (66–87 bits)",
+      "veryStrong": "Very strong (≥88 bits)"
+    },
+    "charCount": "{chars} characters",
+    "emptyState": "Click Generate Passphrases to create browser-local Diceware phrases.",
+    "privacyNote": "Generated locally in browser memory via Web Crypto — never sent to a server or saved in browser storage."
+  }
+}

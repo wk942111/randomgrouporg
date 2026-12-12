@@ -1,0 +1,224 @@
+{
+  "name": "Diceware 助記口令產生器",
+  "summary": "以 2,048 個無歧義英文單字（每詞精確 11 bits 熵）線上產生高強度 Diceware 助記口令，支援分隔符、大小寫與即時熵值計算，純瀏覽器本機零上傳。",
+  "seoKeywords": {
+    "primary": "助記口令產生器",
+    "secondary": [
+      "Diceware 口令",
+      "好記隨機密碼",
+      "密碼熵值計算",
+      "離線密碼產生"
+    ]
+  },
+  "meta": {
+    "title": "助記口令產生器 — 免費線上 Diceware 口令與熵值工具",
+    "description": "免費線上助記口令產生器，內建 2,048 詞表（每詞 11 bits），透過 Web Crypto 產生高強度 Diceware 口令，支援即時密碼熵值計算與本機零上傳複製。"
+  },
+  "title": "Diceware 助記口令產生器",
+  "subtitle": "從 2,048 個清晰易拼的常用英文單字中以 Web Crypto 無偏抽樣產生高強度助記口令，自由調整詞數、分隔符與大小寫，並即時檢視精確香農資訊熵。",
+  "sectionTitles": {
+    "quickFacts": "助記口令產生器核心規格",
+    "howTo": "如何產生高強度 Diceware 口令",
+    "useCases": "好記隨機密碼與安全應用情境",
+    "faq": "密碼熵值計算與常見問題"
+  },
+  "directAnswer": "助記口令產生器透過瀏覽器本機 Web Crypto 拒絕採樣，從 2,048 個常用英文單字（每詞精確 11.00 bits）中獨立抽取 3 至 10 個詞組成易記強密碼。預設 5 詞口令具備 55.00 bits 香農熵（約 3.60 × 10¹⁶ 種組合），6 至 8 詞可達 66 至 88 bits，全程零上傳且不寫入本機儲存。",
+  "features": [
+    "精選 2,048 個無歧義、易拼寫的常用英文詞表（2¹¹ = 2,048），每詞精確貢獻 11.00 bits 香農資訊熵",
+    "支援 3 至 10 詞長度與單次 1 至 10 組批次產生，提供單組一鍵複製、全部複製及本機 TXT 匯出",
+    "內建 6 種分隔符（連字號、底線、空格、句點、無分隔、隨機數字）與 4 種大小寫模式（含隨機大寫一詞）",
+    "可選在隨機詞尾附加 1 位數字（+3.32 bits）或符號（+4.00 bits），即時更新資訊熵與總組合空間",
+    "採用 window.crypto.getRandomValues() 無偏拒絕採樣，僅駐留瀏覽器記憶體，絕不上傳或寫入 localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "內建詞表規模",
+      "value": "2,048 個潔淨詞（11.00 bits/詞）"
+    },
+    {
+      "label": "詞數與預設熵",
+      "value": "3 至 10 詞（預設 5 詞 · 55 bits）"
+    },
+    {
+      "label": "隨機抽樣引擎",
+      "value": "Web Crypto 無偏拒絕採樣"
+    },
+    {
+      "label": "隱私安全邊界",
+      "value": "100% 瀏覽器本機記憶體 · 零上傳"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "設定詞數與單字分隔符",
+      "description": "在 3 至 10 詞間調整長度（5 詞 55 bits，6 至 8 詞達 66 至 88 bits），並選擇連字號、底線、空格、句點、無分隔或隨機數字。"
+    },
+    {
+      "title": "調整大小寫與數字符號尾碼",
+      "description": "選擇全小寫、首字母大寫、全大寫或隨機大寫一詞；需要混合字元時可附加 1 位數字（+3.32 bits）或符號（+4.00 bits）。"
+    },
+    {
+      "title": "檢視熵值並於本機複製匯出",
+      "description": "確認即時香農資訊熵、總組合數與強度分級後，一鍵單組複製、批次複製或匯出本機 TXT 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "密碼管理器主密碼與 Diceware 口令",
+      "description": "密碼庫主密碼、全磁碟加密（FileVault、BitLocker、LUKS）與 SSH 私鑰無法自動填入，6 至 8 詞口令既好記又能抵禦離線暴力破解。"
+    },
+    {
+      "title": "Wi-Fi 訪客與跨裝置好記隨機密碼",
+      "description": "4 至 8 位常見英文單字在手機、電視、遊戲主機或口頭告知時輸入迅速準確，徹底避免字母 O 與數字 0 混淆。"
+    },
+    {
+      "title": "企業資安規範與密碼熵值計算",
+      "description": "資安團隊可透過即時資訊熵與組合空間對照，量化評估不同詞數與附加字元的抗猜測能力。"
+    },
+    {
+      "title": "斷網環境與復原金鑰離線密碼產生",
+      "description": "所有抽詞運算均於瀏覽器記憶體內離線完成、零外部連線，載入頁面後斷網也能安全產生冷備份復原口令。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "助記口令產生器如何計算精確的香農資訊熵？",
+      "answer": "每個單字均從 2,048 詞中均勻獨立抽取，貢獻 log₂(2,048) = 11.00 bits。詞數 n 乘以 11 即為基礎熵（5 詞 = 55 bits，約 3.60 × 10¹⁶ 組合），並累加隨機數字、隨機大寫或尾碼增量。"
+    },
+    {
+      "question": "Diceware 口令通常建議設定幾個單字才夠安全？",
+      "answer": "4 詞（44 bits）適合具登入限流的帳戶，5 詞（55 bits）滿足日常網站需求；密碼庫主密碼、SSH 金鑰或磁碟加密建議選用 6 詞（66 bits）或 7 至 8 詞（77 至 88 bits）。"
+    },
+    {
+      "question": "為什麼好記隨機密碼比傳統亂碼密碼更容易日常使用？",
+      "answer": "14 至 16 位亂碼密碼極難記憶且行動裝置輸入易錯；5 至 6 個常見英文單字即可達成相當甚至更高的抗破解熵值，兼顧記憶與輸入效率。"
+    },
+    {
+      "question": "密碼熵值計算中 2,048 詞表與 EFF 7,776 詞表有何不同？",
+      "answer": "2,048 詞表每詞精確提供 11.00 bits，標準 EFF 大詞表（7,776 詞 = 6⁵）每詞約 12.925 bits。2,048 詞表多加 1 詞即可超越較短的 EFF 組合，且拼寫更精簡直覺。"
+    },
+    {
+      "question": "在詞尾附加 1 位數字或符號能提升多少安全性？",
+      "answer": "附加 1 位隨機數字（0–9）增加 3.32 bits（組合乘 10），附加 1 個 16 選 1 符號增加 4.00 bits（乘 16）；相比之下多加 1 詞可增 11.00 bits（乘 2,048），增加詞數最有效。"
+    },
+    {
+      "question": "這款離線密碼產生工具會記錄或上傳產生的口令嗎？",
+      "answer": "所有單字索引均透過 window.crypto.getRandomValues() 在瀏覽器記憶體內即時運算，零網路請求，絕不上傳伺服器，亦不寫入 localStorage。"
+    }
+  ],
+  "guide": {
+    "title": "Diceware 資訊熵對照與安全選型參考",
+    "intro": "助記口令產生器依據獨立均勻抽樣提供可量化的密碼學強度。下表對照 3 至 8 詞在不同詞表下的精確熵值，並解析口令與隨機字元密碼的選型差異。",
+    "entropyTableTitle": "詞數與精確香農資訊熵對照（2,048 詞表 vs EFF 7,776 詞表）",
+    "colWords": "詞數",
+    "colBits2048": "2,048 詞表熵值",
+    "colCombos2048": "總組合空間",
+    "colBitsEff": "EFF 7,776 詞表",
+    "colUseCase": "建議適用情境",
+    "entropyRows": {
+      "w3": {
+        "label": "3 詞",
+        "useCase": "僅限暫時存取碼或低風險訪客 Wi-Fi"
+      },
+      "w4": {
+        "label": "4 詞",
+        "useCase": "具嚴格登入限流的普通網站或暫時分享連結"
+      },
+      "w5": {
+        "label": "5 詞（預設）",
+        "useCase": "日常線上帳戶與常規服務登入"
+      },
+      "w6": {
+        "label": "6 詞",
+        "useCase": "核心信箱、金融服務與密碼管理器主密碼"
+      },
+      "w7": {
+        "label": "7 詞",
+        "useCase": "SSH 金鑰口令、PGP 私鑰與加密壓縮檔"
+      },
+      "w8": {
+        "label": "8 詞",
+        "useCase": "全磁碟加密與長期冷備份復原金鑰"
+      }
+    },
+    "compareTitle": "助記口令（Passphrase）vs 隨機字元密碼選型對比",
+    "compareIntro": "需要人腦記憶或手動輸入時選助記口令；受限於極短長度上限且由密碼庫自動填入時選隨機字元密碼。",
+    "compareColFactor": "對比維度",
+    "compareColPassphrase": "Diceware 助記口令",
+    "compareColPassword": "隨機字元密碼",
+    "compareRows": {
+      "memorability": {
+        "label": "記憶難度",
+        "passphrase": "低 — 5 至 6 個具象詞可快速形成畫面記憶",
+        "password": "極高 — 離散亂碼必須仰賴密碼庫保存"
+      },
+      "entropy": {
+        "label": "抗暴力破解熵公式",
+        "passphrase": "n × log₂(W)（如 6 × 11 = 66 bits）",
+        "password": "L × log₂(C)（如 12 × 6.55 ≈ 78.6 bits）"
+      },
+      "typing": {
+        "label": "行動端與手動輸入體驗",
+        "passphrase": "順暢 — 以常見小寫詞為主，極少切換符號鍵盤",
+        "password": "繁瑣 — 頻繁切換大小寫/符號且易混淆 0/O/l/1"
+      },
+      "bestFor": {
+        "label": "最佳實踐情境",
+        "passphrase": "主密碼、系統解鎖、磁碟加密與共享 Wi-Fi",
+        "password": "自動填入網站帳號與限制短長度的舊系統"
+      }
+    },
+    "formulaTitle": "香農熵公式與獨立均勻抽樣",
+    "formulaBody": "從 W = 2,048 詞中獨立抽取 n 詞，每詞精確 11.00 bits。5 詞共有 2,048⁵ = 2⁵⁵ ≈ 3.60 × 10¹⁶ 種組合，每加 1 詞空間擴大 2,048 倍。",
+    "privacyTitle": "Web Crypto 拒絕採樣與零上傳隱私邊界",
+    "privacyBody": "索引透過 window.crypto.getRandomValues() 無偏拒絕採樣產生，杜絕取模偏差與 Math.random() 缺陷。100% 瀏覽器記憶體離線執行，絕不上傳或寫入 localStorage。",
+    "relatedToolsPrompt": "需要傳統字元密碼、隨機 Token、UUID 或使用者名稱？",
+    "linkPassword": "隨機密碼產生器",
+    "linkString": "隨機字串產生器",
+    "linkUuid": "隨機 UUID 產生器",
+    "linkUsername": "隨機使用者名稱產生器"
+  },
+  "ui": {
+    "wordCountLabel": "口令詞數",
+    "wordCountBadge": "{count} 詞",
+    "separatorLabel": "單字分隔符",
+    "separators": {
+      "hyphen": "連字號 (-)",
+      "underscore": "底線 (_)",
+      "space": "空格",
+      "dot": "句點 (.)",
+      "none": "無分隔",
+      "digit": "隨機數字 (0–9)"
+    },
+    "caseFormatLabel": "大小寫格式",
+    "caseFormats": {
+      "lower": "全小寫",
+      "title": "首字母大寫",
+      "upper": "全大寫",
+      "randomWordUpper": "隨機大寫一詞"
+    },
+    "extrasLabel": "隨機詞尾強化（選用）",
+    "appendDigitLabel": "附加 1 位隨機數字",
+    "appendSymbolLabel": "附加 1 個隨機符號",
+    "batchCountLabel": "產生組數",
+    "generateButton": "重新產生口令",
+    "resultsTitle": "產生結果",
+    "copyAll": "複製全部",
+    "copyOne": "複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "entropyMeterHeading": "即時密碼學強度評估",
+    "entropyLabel": "香農資訊熵",
+    "bitsValue": "{bits} bits",
+    "combinationsLabel": "總組合空間",
+    "strength": {
+      "weak": "較弱 (<44 bits)",
+      "fair": "中等 (44–65 bits)",
+      "strong": "強 (66–87 bits)",
+      "veryStrong": "極強 (≥88 bits)"
+    },
+    "charCount": "共 {chars} 個字元",
+    "emptyState": "點擊「重新產生口令」即可於瀏覽器本機產生 Diceware 助記口令。",
+    "privacyNote": "所有口令皆透過 Web Crypto 於瀏覽器記憶體本機產生，絕不上傳至伺服器，亦不寫入本機儲存。"
+  }
+}

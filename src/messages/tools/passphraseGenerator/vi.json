@@ -1,0 +1,224 @@
+{
+  "name": "Trình Tạo Cụm Mật Khẩu Diceware",
+  "summary": "Tạo cụm mật khẩu Diceware từ danh sách 2.048 từ tiếng Anh (11 bits/từ) với đo entropy Shannon trực tiếp, dấu phân cách tùy chỉnh và chạy 100% cục bộ bằng Web Crypto.",
+  "seoKeywords": {
+    "primary": "cụm mật khẩu",
+    "secondary": [
+      "mật khẩu Diceware",
+      "mật khẩu dễ nhớ",
+      "tính entropy",
+      "tạo mật khẩu ngoại tuyến"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Cụm Mật Khẩu Diceware — Công Cụ Mật Khẩu Dễ Nhớ",
+    "description": "Tạo cụm mật khẩu ngẫu nhiên miễn phí từ 2.048 từ (11 bits/từ) bằng Web Crypto. Tạo mật khẩu Diceware mạnh kèm độ mạnh bit trực tiếp ngay trên trình duyệt."
+  },
+  "title": "Trình Tạo Cụm Mật Khẩu Diceware",
+  "subtitle": "Kết hợp 2.048 từ tiếng Anh bằng Web Crypto cục bộ để tạo chuỗi khóa an toàn với dấu phân cách và số bit chính xác.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Trình Tạo Cụm Mật Khẩu",
+    "howTo": "Cách Tạo Mật Khẩu Diceware Mạnh",
+    "useCases": "Ứng Dụng Mật Khẩu Dễ Nhớ Thực Tế",
+    "faq": "Câu Hỏi Về Tính Entropy & Bảo Mật"
+  },
+  "directAnswer": "Công cụ tạo cụm mật khẩu kết hợp từ 3 đến 10 từ độc lập trong danh sách 2.048 từ tiếng Anh (11,00 bits/từ) qua thuật toán lấy mẫu loại bỏ Web Crypto cục bộ. Chuỗi 5 từ đạt 55,00 bits entropy (~3,60 × 10¹⁶ tổ hợp), còn 6–8 từ đạt 66–88 bits hoàn toàn không tải lên máy chủ.",
+  "features": [
+    "Từ điển 2.048 từ tiếng Anh ngắn gọn, dễ đánh vần (2¹¹ = 2.048) đóng góp chính xác 11,00 bits entropy mỗi từ",
+    "Tùy chọn độ dài 3 đến 10 từ, tạo hàng loạt 1 đến 10 chuỗi với sao chép từng dòng, sao chép toàn bộ và xuất TXT",
+    "6 kiểu phân cách (gạch ngang, gạch dưới, khoảng trắng, dấu chấm, liền mạch, chữ số ngẫu nhiên) và 4 kiểu viết hoa",
+    "Tùy chọn thêm 1 chữ số (+3,32 bits) hoặc 1 ký hiệu (+4,00 bits) ở cuối từ ngẫu nhiên kèm thanh đo entropy tức thì",
+    "Dùng window.crypto.getRandomValues() trong RAM trình duyệt, không gửi mạng và không lưu vào localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Kích cỡ từ điển",
+      "value": "2.048 từ chuẩn (11,00 bits/từ)"
+    },
+    {
+      "label": "Độ dài hỗ trợ",
+      "value": "3 đến 10 từ (mặc định 5 · 55 bits)"
+    },
+    {
+      "label": "Thuật toán ngẫu nhiên",
+      "value": "Lấy mẫu loại bỏ Web Crypto"
+    },
+    {
+      "label": "Quyền riêng tư",
+      "value": "100% RAM trình duyệt · không tải lên"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn số lượng từ và dấu phân cách",
+      "description": "Chọn 3–10 từ (5 từ = 55 bits; 6–8 từ = 66–88 bits) và gạch ngang, gạch dưới, khoảng trắng, chấm, liền hoặc số."
+    },
+    {
+      "title": "Tùy chỉnh chữ hoa và hậu tố",
+      "description": "Chọn chữ thường, Đầu Hoa, CHỮ HOA hoặc một từ hoa; bật thêm 1 số (+3,32 bits) hoặc ký hiệu (+4,00 bits)."
+    },
+    {
+      "title": "Kiểm tra entropy và sao chép cục bộ",
+      "description": "Kiểm tra số bit Shannon và tổng tổ hợp trực tiếp rồi sao chép từng dòng, tất cả hoặc xuất TXT cục bộ."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Khóa chính trình quản lý bằng mật khẩu Diceware",
+      "description": "Khóa kho mật khẩu, mã hóa ổ đĩa (FileVault, BitLocker, LUKS) và SSH cần chuỗi 6–8 từ dễ nhớ nhưng rất vững chắc."
+    },
+    {
+      "title": "Wi-Fi và thiết bị dùng chung với mật khẩu dễ nhớ",
+      "description": "Từ 4–8 chữ cái dễ đọc và gõ nhanh trên điện thoại, TV hay console mà không nhầm O với 0."
+    },
+    {
+      "title": "Đánh giá chính sách bảo mật nhờ tính entropy",
+      "description": "So sánh số bit và không gian tìm kiếm từ 3–8 từ để đặt chuẩn mã khôi phục cho nhóm."
+    },
+    {
+      "title": "Khóa khôi phục với chế độ tạo mật khẩu ngoại tuyến",
+      "description": "Mọi phép rút chạy trong RAM trình duyệt không dùng mạng; mở trang xong có thể ngắt internet để tạo khóa."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo cụm mật khẩu tính entropy Shannon chính xác như thế nào?",
+      "answer": "Mỗi từ rút độc lập từ 2.048 mục đóng góp log₂(2.048) = 11,00 bits. Với 5 từ, tổng là 55 bits (~3,60 × 10¹⁶ tổ hợp) cộng thêm bit hậu tố."
+    },
+    {
+      "question": "Mật khẩu Diceware nên có bao nhiêu từ để đủ an toàn?",
+      "answer": "Bốn từ (44 bits) hợp đăng nhập giới hạn thử sai, năm từ (55 bits) cho tài khoản hằng ngày; khóa chính hoặc mã hóa đĩa nên chọn 6–8 từ (66–88 bits)."
+    },
+    {
+      "question": "Vì sao mật khẩu dễ nhớ từ các từ lại thực dụng hơn chuỗi ký tự loạn?",
+      "answer": "Chuỗi 16 ký tự loạn rất khó thuộc và chậm trên di động, còn 5–6 từ thông dụng đạt entropy tương đương mà vẫn dễ gõ chính xác."
+    },
+    {
+      "question": "Khi tính entropy, danh sách 2.048 từ khác gì danh sách EFF 7.776 từ?",
+      "answer": "Danh sách 2.048 từ cho 11,00 bits/từ, còn EFF (7.776 = 6⁵) cho 12,925 bits/từ. Thêm 1 từ ở danh sách 2.048 vượt chuỗi EFF ngắn hơn với từ dễ viết."
+    },
+    {
+      "question": "Thêm 1 chữ số hoặc ký hiệu giúp tăng độ an toàn bao nhiêu?",
+      "answer": "Thêm 1 số (0–9) tăng 3,32 bits (10×) và 1 trong 16 ký hiệu tăng 4,00 bits (16×). Thêm 1 từ tăng 11,00 bits (2.048×), là cách hiệu quả nhất."
+    },
+    {
+      "question": "Chế độ tạo mật khẩu ngoại tuyến này có lưu hay gửi dữ liệu không?",
+      "answer": "Mọi chỉ mục dùng window.crypto.getRandomValues() trong RAM tạm của trình duyệt, không truyền mạng, không lưu máy chủ hay localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Bảng Toán Học Entropy Diceware & So Sánh Bảo Mật",
+    "intro": "Trình tạo cụm mật khẩu đạt độ mạnh mật mã rõ ràng nhờ lấy mẫu đồng đều độc lập. Xem bảng 3–8 từ và so sánh bên dưới.",
+    "entropyTableTitle": "Số Từ & Entropy Shannon Chính Xác (2.048 Từ vs EFF 7.776 Từ)",
+    "colWords": "Số từ",
+    "colBits2048": "Entropy 2.048 từ",
+    "colCombos2048": "Tổng tổ hợp",
+    "colBitsEff": "EFF 7.776 từ",
+    "colUseCase": "Mục đích khuyên dùng",
+    "entropyRows": {
+      "w3": {
+        "label": "3 từ",
+        "useCase": "Chỉ dùng cho mã tạm hoặc Wi-Fi khách ít rủi ro"
+      },
+      "w4": {
+        "label": "4 từ",
+        "useCase": "Đăng nhập có giới hạn thử sai hoặc liên kết chia sẻ tạm"
+      },
+      "w5": {
+        "label": "5 từ (Mặc định)",
+        "useCase": "Tài khoản web hằng ngày có bảo vệ chống dò mật khẩu"
+      },
+      "w6": {
+        "label": "6 từ",
+        "useCase": "Email chính, ngân hàng và khóa chính trình quản lý"
+      },
+      "w7": {
+        "label": "7 từ",
+        "useCase": "Khóa SSH, cụm khóa PGP và tệp nén mã hóa"
+      },
+      "w8": {
+        "label": "8 từ",
+        "useCase": "Mã hóa toàn ổ đĩa và bản sao lưu lạnh dài hạn"
+      }
+    },
+    "compareTitle": "So Sánh Chuỗi Từ Diceware & Mật Khẩu Ký Tự",
+    "compareIntro": "Chọn chuỗi từ khi cần tự nhớ hoặc gõ tay; chọn ký tự ngẫu nhiên khi trình quản lý tự điền ô ngắn.",
+    "compareColFactor": "Tiêu chí",
+    "compareColPassphrase": "Chuỗi từ Diceware",
+    "compareColPassword": "Mật khẩu ký tự",
+    "compareRows": {
+      "memorability": {
+        "label": "Độ dễ nhớ",
+        "passphrase": "Cao — 5–6 từ dễ tạo hình ảnh ghi nhớ",
+        "password": "Thấp — cần trình quản lý lưu trữ"
+      },
+      "entropy": {
+        "label": "Công thức",
+        "passphrase": "n × log₂(W) (6 × 11 = 66 bits)",
+        "password": "L × log₂(C) (12 × 6,55 ≈ 78,6 bits)"
+      },
+      "typing": {
+        "label": "Gõ di động",
+        "passphrase": "Nhanh — chữ thường, ít đổi phím",
+        "password": "Chậm — đổi phím nhiều, nhầm 0/O/l/1"
+      },
+      "bestFor": {
+        "label": "Tối ưu cho",
+        "passphrase": "Khóa chính, mã hóa ổ đĩa, Wi-Fi",
+        "password": "Web tự điền và hệ thống giới hạn ngắn"
+      }
+    },
+    "formulaTitle": "Công Thức Entropy & Không Gian Tổ Hợp",
+    "formulaBody": "Với W = 2.048 từ độc lập, mỗi từ đóng góp 11,00 bits. Năm từ tạo 2.048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ tổ hợp; mỗi từ thêm nhân không gian 2.048 lần.",
+    "privacyTitle": "Web Crypto & Bảo Mật Cục Bộ",
+    "privacyBody": "Mỗi chỉ mục dùng lấy mẫu loại bỏ qua window.crypto.getRandomValues(), tránh modulo bias và Math.random(). Chạy 100% trong RAM trình duyệt, không tải lên hay localStorage.",
+    "relatedToolsPrompt": "Cần mật khẩu ký tự, chuỗi ngẫu nhiên, UUID hoặc tên người dùng?",
+    "linkPassword": "Tạo Mật Khẩu Ngẫu Nhiên",
+    "linkString": "Tạo Chuỗi Ngẫu Nhiên",
+    "linkUuid": "Tạo UUID Ngẫu Nhiên",
+    "linkUsername": "Tạo Tên Người Dùng"
+  },
+  "ui": {
+    "wordCountLabel": "Số lượng từ",
+    "wordCountBadge": "{count} từ",
+    "separatorLabel": "Dấu phân cách",
+    "separators": {
+      "hyphen": "Gạch ngang (-)",
+      "underscore": "Gạch dưới (_)",
+      "space": "Khoảng trắng",
+      "dot": "Dấu chấm (.)",
+      "none": "Không",
+      "digit": "Chữ số (0–9)"
+    },
+    "caseFormatLabel": "Kiểu chữ hoa/thường",
+    "caseFormats": {
+      "lower": "chữ thường",
+      "title": "Viết Hoa Đầu Từ",
+      "upper": "CHỮ HOA",
+      "randomWordUpper": "1 Từ Viết HOA"
+    },
+    "extrasLabel": "Hậu tố tùy chọn cho 1 từ ngẫu nhiên",
+    "appendDigitLabel": "Thêm 1 chữ số ngẫu nhiên",
+    "appendSymbolLabel": "Thêm 1 ký hiệu ngẫu nhiên",
+    "batchCountLabel": "Số lượng cần tạo",
+    "generateButton": "Tạo Cụm Mật Khẩu",
+    "resultsTitle": "Kết quả đã tạo",
+    "copyAll": "Sao chép tất cả",
+    "copyOne": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "entropyMeterHeading": "Đánh giá độ mạnh mật mã",
+    "entropyLabel": "Entropy Shannon",
+    "bitsValue": "{bits} bits",
+    "combinationsLabel": "Tổng số tổ hợp",
+    "strength": {
+      "weak": "Yếu (<44 bits)",
+      "fair": "Trung bình (44–65 bits)",
+      "strong": "Mạnh (66–87 bits)",
+      "veryStrong": "Rất mạnh (≥88 bits)"
+    },
+    "charCount": "{chars} ký tự",
+    "emptyState": "Nhấn Tạo Cụm Mật Khẩu để sinh chuỗi Diceware ngay trên trình duyệt.",
+    "privacyNote": "Tạo cục bộ trong RAM trình duyệt qua Web Crypto — không gửi lên máy chủ hay lưu vào bộ nhớ trình duyệt."
+  }
+}

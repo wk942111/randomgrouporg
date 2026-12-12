@@ -1,0 +1,224 @@
+{
+  "name": "Diceware Jelmondat Generátor",
+  "summary": "Készíts biztonságos Diceware jelmondatokat 2 048 tiszta angol szóból (11 bit/szó) valós idejű Shannon-entrópiával és 100%-ban helyi Web Crypto véletlennel.",
+  "seoKeywords": {
+    "primary": "jelmondat generátor",
+    "secondary": [
+      "Diceware módszer",
+      "megjegyezhető jelszó",
+      "entrópia számítás",
+      "offline jelszó"
+    ]
+  },
+  "meta": {
+    "title": "Jelmondat Generátor — Ingyenes Diceware Módszer Eszköz",
+    "description": "Ingyenes jelmondat generátor 2 048 szavas listával (11 bit/szó) és Web Crypto motorral. Használd a Diceware módszer előnyeit élő entrópiával a böngészőben."
+  },
+  "title": "Diceware Jelmondat Generátor",
+  "subtitle": "Állíts össze erős jelmondatokat 2 048 világos angol szóból helyi Web Crypto sorsolással, szabadon választható elválasztóval, kis-nagybetűvel és pontos entrópiával.",
+  "sectionTitles": {
+    "quickFacts": "Jelmondat Generátor Specifikációk",
+    "howTo": "Erős Kulcsok a Diceware Módszer Alapján",
+    "useCases": "Megjegyezhető Jelszó Felhasználási Területei",
+    "faq": "Gyakori Kérdések: Entrópia Számítás és Védelem"
+  },
+  "directAnswer": "A jelmondat generátor 3 és 10 közötti függetlenül sorsolt szót fűz össze egy 2 048 szavas tiszta angol szótárból (szavanként 11,00 bit) helyi Web Crypto elutasításos mintavétellel. Öt szó 55,00 bit entrópiát (~3,60 × 10¹⁶ kombináció), 6–8 szó pedig 66–88 bitet ad szerverfeltöltés nélkül.",
+  "features": [
+    "Tisztított, 2 048 angol szóból álló szótár (2¹¹ = 2 048), szavanként pontosan 11,00 bit Shannon-entrópiával",
+    "3–10 szó hossz és 1–10 jelmondat egyszerre, egyedi másolással, teljes másolással és helyi TXT-exporttal",
+    "Hat elválasztó (kötőjel, aláhúzás, szóköz, pont, nincs vagy véletlen számjegyek) és négy betűstílus",
+    "Opcionális 1 számjegy (+3,32 bit) vagy szimbólum (+4,00 bit) véletlen szó végére valós idejű erősségmérővel",
+    "Torzításmentes window.crypto.getRandomValues() sorsolás kizárólag a böngésző memóriájában, hálózat és localStorage nélkül"
+  ],
+  "quickFacts": [
+    {
+      "label": "Szólista mérete",
+      "value": "2 048 szó (11,00 bit/szó)"
+    },
+    {
+      "label": "Szószám tartomány",
+      "value": "3–10 szó (alap 5 · 55 bit)"
+    },
+    {
+      "label": "Véletlen motor",
+      "value": "Web Crypto elutasításos mintavétel"
+    },
+    {
+      "label": "Adatvédelem",
+      "value": "100% böngésző RAM · nulla feltöltés"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz szószámot és elválasztót",
+      "description": "Állíts be 3–10 szót (5 szó = 55 bit; 6–8 = 66–88 bit), majd válassz kötőjelet, aláhúzást, szóközt, pontot, elválasztó nélküli módot vagy számjegyet."
+    },
+    {
+      "title": "Állítsd be a betűméretet és kiegészítést",
+      "description": "Válassz kisbetűs, Kezdő Nagybetűs, NAGYBETŰS vagy egy véletlen nagybetűs szót. Igény esetén adj hozzá 1 számjegyet (+3,32 bit) vagy jelet (+4,00 bit)."
+    },
+    {
+      "title": "Ellenőrizd az entrópiát és másold helyben",
+      "description": "Nézd meg a pontos Shannon-entrópiát és a kombinációk számát, majd másold egyenként, egyben vagy mentsd TXT fájlba."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Mesterjelszavak a Diceware módszer segítségével",
+      "description": "A jelszókezelők, lemeztitkosítások (FileVault, BitLocker, LUKS) és SSH-kulcsok 6–8 szavas, fejből begépelhető titkot igényelnek."
+    },
+    {
+      "title": "Wi-Fi és okostévék megjegyezhető jelszóval",
+      "description": "A 4–8 betűs közismert szavak gyorsan lediktálhatók és pontosan beírhatók telefonon, tévén vagy konzolon O és 0 keveredése nélkül."
+    },
+    {
+      "title": "Biztonsági irányelvek pontos entrópia számítással",
+      "description": "Hasonlítsd össze egymás mellett a 3–8 szavas bit-erősséget és keresési teret céges hitelesítési szabályok kialakítása előtt."
+    },
+    {
+      "title": "Helyreállítási kulcsok mint offline jelszó",
+      "description": "Minden húzás a böngésző memóriájában fut hálózati forgalom nélkül, így az oldal betöltése után internet nélkül is generálhatsz mentési kulcsot."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan végzi a jelmondat generátor a pontos Shannon-entrópia számítást?",
+      "answer": "Minden szó függetlenül és egyenletesen kerül ki 2 048 tételből, pontosan log₂(2 048) = 11,00 bitet adva. Az n szorozva 11-gyel 5 szónál 55 bitet (~3,60 × 10¹⁶ kombinációt) jelent, kiegészítve a számjegyek vagy jelek bitjeivel."
+    },
+    {
+      "question": "Hány szót érdemes választani a Diceware módszer alkalmazásakor?",
+      "answer": "Négy szó (44 bit) elég próbálkozáskorlátos fiókokhoz, öt szó (55 bit) pedig a mindennapi oldalakhoz. Mesterkulcsokhoz és lemeztitkosításhoz 6 szó (66 bit) és 8 szó (88 bit) között ajánlott választani."
+    },
+    {
+      "question": "Miért előnyösebb egy megjegyezhető jelszó a véletlen karaktersoroknál?",
+      "answer": "Egy 16 karakteres véletlen szimbólumsor szinte megjegyezhetetlen és lassú mobilon, míg 5–6 egyszerű szó azonos vagy nagyobb entrópiát biztosít könnyű felidézéssel és gyors gépeléssel."
+    },
+    {
+      "question": "Miben tér el az entrópia számítás 2 048 szó és az EFF 7 776 szavas listája között?",
+      "answer": "A 2 048 szavas lista 11,00 bitet ad szavanként, míg az EFF nagylista (7 776 = 6⁵) 12,925 bitet. Egyetlen plusz szó a 2 048-as listából felülmúlja a rövidebb EFF jelmondatot rövidebb, egyszerűbb szavakkal."
+    },
+    {
+      "question": "Mennyit javít a biztonságon egy plusz számjegy vagy szimbólum?",
+      "answer": "Egy véletlen számjegy (0–9) 3,32 bitet ad hozzá (10× kombináció), egy 16-ból választott jel pedig 4,00 bitet (16×). Egy újabb szó 11,00 bitet jelent (2 048×), ezért a szószám növelése a leghatékonyabb."
+    },
+    {
+      "question": "Biztonságos marad az offline jelszó a böngészőmben szervermentés nélkül?",
+      "answer": "Minden szóindexet a window.crypto.getRandomValues() állít elő kizárólag a böngésző átmeneti RAM memóriájában. A generált jelmondatok soha nem kerülnek hálózatra, szervernaplóba vagy localStorage tárba."
+    }
+  ],
+  "guide": {
+    "title": "Diceware Entrópia-Matematika és Biztonsági Összehasonlítás",
+    "intro": "A jelmondat generátor független egyenletes mintavétellel biztosít ellenőrizhető kriptográfiai erősséget. Alább látható a 3–8 szavas pontos entrópia és a karakteres jelszavakkal való összevetés.",
+    "entropyTableTitle": "Szószám vs. Pontos Shannon-Entrópia (2 048 Szó vs. EFF 7 776)",
+    "colWords": "Szószám",
+    "colBits2048": "2 048-as lista",
+    "colCombos2048": "Kombinációk",
+    "colBitsEff": "EFF 7 776",
+    "colUseCase": "Ajánlott felhasználás",
+    "entropyRows": {
+      "w3": {
+        "label": "3 szó",
+        "useCase": "Csak ideiglenes kódokhoz vagy vendég Wi-Fi-hez"
+      },
+      "w4": {
+        "label": "4 szó",
+        "useCase": "Próbálkozáskorlátos fiókok vagy rövid linkek"
+      },
+      "w5": {
+        "label": "5 szó (Alap)",
+        "useCase": "Mindennapi webfiókok brute-force védelemmel"
+      },
+      "w6": {
+        "label": "6 szó",
+        "useCase": "Fő e-mail, netbank és jelszószéf mesterkulcs"
+      },
+      "w7": {
+        "label": "7 szó",
+        "useCase": "SSH-kulcsok, PGP jelmondatok és titkosított fájlok"
+      },
+      "w8": {
+        "label": "8 szó",
+        "useCase": "Teljes lemeztitkosítás és hosszú távú hideg mentések"
+      }
+    },
+    "compareTitle": "Diceware Jelmondat vs. Véletlen Karakteres Jelszó",
+    "compareIntro": "Válassz szósorozatot, ha embernek kell megjegyeznie vagy begépelnie; válassz karakteres jelszót, ha jelszókezelő tölt ki rövid mezőket.",
+    "compareColFactor": "Szempont",
+    "compareColPassphrase": "Diceware jelmondat",
+    "compareColPassword": "Karakteres jelszó",
+    "compareRows": {
+      "memorability": {
+        "label": "Megjegyezhetőség",
+        "passphrase": "Magas — 5–6 szó könnyen elképzelhető képet alkot",
+        "password": "Nagyon alacsony — jelszókezelő elengedhetetlen"
+      },
+      "entropy": {
+        "label": "Entrópiaképlet",
+        "passphrase": "n × log₂(W) (pl. 6 × 11 = 66 bit)",
+        "password": "L × log₂(C) (pl. 12 × 6,55 ≈ 78,6 bit)"
+      },
+      "typing": {
+        "label": "Mobilos gépelés",
+        "passphrase": "Gyors — kisbetűs szavak egy egyszerű elválasztóval",
+        "password": "Lassú — gyakori váltás és 0/O/l/1 tévesztés"
+      },
+      "bestFor": {
+        "label": "Ideális esetek",
+        "passphrase": "Mesterkulcsok, lemeztitkosítás, diktált Wi-Fi",
+        "password": "Automatikus webkitöltés és régi rövid űrlapok"
+      }
+    },
+    "formulaTitle": "Pontos Entrópia és Kombinációs Tér",
+    "formulaBody": "W = 2 048 független szó esetén minden szó pontosan 11,00 bitet ad. Öt szó 2 048⁵ = 2⁵⁵ ≈ 3,60 × 10¹⁶ esetet fed le, és minden új szó 2 048-szorosára növeli a teret.",
+    "privacyTitle": "Web Crypto Elutasításos Sorsolás és Nulla Feltöltés",
+    "privacyBody": "Minden szóindex torzításmentes elutasításos mintavétellel készül a window.crypto.getRandomValues() segítségével, modulo-torzítás és Math.random() nélkül. 100%-ban helyben, RAM-ban fut, feltöltés és localStorage nélkül.",
+    "relatedToolsPrompt": "Karakteres jelszóra, véletlen karakterláncra, UUID-ra vagy felhasználónévre van szükséged?",
+    "linkPassword": "Jelszó Generátor",
+    "linkString": "Karakterlánc Generátor",
+    "linkUuid": "UUID Generátor",
+    "linkUsername": "Felhasználónév Generátor"
+  },
+  "ui": {
+    "wordCountLabel": "Szavak száma",
+    "wordCountBadge": "{count} szó",
+    "separatorLabel": "Elválasztó",
+    "separators": {
+      "hyphen": "Kötőjel (-)",
+      "underscore": "Aláhúzás (_)",
+      "space": "Szóköz",
+      "dot": "Pont (.)",
+      "none": "Nincs",
+      "digit": "Számjegy (0–9)"
+    },
+    "caseFormatLabel": "Betűstílus",
+    "caseFormats": {
+      "lower": "kisbetűs",
+      "title": "Kezdő Nagybetű",
+      "upper": "NAGYBETŰS",
+      "randomWordUpper": "1 Szó NAGYBETŰ"
+    },
+    "extrasLabel": "Opcionális kiegészítés egy véletlen szó végén",
+    "appendDigitLabel": "1 véletlen számjegy hozzáadása",
+    "appendSymbolLabel": "1 véletlen szimbólum hozzáadása",
+    "batchCountLabel": "Generált darabszám",
+    "generateButton": "Jelmondatok generálása",
+    "resultsTitle": "Generált jelmondatok",
+    "copyAll": "Összes másolása",
+    "copyOne": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT exportálás",
+    "entropyMeterHeading": "Becsült kriptográfiai erősség",
+    "entropyLabel": "Shannon-entrópia",
+    "bitsValue": "{bits} bit",
+    "combinationsLabel": "Összes kombináció",
+    "strength": {
+      "weak": "Gyenge (<44 bit)",
+      "fair": "Közepes (44–65 bit)",
+      "strong": "Erős (66–87 bit)",
+      "veryStrong": "Nagyon erős (≥88 bit)"
+    },
+    "charCount": "{chars} karakter",
+    "emptyState": "Kattints a Jelmondatok generálása gombra helyi Diceware kulcsokhoz.",
+    "privacyNote": "Helyben, a böngésző RAM-jában generálva Web Crypto segítségével — soha nem kerül szerverre vagy helyi tárhelyre."
+  }
+}
