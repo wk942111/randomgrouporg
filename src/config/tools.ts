@@ -113,7 +113,19 @@ export type ToolIconName =
   | 'calculator'
   | 'bookOpen'
   | 'bingoGrid'
-  | 'chessKnight';
+  | 'chessKnight'
+  | 'swissBracket'
+  | 'raffleTicket'
+  | 'taskClipboard'
+  | 'passphraseKey'
+  | 'decimalChart'
+  | 'hexCode'
+  | 'musicChord'
+  | 'atomElement'
+  | 'multiplyGrid'
+  | 'dndShield'
+  | 'mafiaMask'
+  | 'soccerBall';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -944,6 +956,91 @@ export const TOOLS: ToolConfig[] = [
     icon: 'chessKnight',
     related: ['bracketGenerator', 'roundRobinGenerator', 'diceRoller', 'dndDiceRoller', 'cardGenerator'],
   },
+  {
+    id: 'swissTournamentGenerator',
+    slug: 'swiss-tournament-generator',
+    category: 'grouping',
+    icon: 'swissBracket',
+    related: ['bracketGenerator', 'roundRobinGenerator', 'draftOrderGenerator', 'chess960Generator', 'teamGenerator'],
+  },
+  {
+    id: 'raffleWinnerPicker',
+    slug: 'raffle-winner-picker',
+    category: 'grouping',
+    icon: 'raffleTicket',
+    related: ['weightedPicker', 'namePicker', 'lotteryNumberGenerator', 'spinWheel', 'listRandomizer'],
+  },
+  {
+    id: 'taskAssigner',
+    slug: 'random-task-assigner',
+    category: 'grouping',
+    icon: 'taskClipboard',
+    related: ['choreWheel', 'groupGenerator', 'teamGenerator', 'pairGenerator', 'seatingChart'],
+  },
+  {
+    id: 'passphraseGenerator',
+    slug: 'random-passphrase-generator',
+    category: 'random',
+    icon: 'passphraseKey',
+    related: ['passwordGenerator', 'stringGenerator', 'uuidGenerator', 'wordGenerator', 'usernameGenerator'],
+  },
+  {
+    id: 'decimalGenerator',
+    slug: 'random-decimal-generator',
+    category: 'random',
+    icon: 'decimalChart',
+    related: ['numberGenerator', 'weightedPicker', 'mathProblemGenerator', 'lotteryNumberGenerator', 'stringGenerator'],
+  },
+  {
+    id: 'hexGenerator',
+    slug: 'random-hex-generator',
+    category: 'random',
+    icon: 'hexCode',
+    related: ['uuidGenerator', 'macAddressGenerator', 'ipGenerator', 'stringGenerator', 'passwordGenerator'],
+  },
+  {
+    id: 'chordProgressionGenerator',
+    slug: 'random-chord-progression-generator',
+    category: 'random',
+    icon: 'musicChord',
+    related: ['songGenerator', 'classroomTimer', 'drawingGenerator', 'colorPaletteGenerator', 'writingPromptGenerator'],
+  },
+  {
+    id: 'elementGenerator',
+    slug: 'random-element-generator',
+    category: 'classroom',
+    icon: 'atomElement',
+    related: ['triviaGenerator', 'planetGenerator', 'mathProblemGenerator', 'countryGenerator', 'riddleGenerator'],
+  },
+  {
+    id: 'multiplicationGenerator',
+    slug: 'multiplication-problem-generator',
+    category: 'classroom',
+    icon: 'multiplyGrid',
+    childDirected: true,
+    related: ['mathProblemGenerator', 'numberGenerator', 'classroomTimer', 'riddleGenerator', 'bingoCardGenerator'],
+  },
+  {
+    id: 'dndStatRoller',
+    slug: 'dnd-stat-roller',
+    category: 'games',
+    icon: 'dndShield',
+    related: ['dndDiceRoller', 'diceRoller', 'characterGenerator', 'fantasyNameGenerator', 'chess960Generator'],
+  },
+  {
+    id: 'mafiaRoleGenerator',
+    slug: 'mafia-role-generator',
+    category: 'games',
+    icon: 'mafiaMask',
+    related: ['secretSanta', 'groupGenerator', 'namePicker', 'charadesGenerator', 'truthOrDare'],
+  },
+  {
+    id: 'soccerTeamGenerator',
+    slug: 'random-soccer-team-generator',
+    category: 'games',
+    icon: 'soccerBall',
+    related: ['nflTeamGenerator', 'nbaTeamGenerator', 'mlbTeamGenerator', 'bracketGenerator', 'roundRobinGenerator'],
+  },
 ];
 
 /**
@@ -984,8 +1081,14 @@ export const FIVE_DIGIT_PATH = '/random-number-generator/5-digit';
 /** 随机数工具的 6 位数子页面（含前导零），从随机数页进入，不进导航 */
 export const SIX_DIGIT_PATH = '/random-number-generator/6-digit';
 
+/** 随机数工具的 8 位数子页面（含前导零），从随机数页进入，不进导航 */
+export const EIGHT_DIGIT_PATH = '/random-number-generator/8-digit';
+
 /** 骰子工具的 d20 子页面，从骰子页和 DnD 骰子页进入，不进导航 */
 export const D20_PATH = '/dice-roller/d20';
+
+/** 骰子工具的 d100（百分骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
+export const D100_PATH = '/dice-roller/d100';
 
 /** 骰子工具的 2 颗骰子（2d6）子页面，从骰子页进入，不进导航 */
 export const TWO_DICE_PATH = '/dice-roller/2-dice';
@@ -993,11 +1096,14 @@ export const TWO_DICE_PATH = '/dice-roller/2-dice';
 /** 骰子工具的 3 颗骰子（3d6）子页面，从骰子页进入，不进导航 */
 export const THREE_DICE_PATH = '/dice-roller/3-dice';
 
+/** 骰子工具的 4 颗骰子（4d6）子页面，从骰子页进入，不进导航 */
+export const FOUR_DICE_PATH = '/dice-roller/4-dice';
+
 /** 骰子工具的 5 颗骰子（5d6）子页面，从骰子页进入，不进导航 */
 export const FIVE_DICE_PATH = '/dice-roller/5-dice';
 
 /** 抛硬币工具的固定次数子页面，从抛硬币页进入，不进导航 */
-export const COIN_FLIP_PRESETS = [3, 10, 100] as const;
+export const COIN_FLIP_PRESETS = [3, 5, 10, 100] as const;
 
 export function getCoinPresetPath(times: number): string {
   return `/flip-a-coin/${times}-times`;
@@ -1010,9 +1116,12 @@ export const EXTRA_TOOL_PATHS: string[] = [
   FOUR_DIGIT_PATH,
   FIVE_DIGIT_PATH,
   SIX_DIGIT_PATH,
+  EIGHT_DIGIT_PATH,
   D20_PATH,
+  D100_PATH,
   TWO_DICE_PATH,
   THREE_DICE_PATH,
+  FOUR_DICE_PATH,
   FIVE_DICE_PATH,
   ...COIN_FLIP_PRESETS.map(getCoinPresetPath),
 ];
