@@ -1,0 +1,210 @@
+{
+  "name": "随机十六进制生成器",
+  "summary": "在浏览器本地使用 Web Crypto 加密随机源生成 32 位至 512 位随机十六进制字符串、0x 字面量与分组字节批次。",
+  "seoKeywords": {
+    "primary": "随机十六进制",
+    "secondary": [
+      "Hex字符串生成",
+      "256位密钥生成",
+      "加密随机字节",
+      "0x前缀十六进制"
+    ]
+  },
+  "meta": {
+    "title": "随机十六进制生成器 — 256位密钥生成与加密字节工具",
+    "description": "免费在线随机十六进制工具，支持 32 位至 512 位 Hex字符串生成与 256位密钥生成，可选大小写与字节分隔符，全程浏览器本地离线运行。"
+  },
+  "title": "随机十六进制生成器",
+  "subtitle": "一键创建 32-bit 至 512-bit 或自定义 1 至 128 字节的 Base16 安全字节串，支持大小写、0x 前缀与多种分隔格式。",
+  "sectionTitles": {
+    "quickFacts": "随机十六进制核心规格",
+    "howTo": "如何在线完成 Hex字符串生成",
+    "useCases": "加密随机字节与工程开发场景",
+    "faq": "十六进制位宽与密钥空间常见问题"
+  },
+  "directAnswer": "随机十六进制工具通过浏览器内置的 window.crypto.getRandomValues() 加密安全随机源，在本地无偏产出 Base16 字节串。内置 32 位（4 字节）至 512 位（64 字节）一键预设与 1 至 128 字节自定义长度，单批可产出 1 至 100 条并自由切换大小写、0x 前缀及字节分隔符，全程零上传。",
+  "features": [
+    "提供 32-bit、64-bit、128-bit、256-bit 与 512-bit 快捷预设，同时支持 1 至 128 字节自定义长度",
+    "单次批量产出 1 至 100 条独立十六进制数值，支持单击复制单条、全量复制以及文件导出",
+    "支持小写或大写字母、可选 0x 前缀，以及连续、空格、冒号与每 4 字节连字符分组",
+    "实时展示精确位宽（bits）、字节数（bytes）、字符长度与总状态空间 16^L = 2^(4L)",
+    "完全基于浏览器 Web Crypto CSPRNG 离线运算，不写入 localStorage 也不向服务器发送数据"
+  ],
+  "quickFacts": [
+    {
+      "label": "字节与位宽范围",
+      "value": "1 至 128 字节（8 至 1,024 位）"
+    },
+    {
+      "label": "单批生成上限",
+      "value": "每次 1 至 100 条十六进制串"
+    },
+    {
+      "label": "底层随机熵源",
+      "value": "Web Crypto CSPRNG（getRandomValues）"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择位宽预设或字节数",
+      "description": "点选 128-bit（16 字节）或 256-bit（32 字节）预设，或输入 1 至 128 字节长度，每字节对应 2 位十六进制字符。"
+    },
+    {
+      "title": "设定数量与输出格式",
+      "description": "设置 1 至 100 条数量，按需切换大小写、0x 前缀以及连续、空格、冒号或每 4 字节连字符分组。"
+    },
+    {
+      "title": "生成、核对空间并导出",
+      "description": "点击生成获取新字节，核对实时位宽与密钥空间后，可单击任意项复制或导出 TXT 与 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 与 256位密钥生成",
+      "description": "离线创建 16 字节或 32 字节对称加密密钥、HMAC 签名密钥与 Webhook 凭证，避免密钥经服务端泄露。"
+    },
+    {
+      "title": "W3C Trace ID 与 Hex字符串生成",
+      "description": "按标准小写格式批量生成 16 字节 Trace ID、8 字节 Span ID 或会话校验令牌。"
+    },
+    {
+      "title": "固件与协议调试的 0x前缀十六进制",
+      "description": "开启 0x 前缀或字节分隔符，快速构造 C 语言数组、Solidity 参数与寄存器测试载荷。"
+    },
+    {
+      "title": "密码盐值与加密随机字节测试样本",
+      "description": "批量产出 16 至 64 字节高熵盐值、AES 初始化向量（IV）与审计样本，支持 CSV 导出。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "随机十六进制如何保证每个字符无偏？",
+      "answer": "浏览器 window.crypto.getRandomValues() 向 Uint8Array 填充 0 至 255 均匀安全字节，每字节拆分为高低 4 位直接映射 0–9、a–f，零取模偏差。"
+    },
+    {
+      "question": "128 位和 256位密钥生成各对应多少字符？",
+      "answer": "每位十六进制字符编码 4 位二进制，1 字节恒等于 2 字符。128 位为 16 字节共 32 字符，256 位为 32 字节共 64 字符。"
+    },
+    {
+      "question": "状态空间 16^L = 2^(4L) 对防碰撞有何意义？",
+      "answer": "密钥空间即该长度下全部可能组合数。32 字符（128 位）有 2^128（约 3.40 × 10^38）种组合，64 字符（256 位）有 2^256（约 1.16 × 10^77）种。"
+    },
+    {
+      "question": "启用 0x前缀十六进制或分隔符会改变熵吗？",
+      "answer": "前缀、大小写与空格、冒号、连字符仅改变展示格式，不增减真实熵。安全性仅由底层字节数与 CSPRNG 决定。"
+    },
+    {
+      "question": "何时选 Hex字符串生成而非 UUID v4 或 Base64？",
+      "answer": "需要字节对齐与大小写无关 ASCII 时（如 AES/HMAC 密钥、Trace ID），Base16 最合适；数据库主键选 UUID v4，紧凑 URL 令牌选 Base64URL。"
+    },
+    {
+      "question": "生成的密钥会写入 localStorage 或上传吗？",
+      "answer": "全部生成、格式化、复制与 TXT/CSV 导出均在浏览器内存离线完成，绝不写入 localStorage 也不发送网络请求。"
+    }
+  ],
+  "guide": {
+    "title": "十六进制位宽、编码效率与安全参考",
+    "intro": "这套随机十六进制引擎直接把浏览器 CSPRNG 输出的原始字节映射为 Base16 编码。以下对照表汇总了常见位宽参数、编码选型差异与隐私安全边界。",
+    "bitTableTitle": "常见位宽、字节长度与密钥空间对照表",
+    "colBitWidth": "位宽",
+    "colBytes": "字节数",
+    "colHexChars": "Hex 字符数",
+    "colKeyspace": "空间大小 (2^n)",
+    "colUseCases": "典型工程用途",
+    "bitRows": {
+      "bit32": "CRC32 校验宽度、32 位随机数种子、短标识标签",
+      "bit64": "OpenTelemetry Span ID、64 位哈希种子、分片标识",
+      "bit128": "AES-128 密钥、W3C Trace ID、128 位密码盐值与 IV",
+      "bit160": "SHA-1 / Git 提交长度摘要、HMAC-SHA1 密钥",
+      "bit256": "AES-256 密钥、SHA-256 摘要、HMAC-SHA256 与 Ed25519 种子",
+      "bit512": "HMAC-SHA512 密钥、高冗余 KDF 主种子与超长盐值"
+    },
+    "compareTitle": "Base16（Hex）vs UUID v4 vs Base64 / 随机字符串",
+    "compareIntro": "不同随机编码在单字符比特密度与格式约束上各有侧重，可根据密钥规范、存储长度和可读性按需选用。",
+    "compareColFactor": "对比维度",
+    "compareColHex": "十六进制（Base16）",
+    "compareColUuid": "UUID v4（RFC 9562）",
+    "compareColBase64": "Base64 / 随机字符串",
+    "compareRows": {
+      "encoding": {
+        "label": "编码效率",
+        "hex": "4 bits/字符（16 个字符：0–9、a–f）",
+        "uuid": "36 字符承载 122 位随机熵（含 6 位固定标记）",
+        "base64": "6 bits/字符（Base64）或约 5.95 bits（Base62）"
+      },
+      "format": {
+        "label": "格式与灵活性",
+        "hex": "支持 1–128 任意字节长度，可选 0x 前缀与分隔符",
+        "uuid": "固定 8-4-4-4-12 连字符标准结构",
+        "base64": "长度紧凑；Base64URL 可避开 + / = 符号"
+      },
+      "bestFor": {
+        "label": "典型适用场景",
+        "hex": "AES/HMAC 密钥、盐值、Trace ID、固件与二进制调试",
+        "uuid": "数据库主键、跨服务实体唯一标识",
+        "base64": "紧凑 API Bearer 令牌、HTTP 头与随机密码"
+      }
+    },
+    "algoTitle": "CSPRNG 字节到十六进制映射算法",
+    "algoBody": "每次生成均调用浏览器 window.crypto.getRandomValues() 从操作系统安全熵池填充 Uint8Array，再将每字节拆分为高 4 位与低 4 位半字节直接查表映射，确保所有 16 个字符出现概率严格相等且零取模偏差。",
+    "privacyTitle": "100% 浏览器本地零上传隐私边界",
+    "privacyBody": "所有生成的十六进制密钥与字节序列仅驻留在当前页面的浏览器内存中，不发起任何网络请求，也不写入 localStorage 或 Cookie，关闭页面后即彻底释放。",
+    "relatedToolsPrompt": "需要标准 UUID、硬件 MAC 地址或高强度随机密码？",
+    "linkUuidGenerator": "随机 UUID 生成器",
+    "linkMacGenerator": "随机 MAC 地址生成器",
+    "linkPasswordGenerator": "随机密码生成器",
+    "linkStringGenerator": "随机字符串生成器"
+  },
+  "ui": {
+    "presetLabel": "位宽快捷预设",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "自定义字节长度（{min}–{max} 字节）",
+    "byteLengthHint": "{bits} 位 · {chars} 个十六进制字符",
+    "countLabel": "批量生成数量（{min}–{max}）",
+    "caseLabel": "字母大小写",
+    "cases": {
+      "lower": "小写 (a-f)",
+      "upper": "大写 (A-F)"
+    },
+    "prefixLabel": "前缀格式",
+    "prefixes": {
+      "none": "无前缀",
+      "0x": "0x"
+    },
+    "separatorLabel": "字节分组分隔符",
+    "separators": {
+      "none": "连续无分隔",
+      "space": "空格 (ab cd)",
+      "colon": "冒号 (ab:cd)",
+      "hyphen4": "每 4 字节 (-)"
+    },
+    "generateButton": "生成随机十六进制",
+    "csprngBadge": "加密安全随机源：window.crypto.getRandomValues()",
+    "privacyNote": "100% 浏览器本地离线生成，密钥与随机字节绝不上传或落盘。",
+    "resultsTitle": "生成结果",
+    "copyAll": "全部复制",
+    "copyOne": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "copyItemLabel": "复制第 {number} 条十六进制值",
+    "metricBits": "精确位宽",
+    "metricBytes": "字节数",
+    "metricChars": "字符长度",
+    "metricSpace": "总空间",
+    "csvIndex": "序号",
+    "csvBits": "位宽 (Bits)",
+    "csvBytes": "字节数 (Bytes)",
+    "csvHex": "十六进制值"
+  }
+}

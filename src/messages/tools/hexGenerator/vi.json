@@ -1,0 +1,210 @@
+{
+  "name": "Trình Tạo Mã Hex Ngẫu Nhiên",
+  "summary": "Tạo chuỗi thập lục phân bảo mật từ 32-bit đến 512-bit, giá trị 0x và lô byte phân nhóm ngay trên trình duyệt bằng Web Crypto.",
+  "seoKeywords": {
+    "primary": "tạo mã hex",
+    "secondary": [
+      "chuỗi hex ngẫu nhiên",
+      "khóa hex 256-bit",
+      "byte ngẫu nhiên bảo mật",
+      "định dạng hex 0x"
+    ]
+  },
+  "meta": {
+    "title": "Trình Tạo Mã Hex Ngẫu Nhiên — Khóa Hex 256-Bit",
+    "description": "Công cụ tạo mã hex miễn phí cho chuỗi hex ngẫu nhiên 32 đến 512-bit và khóa hex 256-bit. Dùng Web Crypto CSPRNG cục bộ ngay trên trình duyệt, không tải lên."
+  },
+  "title": "Trình Tạo Mã Hex Ngẫu Nhiên",
+  "subtitle": "Khởi tạo byte Base16 đồng đều từ 1 đến 128 byte với mẫu 32-bit tới 512-bit, dấu phân tách linh hoạt và hoàn toàn ngoại tuyến.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Công Cụ Tạo Mã Hex",
+    "howTo": "Cách Khởi Tạo Chuỗi Hex Ngẫu Nhiên",
+    "useCases": "Ứng Dụng Thực Tế Cho Byte Ngẫu Nhiên Bảo Mật",
+    "faq": "Câu Hỏi Thường Gặp Về Độ Rộng Bit Và Không Gian Khóa"
+  },
+  "directAnswer": "Công cụ tạo mã hex khởi sinh chuỗi Base16 an toàn mật mã ngay trong trình duyệt nhờ window.crypto.getRandomValues(). Chọn nhanh mẫu 32-bit (4 byte) đến 512-bit (64 byte) hoặc nhập từ 1 đến 128 byte, sinh tối đa 100 mục kèm tiền tố 0x và xuất ngoại tuyến.",
+  "features": [
+    "Mẫu chọn nhanh 32-bit, 64-bit, 128-bit, 256-bit, 512-bit cùng độ dài tùy chỉnh từ 1 đến 128 byte",
+    "Sinh hàng loạt từ 1 đến 100 giá trị thập lục phân độc lập, sao chép từng dòng hoặc toàn bộ chỉ một chạm",
+    "Tùy biến chữ thường hoặc chữ hoa, tiền tố 0x và phân tách theo khoảng trắng, dấu hai chấm hoặc 4 byte",
+    "Hiển thị tức thì số bit, số byte, chiều dài ký tự và không gian khóa chính xác 16^L = 2^(4L)",
+    "Vận hành hoàn toàn ngoại tuyến bằng Web Crypto CSPRNG, xuất TXT/CSV cục bộ và không ghi localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Phạm Vi Byte & Bit",
+      "value": "1 đến 128 byte (8 đến 1.024 bit)"
+    },
+    {
+      "label": "Số Lượng Mỗi Lô",
+      "value": "1 đến 100 giá trị mỗi lần chạy"
+    },
+    {
+      "label": "Nguồn Entropy",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Quyền Riêng Tư & Xuất",
+      "value": "100% cục bộ trình duyệt · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn mẫu bit hoặc số byte",
+      "description": "Nhấn mẫu 128-bit (16 byte) hay 256-bit (32 byte), hoặc nhập 1–128 byte. Mỗi byte ứng với đúng 2 ký tự hex."
+    },
+    {
+      "title": "Chọn số lượng và định dạng",
+      "description": "Chọn 1–100 dòng, chữ thường hoặc hoa, bật 0x và kiểu phân tách: liền mạch, khoảng trắng, hai chấm hoặc mỗi 4 byte."
+    },
+    {
+      "title": "Sinh mã, kiểm tra và xuất tệp",
+      "description": "Nhấn sinh kết quả từ CSPRNG, xem số bit và không gian khóa, chép từng dòng hoặc xuất TXT và CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sinh khóa AES-128 và khóa hex 256-bit",
+      "description": "Tạo khóa đối xứng 16 hoặc 32 byte, bí mật HMAC và khóa webhook ngoại tuyến mà không gửi qua máy chủ."
+    },
+    {
+      "title": "W3C Trace ID và chuỗi hex ngẫu nhiên",
+      "description": "Sinh lô 16-byte W3C Trace ID, 8-byte Span ID và token phiên theo đúng chuẩn chữ thường."
+    },
+    {
+      "title": "Kiểm thử phần cứng với định dạng hex 0x",
+      "description": "Định dạng giá trị 32 hoặc 64-bit kèm 0x hoặc dấu tách cho mảng C, Solidity calldata và gói tin thử nghiệm."
+    },
+    {
+      "title": "Muối mật mã và byte ngẫu nhiên bảo mật",
+      "description": "Tạo lô salt 16–64 byte, vector IV cho AES và bộ mẫu kiểm toán, xuất thẳng ra CSV."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo mã hex đảm bảo byte không lệch bằng cách nào?",
+      "answer": "Hàm window.crypto.getRandomValues() nạp byte đều từ 0–255 vào Uint8Array, tách mỗi byte thành hai cụm 4-bit ánh xạ thẳng sang 0–9 và a–f nên không lệch modulo."
+    },
+    {
+      "question": "Khóa 128-bit và khóa hex 256-bit dài bao nhiêu ký tự?",
+      "answer": "Mỗi ký tự hex mã hóa đúng 4 bit nên 1 byte luôn gồm 2 ký tự: 128-bit là 16 byte (32 ký tự) và 256-bit là 32 byte (64 ký tự)."
+    },
+    {
+      "question": "Không gian khóa 16^L = 2^(4L) giúp chống trùng lặp ra sao?",
+      "answer": "Không gian khóa là tổng tổ hợp tại độ dài L: 32 ký tự (128 bit) đạt 2^128 (~3,40 × 10^38), còn 64 ký tự (256 bit) đạt 2^256 (~1,16 × 10^77)."
+    },
+    {
+      "question": "Định dạng hex 0x hoặc dấu phân tách có đổi entropy không?",
+      "answer": "Tiền tố 0x, chữ hoa và các dấu tách chỉ đổi cách hiển thị, không tăng giảm entropy thực. Độ an toàn chỉ phụ thuộc số byte gốc."
+    },
+    {
+      "question": "Khi nào chọn chuỗi hex ngẫu nhiên thay vì UUID v4 hay Base64?",
+      "answer": "Base16 tối ưu khi cần căn theo byte như khóa AES, HMAC và Trace ID. Chọn UUID v4 cho khóa chính cơ sở dữ liệu và Base64URL cho token URL ngắn."
+    },
+    {
+      "question": "Khóa vừa sinh có lưu vào localStorage hay gửi lên máy chủ không?",
+      "answer": "Mọi thao tác sinh byte, định dạng, sao chép và xuất TXT/CSV chạy hoàn toàn trong RAM trình duyệt, không ghi localStorage hay truyền qua mạng."
+    }
+  ],
+  "guide": {
+    "title": "Tham Khảo Độ Rộng Bit, Mã Hóa Và Bảo Mật Hex",
+    "intro": "Bộ máy tạo mã hex này chuyển dòng byte CSPRNG sang hệ cơ số 16. Các bảng sau giúp đối chiếu độ dài byte, không gian khóa và chuẩn mã hóa.",
+    "bitTableTitle": "Bảng Độ Rộng Bit, Byte Và Không Gian Khóa",
+    "colBitWidth": "Độ Rộng Bit",
+    "colBytes": "Byte",
+    "colHexChars": "Ký Tự Hex",
+    "colKeyspace": "Không Gian (2^n)",
+    "colUseCases": "Ứng Dụng Kỹ Thuật",
+    "bitRows": {
+      "bit32": "Nhãn CRC32, hạt giống PRNG 32-bit, mã ngắn",
+      "bit64": "OpenTelemetry Span ID, hạt giống băm 64-bit",
+      "bit128": "Khóa AES-128, W3C Trace ID, salt và vector IV",
+      "bit160": "Độ dài băm SHA-1/Git, khóa HMAC-SHA1",
+      "bit256": "Khóa AES-256, SHA-256, HMAC-SHA256, Ed25519",
+      "bit512": "Khóa HMAC-SHA512, hạt giống KDF và salt dài"
+    },
+    "compareTitle": "Base16 (Hex) vs UUID v4 vs Base64 / Chuỗi Ngẫu Nhiên",
+    "compareIntro": "So sánh mật độ bit mỗi ký tự và cấu trúc để chọn chuẩn phù hợp cho khóa, bản ghi hay token.",
+    "compareColFactor": "Tiêu Chí",
+    "compareColHex": "Base16 (Hex)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Chuỗi Ngẫu Nhiên",
+    "compareRows": {
+      "encoding": {
+        "label": "Bit / Ký Tự",
+        "hex": "4 bit/ký tự (0–9, a–f)",
+        "uuid": "122 bit ngẫu nhiên / 36 ký tự",
+        "base64": "6 bit/ký tự (Base64) hoặc ~5,95 (Base62)"
+      },
+      "format": {
+        "label": "Định Dạng",
+        "hex": "1–128 byte tùy ý, có 0x và dấu tách",
+        "uuid": "Cố định 8-4-4-4-12 có gạch nối",
+        "base64": "Gọn nhẹ; Base64URL tránh + / ="
+      },
+      "bestFor": {
+        "label": "Phù Hợp Nhất",
+        "hex": "Khóa AES/HMAC, salt, Trace ID, firmware",
+        "uuid": "Khóa chính DB và mã hệ phân tán",
+        "base64": "Bearer token ngắn, header HTTP, mật khẩu"
+      }
+    },
+    "algoTitle": "Thuật Toán CSPRNG Byte Sang Base16",
+    "algoBody": "Mỗi byte lấy từ bể entropy hệ điều hành qua window.crypto.getRandomValues(), chia thành hai cụm 4-bit ánh xạ 0–255 đồng đều tuyệt đối không lệch modulo.",
+    "privacyTitle": "Bảo Mật 100% Cục Bộ Không Tải Lên",
+    "privacyBody": "Mọi mảng byte chỉ nằm tạm trong RAM trình duyệt đến khi sao chép hoặc xuất tệp, không gửi ra mạng và không lưu localStorage.",
+    "relatedToolsPrompt": "Cần UUID chuẩn, địa chỉ MAC hoặc mật khẩu mạnh?",
+    "linkUuidGenerator": "Tạo UUID Ngẫu Nhiên",
+    "linkMacGenerator": "Tạo Địa Chỉ MAC",
+    "linkPasswordGenerator": "Tạo Mật Khẩu Ngẫu Nhiên",
+    "linkStringGenerator": "Tạo Chuỗi Ngẫu Nhiên"
+  },
+  "ui": {
+    "presetLabel": "Mẫu độ rộng bit",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Độ dài byte ({min}–{max} B)",
+    "byteLengthHint": "{bits} bit · {chars} ký tự hex",
+    "countLabel": "Số lượng mỗi lô ({min}–{max})",
+    "caseLabel": "Kiểu chữ",
+    "cases": {
+      "lower": "chữ thường",
+      "upper": "CHỮ HOA"
+    },
+    "prefixLabel": "Tiền tố",
+    "prefixes": {
+      "none": "Không",
+      "0x": "0x"
+    },
+    "separatorLabel": "Dấu phân tách byte",
+    "separators": {
+      "none": "Liền mạch",
+      "space": "Khoảng trắng (ab cd)",
+      "colon": "Hai chấm (ab:cd)",
+      "hyphen4": "4 byte (-)"
+    },
+    "generateButton": "Tạo Hex Mới",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% cục bộ trên trình duyệt — khóa không bao giờ bị lưu hay tải lên.",
+    "resultsTitle": "Kết Quả Hex Đã Tạo",
+    "copyAll": "Sao chép hết",
+    "copyOne": "Sao chép",
+    "copied": "Đã chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "copyItemLabel": "Sao chép giá trị hex số {number}",
+    "metricBits": "Độ rộng bit",
+    "metricBytes": "Số byte",
+    "metricChars": "Chiều dài hex",
+    "metricSpace": "Không gian khóa",
+    "csvIndex": "STT",
+    "csvBits": "Bit",
+    "csvBytes": "Byte",
+    "csvHex": "Hex"
+  }
+}

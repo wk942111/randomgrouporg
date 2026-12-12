@@ -1,0 +1,210 @@
+{
+  "name": "Generatore Esadecimale Casuale",
+  "summary": "Genera stringhe esadecimali crittograficamente sicure da 32 a 512 bit, letterali 0x e lotti di byte raggruppati in locale con Web Crypto.",
+  "seoKeywords": {
+    "primary": "generatore esadecimale",
+    "secondary": [
+      "stringa hex casuale",
+      "chiave hex 256 bit",
+      "byte casuali sicuri",
+      "formato hex 0x"
+    ]
+  },
+  "meta": {
+    "title": "Generatore Esadecimale Casuale — Chiave Hex 256 Bit",
+    "description": "Generatore esadecimale gratuito per stringa hex casuale da 32 a 512 bit e chiave hex 256 bit. Usa Web Crypto CSPRNG localmente nel browser senza invii."
+  },
+  "title": "Generatore Esadecimale Casuale",
+  "subtitle": "Crea byte Base16 imparziali da 1 a 128 byte con preset da 32 a 512 bit, separatori personalizzati e zero caricamenti verso server.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Generatore Esadecimale",
+    "howTo": "Come Creare una Stringa Hex Casuale",
+    "useCases": "Casi Tecnici per Byte Casuali Sicuri",
+    "faq": "Domande Frequenti su Ampiezza in Bit e Spazio Chiavi"
+  },
+  "directAnswer": "Un generatore esadecimale crea stringhe in base 16 crittograficamente sicure nel browser mediante window.crypto.getRandomValues(). Scegli preset da 32 bit (4 byte) a 512 bit (64 byte) oppure lunghezze libere da 1 a 128 byte, genera fino a 100 valori con prefisso 0x e separatori, poi copia o esporta offline.",
+  "features": [
+    "Preset rapidi da 32, 64, 128, 256 e 512 bit oltre alla lunghezza personalizzata da 1 a 128 byte",
+    "Generazione in batch da 1 a 100 valori esadecimali indipendenti con copia singola e collettiva",
+    "Formattazione flessibile con minuscole o maiuscole, prefisso 0x opzionale e separatori per byte",
+    "Indicatori in tempo reale di bit, byte, caratteri e spazio chiavi esatto 16^L = 2^(4L)",
+    "Esecuzione locale con Web Crypto CSPRNG ed esportazione offline TXT/CSV senza localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Intervallo Byte e Bit",
+      "value": "1 a 128 byte (8 a 1.024 bit)"
+    },
+    {
+      "label": "Capacità per Lotto",
+      "value": "1 a 100 valori hex per ciclo"
+    },
+    {
+      "label": "Sorgente di Entropia",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Privacy ed Esportazione",
+      "value": "100% locale nel browser · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Seleziona un preset in bit o la lunghezza in byte",
+      "description": "Clicca su un preset come 128-bit (16 byte) o 256-bit (32 byte), oppure imposta qualsiasi misura tra 1 e 128 byte. Ogni byte produce esattamente 2 caratteri esadecimali."
+    },
+    {
+      "title": "Configura quantità e opzioni di formattazione",
+      "description": "Imposta tra 1 e 100 righe, scegli lettere minuscole o maiuscole, attiva il prefisso 0x e seleziona l'output continuo, con spazi, due punti o trattino ogni 4 byte."
+    },
+    {
+      "title": "Genera, controlla lo spazio chiavi ed esporta",
+      "description": "Clicca su Genera Hex per estrarre nuovi byte CSPRNG. Verifica bit e spazio totale dal vivo, clicca una riga per copiarla singolarmente oppure scarica TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Creazione di chiavi AES-128 e chiave hex 256 bit",
+      "description": "Produci chiavi simmetriche da 16 byte (32 caratteri) o 32 byte (64 caratteri), segreti HMAC e chiavi webhook offline senza esporre segreti a server esterni."
+    },
+    {
+      "title": "W3C Trace ID e token in stringa hex casuale",
+      "description": "Genera identificatori di tracciamento distribuito W3C da 16 byte, Span ID OpenTelemetry da 8 byte e token di sessione in formato esadecimale minuscolo standard."
+    },
+    {
+      "title": "Firmware e test in formato hex 0x",
+      "description": "Formatta valori da 32 e 64 bit con prefisso 0x o delimitatori di byte per array in C, calldata Solidity, registri simulati e payload di rete."
+    },
+    {
+      "title": "Sale crittografico e byte casuali sicuri per test",
+      "description": "Crea lotti da 16 a 64 byte per salt di password, vettori di inizializzazione AES e vettori di audit pronti all'esportazione CSV per test unitari."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come genera byte privi di distorsione un generatore esadecimale?",
+      "answer": "L'API window.crypto.getRandomValues() riempie un Uint8Array con byte crittograficamente sicuri distribuiti uniformemente da 0 a 255. Ogni byte viene diviso in due nibble da 4 bit mappati direttamente su 0–9 e a–f senza bias di modulo."
+    },
+    {
+      "question": "Quanti caratteri ha una chiave da 128 bit o una chiave hex 256 bit?",
+      "answer": "Ogni cifra esadecimale codifica esattamente 4 bit, quindi 1 byte richiede sempre 2 caratteri. Un valore da 128 bit misura 16 byte (32 caratteri), mentre 256 bit equivalgono a 32 byte (64 caratteri)."
+    },
+    {
+      "question": "Cosa significa lo spazio totale 16^L = 2^(4L) per la resistenza alle collisioni?",
+      "answer": "Lo spazio chiavi conta tutte le combinazioni distinte possibili alla lunghezza L. Con 32 caratteri (128 bit) esistono 2^128 (circa 3,40 × 10^38) valori; con 64 caratteri (256 bit) 2^256 (circa 1,16 × 10^77)."
+    },
+    {
+      "question": "Aggiungere il formato hex 0x o dei separatori modifica l'entropia?",
+      "answer": "Il prefisso 0x, le maiuscole, gli spazi, i due punti e i trattini cambiano soltanto la rappresentazione visiva senza aggiungere né togliere entropia reale. La robustezza dipende unicamente dal numero di byte casuali."
+    },
+    {
+      "question": "Quando scegliere una stringa hex casuale rispetto a UUID v4 o Base64?",
+      "answer": "Base16 è ideale quando contano l'allineamento esatto per byte e la sicurezza ASCII insensibile al maiuscolo, come per chiavi AES, segreti HMAC e Trace ID. Preferisci UUID v4 per chiavi primarie SQL e Base64URL per token web compatti."
+    },
+    {
+      "question": "Le chiavi esadecimali generate vengono salvate in localStorage o inviate online?",
+      "answer": "Tutta la generazione di byte, formattazione, copia negli appunti ed esportazione TXT/CSV avviene solo nella memoria volatile del browser. Nessun byte viene scritto in localStorage né trasmesso in rete."
+    }
+  ],
+  "guide": {
+    "title": "Guida a Ampiezza in Bit, Codifica ed Entropia Esadecimale",
+    "intro": "Dietro questo generatore esadecimale opera il flusso CSPRNG del browser tradotto direttamente in Base16. Consulta le tabelle qui sotto per scegliere lunghezza in byte, spazio chiavi e codifica.",
+    "bitTableTitle": "Tabella di Ampiezze in Bit, Byte e Spazi Chiavi Comuni",
+    "colBitWidth": "Ampiezza",
+    "colBytes": "Byte",
+    "colHexChars": "Caratteri Hex",
+    "colKeyspace": "Spazio (2^n)",
+    "colUseCases": "Usi Ingegneristici Tipici",
+    "bitRows": {
+      "bit32": "Tag ampiezza CRC32, seed PRNG a 32 bit, brevi ID non segreti",
+      "bit64": "OpenTelemetry Span ID, seed hash a 64 bit, chiavi di sharding",
+      "bit128": "Chiavi AES-128, W3C Trace ID, salt crittografici e vettori IV",
+      "bit160": "Digest lunghezza SHA-1/Git, chiavi HMAC-SHA1, segreti OAuth",
+      "bit256": "Chiavi AES-256, digest SHA-256, HMAC-SHA256 e seed Ed25519",
+      "bit512": "Chiavi HMAC-SHA512, seed KDF ad alto margine e salt estesi"
+    },
+    "compareTitle": "Base16 (Hex) vs. UUID v4 vs. Base64 / Stringa Casuale",
+    "compareIntro": "Confronta efficienza per carattere e regole di formato per individuare la codifica migliore per chiavi, record database o intestazioni HTTP.",
+    "compareColFactor": "Criterio",
+    "compareColHex": "Esadecimale (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Stringa Casuale",
+    "compareRows": {
+      "encoding": {
+        "label": "Bit per Carattere",
+        "hex": "4 bit/carattere (16 simboli: 0–9, a–f)",
+        "uuid": "122 bit casuali su 36 caratteri (6 bit fissi)",
+        "base64": "6 bit/carattere (Base64) o ~5,95 bit (Base62)"
+      },
+      "format": {
+        "label": "Formato e Flessibilità",
+        "hex": "Qualsiasi lunghezza (1–128 B), prefisso 0x e separatori",
+        "uuid": "Struttura canonica fissa 8-4-4-4-12 con trattini",
+        "base64": "Lunghezza compatta; Base64URL evita + / ="
+      },
+      "bestFor": {
+        "label": "Casi Ideali",
+        "hex": "Chiavi AES/HMAC, salt, Trace ID, firmware e debug binario",
+        "uuid": "Chiavi primarie di database e ID distribuiti",
+        "base64": "Token Bearer compatti, header HTTP e password sicure"
+      }
+    },
+    "algoTitle": "Algoritmo CSPRNG di Mappatura Byte-Hex",
+    "algoBody": "Ogni byte proviene dal pool crittografico del sistema operativo tramite window.crypto.getRandomValues(). Dividendo ciascun byte da 8 bit in due nibble da 4 bit, i valori 0–255 si traducono in due cifre hex con perfetta uniformità matematica.",
+    "privacyTitle": "Confine 100% Locale nel Browser senza Upload",
+    "privacyBody": "Ogni array di byte casuali rimane esclusivamente nella RAM temporanea del browser finché non lo copi o lo esporti. Nessuna chiave o telemetria lascia il dispositivo né viene salvata in localStorage.",
+    "relatedToolsPrompt": "Ti servono UUID standard, indirizzi MAC o password robuste?",
+    "linkUuidGenerator": "Generatore UUID Casuale",
+    "linkMacGenerator": "Generatore Indirizzi MAC",
+    "linkPasswordGenerator": "Generatore Password Casuali",
+    "linkStringGenerator": "Generatore Stringhe Casuali"
+  },
+  "ui": {
+    "presetLabel": "Preset ampiezza bit",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Lunghezza in byte ({min}–{max} B)",
+    "byteLengthHint": "{bits} bit · {chars} caratteri hex",
+    "countLabel": "Quantità del lotto ({min}–{max})",
+    "caseLabel": "Maiuscole / minuscole",
+    "cases": {
+      "lower": "minuscole",
+      "upper": "MAIUSCOLE"
+    },
+    "prefixLabel": "Prefisso",
+    "prefixes": {
+      "none": "Nessuno",
+      "0x": "0x"
+    },
+    "separatorLabel": "Separatore di byte",
+    "separators": {
+      "none": "Continuo",
+      "space": "Spazio (ab cd)",
+      "colon": "Due punti (ab:cd)",
+      "hyphen4": "4 byte (-)"
+    },
+    "generateButton": "Genera Hex",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% locale nel browser — le chiavi non vengono mai salvate né inviate.",
+    "resultsTitle": "Valori Hex Generati",
+    "copyAll": "Copia tutto",
+    "copyOne": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "copyItemLabel": "Copia il valore hex {number}",
+    "metricBits": "Ampiezza (bit)",
+    "metricBytes": "Byte",
+    "metricChars": "Lunghezza hex",
+    "metricSpace": "Spazio chiavi",
+    "csvIndex": "Indice",
+    "csvBits": "Bit",
+    "csvBytes": "Byte",
+    "csvHex": "Hex"
+  }
+}

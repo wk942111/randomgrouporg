@@ -1,0 +1,210 @@
+{
+  "name": "Slumpmässig Hex-Generator",
+  "summary": "Generera kryptografiskt säkra 32-bitars till 512-bitars hexadecimala strängar, 0x-literaler och grupperade byte-batchar lokalt via Web Crypto.",
+  "seoKeywords": {
+    "primary": "slumpmässig hex-generator",
+    "secondary": [
+      "slumpmässig hex-sträng",
+      "256-bit hex-nyckel",
+      "kryptografiska slumpbytes",
+      "0x hex-format"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässig Hex-Generator — 256-Bit Hex-Nyckel & Bytes",
+    "description": "Gratis slumpmässig hex-generator för slumpmässig hex-sträng (32–512 bit) och 256-bit hex-nyckel. Körs lokalt med Web Crypto CSPRNG i din webbläsare."
+  },
+  "title": "Slumpmässig Hex-Generator",
+  "subtitle": "Skapa opartiska Base16-bytes från 1 till 128 byte med snabbval för 32–512 bitar, valfria avgränsare och utan serveruppladdning.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Slumpmässig Hex-Generator",
+    "howTo": "Så Skapar Du en Slumpmässig Hex-Sträng",
+    "useCases": "Tekniska Användningar för Kryptografiska Slumpbytes",
+    "faq": "Vanliga Frågor om Hex-Bitbredd och Nyckelrum"
+  },
+  "directAnswer": "En slumpmässig hex-generator skapar kryptografiskt säkra Base16-bytesträngar lokalt i webbläsaren med window.crypto.getRandomValues(). Välj snabbval från 32 bitar (4 byte) till 512 bitar (64 byte) eller egna längder mellan 1 och 128 byte, skapa upp till 100 värden med 0x-prefix och avgränsare, och exportera helt offline.",
+  "features": [
+    "Snabbval för 32, 64, 128, 256 och 512 bitar samt anpassad längd från 1 till 128 byte",
+    "Batchgenerering av 1 till 100 oberoende hexadecimala värden med enskild och samlad kopiering",
+    "Flexibel formatering med gemener eller versaler, valfritt 0x-prefix och byte-avgränsare",
+    "Direktvisning av bitbredd, antal byte, teckenlängd och exakt nyckelrum 16^L = 2^(4L)",
+    "Lokal körning via Web Crypto CSPRNG med offline TXT/CSV-export utan localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Byte- & Bitintervall",
+      "value": "1 till 128 byte (8 till 1 024 bitar)"
+    },
+    {
+      "label": "Batchkapacitet",
+      "value": "1 till 100 hex-värden per körning"
+    },
+    {
+      "label": "Entropikälla",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100 % lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj bitbreddsförval eller egen bytelängd",
+      "description": "Klicka på ett förval som 128-bit (16 byte) eller 256-bit (32 byte), eller ange valfri längd mellan 1 och 128 byte. Varje byte ger exakt 2 hexadecimala tecken."
+    },
+    {
+      "title": "Anpassa antal och utdataformat",
+      "description": "Ställ in 1 till 100 rader, välj gemener eller versaler, aktivera 0x-prefix vid behov och välj sammanhängande format eller avgränsning med mellanslag, kolon eller bindestreck var 4:e byte."
+    },
+    {
+      "title": "Generera, kontrollera nyckelrum och exportera",
+      "description": "Klicka på Generera Hex för färska CSPRNG-bytes. Granska bitbredd och nyckelrum i realtid, klicka på en rad för att kopiera direkt eller exportera som TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 och 256-bit hex-nyckel för kryptering",
+      "description": "Skapa symmetriska 16-byte- (32 tecken) eller 32-byte-nycklar (64 tecken), HMAC-hemligheter och webhook-nycklar offline utan att exponera nyckelmaterial på servrar."
+    },
+    {
+      "title": "W3C Trace ID och slumpmässig hex-sträng för tokens",
+      "description": "Generera 16-byte W3C distribuerade spårnings-ID:n, 8-byte OpenTelemetry Span ID:n och sessionstokens i standardiserat gement hexadecimalt format."
+    },
+    {
+      "title": "Firmware- och protokolltester i 0x hex-format",
+      "description": "Formatera 32- och 64-bitars värden med 0x-prefix eller byte-avgränsare för C-arrayer, Solidity-calldata, simulerade register och nätverkspaket."
+    },
+    {
+      "title": "Lösenordssalter och kryptografiska slumpbytes",
+      "description": "Skapa serier om 16 till 64 byte för salter, AES-initieringsvektorer (IV) och granskningsvektorer med snabb CSV-export för automatiserade enhetstester."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur ger en slumpmässig hex-generator helt likformiga bytes?",
+      "answer": "Webbläsarens window.crypto.getRandomValues() fyller en Uint8Array med kryptografiskt säkra bytes jämnt fördelade över 0 till 255. Varje byte delas i två 4-bitars nibbles som mappas direkt till 0–9 och a–f, helt utan modulobias."
+    },
+    {
+      "question": "Hur många tecken har en 128-bit eller 256-bit hex-nyckel?",
+      "answer": "Varje hexadecimal siffra kodar exakt 4 bitar, vilket innebär att 1 byte alltid kräver 2 tecken. Ett 128-bitars värde utgör 16 byte (32 tecken) och 256 bitar utgör 32 byte (64 tecken)."
+    },
+    {
+      "question": "Vad innebär nyckelrummet 16^L = 2^(4L) för kollisionsmotstånd?",
+      "answer": "Nyckelrummet anger antalet unika värden vid längden L. För 32 tecken (128 bitar) finns 2^128 (cirka 3,40 × 10^38) utfall; för 64 tecken (256 bitar) finns 2^256 (cirka 1,16 × 10^77) utfall."
+    },
+    {
+      "question": "Ändrar 0x hex-format eller avgränsare den faktiska entropin?",
+      "answer": "Prefixet 0x, versaler, mellanslag, kolon och bindestreck påverkar bara hur texten visas och förändrar inte entropin. Säkerhetsstyrkan styrs uteslutande av antalet underliggande slumpbytes."
+    },
+    {
+      "question": "När bör utvecklare välja en slumpmässig hex-sträng framför UUID v4 eller Base64?",
+      "answer": "Base16 passar bäst när exakt byte-anpassning och skiftlägesokänslig ASCII-säkerhet krävs, såsom för AES-nycklar, HMAC-hemligheter och Trace ID:n. Välj UUID v4 för databasnycklar och Base64URL för kortare URL-tokens."
+    },
+    {
+      "question": "Sparas genererade hex-nycklar i localStorage eller skickas till en server?",
+      "answer": "All bytegenerering, formatering, kopiering och TXT/CSV-export sker enbart i webbläsarens tillfälliga arbetsminne. Inga värden lagras i localStorage eller skickas över nätverket."
+    }
+  ],
+  "guide": {
+    "title": "Referens för Hex-Bitbredd, Kodningseffektivitet & Säkerhet",
+    "intro": "Bakom denna slumpmässiga hex-generator arbetar webbläsarens CSPRNG-byteström med direkt Base16-mappning. Använd tabellerna nedan för att matcha bytelängd, nyckelrum och kodningsformat.",
+    "bitTableTitle": "Tabell över Vanliga Bitbredder, Bytelängder och Nyckelrum",
+    "colBitWidth": "Bitbredd",
+    "colBytes": "Bytes",
+    "colHexChars": "Hex-tecken",
+    "colKeyspace": "Nyckelrum (2^n)",
+    "colUseCases": "Typiska Tekniska Användningsområden",
+    "bitRows": {
+      "bit32": "CRC32-breda taggar, 32-bitars PRNG-frön, korta icke-hemliga ID:n",
+      "bit64": "OpenTelemetry Span ID:n, 64-bitars hashfrön, shard-nycklar",
+      "bit128": "AES-128-nycklar, W3C Trace ID:n, kryptografiska salter & IV:er",
+      "bit160": "SHA-1 / Git-hashlängder, HMAC-SHA1-nycklar, äldre OAuth-hemligheter",
+      "bit256": "AES-256-nycklar, SHA-256-sammanfattningar, HMAC-SHA256 & Ed25519-frön",
+      "bit512": "HMAC-SHA512-nycklar, KDF-huvudfrön med stor marginal och långa salter"
+    },
+    "compareTitle": "Base16 (Hex) vs. UUID v4 vs. Base64 / Slumpsträng",
+    "compareIntro": "Jämför bitar per tecken och formatkrav för att välja rätt kodning till nycklar, databasposter eller kompakta HTTP-huvuden.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColHex": "Hexadecimal (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Slumpsträng",
+    "compareRows": {
+      "encoding": {
+        "label": "Bitar per Tecken",
+        "hex": "4 bitar/tecken (16 symboler: 0–9, a–f)",
+        "uuid": "122 slumpbitar i 36 tecken (6 fasta bitar)",
+        "base64": "6 bitar/tecken (Base64) eller ~5,95 bitar (Base62)"
+      },
+      "format": {
+        "label": "Format & Flexibilitet",
+        "hex": "Valfri längd (1–128 B), valfritt 0x & avgränsare",
+        "uuid": "Fast kanonisk 8-4-4-4-12-struktur med bindestreck",
+        "base64": "Kompakt variabel längd; Base64URL undviker + / ="
+      },
+      "bestFor": {
+        "label": "Bästa Användning",
+        "hex": "AES/HMAC-nycklar, salter, Trace ID:n, firmware & felsökning",
+        "uuid": "Primärnycklar i databaser och distribuerade entitets-ID:n",
+        "base64": "Kompakta Bearer-tokens, HTTP-huvuden och lösenord"
+      }
+    },
+    "algoTitle": "CSPRNG Byte-till-Hex-Mappning",
+    "algoBody": "Varje byte hämtas från operativsystemets kryptografiska entropipool via window.crypto.getRandomValues(). Genom att dela varje 8-bitars byte i två 4-bitars nibbles mappas 0–255 med perfekt matematisk likformighet och noll modulobias.",
+    "privacyTitle": "100 % Lokal Webbläsargräns utan Uppladdning",
+    "privacyBody": "Varje slumpbyte-array stannar enbart i webbläsarens tillfälliga RAM tills du kopierar eller exporterar den lokalt. Inga nycklar eller mätdata lämnar enheten eller sparas i localStorage.",
+    "relatedToolsPrompt": "Behöver du standardiserade UUID:er, MAC-adresser eller starka lösenord?",
+    "linkUuidGenerator": "Slumpmässig UUID-Generator",
+    "linkMacGenerator": "MAC-Adressgenerator",
+    "linkPasswordGenerator": "Lösenordsgenerator",
+    "linkStringGenerator": "Slumpsträngsgenerator"
+  },
+  "ui": {
+    "presetLabel": "Bitbreddsförval",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Bytelängd ({min}–{max} B)",
+    "byteLengthHint": "{bits} bitar · {chars} hex-tecken",
+    "countLabel": "Antal ({min}–{max})",
+    "caseLabel": "Skiftläge",
+    "cases": {
+      "lower": "gemener (a-f)",
+      "upper": "VERSALER (A-F)"
+    },
+    "prefixLabel": "Prefix",
+    "prefixes": {
+      "none": "Inget",
+      "0x": "0x"
+    },
+    "separatorLabel": "Byte-avgränsare",
+    "separators": {
+      "none": "Ingen",
+      "space": "Mellanslag (ab cd)",
+      "colon": "Kolon (ab:cd)",
+      "hyphen4": "4 byte (-)"
+    },
+    "generateButton": "Generera Hex",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100 % lokalt i webbläsaren — nycklar lagras eller laddas aldrig upp.",
+    "resultsTitle": "Genererade Hex-Värden",
+    "copyAll": "Kopiera alla",
+    "copyOne": "Kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "copyItemLabel": "Kopiera hex-värde {number}",
+    "metricBits": "Bitbredd",
+    "metricBytes": "Bytes",
+    "metricChars": "Hex-längd",
+    "metricSpace": "Nyckelrum",
+    "csvIndex": "Nr",
+    "csvBits": "Bitar",
+    "csvBytes": "Bytes",
+    "csvHex": "Hex"
+  }
+}

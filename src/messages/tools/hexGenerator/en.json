@@ -1,0 +1,210 @@
+{
+  "name": "Random Hex Generator",
+  "summary": "Generate cryptographically secure 32-bit to 512-bit random hexadecimal strings, 0x literals, and grouped byte batches locally using Web Crypto.",
+  "seoKeywords": {
+    "primary": "random hex generator",
+    "secondary": [
+      "random hex string",
+      "256-bit hex key",
+      "hex byte generator",
+      "0x hex generator"
+    ]
+  },
+  "meta": {
+    "title": "Random Hex Generator — 256-Bit Hex Key & Byte Tool",
+    "description": "Free random hex generator for 32-bit to 512-bit random hex string outputs and 256-bit hex keys. Uses Web Crypto CSPRNG locally in your browser."
+  },
+  "title": "Random Hex Generator",
+  "subtitle": "Create unbiased hexadecimal bytes from 1 to 128 bytes with one-click 32-bit through 512-bit presets, custom delimiters, and zero server uploads.",
+  "sectionTitles": {
+    "quickFacts": "Random Hex Generator Specifications",
+    "howTo": "How to Create a Random Hex String",
+    "useCases": "Engineering Uses for Hex Byte Outputs",
+    "faq": "Hexadecimal & Keyspace Frequently Asked Questions"
+  },
+  "directAnswer": "A random hex generator creates cryptographically secure base-16 byte strings directly inside your browser using window.crypto.getRandomValues(). Choose presets from 32-bit (4 bytes) to 512-bit (64 bytes) or custom lengths from 1 to 128 bytes, generate up to 100 entries with optional 0x prefixes and delimiters, and copy or export offline.",
+  "features": [
+    "One-click presets for 32-bit, 64-bit, 128-bit, 256-bit, and 512-bit widths plus custom 1 to 128 byte lengths",
+    "Batch generation of 1 to 100 independent hexadecimal values per click with individual and bulk copy",
+    "Flexible output formatting including lowercase or uppercase digits, optional 0x prefix, and byte delimiters",
+    "Live bit-width, byte-count, character-length, and exact 16^L = 2^(4L) keyspace metrics",
+    "Browser-local Web Crypto CSPRNG execution with offline TXT and CSV export and zero network transmission"
+  ],
+  "quickFacts": [
+    {
+      "label": "Byte & Bit Range",
+      "value": "1 to 128 bytes (8 to 1,024 bits)"
+    },
+    {
+      "label": "Batch Capacity",
+      "value": "1 to 100 hex values per run"
+    },
+    {
+      "label": "Entropy Source",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select a bit-width preset or byte length",
+      "description": "Click a preset such as 128-bit (16 bytes) or 256-bit (32 bytes), or dial any custom size between 1 and 128 bytes. Each byte produces exactly 2 hexadecimal characters."
+    },
+    {
+      "title": "Configure batch count and output format",
+      "description": "Set the batch size from 1 to 100 values, then pick lowercase or uppercase letters, toggle the 0x prefix, and choose continuous, space, colon, or 4-byte hyphen grouping."
+    },
+    {
+      "title": "Generate, inspect keyspace, and export",
+      "description": "Click Generate Hex to draw fresh CSPRNG bytes. Review live bit-width and keyspace figures, click any line to copy individually, or export the entire batch as TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 & 256-bit hex key generation",
+      "description": "Produce 16-byte (32-character) or 32-byte (64-character) symmetric encryption keys, HMAC signing secrets, and API webhook secrets offline without exposing key material to remote servers."
+    },
+    {
+      "title": "W3C Trace IDs & random hex string tokens",
+      "description": "Generate 16-byte W3C distributed trace identifiers, 8-byte OpenTelemetry span IDs, or password-reset correlation tokens in standard lowercase hexadecimal format."
+    },
+    {
+      "title": "Low-level 0x hex generator for firmware & tests",
+      "description": "Format 32-bit and 64-bit values with a 0x prefix or byte separators for C arrays, Solidity calldata, memory fixtures, and embedded register mock payloads."
+    },
+    {
+      "title": "Cryptographic salts & hex byte generator fixtures",
+      "description": "Create batches of 16-byte to 64-byte random salts, initialization vectors, and deterministic test vectors separated by spaces or colons for security audits and unit tests."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a random hex generator produce unbiased hexadecimal bytes?",
+      "answer": "Web Crypto's window.crypto.getRandomValues() fills a Uint8Array with cryptographically secure bytes uniformly distributed across 0 to 255. Each byte splits cleanly into high and low 4-bit nibbles mapped directly to 0–9 and a–f, avoiding modulo bias."
+    },
+    {
+      "question": "How many hex characters correspond to a 128-bit or 256-bit hex key?",
+      "answer": "Every hexadecimal digit encodes exactly 4 bits, so 1 byte requires 2 hex characters. A 128-bit value equals 16 bytes or 32 hex characters, while a 256-bit value equals 32 bytes or 64 hex characters."
+    },
+    {
+      "question": "What does the total keyspace 16^L = 2^(4L) mean for collision resistance?",
+      "answer": "Total keyspace counts every distinct value possible at a given length L. For 32 hex characters (128 bits), there are 2^128 (about 3.40 × 10^38) outcomes; for 64 characters (256 bits), there are 2^256 (about 1.16 × 10^77) outcomes."
+    },
+    {
+      "question": "Does adding 0x prefixes or separators change the cryptographic entropy?",
+      "answer": "Formatting prefixes, uppercase letters, spaces, colons, and 4-byte hyphens change only how bytes are displayed and do not add or remove entropy. Security strength depends strictly on the underlying random byte length."
+    },
+    {
+      "question": "When should developers choose a random hex string over UUID v4 or Base64?",
+      "answer": "Hex encoding works best when exact byte alignment, case-insensitive ASCII safety, and readability matter, such as AES keys, HMAC secrets, and trace IDs. Choose UUID v4 for RFC-9562 database keys, or Base64URL when shorter URL tokens are preferred."
+    },
+    {
+      "question": "Are generated hex keys saved to localStorage or sent to any server?",
+      "answer": "All random byte generation, formatting, clipboard copying, and TXT/CSV exports happen strictly in browser memory. Zero generated bytes are written to localStorage or transmitted over the network."
+    }
+  ],
+  "guide": {
+    "title": "Hexadecimal Bit Width, Encoding & Security Reference",
+    "intro": "Behind this random hex generator is the browser's CSPRNG byte stream mapped directly to base-16 digits. Use the reference tables below to match byte lengths, entropy bounds, and encoding formats to your engineering needs.",
+    "bitTableTitle": "Common Bit Widths, Byte Lengths & Keyspace Reference",
+    "colBitWidth": "Bit Width",
+    "colBytes": "Bytes",
+    "colHexChars": "Hex Chars",
+    "colKeyspace": "Keyspace (2^n)",
+    "colUseCases": "Typical Engineering Uses",
+    "bitRows": {
+      "bit32": "CRC32-width tags, 32-bit PRNG seeds, short non-secret IDs",
+      "bit64": "OpenTelemetry Span IDs, 64-bit hash seeds, shard keys",
+      "bit128": "AES-128 keys, W3C Trace IDs, cryptographic salts & IVs",
+      "bit160": "SHA-1 length hashes, HMAC-SHA1 keys, legacy OAuth secrets",
+      "bit256": "AES-256 keys, SHA-256 digests, HMAC-SHA256 & Ed25519 seeds",
+      "bit512": "HMAC-SHA512 keys, high-margin KDF seeds & long salts"
+    },
+    "compareTitle": "Random Hex vs. UUID v4 vs. Base64 / Random String",
+    "compareIntro": "Choose hexadecimal when byte-exact representation and simple parsing matter, UUID v4 for standardized database records, or Base64 when minimizing token character length.",
+    "compareColFactor": "Comparison Factor",
+    "compareColHex": "Random Hex (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Random String",
+    "compareRows": {
+      "encoding": {
+        "label": "Bits per Character",
+        "hex": "4 bits/char (16 symbols: 0–9, a–f)",
+        "uuid": "122 random bits across 36 chars (6 bits fixed)",
+        "base64": "6 bits/char (Base64) or ~5.95 bits (Base62)"
+      },
+      "format": {
+        "label": "Format & Flexibility",
+        "hex": "Any byte length (1–128 B); optional 0x or delimiters",
+        "uuid": "Fixed 8-4-4-4-12 canonical hyphenated structure",
+        "base64": "Compact variable length; Base64URL avoids + / ="
+      },
+      "bestFor": {
+        "label": "Ideal Use Cases",
+        "hex": "Encryption keys, HMAC secrets, salts, trace IDs, firmware",
+        "uuid": "Primary database keys, distributed entity identifiers",
+        "base64": "Compact Bearer tokens, HTTP headers, password strings"
+      }
+    },
+    "algoTitle": "CSPRNG Byte-to-Hex Mapping",
+    "algoBody": "Each requested byte comes from the operating system's cryptographic entropy pool via window.crypto.getRandomValues(). Splitting every 8-bit byte into two 4-bit nibbles maps 0–255 onto two hex characters with perfect mathematical uniformity and zero modulo bias.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Boundary",
+    "privacyBody": "Every random byte array stays purely in transient browser RAM until copied or exported locally. No keys, prefixes, or usage telemetry ever leave your device, and nothing is persisted to localStorage or remote servers.",
+    "relatedToolsPrompt": "Need structured IDs, hardware addresses, or compact credentials?",
+    "linkUuidGenerator": "Random UUID Generator",
+    "linkMacGenerator": "Random MAC Address Generator",
+    "linkPasswordGenerator": "Random Password Generator",
+    "linkStringGenerator": "Random String Generator"
+  },
+  "ui": {
+    "presetLabel": "Bit-width presets",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Byte length ({min}–{max} B)",
+    "byteLengthHint": "{bits} bits · {chars} hex characters",
+    "countLabel": "Batch quantity ({min}–{max})",
+    "caseLabel": "Letter case",
+    "cases": {
+      "lower": "lowercase",
+      "upper": "UPPERCASE"
+    },
+    "prefixLabel": "Prefix",
+    "prefixes": {
+      "none": "None",
+      "0x": "0x"
+    },
+    "separatorLabel": "Byte separator",
+    "separators": {
+      "none": "None",
+      "space": "Space (ab cd)",
+      "colon": "Colon (ab:cd)",
+      "hyphen4": "4-byte (-)"
+    },
+    "generateButton": "Generate Hex",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% browser-local generation — keys are never stored or uploaded.",
+    "resultsTitle": "Generated Hex Values",
+    "copyAll": "Copy all",
+    "copyOne": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "copyItemLabel": "Copy hex value {number}",
+    "metricBits": "Bit width",
+    "metricBytes": "Bytes",
+    "metricChars": "Hex length",
+    "metricSpace": "Keyspace",
+    "csvIndex": "Index",
+    "csvBits": "Bits",
+    "csvBytes": "Bytes",
+    "csvHex": "Hex"
+  }
+}

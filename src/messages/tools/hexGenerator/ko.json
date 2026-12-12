@@ -1,0 +1,210 @@
+{
+  "name": "랜덤 16진수 생성기",
+  "summary": "브라우저 로컬 Web Crypto CSPRNG로 32비트~512비트 랜덤 16진수 문자열, 0x 리터럴, 바이트 구분 배치를 안전하게 생성합니다.",
+  "seoKeywords": {
+    "primary": "랜덤 16진수",
+    "secondary": [
+      "Hex 문자열 생성",
+      "256비트 키 생성",
+      "암호화 랜덤 바이트",
+      "0x 16진수 변환"
+    ]
+  },
+  "meta": {
+    "title": "랜덤 16진수 생성기 — 256비트 키 생성 및 바이트 도구",
+    "description": "무료 랜덤 16진수 도구로 32~512비트 Hex 문자열 생성과 256비트 키 생성을 지원합니다. 브라우저 로컬에서 대소문자와 구분 기호를 안전하게 적용하고 TXT·CSV로 내보내세요."
+  },
+  "title": "랜덤 16진수 생성기",
+  "subtitle": "32-bit부터 512-bit 원클릭 프리셋과 1~128바이트 사용자 지정 길이로 편향 없는 Base16 문자열을 서버 전송 없이 로컬에서 생성하세요.",
+  "sectionTitles": {
+    "quickFacts": "랜덤 16진수 핵심 사양",
+    "howTo": "Hex 문자열 생성 사용 방법",
+    "useCases": "암호화 랜덤 바이트 실무 활용 사례",
+    "faq": "16진수 비트 폭 및 키 공간 자주 묻는 질문"
+  },
+  "directAnswer": "랜덤 16진수 생성기는 브라우저 내장 window.crypto.getRandomValues() 암호화 난수 생성기를 사용해 로컬에서 Base16 바이트 문자열을 생성합니다. 32비트(4바이트)부터 512비트(64바이트) 프리셋과 1~128바이트 자유 길이를 지원하며, 한 번에 1~100개를 대소문자, 0x 접두사, 구분자와 함께 오프라인 복사 및 내보내기할 수 있습니다.",
+  "features": [
+    "32-bit, 64-bit, 128-bit, 256-bit, 512-bit 원클릭 프리셋 및 1~128바이트 사용자 지정 길이 지원",
+    "클릭당 1~100개의 독립적인 16진수 일괄 생성과 항목별 복사, 전체 복사, 파일 내보내기 제공",
+    "소문자/대문자 전환, 선택형 0x 접두사, 연속·공백·콜론·4바이트 하이픈 그룹 구분 지원",
+    "현재 설정의 비트 폭(bits), 바이트 수(bytes), 문자 길이, 정확한 키 공간 16^L = 2^(4L) 실시간 표시",
+    "브라우저 로컬 Web Crypto CSPRNG 오프라인 연산 및 TXT/CSV 내보내기(localStorage 미저장)"
+  ],
+  "quickFacts": [
+    {
+      "label": "바이트 및 비트 범위",
+      "value": "1~128바이트 (8~1,024비트)"
+    },
+    {
+      "label": "일괄 생성 용량",
+      "value": "실행당 1~100개 16진수 값"
+    },
+    {
+      "label": "엔트로피 소스",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "개인정보 및 내보내기",
+      "value": "100% 브라우저 로컬 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "비트 폭 프리셋 또는 바이트 길이 선택",
+      "description": "128-bit(16바이트)나 256-bit(32바이트) 프리셋을 누르거나 1~128바이트 사이의 원하는 길이를 입력하세요. 1바이트는 정확히 2개의 16진수 문자로 변환됩니다."
+    },
+    {
+      "title": "생성 개수와 출력 형식 설정",
+      "description": "생성 수량을 1~100개로 조절한 뒤 소문자/대문자, 0x 접두사 포함 여부, 연속·공백·콜론·4바이트 하이픈 구분 형식을 선택하세요."
+    },
+    {
+      "title": "생성, 키 공간 확인 및 내보내기",
+      "description": "생성 버튼을 누르면 새 암호화 랜덤 바이트가 생성됩니다. 실시간 비트 폭과 키 공간을 확인하고 개별 행을 클릭해 복사하거나 TXT·CSV 파일로 저장하세요."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 및 256비트 키 생성",
+      "description": "16바이트(32자) 또는 32바이트(64자) 대칭 암호화 키, HMAC 서명 시크릿, API 웹훅 비밀키를 외부 서버 노출 없이 오프라인에서 즉시 만듭니다."
+    },
+    {
+      "title": "W3C Trace ID 및 Hex 문자열 생성 토큰",
+      "description": "분산 추적용 16바이트 W3C Trace ID, 8바이트 OpenTelemetry Span ID, 인증 세션 토큰을 표준 소문자 16진수 형식으로 대량 발급합니다."
+    },
+    {
+      "title": "펌웨어·테스트용 0x 16진수 변환 포맷",
+      "description": "0x 접두사와 공백·콜론 바이트 구분자를 적용해 C 언어 바이트 배열, Solidity 콜데이터, 하드웨어 레지스터 모의 값과 패킷 페이로드를 빠르게 구성합니다."
+    },
+    {
+      "title": "암호화 솔트 및 암호화 랜덤 바이트 테스트 벡터",
+      "description": "보안 감사와 단위 테스트에 활용할 16~64바이트 고엔트로피 솔트와 AES 초기화 벡터(IV)를 일괄 생성하고 CSV로 내보낼 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "랜덤 16진수 엔진은 어떻게 편향 없는 바이트를 만드나요?",
+      "answer": "브라우저의 window.crypto.getRandomValues()가 0~255 균등 분포의 암호화 보안 바이트로 Uint8Array를 채우며, 각 바이트의 상위·하위 4비트 니블을 0–9와 a–f에 직접 매핑해 모듈로 편향을 완전히 제거합니다."
+    },
+    {
+      "question": "128비트와 256비트 키 생성 결과는 각각 몇 글자인가요?",
+      "answer": "16진수 한 자리는 정확히 4비트를 표현하므로 1바이트는 항상 2글자입니다. 따라서 128비트는 16바이트 32자, 256비트는 32바이트 64자로 출력됩니다."
+    },
+    {
+      "question": "전체 키 공간 16^L = 2^(4L)은 충돌 방지에 어떤 의미가 있나요?",
+      "answer": "키 공간은 주어진 길이에서 생성 가능한 모든 고유 조합의 수입니다. 32자(128비트)는 2^128(약 3.40 × 10^38), 64자(256비트)는 2^256(약 1.16 × 10^77) 조합을 제공해 무차별 대입과 충돌을 막습니다."
+    },
+    {
+      "question": "0x 16진수 변환 접두사나 구분자를 넣으면 보안 강도가 달라지나요?",
+      "answer": "0x 접두사, 대문자 표기, 공백·콜론·하이픈 구분자는 출력 서식만 바꿀 뿐 실제 암호화 엔트로피를 늘리거나 줄이지 않습니다. 보안 강도는 오직 기본 바이트 길이에 의해 결정됩니다."
+    },
+    {
+      "question": "UUID v4나 Base64 대신 Hex 문자열 생성을 선택해야 할 때는 언제인가요?",
+      "answer": "바이트 단위 정렬과 대소문자 구분 없는 ASCII 안전성이 중요한 AES 키, HMAC 시크릿, Trace ID에는 Base16이 적합합니다. DB 기본 키는 UUID v4, 짧은 URL 토큰은 Base64URL이 유리합니다."
+    },
+    {
+      "question": "생성된 16진수 키가 localStorage나 외부 서버로 전송되나요?",
+      "answer": "모든 난수 바이트 생성, 서식 변환, 클립보드 복사, TXT/CSV 내보내기는 브라우저 메모리에서만 오프라인으로 실행됩니다. 어떠한 키도 localStorage에 저장되거나 네트워크로 전송되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "16진수 비트 폭, 인코딩 효율 및 보안 레퍼런스",
+    "intro": "이 랜덤 16진수 도구는 브라우저 CSPRNG 바이트 스트림을 Base16 문자로 직접 변환합니다. 아래 참고 표에서 주요 비트 폭, 키 공간 및 인코딩 방식 차이를 비교하세요.",
+    "bitTableTitle": "주요 비트 폭, 바이트 길이 및 키 공간 기준표",
+    "colBitWidth": "비트 폭",
+    "colBytes": "바이트",
+    "colHexChars": "Hex 문자 수",
+    "colKeyspace": "키 공간 (2^n)",
+    "colUseCases": "대표 엔지니어링 용도",
+    "bitRows": {
+      "bit32": "CRC32 폭 태그, 32비트 PRNG 시드, 비기밀 짧은 식별자",
+      "bit64": "OpenTelemetry Span ID, 64비트 해시 시드, 샤드 식별자",
+      "bit128": "AES-128 키, W3C Trace ID, 128비트 암호화 솔트 및 IV",
+      "bit160": "SHA-1 / Git 길이 다이제스트, HMAC-SHA1 키",
+      "bit256": "AES-256 키, SHA-256 다이제스트, HMAC-SHA256 및 Ed25519 시드",
+      "bit512": "HMAC-SHA512 키, 고여유 KDF 마스터 시드 및 긴 솔트"
+    },
+    "compareTitle": "Base16(Hex) vs UUID v4 vs Base64 / 랜덤 문자열 비교",
+    "compareIntro": "문자당 비트 밀도와 형식 제약에 따라 암호화 키, 데이터베이스 식별자, 웹 토큰에 가장 알맞은 인코딩을 선택할 수 있습니다.",
+    "compareColFactor": "비교 항목",
+    "compareColHex": "16진수 (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / 랜덤 문자열",
+    "compareRows": {
+      "encoding": {
+        "label": "문자당 비트 효율",
+        "hex": "문자당 4비트 (16개 기호: 0–9, a–f)",
+        "uuid": "36자 내 122랜덤 비트 (버전·변형 6비트 고정)",
+        "base64": "문자당 6비트 (Base64) 또는 약 5.95비트 (Base62)"
+      },
+      "format": {
+        "label": "형식 및 유연성",
+        "hex": "1~128바이트 자유 길이, 0x 접두사·구분자 선택 가능",
+        "uuid": "8-4-4-4-12 고정 하이픈 표준 구조",
+        "base64": "간결한 가변 길이, Base64URL은 + / = 제외"
+      },
+      "bestFor": {
+        "label": "최적 활용 분야",
+        "hex": "AES/HMAC 키, 솔트, Trace ID, 펌웨어·바이너리 테스트",
+        "uuid": "데이터베이스 기본 키, 분산 서비스 엔티티 ID",
+        "base64": "짧은 Bearer API 토큰, HTTP 헤더, 비밀번호 문자열"
+      }
+    },
+    "algoTitle": "CSPRNG 바이트-16진수 매핑 알고리즘",
+    "algoBody": "요청마다 운영체제 보안 엔트로피 풀에 연결된 window.crypto.getRandomValues()로 Uint8Array를 채우고, 각 8비트 바이트를 상위·하위 4비트로 분리해 직접 16진 문자로 매핑합니다. 나머지 연산이 없어 모든 16개 문자가 수학적으로 균등하게 출현합니다.",
+    "privacyTitle": "100% 브라우저 로컬 제로 업로드 보안 경계",
+    "privacyBody": "생성된 바이트와 키는 복사하거나 로컬 파일로 내보낼 때까지 브라우저 휘발성 RAM에만 머뭅니다. 외부 서버 요청, 로그 수집, localStorage 저장은 전혀 발생하지 않습니다.",
+    "relatedToolsPrompt": "표준 UUID, MAC 주소 또는 강력한 랜덤 비밀번호가 필요하신가요?",
+    "linkUuidGenerator": "랜덤 UUID 생성기",
+    "linkMacGenerator": "랜덤 MAC 주소 생성기",
+    "linkPasswordGenerator": "랜덤 비밀번호 생성기",
+    "linkStringGenerator": "랜덤 문자열 생성기"
+  },
+  "ui": {
+    "presetLabel": "비트 폭 프리셋",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "바이트 길이 ({min}–{max} B)",
+    "byteLengthHint": "{bits}비트 · 16진수 {chars}자",
+    "countLabel": "일괄 생성 개수 ({min}–{max})",
+    "caseLabel": "대소문자",
+    "cases": {
+      "lower": "소문자 (a-f)",
+      "upper": "대문자 (A-F)"
+    },
+    "prefixLabel": "접두사",
+    "prefixes": {
+      "none": "없음",
+      "0x": "0x"
+    },
+    "separatorLabel": "바이트 구분자",
+    "separators": {
+      "none": "연속(없음)",
+      "space": "공백 (ab cd)",
+      "colon": "콜론 (ab:cd)",
+      "hyphen4": "4바이트 (-)"
+    },
+    "generateButton": "16진수 생성",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% 브라우저 로컬 생성 — 키는 저장되거나 업로드되지 않습니다.",
+    "resultsTitle": "생성된 16진수 값",
+    "copyAll": "모두 복사",
+    "copyOne": "복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "copyItemLabel": "{number}번 16진수 값 복사",
+    "metricBits": "비트 폭",
+    "metricBytes": "바이트",
+    "metricChars": "문자 길이",
+    "metricSpace": "키 공간",
+    "csvIndex": "번호",
+    "csvBits": "비트",
+    "csvBytes": "바이트",
+    "csvHex": "16진수"
+  }
+}

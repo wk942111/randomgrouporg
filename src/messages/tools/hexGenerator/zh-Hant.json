@@ -1,0 +1,210 @@
+{
+  "name": "隨機十六進位產生器",
+  "summary": "在瀏覽器本機以 Web Crypto 加密隨機源產生 32 位元至 512 位元隨機十六進位字串、0x 常值與分組位元組批次。",
+  "seoKeywords": {
+    "primary": "隨機十六進位",
+    "secondary": [
+      "Hex字串產生",
+      "256位元金鑰",
+      "加密隨機位元組",
+      "0x前綴十六進位"
+    ]
+  },
+  "meta": {
+    "title": "隨機十六進位產生器 — 256位元金鑰與位元組工具",
+    "description": "免費線上隨機十六進位工具，支援 32 位元至 512 位元 Hex字串產生與 256位元金鑰，可選大小寫與位元組分隔符，全程瀏覽器本機離線運作。"
+  },
+  "title": "隨機十六進位產生器",
+  "subtitle": "一鍵建立 32-bit 至 512-bit 或自訂 1 至 128 位元組的 Base16 安全位元組串，支援大小寫、0x 前綴與多種分隔格式。",
+  "sectionTitles": {
+    "quickFacts": "隨機十六進位核心規格",
+    "howTo": "如何線上完成 Hex字串產生",
+    "useCases": "加密隨機位元組與工程實務場景",
+    "faq": "十六進位位寬與金鑰空間常見問題"
+  },
+  "directAnswer": "隨機十六進位工具透過瀏覽器內建的 window.crypto.getRandomValues() 加密安全隨機源，在本機無偏產出 Base16 位元組串。內建 32 位元（4 位元組）至 512 位元（64 位元組）一鍵預設與 1 至 128 位元組自訂長度，單批可產出 1 至 100 筆並切換大小寫、0x 前綴與分隔符，全程零上傳。",
+  "features": [
+    "提供 32-bit、64-bit、128-bit、256-bit 與 512-bit 快捷預設，同時支援 1 至 128 位元組自訂長度",
+    "單次批次產出 1 至 100 筆獨立十六進位數值，支援單筆點選複製、全部複製及檔案匯出",
+    "支援小寫或大寫字元、選用 0x 前綴，以及連續、空白、冒號與每 4 位元組連字號分組",
+    "即時顯示精確位寬（bits）、位元組數（bytes）、字元長度與總狀態空間 16^L = 2^(4L)",
+    "完全於瀏覽器 Web Crypto CSPRNG 離線運作，不寫入 localStorage 亦不向伺服器傳送資料"
+  ],
+  "quickFacts": [
+    {
+      "label": "位元組與位寬範圍",
+      "value": "1 至 128 位元組（8 至 1,024 位元）"
+    },
+    {
+      "label": "單批產生上限",
+      "value": "每次 1 至 100 筆十六進位串"
+    },
+    {
+      "label": "底層隨機熵源",
+      "value": "Web Crypto CSPRNG（getRandomValues）"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 瀏覽器本機 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇位寬預設或位元組數",
+      "description": "點選 128-bit（16 位元組）或 256-bit（32 位元組）預設，或輸入 1 至 128 位元組長度，每位元組固定對應 2 個十六進位字元。"
+    },
+    {
+      "title": "設定筆數與輸出格式",
+      "description": "設定 1 至 100 筆數量，依需求切換大小寫、0x 前綴以及連續、空白、冒號或每 4 位元組連字號分組。"
+    },
+    {
+      "title": "產生、檢視空間並匯出",
+      "description": "按下產生取得新位元組，確認即時位寬與金鑰空間後，點選任意列複製或匯出 TXT 與 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 與 256位元金鑰建立",
+      "description": "離線建立 16 位元組或 32 位元組對稱金鑰、HMAC 簽章密鑰與 Webhook 憑證，避免金鑰經伺服器外洩。"
+    },
+    {
+      "title": "W3C Trace ID 與 Hex字串產生",
+      "description": "依標準小寫格式批次產生 16 位元組 Trace ID、8 位元組 Span ID 或工作階段驗證權杖。"
+    },
+    {
+      "title": "韌體與協定測試用 0x前綴十六進位",
+      "description": "啟用 0x 前綴或位元組分隔符，快速組成 C 語言陣列、Solidity 參數與硬體暫存器測試載荷。"
+    },
+    {
+      "title": "密碼鹽值與加密隨機位元組測試向量",
+      "description": "批次產生 16 至 64 位元組高熵鹽值、AES 初始向量（IV）與稽核測試向量，支援 CSV 匯出。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "隨機十六進位如何確保每個字元無偏？",
+      "answer": "瀏覽器 window.crypto.getRandomValues() 向 Uint8Array 填入 0 至 255 均勻安全位元組，每位元組拆成高低 4 位元直接對應 0–9、a–f，零取模偏差。"
+    },
+    {
+      "question": "128 位元與 256位元金鑰各對應多少字元？",
+      "answer": "每個十六進位字元編碼 4 位元二進位，1 位元組恆等於 2 字元。128 位元為 16 位元組共 32 字元，256 位元為 32 位元組共 64 字元。"
+    },
+    {
+      "question": "狀態空間 16^L = 2^(4L) 對防碰撞有何意義？",
+      "answer": "金鑰空間即該長度下全部可能組合數。32 字元（128 位元）有 2^128（約 3.40 × 10^38）種組合，64 字元（256 位元）有 2^256（約 1.16 × 10^77）種。"
+    },
+    {
+      "question": "加上 0x前綴十六進位或分隔符會改變熵嗎？",
+      "answer": "前綴、大小寫及空白、冒號、連字號僅影響顯示格式，不增減真實熵值。安全性僅由底層位元組數與 CSPRNG 決定。"
+    },
+    {
+      "question": "何時選 Hex字串產生而非 UUID v4 或 Base64？",
+      "answer": "需要位元組對齊與大小寫無關 ASCII 時（如 AES/HMAC 金鑰、Trace ID），Base16 最合適；資料庫主鍵選 UUID v4，精簡 URL 權杖選 Base64URL。"
+    },
+    {
+      "question": "產生的金鑰會寫入 localStorage 或上傳嗎？",
+      "answer": "所有產生、格式化、複製與 TXT/CSV 匯出皆於瀏覽器記憶體離線執行，絕不寫入 localStorage 也不發送網路請求。"
+    }
+  ],
+  "guide": {
+    "title": "十六進位位寬、編碼效率與安全參考",
+    "intro": "這套隨機十六進位引擎直接將瀏覽器 CSPRNG 產出的原始位元組轉為 Base16 編碼。下方對照表彙整常見位寬規格、編碼選型差異與隱私邊界。",
+    "bitTableTitle": "常見位寬、位元組長度與金鑰空間對照表",
+    "colBitWidth": "位寬",
+    "colBytes": "位元組數",
+    "colHexChars": "Hex 字元數",
+    "colKeyspace": "空間大小 (2^n)",
+    "colUseCases": "典型工程用途",
+    "bitRows": {
+      "bit32": "CRC32 校驗寬度、32 位元亂數種子、短識別標籤",
+      "bit64": "OpenTelemetry Span ID、64 位元雜湊種子、分片識別碼",
+      "bit128": "AES-128 金鑰、W3C Trace ID、128 位元密碼鹽值與 IV",
+      "bit160": "SHA-1 / Git 提交長度摘要、HMAC-SHA1 密鑰",
+      "bit256": "AES-256 金鑰、SHA-256 摘要、HMAC-SHA256 與 Ed25519 種子",
+      "bit512": "HMAC-SHA512 密鑰、高餘裕 KDF 主種子與超長鹽值"
+    },
+    "compareTitle": "Base16（Hex）vs UUID v4 vs Base64 / 隨機字串",
+    "compareIntro": "不同隨機編碼在單字元位元密度與格式規範上各有取捨，可依金鑰標準、儲存空間與可讀性選擇。",
+    "compareColFactor": "比較項目",
+    "compareColHex": "十六進位（Base16）",
+    "compareColUuid": "UUID v4（RFC 9562）",
+    "compareColBase64": "Base64 / 隨機字串",
+    "compareRows": {
+      "encoding": {
+        "label": "編碼效率",
+        "hex": "4 bits/字元（16 個符號：0–9、a–f）",
+        "uuid": "36 字元承載 122 位元隨機熵（含 6 位元固定標記）",
+        "base64": "6 bits/字元（Base64）或約 5.95 bits（Base62）"
+      },
+      "format": {
+        "label": "格式與彈性",
+        "hex": "支援 1–128 任意位元組長度，可選 0x 前綴與分隔符",
+        "uuid": "固定 8-4-4-4-12 連字號標準結構",
+        "base64": "長度精簡；Base64URL 可避開 + / = 符號"
+      },
+      "bestFor": {
+        "label": "適用場景",
+        "hex": "AES/HMAC 金鑰、鹽值、Trace ID、韌體與二進位除錯",
+        "uuid": "資料庫主鍵、跨服務實體唯一識別碼",
+        "base64": "精簡 API Bearer 權杖、HTTP 標頭與隨機密碼"
+      }
+    },
+    "algoTitle": "CSPRNG 位元組轉十六進位演算法",
+    "algoBody": "每次產生皆呼叫瀏覽器 window.crypto.getRandomValues() 自作業系統安全熵池填入 Uint8Array，並將每位元組拆成高 4 位元與低 4 位元半位元組查表對應，確保 16 個符號出現機率嚴格相等且零取模偏差。",
+    "privacyTitle": "100% 瀏覽器本機零上傳隱私邊界",
+    "privacyBody": "所有產生的十六進位金鑰與位元組序列僅存於當前分頁的瀏覽器記憶體中，不發送任何網路請求，也不寫入 localStorage 或 Cookie，關閉分頁即刻釋放。",
+    "relatedToolsPrompt": "需要標準 UUID、硬體 MAC 位址或高強度隨機密碼？",
+    "linkUuidGenerator": "隨機 UUID 產生器",
+    "linkMacGenerator": "隨機 MAC 位址產生器",
+    "linkPasswordGenerator": "隨機密碼產生器",
+    "linkStringGenerator": "隨機字串產生器"
+  },
+  "ui": {
+    "presetLabel": "位寬快捷預設",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "自訂位元組長度（{min}–{max} B）",
+    "byteLengthHint": "{bits} 位元 · {chars} 個十六進位字元",
+    "countLabel": "批次產生數量（{min}–{max}）",
+    "caseLabel": "字母大小寫",
+    "cases": {
+      "lower": "小寫 (a-f)",
+      "upper": "大寫 (A-F)"
+    },
+    "prefixLabel": "前綴格式",
+    "prefixes": {
+      "none": "無前綴",
+      "0x": "0x"
+    },
+    "separatorLabel": "位元組分組分隔符",
+    "separators": {
+      "none": "連續無分隔",
+      "space": "空白 (ab cd)",
+      "colon": "冒號 (ab:cd)",
+      "hyphen4": "每 4 位元組 (-)"
+    },
+    "generateButton": "產生隨機十六進位",
+    "csprngBadge": "加密安全隨機源：window.crypto.getRandomValues()",
+    "privacyNote": "100% 瀏覽器本機離線產生，金鑰與隨機位元組絕不上傳或留存。",
+    "resultsTitle": "產生結果",
+    "copyAll": "全部複製",
+    "copyOne": "複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "copyItemLabel": "複製第 {number} 筆十六進位值",
+    "metricBits": "精確位寬",
+    "metricBytes": "位元組數",
+    "metricChars": "字元長度",
+    "metricSpace": "總空間",
+    "csvIndex": "序號",
+    "csvBits": "位寬 (Bits)",
+    "csvBytes": "位元組 (Bytes)",
+    "csvHex": "十六進位值"
+  }
+}

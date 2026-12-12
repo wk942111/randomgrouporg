@@ -1,0 +1,210 @@
+{
+  "name": "Hex Zufallsgenerator",
+  "summary": "Erzeuge kryptografisch sichere Hexadezimal-Strings von 32 bis 512 Bit, 0x-Literale und gruppierte Byte-Batches lokal per Web Crypto im Browser.",
+  "seoKeywords": {
+    "primary": "Hex Zufallsgenerator",
+    "secondary": [
+      "zufälliger Hex-String",
+      "256-Bit Hex-Schlüssel",
+      "kryptografische Zufallsbytes",
+      "0x Hex-Format"
+    ]
+  },
+  "meta": {
+    "title": "Hex Zufallsgenerator — 256-Bit Hex-Schlüssel & Bytes",
+    "description": "Kostenloser Hex Zufallsgenerator für zufälliger Hex-String und 256-Bit Hex-Schlüssel (32–512 Bit). Erzeugt sichere Web-Crypto-Bytes lokal im Browser."
+  },
+  "title": "Hex Zufallsgenerator",
+  "subtitle": "Erstelle verzerrungsfreie Base16-Bytes von 1 bis 128 Byte mit 32-Bit- bis 512-Bit-Presets, wählbaren Trennzeichen und null Server-Upload.",
+  "sectionTitles": {
+    "quickFacts": "Hex Zufallsgenerator Spezifikationen",
+    "howTo": "So erstellst du einen zufälligen Hex-String",
+    "useCases": "Praxisfälle für kryptografische Zufallsbytes",
+    "faq": "Häufige Fragen zu Hex-Bitbreiten & Schlüsselraum"
+  },
+  "directAnswer": "Ein Hex Zufallsgenerator erzeugt kryptografisch sichere Base16-Bytefolgen lokal im Browser über window.crypto.getRandomValues(). Wähle Presets von 32 Bit (4 Byte) bis 512 Bit (64 Byte) oder freie Längen von 1 bis 128 Byte, erstelle bis zu 100 Einträge mit 0x-Präfix sowie Trennzeichen und exportiere alles offline.",
+  "features": [
+    "Schnell-Presets für 32, 64, 128, 256 und 512 Bit sowie benutzerdefinierte Längen von 1 bis 128 Byte",
+    "Stapelgenerierung von 1 bis 100 unabhängigen Hex-Werten mit Einzel- und Gesamtkopierfunktion",
+    "Flexible Ausgabe mit Klein- oder Großbuchstaben, optionalem 0x-Präfix und Byte-Trennzeichen",
+    "Live-Anzeige von Bitbreite, Byteanzahl, Zeichenlänge und exaktem Schlüsselraum 16^L = 2^(4L)",
+    "Lokale Ausführung per Web Crypto CSPRNG samt Offline-TXT/CSV-Export ohne localStorage-Speicherung"
+  ],
+  "quickFacts": [
+    {
+      "label": "Byte- & Bitbereich",
+      "value": "1 bis 128 Byte (8 bis 1.024 Bit)"
+    },
+    {
+      "label": "Stapelgröße",
+      "value": "1 bis 100 Hex-Werte pro Lauf"
+    },
+    {
+      "label": "Entropiequelle",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100 % lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Bitbreite-Preset oder Bytelänge festlegen",
+      "description": "Wähle ein Preset wie 128-Bit (16 Byte) oder 256-Bit (32 Byte) oder stelle jede beliebige Länge zwischen 1 und 128 Byte ein. Jedes Byte ergibt exakt 2 Hexadezimalzeichen."
+    },
+    {
+      "title": "Anzahl und Ausgabeformat konfigurieren",
+      "description": "Lege 1 bis 100 Werte pro Durchgang fest, schalte zwischen Klein- und Großbuchstaben um, aktiviere bei Bedarf das 0x-Präfix und wähle Leerzeichen, Doppelpunkt oder 4-Byte-Bindestrich."
+    },
+    {
+      "title": "Generieren, Schlüsselraum prüfen und exportieren",
+      "description": "Klicke auf Hex generieren für frische CSPRNG-Bytes. Prüfe Bitbreite und Zustandsraum in Echtzeit, kopiere einzelne Zeilen per Klick oder lade alles als TXT oder CSV herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 & 256-Bit Hex-Schlüssel erstellen",
+      "description": "Erzeuge symmetrische 16-Byte- (32 Zeichen) oder 32-Byte-Schlüssel (64 Zeichen), HMAC-Secrets und Webhook-Signierschlüssel offline ohne Übertragung an Drittserver."
+    },
+    {
+      "title": "W3C Trace IDs & zufälliger Hex-String für Tokens",
+      "description": "Erstelle 16-Byte-Trace-IDs nach W3C-Standard, 8-Byte-OpenTelemetry-Span-IDs und Korrelations-Tokens in sauberer kleingeschriebener Hex-Darstellung."
+    },
+    {
+      "title": "Firmware- & Protokolltests im 0x Hex-Format",
+      "description": "Formatiere 32- oder 64-Bit-Werte mit 0x-Präfix oder Byte-Trennzeichen für C-Byte-Arrays, Solidity-Calldata, Register-Mocks und Test-Payloads."
+    },
+    {
+      "title": "Passwort-Salts & kryptografische Zufallsbytes",
+      "description": "Generiere Batches aus 16 bis 64 Byte großen Salts, AES-Initialisierungsvektoren (IV) und Audit-Testvektoren mit direktem CSV-Export für Unit-Tests."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie erzeugt der Hex Zufallsgenerator absolut gleichverteilte Bytes?",
+      "answer": "Die Browser-API window.crypto.getRandomValues() füllt ein Uint8Array mit kryptografisch sicheren Bytes im Bereich 0 bis 255. Jedes Byte wird in zwei 4-Bit-Nibbles zerlegt und direkt auf 0–9 sowie a–f abgebildet, ganz ohne Modulo-Verzerrung."
+    },
+    {
+      "question": "Wie viele Zeichen hat ein 128-Bit- oder 256-Bit Hex-Schlüssel?",
+      "answer": "Jede Hexadezimalziffer kodiert exakt 4 Bit, sodass 1 Byte stets 2 Zeichen benötigt. Ein 128-Bit-Wert umfasst 16 Byte (32 Zeichen) und ein 256-Bit-Wert 32 Byte (64 Zeichen)."
+    },
+    {
+      "question": "Was bedeutet der Schlüsselraum 16^L = 2^(4L) für die Kollisionssicherheit?",
+      "answer": "Der Schlüsselraum zählt alle möglichen Kombinationen der Länge L. Bei 32 Zeichen (128 Bit) gibt es 2^128 (rund 3,40 × 10^38) Kombinationen, bei 64 Zeichen (256 Bit) sogar 2^256 (rund 1,16 × 10^77)."
+    },
+    {
+      "question": "Verändern 0x Hex-Format, Großschreibung oder Trennzeichen die Entropie?",
+      "answer": "Präfixe wie 0x, Großbuchstaben sowie Leerzeichen, Doppelpunkte und Bindestriche passen nur die Textdarstellung an und verändern die echte Entropie nicht. Maßgeblich für die Sicherheit ist ausschließlich die zugrunde liegende Bytelänge."
+    },
+    {
+      "question": "Wann ist ein zufälliger Hex-String besser als UUID v4 oder Base64?",
+      "answer": "Base16 eignet sich optimal, wenn exakte Byte-Ausrichtung und ASCII-Sicherheit ohne Groß-/Kleinschreibungsprobleme zählen, etwa bei AES-Schlüsseln, HMAC-Secrets und Trace IDs. UUID v4 passt zu Datenbank-Primärschlüsseln, Base64URL zu kompakten Web-Tokens."
+    },
+    {
+      "question": "Werden erzeugte Hex-Schlüssel im localStorage gespeichert oder hochgeladen?",
+      "answer": "Die gesamte Byte-Erzeugung, Formatierung, Zwischenablage-Kopie sowie TXT- und CSV-Ausgabe laufen ausschließlich im Arbeitsspeicher des Browsers. Weder localStorage noch externe Server erhalten Daten."
+    }
+  ],
+  "guide": {
+    "title": "Referenz zu Hex-Bitbreiten, Kodierungseffizienz & Sicherheit",
+    "intro": "Hinter diesem Hex Zufallsgenerator arbeitet der Browser-CSPRNG, dessen Rohbytes direkt in Base16-Ziffern übersetzt werden. Die Tabellen helfen bei der Wahl von Bytelänge, Entropie und Kodierung.",
+    "bitTableTitle": "Übersicht gängiger Bitbreiten, Bytelängen und Schlüsselräume",
+    "colBitWidth": "Bitbreite",
+    "colBytes": "Bytes",
+    "colHexChars": "Hex-Zeichen",
+    "colKeyspace": "Schlüsselraum (2^n)",
+    "colUseCases": "Typische Engineering-Einsätze",
+    "bitRows": {
+      "bit32": "CRC32-breite Tags, 32-Bit-PRNG-Seeds, kurze nicht-geheime IDs",
+      "bit64": "OpenTelemetry Span IDs, 64-Bit-Hash-Seeds, Shard-Schlüssel",
+      "bit128": "AES-128-Schlüssel, W3C Trace IDs, kryptografische Salts & IVs",
+      "bit160": "SHA-1-/Git-Hashlängen, HMAC-SHA1-Schlüssel, Legacy-Secrets",
+      "bit256": "AES-256-Schlüssel, SHA-256-Digests, HMAC-SHA256 & Ed25519-Seeds",
+      "bit512": "HMAC-SHA512-Schlüssel, KDF-Master-Seeds mit hoher Sicherheitsreserve"
+    },
+    "compareTitle": "Base16 (Hex) vs. UUID v4 vs. Base64 / Zufallsstring",
+    "compareIntro": "Vergleiche Informationsdichte pro Zeichen und Formatvorgaben, um die passende Kodierung für Schlüssel, Datenbank-IDs oder kompakte Header zu wählen.",
+    "compareColFactor": "Kriterium",
+    "compareColHex": "Hexadezimal (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Zufallsstring",
+    "compareRows": {
+      "encoding": {
+        "label": "Bit pro Zeichen",
+        "hex": "4 Bit/Zeichen (16 Symbole: 0–9, a–f)",
+        "uuid": "122 Zufallsbits in 36 Zeichen (6 Bit fest)",
+        "base64": "6 Bit/Zeichen (Base64) bzw. ~5,95 Bit (Base62)"
+      },
+      "format": {
+        "label": "Format & Flexibilität",
+        "hex": "Beliebige Bytelänge (1–128 B), optional 0x & Trenner",
+        "uuid": "Festes kanonisches 8-4-4-4-12-Schema mit Bindestrichen",
+        "base64": "Kompakte variable Länge; Base64URL meidet + / ="
+      },
+      "bestFor": {
+        "label": "Ideale Anwendungen",
+        "hex": "AES-/HMAC-Schlüssel, Salts, Trace IDs, Firmware & Debugging",
+        "uuid": "Datenbank-Primärschlüssel & verteilte Entitäts-IDs",
+        "base64": "Kompakte Bearer-Tokens, HTTP-Header & Passwörter"
+      }
+    },
+    "algoTitle": "CSPRNG Byte-zu-Hex-Abbildung",
+    "algoBody": "Jedes angeforderte Byte stammt aus dem kryptografischen Entropiepool des Betriebssystems über window.crypto.getRandomValues(). Das Aufteilen jedes 8-Bit-Werts in zwei 4-Bit-Nibbles bildet 0–255 mathematisch perfekt gleichverteilt auf zwei Hex-Ziffern ab.",
+    "privacyTitle": "100 % lokale Browser-Grenze ohne Uploads",
+    "privacyBody": "Alle generierten Byte-Arrays verbleiben rein flüchtig im Browser-RAM, bis du sie kopierst oder lokal exportierst. Es erfolgen keinerlei Serveranfragen, Logs oder localStorage-Einträge.",
+    "relatedToolsPrompt": "Benötigst du standardisierte UUIDs, MAC-Adressen oder starke Passwörter?",
+    "linkUuidGenerator": "Zufälliger UUID-Generator",
+    "linkMacGenerator": "MAC-Adressen-Generator",
+    "linkPasswordGenerator": "Passwort-Generator",
+    "linkStringGenerator": "Zufallsstring-Generator"
+  },
+  "ui": {
+    "presetLabel": "Bitbreiten-Presets",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Bytelänge ({min}–{max} B)",
+    "byteLengthHint": "{bits} Bit · {chars} Hex-Zeichen",
+    "countLabel": "Anzahl ({min}–{max})",
+    "caseLabel": "Schreibweise",
+    "cases": {
+      "lower": "klein (a-f)",
+      "upper": "GROSS (A-F)"
+    },
+    "prefixLabel": "Präfix",
+    "prefixes": {
+      "none": "Keins",
+      "0x": "0x"
+    },
+    "separatorLabel": "Byte-Trennzeichen",
+    "separators": {
+      "none": "Ohne",
+      "space": "Leerzeichen (ab cd)",
+      "colon": "Doppelpunkt (ab:cd)",
+      "hyphen4": "4-Byte (-)"
+    },
+    "generateButton": "Hex generieren",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100 % lokal im Browser — Schlüssel werden nie gespeichert oder übertragen.",
+    "resultsTitle": "Generierte Hex-Werte",
+    "copyAll": "Alle kopieren",
+    "copyOne": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "copyItemLabel": "Hex-Wert {number} kopieren",
+    "metricBits": "Bitbreite",
+    "metricBytes": "Bytes",
+    "metricChars": "Hex-Länge",
+    "metricSpace": "Schlüsselraum",
+    "csvIndex": "Nr.",
+    "csvBits": "Bits",
+    "csvBytes": "Bytes",
+    "csvHex": "Hex"
+  }
+}

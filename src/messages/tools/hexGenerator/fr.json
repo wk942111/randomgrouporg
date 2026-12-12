@@ -1,0 +1,210 @@
+{
+  "name": "Générateur Hexadécimal Aléatoire",
+  "summary": "Générez des chaînes hexadécimales cryptographiquement sûres de 32 à 512 bits, des littéraux 0x et des lots d'octets groupés localement via Web Crypto.",
+  "seoKeywords": {
+    "primary": "générateur hexadécimal",
+    "secondary": [
+      "chaîne hex aléatoire",
+      "clé hex 256 bits",
+      "octets aléatoires sécurisés",
+      "format hexadécimal 0x"
+    ]
+  },
+  "meta": {
+    "title": "Générateur Hexadécimal Aléatoire — Clé Hex 256 Bits",
+    "description": "Générateur hexadécimal gratuit pour chaîne hex aléatoire (32 à 512 bits) et clé hex 256 bits. Utilise Web Crypto CSPRNG localement dans le navigateur."
+  },
+  "title": "Générateur Hexadécimal Aléatoire",
+  "subtitle": "Créez des octets Base16 sans biais de 1 à 128 octets grâce aux préréglages 32 à 512 bits, séparateurs sur mesure et zéro envoi serveur.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur Hexadécimal",
+    "howTo": "Comment Créer une Chaîne Hex Aléatoire",
+    "useCases": "Cas Techniques pour Octets Aléatoires Sécurisés",
+    "faq": "Questions Fréquentes sur l'Espace de Clés Hex"
+  },
+  "directAnswer": "Un générateur hexadécimal produit des chaînes base 16 cryptographiquement sûres dans votre navigateur via window.crypto.getRandomValues(). Sélectionnez un préréglage de 32 bits (4 octets) à 512 bits (64 octets) ou une taille libre de 1 à 128 octets, générez jusqu'à 100 valeurs avec préfixe 0x et séparateurs, puis exportez hors ligne.",
+  "features": [
+    "Préréglages instantanés 32, 64, 128, 256 et 512 bits ainsi qu'une taille personnalisée de 1 à 128 octets",
+    "Génération par lots de 1 à 100 valeurs hexadécimales indépendantes avec copie unitaire ou globale",
+    "Mise en forme souple : minuscules ou majuscules, préfixe 0x optionnel et séparateurs d'octets",
+    "Indicateurs en direct de largeur en bits, d'octets, de caractères et d'espace de clés 16^L = 2^(4L)",
+    "Exécution locale Web Crypto CSPRNG avec export TXT/CSV hors ligne et sans écriture localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Plage d'Octets et Bits",
+      "value": "1 à 128 octets (8 à 1 024 bits)"
+    },
+    {
+      "label": "Capacité par Lot",
+      "value": "1 à 100 valeurs hex par tirage"
+    },
+    {
+      "label": "Source d'Entropie",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100 % local navigateur · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir un préréglage en bits ou une taille en octets",
+      "description": "Cliquez sur 128-bit (16 octets) ou 256-bit (32 octets), ou réglez toute longueur entre 1 et 128 octets. Chaque octet produit exactement 2 caractères hexadécimaux."
+    },
+    {
+      "title": "Définir la quantité et le format d'affichage",
+      "description": "Réglez le lot entre 1 et 100 lignes, choisissez minuscules ou majuscules, activez le préfixe 0x et sélectionnez un rendu continu, par espaces, deux-points ou tirets tous les 4 octets."
+    },
+    {
+      "title": "Générer, vérifier l'espace de clés et exporter",
+      "description": "Cliquez sur Générer Hex pour tirer de nouveaux octets CSPRNG. Contrôlez bits et espace total en temps réel, cliquez sur une ligne pour la copier ou exportez en TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Création de clés AES-128 et clé hex 256 bits",
+      "description": "Produisez hors ligne des clés symétriques de 16 octets (32 caractères) ou 32 octets (64 caractères), des secrets HMAC et des clés de webhook sans exposer vos secrets à un serveur."
+    },
+    {
+      "title": "W3C Trace ID et jetons de chaîne hex aléatoire",
+      "description": "Générez des identifiants distribués W3C de 16 octets, des Span ID OpenTelemetry de 8 octets ou des jetons de session en format hexadécimal minuscule conforme."
+    },
+    {
+      "title": "Firmware et tests en format hexadécimal 0x",
+      "description": "Formatez des valeurs 32 ou 64 bits avec préfixe 0x ou séparateurs d'octets pour des tableaux C, du calldata Solidity, des registres simulés et des trames réseau."
+    },
+    {
+      "title": "Sels cryptographiques et octets aléatoires sécurisés",
+      "description": "Créez des lots de 16 à 64 octets pour sels de hachage, vecteurs d'initialisation AES et jeux d'audit, prêts à être exportés au format CSV pour vos tests unitaires."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment un générateur hexadécimal produit-il des octets sans biais ?",
+      "answer": "L'API window.crypto.getRandomValues() remplit un Uint8Array d'octets cryptographiquement sûrs répartis uniformément de 0 à 255. Chaque octet est scindé en deux quartets de 4 bits mappés directement vers 0–9 et a–f, sans biais de modulo."
+    },
+    {
+      "question": "Combien de caractères compte une clé 128 bits ou une clé hex 256 bits ?",
+      "answer": "Chaque chiffre hexadécimal code exactement 4 bits, donc 1 octet correspond à 2 caractères. Une valeur de 128 bits totalise 16 octets (32 caractères) et 256 bits totalisent 32 octets (64 caractères)."
+    },
+    {
+      "question": "Que représente l'espace total 16^L = 2^(4L) face aux collisions ?",
+      "answer": "L'espace de clés dénombre toutes les combinaisons possibles pour une longueur L. Avec 32 caractères (128 bits), il existe 2^128 (environ 3,40 × 10^38) issues ; avec 64 caractères (256 bits), 2^256 (environ 1,16 × 10^77)."
+    },
+    {
+      "question": "Ajouter le format hexadécimal 0x ou des séparateurs modifie-t-il l'entropie ?",
+      "answer": "Le préfixe 0x, les majuscules, les espaces, les deux-points et les tirets changent uniquement l'affichage et n'ajoutent ni ne retirent d'entropie. La robustesse cryptographique dépend uniquement du nombre d'octets aléatoires."
+    },
+    {
+      "question": "Quand privilégier une chaîne hex aléatoire face à UUID v4 ou Base64 ?",
+      "answer": "Base16 s'impose lorsqu'un alignement strict par octet et une compatibilité ASCII insensible à la casse comptent, comme pour les clés AES, HMAC et Trace ID. Préférez UUID v4 pour les clés primaires SQL et Base64URL pour des jetons plus courts."
+    },
+    {
+      "question": "Les clés hex générées sont-elles stockées dans localStorage ou envoyées en ligne ?",
+      "answer": "Toute génération d'octets, mise en forme, copie et export TXT/CSV s'exécute uniquement dans la mémoire vive du navigateur. Aucun octet n'est écrit dans localStorage ni transmis sur le réseau."
+    }
+  ],
+  "guide": {
+    "title": "Référence des Largeurs en Bits, Encodage et Sécurité Hex",
+    "intro": "Derrière ce générateur hexadécimal opère le flux CSPRNG du navigateur converti directement en Base16. Utilisez ces tableaux pour calibrer longueurs d'octets, entropie et encodages.",
+    "bitTableTitle": "Tableau des Largeurs en Bits, Octets et Espaces de Clés",
+    "colBitWidth": "Largeur",
+    "colBytes": "Octets",
+    "colHexChars": "Chars Hex",
+    "colKeyspace": "Espace (2^n)",
+    "colUseCases": "Usages d'Ingénierie Courants",
+    "bitRows": {
+      "bit32": "Balises largeur CRC32, graines PRNG 32 bits, identifiants courts",
+      "bit64": "Span ID OpenTelemetry, graines de hachage 64 bits, clés de shard",
+      "bit128": "Clés AES-128, W3C Trace ID, sels cryptographiques et IV",
+      "bit160": "Empreintes longueur SHA-1/Git, clés HMAC-SHA1, secrets OAuth",
+      "bit256": "Clés AES-256, empreintes SHA-256, HMAC-SHA256 et graines Ed25519",
+      "bit512": "Clés HMAC-SHA512, graines KDF à forte marge et sels étendus"
+    },
+    "compareTitle": "Base16 (Hex) vs UUID v4 vs Base64 / Chaîne Aléatoire",
+    "compareIntro": "Comparez la densité en bits par caractère et les contraintes de format afin de choisir l'encodage adapté à vos clés, tables ou jetons HTTP.",
+    "compareColFactor": "Critère",
+    "compareColHex": "Hexadécimal (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Chaîne Aléatoire",
+    "compareRows": {
+      "encoding": {
+        "label": "Bits par Caractère",
+        "hex": "4 bits/caractère (16 symboles : 0–9, a–f)",
+        "uuid": "122 bits aléatoires sur 36 caractères (6 bits fixes)",
+        "base64": "6 bits/caractère (Base64) ou ~5,95 bits (Base62)"
+      },
+      "format": {
+        "label": "Format et Souplesse",
+        "hex": "Taille libre (1–128 o), préfixe 0x et séparateurs",
+        "uuid": "Structure canonique fixe 8-4-4-4-12 avec tirets",
+        "base64": "Longueur compacte ; Base64URL évite + / ="
+      },
+      "bestFor": {
+        "label": "Usages Idéaux",
+        "hex": "Clés AES/HMAC, sels, Trace ID, firmware et débogage",
+        "uuid": "Clés primaires de base de données et ID distribués",
+        "base64": "Jetons Bearer compacts, en-têtes HTTP et mots de passe"
+      }
+    },
+    "algoTitle": "Conversion CSPRNG Octets vers Base16",
+    "algoBody": "Chaque octet provient du réservoir cryptographique du système d'exploitation via window.crypto.getRandomValues(). La séparation de chaque octet en deux quartets de 4 bits traduit 0–255 en deux chiffres hex avec une uniformité exacte et zéro biais de modulo.",
+    "privacyTitle": "Frontière 100 % Locale sans Téléversement",
+    "privacyBody": "Chaque tableau d'octets reste uniquement dans la RAM temporaire du navigateur jusqu'à sa copie ou son export local. Aucune clé ni télémétrie ne quitte votre appareil ni n'est enregistrée dans localStorage.",
+    "relatedToolsPrompt": "Besoin d'UUID standards, d'adresses MAC ou de mots de passe forts ?",
+    "linkUuidGenerator": "Générateur d'UUID Aléatoire",
+    "linkMacGenerator": "Générateur d'Adresses MAC",
+    "linkPasswordGenerator": "Générateur de Mots de Passe",
+    "linkStringGenerator": "Générateur de Chaînes Aléatoires"
+  },
+  "ui": {
+    "presetLabel": "Préréglages de largeur",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Longueur en octets ({min}–{max} o)",
+    "byteLengthHint": "{bits} bits · {chars} caractères hex",
+    "countLabel": "Quantité du lot ({min}–{max})",
+    "caseLabel": "Casse",
+    "cases": {
+      "lower": "minuscules",
+      "upper": "MAJUSCULES"
+    },
+    "prefixLabel": "Préfixe",
+    "prefixes": {
+      "none": "Aucun",
+      "0x": "0x"
+    },
+    "separatorLabel": "Séparateur d'octets",
+    "separators": {
+      "none": "Continu",
+      "space": "Espace (ab cd)",
+      "colon": "Deux-points (ab:cd)",
+      "hyphen4": "4 octets (-)"
+    },
+    "generateButton": "Générer Hex",
+    "csprngBadge": "CSPRNG : window.crypto.getRandomValues()",
+    "privacyNote": "100 % local dans le navigateur — aucune clé n'est stockée ni envoyée.",
+    "resultsTitle": "Valeurs Hex Générées",
+    "copyAll": "Tout copier",
+    "copyOne": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "copyItemLabel": "Copier la valeur hex {number}",
+    "metricBits": "Largeur (bits)",
+    "metricBytes": "Octets",
+    "metricChars": "Longueur hex",
+    "metricSpace": "Espace total",
+    "csvIndex": "Index",
+    "csvBits": "Bits",
+    "csvBytes": "Octets",
+    "csvHex": "Hex"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "name": "Willekeurige Hexadecimale Generator",
+  "summary": "Genereer cryptografisch veilige 32-bit tot 512-bit hexadecimale strings, 0x-notaties en gegroepeerde byte-batches lokaal met Web Crypto.",
+  "seoKeywords": {
+    "primary": "hexadecimale generator",
+    "secondary": [
+      "willekeurige hex-string",
+      "256-bit hex-sleutel",
+      "cryptografische willekeurige bytes",
+      "0x hex-notatie"
+    ]
+  },
+  "meta": {
+    "title": "Willekeurige Hexadecimale Generator — 256-Bit Sleutel",
+    "description": "Gratis hexadecimale generator voor een willekeurige hex-string (32–512 bit) en 256-bit hex-sleutel. Volledig lokaal in je browser met TXT- en CSV-export."
+  },
+  "title": "Willekeurige Hexadecimale Generator",
+  "subtitle": "Maak zuivere Base16-bytes van 1 tot 128 byte met snelle presets van 32 tot 512 bit, aanpasbare scheidingstekens en zonder serveruploads.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de Hexadecimale Generator",
+    "howTo": "Zo Maak Je een Willekeurige Hex-String",
+    "useCases": "Praktijktoepassingen voor Cryptografische Willekeurige Bytes",
+    "faq": "Veelgestelde Vragen over Hex-Bitbreedtes en Sleutelruimte"
+  },
+  "directAnswer": "Een hexadecimale generator maakt cryptografisch veilige Base16-bytestrings rechtstreeks in je browser met window.crypto.getRandomValues(). Kies presets van 32 bit (4 byte) tot 512 bit (64 byte) of vrije lengtes van 1 tot 128 byte, genereer tot 100 waarden met 0x-voorvoegsel en scheidingstekens, en exporteer offline.",
+  "features": [
+    "Directe presets voor 32, 64, 128, 256 en 512 bit plus vrije lengte-invoer van 1 tot 128 byte",
+    "Batchgeneratie van 1 tot 100 onafhankelijke hex-waarden met losse kopieerknop en groepskopie",
+    "Flexibele opmaak met kleine of hoofdletters, optioneel 0x-voorvoegsel en byte-scheidingstekens",
+    "Live weergave van bitbreedte, aantal bytes, tekenlengte en exacte sleutelruimte 16^L = 2^(4L)",
+    "Lokale uitvoering via Web Crypto CSPRNG met offline TXT/CSV-export en zonder localStorage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Byte- & Bitbereik",
+      "value": "1 tot 128 byte (8 tot 1.024 bit)"
+    },
+    {
+      "label": "Batchcapaciteit",
+      "value": "1 tot 100 hex-waarden per keer"
+    },
+    {
+      "label": "Entropiebron",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% lokaal in browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies een bit-preset of aangepaste bytelengte",
+      "description": "Klik op een preset zoals 128-bit (16 byte) of 256-bit (32 byte), of stel elke gewenste lengte tussen 1 en 128 byte in. Elke byte levert precies 2 hexadecimale tekens op."
+    },
+    {
+      "title": "Stel het aantal en het uitvoerformaat in",
+      "description": "Kies 1 tot 100 uitvoerregels, schakel tussen kleine letters en hoofdletters, voeg desgewenst 0x toe en kies aaneengesloten, spatie, dubbele punt of koppelteken per 4 byte."
+    },
+    {
+      "title": "Genereer, controleer sleutelruimte en exporteer",
+      "description": "Klik op Hex genereren voor nieuwe CSPRNG-bytes. Bekijk live bitbreedte en sleutelruimte, klik een regel aan om los te kopiëren of download de batch als TXT of CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 en 256-bit hex-sleutel aanmaken",
+      "description": "Maak offline symmetrische sleutels van 16 byte (32 tekens) of 32 byte (64 tekens), HMAC-geheimen en webhook-sleutels zonder gevoelige data met een server te delen."
+    },
+    {
+      "title": "W3C Trace IDs en willekeurige hex-string tokens",
+      "description": "Genereer 16-byte W3C distributed trace identifiers, 8-byte OpenTelemetry Span IDs of sessietokens in standaard hexadecimale notatie met kleine letters."
+    },
+    {
+      "title": "Firmware en tests in 0x hex-notatie",
+      "description": "Formatteer 32- en 64-bit waarden met 0x-voorvoegsel of byte-scheidingstekens voor C-bytearrays, Solidity-calldata, registersimulaties en netwerkpakketten."
+    },
+    {
+      "title": "Wachtwoordsalts en cryptografische willekeurige bytes",
+      "description": "Bouw batches van 16 tot 64 byte voor salts, AES-initialisatievectoren (IV) en security-testvectoren, direct exporteerbaar naar CSV voor geautomatiseerde tests."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe levert een hexadecimale generator zuivere bytes zonder afwijking?",
+      "answer": "De browser-API window.crypto.getRandomValues() vult een Uint8Array met cryptografisch veilige bytes gelijkmatig verdeeld over 0 tot 255. Elke byte wordt in twee 4-bit nibbles gesplitst en direct gekoppeld aan 0–9 en a–f, zonder modulo-bias."
+    },
+    {
+      "question": "Hoeveel tekens telt een 128-bit of 256-bit hex-sleutel?",
+      "answer": "Elk hexadecimaal cijfer codeert precies 4 bits, dus 1 byte vereist altijd 2 tekens. Een 128-bit waarde is 16 byte (32 tekens) lang en een 256-bit waarde is 32 byte (64 tekens)."
+    },
+    {
+      "question": "Wat betekent sleutelruimte 16^L = 2^(4L) voor botsingsbestendigheid?",
+      "answer": "De sleutelruimte telt alle mogelijke unieke combinaties bij lengte L. Bij 32 tekens (128 bit) zijn er 2^128 (circa 3,40 × 10^38) uitkomsten; bij 64 tekens (256 bit) zelfs 2^256 (circa 1,16 × 10^77)."
+    },
+    {
+      "question": "Verandert 0x hex-notatie of een scheidingsteken de cryptografische entropie?",
+      "answer": "Het 0x-voorvoegsel, hoofdletters, spaties, dubbele punten en streepjes wijzigen alleen de weergave en voegen geen entropie toe of halen die weg. De beveiligingssterkte hangt uitsluitend af van het aantal willekeurige bytes."
+    },
+    {
+      "question": "Wanneer kies je een willekeurige hex-string boven UUID v4 of Base64?",
+      "answer": "Base16 past het best wanneer exacte byte-uitlijning en hoofdletterongevoelige ASCII-veiligheid tellen, zoals bij AES-sleutels, HMAC-geheimen en Trace IDs. Kies UUID v4 voor database-sleutels en Base64URL voor kortere webtokens."
+    },
+    {
+      "question": "Worden gegenereerde hex-sleutels opgeslagen in localStorage of verzonden?",
+      "answer": "Alle bytegeneratie, opmaak, klembordkopieën en TXT/CSV-exports vinden uitsluitend in het werkgeheugen van je browser plaats. Niets wordt opgeslagen in localStorage of over het netwerk verstuurd."
+    }
+  ],
+  "guide": {
+    "title": "Naslagwerk voor Hex-Bitbreedte, Coderingsefficiëntie & Veiligheid",
+    "intro": "Achter deze hexadecimale generator draait de browser-CSPRNG die ruwe bytes rechtstreeks vertaalt naar Base16. Gebruik onderstaande tabellen om bytelengtes, sleutelruimte en formaten te vergelijken.",
+    "bitTableTitle": "Overzicht van Veelgebruikte Bitbreedtes, Bytes en Sleutelruimte",
+    "colBitWidth": "Bitbreedte",
+    "colBytes": "Bytes",
+    "colHexChars": "Hex-tekens",
+    "colKeyspace": "Sleutelruimte (2^n)",
+    "colUseCases": "Typische Engineering-Toepassingen",
+    "bitRows": {
+      "bit32": "CRC32-brede tags, 32-bit PRNG-seeds, korte niet-geheime IDs",
+      "bit64": "OpenTelemetry Span IDs, 64-bit hash-seeds, shard-sleutels",
+      "bit128": "AES-128-sleutels, W3C Trace IDs, cryptografische salts & IVs",
+      "bit160": "SHA-1 / Git-hashlengtes, HMAC-SHA1-sleutels, legacy-geheimen",
+      "bit256": "AES-256-sleutels, SHA-256-digests, HMAC-SHA256 & Ed25519-seeds",
+      "bit512": "HMAC-SHA512-sleutels, ruime KDF-hoofdseeds en lange salts"
+    },
+    "compareTitle": "Base16 (Hex) vs. UUID v4 vs. Base64 / Willekeurige String",
+    "compareIntro": "Vergelijk bits per teken en structuurregels om de juiste codering te kiezen voor sleutels, databasetabellen of compacte HTTP-headers.",
+    "compareColFactor": "Factor",
+    "compareColHex": "Hexadecimaal (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Willekeurige String",
+    "compareRows": {
+      "encoding": {
+        "label": "Bits per Teken",
+        "hex": "4 bits/teken (16 symbolen: 0–9, a–f)",
+        "uuid": "122 willekeurige bits over 36 tekens (6 bits vast)",
+        "base64": "6 bits/teken (Base64) of ~5,95 bits (Base62)"
+      },
+      "format": {
+        "label": "Formaat & Flexibiliteit",
+        "hex": "Vrije bytelengte (1–128 B), optioneel 0x & scheiders",
+        "uuid": "Vaste canonieke 8-4-4-4-12-indeling met streepjes",
+        "base64": "Compacte variabele lengte; Base64URL mijdt + / ="
+      },
+      "bestFor": {
+        "label": "Ideale Toepassing",
+        "hex": "AES/HMAC-sleutels, salts, Trace IDs, firmware & debugging",
+        "uuid": "Primaire databasesleutels & gedistribueerde entiteit-IDs",
+        "base64": "Compacte Bearer-tokens, HTTP-headers en wachtwoorden"
+      }
+    },
+    "algoTitle": "CSPRNG Byte-naar-Hex Omzetting",
+    "algoBody": "Elke byte komt uit de cryptografische entropiepool van het besturingssysteem via window.crypto.getRandomValues(). Door elke 8-bit byte in twee 4-bit nibbles te splitsen wordt 0–255 wiskundig perfect gelijkmatig op twee hex-cijfers afgebeeld.",
+    "privacyTitle": "100% Browser-Lokale Privacygrens zonder Uploads",
+    "privacyBody": "Alle gegenereerde byte-arrays blijven uitsluitend in het tijdelijke RAM-geheugen van je browser tot je ze kopieert of exporteert. Geen enkele sleutel of meting verlaat je apparaat of wordt in localStorage bewaard.",
+    "relatedToolsPrompt": "Standaard UUID's, MAC-adressen of sterke wachtwoorden nodig?",
+    "linkUuidGenerator": "Willekeurige UUID Generator",
+    "linkMacGenerator": "MAC-Adres Generator",
+    "linkPasswordGenerator": "Willekeurige Wachtwoord Generator",
+    "linkStringGenerator": "Willekeurige String Generator"
+  },
+  "ui": {
+    "presetLabel": "Bitbreedte-presets",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Bytelengte ({min}–{max} B)",
+    "byteLengthHint": "{bits} bits · {chars} hex-tekens",
+    "countLabel": "Aantal ({min}–{max})",
+    "caseLabel": "Hoofd- / kleine letters",
+    "cases": {
+      "lower": "kleine letters",
+      "upper": "HOOFDLETTERS"
+    },
+    "prefixLabel": "Voorvoegsel",
+    "prefixes": {
+      "none": "Geen",
+      "0x": "0x"
+    },
+    "separatorLabel": "Byte-scheidingsteken",
+    "separators": {
+      "none": "Geen",
+      "space": "Spatie (ab cd)",
+      "colon": "Dubbele punt (ab:cd)",
+      "hyphen4": "4 byte (-)"
+    },
+    "generateButton": "Hex genereren",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% lokaal in je browser — sleutels worden nooit opgeslagen of verzonden.",
+    "resultsTitle": "Gegenereerde Hex-Waarden",
+    "copyAll": "Alles kopiëren",
+    "copyOne": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "copyItemLabel": "Kopieer hex-waarde {number}",
+    "metricBits": "Bitbreedte",
+    "metricBytes": "Bytes",
+    "metricChars": "Hex-lengte",
+    "metricSpace": "Sleutelruimte",
+    "csvIndex": "Nr.",
+    "csvBits": "Bits",
+    "csvBytes": "Bytes",
+    "csvHex": "Hex"
+  }
+}

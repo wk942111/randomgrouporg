@@ -1,0 +1,210 @@
+{
+  "name": "Véletlen Hex Generátor",
+  "summary": "Kriptográfiailag biztonságos 32–512 bites hexadecimális láncok, 0x literálok és csoportosított bájt-kötegek helyi generálása Web Crypto API-val.",
+  "seoKeywords": {
+    "primary": "hex generátor",
+    "secondary": [
+      "véletlen hex karakterlánc",
+      "256 bites hex kulcs",
+      "kriptográfiai véletlen bájtok",
+      "0x hex formátum"
+    ]
+  },
+  "meta": {
+    "title": "Véletlen Hex Generátor — 256 Bites Hex Kulcs és Bájt",
+    "description": "Ingyenes hex generátor véletlen hex karakterlánc (32–512 bit) és 256 bites hex kulcs létrehozásához. Web Crypto CSPRNG alapú, 100%-ban helyben fut."
+  },
+  "title": "Véletlen Hex Generátor",
+  "subtitle": "Készíts torzításmentes Base16 bájtokat 1 és 128 bájt között 32–512 bites gyorsgombokkal, egyedi elválasztókkal és szerverfeltöltés nélkül.",
+  "sectionTitles": {
+    "quickFacts": "Hex Generátor Műszaki Jellemzők",
+    "howTo": "Hogyan Készíts Véletlen Hex Karakterláncot",
+    "useCases": "Mérnöki Felhasználás Kriptográfiai Véletlen Bájtokhoz",
+    "faq": "Gyakori Kérdések a Hex Kulcstérről és Bitmélységről"
+  },
+  "directAnswer": "A hex generátor kriptográfiailag biztonságos Base16 bájtsorozatokat készít helyben a böngészőben a window.crypto.getRandomValues() segítségével. Válassz 32 bites (4 bájt) és 512 bites (64 bájt) előbeállítások vagy 1–128 bájt egyedi hossz közül, állíts elő legfeljebb 100 értéket 0x előtaggal és elválasztókkal, majd exportáld offline.",
+  "features": [
+    "Gyorsgombok 32, 64, 128, 256 és 512 bites szélességhez, valamint egyedi 1–128 bájtos hosszbeállítás",
+    "1–100 független hexadecimális érték kötegelt létrehozása egyedi és csoportos másolással",
+    "Rugalmas formázás kis- vagy nagybetűkkel, opcionális 0x előtaggal és bájt-elválasztókkal",
+    "Valós idejű bitszélesség, bájtszám, karakterhossz és pontos 16^L = 2^(4L) kulcstér-kijelzés",
+    "Helyi Web Crypto CSPRNG futtatás offline TXT és CSV exporttal, localStorage használat nélkül"
+  ],
+  "quickFacts": [
+    {
+      "label": "Bájt- és Bittartomány",
+      "value": "1–128 bájt (8–1 024 bit)"
+    },
+    {
+      "label": "Kötegkapacitás",
+      "value": "1–100 hex érték futtatásonként"
+    },
+    {
+      "label": "Entrópiaforrás",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Adatvédelem és Export",
+      "value": "100% böngészőben · TXT és CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz bitszélességet vagy egyedi bájthosszt",
+      "description": "Kattints a 128-bit (16 bájt) vagy 256-bit (32 bájt) előbeállításra, vagy adj meg bármilyen hosszt 1 és 128 bájt között. Minden bájt pontosan 2 hexadecimális karaktert ad."
+    },
+    {
+      "title": "Állítsd be a darabszámot és a kimeneti formátumot",
+      "description": "Adj meg 1 és 100 közötti mennyiséget, válassz kis- vagy nagybetűt, kapcsold be a 0x előtagot, és válassz folyamatos, szóközös, kettőspontos vagy 4 bájtonkénti kötőjeles tagolást."
+    },
+    {
+      "title": "Generálj, ellenőrizd a kulcsteret és exportálj",
+      "description": "Kattints a Hex generálása gombra friss CSPRNG bájtokhoz. Tekintsd át az élő bit- és kulcstér-adatokat, másold a sorokat egy kattintással, vagy töltsd le TXT és CSV fájlként."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128 és 256 bites hex kulcs létrehozása",
+      "description": "Készíts offline 16 bájtos (32 karakteres) vagy 32 bájtos (64 karakteres) szimmetrikus kulcsokat, HMAC aláíró kulcsokat és webhook-titkokat szerveroldali kitettség nélkül."
+    },
+    {
+      "title": "W3C Trace ID-k és véletlen hex karakterlánc tokenek",
+      "description": "Állíts elő 16 bájtos W3C elosztott nyomkövetési azonosítókat, 8 bájtos OpenTelemetry Span ID-kat és munkamenet-tokeneket szabványos kisbetűs formában."
+    },
+    {
+      "title": "Firmware- és protokolltesztelés 0x hex formátum mellett",
+      "description": "Formázz 32 vagy 64 bites értékeket 0x előtaggal vagy bájt-határolókkal C tömbökhöz, Solidity hívási adatokhoz, regiszter-szimulációkhoz és hálózati tesztcsomagokhoz."
+    },
+    {
+      "title": "Jelszósók és kriptográfiai véletlen bájtok teszteléshez",
+      "description": "Készíts 16–64 bájtos sókat, AES inicializációs vektorokat (IV) és biztonsági audit-vektorokat, majd exportáld a teljes listát CSV-be automatizált tesztekhez."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan készít torzításmentes bájtokat a hex generátor?",
+      "answer": "A böngésző window.crypto.getRandomValues() felülete 0 és 255 között egyenletesen eloszló kriptográfiai bájtokkal tölt fel egy Uint8Array tömböt. Minden bájt felső és alsó 4 bites fele közvetlenül 0–9 és a–f karakterre képeződik le, modulo torzítás nélkül."
+    },
+    {
+      "question": "Hány karakterből áll egy 128 bites vagy 256 bites hex kulcs?",
+      "answer": "Egy hexadecimális számjegy pontosan 4 bitet kódol, tehát 1 bájt mindig 2 karakter. A 128 bit 16 bájtot (32 karaktert), míg a 256 bit 32 bájtot (64 karaktert) jelent."
+    },
+    {
+      "question": "Mit jelent a 16^L = 2^(4L) kulcstér az ütközésállóság szempontjából?",
+      "answer": "A kulcstér az adott L hosszon lehetséges összes egyedi kombináció száma. 32 karakter (128 bit) esetén 2^128 (kb. 3,40 × 10^38), 64 karakter (256 bit) esetén pedig 2^256 (kb. 1,16 × 10^77) érték létezik."
+    },
+    {
+      "question": "Módosítja-e az entrópiát a 0x hex formátum vagy az elválasztók használata?",
+      "answer": "A 0x előtag, a nagybetűs írásmód, a szóköz, a kettőspont és a kötőjel csupán a megjelenítést változtatja meg, és nem növeli vagy csökkenti a valódi entrópiát. A biztonság kizárólag a bájthossztól függ."
+    },
+    {
+      "question": "Mikor érdemes véletlen hex karakterláncot választani UUID v4 vagy Base64 helyett?",
+      "answer": "A Base16 akkor előnyös, ha fontos a pontos bájtigazítás és a kis-nagybetű független ASCII biztonság, például AES kulcsoknál, HMAC titkoknál és Trace ID-knál. Adatbázis-kulcsokhoz az UUID v4, rövidebb webes tokenekhez a Base64URL célszerű."
+    },
+    {
+      "question": "Elmentődnek a generált kulcsok a localStorage-ba vagy feltöltődnek szerverre?",
+      "answer": "Minden bájtgenerálás, formázás, vágólapra másolás és TXT/CSV export kizárólag a böngésző átmeneti memóriájában történik. Semmi nem kerül a localStorage-ba és nem hagyja el az eszközt."
+    }
+  ],
+  "guide": {
+    "title": "Hexadecimális Bitszélesség, Kódolási Hatékonyság és Biztonsági Útmutató",
+    "intro": "E hex generátor mögött a böngésző CSPRNG bájtfolyama áll, közvetlen Base16 leképzéssel. Az alábbi táblázatok segítenek a bájthossz, az entrópia és a formátum megválasztásában.",
+    "bitTableTitle": "Gyakori Bitszélességek, Bájthosszak és Kulcstereket Összefoglaló Tábla",
+    "colBitWidth": "Bitszélesség",
+    "colBytes": "Bájt",
+    "colHexChars": "Hex karakter",
+    "colKeyspace": "Kulcstér (2^n)",
+    "colUseCases": "Tipikus Mérnöki Felhasználás",
+    "bitRows": {
+      "bit32": "CRC32 szélességű címkék, 32 bites PRNG magok, rövid azonosítók",
+      "bit64": "OpenTelemetry Span ID-k, 64 bites hash magok, shard kulcsok",
+      "bit128": "AES-128 kulcsok, W3C Trace ID-k, kriptográfiai sók és IV-k",
+      "bit160": "SHA-1 / Git hosszúságú kivonatok, HMAC-SHA1 kulcsok",
+      "bit256": "AES-256 kulcsok, SHA-256 kivonatok, HMAC-SHA256 és Ed25519 magok",
+      "bit512": "HMAC-SHA512 kulcsok, nagy tartalékú KDF magok és hosszú sók"
+    },
+    "compareTitle": "Base16 (Hex) vs. UUID v4 vs. Base64 / Véletlen Karakterlánc",
+    "compareIntro": "Hasonlítsd össze az egy karakterre jutó bitsűrűséget és a formátumszabályokat a kulcsokhoz, rekordokhoz vagy fejlécekhez leginkább illő megoldás kiválasztásához.",
+    "compareColFactor": "Szempont",
+    "compareColHex": "Hexadecimális (Base16)",
+    "compareColUuid": "UUID v4 (RFC 9562)",
+    "compareColBase64": "Base64 / Véletlen Lánc",
+    "compareRows": {
+      "encoding": {
+        "label": "Bit / karakter",
+        "hex": "4 bit/karakter (16 jel: 0–9, a–f)",
+        "uuid": "122 véletlen bit 36 karakterben (6 rögzített bit)",
+        "base64": "6 bit/karakter (Base64) vagy ~5,95 bit (Base62)"
+      },
+      "format": {
+        "label": "Formátum és rugalmasság",
+        "hex": "Tetszőleges hossz (1–128 B), opcionális 0x és elválasztók",
+        "uuid": "Rögzített 8-4-4-4-12 kötőjeles szabványos szerkezet",
+        "base64": "Tömör változó hossz; a Base64URL kerüli a + / = jeleket"
+      },
+      "bestFor": {
+        "label": "Ideális felhasználás",
+        "hex": "AES/HMAC kulcsok, sók, Trace ID-k, firmware és hibakeresés",
+        "uuid": "Adatbázis elsődleges kulcsok, elosztott entitásazonosítók",
+        "base64": "Tömör Bearer tokenek, HTTP fejlécek és jelszavak"
+      }
+    },
+    "algoTitle": "CSPRNG Bájt-Hex Leképzési Algoritmus",
+    "algoBody": "Minden bájt az operációs rendszer kriptográfiai entrópiakészletéből érkezik a window.crypto.getRandomValues() híváson át. A 8 bites bájtok két 4 bites félbájtra bontása matematikai egyenletességgel, modulo torzítás nélkül képezi le a 0–255 tartományt.",
+    "privacyTitle": "100%-ban Helyi, Feltöltésmentes Adatvédelmi Határ",
+    "privacyBody": "Minden generált bájttömb kizárólag a böngésző átmeneti RAM memóriájában él, amíg el nem másolod vagy exportálod. Egyetlen kulcs vagy adat sem hagyja el a gépet és nem kerül localStorage-ba.",
+    "relatedToolsPrompt": "Szabványos UUID-ra, MAC-címre vagy erős jelszóra van szükséged?",
+    "linkUuidGenerator": "Véletlen UUID Generátor",
+    "linkMacGenerator": "Véletlen MAC-cím Generátor",
+    "linkPasswordGenerator": "Véletlen Jelszó Generátor",
+    "linkStringGenerator": "Véletlen Karakterlánc Generátor"
+  },
+  "ui": {
+    "presetLabel": "Bitszélesség előbeállítások",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "Bájthossz ({min}–{max} B)",
+    "byteLengthHint": "{bits} bit · {chars} hex karakter",
+    "countLabel": "Darabszám ({min}–{max})",
+    "caseLabel": "Kis- / nagybetű",
+    "cases": {
+      "lower": "kisbetű (a-f)",
+      "upper": "NAGYBETŰ (A-F)"
+    },
+    "prefixLabel": "Előtag",
+    "prefixes": {
+      "none": "Nincs",
+      "0x": "0x"
+    },
+    "separatorLabel": "Bájt-elválasztó",
+    "separators": {
+      "none": "Folyamatos",
+      "space": "Szóköz (ab cd)",
+      "colon": "Kettőspont (ab:cd)",
+      "hyphen4": "4 bájt (-)"
+    },
+    "generateButton": "Hex generálása",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% helyben a böngészőben — a kulcsok nem tárolódnak és nem töltődnek fel.",
+    "resultsTitle": "Generált Hex Értékek",
+    "copyAll": "Összes másolása",
+    "copyOne": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "copyItemLabel": "{number}. hex érték másolása",
+    "metricBits": "Bitszélesség",
+    "metricBytes": "Bájt",
+    "metricChars": "Hex hossz",
+    "metricSpace": "Kulcstér",
+    "csvIndex": "Sorszám",
+    "csvBits": "Bit",
+    "csvBytes": "Bájt",
+    "csvHex": "Hex"
+  }
+}

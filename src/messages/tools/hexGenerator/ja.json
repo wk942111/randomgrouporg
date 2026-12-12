@@ -1,0 +1,210 @@
+{
+  "name": "ランダム16進数ジェネレーター",
+  "summary": "ブラウザ内の Web Crypto CSPRNG を使い、32ビット〜512ビットのランダム16進数文字列や 0x リテラル、バイト区切り配列をオフライン生成。",
+  "seoKeywords": {
+    "primary": "ランダム16進数",
+    "secondary": [
+      "Hex文字列生成",
+      "256ビット鍵生成",
+      "暗号学的乱数バイト",
+      "0x形式16進数"
+    ]
+  },
+  "meta": {
+    "title": "ランダム16進数ジェネレーター — 256ビット鍵生成・バイト作成",
+    "description": "無料のランダム16進数生成ツール。32〜512ビットの Hex文字列生成や 256ビット鍵生成に対応し、0x 接頭辞や区切り文字をブラウザ内 Web Crypto で安全にローカル処理。"
+  },
+  "title": "ランダム16進数ジェネレーター",
+  "subtitle": "32-bit から 512-bit のプリセットや 1〜128 バイトの自由長で偏りのない Base16 文字列をローカル生成し、大文字・小文字や 0x 接頭辞を自在に切り替えられます。",
+  "sectionTitles": {
+    "quickFacts": "ランダム16進数の基本仕様",
+    "howTo": "Hex文字列生成の使い方",
+    "useCases": "暗号学的乱数バイトの実務ユースケース",
+    "faq": "16進数ビット幅と鍵空間のよくある質問"
+  },
+  "directAnswer": "ランダム16進数ツールはブラウザ標準の window.crypto.getRandomValues() を用い、暗号学的に安全な Base16 バイト列をオフラインで生成します。32ビット（4バイト）から 512ビット（64バイト）のプリセットと 1〜128 バイトの自由指定に対応し、最大 100 件を 0x 接頭辞や区切り付きで即座に出力でき、データは一切サーバーへ送信されません。",
+  "features": [
+    "32-bit・64-bit・128-bit・256-bit・512-bit のワンクリックプリセットと 1〜128 バイトの任意長指定",
+    "1 回あたり 1〜100 件の独立した 16 進数値をバッチ作成し、個別コピー・一括コピーに対応",
+    "小文字・大文字の切替、0x 接頭辞の有無、連続・スペース・コロン・4 バイトハイフン区切りに対応",
+    "ビット幅・バイト数・文字数および厳密な鍵空間 16^L = 2^(4L) をリアルタイムに表示",
+    "Web Crypto CSPRNG による完全ブラウザ内ローカル実行と TXT / CSV エクスポート（localStorage 不使用）"
+  ],
+  "quickFacts": [
+    {
+      "label": "バイト・ビット範囲",
+      "value": "1〜128 バイト（8〜1,024 ビット）"
+    },
+    {
+      "label": "一括生成件数",
+      "value": "1 回あたり 1〜100 件"
+    },
+    {
+      "label": "乱数エントロピー源",
+      "value": "Web Crypto CSPRNG（getRandomValues）"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100% ブラウザローカル · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "ビット幅またはバイト長を選択",
+      "description": "128-bit（16B）や 256-bit（32B）のプリセットを選ぶか 1〜128 バイトを指定します。1 バイトは常に 2 文字の 16 進数になります。"
+    },
+    {
+      "title": "生成件数と形式を設定",
+      "description": "1〜100 件を指定し、小文字・大文字、0x 接頭辞、区切り形式（連続・スペース・コロン・4 バイトハイフン）を切り替えます。"
+    },
+    {
+      "title": "生成・確認してエクスポート",
+      "description": "生成ボタンで新しい CSPRNG バイトを取得し、ビット幅と鍵空間を確認後に個別コピーまたは TXT / CSV 保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "AES-128・256ビット鍵生成と HMAC シークレット",
+      "description": "16 バイトまたは 32 バイトの共通鍵や Webhook 署名鍵を外部サーバーへ送らずオフラインで作成します。"
+    },
+    {
+      "title": "W3C Trace ID と Hex文字列生成トークン",
+      "description": "16 バイト W3C Trace ID、8 バイト OpenTelemetry Span ID や検証トークンを標準小文字形式で一括出力します。"
+    },
+    {
+      "title": "ファームウェア・検証向け 0x形式16進数",
+      "description": "0x 接頭辞や区切り文字を付け、C 言語配列・Solidity コールデータ・レジスタ模擬値を素早く作成します。"
+    },
+    {
+      "title": "ソルトと暗号学的乱数バイトのテストデータ",
+      "description": "16〜64 バイトのソルト、AES IV、監査用テストベクトルをまとめて生成し CSV で出力できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム16進数はどう偏りのないバイトを作りますか？",
+      "answer": "window.crypto.getRandomValues() が 0〜255 の一様乱数バイトを Uint8Array に生成し、上位・下位 4 ビットを直接 0–9・a–f へ対応付けるため剰余バイアスがありません。"
+    },
+    {
+      "question": "128 ビットと 256ビット鍵生成は何文字になりますか？",
+      "answer": "16 進数 1 文字は 4 ビットを表すため 1 バイトは 2 文字です。128 ビットは 16 バイト（32 文字）、256 ビットは 32 バイト（64 文字）です。"
+    },
+    {
+      "question": "鍵空間 16^L = 2^(4L) の衝突耐性は？",
+      "answer": "鍵空間はその長さの全パターン数です。32 文字（128 ビット）は 2^128（約 3.40 × 10^38）、64 文字（256 ビット）は 2^256（約 1.16 × 10^77）に達します。"
+    },
+    {
+      "question": "0x形式16進数や区切り記号でエントロピーは変わりますか？",
+      "answer": "接頭辞・大文字・スペース・コロン・ハイフンは表示形式のみを変更し、実際の乱数エントロピーには影響しません。強度はバイト長のみで決まります。"
+    },
+    {
+      "question": "UUID v4 や Base64 より Hex文字列生成を選ぶ場面は？",
+      "answer": "厳密なバイト境界と ASCII 互換性が要る AES 鍵・HMAC 鍵・Trace ID には Base16 が最適です。DB 主キーは UUID v4、短い URL トークンは Base64URL が向きます。"
+    },
+    {
+      "question": "生成されたキーは localStorage やサーバーに保存されますか？",
+      "answer": "生成・整形・コピー・TXT/CSV 出力はすべてブラウザのメモリ内で完結し、localStorage 保存や外部送信は一切行われません。"
+    }
+  ],
+  "guide": {
+    "title": "16進数ビット幅・符号化効率とセキュリティリファレンス",
+    "intro": "本ページのランダム16進数エンジンはブラウザ CSPRNG の生バイトを直接 Base16 文字へ変換します。ビット幅と鍵空間の対応表、および他形式との選定比較を以下に整理しました。",
+    "bitTableTitle": "主要ビット幅・バイト長・鍵空間リファレンス表",
+    "colBitWidth": "ビット幅",
+    "colBytes": "バイト数",
+    "colHexChars": "Hex 文字数",
+    "colKeyspace": "鍵空間 (2^n)",
+    "colUseCases": "代表的なエンジニアリング用途",
+    "bitRows": {
+      "bit32": "CRC32 相当タグ、32 ビット PRNG シード、非機密の識別子",
+      "bit64": "OpenTelemetry Span ID、64 ビットハッシュシード、シャード ID",
+      "bit128": "AES-128 鍵、W3C Trace ID、128 ビットソルトおよび IV",
+      "bit160": "SHA-1 / Git 相当ダイジェスト長、HMAC-SHA1 鍵",
+      "bit256": "AES-256 鍵、SHA-256 ハッシュ長、HMAC-SHA256・Ed25519 シード",
+      "bit512": "HMAC-SHA512 鍵、高マージン KDF シードおよび長大ソルト"
+    },
+    "compareTitle": "Base16（Hex）vs UUID v4 vs Base64 / ランダム文字列",
+    "compareIntro": "1 文字あたりのビット密度やフォーマット仕様の違いを踏まえ、用途に合ったエンコーディングを選択できます。",
+    "compareColFactor": "比較項目",
+    "compareColHex": "16進数（Base16）",
+    "compareColUuid": "UUID v4（RFC 9562）",
+    "compareColBase64": "Base64 / ランダム文字列",
+    "compareRows": {
+      "encoding": {
+        "label": "1文字あたりの情報量",
+        "hex": "4 bits/文字（16 種：0–9、a–f）",
+        "uuid": "36 文字中に 122 ランダムビット（6 ビット固定）",
+        "base64": "6 bits/文字（Base64）または約 5.95 bits（Base62）"
+      },
+      "format": {
+        "label": "形式と柔軟性",
+        "hex": "1〜128 バイトの任意長、0x 接頭辞や区切りに対応",
+        "uuid": "8-4-4-4-12 の固定ハイフン構造",
+        "base64": "コンパクトな可変長。Base64URL は + / = を回避"
+      },
+      "bestFor": {
+        "label": "最適な用途",
+        "hex": "AES/HMAC 鍵、ソルト、Trace ID、組み込み・バイナリ検証",
+        "uuid": "データベース主キー、分散システムのエンティティ ID",
+        "base64": "短い Bearer トークン、HTTP ヘッダー、パスワード生成"
+      }
+    },
+    "algoTitle": "CSPRNG バイトから 16 進数への変換",
+    "algoBody": "window.crypto.getRandomValues() で OS の安全なエントロピーから Uint8Array を生成し、各バイトを上位・下位 4 ビットに分割して直接 16 進文字へ対応付けるため完全に均等です。",
+    "privacyTitle": "100% ブラウザローカル・ゼロアップロード",
+    "privacyBody": "生成した鍵は閲覧タブのメモリ内のみに保持され、外部通信やサーバー保存、localStorage 書き込みは一切発生しません。",
+    "relatedToolsPrompt": "標準 UUID、MAC アドレス、または高強度パスワードが必要ですか？",
+    "linkUuidGenerator": "ランダム UUID ジェネレーター",
+    "linkMacGenerator": "ランダム MAC アドレス生成",
+    "linkPasswordGenerator": "ランダムパスワード生成",
+    "linkStringGenerator": "ランダム文字列生成"
+  },
+  "ui": {
+    "presetLabel": "ビット幅プリセット",
+    "presets": {
+      "bit32": "32-bit (4B)",
+      "bit64": "64-bit (8B)",
+      "bit128": "128-bit (16B)",
+      "bit256": "256-bit (32B)",
+      "bit512": "512-bit (64B)"
+    },
+    "byteLengthLabel": "カスタムバイト長（{min}〜{max} B）",
+    "byteLengthHint": "{bits} ビット · {chars} 文字の 16 進数",
+    "countLabel": "一括生成件数（{min}〜{max}）",
+    "caseLabel": "大文字・小文字",
+    "cases": {
+      "lower": "小文字 (a-f)",
+      "upper": "大文字 (A-F)"
+    },
+    "prefixLabel": "接頭辞",
+    "prefixes": {
+      "none": "なし",
+      "0x": "0x"
+    },
+    "separatorLabel": "バイト区切り",
+    "separators": {
+      "none": "区切りなし",
+      "space": "スペース (ab cd)",
+      "colon": "コロン (ab:cd)",
+      "hyphen4": "4バイト (-)"
+    },
+    "generateButton": "16進数を生成",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100% ブラウザローカル生成 — キーは保存も送信もされません。",
+    "resultsTitle": "生成結果",
+    "copyAll": "すべてコピー",
+    "copyOne": "コピー",
+    "copied": "コピー済み",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "copyItemLabel": "{number} 番目の 16 進数値をコピー",
+    "metricBits": "ビット幅",
+    "metricBytes": "バイト数",
+    "metricChars": "文字長",
+    "metricSpace": "鍵空間",
+    "csvIndex": "番号",
+    "csvBits": "ビット幅",
+    "csvBytes": "バイト数",
+    "csvHex": "16進数値"
+  }
+}
