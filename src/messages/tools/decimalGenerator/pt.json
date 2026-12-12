@@ -1,0 +1,244 @@
+{
+  "name": "Gerador de Decimais Aleatórios",
+  "summary": "Gere decimais aleatórios com distribuição uniforme ou normal (Box-Muller), 1–6 casas decimais, estatísticas ao vivo e exportação local em TXT/CSV.",
+  "seoKeywords": {
+    "primary": "gerador de decimais aleatórios",
+    "secondary": [
+      "distribuição uniforme contínua",
+      "distribuição normal gaussiana",
+      "números decimais online",
+      "amostragem ponto flutuante"
+    ]
+  },
+  "meta": {
+    "title": "Gerador de Decimais Aleatórios — Distribuição Normal",
+    "description": "Gerador de decimais aleatórios grátis para distribuição uniforme contínua e distribuição normal gaussiana. Crie 1–500 valores com 1–6 casas e exporte CSV."
+  },
+  "title": "Gerador de Decimais Aleatórios",
+  "subtitle": "Crie amostras contínuas em distribuição uniforme ou normal gaussiana via transformação Box-Muller usando Web Crypto de 53 bits com estatísticas em tempo real no navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Gerador de Decimais Aleatórios",
+    "howTo": "Como Gerar Números Decimais Online em Segundos",
+    "useCases": "Usos da Distribuição Uniforme Contínua e Normal",
+    "faq": "Perguntas sobre Decimais e Distribuições Aleatórias"
+  },
+  "directAnswer": "Um gerador de decimais aleatórios cria amostras contínuas de ponto flutuante no navegador usando entropia Web Crypto de 53 bits em vez de Math.random(). Gere de 1 a 500 valores com 1 a 6 casas decimais em distribuição uniforme ou normal Box-Muller, confira média, mediana e desvio-padrão ao vivo e exporte localmente.",
+  "features": [
+    "Alternância imediata entre distribuição uniforme contínua U(a, b) e distribuição normal gaussiana N(μ, σ) via Box-Muller",
+    "Construção de ponto flutuante de 53 bits a partir de window.crypto.getRandomValues() sem viés de módulo",
+    "Precisão configurável de 1 a 6 casas decimais, lotes de 1 a 500 amostras, ordenação e opção de valores únicos",
+    "Limites suaves opcionais na distribuição normal e predefinições práticas como [0, 1], [0, 100], N(0, 1) e N(100, 15)",
+    "Estatísticas descritivas em tempo real (mínimo, máximo, média, mediana e desvio-padrão amostral) com exportação TXT e CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidade do Lote",
+      "value": "1 a 500 decimais por geração"
+    },
+    {
+      "label": "Precisão Decimal",
+      "value": "1 a 6 casas decimais"
+    },
+    {
+      "label": "Motor Estatístico",
+      "value": "Web Crypto 53 bits · Uniforme e Box-Muller"
+    },
+    {
+      "label": "Privacidade e Exportação",
+      "value": "100% local no navegador · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha a distribuição e os parâmetros",
+      "description": "Alterne entre os modos Uniforme e Normal (Gaussiana). Defina mínimo e máximo para amostragem uniforme ou informe média μ, desvio-padrão σ e limites suaves opcionais."
+    },
+    {
+      "title": "Ajuste casas decimais, quantidade e ordem",
+      "description": "Selecione de 1 a 6 casas decimais, escolha entre 1 e 500 amostras e decida entre manter a ordem aleatória, ordenar de forma crescente ou decrescente ou exigir valores únicos."
+    },
+    {
+      "title": "Gere, analise as estatísticas e exporte",
+      "description": "Clique em Gerar Decimais para executar a amostragem local com Web Crypto. Revise mínimo, máximo, média, mediana e desvio-padrão amostral, depois copie ou salve em TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Simulações Monte Carlo e distribuição uniforme contínua",
+      "description": "Extraia probabilidades planas em [0, 1] ou intervalos personalizados para testes de risco, exercícios de integração numérica e divisões A/B imparciais."
+    },
+    {
+      "title": "Conjuntos em sino com distribuição normal gaussiana",
+      "description": "Produza notas sintéticas, ruído de medição ou leituras de controle de qualidade em torno da média μ e desvio σ para planilhas e aulas de estatística."
+    },
+    {
+      "title": "Dados de teste QA e números decimais online",
+      "description": "Gere preços, pesos ou coordenadas decimais únicos ou ordenados com 1 a 6 casas exatas para validar formulários, gráficos e importadores CSV."
+    },
+    {
+      "title": "Modelagem técnica e amostragem ponto flutuante",
+      "description": "Simule tolerâncias laboratoriais ou choques financeiros com limites suaves opcionais que mantêm valores extremos dentro de faixas físicas realistas."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como um gerador de decimais aleatórios garante precisão uniforme de 53 bits?",
+      "answer": "A combinação de um inteiro de 21 bits e outro de 32 bits vindos de window.crypto.getRandomValues() forma uma mantissa IEEE-754 de 53 bits dividida por 2⁵³, cobrindo todas as frações distintas em [0, 1) sem a previsibilidade de Math.random()."
+    },
+    {
+      "question": "Como a distribuição normal gaussiana usa a transformação Box-Muller?",
+      "answer": "A transformação Box-Muller combina dois decimais uniformes independentes U₁ e U₂ no intervalo aberto (0, 1) pela fórmula √(-2 ln U₁) · cos(2π U₂), gerando variáveis normais padrão N(0, 1) escaladas por μ + σ · Z."
+    },
+    {
+      "question": "Para que servem os limites suaves na distribuição normal?",
+      "answer": "Ativar limites suaves reamostra valores normais fora do mínimo e máximo desejados em até 80 tentativas para formar uma curva normal truncada, aplicando corte suave apenas em caudas extremas para nunca travar a página."
+    },
+    {
+      "question": "Qual fórmula calcula o desvio-padrão nos cartões de estatísticas?",
+      "answer": "As estatísticas exibem o desvio-padrão amostral não enviesado com correção de Bessel (denominador n − 1) para lotes com 2 ou mais valores, junto de mínimo, máximo, média aritmética e mediana."
+    },
+    {
+      "question": "Quando a amostragem ponto flutuante bloqueia pedidos de números decimais online únicos?",
+      "answer": "Com casas decimais fixas, qualquer intervalo finito possui uma grade limitada de valores distintos; por exemplo, [0, 1] com 2 casas contém exatamente 101 valores de 0.00 a 1.00, e pedir mais aciona um aviso claro."
+    },
+    {
+      "question": "Os parâmetros ou decimais gerados são enviados a algum servidor?",
+      "answer": "Toda chamada Web Crypto, transformação Box-Muller, cálculo estatístico e exportação TXT ou CSV ocorre 100% na memória local do seu navegador, sem enviar nenhum parâmetro ou dado a servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Referência Matemática: Distribuição Uniforme e Normal",
+    "intro": "O gerador de decimais aleatórios combina entropia de 53 bits do navegador com fórmulas analíticas exatas para distribuições uniformes e gaussianas. Confira abaixo a regra empírica 68-95-99.7, os momentos uniformes e o comparativo de escolha.",
+    "mathTableTitle": "Regra Empírica 68-95-99.7 da Normal e Parâmetros da Uniforme",
+    "colParameter": "Distribuição / Faixa",
+    "colFormula": "Fórmula Exata",
+    "colExactValue": "Valor Teórico",
+    "colNotes": "Significado Estatístico",
+    "mathRows": {
+      "sigma1": {
+        "name": "Faixa Normal ±1σ",
+        "note": "Probabilidade exata de 68,27% dentro de um desvio-padrão de μ; 31,73% somados nas duas caudas."
+      },
+      "sigma2": {
+        "name": "Faixa Normal ±2σ",
+        "note": "Cobertura exata de 95,45% dentro de dois desvios-padrão de μ; apenas 4,55% fora dessa faixa."
+      },
+      "sigma3": {
+        "name": "Faixa Normal ±3σ",
+        "note": "Quase todas as amostras caem aqui; apenas 0,27% (cerca de 1 em 370) ultrapassa ±3σ."
+      },
+      "uniformMean": {
+        "name": "Média Uniforme U(a, b)",
+        "note": "Ponto médio exato do intervalo [a, b]; subintervalos de mesma largura têm probabilidade idêntica."
+      },
+      "uniformVar": {
+        "name": "Variância Uniforme U(a, b)",
+        "note": "Em U(0, 1), a variância teórica é 1/12 (0,083333) e o desvio-padrão teórico é cerca de 0,288675."
+      }
+    },
+    "compareTitle": "Inteiro Aleatório vs. Decimal Uniforme vs. Decimal Normal (Box-Muller)",
+    "compareIntro": "Escolha inteiros discretos para contagens, decimais uniformes para probabilidade contínua plana e decimais normais quando medições se concentram em torno de uma média.",
+    "compareColFactor": "Critério",
+    "compareColInteger": "Inteiro Aleatório",
+    "compareColUniform": "Decimal Uniforme",
+    "compareColNormal": "Decimal Normal (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Domínio de Saída",
+        "integer": "Inteiros discretos em [a, b]",
+        "uniform": "Decimais contínuos em [a, b]",
+        "normal": "Real irrestrito (−∞, +∞) ou limitado"
+      },
+      "shape": {
+        "label": "Forma da Densidade",
+        "integer": "Barras discretas iguais (1 / N)",
+        "uniform": "Retângulo plano: f(x) = 1 / (b − a)",
+        "normal": "Curva de sino simétrica centrada em μ"
+      },
+      "method": {
+        "label": "Algoritmo",
+        "integer": "Amostragem por rejeição Web Crypto",
+        "uniform": "Float de 53 bits escalado por (b − a)",
+        "normal": "Transformação Box-Muller em (0, 1)"
+      },
+      "bestFor": {
+        "label": "Melhores Usos",
+        "integer": "Rifas, dados, códigos e contagens",
+        "uniform": "Monte Carlo, probabilidades e preços",
+        "normal": "Notas, ruído de sensores e variações naturais"
+      }
+    },
+    "algorithmTitle": "Transformação Box-Muller e Escala Contínua",
+    "algorithmBody": "O modo uniforme escala linearmente uma fração Web Crypto de 53 bits em [a, b]. O modo normal extrai pares no intervalo aberto (0, 1) para manter ln(U₁) finito, aplica Box-Muller para N(0, 1) e transforma via X = μ + σ · Z.",
+    "privacyTitle": "Web Crypto de 53 Bits e Privacidade Local",
+    "privacyBody": "Todos os números nascem localmente em window.crypto.getRandomValues() sem Math.random(). Parâmetros, resultados e arquivos TXT ou CSV permanecem 100% na memória do navegador, sem envio a servidores.",
+    "relatedToolsPrompt": "Precisa de inteiros, sorteio ponderado ou exercícios de matemática?",
+    "linkNumberGenerator": "Gerador de Números Aleatórios",
+    "linkWeightedPicker": "Sorteador com Pesos",
+    "linkMathProblem": "Gerador de Problemas de Matemática",
+    "linkLotteryNumber": "Gerador de Números de Loteria"
+  },
+  "ui": {
+    "modeLabel": "Modo de distribuição",
+    "modeUniform": "Uniforme",
+    "modeNormal": "Normal (Gaussiana)",
+    "modeUniformHint": "Todo valor entre o mínimo e o máximo possui a mesma densidade de probabilidade contínua.",
+    "modeNormalHint": "Valores em curva de sino centrados na média (μ) com desvio-padrão (σ) via Box-Muller.",
+    "presetsLabel": "Predefinições:",
+    "presetUnit": "0 a 1",
+    "presetPercent": "0 a 100",
+    "presetSigned": "-1 a 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Mínimo (a)",
+    "maxLabel": "Máximo (b)",
+    "meanLabel": "Média (μ)",
+    "stdDevLabel": "Desvio-padrão (σ)",
+    "softBoundsLabel": "Aplicar limites suaves de faixa",
+    "softBoundsHint": "Reamostra valores normais fora da faixa (até 80 tentativas) antes de limitar caudas extremas.",
+    "clampMinLabel": "Limite inferior",
+    "clampMaxLabel": "Limite superior",
+    "decimalsLabel": "Casas decimais",
+    "decimalsHint": "1 a 6 casas",
+    "countLabel": "Quantidade",
+    "countHint": "1 a 500 valores",
+    "sortLabel": "Ordenação",
+    "sortNone": "Aleatória",
+    "sortAsc": "Crescente",
+    "sortDesc": "Decrescente",
+    "uniqueLabel": "Somente valores únicos (sem repetições)",
+    "uniqueHint": "Evita decimais arredondados idênticos dentro do mesmo lote.",
+    "generateButton": "Gerar Decimais",
+    "clearButton": "Limpar",
+    "resultsTitle": "Decimais gerados",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Configure os parâmetros de distribuição uniforme ou normal à esquerda e clique em Gerar Decimais para obter amostras imparciais e estatísticas ao vivo.",
+    "summaryUniform": "{count} decimais uniformes · [{min}, {max}] · {decimals} casas",
+    "summaryNormal": "{count} decimais normais · μ={mean}, σ={stdDev} · {decimals} casas",
+    "summaryNormalBounded": "{count} decimais normais · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} casas",
+    "statsHeading": "Estatísticas descritivas da amostra",
+    "statMin": "Mínimo",
+    "statMax": "Máximo",
+    "statMean": "Média",
+    "statMedian": "Mediana",
+    "statStdDev": "Desvio amostral",
+    "uniquePartialNote": "Foram gerados {actual} de {requested} valores únicos para a dispersão e precisão atuais.",
+    "clampedNote": "{count} amostras de cauda extrema foram suavemente ajustadas aos limites.",
+    "errorInvalidRange": "Informe valores finitos com o Mínimo estritamente menor que o Máximo.",
+    "errorInvalidCount": "Informe uma quantidade entre 1 e {max}.",
+    "errorInvalidDecimals": "Escolha entre 1 e {max} casas decimais.",
+    "errorInvalidMean": "Informe um número finito válido para a Média (μ).",
+    "errorInvalidStdDev": "O desvio-padrão (σ) deve ser um número positivo finito.",
+    "errorInvalidClampRange": "O limite inferior deve ser estritamente menor que o limite superior.",
+    "errorNotEnoughUnique": "Existem apenas {capacity} decimais distintos nessa faixa com a precisão selecionada.",
+    "csvIndex": "Índice",
+    "csvValue": "Valor",
+    "csvDistribution": "Distribuição",
+    "csvStatMetric": "Estatística",
+    "csvStatValue": "Valor Resumo"
+  }
+}

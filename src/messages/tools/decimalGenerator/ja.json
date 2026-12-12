@@ -1,0 +1,244 @@
+{
+  "name": "ランダム小数ジェネレーター",
+  "summary": "連続一様分布または正規分布（Box-Muller 変換）のランダム小数を小数点以下 1〜6 桁で最大 500 個生成。リアルタイム統計と TXT/CSV ローカル出力に対応。",
+  "seoKeywords": {
+    "primary": "ランダム小数生成",
+    "secondary": [
+      "正規分布乱数",
+      "一様分布小数",
+      "浮動小数点乱数",
+      "オンライン小数サンプリング"
+    ]
+  },
+  "meta": {
+    "title": "ランダム小数生成 — 一様分布・正規分布乱数ツール",
+    "description": "無料のオンラインランダム小数生成ツール。連続一様分布と Box-Muller 法による正規分布乱数を小数 1〜6 桁・最大 500 件生成し、平均や標準偏差をブラウザ上で即計算・CSV 出力できます。"
+  },
+  "title": "ランダム小数生成ツール",
+  "subtitle": "ブラウザ内蔵の 53 ビット Web Crypto 暗号論的乱数を用いて、連続一様分布の小数や Box-Muller 正規分布サンプルを即座に生成し、記述統計を算出します。",
+  "sectionTitles": {
+    "quickFacts": "ランダム小数生成の主要仕様",
+    "howTo": "一様分布・正規分布オンライン小数サンプリング手順",
+    "useCases": "一様分布小数と正規分布乱数の活用シーン",
+    "faq": "浮動小数点乱数・分布サンプリングのよくある質問"
+  },
+  "directAnswer": "ランダム小数生成ツールは、Math.random() を使わず 53 ビット Web Crypto 暗号論的乱数で連続小数をブラウザ上でローカル作成する無料ツールです。一様分布と Box-Muller 正規分布を切り替え、小数 1〜6 桁・1〜500 件を生成し、最小値・最大値・平均・中央値・標準偏差の確認と TXT/CSV 出力が行えます。",
+  "features": [
+    "連続一様分布 U(a, b) と Box-Muller 変換によるガウス正規分布 N(μ, σ) をワンクリックで切替可能",
+    "window.crypto.getRandomValues() から 53 ビット精度の一様浮動小数を構築し、剰余バイアスと周期性を排除",
+    "小数点以下 1〜6 桁、生成数 1〜500 件、ランダム／昇順／降順ソート、重複除外オプションに対応",
+    "正規分布モードでは任意のソフト上下限クリッピングと定番プリセット（[0, 1]、[0, 100]、N(0, 1)、N(100, 15)）を搭載",
+    "最小値・最大値・標本平均・中央値・不偏標本標準偏差をリアルタイム表示し、コピーや TXT/CSV 形式でローカル保存"
+  ],
+  "quickFacts": [
+    {
+      "label": "1 回の生成件数",
+      "value": "1〜500 個のランダム小数"
+    },
+    {
+      "label": "小数点以下の桁数",
+      "value": "1〜6 桁で指定可能"
+    },
+    {
+      "label": "乱数・分布エンジン",
+      "value": "53 ビット Web Crypto · 一様 & Box-Muller"
+    },
+    {
+      "label": "プライバシーと出力",
+      "value": "100% ブラウザローカル · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "分布モードとパラメータを選択",
+      "description": "一様分布は最小・最大値、正規分布は平均 μ・標準偏差 σ・任意のソフト上下限を入力します。"
+    },
+    {
+      "title": "桁数・件数・並び順を設定",
+      "description": "小数 1〜6 桁、1〜500 件、ランダム／昇順／降順ソート、重複なしの有無を指定します。"
+    },
+    {
+      "title": "生成して統計を確認・出力",
+      "description": "生成ボタンでローカル抽出し、最小・最大・平均・中央値・標準偏差を確認後、TXT/CSV で保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "モンテカルロ試行と一様分布小数",
+      "description": "[0, 1] や任意区間の均等確率小数で、数値積分演習やリスク試算、A/B テスト検証を行います。"
+    },
+    {
+      "title": "釣鐘型データと正規分布乱数",
+      "description": "平均 μ と標準偏差 σ に従う試験点数や計測誤差データを即作成し、表計算や統計演習に活用します。"
+    },
+    {
+      "title": "QA テスト用浮動小数点乱数",
+      "description": "1〜6 桁の価格・重量・座標を昇順や重複なしで生成し、フォーム検証や CSV パーサーを確認します。"
+    },
+    {
+      "title": "統計授業のオンライン小数サンプリング",
+      "description": "標本数を変えながら繰り返し抽出し、標本平均と標準偏差の揺らぎをリアルタイムに実演できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム小数生成の 53 ビット精度の仕組みは？",
+      "answer": "window.crypto.getRandomValues() の 21 ビットと 32 ビット整数を結合して 53 ビット仮数部を作り 2⁵³ で割るため、Math.random() なしで [0, 1) を厳密に網羅します。"
+    },
+    {
+      "question": "正規分布乱数は Box-Muller 法でどう計算されますか？",
+      "answer": "開区間 (0, 1) の独立ペア U₁・U₂ から √(-2 ln U₁) · cos(2π U₂) で標準正規 N(0, 1) を得て、μ + σ · Z に変換します。"
+    },
+    {
+      "question": "正規分布のソフト上下限は何を行いますか？",
+      "answer": "範囲外の値を最大 80 回まで再抽出して切断正規分布に近づけ、極端な裾野のみ境界値へ丸めて処理停止を防ぎます。"
+    },
+    {
+      "question": "標本標準偏差の計算式は？",
+      "answer": "2 件以上の標本に分母 n − 1 のベッセル補正不偏標本標準偏差を用い、最小・最大・平均・中央値も同時表示します。"
+    },
+    {
+      "question": "浮動小数点乱数の重複除外がエラーになる条件は？",
+      "answer": "固定桁数では有限区間の一意値が有限です（例：[0, 1] の小数 2 桁は 101 通り）。上限超過時は即座に警告します。"
+    },
+    {
+      "question": "パラメータやオンライン小数サンプリング結果は送信されますか？",
+      "answer": "Web Crypto 取得、Box-Muller 計算、統計処理、TXT/CSV 保存は 100% ブラウザ内で完結し、サーバー送信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "一様分布・正規分布の数学パラメータリファレンス",
+    "intro": "本ランダム小数生成ツールは 53 ビット暗号論的エントロピーと一様・正規分布の厳密な数式を組み合わせています。正規分布の 68-95-99.7 法則、一様分布の理論モーメント、分布の選び方を以下にまとめます。",
+    "mathTableTitle": "正規分布 68-95-99.7 経験則と一様分布の理論パラメータ",
+    "colParameter": "分布・範囲",
+    "colFormula": "厳密な数式",
+    "colExactValue": "理論値",
+    "colNotes": "統計的な意味",
+    "mathRows": {
+      "sigma1": {
+        "name": "正規分布 ±1σ 範囲",
+        "note": "平均 μ から標準偏差 1 つ以内に収まる厳密な確率は 68.27%、両側裾野は合計 31.73% です。"
+      },
+      "sigma2": {
+        "name": "正規分布 ±2σ 範囲",
+        "note": "平均 μ から標準偏差 2 つ以内に 95.45% が収まり、範囲外の両側裾野は合計 4.55% です。"
+      },
+      "sigma3": {
+        "name": "正規分布 ±3σ 範囲",
+        "note": "正規サンプルの大半がこの範囲に収まり、±3σ を超える極端値は両側合計で 0.27%（約 370 回に 1 回）です。"
+      },
+      "uniformMean": {
+        "name": "一様分布の平均 U(a, b)",
+        "note": "区間 [a, b] の厳密な中点 (a + b)/2 となり、同じ幅の任意部分区間がすべて等確率を持ちます。"
+      },
+      "uniformVar": {
+        "name": "一様分布の分散 U(a, b)",
+        "note": "U(0, 1) では理論分散が 1/12（約 0.083333）、理論標準偏差が 1/√12（約 0.288675）になります。"
+      }
+    },
+    "compareTitle": "ランダム整数 vs 連続一様小数 vs 正規分布小数（Box-Muller）の使い分け",
+    "compareIntro": "離散的な番号や回数にはランダム整数、区間全体で均一な確率には一様小数、平均付近に集中する自然なばらつきを再現するには正規分布を選んでください。",
+    "compareColFactor": "比較項目",
+    "compareColInteger": "ランダム整数",
+    "compareColUniform": "連続一様小数",
+    "compareColNormal": "正規分布小数（Box-Muller）",
+    "compareRows": {
+      "domain": {
+        "label": "出力ドメイン",
+        "integer": "[a, b] 内の離散整数",
+        "uniform": "[a, b] 内の連続小数",
+        "normal": "実数全体 (−∞, +∞) またはソフト範囲"
+      },
+      "shape": {
+        "label": "確率密度の形状",
+        "integer": "平坦な離散分布（各値 1/N）",
+        "uniform": "平坦な長方形：f(x) = 1 / (b − a)",
+        "normal": "μ を中心とする対称な釣鐘型曲線"
+      },
+      "method": {
+        "label": "サンプリング手法",
+        "integer": "Web Crypto 棄却サンプリング",
+        "uniform": "53 ビット一様浮動小数の線形スケーリング",
+        "normal": "開区間 (0, 1) からの Box-Muller 変換"
+      },
+      "bestFor": {
+        "label": "適した用途",
+        "integer": "抽選番号、サイコロ、ID、個数",
+        "uniform": "確率値、モンテカルロ法、テスト価格",
+        "normal": "試験点数、計測誤差、自然なばらつき"
+      }
+    },
+    "algorithmTitle": "Box-Muller 変換と連続スケーリング",
+    "algorithmBody": "一様モードは 53 ビット安全浮動小数を [a, b] へ線形写像します。正規モードは厳密な開区間 (0, 1) の独立ペア U₁・U₂（ln(U₁) が常に有限）を Box-Muller 法で N(0, 1) へ変換し、X = μ + σ · Z を算出します。",
+    "privacyTitle": "53 ビット Web Crypto とゼロアップロード境界",
+    "privacyBody": "すべての乱数はブラウザ標準の window.crypto.getRandomValues() から直接生成され、Math.random() は一切使用しません。パラメータや生成データ、TXT/CSV 出力はブラウザ内メモリのみで処理されます。",
+    "relatedToolsPrompt": "整数の乱数、重み付き抽選、計算問題生成も必要ですか？",
+    "linkNumberGenerator": "ランダム数字生成",
+    "linkWeightedPicker": "重み付きランダム抽選",
+    "linkMathProblem": "ランダム算数問題ジェネレーター",
+    "linkLotteryNumber": "宝くじ番号ジェネレーター"
+  },
+  "ui": {
+    "modeLabel": "確率分布モード",
+    "modeUniform": "一様分布",
+    "modeNormal": "正規分布（ガウス）",
+    "modeUniformHint": "最小値から最大値までのすべての値に等しい連続確率密度を割り当てます。",
+    "modeNormalHint": "Box-Muller 変換により平均 μ・標準偏差 σ の釣鐘型分布からサンプリングします。",
+    "presetsLabel": "プリセット：",
+    "presetUnit": "0 〜 1",
+    "presetPercent": "0 〜 100",
+    "presetSigned": "-1 〜 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "最小値 (a)",
+    "maxLabel": "最大値 (b)",
+    "meanLabel": "平均 (μ)",
+    "stdDevLabel": "標準偏差 (σ)",
+    "softBoundsLabel": "ソフト上下限を適用",
+    "softBoundsHint": "範囲外の正規サンプルを最大 80 回まで再抽出し、極端な裾野のみ境界に丸めます。",
+    "clampMinLabel": "下限",
+    "clampMaxLabel": "上限",
+    "decimalsLabel": "小数桁数",
+    "decimalsHint": "1〜6 桁",
+    "countLabel": "生成個数",
+    "countHint": "1〜500 個",
+    "sortLabel": "並び順",
+    "sortNone": "ランダム",
+    "sortAsc": "昇順",
+    "sortDesc": "降順",
+    "uniqueLabel": "重複なし（一意な小数のみ）",
+    "uniqueHint": "指定桁数で丸めた後の数値が同一バッチ内で重複しないようにします。",
+    "generateButton": "ランダム小数を生成",
+    "clearButton": "クリア",
+    "resultsTitle": "生成結果",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "emptyState": "左側で一様分布または正規分布のパラメータを設定し、「ランダム小数を生成」をクリックすると暗号論的に公平なサンプルと統計が表示されます。",
+    "summaryUniform": "一様分布小数 {count} 件 · [{min}, {max}] · 小数 {decimals} 桁",
+    "summaryNormal": "正規分布小数 {count} 件 · μ={mean}, σ={stdDev} · 小数 {decimals} 桁",
+    "summaryNormalBounded": "正規分布小数 {count} 件 · μ={mean}, σ={stdDev} · [{min}, {max}] · 小数 {decimals} 桁",
+    "statsHeading": "標本のリアルタイム記述統計",
+    "statMin": "最小値",
+    "statMax": "最大値",
+    "statMean": "標本平均",
+    "statMedian": "中央値",
+    "statStdDev": "標本標準偏差",
+    "uniquePartialNote": "現在の広がりと小数精度では {requested} 件中 {actual} 件の一意な値が生成されました。",
+    "clampedNote": "極端な裾野の {count} 件を目標範囲の境界へソフトに丸めました。",
+    "errorInvalidRange": "最小値が最大値より厳密に小さい有限の数値を入力してください。",
+    "errorInvalidCount": "生成個数は 1〜{max} の整数で入力してください。",
+    "errorInvalidDecimals": "小数桁数は 1〜{max} の範囲で指定してください。",
+    "errorInvalidMean": "平均 (μ) には有効な有限数値を入力してください。",
+    "errorInvalidStdDev": "標準偏差 (σ) は 0 より大きい有限の正数である必要があります。",
+    "errorInvalidClampRange": "下限は上限より厳密に小さい必要があります。",
+    "errorNotEnoughUnique": "現在の範囲と小数桁数には {capacity} 個の一意な小数しか存在しません。",
+    "csvIndex": "番号",
+    "csvValue": "小数",
+    "csvDistribution": "分布モード",
+    "csvStatMetric": "統計指標",
+    "csvStatValue": "統計値"
+  }
+}

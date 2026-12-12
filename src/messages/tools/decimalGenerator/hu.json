@@ -1,0 +1,244 @@
+{
+  "name": "Véletlen Tizedes Szám Generátor",
+  "summary": "Generálj folytonos egyenletes vagy normális eloszlású (Box-Muller) véletlen tizedes számokat 1–6 tizedesjeggyel, élő statisztikával és helyi TXT/CSV exporttal.",
+  "seoKeywords": {
+    "primary": "véletlen tizedes generátor",
+    "secondary": [
+      "normális eloszlás generátor",
+      "egyenletes eloszlás tizedes",
+      "gauss véletlen számok",
+      "lebegőpontos mintavétel"
+    ]
+  },
+  "meta": {
+    "title": "Véletlen Tizedes Generátor — Egyenletes és Normális",
+    "description": "Ingyenes véletlen tizedes generátor egyenletes és normális eloszlás generátor móddal. Készíts 1–500 értéket 1–6 jeggyel, élő statisztikával és CSV exporttal."
+  },
+  "title": "Véletlen Tizedes Generátor",
+  "subtitle": "Állíts elő kriptográfiailag torzításmentes egyenletes vagy Box-Muller normális eloszlású tizedes mintákat 53 bites Web Crypto forrással és élő leíró statisztikával.",
+  "sectionTitles": {
+    "quickFacts": "A Véletlen Tizedes Generátor Főbb Specifikációi",
+    "howTo": "Hogyan Működik a Lebegőpontos Mintavétel Online",
+    "useCases": "Egyenletes és Normális Eloszlás Alkalmazásai",
+    "faq": "Gyakori Kérdések a Tizedes Eloszlásokról"
+  },
+  "directAnswer": "A véletlen tizedes generátor folytonos lebegőpontos mintákat készít teljesen helyben a böngészőben 53 bites Web Crypto entrópiával, a Math.random() mellőzésével. Generálj 1–500 pontos értéket 1–6 tizedesjeggyel egyenletes vagy Box-Muller normális eloszlásból, ellenőrizd élőben az átlagot, mediánt és szórást, majd exportálj TXT vagy CSV formátumban.",
+  "features": [
+    "Azonnali váltás folytonos egyenletes eloszlás U(a, b) és Box-Muller Gauss normális eloszlás N(μ, σ) között",
+    "Teljes 53 bites IEEE-754 lebegőpontos értéképítés a window.crypto.getRandomValues() segítségével modulo-torzítás nélkül",
+    "Állítható 1–6 tizedesjegy pontosság, 1–500 elemű mintaméret, rendezés és ismétlődésmentes mód",
+    "Opcionális lágy korlátok normális eloszláshoz, valamint gyors sablonok: [0, 1], [0, 100], N(0, 1) és N(100, 15)",
+    "Élő leíró statisztika (minimum, maximum, mintaátlag, medián, korrigált mintaszórás) TXT és CSV exporttal"
+  ],
+  "quickFacts": [
+    {
+      "label": "Mintakapacitás",
+      "value": "1–500 tizedes szám sorozatonként"
+    },
+    {
+      "label": "Tizedes Pontosság",
+      "value": "1–6 tizedesjegy"
+    },
+    {
+      "label": "Mintavevő Motor",
+      "value": "53 bites Web Crypto · Egyenletes & Box-Muller"
+    },
+    {
+      "label": "Adatvédelem és Export",
+      "value": "100% helyi böngészős · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz eloszlást és paramétereket",
+      "description": "Válts az Egyenletes és a Normális (Gauss) mód között. Add meg a minimumot és maximumot egyenletes mintához, vagy a μ átlagot, σ szórást és opcionális lágy határokat."
+    },
+    {
+      "title": "Állítsd be a tizedesjegyeket, darabszámot és sorrendet",
+      "description": "Válassz 1–6 tizedesjegyet és 1–500 értéket, majd döntsd el, hogy véletlen, növekvő vagy csökkenő sorrendet, illetve ismétlődésmentes értékeket kérsz-e."
+    },
+    {
+      "title": "Generálj, ellenőrizd a statisztikát és exportálj",
+      "description": "Kattints a Tizedes számok generálása gombra a helyi Web Crypto mintavételhez. Nézd meg a minimum, maximum, átlag, medián és szórás kártyákat, majd ments TXT vagy CSV fájlt."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte Carlo szimuláció és egyenletes eloszlás tizedes",
+      "description": "Húzz azonos sűrűségű valószínűségeket a [0, 1] vagy egyedi intervallumból kockázatelemzéshez, numerikus integráláshoz és torzításmentes A/B tesztekhez."
+    },
+    {
+      "title": "Haranggörbe adatok és normális eloszlás generátor",
+      "description": "Állíts elő szintetikus vizsgapontszámokat, mérési zajt vagy minőségbiztosítási értékeket μ átlag és σ szórás körül táblázatokhoz és statisztika órákhoz."
+    },
+    {
+      "title": "Szenzorzaj és gauss véletlen számok",
+      "description": "Modellezz laboratóriumi tűréseket, biometriai eltéréseket vagy pénzügyi kilengéseket opcionális lágy határokkal, hogy a szélső értékek életszerű tartományban maradjanak."
+    },
+    {
+      "title": "QA tesztadatok és lebegőpontos mintavétel",
+      "description": "Készíts rendezett vagy egyedi tizedes árakat, súlyokat és koordinátákat pontos 1–6 tizedesjeggyel űrlapok, grafikonok és CSV feldolgozók ellenőrzéséhez."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan biztosít a véletlen tizedes generátor 53 bites egyenletes pontosságot?",
+      "answer": "A window.crypto.getRandomValues() függvényből vett 21 bites és 32 bites egész szám összevonásával pontos 53 bites IEEE-754 mantissza készül 2⁵³-nal osztva, lefedve a teljes [0, 1) intervallumot Math.random() nélkül."
+    },
+    {
+      "question": "Hogyan állítja elő a normális eloszlás generátor a gauss véletlen számok mintáját Box-Mullerrel?",
+      "answer": "A Box-Muller transzformáció két független, nyílt (0, 1) intervallumból vett egyenletes U₁ és U₂ értéket √(-2 ln U₁) · cos(2π U₂) képlettel standard normális N(0, 1) változóvá alakít, majd μ + σ · Z szerint skáláz."
+    },
+    {
+      "question": "Mire szolgálnak az opcionális lágy korlátok normális módban?",
+      "answer": "A lágy korlátok legfeljebb 80 próbálkozással újrasorsolják a tartományon kívüli normális értékeket a csonkolt haranggörbéhez, és csak a szélső farkakat vágják finoman határra a fagyás elkerülésére."
+    },
+    {
+      "question": "Milyen képlettel számolódik a mintaszórás az élő statisztikában?",
+      "answer": "Az élő statisztika legalább 2 elemnél Bessel-korrekciós, torzítatlan mintaszórást számol (n − 1 nevezővel), a minimum, maximum, számtani átlag és medián mellett."
+    },
+    {
+      "question": "Mikor utasítja el a lebegőpontos mintavétel az ismétlődésmentes kérést?",
+      "answer": "Rögzített tizedesjegyeknél minden véges tartomány véges számú különböző értéket tartalmaz; például a [0, 1] intervallum 2 tizedesjeggyel pontosan 101 értéket (0.00–1.00) ad, ennél több kérésekor figyelmeztetés jelenik meg."
+    },
+    {
+      "question": "Feltöltődnek-e a paraméterek vagy generált adatok bármilyen szerverre?",
+      "answer": "Minden Web Crypto hívás, Box-Muller számítás, statisztikai összesítés és TXT vagy CSV letöltés 100%-ban helyben, a böngésző memóriájában fut, külső szerver felé semmilyen adat nem továbbítódik."
+    }
+  ],
+  "guide": {
+    "title": "Matematikai Útmutató: Egyenletes és Normális Eloszlás",
+    "intro": "A véletlen tizedes generátor 53 bites böngészős entrópiát kapcsol össze az egyenletes és Gauss-eloszlás egzakt képleteivel. Alább áttekintheted a 68-95-99,7 szabályt, az egyenletes momentumokat és a választási szempontokat.",
+    "mathTableTitle": "Normális 68-95-99,7 Szabály és Egyenletes Eloszlás Paraméterek",
+    "colParameter": "Eloszlás / Sáv",
+    "colFormula": "Pontos Képlet",
+    "colExactValue": "Elméleti Érték",
+    "colNotes": "Statisztikai Jelentés",
+    "mathRows": {
+      "sigma1": {
+        "name": "Normális ±1σ Sáv",
+        "note": "Pontosan 68,27% valószínűség esik egy szóráson belülre μ körül; 31,73% jut a két farokra együtt."
+      },
+      "sigma2": {
+        "name": "Normális ±2σ Sáv",
+        "note": "Pontosan 95,45% lefedettség két szóráson belül μ körül; mindössze 4,55% esik a sávon kívülre."
+      },
+      "sigma3": {
+        "name": "Normális ±3σ Sáv",
+        "note": "Szinte minden haranggörbe-érték itt található; csak 0,27% (kb. 370-ből 1) lépi túl a ±3σ határt."
+      },
+      "uniformMean": {
+        "name": "Egyenletes Várható Érték U(a, b)",
+        "note": "Az [a, b] intervallum pontos felezőpontja; minden azonos szélességű részintervallum esélye egyenlő."
+      },
+      "uniformVar": {
+        "name": "Egyenletes Szórásnégyzet U(a, b)",
+        "note": "U(0, 1) esetén az elméleti szórásnégyzet 1/12 (0,083333), a szórás pedig körülbelül 0,288675."
+      }
+    },
+    "compareTitle": "Véletlen Egész vs. Egyenletes Tizedes vs. Normális Tizedes (Box-Muller)",
+    "compareIntro": "Használj egész számokat számláláshoz, egyenletes tizedeseket lapos folytonos esélyhez, normális tizedeseket pedig akkor, ha az adatok természetesen egy átlag körül tömörülnek.",
+    "compareColFactor": "Szempont",
+    "compareColInteger": "Véletlen Egész",
+    "compareColUniform": "Egyenletes Tizedes",
+    "compareColNormal": "Normális Tizedes (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Értékkészlet",
+        "integer": "Diszkrét egészek [a, b] között",
+        "uniform": "Folytonos tizedesek [a, b] között",
+        "normal": "Korlátlan (−∞, +∞) vagy lágyan korlátozott"
+      },
+      "shape": {
+        "label": "Sűrűség Alakja",
+        "integer": "Egyenlő diszkrét oszlopok (1 / N)",
+        "uniform": "Lapos téglalap: f(x) = 1 / (b − a)",
+        "normal": "Szimmetrikus haranggörbe μ körül"
+      },
+      "method": {
+        "label": "Algoritmus",
+        "integer": "Web Crypto elutasításos mintavétel",
+        "uniform": "53 bites float skálázva (b − a)-val",
+        "normal": "Box-Muller transzformáció (0, 1)-en"
+      },
+      "bestFor": {
+        "label": "Legjobb Felhasználás",
+        "integer": "Sorsjegyek, kocka, azonosítók, darabszám",
+        "uniform": "Monte Carlo, esélyek, tesztárak",
+        "normal": "Jegyek, szenzorzaj, természetes szórás"
+      }
+    },
+    "algorithmTitle": "Box-Muller Transzformáció és Folytonos Skálázás",
+    "algorithmBody": "Az egyenletes mód egy 53 bites Web Crypto törtet lineárisan képez le [a, b]-re. A normális mód szigorúan nyílt (0, 1) párokat húz, hogy ln(U₁) véges maradjon, Box-Mullerrel N(0, 1)-et ad, majd X = μ + σ · Z szerint skáláz.",
+    "privacyTitle": "53 Bites Web Crypto és Helyi Nulla-Feltöltés Határ",
+    "privacyBody": "Minden véletlen szám helyben a window.crypto.getRandomValues() forrásból születik Math.random() nélkül. A beállítások, minták és TXT/CSV letöltések 100%-ban a böngésző memóriájában maradnak.",
+    "relatedToolsPrompt": "Egész számokra, súlyozott sorsolásra vagy matekfeladatokra van szükséged?",
+    "linkNumberGenerator": "Véletlen Szám Generátor",
+    "linkWeightedPicker": "Súlyozott Véletlen Választó",
+    "linkMathProblem": "Matekfeladat Generátor",
+    "linkLotteryNumber": "Lottószám Generátor"
+  },
+  "ui": {
+    "modeLabel": "Eloszlás mód",
+    "modeUniform": "Egyenletes",
+    "modeNormal": "Normális (Gauss)",
+    "modeUniformHint": "A minimum és a maximum közötti minden érték pontosan azonos valószínűségi sűrűséggel bír.",
+    "modeNormalHint": "Haranggörbe szerinti értékek μ átlag és σ szórás körül Box-Muller módszerrel.",
+    "presetsLabel": "Sablonok:",
+    "presetUnit": "0 – 1",
+    "presetPercent": "0 – 100",
+    "presetSigned": "-1 – 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Átlag (μ)",
+    "stdDevLabel": "Szórás (σ)",
+    "softBoundsLabel": "Lágy tartománykorlátok alkalmazása",
+    "softBoundsHint": "A határon kívüli normális értékeket legfeljebb 80-szor újrahúzza, mielőtt a szélső farkat korlátozná.",
+    "clampMinLabel": "Alsó határ",
+    "clampMaxLabel": "Felső határ",
+    "decimalsLabel": "Tizedesjegyek",
+    "decimalsHint": "1–6 tizedesjegy",
+    "countLabel": "Darabszám",
+    "countHint": "1–500 érték",
+    "sortLabel": "Rendezés",
+    "sortNone": "Véletlen",
+    "sortAsc": "Növekvő",
+    "sortDesc": "Csökkenő",
+    "uniqueLabel": "Csak egyedi értékek (ismétlődés nélkül)",
+    "uniqueHint": "Megakadályozza az azonosra kerekített tizedes számok ismétlődését egy sorozaton belül.",
+    "generateButton": "Tizedes számok generálása",
+    "clearButton": "Törlés",
+    "resultsTitle": "Generált tizedes számok",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "emptyState": "Állítsd be bal oldalon az egyenletes vagy normális eloszlás paramétereit, majd kattints a Tizedes számok generálása gombra a torzításmentes mintához és élő statisztikához.",
+    "summaryUniform": "{count} egyenletes tizedes · [{min}, {max}] · {decimals} jegy",
+    "summaryNormal": "{count} normális tizedes · μ={mean}, σ={stdDev} · {decimals} jegy",
+    "summaryNormalBounded": "{count} normális tizedes · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} jegy",
+    "statsHeading": "Minta leíró statisztikái",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Átlag",
+    "statMedian": "Medián",
+    "statStdDev": "Mintaszórás",
+    "uniquePartialNote": "A jelenlegi szórás és pontosság mellett {requested}-ból {actual} egyedi érték készült.",
+    "clampedNote": "{count} szélső farokérték lágyan a célhatárok közé lett igazítva.",
+    "errorInvalidRange": "Adj meg véges határokat úgy, hogy a Minimum szigorúan kisebb legyen a Maximumnál.",
+    "errorInvalidCount": "Adj meg 1 és {max} közötti darabszámot.",
+    "errorInvalidDecimals": "Válassz 1 és {max} közötti tizedesjegyet.",
+    "errorInvalidMean": "Adj meg érvényes véges számot az Átlaghoz (μ).",
+    "errorInvalidStdDev": "A szórásnak (σ) pozitív véges számnak kell lennie.",
+    "errorInvalidClampRange": "Az alsó határnak szigorúan kisebbnek kell lennie a felső határnál.",
+    "errorNotEnoughUnique": "Ebben a tartományban a választott pontossággal csak {capacity} különböző tizedes szám létezik.",
+    "csvIndex": "Sorszám",
+    "csvValue": "Érték",
+    "csvDistribution": "Eloszlás",
+    "csvStatMetric": "Statisztika",
+    "csvStatValue": "Összegző Érték"
+  }
+}

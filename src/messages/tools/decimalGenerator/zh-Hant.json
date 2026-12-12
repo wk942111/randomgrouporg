@@ -1,0 +1,244 @@
+{
+  "name": "隨機小數產生器",
+  "summary": "線上產生連續均勻分佈或常態分佈（Box-Muller 轉換）隨機小數，支援 1–6 位小數、1–500 筆批次抽樣、即時描述統計與 TXT/CSV 本地匯出。",
+  "seoKeywords": {
+    "primary": "隨機小數產生器",
+    "secondary": [
+      "常態分佈亂數",
+      "均勻分佈小數",
+      "隨機浮點數產生",
+      "線上小數抽樣"
+    ]
+  },
+  "meta": {
+    "title": "隨機小數產生器 — 均勻與常態分佈亂數工具",
+    "description": "免費線上隨機小數產生器，支援連續均勻分佈與 Box-Muller 常態分佈亂數抽樣、1–6 位小數精度、即時平均標準差統計與 TXT/CSV 零上傳本地匯出。"
+  },
+  "title": "隨機小數產生器",
+  "subtitle": "透過瀏覽器 53 位元 Web Crypto 加密亂數源產生連續均勻分佈小數或 Box-Muller 常態分佈樣本，即時計算樣本平均數、中位數與標準差。",
+  "sectionTitles": {
+    "quickFacts": "隨機小數產生器核心規格",
+    "howTo": "如何進行均勻與常態分佈線上小數抽樣",
+    "useCases": "均勻分佈小數與常態分佈亂數場景",
+    "faq": "隨機小數與分佈抽樣常見問題"
+  },
+  "directAnswer": "隨機小數產生器是一款在瀏覽器本地執行的連續浮點抽樣工具，採用 53 位元 Web Crypto 加密熵源而非 Math.random()。支援於連續均勻分佈與 Box-Muller 常態分佈間切換，單次產生 1 至 500 筆 1 至 6 位小數，即時顯示極值、平均數、中位數與標準差並可本地匯出。",
+  "features": [
+    "支援連續均勻分佈 U(a, b) 與 Box-Muller 轉換高斯常態分佈 N(μ, σ) 即時切換",
+    "以 window.crypto.getRandomValues() 組合完整 53 位元精度浮點數，消除偽亂數週期與取模偏差",
+    "可自訂 1 至 6 位小數精度、1 至 500 筆樣本數、隨機／遞增／遞減排序及不重複模式",
+    "常態模式提供選用軟截斷上下界與常用預設（[0, 1]、[0, 100]、N(0, 1)、N(100, 15)）",
+    "結果區即時統計最小值、最大值、樣本平均數、中位數與無偏樣本標準差，並支援 TXT/CSV 匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "單批抽樣數量",
+      "value": "1 至 500 筆隨機小數"
+    },
+    {
+      "label": "小數精度範圍",
+      "value": "1 至 6 位小數"
+    },
+    {
+      "label": "核心抽樣引擎",
+      "value": "53 位元 Web Crypto · 均勻與 Box-Muller"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 瀏覽器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇分佈與參數",
+      "description": "在均勻與常態分佈間切換：均勻模式填最小值與最大值；常態模式填平均數 μ、標準差 σ 及選用軟截斷範圍。"
+    },
+    {
+      "title": "設定精度、數量與排序",
+      "description": "選擇 1–6 位小數與 1–500 筆樣本，按需選擇隨機、遞增或遞減排序，並可勾選不重複模式。"
+    },
+    {
+      "title": "產生並匯出統計結果",
+      "description": "點擊產生在本地完成抽樣，即時檢視極值、平均、中位數與標準差，一鍵複製或匯出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "蒙地卡羅模擬與均勻分佈小數",
+      "description": "在 [0, 1] 或自訂區間產生等機率浮點樣本，用於數值積分、風險模擬與隨機分流驗證。"
+    },
+    {
+      "title": "鐘形建模與常態分佈亂數",
+      "description": "依平均數 μ 與標準差 σ 產生模擬成績、量測誤差或品管資料，快速填充教學與表格。"
+    },
+    {
+      "title": "測試夾具與隨機浮點數產生",
+      "description": "產生 1–6 位固定小數價格、重量或座標，支援排序與去重，用於校驗表單精度與 CSV 解析。"
+    },
+    {
+      "title": "統計教學與線上小數抽樣",
+      "description": "課堂反覆抽取不同樣本數，透過即時平均與樣本標準差卡片直覺示範抽樣波動。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "隨機小數產生器如何實現 53 位元精度？",
+      "answer": "演算法從 window.crypto.getRandomValues() 取得 21 位元與 32 位元無偏整數拼接為 53 位元尾數並除以 2⁵³，覆蓋 [0, 1) 全精度網格，杜絕 Math.random() 週期規律。"
+    },
+    {
+      "question": "常態分佈亂數如何用 Box-Muller 轉換計算？",
+      "answer": "Box-Muller 取開區間 (0, 1) 獨立均勻對 U₁、U₂，以 √(-2 ln U₁) · cos(2π U₂) 產生標準常態 N(0, 1)，再依 μ + σ · Z 縮放。"
+    },
+    {
+      "question": "常態模式的軟截斷範圍有什麼作用？",
+      "answer": "啟用軟截斷後，越界樣本會自動重抽（最多 80 次）以貼合截斷常態分佈，極端長尾則平滑鉗位至邊界不卡頓。"
+    },
+    {
+      "question": "樣本標準差採用什麼計算公式？",
+      "answer": "樣本數不少於 2 時採用貝塞爾校正（分母 n − 1）的無偏樣本標準差，並同步顯示最小、最大、平均與中位數。"
+    },
+    {
+      "question": "何時線上小數抽樣與隨機浮點數產生會提示唯一值不足？",
+      "answer": "固定小數位下有限區間僅有有限個互異值，如 [0, 1] 兩位小數共 101 個（0.00–1.00），超限會即時提示。"
+    },
+    {
+      "question": "參數或產生的隨機小數會上傳伺服器嗎？",
+      "answer": "所有 Web Crypto 抽樣、Box-Muller 轉換、統計計算與 TXT/CSV 匯出均 100% 於瀏覽器本地記憶體執行，零上傳。"
+    }
+  ],
+  "guide": {
+    "title": "均勻分佈與常態分佈數學參數參考",
+    "intro": "這套隨機小數產生器結合 53 位元瀏覽器安全熵與連續均勻、高斯常態解析公式。下表整理常態分佈 68-95-99.7 經驗法則、均勻分佈理論參數與不同隨機分佈選型準則。",
+    "mathTableTitle": "常態分佈 68-95-99.7 法則與均勻分佈核心參數對照",
+    "colParameter": "分佈 / 區間",
+    "colFormula": "精確公式",
+    "colExactValue": "理論精確值",
+    "colNotes": "統計意義與說明",
+    "mathRows": {
+      "sigma1": {
+        "name": "常態分佈 ±1σ 區間",
+        "note": "落在平均數正負 1 倍標準差內的理論機率為 68.27%，雙側尾端合計佔 31.73%。"
+      },
+      "sigma2": {
+        "name": "常態分佈 ±2σ 區間",
+        "note": "落在平均數正負 2 倍標準差內的理論機率為 95.45%，區間外尾端合計僅佔 4.55%。"
+      },
+      "sigma3": {
+        "name": "常態分佈 ±3σ 區間",
+        "note": "絕大多數常態樣本落於此範圍內，超出 ±3σ 的雙側極端尾端僅佔 0.27%（約 1/370）。"
+      },
+      "uniformMean": {
+        "name": "均勻分佈平均數 U(a, b)",
+        "note": "理論平均數嚴格等於區間中點 (a + b)/2；區間內任意等寬子區間的機率完全一致。"
+      },
+      "uniformVar": {
+        "name": "均勻分佈變異數 U(a, b)",
+        "note": "於 [0, 1] 上理論變異數為 1/12（約 0.083333），理論標準差約為 0.288675。"
+      }
+    },
+    "compareTitle": "隨機整數 vs 連續均勻小數 vs 常態分佈小數（Box-Muller）選型對比",
+    "compareIntro": "需要離散編號或計數時選隨機整數；需要區間內完全等機率密度時選均勻小數；需要模擬集中於平均值、兩端稀疏的自然資料時選常態分佈。",
+    "compareColFactor": "對比維度",
+    "compareColInteger": "隨機整數",
+    "compareColUniform": "連續均勻小數",
+    "compareColNormal": "常態分佈小數（Box-Muller）",
+    "compareRows": {
+      "domain": {
+        "label": "數值域特徵",
+        "integer": "區間 [a, b] 內的離散整數",
+        "uniform": "區間 [a, b] 內的連續小數",
+        "normal": "全實數域 (−∞, +∞) 或軟截斷區間"
+      },
+      "shape": {
+        "label": "機率密度形態",
+        "integer": "等高離散分佈（每值機率 1/N）",
+        "uniform": "平坦矩形密度：f(x) = 1 / (b − a)",
+        "normal": "以 μ 為中心的對稱鐘形曲線"
+      },
+      "method": {
+        "label": "核心抽樣演算法",
+        "integer": "Web Crypto 無偏拒絕採樣",
+        "uniform": "53 位元均勻浮點線性縮放",
+        "normal": "開區間 (0, 1) Box-Muller 轉換"
+      },
+      "bestFor": {
+        "label": "典型適用場景",
+        "integer": "抽獎編號、骰子、隨機索引與計數",
+        "uniform": "蒙地卡羅模擬、機率值、測試價格",
+        "normal": "成績分佈、量測雜訊、自然變異建模"
+      }
+    },
+    "algorithmTitle": "Box-Muller 轉換與 53 位元浮點構造",
+    "algorithmBody": "均勻模式將 53 位元安全浮點線性對應至 [a, b]。常態模式抽取一對嚴格開區間 (0, 1) 獨立浮點 U₁ 與 U₂（確保 ln(U₁) 有限），經 Box-Muller 轉換產生標準常態樣本後再縮放為 X = μ + σ · Z。",
+    "privacyTitle": "Web Crypto 熵源與瀏覽器本地零上傳邊界",
+    "privacyBody": "所有亂數皆直接取自瀏覽器內建 window.crypto.getRandomValues()，絕不使用 Math.random()。參數設定、產生結果與 TXT/CSV 匯出完全留在本機記憶體，零上傳且零追蹤。",
+    "relatedToolsPrompt": "還需要隨機整數、加權機率抽籤或數學題產生？",
+    "linkNumberGenerator": "隨機數產生器",
+    "linkWeightedPicker": "加權隨機抽籤",
+    "linkMathProblem": "隨機數學題產生器",
+    "linkLotteryNumber": "樂透號碼產生器"
+  },
+  "ui": {
+    "modeLabel": "機率分佈模式",
+    "modeUniform": "連續均勻分佈",
+    "modeNormal": "常態分佈（高斯）",
+    "modeUniformHint": "在最小值與最大值之間任意位置皆具有完全相等的機率密度。",
+    "modeNormalHint": "透過 Box-Muller 轉換產生以平均數 μ 為中心、標準差為 σ 的鐘形分佈樣本。",
+    "presetsLabel": "快捷預設：",
+    "presetUnit": "0 至 1",
+    "presetPercent": "0 至 100",
+    "presetSigned": "-1 至 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "最小值 (a)",
+    "maxLabel": "最大值 (b)",
+    "meanLabel": "平均數 (μ)",
+    "stdDevLabel": "標準差 (σ)",
+    "softBoundsLabel": "啟用軟截斷範圍",
+    "softBoundsHint": "超出邊界的常態樣本會自動重抽（最多 80 次），極端長尾則平滑鉗位至邊界。",
+    "clampMinLabel": "下界",
+    "clampMaxLabel": "上界",
+    "decimalsLabel": "小數位數",
+    "decimalsHint": "1 至 6 位",
+    "countLabel": "產生數量",
+    "countHint": "1 至 500 筆",
+    "sortLabel": "排序方式",
+    "sortNone": "維持隨機",
+    "sortAsc": "遞增排序",
+    "sortDesc": "遞減排序",
+    "uniqueLabel": "不允許重複（僅產生唯一小數）",
+    "uniqueHint": "確保同批次內依指定小數位數四捨五入後的數值互不相同。",
+    "generateButton": "產生隨機小數",
+    "clearButton": "清除",
+    "resultsTitle": "產生結果",
+    "copyButton": "複製結果",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "emptyState": "在左側選擇均勻分佈或常態分佈參數，點擊「產生隨機小數」即可於瀏覽器本地取得無偏樣本與即時統計。",
+    "summaryUniform": "共 {count} 筆均勻分佈小數 · [{min}, {max}] · 保留 {decimals} 位",
+    "summaryNormal": "共 {count} 筆常態分佈小數 · μ={mean}, σ={stdDev} · 保留 {decimals} 位",
+    "summaryNormalBounded": "共 {count} 筆常態分佈小數 · μ={mean}, σ={stdDev} · [{min}, {max}] · 保留 {decimals} 位",
+    "statsHeading": "樣本即時描述統計",
+    "statMin": "最小值",
+    "statMax": "最大值",
+    "statMean": "樣本平均",
+    "statMedian": "中位數",
+    "statStdDev": "樣本標準差",
+    "uniquePartialNote": "在目前分佈離散度與小數精度下，共產生 {actual} / {requested} 筆不重複數值。",
+    "clampedNote": "共有 {count} 筆極端尾端樣本已平滑鉗位至目標邊界內。",
+    "errorInvalidRange": "請輸入有效的有限數值，且最小值必須嚴格小於最大值。",
+    "errorInvalidCount": "請輸入 1 至 {max} 之間的產生數量。",
+    "errorInvalidDecimals": "請選擇 1 至 {max} 位小數精度。",
+    "errorInvalidMean": "請為平均數 (μ) 輸入有效的有限數值。",
+    "errorInvalidStdDev": "標準差 (σ) 必須為大於 0 的有限正數。",
+    "errorInvalidClampRange": "軟截斷下界必須嚴格小於上界。",
+    "errorNotEnoughUnique": "在目前區間與小數精度下僅存在 {capacity} 個互異小數，無法滿足去重要求。",
+    "csvIndex": "序號",
+    "csvValue": "隨機小數",
+    "csvDistribution": "分佈模式",
+    "csvStatMetric": "統計指標",
+    "csvStatValue": "統計數值"
+  }
+}

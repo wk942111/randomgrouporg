@@ -1,0 +1,244 @@
+{
+  "name": "Générateur de Décimaux Aléatoires",
+  "summary": "Générez des décimaux aléatoires selon une loi uniforme ou normale (Box-Muller), 1–6 décimales, statistiques en direct et export local TXT/CSV.",
+  "seoKeywords": {
+    "primary": "générateur de décimaux aléatoires",
+    "secondary": [
+      "loi uniforme continue",
+      "loi normale gaussienne",
+      "nombres décimaux en ligne",
+      "tirage virgule flottante"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Décimaux Aléatoires — Loi Normale & Uniforme",
+    "description": "Générateur de décimaux aléatoires gratuit pour loi uniforme continue et loi normale gaussienne. Créez 1–500 valeurs, 1–6 décimales, stats live et export CSV."
+  },
+  "title": "Générateur de Décimaux Aléatoires",
+  "subtitle": "Produisez des échantillons continus en loi uniforme ou normale gaussienne par transformation de Box-Muller via Web Crypto 53 bits, avec statistiques descriptives en temps réel.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de Décimaux Aléatoires",
+    "howTo": "Comment Générer des Nombres Décimaux en Ligne",
+    "useCases": "Usages de la Loi Uniforme Continue et Normale",
+    "faq": "Questions sur les Décimaux et Lois Aléatoires"
+  },
+  "directAnswer": "Un générateur de décimaux aléatoires produit des échantillons continus en virgule flottante dans le navigateur grâce à l'entropie Web Crypto 53 bits plutôt que Math.random(). Créez 1 à 500 valeurs avec 1 à 6 décimales en loi uniforme ou normale Box-Muller, vérifiez moyenne, médiane et écart-type en direct et exportez localement.",
+  "features": [
+    "Bascule instantanée entre loi uniforme continue U(a, b) et loi normale gaussienne N(μ, σ) via Box-Muller",
+    "Construction de flottants 53 bits à partir de window.crypto.getRandomValues() sans biais de modulo",
+    "Précision réglable de 1 à 6 décimales, lots de 1 à 500 valeurs, tri croissant ou décroissant et mode sans doublons",
+    "Bornes souples optionnelles en loi normale et préréglages pratiques [0, 1], [0, 100], N(0, 1) et N(100, 15)",
+    "Statistiques descriptives en direct (minimum, maximum, moyenne, médiane, écart-type échantillonnal) et export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Taille du Lot",
+      "value": "1 à 500 décimaux par tirage"
+    },
+    {
+      "label": "Précision Décimale",
+      "value": "1 à 6 décimales"
+    },
+    {
+      "label": "Moteur Statistique",
+      "value": "Web Crypto 53 bits · Uniforme & Box-Muller"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100% local navigateur · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez la loi et les paramètres",
+      "description": "Alternez entre Loi Uniforme et Loi Normale (Gaussienne). Renseignez minimum et maximum en mode uniforme, ou moyenne μ, écart-type σ et bornes souples optionnelles."
+    },
+    {
+      "title": "Réglez décimales, quantité et tri",
+      "description": "Définissez 1 à 6 décimales, choisissez 1 à 500 échantillons puis sélectionnez l'ordre aléatoire, croissant ou décroissant ainsi que l'option sans doublons."
+    },
+    {
+      "title": "Générez, vérifiez les stats et exportez",
+      "description": "Cliquez sur Générer des décimaux pour lancer le tirage local Web Crypto. Consultez minimum, maximum, moyenne, médiane et écart-type, puis copiez ou exportez en TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Simulations Monte-Carlo et loi uniforme continue",
+      "description": "Tirez des probabilités planes sur [0, 1] ou un intervalle sur mesure pour les modèles de risque, l'intégration numérique et les tests A/B impartiaux."
+    },
+    {
+      "title": "Courbes en cloche et loi normale gaussienne",
+      "description": "Créez des notes synthétiques, bruits de mesure ou relevés qualité centrés sur la moyenne μ et l'écart-type σ pour tableurs et travaux pratiques."
+    },
+    {
+      "title": "Jeux d'essai QA et nombres décimaux en ligne",
+      "description": "Générez des prix, poids ou coordonnées triés et uniques avec 1 à 6 décimales exactes pour tester formulaires, graphiques et analyseurs CSV."
+    },
+    {
+      "title": "Modélisation et tirage virgule flottante",
+      "description": "Simulez des tolérances de laboratoire ou variations financières avec bornes souples optionnelles afin de garder les valeurs extrêmes dans des limites réalistes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment un générateur de décimaux aléatoires assure-t-il une précision uniforme de 53 bits ?",
+      "answer": "L'assemblage d'un entier de 21 bits et d'un entier de 32 bits issus de window.crypto.getRandomValues() forme une mantisse IEEE-754 de 53 bits divisée par 2⁵³, couvrant [0, 1) sans la prévisibilité de Math.random()."
+    },
+    {
+      "question": "Comment la loi normale gaussienne est-elle calculée par Box-Muller ?",
+      "answer": "La méthode de Box-Muller combine deux flottants uniformes indépendants U₁ et U₂ sur l'ouvert (0, 1) via √(-2 ln U₁) · cos(2π U₂) pour obtenir des variables normales centrées réduites N(0, 1), puis applique μ + σ · Z."
+    },
+    {
+      "question": "À quoi servent les bornes souples optionnelles en loi normale ?",
+      "answer": "Les bornes souples rééchantillonnent jusqu'à 80 fois tout tirage hors intervalle pour produire une courbe normale tronquée, et n'écrêtent doucement que les queues extrêmes afin d'éviter tout blocage."
+    },
+    {
+      "question": "Comment est calculé l'écart-type affiché dans les cartes statistiques ?",
+      "answer": "Les statistiques en direct calculent l'écart-type échantillonnal sans biais avec correction de Bessel (dénominateur n − 1) dès 2 valeurs, aux côtés du minimum, du maximum, de la moyenne arithmétique et de la médiane."
+    },
+    {
+      "question": "Quand un tirage virgule flottante refuse-t-il une demande de nombres décimaux en ligne uniques ?",
+      "answer": "À précision fixe, tout intervalle borné contient une grille finie de valeurs distinctes ; par exemple [0, 1] à 2 décimales compte 101 valeurs de 0.00 à 1.00, et demander davantage déclenche une alerte claire."
+    },
+    {
+      "question": "Les paramètres ou décimaux générés sont-ils envoyés à un serveur ?",
+      "answer": "Chaque appel Web Crypto, transformation Box-Muller, calcul statistique et export TXT ou CSV s'exécute 100% localement dans la mémoire du navigateur, sans aucun envoi vers un serveur externe."
+    }
+  ],
+  "guide": {
+    "title": "Référence Mathématique : Loi Uniforme et Loi Normale",
+    "intro": "Le générateur de décimaux aléatoires associe l'entropie Web Crypto 53 bits aux formules analytiques exactes des lois uniforme et gaussienne. Retrouvez ci-dessous la règle 68-95-99,7, les moments uniformes et le tableau comparatif.",
+    "mathTableTitle": "Règle Empirique 68-95-99,7 de la Loi Normale et Paramètres Uniformes",
+    "colParameter": "Loi / Intervalle",
+    "colFormula": "Formule Exacte",
+    "colExactValue": "Valeur Théorique",
+    "colNotes": "Signification Statistique",
+    "mathRows": {
+      "sigma1": {
+        "name": "Bande Normale ±1σ",
+        "note": "Probabilité exacte de 68,27% à un écart-type de μ ; 31,73% se répartissent dans les deux queues."
+      },
+      "sigma2": {
+        "name": "Bande Normale ±2σ",
+        "note": "Couverture exacte de 95,45% à deux écarts-types de μ ; seulement 4,55% tombent à l'extérieur."
+      },
+      "sigma3": {
+        "name": "Bande Normale ±3σ",
+        "note": "Presque tous les tirages en cloche y figurent ; seuls 0,27% (environ 1 sur 370) dépassent ±3σ."
+      },
+      "uniformMean": {
+        "name": "Moyenne Uniforme U(a, b)",
+        "note": "Milieu exact de [a, b] ; tout sous-intervalle de même largeur possède une probabilité identique."
+      },
+      "uniformVar": {
+        "name": "Variance Uniforme U(a, b)",
+        "note": "Sur U(0, 1), la variance théorique vaut 1/12 (0,083333) et l'écart-type théorique environ 0,288675."
+      }
+    },
+    "compareTitle": "Entier Aléatoire vs Décimal Uniforme vs Décimal Normal (Box-Muller)",
+    "compareIntro": "Choisissez les entiers discrets pour compter, les décimaux uniformes pour une probabilité continue plate, et la loi normale lorsque les mesures se regroupent autour d'une moyenne.",
+    "compareColFactor": "Critère",
+    "compareColInteger": "Entier Aléatoire",
+    "compareColUniform": "Décimal Uniforme",
+    "compareColNormal": "Décimal Normal (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Domaine de Sortie",
+        "integer": "Entiers discrets sur [a, b]",
+        "uniform": "Décimaux continus sur [a, b]",
+        "normal": "Réel ouvert (−∞, +∞) ou borné"
+      },
+      "shape": {
+        "label": "Forme de Densité",
+        "integer": "Barres discrètes égales (1 / N)",
+        "uniform": "Rectangle plat : f(x) = 1 / (b − a)",
+        "normal": "Courbe en cloche symétrique autour de μ"
+      },
+      "method": {
+        "label": "Algorithme",
+        "integer": "Rejet cryptographique Web Crypto",
+        "uniform": "Flottant 53 bits mis à l'échelle (b − a)",
+        "normal": "Transformation Box-Muller sur (0, 1)"
+      },
+      "bestFor": {
+        "label": "Meilleurs Usages",
+        "integer": "Tombolas, dés, identifiants, comptes",
+        "uniform": "Monte-Carlo, probabilités, prix tests",
+        "normal": "Notes, bruit de capteurs, variance naturelle"
+      }
+    },
+    "algorithmTitle": "Transformation de Box-Muller et Mise à l'Échelle",
+    "algorithmBody": "Le mode uniforme met linéairement à l'échelle une fraction Web Crypto 53 bits sur [a, b]. Le mode normal tire des paires dans l'ouvert (0, 1) afin de garder ln(U₁) fini, applique Box-Muller vers N(0, 1) puis X = μ + σ · Z.",
+    "privacyTitle": "Web Crypto 53 Bits et Confidentialité Locale",
+    "privacyBody": "Tous les tirages proviennent localement de window.crypto.getRandomValues() sans Math.random(). Paramètres, échantillons et fichiers TXT ou CSV restent 100% dans le navigateur sans aucun transfert serveur.",
+    "relatedToolsPrompt": "Besoin d'entiers, de tirages pondérés ou d'exercices de maths ?",
+    "linkNumberGenerator": "Générateur de Nombres Aléatoires",
+    "linkWeightedPicker": "Sélecteur Aléatoire Pondéré",
+    "linkMathProblem": "Générateur d'Exercices de Maths",
+    "linkLotteryNumber": "Générateur de Numéros de Loterie"
+  },
+  "ui": {
+    "modeLabel": "Mode de distribution",
+    "modeUniform": "Uniforme",
+    "modeNormal": "Normale (Gaussienne)",
+    "modeUniformHint": "Chaque valeur entre le minimum et le maximum possède la même densité de probabilité continue.",
+    "modeNormalHint": "Valeurs en courbe en cloche centrées sur la moyenne (μ) avec écart-type (σ) via Box-Muller.",
+    "presetsLabel": "Préréglages :",
+    "presetUnit": "0 à 1",
+    "presetPercent": "0 à 100",
+    "presetSigned": "-1 à 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Moyenne (μ)",
+    "stdDevLabel": "Écart-type (σ)",
+    "softBoundsLabel": "Appliquer des bornes souples",
+    "softBoundsHint": "Rééchantillonne les tirages hors plage (jusqu'à 80 essais) avant d'écrêter les queues extrêmes.",
+    "clampMinLabel": "Borne inférieure",
+    "clampMaxLabel": "Borne supérieure",
+    "decimalsLabel": "Décimales",
+    "decimalsHint": "1 à 6 décimales",
+    "countLabel": "Quantité",
+    "countHint": "1 à 500 valeurs",
+    "sortLabel": "Ordre de tri",
+    "sortNone": "Aléatoire",
+    "sortAsc": "Croissant",
+    "sortDesc": "Décroissant",
+    "uniqueLabel": "Valeurs uniques uniquement (sans doublons)",
+    "uniqueHint": "Empêche les décimaux arrondis identiques au sein du même lot.",
+    "generateButton": "Générer des décimaux",
+    "clearButton": "Effacer",
+    "resultsTitle": "Décimaux générés",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "emptyState": "Réglez les paramètres de loi uniforme ou normale à gauche, puis cliquez sur Générer des décimaux pour obtenir des tirages impartiaux et leurs statistiques.",
+    "summaryUniform": "{count} décimaux uniformes · [{min}, {max}] · {decimals} déc.",
+    "summaryNormal": "{count} décimaux normaux · μ={mean}, σ={stdDev} · {decimals} déc.",
+    "summaryNormalBounded": "{count} décimaux normaux · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} déc.",
+    "statsHeading": "Statistiques descriptives de l'échantillon",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Moyenne",
+    "statMedian": "Médiane",
+    "statStdDev": "Écart-type",
+    "uniquePartialNote": "{actual} valeurs uniques sur {requested} ont été générées avec cette dispersion et précision.",
+    "clampedNote": "{count} tirages de queue extrême ont été doucement ramenés dans les bornes.",
+    "errorInvalidRange": "Saisissez des bornes finies avec le Minimum strictement inférieur au Maximum.",
+    "errorInvalidCount": "Saisissez une quantité comprise entre 1 et {max}.",
+    "errorInvalidDecimals": "Choisissez entre 1 et {max} décimales.",
+    "errorInvalidMean": "Saisissez un nombre fini valide pour la Moyenne (μ).",
+    "errorInvalidStdDev": "L'écart-type (σ) doit être un nombre positif fini.",
+    "errorInvalidClampRange": "La borne inférieure doit être strictement inférieure à la borne supérieure.",
+    "errorNotEnoughUnique": "Il n'existe que {capacity} décimaux distincts dans cet intervalle à cette précision.",
+    "csvIndex": "Indice",
+    "csvValue": "Valeur",
+    "csvDistribution": "Distribution",
+    "csvStatMetric": "Statistique",
+    "csvStatValue": "Valeur Résumé"
+  }
+}

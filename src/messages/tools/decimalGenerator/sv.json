@@ -1,0 +1,244 @@
+{
+  "name": "Slumpgenerator för Decimaltal",
+  "summary": "Generera kontinuerliga likformiga eller normalfördelade (Box-Muller) slumpmässiga decimaltal med 1–6 decimaler, live-statistik och lokal TXT/CSV-export.",
+  "seoKeywords": {
+    "primary": "slumpmässiga decimaltal",
+    "secondary": [
+      "normalfördelning slumpgenerator",
+      "likformig fördelning decimaler",
+      "gaussiska slumptal",
+      "flyttal slumpverktyg"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässiga Decimaltal — Likformig & Normalfördelning",
+    "description": "Skapa slumpmässiga decimaltal gratis med likformig fördelning eller normalfördelning slumpgenerator. Välj 1–500 värden, 1–6 decimaler, statistik och CSV."
+  },
+  "title": "Generator för Slumpmässiga Decimaltal",
+  "subtitle": "Generera kryptografiskt opartiska kontinuerliga decimaltal eller normalfördelade stickprov via Box-Muller-transform och 53-bitars Web Crypto direkt i webbläsaren.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Slumpmässiga Decimaltal",
+    "howTo": "Så Skapar du Likformiga & Normalfördelade Decimaltal",
+    "useCases": "Användning för Likformig & Gaussisk Fördelning",
+    "faq": "Vanliga Frågor om Decimaltal & Fördelningar"
+  },
+  "directAnswer": "En generator för slumpmässiga decimaltal skapar kontinuerliga flyttalsstickprov lokalt i webbläsaren med 53-bitars Web Crypto-entropi istället för Math.random(). Generera 1 till 500 värden med 1 till 6 decimaler i likformig eller Box-Muller-normalfördelning, granska medelvärde, median och standardavvikelse live och exportera lokalt.",
+  "features": [
+    "Växla direkt mellan kontinuerlig likformig fördelning U(a, b) och normalfördelning N(μ, σ) via Box-Muller",
+    "Full 53-bitars IEEE-754 flyttalskonstruktion från window.crypto.getRandomValues() utan modulobias",
+    "Valbar precision på 1 till 6 decimaler, 1 till 500 värden per körning, sortering och dubblettfilter",
+    "Valfria mjuka gränser för normalfördelning samt snabbval som [0, 1], [0, 100], N(0, 1) och N(100, 15)",
+    "Beskrivande live-statistik (min, max, medelvärde, median och stickprovsstandardavvikelse) samt TXT/CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Stickprovsstorlek",
+      "value": "1 till 500 decimaltal per dragning"
+    },
+    {
+      "label": "Decimalprecision",
+      "value": "1 till 6 decimaler"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "53-bitars Web Crypto · Likformig & Box-Muller"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100% lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj fördelningsläge och parametrar",
+      "description": "Växla mellan Likformig och Normal (Gaussisk). Ange minimum och maximum för likformig dragning, eller medelvärde μ, standardavvikelse σ och valfria mjuka gränser."
+    },
+    {
+      "title": "Ställ in decimaler, antal och sortering",
+      "description": "Välj 1 till 6 decimaler, sätt antal mellan 1 och 500 samt välj slumpmässig, stigande eller fallande ordning och eventuellt unika avrundade värden."
+    },
+    {
+      "title": "Generera, granska statistik och exportera",
+      "description": "Klicka på Generera decimaltal för lokal Web Crypto-dragning. Kontrollera min, max, medelvärde, median och standardavvikelse och spara sedan som TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte Carlo-simulering & likformig fördelning decimaler",
+      "description": "Dra jämnt fördelade sannolikheter på [0, 1] eller valfritt intervall för riskmodeller, numerisk integration och opartiska A/B-tester."
+    },
+    {
+      "title": "Klockkurvedata & normalfördelning slumpgenerator",
+      "description": "Skapa syntetiska provresultat, mätbrus eller kvalitetskontroller centrerade kring medelvärde μ och spridning σ för kalkylblad och statistiklektioner."
+    },
+    {
+      "title": "Sensorbrus & gaussiska slumptal",
+      "description": "Simulera labbtoleranser, biometrisk spridning eller finansiella rörelser med valfria mjuka gränser så att extremvärden hålls inom realistiska fysiska ramar."
+    },
+    {
+      "title": "QA-testdata & flyttal slumpverktyg",
+      "description": "Generera sorterade eller unika priser, vikter och koordinater med exakt 1 till 6 decimaler för att testa formulär, diagram och CSV-importörer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur ger slumpmässiga decimaltal äkta 53-bitars likformig precision?",
+      "answer": "Genom att kombinera ett 21-bitars och ett 32-bitars heltal från window.crypto.getRandomValues() bildas en exakt 53-bitars IEEE-754-mantissa delad med 2⁵³, vilket täcker hela [0, 1) utan Math.random()."
+    },
+    {
+      "question": "Hur beräknar en normalfördelning slumpgenerator gaussiska slumptal med Box-Muller?",
+      "answer": "Box-Muller-metoden tar två oberoende likformiga tal U₁ och U₂ i det öppna intervallet (0, 1) och beräknar √(-2 ln U₁) · cos(2π U₂) för standardnormala tal N(0, 1) som skalas med μ + σ · Z."
+    },
+    {
+      "question": "Vad gör de valfria mjuka gränserna i normalfördelningsläget?",
+      "answer": "Mjuka gränser drar om normalvärden utanför intervallet upp till 80 gånger för en trunkerad klockkurva, och klämmer endast extrema svansvärden mjukt till gränsen så att webbläsaren aldrig hänger sig."
+    },
+    {
+      "question": "Hur räknas standardavvikelsen ut i live-statistiken?",
+      "answer": "Live-statistiken visar väntevärdesriktig stickprovsstandardavvikelse med Bessels korrektion (nämnare n − 1) vid 2 eller fler värden, tillsammans med minimum, maximum, aritmetiskt medelvärde och median."
+    },
+    {
+      "question": "När stoppar ett flyttal slumpverktyg begäran om unika decimaltal?",
+      "answer": "Vid fast antal decimaler rymmer varje ändligt intervall ett ändligt rutnät; till exempel har [0, 1] med 2 decimaler exakt 101 unika värden från 0.00 till 1.00, och fler än så ger en tydlig varning."
+    },
+    {
+      "question": "Skickas mina parametrar eller genererade decimaltal till någon server?",
+      "answer": "Alla Web Crypto-anrop, Box-Muller-beräkningar, statistiksammanfattningar och TXT/CSV-exporter körs till 100% lokalt i din webbläsares minne utan att någon data laddas upp till externa servrar."
+    }
+  ],
+  "guide": {
+    "title": "Matematisk Referens: Likformig & Normalfördelning",
+    "intro": "Generatorn för slumpmässiga decimaltal kombinerar 53-bitars webbläsarentropi med exakta analytiska formler för likformig och gaussisk fördelning. Nedan visas 68-95-99,7-regeln, likformiga moment och valguide.",
+    "mathTableTitle": "68-95-99,7-regeln för Normalfördelning & Likformiga Parametrar",
+    "colParameter": "Fördelning / Intervall",
+    "colFormula": "Exakt Formel",
+    "colExactValue": "Teoretiskt Värde",
+    "colNotes": "Statistisk Betydelse",
+    "mathRows": {
+      "sigma1": {
+        "name": "Normal ±1σ Band",
+        "note": "Exakt sannolikhet på 68,27% inom en standardavvikelse från μ; 31,73% ligger i båda svansarna."
+      },
+      "sigma2": {
+        "name": "Normal ±2σ Band",
+        "note": "Exakt täckning på 95,45% inom två standardavvikelser från μ; endast 4,55% faller utanför."
+      },
+      "sigma3": {
+        "name": "Normal ±3σ Band",
+        "note": "Nästan alla värden i klockkurvan hamnar här; bara 0,27% (cirka 1 av 370) överstiger ±3σ."
+      },
+      "uniformMean": {
+        "name": "Likformigt Medelvärde U(a, b)",
+        "note": "Exakt mittpunkt i [a, b]; varje delintervall av samma bredd har exakt lika stor sannolikhet."
+      },
+      "uniformVar": {
+        "name": "Likformig Varians U(a, b)",
+        "note": "På U(0, 1) är den teoretiska variansen 1/12 (0,083333) och standardavvikelsen cirka 0,288675."
+      }
+    },
+    "compareTitle": "Slumpheltal vs. Likformigt Decimaltal vs. Normalt Decimaltal (Box-Muller)",
+    "compareIntro": "Välj diskreta heltal för räkning, likformiga decimaltal för jämn kontinuerlig sannolikhet och normalfördelning när mätningar samlas naturligt runt ett medelvärde.",
+    "compareColFactor": "Jämförelsepunkt",
+    "compareColInteger": "Slumpheltal",
+    "compareColUniform": "Likformigt Decimaltal",
+    "compareColNormal": "Normalt Decimaltal (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Utfallsrum",
+        "integer": "Diskreta heltal i [a, b]",
+        "uniform": "Kontinuerliga decimaltal i [a, b]",
+        "normal": "Obegränsat (−∞, +∞) eller mjukt begränsat"
+      },
+      "shape": {
+        "label": "Täthetsform",
+        "integer": "Platta diskreta staplar (1 / N)",
+        "uniform": "Platt rektangel: f(x) = 1 / (b − a)",
+        "normal": "Symmetrisk klockkurva kring μ"
+      },
+      "method": {
+        "label": "Algoritm",
+        "integer": "Web Crypto förkastningssampling",
+        "uniform": "53-bitars flyttal skalat med (b − a)",
+        "normal": "Box-Muller-transform på (0, 1)"
+      },
+      "bestFor": {
+        "label": "Bästa Användning",
+        "integer": "Lotter, tärningar, ID och antal",
+        "uniform": "Monte Carlo, sannolikheter, testpriser",
+        "normal": "Provbetyg, sensorbrus, naturlig varians"
+      }
+    },
+    "algorithmTitle": "Box-Muller-transform & Kontinuerlig Skalning",
+    "algorithmBody": "Likformigt läge skalar ett 53-bitars Web Crypto-bråk linjärt över [a, b]. Normalläget drar par strikt ur (0, 1) så att ln(U₁) förblir ändligt, skapar N(0, 1) via Box-Muller och beräknar X = μ + σ · Z.",
+    "privacyTitle": "53-Bitars Web Crypto & Lokal Integritetsgräns",
+    "privacyBody": "Alla slumptal kommer lokalt från window.crypto.getRandomValues() utan Math.random(). Inställningar, genererade värden och TXT/CSV-filer stannar till 100% i webbläsarens minne utan serveruppladdning.",
+    "relatedToolsPrompt": "Behöver du heltal, viktad lottning eller matteuppgifter?",
+    "linkNumberGenerator": "Slumpgenerator för Tal",
+    "linkWeightedPicker": "Viktad Slumpväljare",
+    "linkMathProblem": "Generator för Matteuppgifter",
+    "linkLotteryNumber": "Lottonummergenerator"
+  },
+  "ui": {
+    "modeLabel": "Fördelningsläge",
+    "modeUniform": "Likformig",
+    "modeNormal": "Normal (Gaussisk)",
+    "modeUniformHint": "Varje värde mellan Minimum och Maximum har exakt samma kontinuerliga sannolikhetstäthet.",
+    "modeNormalHint": "Klockkurvevärden centrerade kring medelvärde (μ) med standardavvikelse (σ) via Box-Muller.",
+    "presetsLabel": "Snabbval:",
+    "presetUnit": "0 till 1",
+    "presetPercent": "0 till 100",
+    "presetSigned": "-1 till 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Medelvärde (μ)",
+    "stdDevLabel": "Standardavvikelse (σ)",
+    "softBoundsLabel": "Tillämpa mjuka intervallgränser",
+    "softBoundsHint": "Drar om normalvärden utanför intervallet (upp till 80 försök) innan extrema svansar begränsas.",
+    "clampMinLabel": "Nedre gräns",
+    "clampMaxLabel": "Övre gräns",
+    "decimalsLabel": "Decimaler",
+    "decimalsHint": "1 till 6 decimaler",
+    "countLabel": "Antal värden",
+    "countHint": "1 till 500 värden",
+    "sortLabel": "Sortering",
+    "sortNone": "Slumpmässig",
+    "sortAsc": "Stigande",
+    "sortDesc": "Fallande",
+    "uniqueLabel": "Endast unika värden (inga dubbletter)",
+    "uniqueHint": "Förhindrar identiska avrundade decimaltal i samma omgång.",
+    "generateButton": "Generera decimaltal",
+    "clearButton": "Rensa",
+    "resultsTitle": "Genererade decimaltal",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "emptyState": "Ställ in parametrar för likformig eller normalfördelning till vänster och klicka på Generera decimaltal för opartiska stickprov och live-statistik.",
+    "summaryUniform": "{count} likformiga decimaltal · [{min}, {max}] · {decimals} dec.",
+    "summaryNormal": "{count} normala decimaltal · μ={mean}, σ={stdDev} · {decimals} dec.",
+    "summaryNormalBounded": "{count} normala decimaltal · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} dec.",
+    "statsHeading": "Beskrivande stickprovsstatistik",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Medelvärde",
+    "statMedian": "Median",
+    "statStdDev": "Stickpr. SD",
+    "uniquePartialNote": "Genererade {actual} av {requested} unika värden med aktuell spridning och precision.",
+    "clampedNote": "{count} extrema svansvärden begränsades mjukt till målintervallet.",
+    "errorInvalidRange": "Ange ändliga gränser där Minimum är strikt mindre än Maximum.",
+    "errorInvalidCount": "Ange ett antal mellan 1 och {max}.",
+    "errorInvalidDecimals": "Välj mellan 1 och {max} decimaler.",
+    "errorInvalidMean": "Ange ett giltigt ändligt tal för Medelvärde (μ).",
+    "errorInvalidStdDev": "Standardavvikelsen (σ) måste vara ett positivt ändligt tal.",
+    "errorInvalidClampRange": "Nedre gräns måste vara strikt mindre än övre gräns.",
+    "errorNotEnoughUnique": "Endast {capacity} unika decimaltal ryms i detta intervall vid vald precision.",
+    "csvIndex": "Index",
+    "csvValue": "Värde",
+    "csvDistribution": "Fördelning",
+    "csvStatMetric": "Statistik",
+    "csvStatValue": "Sammanfattningsvärde"
+  }
+}

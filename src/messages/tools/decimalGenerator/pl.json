@@ -1,0 +1,244 @@
+{
+  "name": "Generator Liczb Dziesiętnych",
+  "summary": "Generuj losowe liczby dziesiętne o rozkładzie jednostajnym lub normalnym (Box-Muller), 1–6 miejsc po przecinku, statystyki na żywo i lokalny eksport TXT/CSV.",
+  "seoKeywords": {
+    "primary": "generator liczb dziesiętnych",
+    "secondary": [
+      "rozkład normalny losowanie",
+      "rozkład jednostajny ciągły",
+      "losowe ułamki online",
+      "próbkowanie zmiennoprzecinkowe"
+    ]
+  },
+  "meta": {
+    "title": "Generator Liczb Dziesiętnych — Rozkład Normalny i Ciągły",
+    "description": "Darmowy generator liczb dziesiętnych dla rozkładu jednostajnego ciągłego i rozkładu normalnego. Twórz 1–500 ułamków z 1–6 miejscami, statystyką i CSV."
+  },
+  "title": "Generator Liczb Dziesiętnych",
+  "subtitle": "Twórz kryptograficznie bezstronne ułamki o rozkładzie jednostajnym lub normalnym Gaussa metodą Boxa-Mullera z 53-bitowym Web Crypto i statystyką próby w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora Liczb Dziesiętnych",
+    "howTo": "Jak Tworzyć Losowe Ułamki Online w 3 Krokach",
+    "useCases": "Zastosowania Rozkładu Jednostajnego i Normalnego",
+    "faq": "Pytania o Liczby Dziesiętne i Rozkłady Losowe"
+  },
+  "directAnswer": "Generator liczb dziesiętnych tworzy ciągłe próbki zmiennoprzecinkowe lokalnie w przeglądarce z 53-bitowej entropii Web Crypto zamiast Math.random(). Wylosuj od 1 do 500 wartości z dokładnością od 1 do 6 miejsc po przecinku w rozkładzie jednostajnym lub normalnym Boxa-Mullera, sprawdź średnią, medianę i odchylenie standardowe oraz wyeksportuj lokalnie.",
+  "features": [
+    "Przełączanie między ciągłym rozkładem jednostajnym U(a, b) a rozkładem normalnym Gaussa N(μ, σ) metodą Boxa-Mullera",
+    "Konstrukcja 53-bitowej liczby zmiennoprzecinkowej z window.crypto.getRandomValues() bez błędu modulo",
+    "Regulowana precyzja od 1 do 6 miejsc po przecinku, 1–500 wartości na serię, sortowanie oraz opcja bez powtórzeń",
+    "Opcjonalne miękkie granice dla rozkładu normalnego i szybkie presety [0, 1], [0, 100], N(0, 1) oraz N(100, 15)",
+    "Statystyki opisowe na żywo (minimum, maksimum, średnia, mediana i odchylenie standardowe z próby) oraz eksport TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Wielkość Próby",
+      "value": "1 do 500 ułamków na losowanie"
+    },
+    {
+      "label": "Precyzja Dziesiętna",
+      "value": "1 do 6 miejsc po przecinku"
+    },
+    {
+      "label": "Silnik Losujący",
+      "value": "53-bit Web Crypto · Jednostajny i Box-Muller"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz rozkład i parametry",
+      "description": "Przełącz między rozkładem Jednostajnym a Normalnym (Gaussa). Wpisz minimum i maksimum dla losowania jednostajnego albo średnią μ, odchylenie σ i opcjonalne miękkie granice."
+    },
+    {
+      "title": "Ustaw miejsca dziesiętne, liczbę i kolejność",
+      "description": "Wybierz od 1 do 6 miejsc po przecinku, wskaż liczebność próby od 1 do 500 oraz zdecyduj o kolejności losowej, rosnącej, malejącej lub unikalności wyników."
+    },
+    {
+      "title": "Generuj, oceń statystyki i wyeksportuj",
+      "description": "Kliknij Generuj ułamki, aby uruchomić lokalne próbkowanie Web Crypto. Sprawdź minimum, maksimum, średnią, medianę i odchylenie standardowe, po czym skopiuj lub zapisz TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Symulacje Monte Carlo i rozkład jednostajny ciągły",
+      "description": "Losuj wartości o równym prawdopodobieństwie z [0, 1] lub własnego przedziału do modeli ryzyka, całkowania numerycznego i bezstronnych testów A/B."
+    },
+    {
+      "title": "Krzywa dzwonowa i rozkład normalny losowanie",
+      "description": "Twórz syntetyczne wyniki testów, szum pomiarowy lub dane kontroli jakości skupione wokół średniej μ i rozrzutu σ do arkuszy kalkulacyjnych i zajęć ze statystyki."
+    },
+    {
+      "title": "Testy QA i losowe ułamki online",
+      "description": "Generuj posortowane lub unikalne ceny, wagi i współrzędne z dokładnością 1 do 6 miejsc po przecinku, aby testować formularze, wykresy i parsery CSV."
+    },
+    {
+      "title": "Modelowanie naukowe i próbkowanie zmiennoprzecinkowe",
+      "description": "Symuluj tolerancje laboratoryjne oraz wahania rynkowe z opcjonalnymi miękkimi granicami, utrzymując wartości skrajne w realistycznych przedziałach fizycznych."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator liczb dziesiętnych zapewnia 53-bitową precyzję jednostajną?",
+      "answer": "Połączenie 21-bitowej i 32-bitowej liczby całkowitej z window.crypto.getRandomValues() tworzy pełną 53-bitową mantysę IEEE-754 dzieloną przez 2⁵³, pokrywając [0, 1) bez przewidywalności Math.random()."
+    },
+    {
+      "question": "Jak rozkład normalny losowanie wykorzystuje transformację Boxa-Mullera?",
+      "answer": "Metoda Boxa-Mullera łączy parę niezależnych ułamków U₁ i U₂ z otwartego przedziału (0, 1) wzorem √(-2 ln U₁) · cos(2π U₂), dając zmienne normalne N(0, 1) skalowane następnie wzorem μ + σ · Z."
+    },
+    {
+      "question": "Do czego służą opcjonalne miękkie granice w trybie normalnym?",
+      "answer": "Miękkie granice ponownie losują wartości normalne spoza zakresu nawet do 80 razy, tworząc obcięty rozkład normalny, a jedynie skrajne ogony łagodnie przycinają do granic bez zawieszania obliczeń."
+    },
+    {
+      "question": "Jak obliczane jest odchylenie standardowe na kartach statystyk?",
+      "answer": "Statystyki na żywo podają nieobciążone odchylenie standardowe z próby z poprawką Bessela (mianownik n − 1) dla co najmniej 2 wyników, wraz z minimum, maksimum, średnią arytmetyczną i medianą."
+    },
+    {
+      "question": "Kiedy próbkowanie zmiennoprzecinkowe odrzuca żądanie unikalnych losowe ułamki online?",
+      "answer": "Przy stałej liczbie miejsc po przecinku każdy skończony przedział zawiera skończoną siatkę wartości; na przykład [0, 1] z 2 miejscami ma dokładnie 101 unikalnych ułamków od 0.00 do 1.00, więc przekroczenie limitu wyświetla czytelny komunikat."
+    },
+    {
+      "question": "Czy parametry rozkładu lub wygenerowane liczby są wysyłane na serwer?",
+      "answer": "Każde wywołanie Web Crypto, transformacja Boxa-Mullera, obliczenie statystyk i eksport TXT lub CSV działa w 100% lokalnie w pamięci przeglądarki bez przesyłania jakichkolwiek danych na serwer."
+    }
+  ],
+  "guide": {
+    "title": "Odniesienie Matematyczne: Rozkład Jednostajny i Normalny",
+    "intro": "Generator liczb dziesiętnych łączy 53-bitową entropię przeglądarki ze ścisłymi wzorami analitycznymi dla rozkładu jednostajnego i Gaussa. Poniżej znajdziesz regułę 68-95-99,7, momenty rozkładu jednostajnego i porównanie metod.",
+    "mathTableTitle": "Reguła 68-95-99,7 Rozkładu Normalnego i Parametry Rozkładu Jednostajnego",
+    "colParameter": "Rozkład / Pasmo",
+    "colFormula": "Dokładny Wzór",
+    "colExactValue": "Wartość Teoretyczna",
+    "colNotes": "Znaczenie Statystyczne",
+    "mathRows": {
+      "sigma1": {
+        "name": "Pasmo Normalne ±1σ",
+        "note": "Dokładnie 68,27% masy prawdopodobieństwa leży w odległości jednego odchylenia od μ; 31,73% w obu ogonach."
+      },
+      "sigma2": {
+        "name": "Pasmo Normalne ±2σ",
+        "note": "Dokładne pokrycie 95,45% w obrębie dwóch odchyleń standardowych od μ; poza pasmem zostaje 4,55%."
+      },
+      "sigma3": {
+        "name": "Pasmo Normalne ±3σ",
+        "note": "Prawie wszystkie próbki krzywej dzwonowej trafiają tutaj; jedynie 0,27% (ok. 1 na 370) przekracza ±3σ."
+      },
+      "uniformMean": {
+        "name": "Średnia Jednostajna U(a, b)",
+        "note": "Dokładny środek przedziału [a, b]; każdy podprzedział równej szerokości ma identyczne prawdopodobieństwo."
+      },
+      "uniformVar": {
+        "name": "Wariancja Jednostajna U(a, b)",
+        "note": "Dla U(0, 1) teoretyczna wariancja wynosi 1/12 (0,083333), a odchylenie standardowe ok. 0,288675."
+      }
+    },
+    "compareTitle": "Liczba Całkowita vs. Ułamek Jednostajny vs. Ułamek Normalny (Box-Muller)",
+    "compareIntro": "Wybierz liczby całkowite do zliczania, ułamki jednostajne dla płaskiego prawdopodobieństwa ciągłego, a rozkład normalny, gdy pomiary skupiają się wokół średniej.",
+    "compareColFactor": "Kryterium",
+    "compareColInteger": "Liczba Całkowita",
+    "compareColUniform": "Ułamek Jednostajny",
+    "compareColNormal": "Ułamek Normalny (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Dziedzina Wyników",
+        "integer": "Dyskretne całkowite w [a, b]",
+        "uniform": "Ciągłe dziesiętne w [a, b]",
+        "normal": "Rzeczywiste (−∞, +∞) lub z granicami"
+      },
+      "shape": {
+        "label": "Kształt Gęstości",
+        "integer": "Równe słupki dyskretne (1 / N)",
+        "uniform": "Płaski prostokąt: f(x) = 1 / (b − a)",
+        "normal": "Symetryczna krzywa dzwonowa wokół μ"
+      },
+      "method": {
+        "label": "Algorytm",
+        "integer": "Próbkowanie z odrzuceniem Web Crypto",
+        "uniform": "53-bitowy float skalowany przez (b − a)",
+        "normal": "Transformacja Boxa-Mullera na (0, 1)"
+      },
+      "bestFor": {
+        "label": "Najlepsze Zastosowania",
+        "integer": "Losy, kostki, identyfikatory, liczniki",
+        "uniform": "Monte Carlo, prawdopodobieństwa, ceny",
+        "normal": "Oceny, szum czujników, naturalna zmienność"
+      }
+    },
+    "algorithmTitle": "Transformacja Boxa-Mullera i Skalowanie Ciągłe",
+    "algorithmBody": "Tryb jednostajny skaluje liniowo 53-bitowy ułamek Web Crypto w [a, b]. Tryb normalny pobiera pary ściśle z otwartego przedziału (0, 1), aby ln(U₁) było skończone, stosuje Boxa-Mullera do N(0, 1) i wylicza X = μ + σ · Z.",
+    "privacyTitle": "53-Bit Web Crypto i Prywatność Lokalna",
+    "privacyBody": "Wszystkie liczby pochodzą lokalnie z window.crypto.getRandomValues() bez Math.random(). Ustawienia, wygenerowane zestawy i pliki TXT lub CSV pozostają w 100% w pamięci przeglądarki bez wysyłania na serwer.",
+    "relatedToolsPrompt": "Potrzebujesz liczb całkowitych, losowania z wagami lub zadań z matematyki?",
+    "linkNumberGenerator": "Generator Liczb Losowych",
+    "linkWeightedPicker": "Losowanie z Wagami",
+    "linkMathProblem": "Generator Zadań Matematycznych",
+    "linkLotteryNumber": "Generator Liczb Lotto"
+  },
+  "ui": {
+    "modeLabel": "Tryb rozkładu",
+    "modeUniform": "Jednostajny",
+    "modeNormal": "Normalny (Gaussa)",
+    "modeUniformHint": "Każda wartość między Minimum a Maksimum ma dokładnie taką samą gęstość prawdopodobieństwa.",
+    "modeNormalHint": "Wartości w kształcie krzywej dzwonowej wokół średniej (μ) z odchyleniem (σ) metodą Boxa-Mullera.",
+    "presetsLabel": "Presety:",
+    "presetUnit": "0 do 1",
+    "presetPercent": "0 do 100",
+    "presetSigned": "-1 do 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maksimum (b)",
+    "meanLabel": "Średnia (μ)",
+    "stdDevLabel": "Odchylenie std. (σ)",
+    "softBoundsLabel": "Zastosuj miękkie granice zakresu",
+    "softBoundsHint": "Ponownie losuje wartości spoza zakresu (do 80 prób) przed łagodnym przycięciem skrajnych ogonów.",
+    "clampMinLabel": "Dolna granica",
+    "clampMaxLabel": "Górna granica",
+    "decimalsLabel": "Miejsca dziesiętne",
+    "decimalsHint": "1 do 6 miejsc",
+    "countLabel": "Liczba wyników",
+    "countHint": "1 do 500 wartości",
+    "sortLabel": "Sortowanie",
+    "sortNone": "Losowe",
+    "sortAsc": "Rosnąco",
+    "sortDesc": "Malejąco",
+    "uniqueLabel": "Tylko unikalne wartości (bez powtórzeń)",
+    "uniqueHint": "Zapobiega powtarzaniu się identycznych zaokrąglonych ułamków w jednej serii.",
+    "generateButton": "Generuj ułamki",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wygenerowane ułamki",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Wybierz po lewej parametry rozkładu jednostajnego lub normalnego i kliknij Generuj ułamki, aby otrzymać bezstronne próbki oraz statystyki na żywo.",
+    "summaryUniform": "{count} ułamków jednostajnych · [{min}, {max}] · {decimals} m. dz.",
+    "summaryNormal": "{count} ułamków normalnych · μ={mean}, σ={stdDev} · {decimals} m. dz.",
+    "summaryNormalBounded": "{count} ułamków normalnych · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} m. dz.",
+    "statsHeading": "Statystyki opisowe próby",
+    "statMin": "Min",
+    "statMax": "Maks",
+    "statMean": "Średnia",
+    "statMedian": "Mediana",
+    "statStdDev": "Odch. próby",
+    "uniquePartialNote": "Wygenerowano {actual} z {requested} unikalnych wartości przy obecnym rozrzucie i precyzji.",
+    "clampedNote": "{count} skrajnych wartości ogonowych zostało łagodnie przyciętych do zakresu.",
+    "errorInvalidRange": "Wpisz skończone granice, gdzie Minimum jest ściśle mniejsze od Maksimum.",
+    "errorInvalidCount": "Wpisz liczbę wyników od 1 do {max}.",
+    "errorInvalidDecimals": "Wybierz od 1 do {max} miejsc po przecinku.",
+    "errorInvalidMean": "Wpisz poprawną skończoną liczbę dla Średniej (μ).",
+    "errorInvalidStdDev": "Odchylenie standardowe (σ) musi być dodatnią liczbą skończoną.",
+    "errorInvalidClampRange": "Dolna granica musi być ściśle mniejsza od górnej granicy.",
+    "errorNotEnoughUnique": "W tym przedziale przy wybranej precyzji istnieje tylko {capacity} różnych ułamków.",
+    "csvIndex": "Lp.",
+    "csvValue": "Wartość",
+    "csvDistribution": "Rozkład",
+    "csvStatMetric": "Statystyka",
+    "csvStatValue": "Wartość Zbiorcza"
+  }
+}

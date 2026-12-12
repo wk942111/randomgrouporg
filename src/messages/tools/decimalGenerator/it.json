@@ -1,0 +1,244 @@
+{
+  "name": "Generatore di Decimali Casuali",
+  "summary": "Genera decimali casuali con distribuzione uniforme o normale (Box-Muller), 1–6 cifre decimali, statistiche live ed esportazione locale TXT/CSV.",
+  "seoKeywords": {
+    "primary": "generatore di decimali casuali",
+    "secondary": [
+      "distribuzione uniforme continua",
+      "distribuzione normale gaussiana",
+      "numeri decimali online",
+      "campionamento virgola mobile"
+    ]
+  },
+  "meta": {
+    "title": "Generatore di Decimali Casuali — Distribuzione Normale",
+    "description": "Generatore di decimali casuali gratis per distribuzione uniforme continua e distribuzione normale gaussiana. Crea 1–500 valori, 1–6 decimali e scarica CSV."
+  },
+  "title": "Generatore di Decimali Casuali",
+  "subtitle": "Crea campioni continui in distribuzione uniforme o normale gaussiana con trasformazione Box-Muller e Web Crypto a 53 bit, completi di statistiche descrittive in tempo reale.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Generatore di Decimali Casuali",
+    "howTo": "Come Creare Numeri Decimali Online in 3 Passaggi",
+    "useCases": "Usi della Distribuzione Uniforme Continua e Normale",
+    "faq": "Domande su Decimali e Distribuzioni Casuali"
+  },
+  "directAnswer": "Un generatore di decimali casuali produce campioni continui in virgola mobile nel browser usando entropia Web Crypto a 53 bit invece di Math.random(). Crea da 1 a 500 valori con 1 a 6 cifre decimali in distribuzione uniforme o normale Box-Muller, verifica media, mediana e deviazione standard live ed esporta localmente.",
+  "features": [
+    "Passaggio immediato tra distribuzione uniforme continua U(a, b) e distribuzione normale gaussiana N(μ, σ) via Box-Muller",
+    "Costruzione di float a 53 bit da window.crypto.getRandomValues() senza distorsioni di modulo",
+    "Precisione da 1 a 6 cifre decimali, lotti da 1 a 500 campioni, ordinamento e modalità senza duplicati",
+    "Limiti morbidi opzionali in modalità normale e preset pronti come [0, 1], [0, 100], N(0, 1) e N(100, 15)",
+    "Statistiche descrittive in tempo reale (minimo, massimo, media, mediana, deviazione standard campionaria) ed export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Dimensione Lotto",
+      "value": "1 a 500 decimali per estrazione"
+    },
+    {
+      "label": "Precisione Decimale",
+      "value": "1 a 6 cifre decimali"
+    },
+    {
+      "label": "Motore Statistico",
+      "value": "Web Crypto 53 bit · Uniforme e Box-Muller"
+    },
+    {
+      "label": "Privacy ed Export",
+      "value": "100% locale nel browser · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Seleziona distribuzione e parametri",
+      "description": "Scegli tra Uniforme e Normale (Gaussiana). Inserisci minimo e massimo in modalità uniforme, oppure media μ, deviazione standard σ ed eventuali limiti morbidi."
+    },
+    {
+      "title": "Imposta cifre decimali, quantità e ordine",
+      "description": "Configura da 1 a 6 cifre decimali, imposta da 1 a 500 valori e scegli tra ordine casuale, crescente o decrescente, con opzione di valori unici."
+    },
+    {
+      "title": "Genera, controlla le statistiche ed esporta",
+      "description": "Clicca Genera Decimali per eseguire il campionamento locale Web Crypto. Verifica minimo, massimo, media, mediana e deviazione standard, poi copia o salva in TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Simulazioni Monte Carlo e distribuzione uniforme continua",
+      "description": "Estrai probabilità uniformi su [0, 1] o intervalli personalizzati per modelli di rischio, integrazione numerica e test A/B imparziali."
+    },
+    {
+      "title": "Dataset a campana con distribuzione normale gaussiana",
+      "description": "Genera voti sintetici, rumore di misura o letture di controllo qualità intorno alla media μ e dispersione σ per fogli di calcolo e lezioni di statistica."
+    },
+    {
+      "title": "Test QA e numeri decimali online",
+      "description": "Produci prezzi, pesi o coordinate ordinate e senza duplicati con 1 a 6 cifre decimali esatte per verificare form, grafici e parser CSV."
+    },
+    {
+      "title": "Modellazione tecnica e campionamento virgola mobile",
+      "description": "Simula tolleranze di laboratorio o variazioni finanziarie con limiti morbidi opzionali che mantengono i valori estremi entro intervalli fisici realistici."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce un generatore di decimali casuali la precisione uniforme a 53 bit?",
+      "answer": "Combinando un intero a 21 bit e uno a 32 bit ottenuti da window.crypto.getRandomValues() si ottiene una mantissa IEEE-754 a 53 bit divisa per 2⁵³, coprendo ogni frazione in [0, 1) senza la prevedibilità di Math.random()."
+    },
+    {
+      "question": "Come calcola la distribuzione normale gaussiana tramite Box-Muller?",
+      "answer": "La trasformazione Box-Muller accoppia due float uniformi indipendenti U₁ e U₂ sull'intervallo aperto (0, 1) tramite √(-2 ln U₁) · cos(2π U₂) per creare variabili normali standard N(0, 1) scalate poi con μ + σ · Z."
+    },
+    {
+      "question": "Cosa fanno i limiti morbidi opzionali nella distribuzione normale?",
+      "answer": "I limiti morbidi ricampionano fino a 80 volte i valori normali fuori intervallo per seguire una campana troncata, limitando dolcemente solo le code estreme affinché il calcolo non si blocchi mai."
+    },
+    {
+      "question": "Come viene calcolata la deviazione standard nelle schede statistiche?",
+      "answer": "Le statistiche in tempo reale riportano la deviazione standard campionaria corretta di Bessel (denominatore n − 1) per lotti di almeno 2 valori, insieme a minimo, massimo, media aritmetica e mediana."
+    },
+    {
+      "question": "Quando il campionamento virgola mobile rifiuta richieste di numeri decimali online unici?",
+      "answer": "Con cifre decimali fisse, ogni intervallo finito contiene una griglia finita di valori distinti; ad esempio [0, 1] a 2 decimali offre 101 valori da 0.00 a 1.00, e chiederne di più mostra un avviso immediato."
+    },
+    {
+      "question": "I parametri o i decimali generati vengono inviati a server esterni?",
+      "answer": "Ogni chiamata Web Crypto, trasformazione Box-Muller, calcolo statistico ed esportazione TXT o CSV avviene al 100% localmente nella memoria del browser, senza inviare alcun dato a server esterni."
+    }
+  ],
+  "guide": {
+    "title": "Riferimento Matematico: Distribuzione Uniforme e Normale",
+    "intro": "Il generatore di decimali casuali unisce entropia Web Crypto a 53 bit e formule analitiche esatte per campionamento uniforme e gaussiano. Esplora la regola empirica 68-95-99,7, i momenti uniformi e il confronto tra distribuzioni.",
+    "mathTableTitle": "Regola Empirica 68-95-99,7 della Normale e Parametri Uniformi",
+    "colParameter": "Distribuzione / Fascia",
+    "colFormula": "Formula Esatta",
+    "colExactValue": "Valore Teorico",
+    "colNotes": "Significato Statistico",
+    "mathRows": {
+      "sigma1": {
+        "name": "Fascia Normale ±1σ",
+        "note": "Probabilità esatta del 68,27% entro una deviazione standard da μ; il 31,73% si trova nelle due code."
+      },
+      "sigma2": {
+        "name": "Fascia Normale ±2σ",
+        "note": "Copertura esatta del 95,45% entro due deviazioni standard da μ; solo il 4,55% ricade all'esterno."
+      },
+      "sigma3": {
+        "name": "Fascia Normale ±3σ",
+        "note": "Quasi ogni campione a campana cade qui; appena lo 0,27% (circa 1 su 370) supera ±3σ."
+      },
+      "uniformMean": {
+        "name": "Media Uniforme U(a, b)",
+        "note": "Punto medio esatto di [a, b]; ogni sottointervallo di pari ampiezza ha la stessa probabilità."
+      },
+      "uniformVar": {
+        "name": "Varianza Uniforme U(a, b)",
+        "note": "Su U(0, 1) la varianza teorica è 1/12 (0,083333) e la deviazione standard teorica è circa 0,288675."
+      }
+    },
+    "compareTitle": "Intero Casuale vs Decimale Uniforme vs Decimale Normale (Box-Muller)",
+    "compareIntro": "Usa interi discreti per conteggi, decimali uniformi per probabilità continua piatta e decimali normali quando le misure si concentrano naturalmente attorno a una media.",
+    "compareColFactor": "Criterio",
+    "compareColInteger": "Intero Casuale",
+    "compareColUniform": "Decimale Uniforme",
+    "compareColNormal": "Decimale Normale (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Dominio di Uscita",
+        "integer": "Interi discreti in [a, b]",
+        "uniform": "Decimali continui in [a, b]",
+        "normal": "Reale illimitato (−∞, +∞) o con limiti"
+      },
+      "shape": {
+        "label": "Forma di Densità",
+        "integer": "Barre discrete uguali (1 / N)",
+        "uniform": "Rettangolo piatto: f(x) = 1 / (b − a)",
+        "normal": "Campana simmetrica centrata su μ"
+      },
+      "method": {
+        "label": "Algoritmo",
+        "integer": "Campionamento per rifiuto Web Crypto",
+        "uniform": "Float a 53 bit scalato su (b − a)",
+        "normal": "Trasformazione Box-Muller su (0, 1)"
+      },
+      "bestFor": {
+        "label": "Scenari Migliori",
+        "integer": "Lotterie, dadi, ID e conteggi",
+        "uniform": "Monte Carlo, probabilità e prezzi test",
+        "normal": "Voti, rumore sensori e varianza naturale"
+      }
+    },
+    "algorithmTitle": "Trasformazione Box-Muller e Scalatura Continua",
+    "algorithmBody": "La modalità uniforme scala linearmente una frazione Web Crypto a 53 bit su [a, b]. La modalità normale estrae coppie sull'aperto (0, 1) per mantenere finito ln(U₁), applica Box-Muller verso N(0, 1) e calcola X = μ + σ · Z.",
+    "privacyTitle": "Web Crypto a 53 Bit e Privacy Locale",
+    "privacyBody": "Tutti i valori nascono localmente da window.crypto.getRandomValues() senza Math.random(). Parametri, campioni generati e file TXT o CSV restano al 100% nella memoria del browser senza invii a server.",
+    "relatedToolsPrompt": "Servono interi casuali, estrazioni pesate o esercizi di matematica?",
+    "linkNumberGenerator": "Generatore di Numeri Casuali",
+    "linkWeightedPicker": "Selettore Casuale Ponderato",
+    "linkMathProblem": "Generatore di Problemi di Matematica",
+    "linkLotteryNumber": "Generatore di Numeri della Lotteria"
+  },
+  "ui": {
+    "modeLabel": "Modalità di distribuzione",
+    "modeUniform": "Uniforme",
+    "modeNormal": "Normale (Gaussiana)",
+    "modeUniformHint": "Ogni valore tra minimo e massimo ha esattamente la stessa densità di probabilità continua.",
+    "modeNormalHint": "Valori a campana centrati sulla media (μ) con deviazione standard (σ) via Box-Muller.",
+    "presetsLabel": "Preset:",
+    "presetUnit": "0 a 1",
+    "presetPercent": "0 a 100",
+    "presetSigned": "-1 a 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimo (a)",
+    "maxLabel": "Massimo (b)",
+    "meanLabel": "Media (μ)",
+    "stdDevLabel": "Deviazione standard (σ)",
+    "softBoundsLabel": "Applica limiti morbidi",
+    "softBoundsHint": "Ricampiona i valori normali fuori intervallo (fino a 80 tentativi) prima di limitare le code estreme.",
+    "clampMinLabel": "Limite inferiore",
+    "clampMaxLabel": "Limite superiore",
+    "decimalsLabel": "Cifre decimali",
+    "decimalsHint": "1 a 6 cifre",
+    "countLabel": "Quantità",
+    "countHint": "1 a 500 valori",
+    "sortLabel": "Ordinamento",
+    "sortNone": "Casuale",
+    "sortAsc": "Crescente",
+    "sortDesc": "Decrescente",
+    "uniqueLabel": "Solo valori unici (nessun duplicato)",
+    "uniqueHint": "Evita decimali arrotondati identici all'interno dello stesso lotto.",
+    "generateButton": "Genera Decimali",
+    "clearButton": "Pulisci",
+    "resultsTitle": "Decimali generati",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "emptyState": "Imposta i parametri della distribuzione uniforme o normale a sinistra e clicca Genera Decimali per ottenere campioni imparziali e statistiche live.",
+    "summaryUniform": "{count} decimali uniformi · [{min}, {max}] · {decimals} dec.",
+    "summaryNormal": "{count} decimali normali · μ={mean}, σ={stdDev} · {decimals} dec.",
+    "summaryNormalBounded": "{count} decimali normali · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} dec.",
+    "statsHeading": "Statistiche descrittive del campione",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Media",
+    "statMedian": "Mediana",
+    "statStdDev": "Dev. camp.",
+    "uniquePartialNote": "Generati {actual} di {requested} valori unici con la dispersione e precisione attuali.",
+    "clampedNote": "{count} campioni di coda estrema sono stati limitati morbidamente ai confini.",
+    "errorInvalidRange": "Inserisci limiti finiti con il Minimo strettamente inferiore al Massimo.",
+    "errorInvalidCount": "Inserisci una quantità compresa tra 1 e {max}.",
+    "errorInvalidDecimals": "Scegli tra 1 e {max} cifre decimali.",
+    "errorInvalidMean": "Inserisci un numero finito valido per la Media (μ).",
+    "errorInvalidStdDev": "La deviazione standard (σ) deve essere un numero positivo finito.",
+    "errorInvalidClampRange": "Il limite inferiore deve essere strettamente inferiore al limite superiore.",
+    "errorNotEnoughUnique": "In questo intervallo esistono solo {capacity} decimali distinti alla precisione scelta.",
+    "csvIndex": "Indice",
+    "csvValue": "Valore",
+    "csvDistribution": "Distribuzione",
+    "csvStatMetric": "Statistica",
+    "csvStatValue": "Valore Riepilogo"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "name": "Random Decimal Generator",
+  "summary": "Generate continuous uniform or normal (Box-Muller) random decimals with 1–6 decimal places, live sample statistics, and local TXT/CSV export.",
+  "seoKeywords": {
+    "primary": "random decimal generator",
+    "secondary": [
+      "uniform decimal generator",
+      "normal distribution generator",
+      "gaussian random numbers",
+      "floating point randomizer"
+    ]
+  },
+  "meta": {
+    "title": "Random Decimal Generator — Uniform & Normal Distribution",
+    "description": "Free random decimal generator for continuous uniform and normal distribution samples. Pick 1–500 values, 1–6 decimal places, live stats, and local CSV export."
+  },
+  "title": "Random Decimal Generator",
+  "subtitle": "Generate cryptographically unbiased continuous uniform decimals or Gaussian normal samples via Box-Muller transform, complete with live descriptive statistics in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random Decimal Generator Specifications",
+    "howTo": "How to Generate Uniform & Normal Decimals",
+    "useCases": "Popular Uniform & Normal Distribution Uses",
+    "faq": "Random Decimal & Distribution Questions"
+  },
+  "directAnswer": "A random decimal generator creates continuous floating-point samples in your browser using 53-bit Web Crypto entropy rather than Math.random(). Generate 1 to 500 decimals with 1 to 6 decimal places under either a custom uniform range or a Box-Muller normal distribution, inspect live mean, median, and standard deviation, and export locally.",
+  "features": [
+    "Switch between continuous uniform distribution U(a, b) and Gaussian normal distribution N(μ, σ) powered by Box-Muller transform",
+    "Full 53-bit IEEE-754 uniform float construction from browser crypto.getRandomValues() with zero modulo bias",
+    "Configurable precision from 1 to 6 decimal places, batch size from 1 to 500 samples, optional deduplication, and ascending/descending sort",
+    "Optional soft truncation range for normal samples plus quick presets such as [0, 1], [0, 100], N(0, 1), and N(100, 15)",
+    "Real-time descriptive statistics (minimum, maximum, sample mean, median, and sample standard deviation) with TXT and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Sample Capacity",
+      "value": "1 to 500 decimals per draw"
+    },
+    {
+      "label": "Decimal Precision",
+      "value": "1 to 6 decimal places"
+    },
+    {
+      "label": "Distribution Engine",
+      "value": "53-bit Web Crypto · Uniform & Box-Muller"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select a distribution and parameters",
+      "description": "Toggle between Uniform and Normal (Gaussian) modes. Enter minimum and maximum bounds for uniform sampling, or specify mean μ, standard deviation σ, and optional soft bounds for bell-curve samples."
+    },
+    {
+      "title": "Configure decimal places, count, and order",
+      "description": "Choose 1 to 6 decimal places, set the sample size between 1 and 500, and decide whether to preserve draw order, sort values ascending or descending, or require unique rounded decimals."
+    },
+    {
+      "title": "Generate, review statistics, and export",
+      "description": "Click Generate Decimals to run browser-local Web Crypto sampling. Review the live minimum, maximum, mean, median, and sample standard deviation cards, then copy or export TXT and CSV files."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte Carlo trials & uniform decimal generator",
+      "description": "Draw flat-probability values on [0, 1] or custom intervals to seed risk simulations, numerical integration exercises, and randomized A/B allocation checks."
+    },
+    {
+      "title": "Bell-curve datasets & normal distribution generator",
+      "description": "Produce synthetic test scores, measurement noise, or quality-control readings centered around a target mean μ and spread σ for spreadsheets and statistics labs."
+    },
+    {
+      "title": "Sensor noise & gaussian random numbers",
+      "description": "Simulate laboratory tolerances, biometric variance, or financial return shocks with optional soft range bounds so outliers stay within realistic physical limits."
+    },
+    {
+      "title": "QA test fixtures & floating point randomizer",
+      "description": "Generate sorted or unique decimal prices, weights, and coordinates with exact 1 to 6 decimal precision to stress-test forms, charts, and CSV parsers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a random decimal generator guarantee 53-bit uniform precision?",
+      "answer": "Combining a 21-bit integer and a 32-bit integer from window.crypto.getRandomValues() produces an exact 53-bit IEEE-754 mantissa divided by 2⁵³. That covers every distinct double-precision fraction in [0, 1) without Math.random() predictability."
+    },
+    {
+      "question": "How are gaussian random numbers computed using the Box-Muller transform?",
+      "answer": "Box-Muller pairs two independent open-interval (0, 1) uniform floats U₁ and U₂ and transforms them into independent standard normal variates via √(-2 ln U₁) · cos(2π U₂), then scales each value by μ + σ · Z."
+    },
+    {
+      "question": "What does the optional soft truncation range do in the normal distribution generator?",
+      "answer": "Soft bounds resample normal draws that fall outside your chosen minimum and maximum so values follow a truncated bell curve. If extreme bounds sit many standard deviations away, tail draws are clamped cleanly after 80 attempts so generation never stalls."
+    },
+    {
+      "question": "How is sample standard deviation calculated in the live summary cards?",
+      "answer": "Live statistics report the unbiased sample standard deviation using Bessel's correction with denominator n − 1 for batches of 2 or more values, alongside exact minimum, maximum, arithmetic mean, and median."
+    },
+    {
+      "question": "When can a floating point randomizer reject a unique-values request?",
+      "answer": "At a fixed decimal precision, every finite interval contains a finite grid of distinct rounded values—for example, [0, 1] at 2 decimal places holds 101 unique values from 0.00 through 1.00. Requesting more unique values than the grid holds triggers a clear validation warning."
+    },
+    {
+      "question": "Are my distribution parameters or generated decimal datasets uploaded to any server?",
+      "answer": "Every Web Crypto call, Box-Muller transformation, descriptive statistic calculation, and CSV export runs strictly inside your browser memory. Zero parameters or generated samples ever leave your device."
+    }
+  ],
+  "guide": {
+    "title": "Uniform & Normal Distribution Mathematical Reference",
+    "intro": "This random decimal generator pairs 53-bit browser entropy with exact analytical formulas for continuous uniform and Gaussian sampling. Review standard normal coverage intervals, uniform moments, and distribution selection guidelines below.",
+    "mathTableTitle": "Normal 68-95-99.7 Empirical Rule & Uniform Distribution Parameters",
+    "colParameter": "Distribution / Band",
+    "colFormula": "Exact Formula",
+    "colExactValue": "Exact Value",
+    "colNotes": "Statistical Meaning",
+    "mathRows": {
+      "sigma1": {
+        "name": "Normal ±1σ Band",
+        "note": "Exact probability mass within one standard deviation of μ; 31.73% lies in both tails combined."
+      },
+      "sigma2": {
+        "name": "Normal ±2σ Band",
+        "note": "Exact coverage within two standard deviations of μ; 4.55% falls outside this central range."
+      },
+      "sigma3": {
+        "name": "Normal ±3σ Band",
+        "note": "Nearly all bell-curve samples land here; only 0.27% (about 1 in 370) exceeds ±3σ."
+      },
+      "uniformMean": {
+        "name": "Uniform Mean U(a, b)",
+        "note": "Exact midpoint of the interval [a, b]; every sub-interval of equal width holds identical probability."
+      },
+      "uniformVar": {
+        "name": "Uniform Variance U(a, b)",
+        "note": "For U(0, 1), variance is 1/12 (0.083333) and theoretical standard deviation is approximately 0.288675."
+      }
+    },
+    "compareTitle": "Random Integer vs. Uniform Decimal vs. Normal Decimal (Box-Muller)",
+    "compareIntro": "Pick discrete integers for counting steps, uniform decimals for flat continuous probability, and Gaussian decimals when measurements cluster naturally near an average.",
+    "compareColFactor": "Comparison Factor",
+    "compareColInteger": "Random Integer",
+    "compareColUniform": "Uniform Decimal",
+    "compareColNormal": "Normal Decimal (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Output Domain",
+        "integer": "Discrete whole numbers in [a, b]",
+        "uniform": "Continuous decimals in [a, b]",
+        "normal": "Unbounded (−∞, +∞) or soft-bounded"
+      },
+      "shape": {
+        "label": "Density Shape",
+        "integer": "Flat discrete bars (1 / N each)",
+        "uniform": "Flat rectangle: f(x) = 1 / (b − a)",
+        "normal": "Symmetric bell curve centered at μ"
+      },
+      "method": {
+        "label": "Sampling Algorithm",
+        "integer": "Web Crypto rejection sampling",
+        "uniform": "53-bit float scaled by (b − a)",
+        "normal": "Box-Muller polar transform on (0, 1)"
+      },
+      "bestFor": {
+        "label": "Best Scenarios",
+        "integer": "Raffle tickets, dice, IDs, counts",
+        "uniform": "Probabilities, Monte Carlo, test prices",
+        "normal": "Exam scores, lab noise, natural variance"
+      }
+    },
+    "algorithmTitle": "Box-Muller Transform & Continuous Scaling",
+    "algorithmBody": "Uniform mode scales a 53-bit Web Crypto fraction linearly across [a, b]. Normal mode draws pairs of strictly open (0, 1) floats U₁ and U₂ so ln(U₁) stays finite, maps them via Box-Muller into N(0, 1), and applies X = μ + σ · Z.",
+    "privacyTitle": "53-Bit Web Crypto & Zero-Upload Boundary",
+    "privacyBody": "All random numbers are derived locally from window.crypto.getRandomValues() without Math.random(). Distribution settings, generated datasets, and TXT/CSV downloads remain 100% inside browser memory with zero server uploads.",
+    "relatedToolsPrompt": "Need discrete integers, weighted odds, or math drills?",
+    "linkNumberGenerator": "Random Number Generator",
+    "linkWeightedPicker": "Weighted Random Picker",
+    "linkMathProblem": "Random Math Problem Generator",
+    "linkLotteryNumber": "Lottery Number Generator"
+  },
+  "ui": {
+    "modeLabel": "Distribution mode",
+    "modeUniform": "Uniform",
+    "modeNormal": "Normal (Gaussian)",
+    "modeUniformHint": "Every value between Minimum and Maximum has an equal continuous probability.",
+    "modeNormalHint": "Bell-curve values centered around Mean (μ) with spread Standard Deviation (σ) via Box-Muller.",
+    "presetsLabel": "Presets:",
+    "presetUnit": "0 to 1",
+    "presetPercent": "0 to 100",
+    "presetSigned": "-1 to 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Mean (μ)",
+    "stdDevLabel": "Std. deviation (σ)",
+    "softBoundsLabel": "Apply soft range bounds",
+    "softBoundsHint": "Resamples out-of-range normal draws (up to 80 tries) before clamping extreme tails.",
+    "clampMinLabel": "Lower bound",
+    "clampMaxLabel": "Upper bound",
+    "decimalsLabel": "Decimal places",
+    "decimalsHint": "1 to 6 places",
+    "countLabel": "Sample count",
+    "countHint": "1 to 500 values",
+    "sortLabel": "Sort order",
+    "sortNone": "Random",
+    "sortAsc": "Ascending",
+    "sortDesc": "Descending",
+    "uniqueLabel": "Unique values only (no duplicates)",
+    "uniqueHint": "Prevents identical rounded decimals within the same batch.",
+    "generateButton": "Generate Decimals",
+    "clearButton": "Clear",
+    "resultsTitle": "Generated decimals",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Choose Uniform or Normal distribution parameters on the left, then click Generate Decimals to create cryptographically fair samples and live summary statistics.",
+    "summaryUniform": "{count} uniform decimals · [{min}, {max}] · {decimals} dp",
+    "summaryNormal": "{count} normal decimals · μ={mean}, σ={stdDev} · {decimals} dp",
+    "summaryNormalBounded": "{count} normal decimals · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} dp",
+    "statsHeading": "Sample descriptive statistics",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Mean",
+    "statMedian": "Median",
+    "statStdDev": "Sample SD",
+    "uniquePartialNote": "Generated {actual} of {requested} unique values within the current spread and precision.",
+    "clampedNote": "{count} extreme tail samples were softly clamped to the target bounds.",
+    "errorInvalidRange": "Enter finite bounds with Minimum strictly less than Maximum.",
+    "errorInvalidCount": "Enter a sample count between 1 and {max}.",
+    "errorInvalidDecimals": "Choose between 1 and {max} decimal places.",
+    "errorInvalidMean": "Enter a valid finite number for Mean (μ).",
+    "errorInvalidStdDev": "Standard deviation (σ) must be a positive finite number.",
+    "errorInvalidClampRange": "Lower bound must be strictly less than Upper bound.",
+    "errorNotEnoughUnique": "Only {capacity} distinct decimals exist in this range at the chosen precision.",
+    "csvIndex": "Index",
+    "csvValue": "Value",
+    "csvDistribution": "Distribution",
+    "csvStatMetric": "Statistic",
+    "csvStatValue": "Summary Value"
+  }
+}

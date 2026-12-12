@@ -1,0 +1,244 @@
+{
+  "name": "Trình Tạo Số Thập Phân",
+  "summary": "Tạo số thập phân theo phân phối đều liên tục hoặc phân phối chuẩn (Box-Muller), 1–6 chữ số, thống kê trực tiếp và xuất TXT/CSV tại chỗ.",
+  "seoKeywords": {
+    "primary": "tạo số thập phân",
+    "secondary": [
+      "phân phối đều liên tục",
+      "phân phối chuẩn gauss",
+      "lấy mẫu số thực",
+      "dấu phẩy động online"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Số Thập Phân — Phân Phối Đều & Chuẩn Gauss",
+    "description": "Công cụ tạo số thập phân miễn phí cho phân phối đều liên tục và phân phối chuẩn Gauss. Sinh 1–500 giá trị, 1–6 chữ số, thống kê trực tiếp và xuất CSV tại chỗ."
+  },
+  "title": "Công Cụ Tạo Số Thập Phân Ngẫu Nhiên",
+  "subtitle": "Sinh mẫu phân phối đều hoặc chuẩn Gauss theo Box-Muller bằng Web Crypto 53-bit kèm thống kê mô tả trực tiếp trên trình duyệt.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Công Cụ Tạo Số Thập Phân",
+    "howTo": "Cách Lấy Mẫu Số Thực Trực Tuyến",
+    "useCases": "Ứng Dụng Phân Phối Đều & Chuẩn Gauss",
+    "faq": "Câu Hỏi Về Thập Phân & Phân Phối"
+  },
+  "directAnswer": "Công cụ tạo số thập phân sinh mẫu thực liên tục ngay trên trình duyệt nhờ Web Crypto 53-bit thay cho Math.random(). Chọn 1–500 số với 1–6 chữ số theo phân phối đều hoặc chuẩn Box-Muller, xem trung bình, trung vị, độ lệch chuẩn và xuất cục bộ.",
+  "features": [
+    "Chuyển nhanh giữa phân phối đều liên tục U(a, b) và chuẩn Gauss N(μ, σ) theo Box-Muller",
+    "Xây dựng số thực IEEE-754 đủ 53-bit từ window.crypto.getRandomValues(), không sai lệch modulo",
+    "Tùy chỉnh 1–6 chữ số thập phân, 1–500 mẫu, sắp xếp tăng/giảm và lọc trùng lặp",
+    "Hỗ trợ biên cắt mềm tùy chọn cho phân phối chuẩn cùng mẫu nhanh [0, 1], [0, 100], N(0, 1), N(100, 15)",
+    "Thống kê mô tả trực tiếp (min, max, trung bình, trung vị, độ lệch chuẩn mẫu) và xuất TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Cỡ Mẫu",
+      "value": "1–500 số mỗi đợt"
+    },
+    {
+      "label": "Độ Chính Xác",
+      "value": "1–6 chữ số thập phân"
+    },
+    {
+      "label": "Bộ Máy",
+      "value": "Web Crypto 53-bit · Đều & Box-Muller"
+    },
+    {
+      "label": "Riêng Tư & Xuất",
+      "value": "100% tại trình duyệt · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn phân phối và tham số",
+      "description": "Chọn Đều (nhập min, max) hoặc Chuẩn Gauss (nhập μ, σ và biên mềm tùy chọn)."
+    },
+    {
+      "title": "Đặt chữ số, cỡ mẫu và sắp xếp",
+      "description": "Chọn 1–6 chữ số, 1–500 mẫu, thứ tự ngẫu nhiên/tăng/giảm hoặc không trùng lặp."
+    },
+    {
+      "title": "Sinh mẫu, xem thống kê và xuất",
+      "description": "Nhấn Tạo để lấy mẫu Web Crypto cục bộ, xem thẻ thống kê rồi sao chép hoặc tải TXT/CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte Carlo & phân phối đều liên tục",
+      "description": "Lấy xác suất đồng đều trên [0, 1] hoặc đoạn tùy chỉnh cho mô hình rủi ro, tích phân số và thử nghiệm A/B."
+    },
+    {
+      "title": "Dữ liệu hình chuông & phân phối chuẩn gauss",
+      "description": "Tạo điểm thi giả lập, nhiễu đo lường hoặc dữ liệu chất lượng quanh μ và σ cho bảng tính và thực hành."
+    },
+    {
+      "title": "Kiểm thử QA & dấu phẩy động online",
+      "description": "Sinh giá, khối lượng hoặc tọa độ 1–6 chữ số đã sắp xếp hoặc duy nhất để kiểm tra biểu mẫu và CSV."
+    },
+    {
+      "title": "Giảng dạy thống kê & lấy mẫu số thực",
+      "description": "Thử nhiều cỡ mẫu ngay trên lớp và đối chiếu trung bình, độ lệch chuẩn trực tiếp để minh họa dao động."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Công cụ tạo số thập phân đạt độ chính xác 53-bit ra sao?",
+      "answer": "Thuật toán ghép số nguyên 21-bit và 32-bit từ window.crypto.getRandomValues() thành định trị 53-bit chia 2⁵³, phủ đủ [0, 1) không dùng Math.random()."
+    },
+    {
+      "question": "Phân phối chuẩn gauss dùng Box-Muller tính thế nào?",
+      "answer": "Box-Muller lấy cặp đều độc lập U₁, U₂ trên (0, 1), tính √(-2 ln U₁) · cos(2π U₂) ra N(0, 1) rồi quy đổi μ + σ · Z."
+    },
+    {
+      "question": "Biên cắt mềm trong chế độ chuẩn dùng để làm gì?",
+      "answer": "Biên mềm lấy mẫu lại tối đa 80 lần khi vượt ngưỡng để tạo chuẩn cắt cụt, chỉ kẹp nhẹ đuôi xa tránh treo máy."
+    },
+    {
+      "question": "Độ lệch chuẩn mẫu trên thẻ thống kê tính theo công thức nào?",
+      "answer": "Từ 2 giá trị trở lên, hệ thống dùng độ lệch chuẩn mẫu hiệu chỉnh Bessel (mẫu số n − 1) cùng min, max, trung bình và trung vị."
+    },
+    {
+      "question": "Khi nào dấu phẩy động online và lấy mẫu số thực báo thiếu giá trị duy nhất?",
+      "answer": "Mỗi đoạn hữu hạn ở độ chính xác cố định chỉ có số điểm hữu hạn, như [0, 1] 2 chữ số có 101 giá trị (0.00–1.00); vượt mức sẽ báo lỗi."
+    },
+    {
+      "question": "Tham số hoặc dữ liệu đã tạo có gửi lên máy chủ không?",
+      "answer": "Mọi lệnh Web Crypto, biến đổi Box-Muller, tính thống kê và xuất TXT/CSV chạy 100% cục bộ trong trình duyệt, không gửi dữ liệu ra ngoài."
+    }
+  ],
+  "guide": {
+    "title": "Tham Chiếu Toán Học: Phân Phối Đều & Chuẩn",
+    "intro": "Trình tạo số thập phân kết hợp entropy 53-bit của trình duyệt với công thức giải tích đều và chuẩn Gauss. Xem quy tắc 68-95-99,7, mô-men đều và bảng so sánh dưới đây.",
+    "mathTableTitle": "Quy Tắc 68-95-99,7 & Tham Số Phân Phối Đều",
+    "colParameter": "Phân Phối / Dải",
+    "colFormula": "Công Thức",
+    "colExactValue": "Giá Trị Lý Thuyết",
+    "colNotes": "Ý Nghĩa Thống Kê",
+    "mathRows": {
+      "sigma1": {
+        "name": "Dải Chuẩn ±1σ",
+        "note": "Chính xác 68,27% nằm trong 1 độ lệch chuẩn quanh μ; hai đuôi ngoài chiếm 31,73%."
+      },
+      "sigma2": {
+        "name": "Dải Chuẩn ±2σ",
+        "note": "Chính xác 95,45% nằm trong 2 độ lệch chuẩn quanh μ; chỉ 4,55% rơi ngoài."
+      },
+      "sigma3": {
+        "name": "Dải Chuẩn ±3σ",
+        "note": "Hầu hết mẫu nằm trong dải này; chỉ 0,27% (khoảng 1/370) vượt ±3σ."
+      },
+      "uniformMean": {
+        "name": "Trung Bình U(a, b)",
+        "note": "Đúng bằng trung điểm (a + b)/2; mọi đoạn con cùng độ rộng có xác suất như nhau."
+      },
+      "uniformVar": {
+        "name": "Phương Sai U(a, b)",
+        "note": "Trên U(0, 1), phương sai bằng 1/12 (0,083333) và độ lệch chuẩn khoảng 0,288675."
+      }
+    },
+    "compareTitle": "Số Nguyên vs. Thập Phân Đều vs. Thập Phân Chuẩn (Box-Muller)",
+    "compareIntro": "Chọn số nguyên cho đếm rời rạc, thập phân đều cho mật độ phẳng, và chuẩn khi dữ liệu tụ quanh giá trị trung bình.",
+    "compareColFactor": "Tiêu Chí",
+    "compareColInteger": "Số Nguyên",
+    "compareColUniform": "Thập Phân Đều",
+    "compareColNormal": "Thập Phân Chuẩn (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Miền Giá Trị",
+        "integer": "Nguyên rời rạc [a, b]",
+        "uniform": "Thập phân liên tục [a, b]",
+        "normal": "(−∞, +∞) hoặc cắt mềm"
+      },
+      "shape": {
+        "label": "Mật Độ",
+        "integer": "Cột rời rạc bằng nhau (1/N)",
+        "uniform": "Chữ nhật phẳng 1/(b − a)",
+        "normal": "Hình chuông đối xứng tại μ"
+      },
+      "method": {
+        "label": "Thuật Toán",
+        "integer": "Lấy mẫu bác bỏ Web Crypto",
+        "uniform": "Float 53-bit theo (b − a)",
+        "normal": "Box-Muller trên (0, 1)"
+      },
+      "bestFor": {
+        "label": "Ứng Dụng",
+        "integer": "Bốc thăm, xúc xắc, mã ID",
+        "uniform": "Monte Carlo, xác suất, giá test",
+        "normal": "Điểm thi, nhiễu cảm biến"
+      }
+    },
+    "algorithmTitle": "Biến Đổi Box-Muller & Quy Đổi Tuyến Tính",
+    "algorithmBody": "Chế độ đều quy đổi tuyến tính phân số 53-bit trên [a, b]. Chế độ chuẩn lấy cặp trên (0, 1) để ln(U₁) hữu hạn, áp dụng Box-Muller ra N(0, 1) rồi tính X = μ + σ · Z.",
+    "privacyTitle": "Web Crypto 53-Bit & Không Tải Lên Máy Chủ",
+    "privacyBody": "Mọi giá trị tạo tại máy từ window.crypto.getRandomValues(), không dùng Math.random(). Tham số, kết quả và tệp TXT/CSV ở 100% trong trình duyệt, không gửi lên máy chủ.",
+    "relatedToolsPrompt": "Cần số nguyên, chọn có trọng số hoặc bài tập toán?",
+    "linkNumberGenerator": "Trình Tạo Số Ngẫu Nhiên",
+    "linkWeightedPicker": "Bộ Chọn Ngẫu Nhiên Có Trọng Số",
+    "linkMathProblem": "Trình Tạo Bài Tập Toán Ngẫu Nhiên",
+    "linkLotteryNumber": "Trình Tạo Số Xổ Số"
+  },
+  "ui": {
+    "modeLabel": "Chế độ phân phối",
+    "modeUniform": "Phân phối đều",
+    "modeNormal": "Phân phối chuẩn (Gauss)",
+    "modeUniformHint": "Mọi giá trị giữa Nhỏ nhất và Lớn nhất có mật độ xác suất liên tục hoàn toàn bằng nhau.",
+    "modeNormalHint": "Giá trị hình chuông quanh trung bình (μ) với độ lệch chuẩn (σ) qua biến đổi Box-Muller.",
+    "presetsLabel": "Mẫu nhanh:",
+    "presetUnit": "0 đến 1",
+    "presetPercent": "0 đến 100",
+    "presetSigned": "-1 đến 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Nhỏ nhất (a)",
+    "maxLabel": "Lớn nhất (b)",
+    "meanLabel": "Trung bình (μ)",
+    "stdDevLabel": "Độ lệch chuẩn (σ)",
+    "softBoundsLabel": "Áp dụng biên cắt mềm",
+    "softBoundsHint": "Lấy mẫu lại các giá trị chuẩn ngoài biên (tối đa 80 lần) trước khi kẹp nhẹ đuôi cực xa.",
+    "clampMinLabel": "Biên dưới",
+    "clampMaxLabel": "Biên trên",
+    "decimalsLabel": "Chữ số thập phân",
+    "decimalsHint": "1 đến 6 chữ số",
+    "countLabel": "Số lượng mẫu",
+    "countHint": "1 đến 500 giá trị",
+    "sortLabel": "Sắp xếp",
+    "sortNone": "Ngẫu nhiên",
+    "sortAsc": "Tăng dần",
+    "sortDesc": "Giảm dần",
+    "uniqueLabel": "Chỉ giá trị duy nhất (không trùng lặp)",
+    "uniqueHint": "Ngăn các số thập phân đã làm tròn trùng nhau trong cùng một đợt.",
+    "generateButton": "Tạo số thập phân",
+    "clearButton": "Xóa",
+    "resultsTitle": "Kết quả số thập phân",
+    "copyButton": "Sao chép",
+    "copied": "Đã chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "emptyState": "Chọn tham số phân phối đều hoặc chuẩn ở bên trái rồi nhấn Tạo số thập phân để nhận mẫu công bằng và thống kê trực tiếp.",
+    "summaryUniform": "{count} số đều · [{min}, {max}] · {decimals} chữ số",
+    "summaryNormal": "{count} số chuẩn · μ={mean}, σ={stdDev} · {decimals} chữ số",
+    "summaryNormalBounded": "{count} số chuẩn · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} chữ số",
+    "statsHeading": "Thống kê mô tả của mẫu",
+    "statMin": "Nhỏ nhất",
+    "statMax": "Lớn nhất",
+    "statMean": "Trung bình",
+    "statMedian": "Trung vị",
+    "statStdDev": "Độ lệch mẫu",
+    "uniquePartialNote": "Đã tạo {actual} trên {requested} giá trị duy nhất với độ phân tán và độ chính xác hiện tại.",
+    "clampedNote": "{count} mẫu đuôi cực xa đã được kẹp mềm vào trong khoảng biên.",
+    "errorInvalidRange": "Nhập hai giới hạn hữu hạn sao cho Nhỏ nhất phải nhỏ hơn hẳn Lớn nhất.",
+    "errorInvalidCount": "Nhập số lượng mẫu từ 1 đến {max}.",
+    "errorInvalidDecimals": "Chọn từ 1 đến {max} chữ số thập phân.",
+    "errorInvalidMean": "Nhập một số hữu hạn hợp lệ cho Trung bình (μ).",
+    "errorInvalidStdDev": "Độ lệch chuẩn (σ) phải là một số dương hữu hạn.",
+    "errorInvalidClampRange": "Biên dưới phải nhỏ hơn hẳn biên trên.",
+    "errorNotEnoughUnique": "Chỉ có {capacity} số thập phân phân biệt trong khoảng này ở độ chính xác đã chọn.",
+    "csvIndex": "STT",
+    "csvValue": "Giá trị",
+    "csvDistribution": "Phân phối",
+    "csvStatMetric": "Chỉ số",
+    "csvStatValue": "Giá trị tóm tắt"
+  }
+}

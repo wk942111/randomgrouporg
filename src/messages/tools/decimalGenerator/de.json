@@ -1,0 +1,244 @@
+{
+  "name": "Zufällige Dezimalzahlen Generator",
+  "summary": "Erzeuge stetige gleichverteilte oder normalverteilte (Box-Muller) Zufallsdezimalzahlen mit 1–6 Nachkommastellen, Live-Statistik und lokalem TXT/CSV-Export.",
+  "seoKeywords": {
+    "primary": "zufällige dezimalzahlen",
+    "secondary": [
+      "normalverteilung zufallszahlen",
+      "gleichverteilung dezimalzahlen",
+      "gleitkomma zufallsgenerator",
+      "gauß verteilung simulator"
+    ]
+  },
+  "meta": {
+    "title": "Zufällige Dezimalzahlen — Gleich- & Normalverteilung",
+    "description": "Kostenlos zufällige Dezimalzahlen für Gleichverteilung und Normalverteilung Zufallszahlen erzeugen: 1–500 Werte, 1–6 Nachkommastellen, Live-Statistik und CSV."
+  },
+  "title": "Generator für zufällige Dezimalzahlen",
+  "subtitle": "Erzeuge kryptografisch unverzerrte stetige Gleichverteilungs- oder Box-Muller-Normalverteilungswerte mit 53-Bit Web Crypto und sofortiger Stichprobenstatistik im Browser.",
+  "sectionTitles": {
+    "quickFacts": "Spezifikationen für zufällige Dezimalzahlen",
+    "howTo": "Gleich- & Normalverteilung Zufallszahlen erstellen",
+    "useCases": "Typische Anwendungen für Gleich- & Gauß-Verteilung",
+    "faq": "Häufige Fragen zu Dezimalzahlen & Verteilungen"
+  },
+  "directAnswer": "Ein Generator für zufällige Dezimalzahlen erzeugt stetige Gleitkomma-Stichproben lokal im Browser per 53-Bit Web Crypto statt Math.random(). Erstelle 1 bis 500 Werte mit 1 bis 6 Nachkommastellen als Gleichverteilung oder Box-Muller-Normalverteilung, prüfe Mittelwert, Median und Standardabweichung live und exportiere lokal.",
+  "features": [
+    "Direkter Wechsel zwischen stetiger Gleichverteilung U(a, b) und Gaußscher Normalverteilung N(μ, σ) per Box-Muller-Transformation",
+    "Exakte 53-Bit IEEE-754 Gleitkomma-Konstruktion aus window.crypto.getRandomValues() ohne Modulo-Verzerrung",
+    "Konfigurierbare 1 bis 6 Nachkommastellen, 1 bis 500 Werte pro Durchlauf, Sortierung und Duplikatfilter",
+    "Optionale weiche Bereichsgrenzen für Normalverteilung plus Presets wie [0, 1], [0, 100], N(0, 1) und N(100, 15)",
+    "Live-Stichprobenstatistik (Minimum, Maximum, Mittelwert, Median, Stichproben-Standardabweichung) mit TXT- und CSV-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Stichprobengröße",
+      "value": "1 bis 500 Dezimalzahlen"
+    },
+    {
+      "label": "Nachkommastellen",
+      "value": "1 bis 6 Stellen genau"
+    },
+    {
+      "label": "Zufalls-Engine",
+      "value": "53-Bit Web Crypto · Gleich & Box-Muller"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100% lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Verteilungsmodus und Parameter wählen",
+      "description": "Wechsle zwischen Gleichverteilung und Normalverteilung. Gib Minimum und Maximum für gleichmäßige Intervalle ein oder wähle Mittelwert μ, Standardabweichung σ sowie optionale Bereichsgrenzen."
+    },
+    {
+      "title": "Nachkommastellen, Anzahl und Sortierung einstellen",
+      "description": "Lege 1 bis 6 Nachkommastellen und 1 bis 500 Werte fest. Entscheide, ob die zufällige Reihenfolge bleibt, auf- oder absteigend sortiert wird oder nur eindeutige Werte entstehen."
+    },
+    {
+      "title": "Generieren, Statistik prüfen und exportieren",
+      "description": "Klicke auf Dezimalzahlen generieren für lokales Web-Crypto-Sampling. Prüfe Minimum, Maximum, Mittelwert, Median sowie Standardabweichung und exportiere TXT oder CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte-Carlo-Versuche & Gleichverteilung Dezimalzahlen",
+      "description": "Ziehe gleichwahrscheinliche Werte auf [0, 1] oder eigenen Intervallen für Risikoanalysen, numerische Integration und unverzerrte A/B-Test-Schwellen."
+    },
+    {
+      "title": "Glockenkurven-Daten & Normalverteilung Zufallszahlen",
+      "description": "Erzeuge synthetische Prüfungsergebnisse, Messrauschen oder Qualitätskontrollwerte um Zielmittelwert μ und Streuung σ für Tabellen und Statistikübungen."
+    },
+    {
+      "title": "Sensor-Simulation & Gauß Verteilung Simulator",
+      "description": "Modelliere Labortoleranzen, biometrische Streuung oder Finanzrenditen mit optionalen weichen Grenzen, damit Ausreißer innerhalb realistischer Grenzen bleiben."
+    },
+    {
+      "title": "QA-Testdaten & Gleitkomma Zufallsgenerator",
+      "description": "Erstelle sortierte oder eindeutige Preise, Gewichte und Koordinaten mit exakten 1 bis 6 Nachkommastellen zum Testen von Formularen, Diagrammen und CSV-Parsern."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie liefern zufällige Dezimalzahlen echte 53-Bit-Präzision?",
+      "answer": "Die Kombination einer 21-Bit- und einer 32-Bit-Ganzzahl aus window.crypto.getRandomValues() bildet eine vollständige 53-Bit-IEEE-754-Mantisse geteilt durch 2⁵³ und deckt [0, 1) ohne Math.random()-Muster ab."
+    },
+    {
+      "question": "Wie berechnet der Gauß Verteilung Simulator Normalverteilung Zufallszahlen mit Box-Muller?",
+      "answer": "Die Box-Muller-Methode verknüpft zwei unabhängige Zufallszahlen U₁ und U₂ aus dem offenen Intervall (0, 1) über √(-2 ln U₁) · cos(2π U₂) zu Standardnormalwerten N(0, 1) und skaliert sie mit μ + σ · Z."
+    },
+    {
+      "question": "Wozu dienen weiche Bereichsgrenzen im Normalverteilungsmodus?",
+      "answer": "Weiche Grenzen ziehen außerhalb liegende Normalwerte bis zu 80-mal neu, sodass eine gestutzte Glockenkurve entsteht; nur extreme Randwerte werden sanft an die Grenze gelegt, damit die Berechnung niemals hängt."
+    },
+    {
+      "question": "Wie wird die Stichproben-Standardabweichung in den Kennzahlen berechnet?",
+      "answer": "Die Live-Statistik berechnet ab 2 Werten die erwartungstreue Stichproben-Standardabweichung mit Bessel-Korrektur (Nenner n − 1) zusammen mit Minimum, Maximum, arithmetischem Mittelwert und Median."
+    },
+    {
+      "question": "Wann lehnt der Gleitkomma Zufallsgenerator eindeutige Werte ohne Duplikate ab?",
+      "answer": "Bei fester Dezimalzahl besitzt jedes endliche Intervall nur ein endliches Raster; [0, 1] mit 2 Nachkommastellen umfasst exakt 101 eindeutige Werte von 0.00 bis 1.00, weshalb höhere Anforderungen eine klare Warnung auslösen."
+    },
+    {
+      "question": "Werden Parameter oder erzeugte Dezimalzahlen an Server übertragen?",
+      "answer": "Sämtliche Web-Crypto-Aufrufe, Box-Muller-Transformationen, Statistikberechnungen und TXT/CSV-Exporte laufen zu 100% lokal im Arbeitsspeicher deines Browsers, ohne jegliche Datenübertragung an externe Server."
+    }
+  ],
+  "guide": {
+    "title": "Mathematische Referenz: Gleich- und Normalverteilung",
+    "intro": "Unser Generator für zufällige Dezimalzahlen verbindet 53-Bit-Browser-Entropie mit exakten analytischen Formeln für Gleich- und Gauß-Verteilung. Unten findest du die 68-95-99,7-Regel, Momente der Gleichverteilung und Auswahlhilfen.",
+    "mathTableTitle": "68-95-99,7-Regel der Normalverteilung & Parameter der Gleichverteilung",
+    "colParameter": "Verteilung / Bereich",
+    "colFormula": "Exakte Formel",
+    "colExactValue": "Theoretischer Wert",
+    "colNotes": "Statistische Bedeutung",
+    "mathRows": {
+      "sigma1": {
+        "name": "Normal ±1σ Bereich",
+        "note": "Exakte Wahrscheinlichkeit von 68,27% innerhalb einer Standardabweichung um μ; 31,73% liegen in beiden Rändern."
+      },
+      "sigma2": {
+        "name": "Normal ±2σ Bereich",
+        "note": "Exakte Abdeckung von 95,45% innerhalb von zwei Standardabweichungen um μ; 4,55% liegen außerhalb."
+      },
+      "sigma3": {
+        "name": "Normal ±3σ Bereich",
+        "note": "Nahezu alle Normalwerte landen hier; nur 0,27% (etwa 1 von 370) überschreiten ±3σ."
+      },
+      "uniformMean": {
+        "name": "Erwartungswert U(a, b)",
+        "note": "Exakter Mittelpunkt von [a, b]; jedes gleich breite Teilintervall hat identische Wahrscheinlichkeit."
+      },
+      "uniformVar": {
+        "name": "Varianz U(a, b)",
+        "note": "Auf U(0, 1) beträgt die Varianz 1/12 (0,083333) und die theoretische Standardabweichung ca. 0,288675."
+      }
+    },
+    "compareTitle": "Zufalls-Ganzzahl vs. Gleichverteilte Dezimalzahl vs. Normalverteilung (Box-Muller)",
+    "compareIntro": "Nutze diskrete Ganzzahlen zum Zählen, gleichverteilte Dezimalzahlen für flache Wahrscheinlichkeit und Normalwerte für natürliche Streuung um einen Mittelwert.",
+    "compareColFactor": "Kriterium",
+    "compareColInteger": "Zufalls-Ganzzahl",
+    "compareColUniform": "Gleichverteilte Dezimalzahl",
+    "compareColNormal": "Normalverteilung (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Wertebereich",
+        "integer": "Diskrete Ganzzahlen in [a, b]",
+        "uniform": "Stetige Dezimalzahlen in [a, b]",
+        "normal": "Unbegrenzt (−∞, +∞) oder weich begrenzt"
+      },
+      "shape": {
+        "label": "Dichteform",
+        "integer": "Flache diskrete Balken (je 1 / N)",
+        "uniform": "Flaches Rechteck: f(x) = 1 / (b − a)",
+        "normal": "Symmetrische Glockenkurve um μ"
+      },
+      "method": {
+        "label": "Algorithmus",
+        "integer": "Web-Crypto-Verwerfungssampling",
+        "uniform": "53-Bit-Float skaliert mit (b − a)",
+        "normal": "Box-Muller-Transformation auf (0, 1)"
+      },
+      "bestFor": {
+        "label": "Beste Einsätze",
+        "integer": "Lose, Würfel, IDs, Stückzahlen",
+        "uniform": "Monte Carlo, Wahrscheinlichkeiten, Preise",
+        "normal": "Noten, Messrauschen, Naturvarianz"
+      }
+    },
+    "algorithmTitle": "Box-Muller-Transformation & stetige Skalierung",
+    "algorithmBody": "Der Gleichverteilungsmodus skaliert einen 53-Bit-Web-Crypto-Wert linear auf [a, b]. Der Normalmodus zieht Paare streng aus (0, 1), damit ln(U₁) endlich bleibt, bildet sie per Box-Muller auf N(0, 1) ab und berechnet X = μ + σ · Z.",
+    "privacyTitle": "53-Bit Web Crypto & lokale Zero-Upload-Grenze",
+    "privacyBody": "Alle Zufallszahlen stammen lokal aus window.crypto.getRandomValues() ohne Math.random(). Parameter, generierte Datensätze und TXT/CSV-Downloads verlassen niemals den Browser-Speicher.",
+    "relatedToolsPrompt": "Brauchst du Ganzzahlen, gewichtete Ziehungen oder Matheaufgaben?",
+    "linkNumberGenerator": "Zufallszahlengenerator",
+    "linkWeightedPicker": "Gewichteter Zufallsauswähler",
+    "linkMathProblem": "Matheaufgaben-Generator",
+    "linkLotteryNumber": "Lottozahlen-Generator"
+  },
+  "ui": {
+    "modeLabel": "Verteilungsmodus",
+    "modeUniform": "Gleichverteilung",
+    "modeNormal": "Normalverteilung (Gauß)",
+    "modeUniformHint": "Jeder Wert zwischen Minimum und Maximum besitzt exakt dieselbe stetige Wahrscheinlichkeitsdichte.",
+    "modeNormalHint": "Glockenkurven-Werte um Mittelwert (μ) mit Standardabweichung (σ) per Box-Muller-Methode.",
+    "presetsLabel": "Vorlagen:",
+    "presetUnit": "0 bis 1",
+    "presetPercent": "0 bis 100",
+    "presetSigned": "-1 bis 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Mittelwert (μ)",
+    "stdDevLabel": "Standardabweichung (σ)",
+    "softBoundsLabel": "Weiche Bereichsgrenzen anwenden",
+    "softBoundsHint": "Zieht Werte außerhalb bis zu 80-mal neu, bevor extreme Ausläufer sanft begrenzt werden.",
+    "clampMinLabel": "Untergrenze",
+    "clampMaxLabel": "Obergrenze",
+    "decimalsLabel": "Nachkommastellen",
+    "decimalsHint": "1 bis 6 Stellen",
+    "countLabel": "Anzahl",
+    "countHint": "1 bis 500 Werte",
+    "sortLabel": "Sortierung",
+    "sortNone": "Zufällig",
+    "sortAsc": "Aufsteigend",
+    "sortDesc": "Absteigend",
+    "uniqueLabel": "Nur eindeutige Werte (keine Duplikate)",
+    "uniqueHint": "Verhindert identische gerundete Dezimalzahlen im selben Durchlauf.",
+    "generateButton": "Dezimalzahlen generieren",
+    "clearButton": "Leeren",
+    "resultsTitle": "Generierte Dezimalzahlen",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "emptyState": "Wähle links Parameter für Gleich- oder Normalverteilung und klicke auf Dezimalzahlen generieren für unverzerrte Stichproben und Live-Statistik.",
+    "summaryUniform": "{count} gleichverteilte Werte · [{min}, {max}] · {decimals} Dez.",
+    "summaryNormal": "{count} normalverteilte Werte · μ={mean}, σ={stdDev} · {decimals} Dez.",
+    "summaryNormalBounded": "{count} normalverteilte Werte · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} Dez.",
+    "statsHeading": "Deskriptive Stichprobenstatistik",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Mittelwert",
+    "statMedian": "Median",
+    "statStdDev": "Stichpr.-SD",
+    "uniquePartialNote": "Bei aktueller Streuung und Genauigkeit wurden {actual} von {requested} eindeutigen Werten erzeugt.",
+    "clampedNote": "{count} extreme Randwerte wurden sanft auf den Zielbereich begrenzt.",
+    "errorInvalidRange": "Gib endliche Grenzen ein, wobei Minimum strikt kleiner als Maximum ist.",
+    "errorInvalidCount": "Gib eine Anzahl zwischen 1 und {max} ein.",
+    "errorInvalidDecimals": "Wähle zwischen 1 und {max} Nachkommastellen.",
+    "errorInvalidMean": "Gib eine gültige endliche Zahl für den Mittelwert (μ) ein.",
+    "errorInvalidStdDev": "Die Standardabweichung (σ) muss eine positive endliche Zahl sein.",
+    "errorInvalidClampRange": "Die Untergrenze muss strikt kleiner als die Obergrenze sein.",
+    "errorNotEnoughUnique": "In diesem Bereich existieren bei gewählter Genauigkeit nur {capacity} eindeutige Dezimalzahlen.",
+    "csvIndex": "Index",
+    "csvValue": "Wert",
+    "csvDistribution": "Verteilung",
+    "csvStatMetric": "Kennzahl",
+    "csvStatValue": "Statistikwert"
+  }
+}

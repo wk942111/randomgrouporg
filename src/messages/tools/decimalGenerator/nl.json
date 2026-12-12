@@ -1,0 +1,244 @@
+{
+  "name": "Willekeurige Decimalen Generator",
+  "summary": "Genereer continue uniforme of normale (Box-Muller) willekeurige decimalen met 1–6 decimalen, live statistieken en lokale TXT/CSV-export.",
+  "seoKeywords": {
+    "primary": "willekeurige decimalen generator",
+    "secondary": [
+      "uniforme verdeling decimalen",
+      "normale verdeling generator",
+      "gaussische willekeurige getallen",
+      "kommagetallen steekproef"
+    ]
+  },
+  "meta": {
+    "title": "Willekeurige Decimalen Generator — Uniform & Normaal",
+    "description": "Gratis willekeurige decimalen generator voor uniforme verdeling en normale verdeling generator. Maak 1–500 waarden, 1–6 decimalen, live statistiek en CSV."
+  },
+  "title": "Willekeurige Decimalen Generator",
+  "subtitle": "Maak cryptografisch zuivere uniforme decimalen of Gaussische normale steekproeven via Box-Muller-transformatie met 53-bit Web Crypto en directe statistieken in je browser.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de Willekeurige Decimalen Generator",
+    "howTo": "Hoe Werkt een Kommagetallen Steekproef Online",
+    "useCases": "Toepassingen van Uniforme & Normale Verdeling",
+    "faq": "Veelgestelde Vragen over Decimalen & Verdelingen"
+  },
+  "directAnswer": "Een willekeurige decimalen generator maakt continue kommagetallen lokaal in je browser met 53-bit Web Crypto-entropie in plaats van Math.random(). Genereer 1 tot 500 waarden met 1 tot 6 decimalen in een uniforme of Box-Muller normale verdeling, bekijk direct gemiddelde, mediaan en standaarddeviatie en exporteer lokaal.",
+  "features": [
+    "Direct schakelen tussen continue uniforme verdeling U(a, b) en Gaussische normale verdeling N(μ, σ) met Box-Muller",
+    "Volledige 53-bit IEEE-754 floating-point opbouw uit window.crypto.getRandomValues() zonder modulo-bias",
+    "Instelbare precisie van 1 tot 6 decimalen, 1 tot 500 waarden per reeks, sortering en optie voor unieke waarden",
+    "Optionele zachte bereikgrenzen bij de normale verdeling plus presets zoals [0, 1], [0, 100], N(0, 1) en N(100, 15)",
+    "Live beschrijvende statistieken (minimum, maximum, gemiddelde, mediaan, steekproef-SD) met TXT- en CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Steekproefgrootte",
+      "value": "1 tot 500 decimalen per reeks"
+    },
+    {
+      "label": "Decimale Precisie",
+      "value": "1 tot 6 cijfers achter de komma"
+    },
+    {
+      "label": "Verdelingsengine",
+      "value": "53-bit Web Crypto · Uniform & Box-Muller"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% lokaal in browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies een verdeling en parameters",
+      "description": "Schakel tussen Uniform en Normaal (Gaussisch). Vul minimum en maximum in voor uniforme trekking of stel gemiddelde μ, standaarddeviatie σ en optionele zachte grenzen in."
+    },
+    {
+      "title": "Stel decimalen, aantal en volgorde in",
+      "description": "Kies 1 tot 6 decimalen, bepaal een steekproef van 1 tot 500 waarden en kies willekeurige, oplopende of aflopende sortering of unieke afgeronde getallen."
+    },
+    {
+      "title": "Genereer, bekijk statistieken en exporteer",
+      "description": "Klik op Decimalen genereren voor lokale Web Crypto-sampling. Controleer minimum, maximum, gemiddelde, mediaan en standaarddeviatie en download TXT of CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monte Carlo-simulaties & uniforme verdeling decimalen",
+      "description": "Trek vlakke kanswaarden op [0, 1] of een eigen bereik voor risicomodellen, numerieke integratie en eerlijke A/B-testdrempels."
+    },
+    {
+      "title": "Klokkromme-datasets & normale verdeling generator",
+      "description": "Maak synthetische toetscijfers, meetruis of kwaliteitscontroles rond gemiddelde μ en spreiding σ voor spreadsheets en statistieklessen."
+    },
+    {
+      "title": "Meetruis & gaussische willekeurige getallen",
+      "description": "Simuleer labtoleranties, biometrische spreiding of financiële schokken met optionele zachte grenzen zodat uitschieters binnen realistische fysieke limieten blijven."
+    },
+    {
+      "title": "QA-testdata & kommagetallen steekproef",
+      "description": "Genereer gesorteerde of unieke decimale prijzen, gewichten en coördinaten met exact 1 tot 6 decimalen om formulieren, grafieken en CSV-parsers te testen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe garandeert een willekeurige decimalen generator 53-bit uniforme precisie?",
+      "answer": "Door een 21-bit en een 32-bit geheel getal uit window.crypto.getRandomValues() te combineren ontstaat een exacte 53-bit IEEE-754 mantisse gedeeld door 2⁵³, die heel [0, 1) dekt zonder Math.random()."
+    },
+    {
+      "question": "Hoe berekent de normale verdeling generator gaussische willekeurige getallen via Box-Muller?",
+      "answer": "Box-Muller combineert twee onafhankelijke uniforme waarden U₁ en U₂ uit het open interval (0, 1) met √(-2 ln U₁) · cos(2π U₂) tot standaardnormale variabelen N(0, 1) en schaalt ze met μ + σ · Z."
+    },
+    {
+      "question": "Wat doen de optionele zachte bereikgrenzen bij de normale verdeling?",
+      "answer": "Zachte grenzen trekken normale waarden buiten het gekozen minimum en maximum tot 80 keer opnieuw voor een afgeknotte klokkromme, en begrenzen alleen extreme staarten netjes zodat de browser nooit vastloopt."
+    },
+    {
+      "question": "Hoe wordt de standaarddeviatie in de live statistiekkaarten berekend?",
+      "answer": "De live statistieken berekenen vanaf 2 waarden de zuivere steekproefstandaarddeviatie met Bessel-correctie (noemer n − 1), samen met minimum, maximum, rekenkundig gemiddelde en mediaan."
+    },
+    {
+      "question": "Wanneer wijst een kommagetallen steekproef een verzoek om unieke waarden af?",
+      "answer": "Bij een vast aantal decimalen bevat elk eindig bereik een eindig rooster; zo telt [0, 1] met 2 decimalen exact 101 unieke waarden van 0.00 tot 1.00, en een hoger aantal geeft direct een duidelijke melding."
+    },
+    {
+      "question": "Worden parameters of gegenereerde decimalen naar een server verzonden?",
+      "answer": "Elke Web Crypto-aanroep, Box-Muller-berekening, statistische samenvatting en TXT- of CSV-export draait 100% lokaal in het browsergeheugen, zonder dat gegevens ooit je apparaat verlaten."
+    }
+  ],
+  "guide": {
+    "title": "Wiskundige Referentie: Uniforme & Normale Verdeling",
+    "intro": "De willekeurige decimalen generator combineert 53-bit browserentropie met exacte analytische formules voor uniforme en Gaussische verdelingen. Bekijk hieronder de 68-95-99,7-regel, uniforme momenten en keuzehulp.",
+    "mathTableTitle": "68-95-99,7 Vuistregel van de Normale Verdeling & Uniforme Parameters",
+    "colParameter": "Verdeling / Band",
+    "colFormula": "Exacte Formule",
+    "colExactValue": "Theoretische Waarde",
+    "colNotes": "Statistische Betekenis",
+    "mathRows": {
+      "sigma1": {
+        "name": "Normale ±1σ Band",
+        "note": "Exacte kans van 68,27% binnen één standaarddeviatie van μ; 31,73% ligt samen in beide staarten."
+      },
+      "sigma2": {
+        "name": "Normale ±2σ Band",
+        "note": "Exacte dekking van 95,45% binnen twee standaarddeviaties van μ; slechts 4,55% valt erbuiten."
+      },
+      "sigma3": {
+        "name": "Normale ±3σ Band",
+        "note": "Vrijwel alle waarden vallen hierbinnen; slechts 0,27% (ongeveer 1 op 370) overschrijdt ±3σ."
+      },
+      "uniformMean": {
+        "name": "Uniform Gemiddelde U(a, b)",
+        "note": "Exacte midden van [a, b]; elk deelinterval van gelijke breedte heeft identieke kans."
+      },
+      "uniformVar": {
+        "name": "Uniforme Variantie U(a, b)",
+        "note": "Op U(0, 1) is de theoretische variantie 1/12 (0,083333) en de standaarddeviatie ongeveer 0,288675."
+      }
+    },
+    "compareTitle": "Willekeurig Geheel Getal vs. Uniform Decimaal vs. Normaal Decimaal (Box-Muller)",
+    "compareIntro": "Kies discrete gehele getallen om te tellen, uniforme decimalen voor vlakke continue kans en normale decimalen wanneer metingen natuurlijk rond een gemiddelde clusteren.",
+    "compareColFactor": "Criterium",
+    "compareColInteger": "Geheel Getal",
+    "compareColUniform": "Uniform Decimaal",
+    "compareColNormal": "Normaal Decimaal (Box-Muller)",
+    "compareRows": {
+      "domain": {
+        "label": "Uitvoerdomein",
+        "integer": "Discrete gehele getallen in [a, b]",
+        "uniform": "Continue decimalen in [a, b]",
+        "normal": "Onbegrensd (−∞, +∞) of zacht begrensd"
+      },
+      "shape": {
+        "label": "Dichtheidsvorm",
+        "integer": "Vlakke discrete balken (1 / N)",
+        "uniform": "Vlakke rechthoek: f(x) = 1 / (b − a)",
+        "normal": "Symmetrische klokkromme rond μ"
+      },
+      "method": {
+        "label": "Algoritme",
+        "integer": "Web Crypto afwijzingssteekproef",
+        "uniform": "53-bit float geschaald met (b − a)",
+        "normal": "Box-Muller-transformatie op (0, 1)"
+      },
+      "bestFor": {
+        "label": "Beste Scenario's",
+        "integer": "Loten, dobbelstenen, ID's, aantallen",
+        "uniform": "Monte Carlo, kansen, testprijzen",
+        "normal": "Cijfers, sensorruis, natuurlijke variatie"
+      }
+    },
+    "algorithmTitle": "Box-Muller-transformatie & Continue Schaling",
+    "algorithmBody": "De uniforme modus schaalt een 53-bit Web Crypto-breuk lineair over [a, b]. De normale modus trekt paren uit het open interval (0, 1) zodat ln(U₁) eindig blijft, vormt N(0, 1) via Box-Muller en berekent X = μ + σ · Z.",
+    "privacyTitle": "53-Bit Web Crypto & Lokale Zero-Upload Grens",
+    "privacyBody": "Alle willekeurige getallen worden lokaal afgeleid uit window.crypto.getRandomValues() zonder Math.random(). Instellingen, gegenereerde datasets en TXT/CSV-downloads blijven 100% in het browsergeheugen.",
+    "relatedToolsPrompt": "Gehele getallen, gewogen loting of rekenopgaven nodig?",
+    "linkNumberGenerator": "Willekeurige Getallen Generator",
+    "linkWeightedPicker": "Gewogen Willekeurige Kiezer",
+    "linkMathProblem": "Willekeurige Rekenopgaven Generator",
+    "linkLotteryNumber": "Loterijnummers Generator"
+  },
+  "ui": {
+    "modeLabel": "Verdelingsmodus",
+    "modeUniform": "Uniform",
+    "modeNormal": "Normaal (Gaussisch)",
+    "modeUniformHint": "Elke waarde tussen Minimum en Maximum heeft exact dezelfde continue kansdichtheid.",
+    "modeNormalHint": "Klokkrommewaarden rond gemiddelde (μ) met standaarddeviatie (σ) via Box-Muller.",
+    "presetsLabel": "Voorinstellingen:",
+    "presetUnit": "0 tot 1",
+    "presetPercent": "0 tot 100",
+    "presetSigned": "-1 tot 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "Minimum (a)",
+    "maxLabel": "Maximum (b)",
+    "meanLabel": "Gemiddelde (μ)",
+    "stdDevLabel": "Standaarddeviatie (σ)",
+    "softBoundsLabel": "Zachte bereikgrenzen toepassen",
+    "softBoundsHint": "Trekt normale waarden buiten bereik (tot 80 keer) opnieuw voordat extreme staarten worden begrensd.",
+    "clampMinLabel": "Ondergrens",
+    "clampMaxLabel": "Bovengrens",
+    "decimalsLabel": "Decimalen",
+    "decimalsHint": "1 tot 6 cijfers",
+    "countLabel": "Aantal",
+    "countHint": "1 tot 500 waarden",
+    "sortLabel": "Sortering",
+    "sortNone": "Willekeurig",
+    "sortAsc": "Oplopend",
+    "sortDesc": "Aflopend",
+    "uniqueLabel": "Alleen unieke waarden (geen duplicaten)",
+    "uniqueHint": "Voorkomt identieke afgeronde decimalen binnen dezelfde reeks.",
+    "generateButton": "Decimalen genereren",
+    "clearButton": "Wissen",
+    "resultsTitle": "Gegenereerde decimalen",
+    "copyButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "emptyState": "Kies links uniforme of normale verdelingsparameters en klik op Decimalen genereren voor cryptografisch zuivere waarden en live statistieken.",
+    "summaryUniform": "{count} uniforme decimalen · [{min}, {max}] · {decimals} dec.",
+    "summaryNormal": "{count} normale decimalen · μ={mean}, σ={stdDev} · {decimals} dec.",
+    "summaryNormalBounded": "{count} normale decimalen · μ={mean}, σ={stdDev} · [{min}, {max}] · {decimals} dec.",
+    "statsHeading": "Beschrijvende steekproefstatistieken",
+    "statMin": "Min",
+    "statMax": "Max",
+    "statMean": "Gemiddelde",
+    "statMedian": "Mediaan",
+    "statStdDev": "Steekpr. SD",
+    "uniquePartialNote": "Er zijn {actual} van de {requested} unieke waarden gegenereerd bij de huidige spreiding en precisie.",
+    "clampedNote": "{count} extreme staartwaarden zijn zacht naar de grenzen bijgesteld.",
+    "errorInvalidRange": "Voer eindige grenzen in waarbij Minimum strikt kleiner is dan Maximum.",
+    "errorInvalidCount": "Voer een aantal in tussen 1 en {max}.",
+    "errorInvalidDecimals": "Kies tussen 1 en {max} decimalen.",
+    "errorInvalidMean": "Voer een geldig eindig getal in voor het Gemiddelde (μ).",
+    "errorInvalidStdDev": "De standaarddeviatie (σ) moet een positief eindig getal zijn.",
+    "errorInvalidClampRange": "De ondergrens moet strikt kleiner zijn dan de bovengrens.",
+    "errorNotEnoughUnique": "Er bestaan slechts {capacity} verschillende decimalen in dit bereik bij de gekozen precisie.",
+    "csvIndex": "Index",
+    "csvValue": "Waarde",
+    "csvDistribution": "Verdeling",
+    "csvStatMetric": "Statistiek",
+    "csvStatValue": "Samenvattingswaarde"
+  }
+}

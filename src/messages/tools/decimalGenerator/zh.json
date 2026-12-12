@@ -1,0 +1,244 @@
+{
+  "name": "随机小数生成器",
+  "summary": "在线生成连续均匀分布或正态分布（Box-Muller 变换）随机小数，支持 1–6 位小数、1–500 条批量采样、实时描述统计与 TXT/CSV 本地导出。",
+  "seoKeywords": {
+    "primary": "随机小数生成器",
+    "secondary": [
+      "正态分布随机数",
+      "均匀分布小数",
+      "随机浮点数生成",
+      "在线小数抽样"
+    ]
+  },
+  "meta": {
+    "title": "随机小数生成器 — 均匀与正态分布随机数工具",
+    "description": "免费在线随机小数生成器，支持连续均匀分布与 Box-Muller 正态分布随机数采样、1–6 位小数精度、实时均值方差统计与 TXT/CSV 零上传本地导出。"
+  },
+  "title": "随机小数生成器",
+  "subtitle": "基于浏览器 53 位 Web Crypto 加密随机源生成连续均匀分布小数或 Box-Muller 正态分布样本，实时计算样本均值、中位数与标准差。",
+  "sectionTitles": {
+    "quickFacts": "随机小数生成器核心规格",
+    "howTo": "如何进行均匀与正态分布在线小数抽样",
+    "useCases": "均匀分布小数与正态分布随机数场景",
+    "faq": "随机小数与分布抽样常见问题"
+  },
+  "directAnswer": "随机小数生成器是一款在浏览器本地运行的高精度浮点抽样工具，基于 53 位 Web Crypto 加密熵源而非 Math.random()。支持在连续均匀分布与 Box-Muller 正态分布间切换，单次生成 1 至 500 个 1 至 6 位小数，实时输出极值、均值、中位数、样本标准差并支持 TXT/CSV 导出。",
+  "features": [
+    "支持连续均匀分布 U(a, b) 与基于 Box-Muller 变换的高斯正态分布 N(μ, σ) 一键切换",
+    "通过 window.crypto.getRandomValues() 构造完整 53 位精度浮点小数值，消除伪随机规律与取模偏差",
+    "可自定义 1 至 6 位小数精度、1 至 500 个样本数量、随机/升序/降序排列及唯一去重模式",
+    "正态模式支持可选软截断上下界及常用预设（如 [0, 1]、[0, 100]、N(0, 1)、N(100, 15)）",
+    "结果区实时展示最小值、最大值、样本均值、中位数与无偏样本标准差，并支持一键复制及 TXT/CSV 导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "单批采样数量",
+      "value": "1 至 500 个随机小数"
+    },
+    {
+      "label": "小数精度范围",
+      "value": "1 至 6 位小数"
+    },
+    {
+      "label": "底层抽样引擎",
+      "value": "53 位 Web Crypto · 均匀与 Box-Muller"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择分布与参数",
+      "description": "在均匀与正态分布间切换：均匀模式填最小值与最大值；正态模式填均值 μ、标准差 σ 及可选软截断范围。"
+    },
+    {
+      "title": "设定精度、数量与排序",
+      "description": "选择 1–6 位小数与 1–500 个样本，按需选择随机、升序或降序排列，并可勾选不重复模式。"
+    },
+    {
+      "title": "生成并导出统计结果",
+      "description": "点击生成在本地完成采样，实时查看极值、均值、中位数与标准差，一键复制或导出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "蒙特卡洛模拟与均匀分布小数",
+      "description": "在 [0, 1] 或自定义区间生成等概率浮点样本，用于数值积分、风险模拟与随机分流验证。"
+    },
+    {
+      "title": "钟形建模与正态分布随机数",
+      "description": "按均值 μ 与标准差 σ 生成模拟成绩、测量误差或质检数据，快速填充教学与表格。"
+    },
+    {
+      "title": "接口测试与随机浮点数生成",
+      "description": "生成 1–6 位固定小数价格、重量或坐标，支持排序与去重，用于校验表单精度与 CSV 解析。"
+    },
+    {
+      "title": "统计教学与在线小数抽样",
+      "description": "课堂上反复抽取不同样本量，通过实时均值与样本标准差卡片直观演示抽样波动。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "随机小数生成器如何实现 53 位精度？",
+      "answer": "算法从 window.crypto.getRandomValues() 获取 21 位与 32 位无偏整数拼接为 53 位尾数并除以 2⁵³，覆盖 [0, 1) 全精度网格，杜绝 Math.random() 周期规律。"
+    },
+    {
+      "question": "正态分布随机数如何用 Box-Muller 变换计算？",
+      "answer": "Box-Muller 取开区间 (0, 1) 独立均匀对 U₁、U₂，以 √(-2 ln U₁) · cos(2π U₂) 生成标准正态 N(0, 1)，再按 μ + σ · Z 缩放。"
+    },
+    {
+      "question": "正态模式的软截断范围有什么作用？",
+      "answer": "启用软截断后，越界样本会自动重采（最多 80 次）以贴合截断正态分布，极端长尾则平滑钳位至边界不卡顿。"
+    },
+    {
+      "question": "样本标准差采用什么计算公式？",
+      "answer": "样本数不少于 2 时采用贝塞尔校正（分母 n − 1）的无偏样本标准差，并同步显示最小、最大、均值与中位数。"
+    },
+    {
+      "question": "何时在线小数抽样与随机浮点数生成会提示唯一值不足？",
+      "answer": "固定小数位下有限区间仅有有限个互异值，如 [0, 1] 两位小数共 101 个（0.00–1.00），超限会即时提示。"
+    },
+    {
+      "question": "参数或生成的随机小数会上传服务器吗？",
+      "answer": "所有 Web Crypto 采样、Box-Muller 变换、统计计算与 TXT/CSV 导出均 100% 在浏览器本地内存运行，零上传。"
+    }
+  ],
+  "guide": {
+    "title": "均匀分布与正态分布数学参数参考",
+    "intro": "这套随机小数生成器将 53 位浏览器安全熵与连续均匀、高斯正态解析公式结合。下表汇总了正态分布 68-95-99.7 经验法则、均匀分布理论矩参数以及常见随机分布选型要点。",
+    "mathTableTitle": "正态分布 68-95-99.7 法则与均匀分布核心参数对照",
+    "colParameter": "分布 / 区间",
+    "colFormula": "精确公式",
+    "colExactValue": "理论精确值",
+    "colNotes": "统计含义与说明",
+    "mathRows": {
+      "sigma1": {
+        "name": "正态分布 ±1σ 区间",
+        "note": "落在均值正负 1 倍标准差内的理论概率为 68.27%，双侧尾部合计占 31.73%。"
+      },
+      "sigma2": {
+        "name": "正态分布 ±2σ 区间",
+        "note": "落在均值正负 2 倍标准差内的理论概率为 95.45%，区间外尾部合计仅占 4.55%。"
+      },
+      "sigma3": {
+        "name": "正态分布 ±3σ 区间",
+        "note": "几乎所有正态样本均落在此范围内，超出 ±3σ 的双侧极端尾部仅占 0.27%（约 1/370）。"
+      },
+      "uniformMean": {
+        "name": "均匀分布均值 U(a, b)",
+        "note": "理论均值严格等于区间中点 (a + b)/2；区间内任意等宽子区间的概率完全相等。"
+      },
+      "uniformVar": {
+        "name": "均匀分布方差 U(a, b)",
+        "note": "在 [0, 1] 上理论方差为 1/12（约 0.083333），理论标准差为 1/√12（约 0.288675）。"
+      }
+    },
+    "compareTitle": "随机整数 vs 连续均匀小数 vs 正态分布小数（Box-Muller）选型对比",
+    "compareIntro": "需要离散编号或计数时选随机整数；需要区间内完全等概率密度时选均匀小数；需要模拟贴近中心均值、两端稀疏的自然数据时选正态分布。",
+    "compareColFactor": "对比维度",
+    "compareColInteger": "随机整数",
+    "compareColUniform": "连续均匀小数",
+    "compareColNormal": "正态分布小数（Box-Muller）",
+    "compareRows": {
+      "domain": {
+        "label": "取值域特征",
+        "integer": "区间 [a, b] 内的离散整数",
+        "uniform": "区间 [a, b] 内的连续小数",
+        "normal": "全实数域 (−∞, +∞) 或软截断区间"
+      },
+      "shape": {
+        "label": "概率密度形态",
+        "integer": "等高离散分布（每值概率 1/N）",
+        "uniform": "平坦矩形密度：f(x) = 1 / (b − a)",
+        "normal": "以 μ 为中心的对称钟形曲线"
+      },
+      "method": {
+        "label": "核心抽样算法",
+        "integer": "Web Crypto 无偏拒绝采样",
+        "uniform": "53 位均匀浮点线性缩放",
+        "normal": "开区间 (0, 1) Box-Muller 变换"
+      },
+      "bestFor": {
+        "label": "典型适用场景",
+        "integer": "抽奖编号、骰子、随机索引与计数",
+        "uniform": "蒙特卡洛模拟、概率值、测试价格",
+        "normal": "成绩分布、测量噪声、自然波动建模"
+      }
+    },
+    "algorithmTitle": "Box-Muller 变换与 53 位浮点构造",
+    "algorithmBody": "均匀模式将 53 位安全浮点直接线性映射到 [a, b]。正态模式抽取一对严格开区间 (0, 1) 独立浮点 U₁ 与 U₂（确保 ln(U₁) 有限），经 Box-Muller 变换生成标准正态对后再缩放为 X = μ + σ · Z。",
+    "privacyTitle": "Web Crypto 熵源与浏览器本地零上传边界",
+    "privacyBody": "所有随机数均直接源自浏览器内置 window.crypto.getRandomValues()，绝不使用 Math.random()。参数设置、生成结果与 TXT/CSV 导出全部在本地内存运行，零上传、零追踪。",
+    "relatedToolsPrompt": "还需要随机整数、加权概率抽签或数学题生成？",
+    "linkNumberGenerator": "随机数生成器",
+    "linkWeightedPicker": "加权随机抽签",
+    "linkMathProblem": "随机数学题生成器",
+    "linkLotteryNumber": "彩票号码生成器"
+  },
+  "ui": {
+    "modeLabel": "概率分布模式",
+    "modeUniform": "连续均匀分布",
+    "modeNormal": "正态分布（高斯）",
+    "modeUniformHint": "在最小值与最大值之间任意位置具有完全相等的概率密度。",
+    "modeNormalHint": "通过 Box-Muller 变换生成以均值 μ 为中心、标准差为 σ 的钟形分布样本。",
+    "presetsLabel": "快捷预设：",
+    "presetUnit": "0 至 1",
+    "presetPercent": "0 至 100",
+    "presetSigned": "-1 至 1",
+    "presetStandardNormal": "N(0, 1)",
+    "presetIqScale": "N(100, 15)",
+    "presetExamScore": "N(75, 10)",
+    "minLabel": "最小值 (a)",
+    "maxLabel": "最大值 (b)",
+    "meanLabel": "均值 (μ)",
+    "stdDevLabel": "标准差 (σ)",
+    "softBoundsLabel": "启用软截断范围",
+    "softBoundsHint": "超出边界的正态样本会自动重采（最多 80 次），极端长尾则平滑钳位至边界。",
+    "clampMinLabel": "下界",
+    "clampMaxLabel": "上界",
+    "decimalsLabel": "小数位数",
+    "decimalsHint": "1 至 6 位",
+    "countLabel": "生成数量",
+    "countHint": "1 至 500 个",
+    "sortLabel": "排序方式",
+    "sortNone": "保持随机",
+    "sortAsc": "升序排列",
+    "sortDesc": "降序排列",
+    "uniqueLabel": "不允许重复（仅生成唯一小数）",
+    "uniqueHint": "确保同批次内按指定小数位舍入后的数值互不相同。",
+    "generateButton": "生成随机小数",
+    "clearButton": "清空",
+    "resultsTitle": "生成结果",
+    "copyButton": "复制结果",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "emptyState": "在左侧选择均匀分布或正态分布参数，点击「生成随机小数」即可在浏览器本地获取无偏样本与实时统计。",
+    "summaryUniform": "共 {count} 个均匀分布小数 · [{min}, {max}] · 保留 {decimals} 位",
+    "summaryNormal": "共 {count} 个正态分布小数 · μ={mean}, σ={stdDev} · 保留 {decimals} 位",
+    "summaryNormalBounded": "共 {count} 个正态分布小数 · μ={mean}, σ={stdDev} · [{min}, {max}] · 保留 {decimals} 位",
+    "statsHeading": "样本实时描述统计",
+    "statMin": "最小值",
+    "statMax": "最大值",
+    "statMean": "样本均值",
+    "statMedian": "中位数",
+    "statStdDev": "样本标准差",
+    "uniquePartialNote": "在当前分布离散度与小数精度下，共生成 {actual} / {requested} 个不重复数值。",
+    "clampedNote": "共有 {count} 个极端尾部样本已平滑钳位至目标边界内。",
+    "errorInvalidRange": "请输入有效的有限数值，且最小值必须严格小于最大值。",
+    "errorInvalidCount": "请输入 1 至 {max} 之间的生成数量。",
+    "errorInvalidDecimals": "请选择 1 至 {max} 位小数精度。",
+    "errorInvalidMean": "请为均值 (μ) 输入有效的有限数值。",
+    "errorInvalidStdDev": "标准差 (σ) 必须为大于 0 的有限正数。",
+    "errorInvalidClampRange": "软截断下界必须严格小于上界。",
+    "errorNotEnoughUnique": "在当前区间与小数精度下仅存在 {capacity} 个互异小数，无法满足去重要求。",
+    "csvIndex": "序号",
+    "csvValue": "随机小数",
+    "csvDistribution": "分布模式",
+    "csvStatMetric": "统计指标",
+    "csvStatValue": "统计数值"
+  }
+}
