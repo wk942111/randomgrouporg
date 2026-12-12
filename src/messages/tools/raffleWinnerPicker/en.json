@@ -1,0 +1,238 @@
+{
+  "name": "Raffle Winner Picker",
+  "summary": "Run multi-tier raffle draws from weighted entrant lists or sequential ticket ranges with Web Crypto randomness, step-by-step reveals, and CSV export.",
+  "seoKeywords": {
+    "primary": "raffle winner picker",
+    "secondary": [
+      "multi-prize raffle draw",
+      "raffle ticket generator",
+      "giveaway winner picker",
+      "draw winners without replacement"
+    ]
+  },
+  "meta": {
+    "title": "Raffle Winner Picker — Multi-Prize Draw & Ticket Tool",
+    "description": "Free raffle winner picker for multi-prize raffle draws and sequential ticket ranges. Run unbiased Web Crypto draws locally with step-by-step reveals and CSV."
+  },
+  "title": "Raffle Winner Picker",
+  "subtitle": "Configure multiple prize tiers, paste weighted participant lists or sequential ticket numbers, and pick verified winners without replacement locally.",
+  "sectionTitles": {
+    "quickFacts": "Raffle Winner Picker Specifications",
+    "howTo": "How to Run a Multi-Prize Raffle Draw",
+    "useCases": "Popular Raffle & Giveaway Scenarios",
+    "faq": "Raffle Winner Picker Frequently Asked Questions"
+  },
+  "directAnswer": "A raffle winner picker selects verified winners across 1 to 20 prize tiers from weighted entrant lists or sequential ticket ranges up to 1,000,000 tickets. Powered by browser-local Web Crypto Fisher–Yates shuffling without replacement, hosts can draw all prizes instantly or reveal from lowest to grand prize with timestamped TXT and CSV records.",
+  "features": [
+    "Dual pool modes supporting Name, Tickets lists (up to 100,000 tickets per entrant) and sequential ticket ranges up to 1,000,000 with prefixes and zero-padding",
+    "Multi-tier prize builder preloaded with 1st, 2nd, and 3rd prize slots, editable up to 20 tiers and 500 winners per tier",
+    "Flexible deduplication toggle enforcing one prize per person or independent per-ticket draws without replacement",
+    "One-click Draw All alongside step-by-step suspense reveals from the lowest prize tier up to 1st Prize",
+    "Web Crypto Fisher–Yates shuffling with timestamps, 10-round local draw history, and TXT/CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Prize Tier Capacity",
+      "value": "Up to 20 tiers · 1–500 winners per tier"
+    },
+    {
+      "label": "Ticket Pool Scale",
+      "value": "Up to 1,000,000 sequential tickets"
+    },
+    {
+      "label": "Randomness Engine",
+      "value": "Web Crypto + Fisher–Yates (no replacement)"
+    },
+    {
+      "label": "Privacy & Records",
+      "value": "100% browser-local · 10-round history · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose a pool mode and add entries",
+      "description": "Select Participant List mode to paste Name or Name, Tickets lines (such as Alice, 5), or switch to Ticket Range mode with start/end numbers, custom prefix, and zero-padding."
+    },
+    {
+      "title": "Set prize tiers and deduplication",
+      "description": "Customize 1st, 2nd, and 3rd prize names and winner counts or add more tiers. Toggle one prize per person in list mode to stop duplicate winners across tiers."
+    },
+    {
+      "title": "Reveal winners and export records",
+      "description": "Click Draw All Winners for instant results, or Reveal Tier by Tier from lowest to grand prize. Copy or download timestamped TXT and CSV logs locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Charity fundraisers & multi-prize raffle draw",
+      "description": "Set sequential ticket numbers from #001 to #500, define grand and runner-up tiers, and reveal prizes live in reverse order for crowd excitement."
+    },
+    {
+      "title": "Company galas & raffle ticket generator",
+      "description": "Paste employee lists with bonus ticket counts (Name, 5) so every ticket holds equal weight while one-prize-per-person keeps awards fair."
+    },
+    {
+      "title": "Creator contests & giveaway winner picker",
+      "description": "Import livestream, Discord, or newsletter entries, pick multiple distinct tiers without replacement, and publish the timestamped CSV audit sheet."
+    },
+    {
+      "title": "School & club events to draw winners without replacement",
+      "description": "Run PTA fundraisers, book fairs, or sports club raffles entirely inside the browser so attendee names and ticket codes stay private offline."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the raffle winner picker ensure fair draws without replacement?",
+      "answer": "Every draw uses window.crypto.getRandomValues() with rejection sampling and unbiased Fisher–Yates shuffling so every remaining ticket has identical odds. Each winning ticket or entrant is immediately removed before the next pick."
+    },
+    {
+      "question": "What is the difference between one prize per person and per-ticket drawing?",
+      "answer": "One prize per person removes all remaining tickets held by a winner across every subsequent tier, guaranteeing unique winners. Per-ticket mode removes only the drawn ticket number so multi-ticket holders can win again."
+    },
+    {
+      "question": "How does a multi-prize raffle draw work with step-by-step reveals?",
+      "answer": "Step-by-step mode reveals from the lowest configured tier upward to 1st Prize one click at a time. Already drawn winners stay locked out of the pool, keeping exact without-replacement probability intact."
+    },
+    {
+      "question": "Can the raffle ticket generator format prefixes and zero-padded codes?",
+      "answer": "Ticket Range mode supports up to 1,000,000 consecutive integers with any custom prefix (such as # or TKT-) and 0 to 8 zero-padding digits, formatting 1–500 as TKT-001 through TKT-500."
+    },
+    {
+      "question": "How do extra tickets change winning odds in a multi-winner draw?",
+      "answer": "With N total tickets, k tickets held, and m prizes drawn without replacement, the exact chance of winning at least once is 1 − C(N − k, m) / C(N, m). For 100 tickets and 3 prizes, 5 tickets yield 14.40% versus 3.00% for 1 ticket."
+    },
+    {
+      "question": "Are entrant names, ticket numbers, or winner logs uploaded to servers?",
+      "answer": "All entrant parsing, Web Crypto shuffling, 10-round local history, and TXT or CSV exports run 100% locally in browser memory. Zero names, ticket ranges, or draw outcomes are ever transmitted externally."
+    }
+  ],
+  "guide": {
+    "title": "Raffle Probability Reference & Tool Comparison",
+    "intro": "Multi-tier raffles follow hypergeometric without-replacement math. Review the exact odds table and tool comparison below to plan transparent ticket pools.",
+    "oddsTableTitle": "Exact Without-Replacement Winning Probability",
+    "oddsTableIntro": "Computed directly via P(win ≥ 1) = 1 − C(N − k, m) / C(N, m) for pool size N, tickets held k, and m prizes drawn without replacement.",
+    "colPoolSize": "Pool Size (N)",
+    "colTicketsHeld": "Tickets (k)",
+    "colDraw1": "1 Prize (m=1)",
+    "colDraw3": "3 Prizes (m=3)",
+    "colDraw10": "10 Prizes (m=10)",
+    "compareTitle": "Raffle Picker vs. Name Picker vs. Weighted Picker",
+    "compareIntro": "Choose the local drawing utility that matches your prize hierarchy, ticket weights, and reveal format.",
+    "compareColFactor": "Factor",
+    "compareColRaffle": "Raffle Picker",
+    "compareColName": "Name Picker",
+    "compareColWeighted": "Weighted Picker",
+    "compareRows": {
+      "tiers": {
+        "label": "Prize Tiers",
+        "raffle": "1–20 tiers with reverse reveal",
+        "name": "Single flat list",
+        "weighted": "Single weighted batch"
+      },
+      "weights": {
+        "label": "Tickets & Ranges",
+        "raffle": "Integer tickets & sequential ranges",
+        "name": "Equal 1 entry per name",
+        "weighted": "Decimal weights (up to 4 decimals)"
+      },
+      "dedupe": {
+        "label": "Deduplication",
+        "raffle": "Per-person or per-ticket no-repeat",
+        "name": "Optional no-repeat toggle",
+        "weighted": "With or without replacement"
+      },
+      "bestFor": {
+        "label": "Best For",
+        "raffle": "Charity raffles, galas & tiered giveaways",
+        "name": "Classroom cold calls & 1-prize picks",
+        "weighted": "Loot tables & probability tests"
+      }
+    },
+    "algorithmTitle": "Web Crypto Fisher–Yates Algorithm",
+    "algorithmBody": "Every draw pulls unbiased integers from window.crypto.getRandomValues() via rejection sampling. Pools up to 5,000 run full Fisher–Yates shuffling, while ranges up to 1,000,000 use sparse partial Fisher–Yates swapping with identical distribution.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Privacy",
+    "privacyBody": "Participant names, ticket counts, prize tiers, 10-round local history, and exported TXT or CSV logs remain strictly in browser memory with zero server uploads.",
+    "relatedToolsPrompt": "Need decimal weights, single-name picks, lottery numbers, or a wheel?",
+    "linkWeightedPicker": "Weighted Random Picker",
+    "linkNamePicker": "Random Name Picker",
+    "linkLotteryNumbers": "Lottery Number Generator",
+    "linkSpinWheel": "Spin the Wheel"
+  },
+  "ui": {
+    "defaultTier1": "1st Prize",
+    "defaultTier2": "2nd Prize",
+    "defaultTier3": "3rd Prize",
+    "sampleEntries": "Alice Johnson, 5\nBen Carter, 3\nChloe Lin, 4\nDavid Kim, 2\nElena Rossi, 3\nFrank Miller, 1\nGrace Patel, 2\nHenry Brooks, 1\nIsla Martin, 2\nJack Wilson, 1",
+    "poolModeLabel": "Ticket pool mode",
+    "modeEntries": "Participant list",
+    "modeTickets": "Ticket range",
+    "entriesLabel": "Participants (Name or Name, Tickets)",
+    "sampleButton": "Load sample",
+    "clearEntriesButton": "Clear",
+    "entriesPlaceholder": "Alice, 5\nBob, 2\nCharlie",
+    "entriesStatsSummary": "{participants} entrants · {tickets} total tickets",
+    "entriesFormatHint": "One per line · default 1 ticket",
+    "uniquePersonLabel": "Max one prize per person (deduplicate entrant)",
+    "uniquePersonOnHint": "Once a person wins any tier, all of their remaining tickets are removed from later draws.",
+    "uniquePersonOffHint": "Each ticket is drawn independently without replacement; multi-ticket holders can win multiple tiers.",
+    "ticketStartLabel": "Start ticket #",
+    "ticketEndLabel": "End ticket #",
+    "ticketPrefixLabel": "Prefix (optional)",
+    "ticketPadLabel": "Zero-pad digits",
+    "ticketsRangeSummary": "Range {start} – {end} · {total} tickets",
+    "errorNoTiers": "Configure at least one prize tier with 1 or more winners.",
+    "errorEmptyEntries": "Enter at least one participant with 1 or more tickets before drawing.",
+    "errorRangeReversed": "End ticket number must be greater than or equal to start ticket number.",
+    "errorRangeTooLarge": "Ticket range cannot exceed {max} tickets in a single draw.",
+    "errorRangeInvalid": "Enter valid whole numbers for both start and end ticket numbers.",
+    "errorPoolExhausted": "No remaining entries or tickets left in the pool. Reset the pool to draw again.",
+    "tiersHeading": "Prize tiers",
+    "tiersSummary": "{tiers} tiers · {winners} total winners",
+    "tierPlaceholder": "Prize Tier {index}",
+    "tierNameAria": "Prize tier {index} name",
+    "removeTierAria": "Remove prize tier {index}",
+    "tierWinnersLabel": "Winners",
+    "tierWinnersAria": "Winners for tier {index}",
+    "addTierButton": "+ Add prize tier",
+    "warningCapacityShort": "Prize tiers request {needed} winners, but the active pool holds {available}. Remaining slots will stay empty once the pool runs out.",
+    "drawAllButton": "Draw All Winners",
+    "drawRemainingAllButton": "Reveal All Remaining Tiers",
+    "revealStepByStepButton": "Reveal Tier by Tier",
+    "revealNextButton": "Reveal Next: {tier}",
+    "resetPoolButton": "Reset Pool",
+    "resultsTitle": "Raffle results",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "sessionStatusSummary": "Revealed {revealed}/{totalTiers} tiers · {winners} winners · {remaining} left in pool",
+    "emptyState": "Configure your ticket pool and prize tiers on the left, then click Draw All Winners or Reveal Tier by Tier to start.",
+    "emptyStateSubhint": "Step-by-step mode reveals from the lowest prize tier up to 1st Prize to build live suspense.",
+    "tierSlotBadge": "{count} slots",
+    "rollingLabel": "Drawing…",
+    "nextUpBadge": "Next to reveal",
+    "pendingBadge": "Locked",
+    "noRemainingPoolWinner": "No remaining entries in pool",
+    "pendingNextHint": "Click Reveal Next to draw this prize tier from the remaining pool.",
+    "pendingTierHint": "Waiting for lower prize tiers to be revealed first.",
+    "historyHeading": "Draw history ({count})",
+    "clearHistoryButton": "Clear history",
+    "historyRecordMeta": "{winners} winners · {tickets} tickets",
+    "historyHide": "Hide",
+    "historyView": "Details",
+    "ruleUniquePersonShort": "1 prize/person",
+    "rulePerTicketShort": "per ticket",
+    "ruleTicketRangeShort": "sequential tickets",
+    "exportHeaderTitle": "Raffle Draw Official Results",
+    "exportTimestampLabel": "Drawn at",
+    "exportModeLabel": "Mode",
+    "exportPoolLabel": "Pool",
+    "winnerTicketMeta": "Ticket {ticket} · {tickets} held",
+    "csvTier": "Prize Tier",
+    "csvRank": "Rank",
+    "csvWinner": "Winner",
+    "csvTicketCode": "Ticket Code",
+    "csvTicketsHeld": "Tickets Held",
+    "csvDrawnAt": "Drawn At"
+  }
+}

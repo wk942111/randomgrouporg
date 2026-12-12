@@ -1,0 +1,238 @@
+{
+  "name": "Tirage de Tombola Multi-Lots",
+  "summary": "Organisez un tirage de tombola multi-lots depuis une liste de billets ou une plage numérotée avec Web Crypto, révélation progressive et export CSV.",
+  "seoKeywords": {
+    "primary": "tirage de tombola",
+    "secondary": [
+      "tirage sans remise",
+      "numéros de tombola",
+      "tirage concours gratuit",
+      "désigner plusieurs gagnants"
+    ]
+  },
+  "meta": {
+    "title": "Tirage de Tombola — Tirage sans Remise & Lots en Ligne",
+    "description": "Tirage de tombola en ligne pour un tirage sans remise multi-lots sur listes ou plages de tickets. Calcul Web Crypto local, révélation par palier et CSV."
+  },
+  "title": "Tirage de Tombola Multi-Lots",
+  "subtitle": "Configurez plusieurs paliers de lots, saisissez des participants avec leur nombre de tickets ou une plage séquentielle et tirez vos gagnants localement.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Tirage de Tombola",
+    "howTo": "Comment Réaliser un Tirage sans Remise Équitable",
+    "useCases": "Usages Courants pour Tombolas et Concours",
+    "faq": "Questions Fréquentes sur le Tirage de Tombola"
+  },
+  "directAnswer": "Un outil de tirage de tombola sélectionne des gagnants vérifiés sur 1 à 20 niveaux de lots depuis des listes pondérées ou des plages jusqu'à 1 000 000 de billets. Grâce au mélange Fisher–Yates via Web Crypto sans remise en local, l'organisateur révèle tout d'un coup ou du petit lot au grand prix avec export TXT et CSV.",
+  "features": [
+    "Deux modes d'urne : liste Nom, Billets (jusqu'à 100 000 par personne) ou plage séquentielle jusqu'à 1 000 000 avec préfixe et zéros initiaux",
+    "Éditeur multi-lots prérempli avec 1er, 2e et 3e prix, extensible jusqu'à 20 niveaux et 500 gagnants par palier",
+    "Option de déduplication au choix : un seul lot maximum par personne ou tirage indépendant par billet sans remise",
+    "Tirage complet en un clic ou révélation palier par palier du dernier lot au 1er prix pour créer du suspense",
+    "Mélange cryptographique Web Crypto Fisher–Yates avec horodatage, historique local sur 10 tours et export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité des Lots",
+      "value": "Jusqu'à 20 paliers · 1–500 gagnants chacun"
+    },
+    {
+      "label": "Taille de l'Urne",
+      "value": "Jusqu'à 1 000 000 de billets numérotés"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Web Crypto + Fisher–Yates (sans remise)"
+    },
+    {
+      "label": "Confidentialité & Logs",
+      "value": "100 % local navigateur · 10 tours · TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez l'urne et saisissez les billets",
+      "description": "Sélectionnez Liste de participants (Nom ou Nom, Billets tel que Camille, 5) ou Plage de billets avec début, fin, préfixe (TKT-) et zéros initiaux."
+    },
+    {
+      "title": "Définissez les paliers de lots et la déduplication",
+      "description": "Modifiez les noms et quantités des 1er, 2e et 3e prix ou ajoutez des paliers. Cochez un lot max par personne pour éviter les doublons entre lots."
+    },
+    {
+      "title": "Révélez les gagnants et exportez le procès-verbal",
+      "description": "Cliquez sur Tout tirer pour un résultat immédiat ou sur Révéler palier par palier du plus petit lot au grand prix, puis exportez TXT et CSV horodatés."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kermesses, associations et numéros de tombola",
+      "description": "Paramétrez vos carnets numérotés de #001 à #500, configurez les lots majeurs et secondaires puis dévoilez les gagnants en direct dans l'ordre inverse."
+    },
+    {
+      "title": "Soirées d'entreprise pour désigner plusieurs gagnants",
+      "description": "Collez votre liste d'employés avec leurs tickets bonus afin que chaque billet pèse exactement pareil tout en limitant à un lot par salarié."
+    },
+    {
+      "title": "Réseaux sociaux et tirage concours gratuit",
+      "description": "Importez les inscrits d'un live ou d'une communauté, tirez plusieurs niveaux de lots sans remise et publiez le fichier CSV horodaté comme preuve."
+    },
+    {
+      "title": "Écoles et clubs en tirage sans remise",
+      "description": "Effectuez des tombolas scolaires ou sportives entièrement hors ligne dans le navigateur afin que noms et tickets restent privés sur votre appareil."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le tirage de tombola garantit-il un tirage sans remise équitable ?",
+      "answer": "Chaque tirage utilise window.crypto.getRandomValues() avec échantillonnage par rejet et mélange Fisher–Yates sans biais afin d'offrir une probabilité identique à chaque billet restant. Tout billet ou gagnant tiré est immédiatement retiré avant le lot suivant."
+    },
+    {
+      "question": "Quelle différence entre un lot par personne et un tirage par billet ?",
+      "answer": "L'option un lot maximum par personne retire tous les billets restants d'un participant dès qu'il remporte un palier, empêchant tout doublon. Le mode par billet retire uniquement le numéro gagnant, autorisant plusieurs gains avec plusieurs tickets."
+    },
+    {
+      "question": "Comment fonctionne la révélation progressive pour désigner plusieurs gagnants ?",
+      "answer": "La révélation progressive commence par le dernier palier configuré et remonte clic après clic jusqu'au 1er prix. Les gagnants déjà dévoilés restent exclus de l'urne, préservant des probabilités exactes sans remise."
+    },
+    {
+      "question": "Peut-on formater des numéros de tombola avec préfixe et zéros ?",
+      "answer": "Le mode Plage de billets gère jusqu'à 1 000 000 d'entiers consécutifs avec un préfixe libre (comme # ou TKT-) et de 0 à 8 zéros de remplissage, produisant par exemple TKT-001 à TKT-500."
+    },
+    {
+      "question": "Comment plusieurs tickets influencent-ils les chances d'un tirage concours gratuit ?",
+      "answer": "Sur N billets au total et m lots tirés sans remise, détenir k billets offre exactement 1 − C(N − k, m) / C(N, m) de gagner au moins une fois. Sur 100 billets et 3 lots, 5 billets donnent 14,40 % contre 3,00 % pour 1 billet."
+    },
+    {
+      "question": "Les listes de participants et résultats sont-ils envoyés sur un serveur ?",
+      "answer": "Toute analyse de liste, tout mélange Web Crypto, l'historique local de 10 tours et chaque export TXT ou CSV s'exécutent à 100 % dans la mémoire du navigateur, sans aucune transmission externe."
+    }
+  ],
+  "guide": {
+    "title": "Probabilités Exactes de Tombola et Comparatif d'Outils",
+    "intro": "Les tombolas multi-lots suivent une loi hypergéométrique sans remise. Consultez le tableau exact et le comparatif ci-dessous pour bâtir une urne transparente.",
+    "oddsTableTitle": "Probabilité Exacte sans Remise selon la Taille de l'Urne",
+    "oddsTableIntro": "Calculée par P(gagner ≥ 1) = 1 − C(N − k, m) / C(N, m) pour N billets au total, k billets détenus et m lots tirés sans remise.",
+    "colPoolSize": "Total (N)",
+    "colTicketsHeld": "Billets (k)",
+    "colDraw1": "1 Lot (m=1)",
+    "colDraw3": "3 Lots (m=3)",
+    "colDraw10": "10 Lots (m=10)",
+    "compareTitle": "Tombola Multi-Lots vs Tirage de Noms vs Tirage Pondéré",
+    "compareIntro": "Choisissez l'utilitaire local adapté à vos niveaux de lots, pondérations et animations en direct.",
+    "compareColFactor": "Critère",
+    "compareColRaffle": "Tombola Multi-Lots",
+    "compareColName": "Tirage de Noms",
+    "compareColWeighted": "Tirage Pondéré",
+    "compareRows": {
+      "tiers": {
+        "label": "Paliers de Lots",
+        "raffle": "1–20 paliers avec révélation inversée",
+        "name": "Liste simple unique",
+        "weighted": "Lot unique pondéré"
+      },
+      "weights": {
+        "label": "Billets et Plages",
+        "raffle": "Billets entiers et plages numérotées",
+        "name": "Poids égal de 1 par nom",
+        "weighted": "Poids décimaux (jusqu'à 4 décimales)"
+      },
+      "dedupe": {
+        "label": "Déduplication",
+        "raffle": "Par personne ou par billet sans remise",
+        "name": "Option sans doublon",
+        "weighted": "Avec ou sans remise"
+      },
+      "bestFor": {
+        "label": "Idéal Pour",
+        "raffle": "Tombolas, galas et concours multi-lots",
+        "name": "Classe et tirage rapide à 1 lot",
+        "weighted": "Tables de butin et simulations"
+      }
+    },
+    "algorithmTitle": "Algorithme Web Crypto Fisher–Yates sans Biais",
+    "algorithmBody": "Chaque tirage génère des entiers uniformes via window.crypto.getRandomValues() avec rejet pour éliminer le biais modulo. Jusqu'à 5 000 billets, un Fisher–Yates complet s'exécute ; au-delà jusqu'à 1 000 000, un Fisher–Yates partiel creux offre la même distribution exacte.",
+    "privacyTitle": "Confidentialité 100 % Locale sans Envoi",
+    "privacyBody": "Noms, quantités de billets, paliers de lots, historique local sur 10 tours et exports TXT/CSV restent strictement en mémoire navigateur sans aucun téléversement.",
+    "relatedToolsPrompt": "Besoin de poids décimaux, d'un nom unique, de numéros de loterie ou d'une roue ?",
+    "linkWeightedPicker": "Tirage Pondéré",
+    "linkNamePicker": "Tirage de Noms",
+    "linkLotteryNumbers": "Numéros de Loterie",
+    "linkSpinWheel": "Roue Aléatoire"
+  },
+  "ui": {
+    "defaultTier1": "1er Prix",
+    "defaultTier2": "2e Prix",
+    "defaultTier3": "3e Prix",
+    "sampleEntries": "Camille Laurent, 5\nLucas Bernard, 3\nChloé Moreau, 4\nLéo Petit, 2\nManon Roux, 3\nHugo Leroy, 1\nEmma Girard, 2\nNathan Simon, 1\nLéa Michel, 2\nGabriel Blanc, 1",
+    "poolModeLabel": "Mode d'urne",
+    "modeEntries": "Liste de participants",
+    "modeTickets": "Plage de billets",
+    "entriesLabel": "Participants (Nom ou Nom, Billets)",
+    "sampleButton": "Charger exemple",
+    "clearEntriesButton": "Effacer",
+    "entriesPlaceholder": "Camille, 5\nLucas, 2\nChloé",
+    "entriesStatsSummary": "{participants} participants · {tickets} billets au total",
+    "entriesFormatHint": "Un par ligne · 1 billet par défaut",
+    "uniquePersonLabel": "1 lot maximum par personne (éviter les doublons)",
+    "uniquePersonOnHint": "Dès qu'un participant gagne un palier, tous ses billets restants sortent des tirages suivants.",
+    "uniquePersonOffHint": "Chaque billet est tiré séparément sans remise ; plusieurs tickets permettent de gagner plusieurs paliers.",
+    "ticketStartLabel": "Billet de début",
+    "ticketEndLabel": "Billet de fin",
+    "ticketPrefixLabel": "Préfixe (optionnel)",
+    "ticketPadLabel": "Zéros initiaux",
+    "ticketsRangeSummary": "Plage {start} – {end} · {total} billets",
+    "errorNoTiers": "Configurez au moins un palier de lot avec 1 gagnant ou plus.",
+    "errorEmptyEntries": "Saisissez au moins un participant avec 1 billet ou plus avant de tirer.",
+    "errorRangeReversed": "Le billet de fin doit être supérieur ou égal au billet de début.",
+    "errorRangeTooLarge": "La plage ne peut pas dépasser {max} billets en un seul tirage.",
+    "errorRangeInvalid": "Saisissez des nombres entiers valides pour le début et la fin.",
+    "errorPoolExhausted": "Il ne reste plus aucun billet dans l'urne. Réinitialisez l'urne pour relancer.",
+    "tiersHeading": "Paliers de lots",
+    "tiersSummary": "{tiers} paliers · {winners} gagnants au total",
+    "tierPlaceholder": "Palier {index}",
+    "tierNameAria": "Nom du palier {index}",
+    "removeTierAria": "Supprimer le palier {index}",
+    "tierWinnersLabel": "Gagnants",
+    "tierWinnersAria": "Gagnants du palier {index}",
+    "addTierButton": "+ Ajouter un palier",
+    "warningCapacityShort": "Les paliers demandent {needed} gagnants, mais l'urne contient {available}. Les places excédentaires resteront vides.",
+    "drawAllButton": "Tirer Tous les Gagnants",
+    "drawRemainingAllButton": "Révéler Tous les Paliers Restants",
+    "revealStepByStepButton": "Révéler Palier par Palier",
+    "revealNextButton": "Révéler Suivant : {tier}",
+    "resetPoolButton": "Réinitialiser l'Urne",
+    "resultsTitle": "Résultats du tirage",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "sessionStatusSummary": "Révélés {revealed}/{totalTiers} paliers · {winners} gagnants · {remaining} restants",
+    "emptyState": "Configurez l'urne et les paliers à gauche, puis cliquez sur Tirer Tous les Gagnants ou Révéler Palier par Palier.",
+    "emptyStateSubhint": "Le mode progressif révèle du dernier palier jusqu'au 1er Prix pour ménager le suspense.",
+    "tierSlotBadge": "{count} places",
+    "rollingLabel": "Tirage…",
+    "nextUpBadge": "Prochain lot",
+    "pendingBadge": "Verrouillé",
+    "noRemainingPoolWinner": "Plus aucun billet dans l'urne",
+    "pendingNextHint": "Cliquez sur Révéler Suivant pour tirer ce palier dans l'urne restante.",
+    "pendingTierHint": "En attente de la révélation des paliers inférieurs.",
+    "historyHeading": "Historique des tirages ({count})",
+    "clearHistoryButton": "Vider l'historique",
+    "historyRecordMeta": "{winners} gagnants · {tickets} billets",
+    "historyHide": "Masquer",
+    "historyView": "Détails",
+    "ruleUniquePersonShort": "1 lot/personne",
+    "rulePerTicketShort": "par billet",
+    "ruleTicketRangeShort": "billets séquentiels",
+    "exportHeaderTitle": "Procès-Verbal Officiel de Tombola",
+    "exportTimestampLabel": "Tiré le",
+    "exportModeLabel": "Mode",
+    "exportPoolLabel": "Urne",
+    "winnerTicketMeta": "Billet {ticket} · {tickets} détenus",
+    "csvTier": "Palier de Lot",
+    "csvRank": "Rang",
+    "csvWinner": "Gagnant",
+    "csvTicketCode": "Numéro de Billet",
+    "csvTicketsHeld": "Billets Détenus",
+    "csvDrawnAt": "Horodatage"
+  }
+}
