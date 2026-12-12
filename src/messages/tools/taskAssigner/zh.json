@@ -1,0 +1,245 @@
+{
+  "name": "均衡任务分配器",
+  "summary": "输入成员与任务清单，基于浏览器 Web Crypto 洗牌算法实现单次均衡分工（负载差 ≤ 1）或 2–12 周期自动轮班排表，零上传导出 CSV/TXT。",
+  "seoKeywords": {
+    "primary": "均衡任务分配器",
+    "secondary": [
+      "随机值日排班表",
+      "家务轮换分配",
+      "公平工作量分配",
+      "多人轮班排班工具"
+    ]
+  },
+  "meta": {
+    "title": "均衡任务分配器 — 免费随机值日排班表工具",
+    "description": "免费在线均衡任务分配器，基于 Web Crypto 洗牌保证成员负载差不超过 1，支持单次公平工作量分配与 2–12 期随机值日排班表生成及本地 CSV/TXT 导出。"
+  },
+  "title": "均衡任务分配器",
+  "subtitle": "自由输入成员与任务清单，一键生成任意两人任务差不超过 1 的公平分工方案，或连续排定 2 至 12 期自动防重复轮换排班表。",
+  "sectionTitles": {
+    "quickFacts": "均衡任务分配器核心规格",
+    "howTo": "如何生成随机值日排班表",
+    "useCases": "家务轮换与轮班排班场景",
+    "faq": "公平工作量分配常见问题"
+  },
+  "directAnswer": "均衡任务分配器是一款在浏览器本地运行的无偏分工与排班工具，结合 Web Crypto 加密 Fisher-Yates 洗牌与轮询调度，严格保证每位成员分得 floor(T/P) 或 ceil(T/P) 项任务（负载差始终不超过 1）。支持单次随机分配、2 至 12 期多周期轮换排表、自动标记轮休成员以及零上传导出 TXT 与 CSV。",
+  "features": [
+    "双输入框分别录入成员名单与任务清单，内置家庭家务、团队值日与活动分工三大一键模板",
+    "单次均衡分配严格约束最大与最小任务数差不超过 1，人数多于任务时自动随机标记轮休成员",
+    "多周期轮换模式支持 2 至 12 轮、周或天排班，结合 gcd(P, T) 周期偏移降低连续重复同一任务的概率",
+    "结果区支持按成员卡片视图与周期排班表格视图即时切换，并直观汇总每位成员的总负载计数",
+    "全程依托浏览器 crypto.getRandomValues 本地计算，名单零上传，支持一键复制与导出 TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "负载公平上限",
+      "value": "任意两人任务数差 ≤ 1"
+    },
+    {
+      "label": "排班周期范围",
+      "value": "单次分配或 2 至 12 期轮换"
+    },
+    {
+      "label": "底层随机算法",
+      "value": "Web Crypto Fisher-Yates + 周期移位"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "录入成员名单与任务清单",
+      "description": "在左侧分别按行输入参与成员和待分配任务或岗位，或点击顶部快捷模板一键载入家庭家务、团队值日或活动分工示例数据。"
+    },
+    {
+      "title": "选择单次分配或多周期轮换",
+      "description": "临时一次分工保持“单次均衡分配”；需要连续值日排表时切换至“多周期轮换”，将期数设为 2 至 12 并选择按周、按天或按轮标注。"
+    },
+    {
+      "title": "生成排班、切换视图并导出",
+      "description": "点击分配按钮即可生成无偏排班方案。可在按成员卡片与周期表格之间随时切换核对总计数，并一键复制或本地导出 TXT 与 CSV 文件。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "合租室友与家庭家务轮换分配",
+      "description": "将洗碗、扫地、清理卫生间、倒垃圾与采买等日常家务按 4 至 8 周平均分配给每位成员，避免有人连续几周负责同一项繁重家务。"
+    },
+    {
+      "title": "敏捷研发团队的随机值日排班表",
+      "description": "把站会主持、发版值守、线上故障分诊与会议纪要公平轮转给团队工程师，每轮与跨周期总次数差严格控制在 1 次以内。"
+    },
+    {
+      "title": "线下活动与志愿者的多人轮班排班工具",
+      "description": "为签到台、音控、摄影、引导和撤场岗位排定多轮班次；当志愿者人数多于岗位数时自动轮流安排休息班次。"
+    },
+    {
+      "title": "班级值日与校园社团的公平工作量分配",
+      "description": "按学期或周次为学生分配擦黑板、收发作业与器材整理等职责，确保每位同学在整个周期内承担同等频次的公共事务。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "均衡任务分配器如何保证公平工作量分配？",
+      "answer": "均衡任务分配器先用 Fisher-Yates 算法无偏打乱成员与任务，再按每满 P 名成员为一完整批次进行轮询分派。所有成员只会分到 floor(T/P) 或 ceil(T/P) 项任务，余数任务严格发给不同成员，因此任意两人的任务差绝不超过 1。"
+    },
+    {
+      "question": "当成员人数多于任务数量时会怎么处理？",
+      "answer": "当成员数 P 大于任务数 T 时，排班算法会随机抽取 T 名互不重复的成员各承担 1 项任务，其余 P 减 T 名成员明确标注为轮休。在多周期轮换模式下，轮休机会同样按周期均匀流转，保证每人休息次数均衡。"
+    },
+    {
+      "question": "随机值日排班表如何减少连续两期分配到同一任务？",
+      "answer": "多周期轮换引擎沿连续槽位依次推进分派，并在 gcd(P, T) 大于 1 时自动引入周期移位偏移量。这样既保持单期与总计负载差不超过 1，又能让任务逐期向不同成员轮转，满 P 期后每人正好体验全部任务各一次。"
+    },
+    {
+      "question": "能否一次性生成 2 至 12 周的家务轮换分配计划？",
+      "answer": "多周期轮换模式支持自由设定 2 至 12 期，并提供按周、按天或按轮三种表头标签。系统同时约束每一期内部的任务差以及跨全部周期的累计总负载差均不超过 1。"
+    },
+    {
+      "question": "多人轮班排班工具为什么使用 Web Crypto 而不是 Math.random()？",
+      "answer": "基于浏览器 window.crypto.getRandomValues() 的拒绝采样能彻底消除取模偏差与伪随机周期规律，确保初始成员顺序与任务顺序的每一种排列都具有严格均等的数学概率。"
+    },
+    {
+      "question": "输入的成员姓名和排班表会上传到服务器吗？",
+      "answer": "全部随机洗牌、周期排班、浏览器本地草稿记忆以及 TXT/CSV 导出均在本机浏览器内存中离线完成，绝不向任何外部服务器上传或记录成员名单与任务清单。"
+    }
+  ],
+  "guide": {
+    "title": "均衡任务分配数学模型与轮换周期参考",
+    "intro": "这套均衡任务分配器将 Web Crypto 无偏洗牌与确定性模运算轮询结合，确保单轮与多周期排班的最大负载差恒定不超过 1。下表列出常见人数与任务组合的精确数学边界及方案选型对比。",
+    "mathTableTitle": "常见人数 (P) 与任务数 (T) 组合的精确负载与完整轮换周期",
+    "colSetup": "人数 P 与任务 T",
+    "colMinMax": "单期任务区间",
+    "colRemainder": "余数 / 轮休分布",
+    "colEqualCycle": "总负载齐平周期",
+    "colFullCycle": "全任务覆盖轮数",
+    "rows": {
+      "p4t4": {
+        "remainder": "1 对 1 刚好整除（无余数）"
+      },
+      "p4t6": {
+        "remainder": "每期 2 人多承担 1 项任务"
+      },
+      "p5t3": {
+        "remainder": "每期 2 人轮休待命"
+      },
+      "p6t4": {
+        "remainder": "每期 2 人轮休待命"
+      },
+      "p3t10": {
+        "remainder": "每期 1 人多承担 1 项任务"
+      },
+      "p8t12": {
+        "remainder": "每期 4 人多承担 1 项任务"
+      }
+    },
+    "compareTitle": "均衡分配 vs 家务转盘 vs 纯独立抽签选型对比",
+    "compareIntro": "需要严格控制每人任务数并连续排定多周值班表时优先使用均衡分配器；若仅需单次娱乐化抽选演示，可搭配家务转盘。",
+    "compareColFactor": "对比维度",
+    "compareColAssigner": "均衡分配模式",
+    "compareColWheel": "家务转盘（Chore Wheel）",
+    "compareColIndependent": "纯独立随机抽签",
+    "compareRows": {
+      "fairness": {
+        "label": "负载公平性",
+        "assigner": "单期与累计总负载差严格 ≤ 1",
+        "wheel": "需手工移出已抽项，余数难以均衡",
+        "independent": "服从二项分布波动，极易有人连续多担"
+      },
+      "repeats": {
+        "label": "防连续值班机制",
+        "assigner": "连续槽位 + gcd 周期偏移自动避开重复",
+        "wheel": "各次旋转相互独立，无跨周记忆",
+        "independent": "同一人可能连续多轮抽中同一项任务"
+      },
+      "multiPeriod": {
+        "label": "多周期排班能力",
+        "assigner": "一次生成 2–12 期排班矩阵并导出 CSV",
+        "wheel": "每次仅转动产出单个结果",
+        "independent": "需人工另建表格逐轮核对计数"
+      },
+      "bestFor": {
+        "label": "最适用场景",
+        "assigner": "合租家务、团队值日、活动多轮轮岗",
+        "wheel": "家庭娱乐化单次转盘选家务",
+        "independent": "彼此独立的单次抽奖或测试抽样"
+      }
+    },
+    "algorithmTitle": "无偏洗牌与严格均衡轮询算法",
+    "algorithmBody": "系统先使用基于 window.crypto.getRandomValues() 的 Fisher-Yates 算法打乱成员与任务序列，再沿模 P 连续槽位轮询分派，并在 gcd(P, T) > 1 时按完整负载周期施加偏移，保证单期及跨期负载差恒定不超过 1 且每人覆盖全部岗位。",
+    "privacyTitle": "100% 浏览器本地计算与零上传边界",
+    "privacyBody": "所有成员名单、排班逻辑、localStorage 草稿保存以及 TXT/CSV 导出均严格在本地浏览器内存中完成，不发起任何网络请求，也不会将团队或家庭数据上传至任何服务器。",
+    "relatedToolsPrompt": "还需要转盘抽家务、随机分队、配对或座位表排布？",
+    "linkChoreWheel": "家务转盘",
+    "linkTeamGenerator": "随机分队生成器",
+    "linkPairGenerator": "随机配对生成器",
+    "linkSeatingChart": "随机座位表生成器"
+  },
+  "ui": {
+    "presetsLabel": "快捷场景模板",
+    "presetChoresButton": "家庭家务",
+    "presetTeamDutyButton": "团队值日",
+    "presetEventRolesButton": "活动分工",
+    "presetChoresMembers": "林晨\n周明\n陈雪\n赵宇",
+    "presetChoresTasks": "清洗餐具\n客厅吸尘\n清洁卫生间\n倒生活垃圾\n生鲜采买\n擦拭厨房台面",
+    "presetTeamDutyMembers": "张伟\n李敏\n王磊\n刘洋\n孙悦",
+    "presetTeamDutyTasks": "晨会主持\n发布值守\n缺陷分诊\n会议纪要",
+    "presetEventRolesMembers": "许诺\n陆川\n苏晴\n高远\n沈佳\n郑浩",
+    "presetEventRolesTasks": "现场签到台\n音响与麦控\n流程报时\n摄影摄像\n嘉宾接待\n茶歇补给\n收尾整理\n活动快讯",
+    "membersLabel": "成员名单（每行一人）",
+    "membersPlaceholder": "林晨\n周明\n陈雪\n赵宇",
+    "membersCount": "{count} 位成员",
+    "tasksLabel": "任务或岗位清单（每行一项）",
+    "tasksPlaceholder": "清洗餐具\n倒生活垃圾\n客厅吸尘",
+    "tasksCount": "{count} 项任务",
+    "modeLabel": "分配模式",
+    "modeSingle": "单次均衡分配",
+    "modeRotation": "多周期轮换排班",
+    "modeSingleHint": "将全部任务一次随机均分，任意两人任务差 ≤ 1；人数多于任务时自动标注轮休成员。",
+    "modeRotationHint": "连续生成 2 至 12 期轮换排班表，总负载差 ≤ 1 且尽量避免连续重复相同任务。",
+    "roundsLabel": "排班周期数",
+    "roundsHint": "支持生成 2 至 12 轮、周或天的连续排班。",
+    "periodUnitLabel": "周期单位",
+    "unitWeek": "按周",
+    "unitDay": "按天",
+    "unitRound": "按轮",
+    "periodWeek": "第 {num} 周",
+    "periodDay": "第 {num} 天",
+    "periodRound": "第 {num} 轮",
+    "errorNoMembers": "请至少输入一位成员姓名。",
+    "errorNoTasks": "请至少输入一项任务或岗位。",
+    "assignButton": "开始均衡分配",
+    "generateRotationButton": "生成 {count} 期轮换排班",
+    "reshuffleButton": "重新随机排班",
+    "clearButton": "清空",
+    "resultsTitle": "分配结果",
+    "copyButton": "复制结果",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "emptyState": "在左侧填写成员名单与任务清单，点击分配按钮即可在浏览器本地生成公平排班表。",
+    "emptyStateHint": "严格保证任意两人负载差 ≤ 1 · 100% 本地零上传",
+    "summarySingle": "{members} 位成员 · {tasks} 项任务 · 单次均衡分配",
+    "summaryRotation": "{members} 位成员 · {tasks} 项任务 · 共 {rounds} 期轮换",
+    "viewModeLabel": "结果视图",
+    "viewByMember": "按成员视图",
+    "viewBySchedule": "按周期表格",
+    "rotationCycleNote": "每 {equalCycle} 期总负载齐平 · 每 {fullCycle} 期全任务轮转一次",
+    "taskCountShort": "{count} 项",
+    "offDutyLabel": "本轮轮休",
+    "offDutyShort": "轮休",
+    "tableColTask": "任务 / 岗位",
+    "tableColAssignee": "执行成员",
+    "tableColMember": "成员",
+    "tableColTotal": "合计",
+    "txtSingleHeader": "均衡任务分配结果（{members} 位成员，{tasks} 项任务）",
+    "txtRotationHeader": "多周期轮换排班表（{members} 位成员，{tasks} 项任务，共 {rounds} 期）",
+    "txtWorkloadSummary": "各成员总任务数汇总：",
+    "csvMember": "成员",
+    "csvTasks": "分配任务",
+    "csvTaskCount": "任务数",
+    "csvTotal": "总计任务数"
+  }
+}

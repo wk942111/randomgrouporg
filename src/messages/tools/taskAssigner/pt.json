@@ -1,0 +1,245 @@
+{
+  "name": "Distribuidor Aleatório de Tarefas",
+  "summary": "Divida tarefas com diferença de carga <= 1 ou monte escalas rotativas de 2 a 12 ciclos no navegador usando embaralhamento Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "distribuidor aleatório de tarefas",
+    "secondary": [
+      "gerador de escala de plantão",
+      "rodízio de tarefas domésticas",
+      "divisão justa de tarefas",
+      "planejador de turnos"
+    ]
+  },
+  "meta": {
+    "title": "Distribuidor Aleatório de Tarefas — Escala Justa",
+    "description": "Distribuidor aleatório de tarefas grátis para divisão justa de tarefas e gerador de escala de plantão de 2 a 12 ciclos com Web Crypto local e exportação CSV."
+  },
+  "title": "Distribuidor Aleatório de Tarefas",
+  "subtitle": "Reparta afazeres, plantões de equipe ou funções de eventos com diferença máxima de 1 tarefa por pessoa, ou gere um rodízio de 2 a 12 ciclos direto no navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do distribuidor aleatório de tarefas",
+    "howTo": "Como criar um gerador de escala de plantão",
+    "useCases": "Usos para rodízio doméstico e turnos",
+    "faq": "Perguntas sobre divisão justa de tarefas"
+  },
+  "directAnswer": "Um distribuidor aleatório de tarefas reparte qualquer lista de atividades entre participantes usando embaralhamento Fisher-Yates local via Web Crypto e balanceamento circular. Cada integrante recebe floor(T/P) ou ceil(T/P) tarefas com diferença máxima de 1, e o modo rotativo gera de 2 a 12 ciclos equilibrados com exportação TXT e CSV.",
+  "features": [
+    "Dois campos para membros e tarefas com modelos prontos de tarefas domésticas, plantão de equipe e funções de eventos",
+    "Equilíbrio rigoroso limitando a diferença de carga a 1 tarefa por pessoa e marcando folgas quando há mais membros",
+    "Rodízio de 2 a 12 semanas, dias ou rodadas com deslocamento por gcd(P, T) para evitar repetições consecutivas",
+    "Alternância instantânea entre cartões por pessoa e tabela de escala com contadores individuais de carga",
+    "Embaralhamento criptográfico 100% local via window.crypto.getRandomValues sem envio ao servidor e exportação TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limite de equilíbrio",
+      "value": "Máximo menos mínimo <= 1 tarefa"
+    },
+    {
+      "label": "Alcance do rodízio",
+      "value": "Sorteio único ou 2 a 12 períodos"
+    },
+    {
+      "label": "Algoritmo aleatório",
+      "value": "Web Crypto Fisher-Yates + rotação cíclica"
+    },
+    {
+      "label": "Privacidade e saída",
+      "value": "100% local no navegador · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Informe participantes e tarefas",
+      "description": "Digite uma pessoa por linha em Participantes e uma atividade por linha em Tarefas, ou aplique um modelo pronto para casa, plantão ou evento."
+    },
+    {
+      "title": "Escolha divisão única ou rodízio multiperíodo",
+      "description": "Use Divisão única equilibrada para um sorteio pontual, ou ative Rodízio multiperíodo para gerar de 2 a 12 semanas, dias ou rodadas com folgas balanceadas."
+    },
+    {
+      "title": "Distribua, alterne visualizações e exporte",
+      "description": "Clique em Distribuir tarefas para criar uma escala imparcial. Alterne entre cartões por membro e tabela de períodos, confira os totais e exporte TXT ou CSV localmente."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rodízio de tarefas domésticas para moradores",
+      "description": "Divida louça, aspirador, banheiro, lixo e mercado por 4 a 8 semanas para que ninguém limpe o mesmo cômodo duas semanas seguidas."
+    },
+    {
+      "title": "Gerador de escala de plantão para equipes ágeis",
+      "description": "Alterne facilitação de daily, monitoramento de deploy, triagem de bugs e atas de reunião entre desenvolvedores com contagem exata por sprint."
+    },
+    {
+      "title": "Planejador de turnos para voluntários e eventos",
+      "description": "Atribua credenciamento, som, fotografia e recepção em vários turnos enquanto registra automaticamente folgas quando há mais voluntários que postos."
+    },
+    {
+      "title": "Atividades escolares e divisão justa de tarefas",
+      "description": "Organize responsáveis pelo quadro, distribuição de materiais e organização da sala toda semana garantindo participação igualitária no semestre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o distribuidor aleatório de tarefas garante uma divisão justa de tarefas?",
+      "answer": "O mecanismo embaralha membros e tarefas com Fisher-Yates e distribui blocos completos de P integrantes por ciclo. Como as sobras vão para pessoas distintas, cada participante recebe floor(T/P) ou ceil(T/P) tarefas e a diferença nunca ultrapassa 1."
+    },
+    {
+      "question": "O que acontece quando existem mais participantes do que tarefas?",
+      "answer": "Quando o total de pessoas P supera o número de tarefas T, o algoritmo sorteia T membros distintos para uma atividade cada e marca os P menos T restantes de folga. No modo rotativo, as folgas circulam igualmente entre todos."
+    },
+    {
+      "question": "Como o gerador de escala de plantão evita repetir a mesma tarefa seguida?",
+      "answer": "O escalonamento multiperíodo avança por posições contínuas e aplica deslocamento de ciclo sempre que gcd(P, T) é maior que 1. Assim cada tarefa muda de responsável a cada período e todos realizam todas as tarefas em P rodadas."
+    },
+    {
+      "question": "Posso montar um rodízio de tarefas domésticas de 2 a 12 semanas?",
+      "answer": "O modo rotativo suporta de 2 a 12 períodos com rótulos de Semana, Dia ou Rodada. Tanto a carga de cada período quanto a soma acumulada permanecem rigorosamente dentro de uma diferença máxima de 1 tarefa."
+    },
+    {
+      "question": "Por que usar Web Crypto Fisher-Yates em vez de Math.random() no planejador de turnos?",
+      "answer": "A amostragem por rejeição com window.crypto.getRandomValues elimina viés de módulo e sequências previsíveis no embaralhamento inicial. Cada permutação da equipe e das tarefas possui exatamente a mesma probabilidade matemática."
+    },
+    {
+      "question": "Minhas listas de nomes e escalas são enviadas para algum servidor?",
+      "answer": "Todo o embaralhamento, cálculo de rodízio, rascunhos no localStorage e exportações TXT ou CSV acontecem apenas na memória do seu navegador. Nenhum nome ou escala é enviado a servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Referência matemática de distribuição equilibrada e ciclos",
+    "intro": "Este distribuidor aleatório de tarefas combina embaralhamento Web Crypto sem viés com rotação modular determinística para manter a diferença de carga em no máximo 1 tarefa. Veja abaixo os limites exatos por equipe e compare métodos.",
+    "mathTableTitle": "Carga exata e ciclos de rotação por equipe (P) e tarefas (T)",
+    "colSetup": "Pessoas (P) e Tarefas (T)",
+    "colMinMax": "Carga por ciclo",
+    "colRemainder": "Sobra / Folga",
+    "colEqualCycle": "Ciclo de carga igual",
+    "colFullCycle": "Rodízio completo (ciclos)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Divisão exata 1 para 1 (sobra 0)"
+      },
+      "p4t6": {
+        "remainder": "2 membros recebem +1 tarefa extra"
+      },
+      "p5t3": {
+        "remainder": "2 membros ficam de folga por ciclo"
+      },
+      "p6t4": {
+        "remainder": "2 membros ficam de folga por ciclo"
+      },
+      "p3t10": {
+        "remainder": "1 membro recebe +1 tarefa extra"
+      },
+      "p8t12": {
+        "remainder": "4 membros recebem +1 tarefa extra"
+      }
+    },
+    "compareTitle": "Distribuição equilibrada vs. Roleta de tarefas vs. Sorteio independente",
+    "compareIntro": "Use a distribuição equilibrada quando justiça acumulada e escalas de várias semanas importam, ou opte pela roleta para um sorteio visual rápido.",
+    "compareColFactor": "Critério",
+    "compareColAssigner": "Distribuidor equilibrado",
+    "compareColWheel": "Roleta de tarefas",
+    "compareColIndependent": "Sorteio independente",
+    "compareRows": {
+      "fairness": {
+        "label": "Equidade de carga",
+        "assigner": "Máximo − mínimo <= 1 por ciclo e no total",
+        "wheel": "Exige remoção manual; sobras desiguais",
+        "independent": "Variância binomial acumula tarefas iguais"
+      },
+      "repeats": {
+        "label": "Evitar repetições",
+        "assigner": "Deslocamento cíclico com gcd muda tarefas",
+        "wheel": "Sem memória entre semanas diferentes",
+        "independent": "A mesma pessoa pode tirar a mesma tarefa"
+      },
+      "multiPeriod": {
+        "label": "Escala multiperíodo",
+        "assigner": "Gera de 2 a 12 períodos de vez com CSV",
+        "wheel": "Um giro por vez",
+        "independent": "Requer controle manual em planilha"
+      },
+      "bestFor": {
+        "label": "Uso ideal",
+        "assigner": "Casa, plantões ágeis e turnos de eventos",
+        "wheel": "Sorteio lúdico pontual de uma tarefa",
+        "independent": "Rifas ou testes independentes"
+      }
+    },
+    "algorithmTitle": "Embaralhamento sem viés e fórmula de balanceamento cíclico",
+    "algorithmBody": "A ordem inicial de membros e tarefas é embaralhada via Fisher-Yates com window.crypto.getRandomValues(). Depois as tarefas preenchem posições consecutivas módulo P com ajuste automático de gcd(P, T), garantindo diferença <= 1 e mínimo de repetições.",
+    "privacyTitle": "Privacidade 100% local no navegador sem upload",
+    "privacyBody": "Todos os cálculos, rascunhos salvos no localStorage e arquivos TXT ou CSV são gerados offline na memória do navegador. Nenhum nome, escala ou lista de atividades sai do seu dispositivo.",
+    "relatedToolsPrompt": "Precisa de roleta de tarefas, times equilibrados, duplas ou mapa de assentos?",
+    "linkChoreWheel": "Roleta de tarefas",
+    "linkTeamGenerator": "Gerador de times",
+    "linkPairGenerator": "Gerador de duplas",
+    "linkSeatingChart": "Mapa de assentos"
+  },
+  "ui": {
+    "presetsLabel": "Modelos rápidos",
+    "presetChoresButton": "Tarefas domésticas",
+    "presetTeamDutyButton": "Plantão de equipe",
+    "presetEventRolesButton": "Funções de evento",
+    "presetChoresMembers": "Ana\nBruno\nCarla\nRafael",
+    "presetChoresTasks": "Lavar louça\nAspirar sala\nLimpar banheiro\nTirar lixo\nFazer compras\nLimpar cozinha",
+    "presetTeamDutyMembers": "Lucas\nMarina\nPedro\nBeatriz\nThiago",
+    "presetTeamDutyTasks": "Conduzir daily\nMonitorar deploy\nTriagem de bugs\nRegistrar atas",
+    "presetEventRolesMembers": "Camila\nGabriel\nLarissa\nDiego\nFernanda\nMatheus",
+    "presetEventRolesTasks": "Credenciamento\nSom e microfone\nControle de tempo\nFoto e vídeo\nRecepção\nMesa de café\nLimpeza final\nRedes sociais",
+    "membersLabel": "Participantes (um por linha)",
+    "membersPlaceholder": "Ana\nBruno\nCarla\nRafael",
+    "membersCount": "{count} pessoas",
+    "tasksLabel": "Tarefas ou funções (uma por linha)",
+    "tasksPlaceholder": "Lavar louça\nTirar lixo\nAspirar sala",
+    "tasksCount": "{count} tarefas",
+    "modeLabel": "Modo de distribuição",
+    "modeSingle": "Divisão única equilibrada",
+    "modeRotation": "Rodízio multiperíodo",
+    "modeSingleHint": "Distribui todas as tarefas com diferença <= 1; participantes extras ficam de folga.",
+    "modeRotationHint": "Cria de 2 a 12 períodos equilibrados com rotação cíclica evitando repetições seguidas.",
+    "roundsLabel": "Número de períodos",
+    "roundsHint": "Escolha de 2 a 12 rodadas, semanas ou dias.",
+    "periodUnitLabel": "Unidade do período",
+    "unitWeek": "Semana",
+    "unitDay": "Dia",
+    "unitRound": "Rodada",
+    "periodWeek": "Semana {num}",
+    "periodDay": "Dia {num}",
+    "periodRound": "Rodada {num}",
+    "errorNoMembers": "Informe pelo menos um participante.",
+    "errorNoTasks": "Informe pelo menos uma tarefa ou função.",
+    "assignButton": "Distribuir tarefas",
+    "generateRotationButton": "Gerar {count} períodos",
+    "reshuffleButton": "Reembaralhar escala",
+    "clearButton": "Limpar",
+    "resultsTitle": "Resultados da distribuição",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Insira participantes e tarefas à esquerda e clique em Distribuir tarefas para gerar uma escala equilibrada.",
+    "emptyStateHint": "Garantia máx. − mín. <= 1 tarefa · 100% local",
+    "summarySingle": "{members} pessoas · {tasks} tarefas · Divisão única",
+    "summaryRotation": "{members} pessoas · {tasks} tarefas · {rounds} períodos",
+    "viewModeLabel": "Visualização",
+    "viewByMember": "Por participante",
+    "viewBySchedule": "Tabela de escala",
+    "rotationCycleNote": "Carga igual a cada {equalCycle} ciclos · Rodízio completo a cada {fullCycle}",
+    "taskCountShort": "{count} tarefas",
+    "offDutyLabel": "Folga",
+    "offDutyShort": "Folga",
+    "tableColTask": "Tarefa / Função",
+    "tableColAssignee": "Responsável",
+    "tableColMember": "Participante",
+    "tableColTotal": "Total",
+    "txtSingleHeader": "Distribuição equilibrada de tarefas ({members} pessoas, {tasks} tarefas)",
+    "txtRotationHeader": "Escala rotativa de tarefas ({members} pessoas, {tasks} tarefas, {rounds} períodos)",
+    "txtWorkloadSummary": "Carga total por participante:",
+    "csvMember": "Participante",
+    "csvTasks": "Tarefas atribuídas",
+    "csvTaskCount": "Qtd. tarefas",
+    "csvTotal": "Total tarefas"
+  }
+}

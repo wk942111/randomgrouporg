@@ -1,0 +1,245 @@
+{
+  "name": "Công Cụ Chia Việc Ngẫu Nhiên",
+  "summary": "Phân công công việc công bằng chênh lệch <= 1 hoặc lập lịch trực xoay vòng 2–12 chu kỳ cục bộ bằng xáo trộn Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "chia việc ngẫu nhiên",
+    "secondary": [
+      "lập lịch trực xoay vòng",
+      "chia việc nhà theo tuần",
+      "phân công công việc công bằng",
+      "bảng phân ca tự động"
+    ]
+  },
+  "meta": {
+    "title": "Chia Việc Ngẫu Nhiên — Lập Lịch Trực Xoay Vòng",
+    "description": "Công cụ chia việc ngẫu nhiên miễn phí giúp phân công công việc công bằng và lập lịch trực xoay vòng 2–12 chu kỳ trên trình duyệt với Web Crypto và CSV."
+  },
+  "title": "Công Cụ Chia Việc Ngẫu Nhiên",
+  "subtitle": "Chia đều việc nhà, lịch trực nhóm hoặc vai trò sự kiện với chênh lệch tối đa 1 việc, hoặc tạo lịch xoay vòng 2–12 chu kỳ ngay trên trình duyệt.",
+  "sectionTitles": {
+    "quickFacts": "Thông số chia việc ngẫu nhiên",
+    "howTo": "Cách lập lịch trực xoay vòng",
+    "useCases": "Ứng dụng chia việc nhà và phân ca",
+    "faq": "Hỏi đáp phân công công việc công bằng"
+  },
+  "directAnswer": "Chia việc ngẫu nhiên giúp phân bổ đầu việc cho từng thành viên nhờ xáo trộn Fisher-Yates qua Web Crypto cục bộ và cân bằng vòng tròn. Mỗi người nhận floor(T/P) hoặc ceil(T/P) việc với chênh lệch tối đa 1, hỗ trợ xoay vòng 2 đến 12 kỳ kèm xuất TXT và CSV.",
+  "features": [
+    "Hai ô nhập thành viên và đầu việc kèm mẫu chọn nhanh cho việc nhà, trực nhóm văn phòng và vai trò sự kiện",
+    "Cân bằng khối lượng nghiêm ngặt đảm bảo chênh lệch <= 1 việc và tự đánh dấu người nghỉ ca khi dư nhân sự",
+    "Chế độ xoay vòng 2 đến 12 tuần, ngày hoặc lượt có độ lệch gcd(P, T) giúp tránh lặp việc liên tiếp",
+    "Chuyển đổi tức thì giữa thẻ theo thành viên và bảng lịch trực kèm thống kê tổng số việc của từng người",
+    "Xáo trộn mật mã 100% cục bộ bằng window.crypto.getRandomValues không tải dữ liệu lên máy chủ, xuất TXT và CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Giới hạn cân bằng",
+      "value": "Tối đa trừ tối thiểu <= 1 việc"
+    },
+    {
+      "label": "Phạm vi xoay vòng",
+      "value": "Chia 1 lần hoặc 2 đến 12 chu kỳ"
+    },
+    {
+      "label": "Thuật toán ngẫu nhiên",
+      "value": "Web Crypto Fisher-Yates + dịch chu kỳ"
+    },
+    {
+      "label": "Quyền riêng tư & xuất file",
+      "value": "100% trên trình duyệt · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Nhập thành viên và công việc",
+      "description": "Gõ mỗi dòng một tên và một đầu việc, hoặc chọn mẫu sẵn cho việc nhà, trực nhóm hay sự kiện."
+    },
+    {
+      "title": "Chọn chia 1 lần hoặc xoay vòng",
+      "description": "Dùng chia 1 lần khi cần ngay, hoặc xoay vòng 2–12 tuần, ngày hay lượt."
+    },
+    {
+      "title": "Phân công và xuất file",
+      "description": "Nhấn Chia việc, đối chiếu bảng tổng hợp rồi sao chép hoặc tải TXT, CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Chia việc nhà theo tuần cho bạn cùng phòng",
+      "description": "Chia đều rửa bát, hút bụi, dọn vệ sinh, đổ rác và đi chợ trong 4–8 tuần để không ai làm trùng việc nặng liên tiếp."
+    },
+    {
+      "title": "Lập lịch trực xoay vòng cho nhóm kỹ thuật",
+      "description": "Luân phiên dẫn họp sáng, giám sát phát hành, phân loại lỗi và ghi biên bản với tổng lượt minh bạch từng sprint."
+    },
+    {
+      "title": "Bảng phân ca tự động cho tình nguyện viên",
+      "description": "Phân bổ đón tiếp, âm thanh, chụp ảnh và hướng dẫn khách qua nhiều ca, tự đánh dấu ca nghỉ khi nhân sự dư."
+    },
+    {
+      "title": "Trực nhật lớp học và phân công công việc công bằng",
+      "description": "Sắp xếp học sinh lau bảng, phát tài liệu và dọn lớp hàng tuần giúp mọi bạn tham gia đều nhau cả học kỳ."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Chia việc ngẫu nhiên đảm bảo phân công công việc công bằng ra sao?",
+      "answer": "Thuật toán xáo trộn bằng Fisher-Yates rồi chia theo từng khối đủ P người. Việc dư giao cho người khác nhau nên mỗi người nhận floor(T/P) hoặc ceil(T/P) việc, lệch tối đa 1."
+    },
+    {
+      "question": "Điều gì xảy ra khi số người nhiều hơn số việc?",
+      "answer": "Khi P lớn hơn T, hệ thống chọn T người khác nhau nhận 1 việc và đánh dấu P trừ T người nghỉ ca. Ở chế độ xoay vòng, lượt nghỉ luân chuyển đều."
+    },
+    {
+      "question": "Lập lịch trực xoay vòng tránh giao trùng việc liên tiếp thế nào?",
+      "answer": "Lịch nhiều kỳ dịch theo vị trí liên tục và cộng độ lệch khi gcd(P, T) > 1. Nhờ đó việc chuyển sang người mới mỗi kỳ và đủ vòng sau P kỳ."
+    },
+    {
+      "question": "Có thể tạo lịch chia việc nhà theo tuần từ 2 đến 12 tuần không?",
+      "answer": "Chế độ xoay vòng hỗ trợ 2 đến 12 kỳ với nhãn Tuần, Ngày hoặc Lượt. Tải từng kỳ lẫn tổng toàn lịch đều giữ chênh lệch tối đa 1 việc."
+    },
+    {
+      "question": "Vì sao bảng phân ca tự động dùng Web Crypto thay Math.random()?",
+      "answer": "Lấy mẫu loại trừ từ window.crypto.getRandomValues loại bỏ sai lệch phép dư và tính đoán trước khi xáo trộn, giúp mọi hoán vị có xác suất đồng đều."
+    },
+    {
+      "question": "Danh sách thành viên và lịch có bị gửi lên máy chủ không?",
+      "answer": "Mọi thao tác xáo trộn, tính lịch, lưu nháp localStorage và xuất TXT/CSV chạy hoàn toàn trong trình duyệt. Không dữ liệu nào được tải lên máy chủ."
+    }
+  ],
+  "guide": {
+    "title": "Toán học cân bằng tải và chu kỳ xoay vòng",
+    "intro": "Cơ chế chia việc ngẫu nhiên kết hợp xáo trộn Web Crypto với lịch chia dư tất định để giữ chênh lệch tối đa 1 việc. Xem bảng số liệu và so sánh phương pháp dưới đây.",
+    "mathTableTitle": "Khối lượng và chu kỳ xoay vòng theo số người (P) và số việc (T)",
+    "colSetup": "Người (P) & Việc (T)",
+    "colMinMax": "Tải mỗi kỳ",
+    "colRemainder": "Dư / Nghỉ ca",
+    "colEqualCycle": "Chu kỳ cân tổng",
+    "colFullCycle": "Đủ vòng (kỳ)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Khớp 1-1 (dư 0)"
+      },
+      "p4t6": {
+        "remainder": "2 người nhận +1 việc"
+      },
+      "p5t3": {
+        "remainder": "2 người nghỉ mỗi kỳ"
+      },
+      "p6t4": {
+        "remainder": "2 người nghỉ mỗi kỳ"
+      },
+      "p3t10": {
+        "remainder": "1 người nhận +1 việc"
+      },
+      "p8t12": {
+        "remainder": "4 người nhận +1 việc"
+      }
+    },
+    "compareTitle": "Chia việc cân bằng vs Vòng quay việc nhà vs Bốc thăm độc lập",
+    "compareIntro": "Dùng phân công cân bằng khi cần công bằng qua nhiều tuần, hoặc dùng vòng quay nếu chỉ chọn nhanh một việc.",
+    "compareColFactor": "Tiêu chí",
+    "compareColAssigner": "Chia việc cân bằng",
+    "compareColWheel": "Vòng quay việc nhà",
+    "compareColIndependent": "Bốc thăm độc lập",
+    "compareRows": {
+      "fairness": {
+        "label": "Công bằng tải",
+        "assigner": "Max − min <= 1 mỗi kỳ và tổng",
+        "wheel": "Xóa thủ công; phần dư khó đều",
+        "independent": "Phương sai nhị thức dễ dồn việc"
+      },
+      "repeats": {
+        "label": "Tránh lặp",
+        "assigner": "Dịch vòng gcd đổi việc mỗi kỳ",
+        "wheel": "Không nhớ lịch tuần trước",
+        "independent": "Dễ bốc trùng việc nhiều lần"
+      },
+      "multiPeriod": {
+        "label": "Nhiều chu kỳ",
+        "assigner": "Tạo 2–12 kỳ kèm xuất CSV",
+        "wheel": "Mỗi lần quay ra 1 mục",
+        "independent": "Phải theo dõi bằng bảng tính"
+      },
+      "bestFor": {
+        "label": "Phù hợp nhất",
+        "assigner": "Ở ghép, trực nhóm, ca sự kiện",
+        "wheel": "Quay chọn vui một việc nhà",
+        "independent": "Rút thăm hoặc thử nghiệm rời"
+      }
+    },
+    "algorithmTitle": "Xáo trộn không thiên lệch và cân bằng xoay vòng",
+    "algorithmBody": "Thứ tự thành viên và việc được xáo trộn Fisher-Yates bằng window.crypto.getRandomValues(), rồi điền vị trí modulo P có dịch gcd(P, T) để chênh lệch <= 1.",
+    "privacyTitle": "100% cục bộ trên trình duyệt không tải lên",
+    "privacyBody": "Mọi phép tính, bản nháp localStorage và file TXT/CSV chạy ngoại tuyến trong trình duyệt. Không tên hay lịch trực nào gửi lên máy chủ.",
+    "relatedToolsPrompt": "Cần thêm vòng quay việc nhà, chia đội ngẫu nhiên, ghép cặp hoặc xếp chỗ ngồi?",
+    "linkChoreWheel": "Vòng quay việc nhà",
+    "linkTeamGenerator": "Chia đội ngẫu nhiên",
+    "linkPairGenerator": "Ghép cặp ngẫu nhiên",
+    "linkSeatingChart": "Sơ đồ chỗ ngồi"
+  },
+  "ui": {
+    "presetsLabel": "Mẫu nhanh",
+    "presetChoresButton": "Việc nhà",
+    "presetTeamDutyButton": "Trực nhóm",
+    "presetEventRolesButton": "Vai trò sự kiện",
+    "presetChoresMembers": "Minh\nLinh\nHuy\nThảo",
+    "presetChoresTasks": "Rửa bát\nHút bụi phòng khách\nDọn nhà vệ sinh\nĐổ rác\nĐi chợ mua đồ\nLau bếp",
+    "presetTeamDutyMembers": "An\nBình\nChi\nDũng\nHà",
+    "presetTeamDutyTasks": "Dẫn họp sáng\nGiám sát phát hành\nPhân loại lỗi\nGhi biên bản",
+    "presetEventRolesMembers": "Khánh\nMy\nNam\nOanh\nPhúc\nQuỳnh",
+    "presetEventRolesTasks": "Quầy đón tiếp\nÂm thanh micro\nCanh giờ chương trình\nChụp ảnh quay phim\nHướng dẫn khách\nBàn trà bánh\nDọn dẹp cuối buổi\nCập nhật mạng xã hội",
+    "membersLabel": "Thành viên (mỗi người một dòng)",
+    "membersPlaceholder": "Minh\nLinh\nHuy\nThảo",
+    "membersCount": "{count} người",
+    "tasksLabel": "Công việc hoặc vị trí (mỗi dòng một mục)",
+    "tasksPlaceholder": "Rửa bát\nĐổ rác\nHút bụi phòng khách",
+    "tasksCount": "{count} việc",
+    "modeLabel": "Chế độ phân công",
+    "modeSingle": "Chia cân bằng một lần",
+    "modeRotation": "Xoay vòng nhiều chu kỳ",
+    "modeSingleHint": "Chia đều toàn bộ việc một lần với chênh lệch <= 1; người dư được đánh dấu nghỉ ca.",
+    "modeRotationHint": "Tạo 2 đến 12 chu kỳ cân bằng theo vòng tròn nhằm hạn chế lặp việc liên tiếp.",
+    "roundsLabel": "Số chu kỳ",
+    "roundsHint": "Chọn từ 2 đến 12 lượt, tuần hoặc ngày.",
+    "periodUnitLabel": "Đơn vị chu kỳ",
+    "unitWeek": "Tuần",
+    "unitDay": "Ngày",
+    "unitRound": "Lượt",
+    "periodWeek": "Tuần {num}",
+    "periodDay": "Ngày {num}",
+    "periodRound": "Lượt {num}",
+    "errorNoMembers": "Vui lòng nhập ít nhất một thành viên.",
+    "errorNoTasks": "Vui lòng nhập ít nhất một công việc hoặc vị trí.",
+    "assignButton": "Chia việc công bằng",
+    "generateRotationButton": "Tạo lịch {count} chu kỳ",
+    "reshuffleButton": "Xáo trộn lại lịch",
+    "clearButton": "Xóa trắng",
+    "resultsTitle": "Kết quả phân công",
+    "copyButton": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "emptyState": "Nhập thành viên và công việc ở bên trái rồi nhấn Chia việc công bằng để tạo lịch phân công.",
+    "emptyStateHint": "Đảm bảo chênh lệch tối đa <= 1 việc · 100% cục bộ trên trình duyệt",
+    "summarySingle": "{members} người · {tasks} việc · Chia một lần",
+    "summaryRotation": "{members} người · {tasks} việc · {rounds} chu kỳ",
+    "viewModeLabel": "Kiểu xem",
+    "viewByMember": "Theo thành viên",
+    "viewBySchedule": "Bảng lịch trực",
+    "rotationCycleNote": "Cân tổng sau {equalCycle} kỳ · Đủ vòng việc sau {fullCycle} kỳ",
+    "taskCountShort": "{count} việc",
+    "offDutyLabel": "Nghỉ ca",
+    "offDutyShort": "Nghỉ",
+    "tableColTask": "Công việc / Vị trí",
+    "tableColAssignee": "Người phụ trách",
+    "tableColMember": "Thành viên",
+    "tableColTotal": "Tổng",
+    "txtSingleHeader": "Phân công công việc cân bằng ({members} người, {tasks} việc)",
+    "txtRotationHeader": "Lịch xoay vòng công việc ({members} người, {tasks} việc, {rounds} chu kỳ)",
+    "txtWorkloadSummary": "Tổng số việc theo từng thành viên:",
+    "csvMember": "Thành viên",
+    "csvTasks": "Công việc được giao",
+    "csvTaskCount": "Số việc",
+    "csvTotal": "Tổng số việc"
+  }
+}

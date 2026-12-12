@@ -1,0 +1,245 @@
+{
+  "name": "Répartiteur de Tâches Aléatoire",
+  "summary": "Attribuez vos tâches avec un écart de charge <= 1 ou créez un planning rotatif sur 2 à 12 cycles en local via Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "répartiteur de tâches aléatoire",
+    "secondary": [
+      "planning de rotation",
+      "répartition équitable des tâches",
+      "tour de rôle ménage",
+      "générateur de tours de garde"
+    ]
+  },
+  "meta": {
+    "title": "Répartiteur de Tâches Aléatoire — Planning Rotatif",
+    "description": "Répartiteur de tâches aléatoire gratuit pour une répartition équitable des tâches et un planning de rotation sur 2 à 12 cycles avec Web Crypto et export CSV."
+  },
+  "title": "Répartiteur de Tâches Aléatoire",
+  "subtitle": "Distribuez corvées, astreintes d'équipe ou rôles d'événement avec un écart maximal de 1 tâche par personne, ou générez une rotation de 2 à 12 périodes dans votre navigateur.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du répartiteur de tâches aléatoire",
+    "howTo": "Comment créer un planning de rotation",
+    "useCases": "Cas d'usage ménage et tours de garde",
+    "faq": "FAQ sur la répartition équitable des tâches"
+  },
+  "directAnswer": "Un répartiteur de tâches aléatoire distribue toute liste de tâches au sein d'un groupe grâce au mélange Fisher-Yates local via Web Crypto et à un équilibrage cyclique. Chaque membre reçoit floor(T/P) ou ceil(T/P) tâches avec un écart maximal de 1, et le mode rotation crée 2 à 12 cycles exportables en TXT et CSV.",
+  "features": [
+    "Double saisie des membres et des tâches avec modèles en un clic pour ménage, astreintes d'équipe et rôles d'événement",
+    "Équilibrage strict limitant l'écart de charge à 1 tâche par personne avec repérage automatique des membres au repos",
+    "Rotation sur 2 à 12 semaines, jours ou tours avec décalage par gcd(P, T) pour éviter les répétitions consécutives",
+    "Bascule instantanée entre cartes par membre et tableau de planning avec compteurs précis par participant",
+    "Mélange cryptographique 100% local par window.crypto.getRandomValues sans envoi serveur et export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Écart de charge maximal",
+      "value": "Max moins min <= 1 tâche par membre"
+    },
+    {
+      "label": "Horizon de rotation",
+      "value": "Tirage unique ou 2 à 12 périodes"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Web Crypto Fisher-Yates + décalage cyclique"
+    },
+    {
+      "label": "Confidentialité & export",
+      "value": "100% navigateur local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez les membres et les tâches",
+      "description": "Indiquez une personne par ligne dans Membres et une mission par ligne dans Tâches, ou chargez un modèle prêt pour le ménage, l'équipe ou un événement."
+    },
+    {
+      "title": "Choisissez un tirage unique ou une rotation",
+      "description": "Gardez Attribution unique équilibrée pour une répartition ponctuelle, ou passez en Rotation multi-périodes pour planifier 2 à 12 semaines, jours ou tours consécutifs."
+    },
+    {
+      "title": "Attribuez, comparez les vues et exportez",
+      "description": "Cliquez sur Attribuer les tâches pour obtenir un planning sans biais. Alternez entre vue par membre et tableau de planning, vérifiez les totaux et téléchargez TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tour de rôle ménage pour colocataires et familles",
+      "description": "Partagez vaisselle, aspirateur, salle de bain, poubelles et courses sur 4 à 8 semaines afin que personne ne nettoie la même pièce deux fois de suite."
+    },
+    {
+      "title": "Planning de rotation pour équipes agiles",
+      "description": "Faites tourner l'animation du daily, le suivi de mise en production, le tri des bugs et les comptes rendus entre développeurs avec un bilan exact."
+    },
+    {
+      "title": "Générateur de tours de garde pour bénévoles et événements",
+      "description": "Répartissez accueil, son, photo et orientation sur plusieurs créneaux tout en plaçant automatiquement les membres en repos lorsque l'effectif dépasse les postes."
+    },
+    {
+      "title": "Responsabilités de classe et répartition équitable des tâches",
+      "description": "Attribuez tableau, distribution de documents et rangement chaque semaine afin que chaque élève participe autant sur le trimestre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le répartiteur de tâches aléatoire assure-t-il une répartition équitable des tâches ?",
+      "answer": "Le moteur mélange d'abord les membres et les tâches via Fisher-Yates, puis attribue par blocs complets de P personnes. Les tâches restantes allant à des membres distincts, chacun reçoit floor(T/P) ou ceil(T/P) tâches avec un écart maximal de 1."
+    },
+    {
+      "question": "Que se passe-t-il lorsqu'il y a plus de membres que de tâches ?",
+      "answer": "Lorsque le nombre de personnes P dépasse le nombre de tâches T, le système choisit T membres distincts pour une tâche chacun et marque les P moins T autres au repos. En mode rotation, les tours de repos tournent aussi équitablement."
+    },
+    {
+      "question": "Comment le planning de rotation évite-t-il les répétitions consécutives ?",
+      "answer": "La rotation multi-périodes avance sur un curseur continu et applique un décalage de cycle dès que gcd(P, T) dépasse 1. Chaque tâche change ainsi de titulaire d'une période à l'autre et chacun effectue toutes les tâches en P tours."
+    },
+    {
+      "question": "Peut-on préparer un tour de rôle ménage sur 2 à 12 semaines ?",
+      "answer": "Le mode multi-périodes couvre de 2 à 12 périodes avec des en-têtes Semaine, Jour ou Tour. La charge de chaque période comme le total cumulé restent strictement bornés à un écart maximal de 1 tâche."
+    },
+    {
+      "question": "Pourquoi utiliser Web Crypto Fisher-Yates plutôt que Math.random() pour un générateur de tours de garde ?",
+      "answer": "L'échantillonnage par rejet sur window.crypto.getRandomValues élimine le biais modulo et toute séquence prévisible lors du mélange initial. Chaque permutation des membres et des postes démarre avec une probabilité rigoureusement uniforme."
+    },
+    {
+      "question": "Mes listes de participants et plannings sont-ils envoyés à un serveur ?",
+      "answer": "Tous les mélanges, calculs de rotation, brouillons localStorage et exports TXT ou CSV s'exécutent uniquement dans la mémoire de votre navigateur. Aucun nom ni planning n'est jamais transmis à un serveur externe."
+    }
+  ],
+  "guide": {
+    "title": "Référence mathématique d'équilibrage et de cycles de rotation",
+    "intro": "Ce répartiteur de tâches aléatoire associe mélange Web Crypto sans biais et rotation modulaire déterministe pour garantir un écart maximal de 1 tâche. Consultez les bornes exactes par effectif et comparez les méthodes ci-dessous.",
+    "mathTableTitle": "Charges exactes et cycles de rotation selon effectif (P) et tâches (T)",
+    "colSetup": "Membres (P) & Tâches (T)",
+    "colMinMax": "Charge par tour",
+    "colRemainder": "Reste / Repos",
+    "colEqualCycle": "Cycle de charge égale",
+    "colFullCycle": "Rotation complète (tours)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Correspondance exacte 1 pour 1 (reste 0)"
+      },
+      "p4t6": {
+        "remainder": "2 membres reçoivent +1 tâche"
+      },
+      "p5t3": {
+        "remainder": "2 membres au repos par tour"
+      },
+      "p6t4": {
+        "remainder": "2 membres au repos par tour"
+      },
+      "p3t10": {
+        "remainder": "1 membre reçoit +1 tâche"
+      },
+      "p8t12": {
+        "remainder": "4 membres reçoivent +1 tâche"
+      }
+    },
+    "compareTitle": "Répartition équilibrée vs Roue des corvées vs Tirage indépendant",
+    "compareIntro": "Privilégiez la répartition équilibrée lorsque l'équité cumulée et plusieurs semaines comptent, ou utilisez une roue ludique pour un tirage unique rapide.",
+    "compareColFactor": "Critère",
+    "compareColAssigner": "Répartiteur équilibré",
+    "compareColWheel": "Roue des corvées",
+    "compareColIndependent": "Tirage indépendant",
+    "compareRows": {
+      "fairness": {
+        "label": "Équité de charge",
+        "assigner": "Max − min <= 1 par période et au total",
+        "wheel": "Retrait manuel requis ; restes inégaux",
+        "independent": "Variance binomiale ; cumuls imprévus"
+      },
+      "repeats": {
+        "label": "Anti-répétition",
+        "assigner": "Décalage cyclique gcd évite les doublons",
+        "wheel": "Aucune mémoire d'une semaine à l'autre",
+        "independent": "Une même personne peut re-tirer sa tâche"
+      },
+      "multiPeriod": {
+        "label": "Planning multi-périodes",
+        "assigner": "Génère 2 à 12 tours d'un coup avec CSV",
+        "wheel": "Un seul tirage à la fois",
+        "independent": "Suivi manuel dans un tableur"
+      },
+      "bestFor": {
+        "label": "Usage idéal",
+        "assigner": "Colocation, astreintes agiles, bénévoles",
+        "wheel": "Tirage amusant d'une corvée ponctuelle",
+        "independent": "Tombolas ou tests indépendants"
+      }
+    },
+    "algorithmTitle": "Mélange sans biais et formule d'équilibrage cyclique",
+    "algorithmBody": "L'ordre initial des membres et des tâches est mélangé par Fisher-Yates via window.crypto.getRandomValues(). Les tâches remplissent ensuite des créneaux consécutifs modulo P avec décalage automatique par gcd(P, T) afin de borner l'écart à 1 et limiter les répétitions.",
+    "privacyTitle": "Confidentialité 100% locale sans envoi serveur",
+    "privacyBody": "Chaque calcul, brouillon localStorage et fichier TXT ou CSV s'exécute hors ligne dans la mémoire du navigateur. Aucun nom, horaire ou liste de tâches n'est jamais envoyé ni enregistré sur un serveur.",
+    "relatedToolsPrompt": "Besoin d'une roue des corvées, d'équipes, de binômes ou d'un plan de classe ?",
+    "linkChoreWheel": "Roue des corvées",
+    "linkTeamGenerator": "Générateur d'équipes",
+    "linkPairGenerator": "Générateur de binômes",
+    "linkSeatingChart": "Plan de salle"
+  },
+  "ui": {
+    "presetsLabel": "Modèles rapides",
+    "presetChoresButton": "Ménage maison",
+    "presetTeamDutyButton": "Astreintes équipe",
+    "presetEventRolesButton": "Rôles événement",
+    "presetChoresMembers": "Camille\nLucas\nManon\nHugo",
+    "presetChoresTasks": "Faire la vaisselle\nPasser l'aspirateur\nNettoyer la salle de bain\nSortir les poubelles\nFaire les courses\nNettoyer la cuisine",
+    "presetTeamDutyMembers": "Claire\nThomas\nInès\nNicolas\nLéa",
+    "presetTeamDutyTasks": "Animer le daily\nSuivi de déploiement\nTri des bugs\nCompte rendu",
+    "presetEventRolesMembers": "Chloé\nAntoine\nSarah\nJulien\nEmma\nPaul",
+    "presetEventRolesTasks": "Accueil inscriptions\nSon et micros\nGestion du timing\nPhoto et vidéo\nOrientation invités\nPause café\nRangement final\nRéseaux sociaux",
+    "membersLabel": "Membres (un par ligne)",
+    "membersPlaceholder": "Camille\nLucas\nManon\nHugo",
+    "membersCount": "{count} membres",
+    "tasksLabel": "Tâches ou rôles (un par ligne)",
+    "tasksPlaceholder": "Faire la vaisselle\nSortir les poubelles\nPasser l'aspirateur",
+    "tasksCount": "{count} tâches",
+    "modeLabel": "Mode d'attribution",
+    "modeSingle": "Attribution unique équilibrée",
+    "modeRotation": "Rotation multi-périodes",
+    "modeSingleHint": "Attribue toutes les tâches une fois avec écart <= 1 ; les personnes en surplus sont au repos.",
+    "modeRotationHint": "Crée 2 à 12 périodes équilibrées avec rotation cyclique pour limiter les répétitions.",
+    "roundsLabel": "Nombre de périodes",
+    "roundsHint": "Choisissez de 2 à 12 tours, semaines ou jours.",
+    "periodUnitLabel": "Unité de période",
+    "unitWeek": "Semaine",
+    "unitDay": "Jour",
+    "unitRound": "Tour",
+    "periodWeek": "Semaine {num}",
+    "periodDay": "Jour {num}",
+    "periodRound": "Tour {num}",
+    "errorNoMembers": "Veuillez saisir au moins un membre.",
+    "errorNoTasks": "Veuillez saisir au moins une tâche ou un rôle.",
+    "assignButton": "Attribuer les tâches",
+    "generateRotationButton": "Générer {count} périodes",
+    "reshuffleButton": "Remélanger le planning",
+    "clearButton": "Effacer",
+    "resultsTitle": "Résultats d'attribution",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "emptyState": "Saisissez vos membres et tâches à gauche, puis cliquez sur Attribuer les tâches pour créer un planning équilibré.",
+    "emptyStateHint": "Écart max − min <= 1 garanti · 100% local dans le navigateur",
+    "summarySingle": "{members} membres · {tasks} tâches · Attribution unique",
+    "summaryRotation": "{members} membres · {tasks} tâches · {rounds} périodes",
+    "viewModeLabel": "Affichage",
+    "viewByMember": "Par membre",
+    "viewBySchedule": "Tableau planning",
+    "rotationCycleNote": "Charge égale tous les {equalCycle} cycles · Rotation complète tous les {fullCycle}",
+    "taskCountShort": "{count} tâches",
+    "offDutyLabel": "Repos",
+    "offDutyShort": "Repos",
+    "tableColTask": "Tâche / Rôle",
+    "tableColAssignee": "Responsable",
+    "tableColMember": "Membre",
+    "tableColTotal": "Total",
+    "txtSingleHeader": "Attribution équilibrée des tâches ({members} membres, {tasks} tâches)",
+    "txtRotationHeader": "Planning rotatif ({members} membres, {tasks} tâches, {rounds} périodes)",
+    "txtWorkloadSummary": "Charge totale par membre :",
+    "csvMember": "Membre",
+    "csvTasks": "Tâches attribuées",
+    "csvTaskCount": "Nombre",
+    "csvTotal": "Total tâches"
+  }
+}

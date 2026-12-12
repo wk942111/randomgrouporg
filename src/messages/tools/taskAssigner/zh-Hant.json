@@ -1,0 +1,245 @@
+{
+  "name": "均衡任務分配器",
+  "summary": "輸入成員名單與任務清單，透過瀏覽器 Web Crypto 洗牌演算法完成單次均衡分工（負載差 ≤ 1）或 2–12 期自動輪班排表，零上傳匯出 CSV/TXT。",
+  "seoKeywords": {
+    "primary": "均衡任務分配器",
+    "secondary": [
+      "隨機值日排班表",
+      "家務輪換分配",
+      "公平工作量分配",
+      "多人輪班排班工具"
+    ]
+  },
+  "meta": {
+    "title": "均衡任務分配器 — 免費隨機值日排班表工具",
+    "description": "免費線上均衡任務分配器，採用 Web Crypto 洗牌保證成員負載差不超過 1，支援單次公平工作量分配與 2–12 期隨機值日排班表產生及本地 CSV/TXT 匯出。"
+  },
+  "title": "均衡任務分配器",
+  "subtitle": "自由輸入成員與任務清單，一鍵產生任意兩人任務差不超過 1 的公平分工方案，或連續排定 2 至 12 期自動防重複輪換排班表。",
+  "sectionTitles": {
+    "quickFacts": "均衡任務分配器核心規格",
+    "howTo": "如何產生隨機值日排班表",
+    "useCases": "家務輪換與輪班排班場景",
+    "faq": "公平工作量分配常見問題"
+  },
+  "directAnswer": "均衡任務分配器是一款在瀏覽器本地執行的無偏分工與排班工具，結合 Web Crypto 加密 Fisher-Yates 洗牌與輪詢排程，嚴格保證每位成員分得 floor(T/P) 或 ceil(T/P) 項任務（負載差始終不超過 1）。支援單次隨機分配、2 至 12 期多週期輪換排表、自動標記輪休成員以及零上傳匯出 TXT 與 CSV。",
+  "features": [
+    "雙輸入框分別錄入成員名單與任務清單，內建家庭家務、團隊值日與活動分工三大一鍵範本",
+    "單次均衡分配嚴格約束最大與最小任務數差不超過 1，人數多於任務時自動隨機標記輪休成員",
+    "多週期輪換模式支援 2 至 12 輪、週或天排班，結合 gcd(P, T) 週期偏移降低連續重複同一任務的機率",
+    "結果區支援按成員卡片視圖與週期排班表格視圖即時切換，並直覺彙總每位成員的總負載計數",
+    "全程依託瀏覽器 crypto.getRandomValues 本地計算，名單零上傳，支援一鍵複製與匯出 TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "負載公平上限",
+      "value": "任意兩人任務數差 ≤ 1"
+    },
+    {
+      "label": "排班週期範圍",
+      "value": "單次分配或 2 至 12 期輪換"
+    },
+    {
+      "label": "底層隨機演算法",
+      "value": "Web Crypto Fisher-Yates + 週期移位"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 瀏覽器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "輸入成員名單與任務清單",
+      "description": "在左側分別按行輸入參與成員與待分配任務或崗位，或點擊頂部快捷範本一鍵載入家庭家務、團隊值日或活動分工範例資料。"
+    },
+    {
+      "title": "選擇單次分配或多週期輪換",
+      "description": "臨時一次分工保持「單次均衡分配」；需要連續值日排表時切換至「多週期輪換」，將期數設為 2 至 12 並選擇按週、按天或按輪標註。"
+    },
+    {
+      "title": "產生排班、切換視圖並匯出",
+      "description": "點擊分配按鈕即可產生無偏排班方案。可在按成員卡片與週期表格之間隨時切換核對總計數，並一鍵複製或本地匯出 TXT 與 CSV 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "合租室友與家庭家務輪換分配",
+      "description": "將洗碗、吸塵、清理浴室、倒垃圾與採買等日常家務按 4 至 8 週平均分配給每位成員，避免有人連續幾週負責同一項繁重家務。"
+    },
+    {
+      "title": "敏捷研發團隊的隨機值日排班表",
+      "description": "把站會主持、發版值守、線上故障分診與會議紀錄公平輪轉給團隊工程師，每輪與跨週期總次數差嚴格控制在 1 次以內。"
+    },
+    {
+      "title": "線下活動與志工的多人輪班排班工具",
+      "description": "為報到台、音控、攝影、引導與撤場崗位排定多輪班次；當志工總數多於崗位數時自動輪流安排休息班次。"
+    },
+    {
+      "title": "班級值日與校園社團的公平工作量分配",
+      "description": "按學期或週次為學生分配擦黑板、收發作業與器材整理等職責，確保每位同學在整個週期內承擔同等頻次的公共事務。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "均衡任務分配器如何保證公平工作量分配？",
+      "answer": "均衡任務分配器先以 Fisher-Yates 演算法無偏打亂成員與任務，再按每滿 P 名成員為一完整批次進行輪詢分派。所有成員只會分到 floor(T/P) 或 ceil(T/P) 項任務，餘數任務嚴格發給不同成員，因此任意兩人的任務差絕不超過 1。"
+    },
+    {
+      "question": "當成員人數多於任務數量時會如何處理？",
+      "answer": "當成員數 P 大於任務數 T 時，排班演算法會隨機抽取 T 名互不重複的成員各承擔 1 項任務，其餘 P 減 T 名成員明確標註為輪休。在多週期輪換模式下，輪休機會同樣按週期均勻流轉，保證每人休息次數均衡。"
+    },
+    {
+      "question": "隨機值日排班表如何減少連續兩期分配到同一任務？",
+      "answer": "多週期輪換引擎沿連續槽位依序推進分派，並在 gcd(P, T) 大於 1 時自動引入週期移位偏移量。這樣既維持單期與總計負載差不超過 1，又能讓任務逐期向不同成員輪轉，滿 P 期後每人正好體驗全部任務各一次。"
+    },
+    {
+      "question": "能否一次性產生 2 至 12 週的家務輪換分配計畫？",
+      "answer": "多週期輪換模式支援自由設定 2 至 12 期，並提供按週、按天或按輪三種表頭標籤。系統同時約束每一期內部的任務差以及跨全部週期的累計總負載差均不超過 1。"
+    },
+    {
+      "question": "多人輪班排班工具為什麼使用 Web Crypto 而不是 Math.random()？",
+      "answer": "基於瀏覽器 window.crypto.getRandomValues() 的拒絕採樣能徹底消除取模偏差與偽隨機週期規律，確保初始成員順序與任務順序的每一種排列都具有嚴格均等的數學機率。"
+    },
+    {
+      "question": "輸入的成員姓名和排班表會上傳到伺服器嗎？",
+      "answer": "全部隨機洗牌、週期排班、瀏覽器本地草稿記憶以及 TXT/CSV 匯出均在本機瀏覽器記憶體中離線完成，絕不向任何外部伺服器上傳或記錄成員名單與任務清單。"
+    }
+  ],
+  "guide": {
+    "title": "均衡任務分配數學模型與輪換週期參考",
+    "intro": "這套均衡任務分配器將 Web Crypto 無偏洗牌與確定性模運算輪詢結合，確保單輪與多週期排班的最大負載差恆定不超過 1。下表列出常見人數與任務組合的精確數學邊界及方案選型對比。",
+    "mathTableTitle": "常見人數 (P) 與任務數 (T) 組合的精確負載與完整輪換週期",
+    "colSetup": "人數 P 與任務 T",
+    "colMinMax": "單期任務區間",
+    "colRemainder": "餘數 / 輪休分布",
+    "colEqualCycle": "總負載齊平週期",
+    "colFullCycle": "全任務覆蓋輪數",
+    "rows": {
+      "p4t4": {
+        "remainder": "1 對 1 剛好整除（無餘數）"
+      },
+      "p4t6": {
+        "remainder": "每期 2 人多承擔 1 項任務"
+      },
+      "p5t3": {
+        "remainder": "每期 2 人輪休待命"
+      },
+      "p6t4": {
+        "remainder": "每期 2 人輪休待命"
+      },
+      "p3t10": {
+        "remainder": "每期 1 人多承擔 1 項任務"
+      },
+      "p8t12": {
+        "remainder": "每期 4 人多承擔 1 項任務"
+      }
+    },
+    "compareTitle": "均衡分配 vs 家務轉盤 vs 純獨立抽籤選型對比",
+    "compareIntro": "需要嚴格控制每人任務數並連續排定多週值班表時優先使用均衡分配器；若僅需單次娛樂化抽選演示，可搭配家務轉盤。",
+    "compareColFactor": "對比維度",
+    "compareColAssigner": "均衡分配模式",
+    "compareColWheel": "家務轉盤（Chore Wheel）",
+    "compareColIndependent": "純獨立隨機抽籤",
+    "compareRows": {
+      "fairness": {
+        "label": "負載公平性",
+        "assigner": "單期與累計總負載差嚴格 ≤ 1",
+        "wheel": "需手工移出已抽項，餘數難以均衡",
+        "independent": "服從二項分布波動，極易有人連續多擔"
+      },
+      "repeats": {
+        "label": "防連續值班機制",
+        "assigner": "連續槽位 + gcd 週期偏移自動避開重複",
+        "wheel": "各次旋轉相互獨立，無跨週記憶",
+        "independent": "同一人可能連續多輪抽中同一項任務"
+      },
+      "multiPeriod": {
+        "label": "多週期排班能力",
+        "assigner": "一次產生 2–12 期排班矩陣並匯出 CSV",
+        "wheel": "每次僅轉動產出單個結果",
+        "independent": "需人工另建表格逐輪核對計數"
+      },
+      "bestFor": {
+        "label": "最適用場景",
+        "assigner": "合租家務、團隊值日、活動多輪輪崗",
+        "wheel": "家庭娛樂化單次轉盤選家務",
+        "independent": "彼此獨立的單次抽獎或測試抽樣"
+      }
+    },
+    "algorithmTitle": "無偏洗牌與嚴格均衡輪詢演算法",
+    "algorithmBody": "系統先使用基於 window.crypto.getRandomValues() 的 Fisher-Yates 演算法打亂成員與任務序列，再沿模 P 連續槽位輪詢分派，並在 gcd(P, T) > 1 時按完整負載週期施加偏移，保證單期及跨期負載差恆定不超過 1 且每人覆蓋全部崗位。",
+    "privacyTitle": "100% 瀏覽器本地計算與零上傳邊界",
+    "privacyBody": "所有成員名單、排班邏輯、localStorage 草稿儲存以及 TXT/CSV 匯出均嚴格在本地瀏覽器記憶體中完成，不發起任何網路請求，也不會將團隊或家庭資料上傳至任何伺服器。",
+    "relatedToolsPrompt": "還需要轉盤抽家務、隨機分隊、配對或座位表排布？",
+    "linkChoreWheel": "家務轉盤",
+    "linkTeamGenerator": "隨機分隊產生器",
+    "linkPairGenerator": "隨機配對產生器",
+    "linkSeatingChart": "隨機座位表產生器"
+  },
+  "ui": {
+    "presetsLabel": "快捷場景範本",
+    "presetChoresButton": "家庭家務",
+    "presetTeamDutyButton": "團隊值日",
+    "presetEventRolesButton": "活動分工",
+    "presetChoresMembers": "林晨\n周明\n陳雪\n趙宇",
+    "presetChoresTasks": "清洗餐具\n客廳吸塵\n清潔浴室\n倒生活垃圾\n生鮮採買\n擦拭廚房檯面",
+    "presetTeamDutyMembers": "張偉\n李敏\n王磊\n劉洋\n孫悅",
+    "presetTeamDutyTasks": "晨會主持\n發版值守\n缺陷分診\n會議紀錄",
+    "presetEventRolesMembers": "許諾\n陸川\n蘇晴\n高遠\n沈佳\n鄭浩",
+    "presetEventRolesTasks": "現場報到台\n音響與麥控\n流程報時\n攝影錄影\n嘉賓接待\n茶點補給\n收尾整理\n活動快訊",
+    "membersLabel": "成員名單（每行一人）",
+    "membersPlaceholder": "林晨\n周明\n陳雪\n趙宇",
+    "membersCount": "{count} 位成員",
+    "tasksLabel": "任務或崗位清單（每行一項）",
+    "tasksPlaceholder": "清洗餐具\n倒生活垃圾\n客廳吸塵",
+    "tasksCount": "{count} 項任務",
+    "modeLabel": "分配模式",
+    "modeSingle": "單次均衡分配",
+    "modeRotation": "多週期輪換排班",
+    "modeSingleHint": "將全部任務一次隨機均分，任意兩人任務差 ≤ 1；人數多於任務時自動標註輪休成員。",
+    "modeRotationHint": "連續產生 2 至 12 期輪換排班表，總負載差 ≤ 1 且盡量避免連續重複相同任務。",
+    "roundsLabel": "排班週期數",
+    "roundsHint": "支援產生 2 至 12 輪、週或天的連續排班。",
+    "periodUnitLabel": "週期單位",
+    "unitWeek": "按週",
+    "unitDay": "按天",
+    "unitRound": "按輪",
+    "periodWeek": "第 {num} 週",
+    "periodDay": "第 {num} 天",
+    "periodRound": "第 {num} 輪",
+    "errorNoMembers": "請至少輸入一位成員姓名。",
+    "errorNoTasks": "請至少輸入一項任務或崗位。",
+    "assignButton": "開始均衡分配",
+    "generateRotationButton": "產生 {count} 期輪換排班",
+    "reshuffleButton": "重新隨機排班",
+    "clearButton": "清空",
+    "resultsTitle": "分配結果",
+    "copyButton": "複製結果",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "emptyState": "在左側填寫成員名單與任務清單，點擊分配按鈕即可在瀏覽器本地產生公平排班表。",
+    "emptyStateHint": "嚴格保證任意兩人負載差 ≤ 1 · 100% 本地零上傳",
+    "summarySingle": "{members} 位成員 · {tasks} 項任務 · 單次均衡分配",
+    "summaryRotation": "{members} 位成員 · {tasks} 項任務 · 共 {rounds} 期輪換",
+    "viewModeLabel": "結果視圖",
+    "viewByMember": "按成員視圖",
+    "viewBySchedule": "按週期表格",
+    "rotationCycleNote": "每 {equalCycle} 期總負載齊平 · 每 {fullCycle} 期全任務輪轉一次",
+    "taskCountShort": "{count} 項",
+    "offDutyLabel": "本輪輪休",
+    "offDutyShort": "輪休",
+    "tableColTask": "任務 / 崗位",
+    "tableColAssignee": "執行成員",
+    "tableColMember": "成員",
+    "tableColTotal": "合計",
+    "txtSingleHeader": "均衡任務分配結果（{members} 位成員，{tasks} 項任務）",
+    "txtRotationHeader": "多週期輪換排班表（{members} 位成員，{tasks} 項任務，共 {rounds} 期）",
+    "txtWorkloadSummary": "各成員總任務數彙總：",
+    "csvMember": "成員",
+    "csvTasks": "分配任務",
+    "csvTaskCount": "任務數",
+    "csvTotal": "總計任務數"
+  }
+}

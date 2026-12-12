@@ -1,0 +1,245 @@
+{
+  "name": "Slumpmässig Uppgiftsfördelare",
+  "summary": "Fördela uppgifter rättvist med högst 1 uppgifts skillnad eller skapa rullande scheman för 2–12 perioder lokalt med Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "slumpmässig uppgiftsfördelare",
+    "secondary": [
+      "rullande schema generator",
+      "städschema rotation",
+      "rättvis arbetsfördelning",
+      "passchema planerare"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässig Uppgiftsfördelare — Rullande Schema",
+    "description": "Gratis slumpmässig uppgiftsfördelare för rättvis arbetsfördelning och rullande schema generator på 2–12 perioder via lokal Web Crypto samt CSV-export."
+  },
+  "title": "Slumpmässig Uppgiftsfördelare",
+  "subtitle": "Fördela sysslor, teamjourer eller eventroller jämnt med högst 1 uppgifts skillnad per person, eller bygg ett rullande schema för 2 till 12 perioder i webbläsaren.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för slumpmässig uppgiftsfördelare",
+    "howTo": "Så skapar du ett rullande schema",
+    "useCases": "Städschema rotation & passchema i praktiken",
+    "faq": "Vanliga frågor om rättvis arbetsfördelning"
+  },
+  "directAnswer": "En slumpmässig uppgiftsfördelare fördelar valfria sysslor över en grupp med lokal Web Crypto Fisher-Yates-blandning och cyklisk balansering. Varje deltagare får floor(T/P) eller ceil(T/P) uppgifter så skillnaden aldrig överstiger 1, och flerveckorsläget bygger 2 till 12 jämna perioder med lokal TXT- och CSV-export.",
+  "features": [
+    "Dubbla fält för deltagare och uppgifter med snabbmallar för hushållssysslor, teamjour och eventroller",
+    "Strikt belastningsbalans med högst 1 uppgifts skillnad per person och tydlig markering av vilande deltagare",
+    "Rotation över 2 till 12 veckor, dagar eller omgångar med gcd(P, T)-förskjutning mot direkta upprepningar",
+    "Snabbt byte mellan deltagarkort och schematabell med exakta räknare per person",
+    "Kryptografiskt opartisk blandning via window.crypto.getRandomValues utan serveruppladdning samt TXT- och CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Balansgräns",
+      "value": "Max minus min <= 1 uppgift per person"
+    },
+    {
+      "label": "Rotationsspann",
+      "value": "Engångsfördelning eller 2–12 perioder"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto Fisher-Yates + cykliskt skift"
+    },
+    {
+      "label": "Integritet & export",
+      "value": "100% lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Fyll i deltagare och uppgifter",
+      "description": "Skriv ett namn per rad under Deltagare och en syssla per rad under Uppgifter, eller ladda en färdig mall för städning, teamjour eller evenemang."
+    },
+    {
+      "title": "Välj engångsfördelning eller rullande rotation",
+      "description": "Behåll Engångsfördelning för ett tillfälle, eller välj Flerperiodsrotation för att planera 2 till 12 veckor, dagar eller rundor med jämna vilopass."
+    },
+    {
+      "title": "Fördela, byt vy och exportera",
+      "description": "Klicka på Fördela uppgifter för ett opartiskt schema. Växla mellan deltagarkort och schematabell, kontrollera totalsummor och ladda ner TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Städschema rotation för kollektiv och familjer",
+      "description": "Dela upp disk, dammsugning, badrum, sopor och inköp över 4 till 8 veckor så att ingen får samma tunga syssla två veckor i rad."
+    },
+    {
+      "title": "Rullande schema generator för agila team",
+      "description": "Rotera standup-ledning, releasebevakning, buggtriage och mötesanteckningar rättvist mellan utvecklare med exakt räkning per sprint."
+    },
+    {
+      "title": "Passchema planerare för volontärer och event",
+      "description": "Fördela incheckning, ljud, foto och gästservice över flera pass och markera automatiskt vilande personer när bemanningen överstiger antal poster."
+    },
+    {
+      "title": "Klassuppgifter och rättvis arbetsfördelning",
+      "description": "Koppla elever till tavelsuddning, utdelning och ordning varje vecka så att alla deltar lika ofta under hela terminen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur garanterar en slumpmässig uppgiftsfördelare rättvis arbetsfördelning?",
+      "answer": "Algoritmen blandar deltagare och uppgifter med Fisher-Yates och delar ut hela block om P personer. Eftersom restuppgifter går till skilda personer får varje deltagare floor(T/P) eller ceil(T/P) uppgifter med högst 1 i skillnad."
+    },
+    {
+      "question": "Vad händer när det finns fler deltagare än uppgifter?",
+      "answer": "När antalet personer P överstiger antalet uppgifter T väljer fördelaren slumpvis T unika deltagare för en uppgift var och markerar övriga P minus T som lediga. I rotationsläget roterar även de lediga omgångarna lika."
+    },
+    {
+      "question": "Hur undviker rullande schema generator upprepningar i rad?",
+      "answer": "Flerperiodsschemat flyttar tilldelningen längs löpande platser och lägger till en cykelförskjutning när gcd(P, T) överstiger 1. Varje uppgift byter ansvarig och efter P rundor har alla gjort varje uppgift en gång."
+    },
+    {
+      "question": "Kan jag skapa en städschema rotation för 2 till 12 veckor?",
+      "answer": "Rotationsläget stödjer 2 till 12 perioder med valbara rubriker för Vecka, Dag eller Runda. Både varje enskild period och totalen över alla perioder håller sig strikt inom 1 uppgifts skillnad."
+    },
+    {
+      "question": "Varför använder passchema planerare Web Crypto i stället för Math.random()?",
+      "answer": "Förkastningssampling från window.crypto.getRandomValues eliminerar modulobias och förutsägbara mönster vid den inledande blandningen. Varje permutation av team och uppgifter börjar med exakt likformig sannolikhet."
+    },
+    {
+      "question": "Skickas mina namnlistor och scheman till någon server?",
+      "answer": "All blandning, rotationsberäkning, localStorage-utkast samt TXT- och CSV-nedladdning körs helt lokalt i webbläsarens minne. Inga namn eller scheman laddas någonsin upp till externa servrar."
+    }
+  ],
+  "guide": {
+    "title": "Matematisk referens för belastningsbalans och rotationscykler",
+    "intro": "Denna slumpmässiga uppgiftsfördelare kombinerar opartisk Web Crypto-blandning med deterministisk modulär planering så skillnaden aldrig överstiger 1 uppgift. Se exakta värden per gruppstorlek och metodjämförelsen nedan.",
+    "mathTableTitle": "Exakt belastning och rotationscykler efter antal personer (P) och uppgifter (T)",
+    "colSetup": "Personer (P) & Uppgifter (T)",
+    "colMinMax": "Last per period",
+    "colRemainder": "Rest / Lediga pass",
+    "colEqualCycle": "Jämnlast-cykel",
+    "colFullCycle": "Full rotation (rundor)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Exakt 1-till-1 (0 i rest)"
+      },
+      "p4t6": {
+        "remainder": "2 personer får +1 extra uppgift"
+      },
+      "p5t3": {
+        "remainder": "2 personer är lediga varje period"
+      },
+      "p6t4": {
+        "remainder": "2 personer är lediga varje period"
+      },
+      "p3t10": {
+        "remainder": "1 person får +1 extra uppgift"
+      },
+      "p8t12": {
+        "remainder": "4 personer får +1 extra uppgift"
+      }
+    },
+    "compareTitle": "Slumpmässig uppgiftsfördelare vs. Sysslohjul vs. Oberoende lottning",
+    "compareIntro": "Välj balanserad fördelning när rättvisa över flera veckor spelar roll, eller snurra ett hjul för en snabb lekfull engångsdragning.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColAssigner": "Balanserad fördelare",
+    "compareColWheel": "Sysslohjul",
+    "compareColIndependent": "Oberoende lottning",
+    "compareRows": {
+      "fairness": {
+        "label": "Arbetsrättvisa",
+        "assigner": "Strikt max − min <= 1 per period och totalt",
+        "wheel": "Kräver manuell borttagning; ojämna rester",
+        "independent": "Binomial spridning skapar snedfördelning"
+      },
+      "repeats": {
+        "label": "Undvika upprepning",
+        "assigner": "Cykliskt gcd-skift roterar uppgifter vidare",
+        "wheel": "Inget minne mellan olika veckor",
+        "independent": "Samma person kan dra samma syssla igen"
+      },
+      "multiPeriod": {
+        "label": "Flerperiodsschema",
+        "assigner": "Skapar 2–12 perioder direkt med CSV-export",
+        "wheel": "Ett snurr åt gången",
+        "independent": "Kräver manuell uppföljning i kalkylark"
+      },
+      "bestFor": {
+        "label": "Bästa användning",
+        "assigner": "Hushåll, teamjourer, volontärpass",
+        "wheel": "Snabb lekfull utlottning av en syssla",
+        "independent": "Fristående lotterier eller tester"
+      }
+    },
+    "algorithmTitle": "Opartisk blandning + cyklisk balansformel",
+    "algorithmBody": "Startordningen för deltagare och uppgifter blandas med Fisher-Yates via window.crypto.getRandomValues(). Uppgifterna fyller sedan löpande modulo-P-platser med automatisk gcd(P, T)-förskjutning för skillnad <= 1 och minimal upprepning.",
+    "privacyTitle": "100% lokalt i webbläsaren utan uppladdning",
+    "privacyBody": "Varje beräkning, localStorage-utkast och TXT- eller CSV-fil körs helt offline i webbläsarens minne. Inga namn, personalscheman eller uppgiftslistor skickas eller loggas på någon server.",
+    "relatedToolsPrompt": "Behöver du sysslohjul, slumpade lag, par eller bordsplacering?",
+    "linkChoreWheel": "Sysslohjul",
+    "linkTeamGenerator": "Laggenerator",
+    "linkPairGenerator": "Pargenerator",
+    "linkSeatingChart": "Bordsplacering"
+  },
+  "ui": {
+    "presetsLabel": "Snabbmallar",
+    "presetChoresButton": "Hushållssysslor",
+    "presetTeamDutyButton": "Teamjour",
+    "presetEventRolesButton": "Eventroller",
+    "presetChoresMembers": "Astrid\nLiam\nMaja\nNoah",
+    "presetChoresTasks": "Diska\nDammsuga vardagsrum\nStäda badrum\nSlänga sopor\nHandla mat\nTorka kök",
+    "presetTeamDutyMembers": "Elsa\nHugo\nAlva\nOskar\nFreja",
+    "presetTeamDutyTasks": "Leda standup\nÖvervaka release\nBuggtriage\nMötesanteckningar",
+    "presetEventRolesMembers": "Klara\nFilip\nEbba\nViktor\nWilma\nEmil",
+    "presetEventRolesTasks": "Incheckning\nLjud och mikrofon\nTidshållning\nFoto och video\nVälkomna gäster\nFikabord\nSlutstädning\nSociala uppdateringar",
+    "membersLabel": "Deltagare (en per rad)",
+    "membersPlaceholder": "Astrid\nLiam\nMaja\nNoah",
+    "membersCount": "{count} deltagare",
+    "tasksLabel": "Uppgifter eller roller (en per rad)",
+    "tasksPlaceholder": "Diska\nSlänga sopor\nDammsuga vardagsrum",
+    "tasksCount": "{count} uppgifter",
+    "modeLabel": "Fördelningsläge",
+    "modeSingle": "Engångsfördelning",
+    "modeRotation": "Flerperiodsrotation",
+    "modeSingleHint": "Fördelar alla uppgifter en gång med skillnad <= 1; övertaliga markeras som lediga.",
+    "modeRotationHint": "Skapar 2 till 12 balanserade perioder med cyklisk rotation som undviker upprepningar.",
+    "roundsLabel": "Antal perioder",
+    "roundsHint": "Välj 2 till 12 rundor, veckor eller dagar.",
+    "periodUnitLabel": "Periodenhet",
+    "unitWeek": "Vecka",
+    "unitDay": "Dag",
+    "unitRound": "Runda",
+    "periodWeek": "Vecka {num}",
+    "periodDay": "Dag {num}",
+    "periodRound": "Runda {num}",
+    "errorNoMembers": "Ange minst en deltagare.",
+    "errorNoTasks": "Ange minst en uppgift eller roll.",
+    "assignButton": "Fördela uppgifter",
+    "generateRotationButton": "Skapa {count}-periodsschema",
+    "reshuffleButton": "Blanda om schema",
+    "clearButton": "Rensa",
+    "resultsTitle": "Fördelningsresultat",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "emptyState": "Fyll i deltagare och uppgifter till vänster och klicka på Fördela uppgifter för ett rättvist schema.",
+    "emptyStateHint": "Garanterat max − min <= 1 uppgift · 100% lokalt i webbläsaren",
+    "summarySingle": "{members} deltagare · {tasks} uppgifter · Engångsfördelning",
+    "summaryRotation": "{members} deltagare · {tasks} uppgifter · {rounds} perioder",
+    "viewModeLabel": "Resultatvy",
+    "viewByMember": "Per deltagare",
+    "viewBySchedule": "Schematabell",
+    "rotationCycleNote": "Jämn last var {equalCycle}:e period · Full rotation var {fullCycle}:e",
+    "taskCountShort": "{count} uppg.",
+    "offDutyLabel": "Ledig",
+    "offDutyShort": "Ledig",
+    "tableColTask": "Uppgift / Roll",
+    "tableColAssignee": "Ansvarig",
+    "tableColMember": "Deltagare",
+    "tableColTotal": "Totalt",
+    "txtSingleHeader": "Balanserad uppgiftsfördelning ({members} deltagare, {tasks} uppgifter)",
+    "txtRotationHeader": "Rullande uppgiftsschema ({members} deltagare, {tasks} uppgifter, {rounds} perioder)",
+    "txtWorkloadSummary": "Total belastning per deltagare:",
+    "csvMember": "Deltagare",
+    "csvTasks": "Tilldelade uppgifter",
+    "csvTaskCount": "Antal",
+    "csvTotal": "Totalt uppgifter"
+  }
+}

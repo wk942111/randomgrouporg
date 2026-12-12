@@ -1,0 +1,245 @@
+{
+  "name": "Asignador de Tareas Aleatorio",
+  "summary": "Reparte tareas con diferencia de carga <= 1 o crea turnos rotativos de 2 a 12 ciclos localmente con barajado Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "asignador de tareas aleatorio",
+    "secondary": [
+      "generador de turnos rotativos",
+      "reparto equitativo de tareas",
+      "cuadrante de tareas del hogar",
+      "planificador de guardias"
+    ]
+  },
+  "meta": {
+    "title": "Asignador de Tareas Aleatorio — Turnos Rotativos",
+    "description": "Asignador de tareas aleatorio gratis para reparto equitativo de tareas en 2 a 12 ciclos locales con barajado Web Crypto, copia rápida y descarga CSV."
+  },
+  "title": "Asignador de Tareas Aleatorio",
+  "subtitle": "Distribuye responsabilidades, turnos de oficina o roles de eventos con diferencia máxima de 1 tarea por persona, o genera una rotación de 2 a 12 ciclos en tu navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del asignador de tareas aleatorio",
+    "howTo": "Cómo crear un generador de turnos rotativos",
+    "useCases": "Usos de cuadrante de tareas y guardias",
+    "faq": "Preguntas sobre reparto equitativo de tareas"
+  },
+  "directAnswer": "Un asignador de tareas aleatorio reparte cualquier lista de tareas entre un grupo mediante barajado Fisher-Yates local con Web Crypto y balanceo cíclico. Cada persona recibe floor(T/P) o ceil(T/P) tareas con diferencia máxima de 1, y el modo multiperiodo crea de 2 a 12 turnos equilibrados con exportación local a TXT y CSV.",
+  "features": [
+    "Doble campo para integrantes y tareas con plantillas de un clic para hogar, guardias de equipo y roles de eventos",
+    "Equilibrio estricto que limita la diferencia de carga a 1 tarea por persona y marca descansos cuando sobran integrantes",
+    "Rotación de 2 a 12 semanas, días o rondas con desplazamiento por gcd(P, T) para evitar repeticiones seguidas",
+    "Cambio inmediato entre tarjetas por miembro y tabla de cuadrante con contadores exactos de carga total",
+    "Barajado criptográfico 100% local mediante window.crypto.getRandomValues sin subir datos, con exportación a TXT y CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Límite de equilibrio",
+      "value": "Máximo menos mínimo <= 1 tarea"
+    },
+    {
+      "label": "Duración de rotación",
+      "value": "Reparto único o 2 a 12 periodos"
+    },
+    {
+      "label": "Motor aleatorio",
+      "value": "Web Crypto Fisher-Yates + giro cíclico"
+    },
+    {
+      "label": "Privacidad y exportación",
+      "value": "100% en navegador · TXT y CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Introduce integrantes y tareas",
+      "description": "Escribe un nombre por línea en Integrantes y una responsabilidad por línea en Tareas, o carga una plantilla lista para tareas del hogar, guardias o eventos."
+    },
+    {
+      "title": "Elige reparto único o rotación multiperiodo",
+      "description": "Usa Reparto equilibrado único para una asignación puntual, o cambia a Rotación multiperiodo para planificar de 2 a 12 semanas, días o rondas consecutivas."
+    },
+    {
+      "title": "Genera, revisa las vistas y exporta",
+      "description": "Pulsa Asignar tareas para crear un cuadrante sin sesgos. Alterna entre la vista por miembro y la tabla de calendario, comprueba el total por persona y descarga TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cuadrante de tareas del hogar para compañeros de piso",
+      "description": "Divide cocina, limpieza de baño, basura y compras durante 4 a 8 semanas para que nadie repita la misma tarea pesada dos semanas seguidas."
+    },
+    {
+      "title": "Generador de turnos rotativos para equipos de trabajo",
+      "description": "Rota la moderación de reuniones, vigilancia de despliegues, revisión de incidencias y actas entre desarrolladores con conteo exacto por sprint."
+    },
+    {
+      "title": "Planificador de guardias para voluntarios y eventos",
+      "description": "Asigna recepción, sonido, fotografía y asistencia al público en varios turnos mientras asigna descansos automáticos cuando hay más personas que puestos."
+    },
+    {
+      "title": "Roles escolares y reparto equitativo de tareas",
+      "description": "Organiza encargados de pizarra, reparto de material y orden del aula cada semana garantizando participación idéntica durante todo el trimestre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo garantiza el asignador de tareas aleatorio un reparto equitativo de tareas?",
+      "answer": "El algoritmo baraja integrantes y tareas con Fisher-Yates y luego asigna bloques completos de P personas por turno. Los restos van a integrantes distintos, de modo que cada persona recibe floor(T/P) o ceil(T/P) tareas y la diferencia nunca supera 1."
+    },
+    {
+      "question": "¿Qué ocurre cuando hay más integrantes que tareas disponibles?",
+      "answer": "Cuando el número de personas P supera al de tareas T, el asignador selecciona T integrantes sin repetir para una tarea cada uno y marca a los P menos T restantes en descanso. En rotación multiperiodo, los descansos también rotan con equidad."
+    },
+    {
+      "question": "¿Cómo evita el generador de turnos rotativos repetir la misma tarea seguida?",
+      "answer": "La programación multiperiodo avanza por ranuras continuas y aplica un desplazamiento de ciclo siempre que gcd(P, T) es mayor que 1. Así las tareas pasan a otras personas en cada periodo y todos cubren cada tarea una vez en P rondas."
+    },
+    {
+      "question": "¿Se puede armar un cuadrante de tareas del hogar de 2 a 12 semanas?",
+      "answer": "El modo multiperiodo genera entre 2 y 12 periodos con encabezados de Semana, Día o Ronda. Tanto la carga de cada periodo individual como el total acumulado mantienen siempre una diferencia máxima de 1 tarea."
+    },
+    {
+      "question": "¿Por qué usar Web Crypto Fisher-Yates en lugar de Math.random() en un planificador de guardias?",
+      "answer": "El muestreo por rechazo sobre window.crypto.getRandomValues elimina el sesgo de módulo y patrones predecibles al barajar las listas iniciales. Todas las permutaciones de personas y tareas parten con idéntica probabilidad."
+    },
+    {
+      "question": "¿Se suben mis listas de personas o tareas a algún servidor?",
+      "answer": "Todo el barajado, la generación de turnos, los borradores en localStorage y las descargas TXT o CSV se ejecutan exclusivamente en la memoria de tu navegador. Ningún nombre ni cuadrante se envía a servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Referencia matemática de asignación equilibrada y ciclos",
+    "intro": "Este asignador de tareas aleatorio combina barajado Web Crypto sin sesgo con rotación modular determinista para limitar la diferencia de carga a 1 tarea. Consulta las combinaciones exactas de personas y tareas y compara métodos abajo.",
+    "mathTableTitle": "Carga exacta y ciclos de rotación según personas (P) y tareas (T)",
+    "colSetup": "Personas (P) y Tareas (T)",
+    "colMinMax": "Carga por ciclo",
+    "colRemainder": "Resto / Descanso",
+    "colEqualCycle": "Ciclo de carga igual",
+    "colFullCycle": "Rotación total (ciclos)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Correspondencia exacta 1 a 1 (resto 0)"
+      },
+      "p4t6": {
+        "remainder": "2 personas asumen +1 tarea extra"
+      },
+      "p5t3": {
+        "remainder": "2 personas descansan en cada ciclo"
+      },
+      "p6t4": {
+        "remainder": "2 personas descansan en cada ciclo"
+      },
+      "p3t10": {
+        "remainder": "1 persona asume +1 tarea extra"
+      },
+      "p8t12": {
+        "remainder": "4 personas asumen +1 tarea extra"
+      }
+    },
+    "compareTitle": "Asignación equilibrada vs. Ruleta de tareas vs. Sorteo independiente",
+    "compareIntro": "Elige la asignación equilibrada cuando importa la equidad acumulada en varias semanas, o usa una ruleta visual para un sorteo puntual divertido.",
+    "compareColFactor": "Criterio",
+    "compareColAssigner": "Asignador equilibrado",
+    "compareColWheel": "Ruleta de tareas",
+    "compareColIndependent": "Sorteo independiente",
+    "compareRows": {
+      "fairness": {
+        "label": "Equidad de carga",
+        "assigner": "Máximo − mínimo <= 1 en cada ciclo y total",
+        "wheel": "Requiere retirar opciones; restos desiguales",
+        "independent": "Varianza binomial; acumulación de tareas"
+      },
+      "repeats": {
+        "label": "Control de repeticiones",
+        "assigner": "Giro cíclico con ajuste gcd evita repeticiones",
+        "wheel": "Sin memoria entre semanas distintas",
+        "independent": "Una persona puede repetir la misma tarea"
+      },
+      "multiPeriod": {
+        "label": "Cuadrante multiperiodo",
+        "assigner": "Crea de 2 a 12 turnos de golpe con CSV",
+        "wheel": "Un giro a la vez",
+        "independent": "Exige hoja de cálculo manual"
+      },
+      "bestFor": {
+        "label": "Mejor uso",
+        "assigner": "Hogar, guardias ágiles y turnos de eventos",
+        "wheel": "Elección lúdica rápida de una tarea",
+        "independent": "Rifas o pruebas independientes"
+      }
+    },
+    "algorithmTitle": "Barajado sin sesgo y fórmula de rotación equilibrada",
+    "algorithmBody": "El orden inicial de integrantes y tareas se baraja con Fisher-Yates usando window.crypto.getRandomValues(). Luego las tareas llenan ranuras consecutivas módulo P con desplazamiento automático por gcd(P, T) para garantizar diferencia máxima de 1 y minimizar repeticiones seguidas.",
+    "privacyTitle": "Privacidad 100% local en navegador sin subidas",
+    "privacyBody": "Todos los cálculos, borradores en localStorage y archivos TXT o CSV se procesan sin conexión en tu navegador. Ningún listado de personal, nombres o turnos se transmite ni se almacena en servidores.",
+    "relatedToolsPrompt": "¿Necesitas ruleta de tareas, equipos equilibrados, parejas o planos de asientos?",
+    "linkChoreWheel": "Ruleta de tareas",
+    "linkTeamGenerator": "Generador de equipos",
+    "linkPairGenerator": "Generador de parejas",
+    "linkSeatingChart": "Generador de asientos"
+  },
+  "ui": {
+    "presetsLabel": "Plantillas rápidas",
+    "presetChoresButton": "Tareas del hogar",
+    "presetTeamDutyButton": "Turnos de equipo",
+    "presetEventRolesButton": "Roles de evento",
+    "presetChoresMembers": "Lucía\nMateo\nSofía\nDiego",
+    "presetChoresTasks": "Lavar platos\nAspirar salón\nLimpiar baño\nSacar basura\nHacer compra\nLimpiar cocina",
+    "presetTeamDutyMembers": "Carlos\nElena\nJavier\nPaula\nAndrés",
+    "presetTeamDutyTasks": "Moderar reunión diaria\nVigilar despliegues\nTriaje de errores\nTomar actas",
+    "presetEventRolesMembers": "Valeria\nHugo\nCarmen\nRaúl\nNuria\nTomás",
+    "presetEventRolesTasks": "Mesa de registro\nPrueba de sonido\nControl de tiempos\nFoto y vídeo\nBienvenida\nMesa de café\nRecogida final\nRedes en vivo",
+    "membersLabel": "Integrantes (uno por línea)",
+    "membersPlaceholder": "Lucía\nMateo\nSofía\nDiego",
+    "membersCount": "{count} personas",
+    "tasksLabel": "Tareas o roles (uno por línea)",
+    "tasksPlaceholder": "Lavar platos\nSacar basura\nAspirar salón",
+    "tasksCount": "{count} tareas",
+    "modeLabel": "Modo de asignación",
+    "modeSingle": "Reparto equilibrado único",
+    "modeRotation": "Rotación multiperiodo",
+    "modeSingleHint": "Reparte todas las tareas una vez con diferencia <= 1; quienes sobran quedan en descanso.",
+    "modeRotationHint": "Crea de 2 a 12 ciclos equilibrados con giro cíclico para evitar repeticiones seguidas.",
+    "roundsLabel": "Número de periodos",
+    "roundsHint": "Elige entre 2 y 12 rondas, semanas o días.",
+    "periodUnitLabel": "Unidad del periodo",
+    "unitWeek": "Semana",
+    "unitDay": "Día",
+    "unitRound": "Ronda",
+    "periodWeek": "Semana {num}",
+    "periodDay": "Día {num}",
+    "periodRound": "Ronda {num}",
+    "errorNoMembers": "Introduce al menos un integrante.",
+    "errorNoTasks": "Introduce al menos una tarea o rol.",
+    "assignButton": "Asignar tareas",
+    "generateRotationButton": "Generar {count} periodos",
+    "reshuffleButton": "Volver a barajar",
+    "clearButton": "Limpiar",
+    "resultsTitle": "Resultados de asignación",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Añade integrantes y tareas a la izquierda y pulsa Asignar tareas para generar un reparto equilibrado.",
+    "emptyStateHint": "Diferencia máx. − mín. <= 1 garantizada · 100% local",
+    "summarySingle": "{members} personas · {tasks} tareas · Reparto único",
+    "summaryRotation": "{members} personas · {tasks} tareas · {rounds} periodos",
+    "viewModeLabel": "Vista de resultados",
+    "viewByMember": "Por integrante",
+    "viewBySchedule": "Tabla de turnos",
+    "rotationCycleNote": "Carga igual cada {equalCycle} ciclos · Rotación completa cada {fullCycle}",
+    "taskCountShort": "{count} tareas",
+    "offDutyLabel": "Descanso",
+    "offDutyShort": "Libre",
+    "tableColTask": "Tarea / Rol",
+    "tableColAssignee": "Responsable",
+    "tableColMember": "Integrante",
+    "tableColTotal": "Total",
+    "txtSingleHeader": "Asignación equilibrada de tareas ({members} personas, {tasks} tareas)",
+    "txtRotationHeader": "Rotación de tareas ({members} personas, {tasks} tareas, {rounds} periodos)",
+    "txtWorkloadSummary": "Carga total por integrante:",
+    "csvMember": "Integrante",
+    "csvTasks": "Tareas asignadas",
+    "csvTaskCount": "Cantidad",
+    "csvTotal": "Total tareas"
+  }
+}

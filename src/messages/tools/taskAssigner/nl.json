@@ -1,0 +1,245 @@
+{
+  "name": "Willekeurige Taakverdeler",
+  "summary": "Verdeel taken eerlijk met werkdrukverschil <= 1 of maak een roulatieschema van 2–12 periodes lokaal met Web Crypto Fisher-Yates schudden.",
+  "seoKeywords": {
+    "primary": "willekeurige taakverdeler",
+    "secondary": [
+      "dienstrooster generator",
+      "huishoudelijk takenrooster",
+      "eerlijke taakverdeling",
+      "roulatieschema planner"
+    ]
+  },
+  "meta": {
+    "title": "Willekeurige Taakverdeler — Eerlijk Rooster",
+    "description": "Gratis willekeurige taakverdeler voor eerlijke taakverdeling en dienstrooster generator met 2–12 rondes via lokaal Web Crypto schudden, kopiëren en CSV."
+  },
+  "title": "Willekeurige Taakverdeler",
+  "subtitle": "Verdeel klusjes, teamdiensten of evenementrollen eerlijk met maximaal 1 taak verschil per persoon, of maak direct een meerdaags roulatieschema in je browser.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de willekeurige taakverdeler",
+    "howTo": "Zo maak je een dienstrooster",
+    "useCases": "Takenrooster & roulatieschema toepassingen",
+    "faq": "Veelgestelde vragen over eerlijke taakverdeling"
+  },
+  "directAnswer": "Een willekeurige taakverdeler wijst elke takenlijst eerlijk toe met lokaal Web Crypto Fisher-Yates schudden en cyclische balans. Elke deelnemer krijgt floor(T/P) of ceil(T/P) taken zodat het verschil nooit groter is dan 1, en de rotatiemodus maakt 2 tot 12 evenwichtige periodes met TXT- en CSV-export.",
+  "features": [
+    "Twee invoervelden voor leden en taken met snelle sjablonen voor huishouden, teamdiensten en evenementen",
+    "Strikte balansgarantie met maximaal 1 taak verschil per lid en duidelijke rustmarkering bij overcapaciteit",
+    "Roulatie over 2 tot 12 weken, dagen of rondes met gcd(P, T)-verschuiving tegen directe herhalingen",
+    "Direct wisselen tussen lidkaarten en roostertabel inclusief individuele totaalscore per deelnemer",
+    "Cryptografisch eerlijk schudden via window.crypto.getRandomValues zonder serverupload met TXT- en CSV-download"
+  ],
+  "quickFacts": [
+    {
+      "label": "Balansgarantie",
+      "value": "Max minus min <= 1 taak per persoon"
+    },
+    {
+      "label": "Rotatiebereik",
+      "value": "Enkele loting of 2 tot 12 periodes"
+    },
+    {
+      "label": "Willekeurige engine",
+      "value": "Web Crypto Fisher-Yates + cyclische verschuiving"
+    },
+    {
+      "label": "Privacy & export",
+      "value": "100% lokaal in browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Voer deelnemers en taken in",
+      "description": "Typ één naam per regel bij Deelnemers en één taak per regel bij Taken, of klik op een kant-en-klaar sjabloon voor huishouden, teamdienst of evenement."
+    },
+    {
+      "title": "Kies enkele verdeling of meerperioden-roulatie",
+      "description": "Gebruik Enkele gebalanceerde verdeling voor een eenmalige toewijzing, of kies Meerperioden-roulatie om 2 tot 12 weken, dagen of rondes in te plannen."
+    },
+    {
+      "title": "Verdeel, wissel weergave en exporteer",
+      "description": "Klik op Taken verdelen voor een zuiver rooster. Schakel tussen kaartweergave per lid en de roostertabel, controleer de totalen en download TXT of CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Huishoudelijk takenrooster voor huisgenoten",
+      "description": "Verdeel afwassen, stofzuigen, badkamer, afval en boodschappen over 4 tot 8 weken zodat niemand twee weken achter elkaar dezelfde klus doet."
+    },
+    {
+      "title": "Dienstrooster generator voor agile teams",
+      "description": "Rouleer standup-begeleiding, releasemonitoring, bugtriage en notulen eerlijk onder ontwikkelaars met exacte telling per sprint."
+    },
+    {
+      "title": "Roulatieschema planner voor vrijwilligers en events",
+      "description": "Wijs ontvangst, geluid, fotografie en begeleiding toe over meerdere shifts en markeer automatisch pauzerondes bij meer vrijwilligers dan posten."
+    },
+    {
+      "title": "Klastaken en eerlijke taakverdeling op school",
+      "description": "Koppel leerlingen wekelijks aan bord wissen, uitdelen en opruimen zodat elke leerling over het hele semester even vaak aan de beurt komt."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe garandeert de willekeurige taakverdeler een eerlijke taakverdeling?",
+      "answer": "Het algoritme schudt namen en taken met Fisher-Yates en deelt volledige blokken van P deelnemers uit. Omdat resttaken naar verschillende mensen gaan, ontvangt iedereen floor(T/P) of ceil(T/P) taken met maximaal 1 verschil."
+    },
+    {
+      "question": "Wat gebeurt er als er meer deelnemers dan taken zijn?",
+      "answer": "Wanneer het aantal mensen P groter is dan het aantal taken T, kiest de verdeler T unieke deelnemers voor één taak en markeert de overige P min T als vrij. In rotatiemodus rouleren ook de vrije beurten gelijkmatig."
+    },
+    {
+      "question": "Hoe voorkomt de dienstrooster generator directe herhalingen?",
+      "answer": "De meerperioden-engine schuift toewijzingen door over aaneengesloten posities en voegt een cyclusverschuiving toe zodra gcd(P, T) groter is dan 1. Zo wisselt elke taak per ronde en doet iedereen elke taak in P rondes."
+    },
+    {
+      "question": "Kan ik een huishoudelijk takenrooster voor 2 tot 12 weken maken?",
+      "answer": "De rotatiemodus ondersteunt 2 tot 12 periodes met labels voor Week, Dag of Ronde. Zowel elke losse periode als het totaal over alle periodes blijft strikt binnen een verschil van 1 taak."
+    },
+    {
+      "question": "Waarom gebruikt de roulatieschema planner Web Crypto in plaats van Math.random()?",
+      "answer": "Afwijzingssteekproeven met window.crypto.getRandomValues vermijden modulobias en voorspelbare patronen tijdens het eerste schudden. Elke permutatie van leden en taken start met exact gelijke kans."
+    },
+    {
+      "question": "Worden mijn namenlijsten of roosters naar een server geüpload?",
+      "answer": "Alle berekeningen, rotaties, localStorage-concepten en TXT- of CSV-downloads draaien volledig in het geheugen van je browser. Geen enkele naam of planning wordt naar een externe server verzonden."
+    }
+  ],
+  "guide": {
+    "title": "Wiskundige referentie voor balans en rotatiecycli",
+    "intro": "Deze willekeurige taakverdeler combineert zuiver Web Crypto schudden met deterministische modulaire planning voor maximaal 1 taak verschil. Bekijk hieronder exacte grenzen per teamgrootte en vergelijk methoden.",
+    "mathTableTitle": "Exacte werkdruk en rotatiecycli per team (P) en taken (T)",
+    "colSetup": "Team (P) & Taken (T)",
+    "colMinMax": "Taken per ronde",
+    "colRemainder": "Rest / Vrije beurten",
+    "colEqualCycle": "Gelijkdruk-cyclus",
+    "colFullCycle": "Volledige rotatie (rondes)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Exact 1-op-1 verdeeld (0 rest)"
+      },
+      "p4t6": {
+        "remainder": "2 leden krijgen +1 extra taak"
+      },
+      "p5t3": {
+        "remainder": "2 leden zijn elke ronde vrij"
+      },
+      "p6t4": {
+        "remainder": "2 leden zijn elke ronde vrij"
+      },
+      "p3t10": {
+        "remainder": "1 lid krijgt +1 extra taak"
+      },
+      "p8t12": {
+        "remainder": "4 leden krijgen +1 extra taak"
+      }
+    },
+    "compareTitle": "Willekeurige taakverdeler vs. Klusjesrad vs. Onafhankelijke loting",
+    "compareIntro": "Kies de gebalanceerde verdeler wanneer eerlijkheid over meerdere weken telt, of gebruik een rad voor één snelle speelse trekking.",
+    "compareColFactor": "Vergelijkingspunt",
+    "compareColAssigner": "Gebalanceerde verdeler",
+    "compareColWheel": "Klusjesrad",
+    "compareColIndependent": "Onafhankelijke loting",
+    "compareRows": {
+      "fairness": {
+        "label": "Werkdrukbalans",
+        "assigner": "Strikt max − min <= 1 per ronde en totaal",
+        "wheel": "Handmatig verwijderen nodig; ongelijke rest",
+        "independent": "Binomiale spreiding zorgt voor pieken"
+      },
+      "repeats": {
+        "label": "Herhalingspreventie",
+        "assigner": "Cyclische gcd-verschuiving wisselt taken",
+        "wheel": "Geen geheugen tussen losse weken",
+        "independent": "Dezelfde persoon kan herhaaldelijk trekken"
+      },
+      "multiPeriod": {
+        "label": "Meerperioden-rooster",
+        "assigner": "Genereert 2–12 rondes tegelijk met CSV",
+        "wheel": "Eén draai tegelijk",
+        "independent": "Vereist handmatige spreadsheet"
+      },
+      "bestFor": {
+        "label": "Beste toepassing",
+        "assigner": "Studentenhuis, teamdiensten, eventshifts",
+        "wheel": "Leuke snelle keuze voor één klusje",
+        "independent": "Losse verlotingen of steekproeven"
+      }
+    },
+    "algorithmTitle": "Zuiver schudden + cyclische balansformule",
+    "algorithmBody": "De beginvolgorde van leden en taken wordt met Fisher-Yates via window.crypto.getRandomValues() geschud. Daarna vullen taken opeenvolgende modulo-P-posities met automatische gcd(P, T)-verschuiving voor verschil <= 1 en minimale herhaling.",
+    "privacyTitle": "100% lokaal in je browser zonder upload",
+    "privacyBody": "Alle berekeningen, localStorage-opslag en TXT- of CSV-exports verlopen offline in het browsergeheugen. Persoonlijke namen en dienstroosters verlaten nooit je apparaat.",
+    "relatedToolsPrompt": "Op zoek naar een klusjesrad, eerlijke teams, duo's of een klasopstelling?",
+    "linkChoreWheel": "Klusjesrad",
+    "linkTeamGenerator": "Teamgenerator",
+    "linkPairGenerator": "Duogenerator",
+    "linkSeatingChart": "Plaatsindeling generator"
+  },
+  "ui": {
+    "presetsLabel": "Snelle sjablonen",
+    "presetChoresButton": "Huishouden",
+    "presetTeamDutyButton": "Teamdienst",
+    "presetEventRolesButton": "Eventrollen",
+    "presetChoresMembers": "Emma\nDaan\nSophie\nBram",
+    "presetChoresTasks": "Afwassen\nWoonkamer stofzuigen\nBadkamer schoonmaken\nAfval buiten zetten\nBoodschappen doen\nKeuken schoonmaken",
+    "presetTeamDutyMembers": "Lotte\nJesse\nSanne\nMilan\nNoor",
+    "presetTeamDutyTasks": "Standup leiden\nRelease bewaken\nBugtriage\nNotulen maken",
+    "presetEventRolesMembers": "Eva\nLuuk\nTessa\nStijn\nFleur\nBas",
+    "presetEventRolesTasks": "Aanmeldbalie\nGeluid en microfoon\nTijdbewaking\nFoto en video\nOntvangst gasten\nKoffietafel\nOpruimcoördinatie\nSocial updates",
+    "membersLabel": "Deelnemers (één per regel)",
+    "membersPlaceholder": "Emma\nDaan\nSophie\nBram",
+    "membersCount": "{count} leden",
+    "tasksLabel": "Taken of rollen (één per regel)",
+    "tasksPlaceholder": "Afwassen\nAfval buiten zetten\nWoonkamer stofzuigen",
+    "tasksCount": "{count} taken",
+    "modeLabel": "Verdelingsmodus",
+    "modeSingle": "Enkele gebalanceerde verdeling",
+    "modeRotation": "Meerperioden-roulatie",
+    "modeSingleHint": "Verdeelt alle taken eenmalig met verschil <= 1; extra leden worden als vrij gemarkeerd.",
+    "modeRotationHint": "Maakt 2 tot 12 gebalanceerde periodes met cyclische rotatie tegen herhalingen.",
+    "roundsLabel": "Aantal periodes",
+    "roundsHint": "Kies 2 tot 12 rondes, weken of dagen.",
+    "periodUnitLabel": "Periode-eenheid",
+    "unitWeek": "Week",
+    "unitDay": "Dag",
+    "unitRound": "Ronde",
+    "periodWeek": "Week {num}",
+    "periodDay": "Dag {num}",
+    "periodRound": "Ronde {num}",
+    "errorNoMembers": "Voer minstens één deelnemer in.",
+    "errorNoTasks": "Voer minstens één taak of rol in.",
+    "assignButton": "Taken eerlijk verdelen",
+    "generateRotationButton": "Rooster van {count} periodes maken",
+    "reshuffleButton": "Opnieuw schudden",
+    "clearButton": "Wissen",
+    "resultsTitle": "Verdelingsresultaten",
+    "copyButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "emptyState": "Vul links deelnemers en taken in en klik op Taken eerlijk verdelen voor een evenwichtig rooster.",
+    "emptyStateHint": "Gegarandeerd max − min <= 1 taak · 100% lokaal in je browser",
+    "summarySingle": "{members} leden · {tasks} taken · Enkele verdeling",
+    "summaryRotation": "{members} leden · {tasks} taken · {rounds} periodes",
+    "viewModeLabel": "Weergave",
+    "viewByMember": "Per deelnemer",
+    "viewBySchedule": "Roostertabel",
+    "rotationCycleNote": "Gelijke druk elke {equalCycle} periodes · Volledige rotatie elke {fullCycle}",
+    "taskCountShort": "{count} taken",
+    "offDutyLabel": "Vrij",
+    "offDutyShort": "Vrij",
+    "tableColTask": "Taak / Rol",
+    "tableColAssignee": "Toegewezen aan",
+    "tableColMember": "Deelnemer",
+    "tableColTotal": "Totaal",
+    "txtSingleHeader": "Gebalanceerde taakverdeling ({members} leden, {tasks} taken)",
+    "txtRotationHeader": "Roulatieschema ({members} leden, {tasks} taken, {rounds} periodes)",
+    "txtWorkloadSummary": "Totale werkdruk per deelnemer:",
+    "csvMember": "Deelnemer",
+    "csvTasks": "Toegewezen taken",
+    "csvTaskCount": "Aantal",
+    "csvTotal": "Totaal taken"
+  }
+}

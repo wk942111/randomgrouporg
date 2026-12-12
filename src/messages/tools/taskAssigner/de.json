@@ -1,0 +1,245 @@
+{
+  "name": "Zufalls-Aufgabenverteiler",
+  "summary": "Verteile Aufgaben fair mit maximal 1 Aufgabe Unterschied oder erstelle 2–12 Dienstplan-Runden lokal per Web-Crypto-Fisher-Yates-Mischen.",
+  "seoKeywords": {
+    "primary": "zufalls-aufgabenverteiler",
+    "secondary": [
+      "dienstplan generator",
+      "putzplan rotation",
+      "faire aufgabenverteilung",
+      "schichtplan planer"
+    ]
+  },
+  "meta": {
+    "title": "Zufalls-Aufgabenverteiler — Fairer Dienstplan",
+    "description": "Kostenloser Zufalls-Aufgabenverteiler für faire Aufgabenverteilung und Dienstplan Generator mit 2–12 Runden per Web Crypto im Browser sowie CSV-Export."
+  },
+  "title": "Zufalls-Aufgabenverteiler",
+  "subtitle": "Verteile Haushaltsaufgaben, Teamdienste oder Event-Rollen gleichmäßig mit maximal 1 Aufgabe Differenz, oder plane eine mehrwöchige Rotation direkt im Browser.",
+  "sectionTitles": {
+    "quickFacts": "Zufalls-Aufgabenverteiler Spezifikationen",
+    "howTo": "So erstellst du deinen Dienstplan",
+    "useCases": "Putzplan Rotation & Schichtplan Einsätze",
+    "faq": "Häufige Fragen zur fairen Aufgabenverteilung"
+  },
+  "directAnswer": "Ein Zufalls-Aufgabenverteiler weist beliebige Aufgaben mithilfe lokaler Web-Crypto-Fisher-Yates-Mischung und zyklischem Ausgleich gleichmäßig auf ein Team zu. Jede Person erhält floor(T/P) oder ceil(T/P) Aufgaben mit Differenz höchstens 1, und der Rotationsmodus erstellt 2 bis 12 ausgewogene Durchgänge inklusive TXT- und CSV-Export.",
+  "features": [
+    "Zwei Eingabefelder für Personen und Aufgaben inklusive Ein-Klick-Vorlagen für Haushalt, Teamdienst und Events",
+    "Strenger Lastausgleich mit maximal 1 Aufgabe Unterschied pro Person sowie automatischer Frei-Markierung",
+    "Mehrperioden-Rotation über 2 bis 12 Wochen, Tage oder Runden mit gcd(P, T)-Versatz gegen direkte Wiederholungen",
+    "Sofortiger Wechsel zwischen Personen-Karten und Dienstplan-Matrix samt individueller Gesamtzählung",
+    "Kryptografisch unverzerrtes Mischen lokal per window.crypto.getRandomValues ohne Server-Upload mit TXT/CSV-Download"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ausgleichsgrenze",
+      "value": "Max minus Min <= 1 Aufgabe pro Person"
+    },
+    {
+      "label": "Rotationsbereich",
+      "value": "Einmalig oder 2 bis 12 Perioden"
+    },
+    {
+      "label": "Zufallsalgorithmus",
+      "value": "Web Crypto Fisher-Yates + Zyklusversatz"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100% lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Mitglieder und Aufgaben eintragen",
+      "description": "Gib pro Zeile eine Person im Mitgliederfeld und eine Aufgabe im Aufgabenfeld ein, oder lade direkt eine Vorlage für Haushalt, Teamdienst oder Events."
+    },
+    {
+      "title": "Einzelverteilung oder Rotation wählen",
+      "description": "Nutze die Einzelverteilung für eine einmalige Zuteilung, oder wechsle auf Mehrperioden-Rotation für 2 bis 12 aufeinanderfolgende Wochen, Tage oder Runden."
+    },
+    {
+      "title": "Zuteilen, Ansicht wechseln und exportieren",
+      "description": "Klicke auf Aufgaben verteilen für einen unverzerrten Plan. Vergleiche Personen-Karten und Dienstplan-Tabelle, prüfe die Summen und exportiere TXT oder CSV lokal."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "WG-Putzplan Rotation für Haushalt und Familie",
+      "description": "Teile Küche, Staubsaugen, Badreinigung, Müll und Einkauf über 4 bis 8 Wochen gerecht auf, damit niemand dieselbe Aufgabe zweimal hintereinander übernimmt."
+    },
+    {
+      "title": "Dienstplan Generator für agile Büroteams",
+      "description": "Rotiere Standup-Moderation, Release-Überwachung, Bug-Triage und Protokolle fair unter Entwicklern mit exakter Zählung pro Sprint."
+    },
+    {
+      "title": "Schichtplan Planer für Helfer und Veranstaltungen",
+      "description": "Weise Check-in, Technik, Fotografie und Einlass über mehrere Schichten zu und markiere automatisch Pausenrunden bei mehr Helfern als Posten."
+    },
+    {
+      "title": "Klassendienste und faire Aufgabenverteilung",
+      "description": "Ordne Tafeldienst, Austeilen und Ordnungsdienst wöchentlich zu, sodass alle Schülerinnen und Schüler im Halbjahr gleich oft beteiligt sind."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie garantiert der Zufalls-Aufgabenverteiler eine faire Aufgabenverteilung?",
+      "answer": "Das Verfahren mischt Mitglieder und Aufgaben per Fisher-Yates und weist komplette Blöcke aus P Personen zu. Da Restaufgaben an verschiedene Personen gehen, erhält jeder floor(T/P) oder ceil(T/P) Aufgaben mit maximal 1 Differenz."
+    },
+    {
+      "question": "Was passiert, wenn es mehr Personen als Aufgaben gibt?",
+      "answer": "Übersteigt die Personenzahl P die Aufgabenzahl T, wählt der Algorithmus T verschiedene Mitglieder für je eine Aufgabe aus und markiert die übrigen P minus T als frei. In der Rotation wechseln die freien Runden gleichmäßig durch."
+    },
+    {
+      "question": "Wie verhindert der Dienstplan Generator direkte Wiederholungen?",
+      "answer": "Der Rotationsplan schiebt Zuweisungen über fortlaufende Slots weiter und wendet einen Zyklusversatz an, sobald gcd(P, T) größer als 1 ist. So wandert jede Aufgabe jede Periode weiter und nach P Runden hat jeder jede Aufgabe einmal erledigt."
+    },
+    {
+      "question": "Kann ich eine Putzplan Rotation für 2 bis 12 Wochen erstellen?",
+      "answer": "Der Mehrperioden-Modus unterstützt jede Dauer von 2 bis 12 Perioden mit wählbaren Beschriftungen für Woche, Tag oder Runde. Sowohl jede Einzelperiode als auch die Gesamtsumme bleiben streng bei maximal 1 Aufgabe Unterschied."
+    },
+    {
+      "question": "Warum nutzt der Schichtplan Planer Web Crypto statt Math.random()?",
+      "answer": "Verwerfungsstichproben aus window.crypto.getRandomValues beseitigen Modulo-Verzerrungen und vorhersagbare Muster beim initialen Mischen. Jede mögliche Permutation von Team und Aufgaben startet mit exakt gleicher Wahrscheinlichkeit."
+    },
+    {
+      "question": "Werden meine Namens- und Aufgabenlisten an einen Server gesendet?",
+      "answer": "Alle Mischvorgänge, Rotationsberechnungen, localStorage-Entwürfe sowie TXT- und CSV-Downloads laufen ausschließlich im Speicher deines Browsers. Keine Namen oder Dienstpläne werden an externe Server übertragen."
+    }
+  ],
+  "guide": {
+    "title": "Mathematische Referenz für Ausgleich & Rotationszyklen",
+    "intro": "Dieser Zufalls-Aufgabenverteiler verbindet unverzerrtes Web-Crypto-Mischen mit deterministischer Modulo-Planung für eine garantierte Differenz von höchstens 1 Aufgabe. Unten findest du exakte Kennzahlen und einen Methodenvergleich.",
+    "mathTableTitle": "Exakte Lastgrenzen & Rotationszyklen nach Teamgröße (P) und Aufgaben (T)",
+    "colSetup": "Team (P) & Aufgaben (T)",
+    "colMinMax": "Last pro Runde",
+    "colRemainder": "Rest / Frei-Runden",
+    "colEqualCycle": "Gleichlast-Zyklus",
+    "colFullCycle": "Vollrotation (Runden)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Exakte 1:1-Verteilung (0 Rest)"
+      },
+      "p4t6": {
+        "remainder": "2 Personen übernehmen +1 Zusatzaufgabe"
+      },
+      "p5t3": {
+        "remainder": "2 Personen haben pro Runde frei"
+      },
+      "p6t4": {
+        "remainder": "2 Personen haben pro Runde frei"
+      },
+      "p3t10": {
+        "remainder": "1 Person übernimmt +1 Zusatzaufgabe"
+      },
+      "p8t12": {
+        "remainder": "4 Personen übernehmen +1 Zusatzaufgabe"
+      }
+    },
+    "compareTitle": "Zufalls-Aufgabenverteiler vs. Glücksrad vs. unabhängige Auslosung",
+    "compareIntro": "Wähle den ausgewogenen Verteiler bei mehrwöchigen Plänen und Fairness-Anspruch, oder ein Aufgabenrad für eine schnelle spielerische Einzelziehung.",
+    "compareColFactor": "Kriterium",
+    "compareColAssigner": "Ausgewogener Verteiler",
+    "compareColWheel": "Aufgaben-Glücksrad",
+    "compareColIndependent": "Unabhängige Auslosung",
+    "compareRows": {
+      "fairness": {
+        "label": "Lastengerechtigkeit",
+        "assigner": "Streng Max − Min <= 1 pro Runde und gesamt",
+        "wheel": "Manuelles Entfernen nötig; ungleiche Reste",
+        "independent": "Binomial-Streuung erzeugt Häufungen"
+      },
+      "repeats": {
+        "label": "Wiederholungsschutz",
+        "assigner": "Zyklusversatz mit gcd rotiert Aufgaben weiter",
+        "wheel": "Kein Gedächtnis über mehrere Wochen",
+        "independent": "Dieselbe Person kann Aufgaben direkt wiederholen"
+      },
+      "multiPeriod": {
+        "label": "Mehrperioden-Plan",
+        "assigner": "Erstellt 2–12 Runden auf einmal inkl. CSV",
+        "wheel": "Nur eine Drehung pro Schritt",
+        "independent": "Manuelle Nachverfolgung per Tabelle nötig"
+      },
+      "bestFor": {
+        "label": "Bester Einsatz",
+        "assigner": "WG-Putzplan, Teamdienste, Event-Schichten",
+        "wheel": "Spielerische Einzelauslosung im Alltag",
+        "independent": "Unabhängige Gewinnspiele oder Tests"
+      }
+    },
+    "algorithmTitle": "Unverzerrtes Mischen + zyklische Ausgleichsformel",
+    "algorithmBody": "Startreihenfolgen von Personen und Aufgaben werden mit Fisher-Yates auf Basis von window.crypto.getRandomValues() gemischt. Danach belegen Aufgaben fortlaufende Modulo-P-Slots mit automatischem gcd(P, T)-Versatz für Differenz <= 1 und minimale Wiederholungen.",
+    "privacyTitle": "100% lokal im Browser ohne Server-Upload",
+    "privacyBody": "Jede Berechnung, localStorage-Speicherung sowie jeder TXT- und CSV-Export läuft vollständig offline im Arbeitsspeicher des Browsers. Namenslisten und Schichtpläne verlassen niemals dein Gerät.",
+    "relatedToolsPrompt": "Brauchst du ein Aufgabenrad, zufällige Teams, Paare oder Sitzpläne?",
+    "linkChoreWheel": "Aufgabenrad",
+    "linkTeamGenerator": "Team-Generator",
+    "linkPairGenerator": "Paar-Generator",
+    "linkSeatingChart": "Sitzplan-Generator"
+  },
+  "ui": {
+    "presetsLabel": "Schnellvorlagen",
+    "presetChoresButton": "Haushaltsplan",
+    "presetTeamDutyButton": "Teamdienst",
+    "presetEventRolesButton": "Event-Rollen",
+    "presetChoresMembers": "Hannah\nLukas\nMia\nJonas",
+    "presetChoresTasks": "Geschirr spülen\nWohnzimmer saugen\nBad putzen\nMüll rausbringen\nEinkaufen\nKüche wischen",
+    "presetTeamDutyMembers": "Anna\nTim\nLaura\nFelix\nSarah",
+    "presetTeamDutyTasks": "Standup-Moderation\nRelease-Kontrolle\nBug-Triage\nProtokoll führen",
+    "presetEventRolesMembers": "Lena\nPaul\nClara\nBen\nNina\nMoritz",
+    "presetEventRolesTasks": "Anmeldung\nTon & Mikrofon\nZeitplan-Check\nFoto & Video\nGästeempfang\nGetränketisch\nAufräum-Leitung\nSocial Updates",
+    "membersLabel": "Mitglieder (eine Person pro Zeile)",
+    "membersPlaceholder": "Hannah\nLukas\nMia\nJonas",
+    "membersCount": "{count} Personen",
+    "tasksLabel": "Aufgaben oder Rollen (eine pro Zeile)",
+    "tasksPlaceholder": "Geschirr spülen\nMüll rausbringen\nWohnzimmer saugen",
+    "tasksCount": "{count} Aufgaben",
+    "modeLabel": "Verteilungsmodus",
+    "modeSingle": "Einzelverteilung",
+    "modeRotation": "Mehrperioden-Rotation",
+    "modeSingleHint": "Verteilt alle Aufgaben einmalig mit Differenz <= 1; übrige Personen werden als frei markiert.",
+    "modeRotationHint": "Erstellt 2 bis 12 ausgewogene Perioden mit zyklischem Wechsel gegen Wiederholungen.",
+    "roundsLabel": "Anzahl der Perioden",
+    "roundsHint": "Wähle 2 bis 12 Runden, Wochen oder Tage.",
+    "periodUnitLabel": "Einheit",
+    "unitWeek": "Woche",
+    "unitDay": "Tag",
+    "unitRound": "Runde",
+    "periodWeek": "Woche {num}",
+    "periodDay": "Tag {num}",
+    "periodRound": "Runde {num}",
+    "errorNoMembers": "Bitte gib mindestens eine Person ein.",
+    "errorNoTasks": "Bitte gib mindestens eine Aufgabe oder Rolle ein.",
+    "assignButton": "Aufgaben verteilen",
+    "generateRotationButton": "{count}-Perioden-Plan erstellen",
+    "reshuffleButton": "Neu mischen",
+    "clearButton": "Leeren",
+    "resultsTitle": "Verteilungsergebnis",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "emptyState": "Gib links Personen und Aufgaben ein und klicke auf Aufgaben verteilen für einen fairen Plan.",
+    "emptyStateHint": "Garantiert Max − Min <= 1 Aufgabe · 100% lokal im Browser",
+    "summarySingle": "{members} Personen · {tasks} Aufgaben · Einzelverteilung",
+    "summaryRotation": "{members} Personen · {tasks} Aufgaben · {rounds} Perioden",
+    "viewModeLabel": "Ansicht",
+    "viewByMember": "Nach Person",
+    "viewBySchedule": "Plan-Tabelle",
+    "rotationCycleNote": "Gleichlast alle {equalCycle} Perioden · Vollrotation alle {fullCycle}",
+    "taskCountShort": "{count} Aufgaben",
+    "offDutyLabel": "Frei",
+    "offDutyShort": "Frei",
+    "tableColTask": "Aufgabe / Rolle",
+    "tableColAssignee": "Zuständig",
+    "tableColMember": "Person",
+    "tableColTotal": "Gesamt",
+    "txtSingleHeader": "Faire Aufgabenverteilung ({members} Personen, {tasks} Aufgaben)",
+    "txtRotationHeader": "Rotationsplan ({members} Personen, {tasks} Aufgaben, {rounds} Perioden)",
+    "txtWorkloadSummary": "Gesamtlast pro Person:",
+    "csvMember": "Person",
+    "csvTasks": "Zugewiesene Aufgaben",
+    "csvTaskCount": "Anzahl",
+    "csvTotal": "Gesamt"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "name": "Losowy Przydzielacz Zadań",
+  "summary": "Rozdzielaj zadania sprawiedliwie z różnicą <= 1 lub twórz rotacyjne grafiki dyżurów na 2–12 cykli lokalnie przez tasowanie Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "losowy przydzielacz zadań",
+    "secondary": [
+      "generator grafiku dyżurów",
+      "harmonogram obowiązków domowych",
+      "sprawiedliwy podział zadań",
+      "planer rotacji zmian"
+    ]
+  },
+  "meta": {
+    "title": "Losowy Przydzielacz Zadań — Grafik Dyżurów",
+    "description": "Darmowy losowy przydzielacz zadań zapewniający sprawiedliwy podział zadań i generator grafiku dyżurów na 2–12 cykli z Web Crypto w przeglądarce oraz CSV."
+  },
+  "title": "Losowy Przydzielacz Zadań",
+  "subtitle": "Rozdziel obowiązki domowe, dyżury zespołowe lub role eventowe z różnicą maksymalnie 1 zadania na osobę albo wygeneruj grafik rotacyjny na 2–12 cykli w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja losowego przydzielacza zadań",
+    "howTo": "Jak stworzyć generator grafiku dyżurów",
+    "useCases": "Obowiązki domowe i planer rotacji zmian",
+    "faq": "Pytania o sprawiedliwy podział zadań"
+  },
+  "directAnswer": "Losowy przydzielacz zadań dzieli dowolną listę obowiązków między uczestników za pomocą lokalnego tasowania Fisher-Yates w Web Crypto oraz cyklicznego równoważenia. Każda osoba otrzymuje floor(T/P) lub ceil(T/P) zadań przy różnicy najwyżej 1, a tryb rotacyjny tworzy od 2 do 12 zrównoważonych okresów z eksportem TXT i CSV.",
+  "features": [
+    "Podwójne pole dla uczestników i zadań z gotowymi szablonami dla domu, dyżurów zespołu i ról eventowych",
+    "Ścisłe równoważenie ograniczające różnicę obciążenia do 1 zadania i automatyczne oznaczanie osób odpoczywających",
+    "Rotacja na 2 do 12 tygodni, dni lub rund z przesunięciem gcd(P, T) ograniczającym powtórzenia z rzędu",
+    "Natychmiastowe przełączanie między kartami członków a tabelą harmonogramu wraz z licznikami zadań",
+    "Kryptograficznie bezstronne tasowanie lokalne przez window.crypto.getRandomValues bez wysyłania danych oraz eksport TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limit równowagi",
+      "value": "Maks. minus min. <= 1 zadanie"
+    },
+    {
+      "label": "Zakres rotacji",
+      "value": "Pojedyncze losowanie lub 2–12 cykli"
+    },
+    {
+      "label": "Silnik losujący",
+      "value": "Web Crypto Fisher-Yates + przesunięcie"
+    },
+    {
+      "label": "Prywatność i eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz uczestników i zadania",
+      "description": "Podaj po jednej osobie w wierszu w polu Uczestnicy i po jednym obowiązku w polu Zadania albo wczytaj gotowy szablon dla domu, zespołu lub wydarzenia."
+    },
+    {
+      "title": "Wybierz podział jednorazowy lub rotację",
+      "description": "Pozostaw Pojedynczy podział dla jednorazowego losowania lub wybierz Rotację wielookresową, aby zaplanować od 2 do 12 tygodni, dni albo rund z równymi przerwami."
+    },
+    {
+      "title": "Wylosuj, zmień widok i wyeksportuj",
+      "description": "Kliknij Przydziel zadania, aby wygenerować bezstronny grafik. Przełączaj karty członków z tabelą dyżurów, sprawdź sumy i zapisz wynik lokalnie jako TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Harmonogram obowiązków domowych dla współlokatorów",
+      "description": "Podziel zmywanie, odkurzanie, łazienkę, śmieci i zakupy na 4 do 8 tygodni, dzięki czemu nikt nie sprząta tego samego miejsca dwa tygodnie z rzędu."
+    },
+    {
+      "title": "Generator grafiku dyżurów dla zespołów IT",
+      "description": "Rotuj prowadzenie standupu, nadzór nad wdrożeniami, triaż błędów oraz notatki ze spotkań z pełną kontrolą liczby dyżurów w sprincie."
+    },
+    {
+      "title": "Planer rotacji zmian dla wolontariuszy i eventów",
+      "description": "Przydzielaj rejestrację, obsługę audio, zdjęcia i opiekę nad gośćmi w wielu turach, automatycznie wyznaczając przerwy przy nadmiarze osób."
+    },
+    {
+      "title": "Dyżury klasowe i sprawiedliwy podział zadań",
+      "description": "Wyznaczaj dyżurnych do tablicy, rozdawania kart pracy i porządku co tydzień, gwarantując każdemu uczniowi równy udział przez cały semestr."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak losowy przydzielacz zadań gwarantuje sprawiedliwy podział zadań?",
+      "answer": "Algorytm tasuje osoby i obowiązki metodą Fisher-Yates, a następnie rozdziela zadania pełnymi blokami po P osób. Nadmiarowe zadania trafiają do różnych uczestników, więc każdy otrzymuje floor(T/P) lub ceil(T/P) zadań przy różnicy najwyżej 1."
+    },
+    {
+      "question": "Co się dzieje, gdy uczestników jest więcej niż zadań?",
+      "answer": "Gdy liczba osób P przewyższa liczbę zadań T, algorytm losuje T różnych osób po jednym zadaniu, a pozostałe P minus T oznacza jako wolne. W trybie rotacji wolne tury również przechodzą równo przez cały zespół."
+    },
+    {
+      "question": "Jak generator grafiku dyżurów ogranicza powtórzenia z rzędu?",
+      "answer": "Harmonogram wielookresowy przesuwa przydziały wzdłuż ciągłych pozycji i wprowadza przesunięcie cyklu, gdy gcd(P, T) przekracza 1. Każde zadanie trafia do innej osoby, a po P rundach każdy wykona wszystkie obowiązki."
+    },
+    {
+      "question": "Czy można utworzyć harmonogram obowiązków domowych na 2 do 12 tygodni?",
+      "answer": "Tryb rotacji obsługuje od 2 do 12 okresów z etykietami Tydzień, Dzień lub Runda. Zarówno pojedyncze rundy, jak i łączna liczba zadań w całym harmonogramie utrzymują różnicę maksymalnie 1."
+    },
+    {
+      "question": "Dlaczego planer rotacji zmian używa Web Crypto zamiast Math.random()?",
+      "answer": "Losowanie z odrzuceniem oparte na window.crypto.getRandomValues eliminuje obciążenie modulo i przewidywalne wzorce podczas początkowego tasowania. Każda permutacja zespołu i zadań ma dokładnie równe prawdopodobieństwo."
+    },
+    {
+      "question": "Czy moje listy osób i harmonogramy są wysyłane na serwer?",
+      "answer": "Całe tasowanie, wyliczanie rotacji, szkice w localStorage oraz eksport plików TXT i CSV odbywają się wyłącznie w pamięci przeglądarki. Żadne nazwiska ani grafiki nie trafiają na zewnętrzne serwery."
+    }
+  ],
+  "guide": {
+    "title": "Matematyczny przewodnik równoważenia i cykli rotacji",
+    "intro": "Ten losowy przydzielacz zadań łączy bezstronne tasowanie Web Crypto z deterministycznym harmonogramem modularnym, utrzymując różnicę obciążenia do 1 zadania. Sprawdź dokładne limity dla układów P i T oraz porównanie metod poniżej.",
+    "mathTableTitle": "Dokładne obciążenie i cykle rotacji dla liczby osób (P) i zadań (T)",
+    "colSetup": "Osoby (P) i Zadania (T)",
+    "colMinMax": "Obciążenie w turze",
+    "colRemainder": "Reszta / Przerwy",
+    "colEqualCycle": "Cykl wyrównania",
+    "colFullCycle": "Pełna rotacja (tury)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Idealny podział 1 do 1 (reszta 0)"
+      },
+      "p4t6": {
+        "remainder": "2 osoby dostają +1 dodatkowe zadanie"
+      },
+      "p5t3": {
+        "remainder": "2 osoby mają wolne w każdej turze"
+      },
+      "p6t4": {
+        "remainder": "2 osoby mają wolne w każdej turze"
+      },
+      "p3t10": {
+        "remainder": "1 osoba dostaje +1 dodatkowe zadanie"
+      },
+      "p8t12": {
+        "remainder": "4 osoby dostają +1 dodatkowe zadanie"
+      }
+    },
+    "compareTitle": "Losowy przydzielacz zadań vs Koło obowiązków vs Niezależne losowanie",
+    "compareIntro": "Wybierz zrównoważony przydzielacz, gdy liczy się równość w wielu tygodniach, lub sięgnij po koło fortuny do jednej szybkiej zabawy.",
+    "compareColFactor": "Kryterium",
+    "compareColAssigner": "Zrównoważony przydzielacz",
+    "compareColWheel": "Koło obowiązków",
+    "compareColIndependent": "Niezależne losowanie",
+    "compareRows": {
+      "fairness": {
+        "label": "Równość obciążenia",
+        "assigner": "Ściśle maks. − min. <= 1 w turze i łącznie",
+        "wheel": "Wymaga ręcznego usuwania; nierówne reszty",
+        "independent": "Rozkład dwumianowy tworzy skoki obciążenia"
+      },
+      "repeats": {
+        "label": "Unikanie powtórzeń",
+        "assigner": "Przesunięcie cykliczne gcd zmienia zadania",
+        "wheel": "Brak pamięci między kolejnymi tygodniami",
+        "independent": "Ta sama osoba może wylosować to samo zadanie"
+      },
+      "multiPeriod": {
+        "label": "Grafik wielookresowy",
+        "assigner": "Tworzy 2–12 okresów naraz z eksportem CSV",
+        "wheel": "Jeden obrót koła na raz",
+        "independent": "Wymaga ręcznej tabeli w arkuszu"
+      },
+      "bestFor": {
+        "label": "Najlepsze zastosowanie",
+        "assigner": "Dom, dyżury zespołowe, zmiany na eventach",
+        "wheel": "Szybkie losowanie jednej czynności w zabawie",
+        "independent": "Niezależne loterie lub pojedyncze testy"
+      }
+    },
+    "algorithmTitle": "Bezstronne tasowanie i formuła cyklicznego równoważenia",
+    "algorithmBody": "Początkowa kolejność osób i zadań jest tasowana algorytmem Fisher-Yates przez window.crypto.getRandomValues(). Zadania wypełniają następnie kolejne pozycje modulo P z przesunięciem gcd(P, T), gwarantując różnicę <= 1 i pełne pokrycie.",
+    "privacyTitle": "100% lokalnie w przeglądarce bez wysyłania danych",
+    "privacyBody": "Wszystkie obliczenia, zapisy w localStorage i eksporty TXT lub CSV działają offline w pamięci przeglądarki. Żadne imiona, listy zadań ani grafiki dyżurów nie są przesyłane na serwery.",
+    "relatedToolsPrompt": "Potrzebujesz koła obowiązków, losowych drużyn, par lub planu sali?",
+    "linkChoreWheel": "Koło obowiązków",
+    "linkTeamGenerator": "Generator drużyn",
+    "linkPairGenerator": "Generator par",
+    "linkSeatingChart": "Generator miejsc"
+  },
+  "ui": {
+    "presetsLabel": "Szybkie szablony",
+    "presetChoresButton": "Obowiązki domowe",
+    "presetTeamDutyButton": "Dyżury zespołu",
+    "presetEventRolesButton": "Role eventowe",
+    "presetChoresMembers": "Zosia\nKacper\nMaja\nFilip",
+    "presetChoresTasks": "Zmywanie naczyń\nOdkurzanie salonu\nSprzątanie łazienki\nWynoszenie śmieci\nZakupy spożywcze\nSprzątanie kuchni",
+    "presetTeamDutyMembers": "Anna\nPiotr\nKasia\nMarek\nOla",
+    "presetTeamDutyTasks": "Prowadzenie standupu\nNadzór wdrożeń\nTriaż błędów\nNotatki ze spotkania",
+    "presetEventRolesMembers": "Julia\nMichał\nNatalia\nTomasz\nWeronika\nAdam",
+    "presetEventRolesTasks": "Rejestracja gości\nDźwięk i mikrofony\nPilnowanie czasu\nZdjęcia i wideo\nPowitanie uczestników\nStrefa kawowa\nSprzątanie końcowe\nRelacja w sieci",
+    "membersLabel": "Uczestnicy (jedna osoba w wierszu)",
+    "membersPlaceholder": "Zosia\nKacper\nMaja\nFilip",
+    "membersCount": "{count} osób",
+    "tasksLabel": "Zadania lub role (jedno w wierszu)",
+    "tasksPlaceholder": "Zmywanie naczyń\nWynoszenie śmieci\nOdkurzanie salonu",
+    "tasksCount": "{count} zadań",
+    "modeLabel": "Tryb przydziału",
+    "modeSingle": "Pojedynczy równy podział",
+    "modeRotation": "Rotacja wielookresowa",
+    "modeSingleHint": "Rozdziela zadania raz z różnicą <= 1; nadmiarowe osoby są oznaczone jako wolne.",
+    "modeRotationHint": "Tworzy 2 do 12 zrównoważonych okresów z cykliczną rotacją ograniczającą powtórzenia.",
+    "roundsLabel": "Liczba okresów",
+    "roundsHint": "Wybierz od 2 do 12 rund, tygodni lub dni.",
+    "periodUnitLabel": "Jednostka okresu",
+    "unitWeek": "Tydzień",
+    "unitDay": "Dzień",
+    "unitRound": "Runda",
+    "periodWeek": "Tydzień {num}",
+    "periodDay": "Dzień {num}",
+    "periodRound": "Runda {num}",
+    "errorNoMembers": "Wpisz co najmniej jednego uczestnika.",
+    "errorNoTasks": "Wpisz co najmniej jedno zadanie lub rolę.",
+    "assignButton": "Przydziel zadania",
+    "generateRotationButton": "Utwórz grafik ({count} okresów)",
+    "reshuffleButton": "Wylosuj ponownie",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wyniki przydziału",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Wpisz uczestników i zadania po lewej stronie, a następnie kliknij Przydziel zadania.",
+    "emptyStateHint": "Gwarancja różnicy maks. − min. <= 1 · 100% lokalnie",
+    "summarySingle": "{members} osób · {tasks} zadań · Pojedynczy podział",
+    "summaryRotation": "{members} osób · {tasks} zadań · {rounds} okresów",
+    "viewModeLabel": "Widok wyników",
+    "viewByMember": "Według osoby",
+    "viewBySchedule": "Tabela grafiku",
+    "rotationCycleNote": "Równe obciążenie co {equalCycle} cykli · Pełna rotacja co {fullCycle}",
+    "taskCountShort": "{count} zad.",
+    "offDutyLabel": "Wolne",
+    "offDutyShort": "Wolne",
+    "tableColTask": "Zadanie / Rola",
+    "tableColAssignee": "Wykonawca",
+    "tableColMember": "Uczestnik",
+    "tableColTotal": "Suma",
+    "txtSingleHeader": "Zrównoważony podział zadań ({members} osób, {tasks} zadań)",
+    "txtRotationHeader": "Rotacyjny grafik zadań ({members} osób, {tasks} zadań, {rounds} okresów)",
+    "txtWorkloadSummary": "Łączne obciążenie na osobę:",
+    "csvMember": "Uczestnik",
+    "csvTasks": "Przydzielone zadania",
+    "csvTaskCount": "Liczba zadań",
+    "csvTotal": "Suma zadań"
+  }
+}

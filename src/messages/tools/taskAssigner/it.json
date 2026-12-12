@@ -1,0 +1,245 @@
+{
+  "name": "Assegnatore Casuale di Compiti",
+  "summary": "Distribuisci attività con differenza di carico <= 1 o crea turni rotativi da 2 a 12 cicli in locale con mescolamento Web Crypto Fisher-Yates.",
+  "seoKeywords": {
+    "primary": "assegnatore casuale di compiti",
+    "secondary": [
+      "generatore di turni",
+      "rotazione faccende domestiche",
+      "distribuzione equa dei compiti",
+      "pianificatore di turni"
+    ]
+  },
+  "meta": {
+    "title": "Assegnatore Casuale di Compiti — Generatore Turni",
+    "description": "Assegnatore casuale di compiti gratuito per distribuzione equa dei compiti e generatore di turni su 2–12 cicli con Web Crypto locale, copia ed export CSV."
+  },
+  "title": "Assegnatore Casuale di Compiti",
+  "subtitle": "Ripartisci faccende, turni di squadra o ruoli per eventi con scarto massimo di 1 compito a persona, oppure genera una rotazione da 2 a 12 cicli nel browser.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche dell'assegnatore casuale di compiti",
+    "howTo": "Come creare un generatore di turni",
+    "useCases": "Usi di rotazione faccende e turni",
+    "faq": "Domande sulla distribuzione equa dei compiti"
+  },
+  "directAnswer": "Un assegnatore casuale di compiti distribuisce qualsiasi elenco di attività tra i partecipanti usando mescolamento Fisher-Yates locale con Web Crypto e bilanciamento ciclico. Ogni persona riceve floor(T/P) o ceil(T/P) compiti con differenza massima di 1, mentre la modalità rotativa genera da 2 a 12 turni esportabili in TXT e CSV.",
+  "features": [
+    "Doppio campo per partecipanti e compiti con modelli pronti per casa, turni di team e ruoli di eventi",
+    "Bilanciamento rigoroso con scarto massimo di 1 compito a persona e segnalazione automatica dei membri a riposo",
+    "Rotazione da 2 a 12 settimane, giorni o round con spostamento gcd(P, T) per evitare ripetizioni consecutive",
+    "Passaggio istantaneo tra schede per membro e tabella calendario con conteggio esatto del carico totale",
+    "Mescolamento crittografico 100% locale via window.crypto.getRandomValues senza invii al server ed export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limite di equilibrio",
+      "value": "Massimo meno minimo <= 1 compito"
+    },
+    {
+      "label": "Durata rotazione",
+      "value": "Assegnazione singola o 2–12 cicli"
+    },
+    {
+      "label": "Motore casuale",
+      "value": "Web Crypto Fisher-Yates + scorrimento"
+    },
+    {
+      "label": "Privacy ed export",
+      "value": "100% locale nel browser · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Inserisci membri e compiti",
+      "description": "Scrivi un nome per riga in Membri e un'attività per riga in Compiti, oppure carica un modello rapido per faccende domestiche, turni di squadra o ruoli evento."
+    },
+    {
+      "title": "Scegli assegnazione singola o rotazione",
+      "description": "Usa Assegnazione singola equilibrata per un reparto immediato, oppure seleziona Rotazione multi-periodo per pianificare da 2 a 12 settimane, giorni o round."
+    },
+    {
+      "title": "Genera, cambia vista ed esporta",
+      "description": "Premi Assegna compiti per ottenere un calendario imparziale. Alterna schede per persona e tabella turni, controlla i totali e scarica TXT o CSV in locale."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rotazione faccende domestiche per coinquilini",
+      "description": "Dividi cucina, aspirapolvere, bagno, rifiuti e spesa su 4–8 settimane così nessuno affronta lo stesso lavoro pesante per due settimane consecutive."
+    },
+    {
+      "title": "Generatore di turni per team agili in ufficio",
+      "description": "Ruota moderazione dello standup, controllo rilasci, triage dei bug e verbali tra gli sviluppatori con conteggio trasparente per sprint."
+    },
+    {
+      "title": "Pianificatore di turni per volontari ed eventi",
+      "description": "Assegna accoglienza, audio, foto e supporto sala su più turni contrassegnando automaticamente i riposi quando i volontari superano le postazioni."
+    },
+    {
+      "title": "Incarichi di classe e distribuzione equa dei compiti",
+      "description": "Abbina studenti a lavagna, consegna materiali e riordino settimanale garantendo la stessa partecipazione durante tutto il quadrimestre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce l'assegnatore casuale di compiti una distribuzione equa dei compiti?",
+      "answer": "L'algoritmo mescola membri e compiti con Fisher-Yates e distribuisce blocchi completi di P persone per giro. Poiché i resti vanno a persone distinte, ognuno ottiene floor(T/P) o ceil(T/P) compiti con scarto massimo di 1."
+    },
+    {
+      "question": "Cosa succede se ci sono più persone che compiti?",
+      "answer": "Quando il numero di partecipanti P supera i compiti T, la logica estrae T membri distinti per un compito ciascuno e indica i restanti P meno T a riposo. Nella rotazione multi-periodo anche i riposi ruotano equamente."
+    },
+    {
+      "question": "Come evita il generatore di turni ripetizioni consecutive?",
+      "answer": "La modalità rotativa avanza su posizioni continue e applica uno sfasamento di ciclo ogni volta che gcd(P, T) supera 1. In questo modo ogni compito cambia titolare a ogni turno e tutti svolgono ogni compito in P cicli."
+    },
+    {
+      "question": "Posso creare una rotazione faccende domestiche di 2–12 settimane?",
+      "answer": "La pianificazione multi-periodo supporta qualsiasi intervallo da 2 a 12 cicli con intestazioni Settimana, Giorno o Round. Sia ogni singolo turno sia il totale cumulativo rispettano rigorosamente lo scarto massimo di 1."
+    },
+    {
+      "question": "Perché usare Web Crypto Fisher-Yates al posto di Math.random() nel pianificatore di turni?",
+      "answer": "Il campionamento per rigetto su window.crypto.getRandomValues elimina bias di modulo e sequenze prevedibili nel mescolamento iniziale. Ogni permutazione di nomi e compiti parte con probabilità uniforme."
+    },
+    {
+      "question": "I miei elenchi di persone e turni vengono caricati su un server?",
+      "answer": "Tutti i mescolamenti, i calcoli dei cicli, le bozze localStorage e i file TXT o CSV funzionano esclusivamente nella memoria del tuo browser. Nessun elenco o calendario viene mai trasmesso a server esterni."
+    }
+  ],
+  "guide": {
+    "title": "Riferimento matematico di equilibrio e cicli di rotazione",
+    "intro": "Questo assegnatore casuale di compiti unisce mescolamento Web Crypto senza distorsioni e rotazione modulare deterministica per limitare la differenza a 1 compito. Esamina sotto i valori esatti per squadra e confronta gli approcci.",
+    "mathTableTitle": "Carico esatto e cicli di rotazione per persone (P) e compiti (T)",
+    "colSetup": "Persone (P) & Compiti (T)",
+    "colMinMax": "Carico per turno",
+    "colRemainder": "Resto / Riposo",
+    "colEqualCycle": "Ciclo carico uguale",
+    "colFullCycle": "Rotazione completa (turni)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Corrispondenza esatta 1 a 1 (resto 0)"
+      },
+      "p4t6": {
+        "remainder": "2 membri ricevono +1 compito extra"
+      },
+      "p5t3": {
+        "remainder": "2 membri a riposo in ogni turno"
+      },
+      "p6t4": {
+        "remainder": "2 membri a riposo in ogni turno"
+      },
+      "p3t10": {
+        "remainder": "1 membro riceve +1 compito extra"
+      },
+      "p8t12": {
+        "remainder": "4 membri ricevono +1 compito extra"
+      }
+    },
+    "compareTitle": "Assegnazione equilibrata vs Ruota delle faccende vs Estrazione indipendente",
+    "compareIntro": "Scegli la ripartizione equilibrata quando conta la giustizia su più settimane, oppure usa una ruota visiva per una singola estrazione divertente.",
+    "compareColFactor": "Criterio",
+    "compareColAssigner": "Assegnatore equilibrato",
+    "compareColWheel": "Ruota delle faccende",
+    "compareColIndependent": "Estrazione indipendente",
+    "compareRows": {
+      "fairness": {
+        "label": "Equità del carico",
+        "assigner": "Max − min <= 1 in ogni turno e in totale",
+        "wheel": "Rimozione manuale; resti sbilanciati",
+        "independent": "Varianza binomiale con accumuli casuali"
+      },
+      "repeats": {
+        "label": "Anti-ripetizione",
+        "assigner": "Scorrimento ciclico gcd riduce le ripetizioni",
+        "wheel": "Nessuna memoria tra settimane diverse",
+        "independent": "La stessa persona può pescare lo stesso ruolo"
+      },
+      "multiPeriod": {
+        "label": "Calendario multi-turno",
+        "assigner": "Genera 2–12 turni in blocco con CSV",
+        "wheel": "Un solo giro per volta",
+        "independent": "Richiede gestione manuale su foglio"
+      },
+      "bestFor": {
+        "label": "Uso migliore",
+        "assigner": "Casa, turni agili, volontari eventi",
+        "wheel": "Scelta giocosa rapida di una faccenda",
+        "independent": "Lotterie o prove indipendenti"
+      }
+    },
+    "algorithmTitle": "Mescolamento imparziale e formula di rotazione equilibrata",
+    "algorithmBody": "L'ordine iniziale di persone e compiti viene mescolato con l'algoritmo Fisher-Yates tramite window.crypto.getRandomValues(). I compiti riempiono poi posizioni consecutive modulo P con spostamento automatico gcd(P, T) per garantire scarto massimo <= 1 e copertura completa dei ruoli.",
+    "privacyTitle": "Privacy 100% locale nel browser senza caricamenti",
+    "privacyBody": "Ogni calcolo, salvataggio temporaneo in localStorage ed esportazione in formato TXT o CSV avviene completamente offline nella memoria del tuo browser. Nessun nominativo, turno o calendario viene mai inviato o archiviato su server esterni.",
+    "relatedToolsPrompt": "Cerchi una ruota delle faccende, squadre casuali, coppie o posti a sedere?",
+    "linkChoreWheel": "Ruota delle faccende",
+    "linkTeamGenerator": "Generatore di squadre",
+    "linkPairGenerator": "Generatore di coppie",
+    "linkSeatingChart": "Mappa dei posti"
+  },
+  "ui": {
+    "presetsLabel": "Modelli rapidi",
+    "presetChoresButton": "Faccende domestiche",
+    "presetTeamDutyButton": "Turni di team",
+    "presetEventRolesButton": "Ruoli evento",
+    "presetChoresMembers": "Giulia\nMarco\nElena\nLuca",
+    "presetChoresTasks": "Lavare i piatti\nAspirapolvere salotto\nPulire il bagno\nPortare fuori rifiuti\nFare la spesa\nPulire la cucina",
+    "presetTeamDutyMembers": "Matteo\nChiara\nDavide\nSara\nAndrea",
+    "presetTeamDutyTasks": "Moderare standup\nControllo rilasci\nTriage bug\nVerbale riunione",
+    "presetEventRolesMembers": "Sofia\nLorenzo\nMarta\nFederico\nAlice\nSimone",
+    "presetEventRolesTasks": "Banco accoglienza\nAudio e microfoni\nGestione tempi\nFoto e video\nOrientamento ospiti\nArea caffè\nRiordino finale\nAggiornamenti social",
+    "membersLabel": "Partecipanti (uno per riga)",
+    "membersPlaceholder": "Giulia\nMarco\nElena\nLuca",
+    "membersCount": "{count} persone",
+    "tasksLabel": "Compiti o ruoli (uno per riga)",
+    "tasksPlaceholder": "Lavare i piatti\nPortare fuori rifiuti\nAspirapolvere salotto",
+    "tasksCount": "{count} compiti",
+    "modeLabel": "Modalità di assegnazione",
+    "modeSingle": "Assegnazione singola equilibrata",
+    "modeRotation": "Rotazione multi-periodo",
+    "modeSingleHint": "Distribuisce tutti i compiti con scarto <= 1; chi resta senza compito è segnato a riposo.",
+    "modeRotationHint": "Crea da 2 a 12 cicli equilibrati con rotazione ciclica per evitare ripetizioni consecutive.",
+    "roundsLabel": "Numero di periodi",
+    "roundsHint": "Scegli da 2 a 12 round, settimane o giorni.",
+    "periodUnitLabel": "Unità periodo",
+    "unitWeek": "Settimana",
+    "unitDay": "Giorno",
+    "unitRound": "Round",
+    "periodWeek": "Settimana {num}",
+    "periodDay": "Giorno {num}",
+    "periodRound": "Round {num}",
+    "errorNoMembers": "Inserisci almeno un partecipante.",
+    "errorNoTasks": "Inserisci almeno un compito o ruolo.",
+    "assignButton": "Assegna compiti",
+    "generateRotationButton": "Genera {count} periodi",
+    "reshuffleButton": "Rimescola calendario",
+    "clearButton": "Pulisci",
+    "resultsTitle": "Risultati assegnazione",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "emptyState": "Inserisci membri e compiti a sinistra, poi premi Assegna compiti per generare turni equilibrati.",
+    "emptyStateHint": "Scarto max − min <= 1 garantito · 100% locale nel browser",
+    "summarySingle": "{members} persone · {tasks} compiti · Assegnazione singola",
+    "summaryRotation": "{members} persone · {tasks} compiti · {rounds} periodi",
+    "viewModeLabel": "Vista risultati",
+    "viewByMember": "Per persona",
+    "viewBySchedule": "Tabella turni",
+    "rotationCycleNote": "Carico pari ogni {equalCycle} cicli · Rotazione completa ogni {fullCycle}",
+    "taskCountShort": "{count} compiti",
+    "offDutyLabel": "Riposo",
+    "offDutyShort": "Riposo",
+    "tableColTask": "Compito / Ruolo",
+    "tableColAssignee": "Responsabile",
+    "tableColMember": "Partecipante",
+    "tableColTotal": "Totale",
+    "txtSingleHeader": "Assegnazione equilibrata ({members} persone, {tasks} compiti)",
+    "txtRotationHeader": "Rotazione compiti ({members} persone, {tasks} compiti, {rounds} periodi)",
+    "txtWorkloadSummary": "Carico totale per persona:",
+    "csvMember": "Partecipante",
+    "csvTasks": "Compiti assegnati",
+    "csvTaskCount": "Conteggio",
+    "csvTotal": "Totale compiti"
+  }
+}

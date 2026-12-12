@@ -1,0 +1,245 @@
+{
+  "name": "Véletlenszerű Feladat-kiosztó",
+  "summary": "Ossz ki feladatokat legfeljebb 1 feladat különbséggel vagy készíts 2–12 időszakos beosztást helyben, Web Crypto Fisher-Yates keveréssel.",
+  "seoKeywords": {
+    "primary": "véletlenszerű feladat-kiosztó",
+    "secondary": [
+      "ügyeleti beosztás generátor",
+      "házimunka forgatókönyv",
+      "igazságos feladatelosztás",
+      "műszakbeosztás tervező"
+    ]
+  },
+  "meta": {
+    "title": "Véletlenszerű Feladat-kiosztó — Ügyeleti Beosztás",
+    "description": "Ingyenes véletlenszerű feladat-kiosztó igazságos feladatelosztás és 2–12 körös ügyeleti beosztás generátor készítéséhez Web Crypto keveréssel és CSV-vel."
+  },
+  "title": "Véletlenszerű Feladat-kiosztó",
+  "subtitle": "Oszd el a házimunkát, csapatügyeletet vagy rendezvényi szerepeket legfeljebb 1 feladat eltéréssel, vagy készíts többhetes rotációs beosztást közvetlenül a böngésződben.",
+  "sectionTitles": {
+    "quickFacts": "Véletlenszerű feladat-kiosztó műszaki adatai",
+    "howTo": "Így készíts ügyeleti beosztást",
+    "useCases": "Házimunka és műszakbeosztás felhasználási módok",
+    "faq": "Gyakori kérdések az igazságos feladatelosztásról"
+  },
+  "directAnswer": "A véletlenszerű feladat-kiosztó böngészőben futó Web Crypto Fisher-Yates keveréssel és ciklikus kiegyenlítéssel osztja szét a feladatlistát a csapattagok között. Minden résztvevő floor(T/P) vagy ceil(T/P) feladatot kap legfeljebb 1 eltéréssel, a rotációs mód pedig 2–12 kiegyensúlyozott időszakot készít TXT és CSV exporttal.",
+  "features": [
+    "Külön tag- és feladatlista mező egykattintásos sablonokkal házimunkához, csapatügyelethez és rendezvényekhez",
+    "Szigorú terheléskiegyenlítés legfeljebb 1 feladat eltéréssel, pihenőnapos jelöléssel túllétszám esetén",
+    "2–12 hetes, napos vagy körös rotáció automatikus gcd(P, T) cikluseltolással az ismétlések elkerüléséért",
+    "Azonnali váltás tagonkénti kártyák és beosztási táblázat között, személyenkénti összesítővel",
+    "100% helyi kriptográfiai keverés window.crypto.getRandomValues használatával szerverfeltöltés nélkül, TXT/CSV mentéssel"
+  ],
+  "quickFacts": [
+    {
+      "label": "Kiegyenlítési határ",
+      "value": "Max mínusz min <= 1 feladat"
+    },
+    {
+      "label": "Rotációs tartomány",
+      "value": "Egyszeri sorsolás vagy 2–12 ciklus"
+    },
+    {
+      "label": "Véletlen motor",
+      "value": "Web Crypto Fisher-Yates + ciklikus eltolás"
+    },
+    {
+      "label": "Adatvédelem és export",
+      "value": "100% helyben a böngészőben · TXT és CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add meg a tagokat és a feladatokat",
+      "description": "Írj soronként egy nevet a Tagok mezőbe és egy feladatot a Feladatok mezőbe, vagy tölts be egy kész sablont házimunkához, ügyelethez vagy eseményhez."
+    },
+    {
+      "title": "Válassz egyszeri elosztást vagy rotációt",
+      "description": "Egyszeri munkamegosztáshoz tartsd az Egyszeri egyenletes sorsolást, folyamatos ügyelethez pedig válts Többciklusos rotációra 2 és 12 időszak között."
+    },
+    {
+      "title": "Sorsolj, válts nézetet és exportálj",
+      "description": "Kattints a Feladatok kiosztása gombra a torzításmentes tervért. Válts a tagonkénti kártyák és a táblázat között, ellenőrizd a számokat, majd töltsd le TXT vagy CSV formában."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Házimunka forgatókönyv lakótársaknak és családoknak",
+      "description": "Oszd szét a mosogatást, porszívózást, fürdőszobát, szemetet és bevásárlást 4–8 hétre úgy, hogy senki ne végezze ugyanazt kétszer egymás után."
+    },
+    {
+      "title": "Ügyeleti beosztás generátor agilis csapatoknak",
+      "description": "Forgasd a standup-vezetést, kiadásfigyelést, hibakezelést és jegyzőkönyvezést a fejlesztők között pontos sprintenkénti terheléskövetéssel."
+    },
+    {
+      "title": "Műszakbeosztás tervező önkénteseknek és eseményekhez",
+      "description": "Rendelj regisztrációt, hangtechnikát, fotózást és vendégfogadást több műszakra, automatikus pihenőkörökkel több önkéntes esetén."
+    },
+    {
+      "title": "Osztályfeladatok és igazságos feladatelosztás",
+      "description": "Párosítsd a diákokat heti táblatörléshez, kiosztáshoz és rendrakáshoz, biztosítva mindenki egyenlő részvételét a félév során."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan biztosít a véletlenszerű feladat-kiosztó igazságos feladatelosztást?",
+      "answer": "Az algoritmus Fisher-Yates keveréssel rendezi össze a neveket és feladatokat, majd teljes P fős blokkokban osztja ki őket. Mivel a maradék feladatok különböző emberekhez kerülnek, mindenki floor(T/P) vagy ceil(T/P) feladatot kap legfeljebb 1 eltéréssel."
+    },
+    {
+      "question": "Mi történik, ha több résztvevő van, mint feladat?",
+      "answer": "Amikor a létszám P meghaladja a feladatok T számát, a kiosztó T különböző személyt sorsol egy-egy feladatra, a fennmaradó P mínusz T főt pedig pihenőként jelöli. Rotációs módban a pihenőkörök is arányosan vándorolnak."
+    },
+    {
+      "question": "Hogyan kerüli el az ügyeleti beosztás generátor az egymást követő ismétléseket?",
+      "answer": "A többidőszakos motor folyamatos sorszámok mentén lépteti a kiosztást, és cikluseltolást alkalmaz, ha gcd(P, T) nagyobb mint 1. Így a feladatok körönként új taghoz kerülnek, és P kör alatt mindenki minden feladatot elvégez."
+    },
+    {
+      "question": "Készíthető 2–12 hetes házimunka forgatókönyv egyetlen lépésben?",
+      "answer": "A többciklusos rotáció 2 és 12 időszak között tetszőleges távot támogat Hét, Nap vagy Kör felirattal. Mind az egyes ciklusok, mind a teljes összesített feladatszám szigorúan 1 feladaton belüli eltérést tart."
+    },
+    {
+      "question": "Miért használ a műszakbeosztás tervező Web Crypto keverést Math.random() helyett?",
+      "answer": "A window.crypto.getRandomValues alapú elutasításos mintavétel kizárja a modulotorzítást és az előre látható mintázatokat a kezdeti keverésnél. Minden név- és feladatsorrend pontosan azonos valószínűséggel indul."
+    },
+    {
+      "question": "Feltöltődnek a névsoraim vagy beosztásaim bármilyen szerverre?",
+      "answer": "Minden keverés, rotációs számítás, localStorage piszkozat és TXT vagy CSV letöltés kizárólag a böngésződ memóriájában fut. Egyetlen név vagy műszakterv sem kerül külső szerverre."
+    }
+  ],
+  "guide": {
+    "title": "Kiegyenlített kiosztás matematikai és rotációs útmutató",
+    "intro": "Ez a véletlenszerű feladat-kiosztó torzításmentes Web Crypto keverést és determinisztikus moduláris ütemezést ötvöz a legfeljebb 1 feladat eltérés érdekében. Tekintsd meg alább a pontos terhelési határokat és módszer-összehasonlítást.",
+    "mathTableTitle": "Pontos terhelés és rotációs ciklusok létszám (P) és feladat (T) szerint",
+    "colSetup": "Létszám (P) & Feladat (T)",
+    "colMinMax": "Körönkénti terhelés",
+    "colRemainder": "Maradék / Pihenő",
+    "colEqualCycle": "Egyenlő terhelési ciklus",
+    "colFullCycle": "Teljes rotáció (kör)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Pontos 1-az-1-hez kiosztás (0 maradék)"
+      },
+      "p4t6": {
+        "remainder": "2 tag kap +1 extra feladatot"
+      },
+      "p5t3": {
+        "remainder": "2 tag pihen minden körben"
+      },
+      "p6t4": {
+        "remainder": "2 tag pihen minden körben"
+      },
+      "p3t10": {
+        "remainder": "1 tag kap +1 extra feladatot"
+      },
+      "p8t12": {
+        "remainder": "4 tag kap +1 extra feladatot"
+      }
+    },
+    "compareTitle": "Véletlenszerű feladat-kiosztó vs. Házimunka kerék vs. Független sorsolás",
+    "compareIntro": "Válaszd a kiegyenlített kiosztót, ha többhetes igazságosságra van szükség, vagy a kereket egyetlen gyors játékos választáshoz.",
+    "compareColFactor": "Szempont",
+    "compareColAssigner": "Kiegyenlített kiosztó",
+    "compareColWheel": "Házimunka kerék",
+    "compareColIndependent": "Független sorsolás",
+    "compareRows": {
+      "fairness": {
+        "label": "Terhelési egyenlőség",
+        "assigner": "Szigorúan max − min <= 1 körönként és összesen",
+        "wheel": "Kézi eltávolítás kell; egyenetlen maradék",
+        "independent": "Binomiális szórás halmozódást okoz"
+      },
+      "repeats": {
+        "label": "Ismétlés megelőzése",
+        "assigner": "Ciklikus gcd-eltolás továbbforgatja a feladatokat",
+        "wheel": "Nem jegyzi meg az előző heteket",
+        "independent": "Ugyanaz a személy többször kihúzhatja ugyanazt"
+      },
+      "multiPeriod": {
+        "label": "Többciklusos terv",
+        "assigner": "Egyszerre 2–12 ciklust generál CSV exporttal",
+        "wheel": "Egyszerre egy pörgetés",
+        "independent": "Kézi táblázatos nyilvántartást igényel"
+      },
+      "bestFor": {
+        "label": "Ideális használat",
+        "assigner": "Háztartás, csapatügyelet, eseményműszakok",
+        "wheel": "Gyors, játékos egyszeri feladatválasztás",
+        "independent": "Egymástól független tombolák és próbák"
+      }
+    },
+    "algorithmTitle": "Torzításmentes keverés + ciklikus kiegyenlítési képlet",
+    "algorithmBody": "A tagok és feladatok kezdő sorrendjét a window.crypto.getRandomValues() alapú Fisher-Yates algoritmus keveri. Ezután a feladatok folyamatos modulo P helyeket töltenek fel gcd(P, T) cikluseltolással a <= 1 különbségért.",
+    "privacyTitle": "100% helyi böngészős futás feltöltés nélkül",
+    "privacyBody": "Minden számítás, localStorage mentés és TXT vagy CSV export teljesen offline történik a böngésző memóriájában. Semmilyen névsor vagy beosztás nem hagyja el a készülékedet.",
+    "relatedToolsPrompt": "Szeretnél házimunka kereket, véletlen csapatokat, párokat vagy ülésrendet?",
+    "linkChoreWheel": "Házimunka kerék",
+    "linkTeamGenerator": "Csapatgenerátor",
+    "linkPairGenerator": "Párgenerátor",
+    "linkSeatingChart": "Ülésrend generátor"
+  },
+  "ui": {
+    "presetsLabel": "Gyors sablonok",
+    "presetChoresButton": "Házimunka",
+    "presetTeamDutyButton": "Csapatügyelet",
+    "presetEventRolesButton": "Esemény szerepek",
+    "presetChoresMembers": "Anna\nBence\nDóra\nMáté",
+    "presetChoresTasks": "Mosogatás\nNappali porszívózás\nFürdőszoba takarítás\nSzemét levitele\nBevásárlás\nKonyhapult törlés",
+    "presetTeamDutyMembers": "Eszter\nGábor\nLilla\nPéter\nZsófia",
+    "presetTeamDutyTasks": "Standup vezetés\nKiadásfigyelés\nHibatriage\nJegyzőkönyv írás",
+    "presetEventRolesMembers": "Hanna\nDávid\nNóra\nÁdám\nKata\nTamás",
+    "presetEventRolesTasks": "Regisztrációs pult\nHang és mikrofon\nIdőbeosztás figyelés\nFotó és videó\nVendégfogadás\nFrissítő asztal\nZáró rendrakás\nKözösségi hírek",
+    "membersLabel": "Tagok (soronként egy név)",
+    "membersPlaceholder": "Anna\nBence\nDóra\nMáté",
+    "membersCount": "{count} fő",
+    "tasksLabel": "Feladatok vagy szerepek (soronként egy)",
+    "tasksPlaceholder": "Mosogatás\nSzemét levitele\nNappali porszívózás",
+    "tasksCount": "{count} feladat",
+    "modeLabel": "Kiosztási mód",
+    "modeSingle": "Egyszeri egyenletes sorsolás",
+    "modeRotation": "Többciklusos rotáció",
+    "modeSingleHint": "Minden feladatot egyszer oszt ki <= 1 eltéréssel; a fölös létszám pihenő jelölést kap.",
+    "modeRotationHint": "2–12 kiegyensúlyozott ciklust készít ciklikus forgatással az ismétlések ellen.",
+    "roundsLabel": "Időszakok száma",
+    "roundsHint": "Válassz 2 és 12 közötti kört, hetet vagy napot.",
+    "periodUnitLabel": "Időszak egysége",
+    "unitWeek": "Hét",
+    "unitDay": "Nap",
+    "unitRound": "Kör",
+    "periodWeek": "{num}. hét",
+    "periodDay": "{num}. nap",
+    "periodRound": "{num}. kör",
+    "errorNoMembers": "Adj meg legalább egy résztvevőt.",
+    "errorNoTasks": "Adj meg legalább egy feladatot vagy szerepet.",
+    "assignButton": "Feladatok kiosztása",
+    "generateRotationButton": "{count} ciklusos terv készítése",
+    "reshuffleButton": "Újrakeverés",
+    "clearButton": "Törlés",
+    "resultsTitle": "Kiosztás eredménye",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "emptyState": "Add meg bal oldalon a tagokat és a feladatokat, majd kattints a Feladatok kiosztása gombra.",
+    "emptyStateHint": "Garantált max − min <= 1 feladat · 100% helyben a böngészőben",
+    "summarySingle": "{members} fő · {tasks} feladat · Egyszeri kiosztás",
+    "summaryRotation": "{members} fő · {tasks} feladat · {rounds} ciklus",
+    "viewModeLabel": "Nézet",
+    "viewByMember": "Tagonként",
+    "viewBySchedule": "Beosztási tábla",
+    "rotationCycleNote": "Egyenlő terhelés {equalCycle} ciklusonként · Teljes forgás {fullCycle} körönként",
+    "taskCountShort": "{count} feladat",
+    "offDutyLabel": "Pihenő",
+    "offDutyShort": "Pihenő",
+    "tableColTask": "Feladat / Szerep",
+    "tableColAssignee": "Felelős",
+    "tableColMember": "Tag",
+    "tableColTotal": "Összesen",
+    "txtSingleHeader": "Kiegyenlített feladatkiosztás ({members} fő, {tasks} feladat)",
+    "txtRotationHeader": "Többciklusos feladatrotáció ({members} fő, {tasks} feladat, {rounds} ciklus)",
+    "txtWorkloadSummary": "Összes feladat tagonként:",
+    "csvMember": "Tag",
+    "csvTasks": "Kiosztott feladatok",
+    "csvTaskCount": "Darabszám",
+    "csvTotal": "Összes feladat"
+  }
+}

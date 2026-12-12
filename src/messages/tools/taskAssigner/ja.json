@@ -1,0 +1,245 @@
+{
+  "name": "ランダム当番割り当てツール",
+  "summary": "メンバーとタスク一覧から、負担差1以内の単発割り当てや2〜12期間の公平なローテーション当番表をブラウザ内で安全に生成しCSV/TXT出力できます。",
+  "seoKeywords": {
+    "primary": "当番割り当てツール",
+    "secondary": [
+      "当番表作成",
+      "家事分担ローテーション",
+      "公平なタスク振り分け",
+      "シフト当番自動作成"
+    ]
+  },
+  "meta": {
+    "title": "ランダム当番割り当てツール — 公平な当番表作成",
+    "description": "無料のランダム当番割り当てツール。Web Cryptoシャッフルで負担差1以内の公平なタスク振り分けと2〜12期間の当番表作成に対応し、ブラウザ内でCSV・TXT出力できます。"
+  },
+  "title": "ランダム当番割り当てツール",
+  "subtitle": "メンバーとタスクを入力するだけで、負担差1以内の公平な一回割り当てや、連続重複を抑えた2〜12期間のローテーション当番表をブラウザ内で即座に作成します。",
+  "sectionTitles": {
+    "quickFacts": "ランダム当番割り当てツールの仕様",
+    "howTo": "当番表作成の3ステップ",
+    "useCases": "家事分担とシフト当番の活用例",
+    "faq": "公平なタスク振り分けのよくある質問"
+  },
+  "directAnswer": "ランダム当番割り当てツールは、ブラウザ内蔵のWeb Crypto暗号論的Fisher-Yatesシャッフルと巡回バランス配分を使い、全員の担当数をfloor(T/P)またはceil(T/P)個に収めるローカル専用ツールです。負担差は常に1以下で、単発割り当てから2〜12期間の自動ローテーション作成、休み枠の自動表示、TXT・CSV出力まで完結します。",
+  "features": [
+    "メンバー欄とタスク欄の2画面入力に加え、家事分担・チーム当番・イベント役割のワンクリック雛形を収録",
+    "単発モードでは全タスクを均等に配分し、最大担当数と最小担当数の差を常に1以下へ制限",
+    "2〜12期間の複数ローテーションに対応し、週・日・回ラベルとgcd(P, T)周期シフトで連続担当を回避",
+    "メンバー別カード表示と期間マトリクス表を即座に切り替え、各自の合計担当数を一覧で確認可能",
+    "window.crypto.getRandomValuesによる完全ブラウザ内処理で名簿は一切送信されず、コピーやTXT/CSV保存もワンクリック"
+  ],
+  "quickFacts": [
+    {
+      "label": "負担差の上限",
+      "value": "最大と最小の差 ≤ 1 タスク"
+    },
+    {
+      "label": "作成できる期間",
+      "value": "単発または 2〜12 期間ローテーション"
+    },
+    {
+      "label": "ランダムアルゴリズム",
+      "value": "Web Crypto Fisher-Yates + 巡回シフト"
+    },
+    {
+      "label": "プライバシーと出力",
+      "value": "100% ブラウザ内処理 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "メンバーとタスクを1行ずつ入力",
+      "description": "左側のメンバー欄に担当者名、タスク欄に作業や役割を1行ずつ入力します。家事分担・チーム当番・イベント役割のテンプレートから即座に試すことも可能です。"
+    },
+    {
+      "title": "単発割り当てか複数ローテーションを選択",
+      "description": "1回限りの振り分けなら単発モード、継続的な予定表が必要なら複数期間ローテーションを選び、2〜12期間と週・日・回の単位を設定します。"
+    },
+    {
+      "title": "割り当てを実行し表示切替・出力",
+      "description": "割り当てボタンを押すと偏りのない当番表が生成されます。メンバー別表示と一覧表を切り替えて合計回数を確認し、コピーやTXT・CSV形式でローカル保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "家族・シェアハウスの家事分担ローテーション",
+      "description": "食器洗い・掃除機・浴室掃除・ゴミ出し・買い出しを4〜8週間分で均等に回し、同じ人が毎週同じ重労働を担当する不公平を防ぎます。"
+    },
+    {
+      "title": "開発チーム・職場の当番表作成",
+      "description": "朝会ファシリテーター、リリース監視、バグ一次対応、議事録係をエンジニア間で均等にローテーションし、スプリントごとの担当数を透明化します。"
+    },
+    {
+      "title": "イベント運営のシフト当番自動作成",
+      "description": "受付・音響・タイムキープ・撮影・案内などの役割をスタッフへ割り振り、人数が役割より多い場合は自動で休憩枠を公平に回します。"
+    },
+    {
+      "title": "クラス係やサークルの公平なタスク振り分け",
+      "description": "黒板掃除・配布物係・備品整理などを学期単位で均等に割り当て、全員が同じ頻度で役割を経験できる当番表を作成できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム当番割り当てツールはどのように公平なタスク振り分けを保証しますか？",
+      "answer": "Fisher-Yatesシャッフルで初期順を無作為化した後、人数P単位の完全ブロックで順番に割り当てます。余りタスクも重複しないメンバーへ配るため、全員がfloor(T/P)またはceil(T/P)個となり差は常に1以下です。"
+    },
+    {
+      "question": "タスク数よりメンバー人数が多い場合はどうなりますか？",
+      "answer": "人数Pがタスク数Tを上回ると、重複なしでランダムに選ばれたT名が1件ずつ担当し、残りのP−T名は休み枠として明示されます。複数期間モードでは休み枠も均等に巡回し、特定の人が連続して休んだり偏ったりするのを防ぎます。"
+    },
+    {
+      "question": "当番表作成で同じタスクの連続担当はどう防いでいますか？",
+      "answer": "複数ローテーションでは連続スロットで担当枠を進めつつ、gcd(P, T)が1より大きい場合に周期オフセットを自動で加えます。これにより各回と合計の負担差1以内を保ったまま、P期間で全員が全タスクを1回ずつ担当します。"
+    },
+    {
+      "question": "2〜12週間分の家事分担ローテーションを一括で作れますか？",
+      "answer": "複数期間ローテーションモードでは2〜12の範囲で期間数を自由に指定でき、週・日・回の見出しを切り替えられます。各期間の担当数だけでなく全期間を通じた累計担当数も差1以内に収まります。"
+    },
+    {
+      "question": "シフト当番自動作成にMath.random()ではなくWeb Cryptoを使う理由は？",
+      "answer": "window.crypto.getRandomValues()と棄却サンプリングを組み合わせることで剰余バイアスと周期的な偏りを排除できます。初回シャッフル時点で全順列が数学的に完全に等確率で選ばれます。"
+    },
+    {
+      "question": "入力した名簿やタスク表はサーバーへ送信されますか？",
+      "answer": "シャッフル処理、ローテーション計算、ブラウザ内の下書き保存、TXTおよびCSV書き出しはすべて端末のブラウザメモリ内で完結します。氏名や当番表が外部サーバーへ送信・保存されることは一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "均等割り当ての数学モデルとローテーション周期リファレンス",
+    "intro": "当番割り当てツールはWeb Cryptoシャッフルと剰余巡回を組み合わせ、単発・複数期間とも負担差1以下を維持します。代表例と手法比較をまとめました。",
+    "mathTableTitle": "人数 (P) とタスク数 (T) ごとの正確な担当範囲と完全周期",
+    "colSetup": "人数 P とタスク T",
+    "colMinMax": "1回あたりの担当数",
+    "colRemainder": "余り・休み枠の内訳",
+    "colEqualCycle": "合計均等化周期",
+    "colFullCycle": "全タスク一巡 (回)",
+    "rows": {
+      "p4t4": {
+        "remainder": "1対1で割り切れ（余り 0）"
+      },
+      "p4t6": {
+        "remainder": "各回 2 名が +1 件担当"
+      },
+      "p5t3": {
+        "remainder": "各回 2 名が休み枠"
+      },
+      "p6t4": {
+        "remainder": "各回 2 名が休み枠"
+      },
+      "p3t10": {
+        "remainder": "各回 1 名が +1 件担当"
+      },
+      "p8t12": {
+        "remainder": "各回 4 名が +1 件担当"
+      }
+    },
+    "compareTitle": "均等割り当て vs 家事ルーレット vs 単純抽選の比較",
+    "compareIntro": "継続的な公平性や複数週の予定表が必要なら均等割り当てを、単発の演出ならルーレットを選びましょう。",
+    "compareColFactor": "比較項目",
+    "compareColAssigner": "均等タスク割り当て",
+    "compareColWheel": "家事ルーレット",
+    "compareColIndependent": "独立ランダム抽選",
+    "compareRows": {
+      "fairness": {
+        "label": "負担の公平性",
+        "assigner": "各回・合計ともに最大−最小 ≤ 1 を厳密保証",
+        "wheel": "手動除外が必要で余りが偏りやすい",
+        "independent": "二項分布のばらつきで偏りが発生"
+      },
+      "repeats": {
+        "label": "連続重複の防止",
+        "assigner": "巡回シフトと gcd 補正で連続担当を回避",
+        "wheel": "前回の結果を記憶しない",
+        "independent": "同じ人が同じ作業を連続して引きやすい"
+      },
+      "multiPeriod": {
+        "label": "複数期間の計画",
+        "assigner": "2〜12 期間分を一括生成し CSV 出力可能",
+        "wheel": "1回の回転ごとに個別決定",
+        "independent": "表計算ソフトでの手動集計が必要"
+      },
+      "bestFor": {
+        "label": "最適な用途",
+        "assigner": "家事当番、チーム運用、イベント交代制",
+        "wheel": "家族や友達と楽しむ単発ゲーム感覚の抽選",
+        "independent": "独立した景品抽選やランダム試行"
+      }
+    },
+    "algorithmTitle": "偏りのないシャッフルと巡回バランス配分",
+    "algorithmBody": "初期順を window.crypto.getRandomValues() の Fisher-Yates 法で無作為化し、mod P 連続スロットへ割り当てます。gcd(P, T) > 1 なら周期オフセットを進め、負担差1以内と全タスク網羅を両立します。",
+    "privacyTitle": "100% ブラウザローカル計算とゼロアップロード",
+    "privacyBody": "ランダム計算、localStorage 保存、TXT・CSV出力はブラウザ内で完結します。個人名やシフト表が外部サーバーへ送信されることはありません。",
+    "relatedToolsPrompt": "ルーレット抽選やチーム分け、ペア作成、席替えも使いますか？",
+    "linkChoreWheel": "家事ルーレット",
+    "linkTeamGenerator": "ランダムチーム分け",
+    "linkPairGenerator": "ランダムペア作成",
+    "linkSeatingChart": "ランダム席替えツール"
+  },
+  "ui": {
+    "presetsLabel": "クイックテンプレート",
+    "presetChoresButton": "家庭の家事分担",
+    "presetTeamDutyButton": "チーム当番",
+    "presetEventRolesButton": "イベント役割",
+    "presetChoresMembers": "佐藤\n鈴木\n高橋\n田中",
+    "presetChoresTasks": "食器洗い\nリビング掃除機\nお風呂掃除\nゴミ出し\n買い出し\nキッチン拭き掃除",
+    "presetTeamDutyMembers": "伊藤\n渡辺\n山本\n中村\n小林",
+    "presetTeamDutyTasks": "朝会進行\nリリース監視\nバグ一次対応\n議事録作成",
+    "presetEventRolesMembers": "加藤\n吉田\n山田\n佐々木\n山口\n松本",
+    "presetEventRolesTasks": "受付対応\n音響・マイク確認\n進行タイムキープ\n写真・動画撮影\n来場者案内\nドリンク補充\n片付けリーダー\nSNS速報",
+    "membersLabel": "メンバー名簿（1行に1人）",
+    "membersPlaceholder": "佐藤\n鈴木\n高橋\n田中",
+    "membersCount": "{count} 名",
+    "tasksLabel": "タスク・役割一覧（1行に1件）",
+    "tasksPlaceholder": "食器洗い\nゴミ出し\nリビング掃除機",
+    "tasksCount": "{count} 件",
+    "modeLabel": "割り当てモード",
+    "modeSingle": "単発の均等割り当て",
+    "modeRotation": "複数ローテーション",
+    "modeSingleHint": "全タスクを1回で均等配分（差 ≤ 1）。人数が多い場合は休み枠を自動表示します。",
+    "modeRotationHint": "2〜12期間の当番表を一括生成し、総負担差 ≤ 1 かつ連続重複を抑えて巡回します。",
+    "roundsLabel": "期間数",
+    "roundsHint": "2〜12 の範囲で週・日・回数を指定できます。",
+    "periodUnitLabel": "期間の単位",
+    "unitWeek": "週ごと",
+    "unitDay": "日ごと",
+    "unitRound": "回ごと",
+    "periodWeek": "第{num}週",
+    "periodDay": "{num}日目",
+    "periodRound": "第{num}回",
+    "errorNoMembers": "メンバー名を1名以上入力してください。",
+    "errorNoTasks": "タスクまたは役割を1件以上入力してください。",
+    "assignButton": "均等に割り当てる",
+    "generateRotationButton": "{count}期間分の当番表を作成",
+    "reshuffleButton": "再シャッフル",
+    "clearButton": "クリア",
+    "resultsTitle": "割り当て結果",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "emptyState": "左側にメンバーとタスクを入力し、割り当てボタンを押すと公平な当番表が作成されます。",
+    "emptyStateHint": "負担差最大1以内を保証 · 100%ブラウザ内処理",
+    "summarySingle": "{members}名 · {tasks}件 · 単発均等割り当て",
+    "summaryRotation": "{members}名 · {tasks}件 · {rounds}期間ローテーション",
+    "viewModeLabel": "表示形式",
+    "viewByMember": "メンバー別",
+    "viewBySchedule": "スケジュール表",
+    "rotationCycleNote": "{equalCycle}期間ごとに合計均等化 · {fullCycle}期間で全タスク一巡",
+    "taskCountShort": "{count}件",
+    "offDutyLabel": "休み枠",
+    "offDutyShort": "休み",
+    "tableColTask": "タスク / 役割",
+    "tableColAssignee": "担当者",
+    "tableColMember": "メンバー",
+    "tableColTotal": "合計",
+    "txtSingleHeader": "均等タスク割り当て結果（{members}名・{tasks}件）",
+    "txtRotationHeader": "複数期間ローテーション当番表（{members}名・{tasks}件・{rounds}期間）",
+    "txtWorkloadSummary": "メンバー別合計担当数：",
+    "csvMember": "メンバー",
+    "csvTasks": "担当タスク",
+    "csvTaskCount": "担当数",
+    "csvTotal": "合計担当数"
+  }
+}

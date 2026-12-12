@@ -1,0 +1,245 @@
+{
+  "name": "Random Task Assigner",
+  "summary": "Assign tasks fairly with load difference <= 1 or build 2–12 period duty rotations locally using Web Crypto Fisher-Yates shuffling.",
+  "seoKeywords": {
+    "primary": "random task assigner",
+    "secondary": [
+      "duty roster generator",
+      "chore rotation schedule",
+      "fair workload distribution",
+      "shift rotation planner"
+    ]
+  },
+  "meta": {
+    "title": "Random Task Assigner — Fair Duty Roster Generator",
+    "description": "Free random task assigner for fair workload distribution and 2–12 round duty roster generator schedules. Local Web Crypto shuffling with CSV and TXT export."
+  },
+  "title": "Random Task Assigner",
+  "subtitle": "Distribute chores, duties, or event roles evenly across any team with workload difference capped at 1, or build a multi-period rotation schedule in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random Task Assigner Specifications",
+    "howTo": "How to Build a Duty Roster Schedule",
+    "useCases": "Chore Rotation & Shift Planner Uses",
+    "faq": "Fair Workload Distribution FAQ"
+  },
+  "directAnswer": "A random task assigner distributes any list of tasks across a group using browser-local Web Crypto Fisher-Yates shuffling and round-robin balancing. Every participant receives floor(T/P) or ceil(T/P) tasks so workload differences never exceed 1, and multi-period mode builds 2 to 12 balanced rotation rounds with TXT and CSV export.",
+  "features": [
+    "Dual member and task inputs with one-click templates for household chores, office duty rosters, and event roles",
+    "Strict load balancing guaranteeing every member's task count differs by at most 1 in both single and multi-period modes",
+    "2 to 12 period rotation scheduler with week, day, or round labels and automatic cycle offset to avoid back-to-back repeats",
+    "Instant switching between By-Member cards and Schedule Matrix tables plus per-person workload counters",
+    "Cryptographically unbiased browser-local Fisher-Yates randomization with zero server uploads and one-click copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Load Balance Bound",
+      "value": "Max minus min <= 1 task per member"
+    },
+    {
+      "label": "Rotation Span",
+      "value": "Single draw or 2 to 12 periods"
+    },
+    {
+      "label": "Randomization Engine",
+      "value": "Web Crypto Fisher-Yates + cyclic shift"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Enter team members and tasks",
+      "description": "Type or paste one person per line in the Members box and one job per line in the Tasks box, or load a ready-made template for chores, team duties, or event roles."
+    },
+    {
+      "title": "Select single draw or rotation schedule",
+      "description": "Keep Single Balanced Draw for one-off assignments, or switch to Multi-Period Rotation to plan 2 to 12 consecutive weeks, days, or rounds with automatic rest tracking."
+    },
+    {
+      "title": "Assign, switch views, and export",
+      "description": "Click Assign Tasks to generate an unbiased schedule. Toggle between By-Member cards and the Schedule Table, verify per-person counts, then copy or download TXT and CSV locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Household chore rotation schedule for roommates",
+      "description": "Split kitchen cleanup, laundry, trash, and grocery runs evenly across housemates for 4 to 8 weeks so nobody cleans the same room twice in a row."
+    },
+    {
+      "title": "Office duty roster generator for agile teams",
+      "description": "Rotate standup facilitation, release monitoring, bug triage, and meeting notes fairly across developers with exact per-sprint workload counts."
+    },
+    {
+      "title": "Volunteer shift rotation planner for events",
+      "description": "Assign check-in desks, stage cues, photography, and guest guidance across volunteers while automatically marking off-duty rest shifts when staff outnumber posts."
+    },
+    {
+      "title": "Classroom jobs and fair workload distribution",
+      "description": "Pair student helpers with weekly board cleaning, supply distribution, and line leadership so every student participates equally across the term."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random task assigner guarantee fair workload distribution?",
+      "answer": "Balanced round-robin scheduling assigns tasks in complete blocks of P members after a Fisher-Yates shuffle, so every member receives either floor(T/P) or ceil(T/P) tasks. Because remainders go to distinct members, the gap between the highest and lowest count never exceeds 1."
+    },
+    {
+      "question": "What happens when there are more members than tasks?",
+      "answer": "When member count P exceeds task count T, the assigner randomly picks T distinct members for one task each and marks the remaining P minus T members as off duty. In multi-period rotation mode, rest turns cycle evenly so everyone rests the same number of rounds."
+    },
+    {
+      "question": "How does the duty roster generator prevent back-to-back task repeats?",
+      "answer": "Multi-period rotation advances slot assignments across a continuous cursor and applies a cycle offset whenever gcd(P, T) exceeds 1. This ensures tasks move to new people each period and every member covers every task once across P full rounds."
+    },
+    {
+      "question": "Can I build a weekly chore rotation schedule for 2 to 12 periods?",
+      "answer": "Multi-period mode supports any span from 2 to 12 periods with selectable Week, Day, or Round headers. Both per-period workloads and cumulative totals across all periods stay strictly within a difference of 1 task."
+    },
+    {
+      "question": "Why use Web Crypto Fisher-Yates instead of Math.random() for a shift rotation planner?",
+      "answer": "Rejection-sampled integers from window.crypto.getRandomValues eliminate modulo bias and predictable patterns during initial member and task shuffling. Every permutation of your roster starts with uniform cryptographic probability."
+    },
+    {
+      "question": "Are my team roster and task lists uploaded to any server?",
+      "answer": "All shuffling, rotation scheduling, localStorage drafts, and TXT or CSV downloads execute strictly inside your browser memory. Zero member names, duties, or schedules are ever transmitted to an external server."
+    }
+  ],
+  "guide": {
+    "title": "Balanced Assignment Math & Rotation Reference",
+    "intro": "This random task assigner combines unbiased Web Crypto shuffling with deterministic modular scheduling so every round and multi-period roster stays balanced within 1 task. Review exact workload bounds and method comparisons below.",
+    "mathTableTitle": "Exact Workload & Rotation Cycles by Team Size (P) and Tasks (T)",
+    "colSetup": "Team (P) & Tasks (T)",
+    "colMinMax": "Per-Round Load",
+    "colRemainder": "Remainder / Off-Duty",
+    "colEqualCycle": "Equal-Load Cycle",
+    "colFullCycle": "Full Rotation (Rounds)",
+    "rows": {
+      "p4t4": {
+        "remainder": "Exact 1-to-1 match (0 remainder)"
+      },
+      "p4t6": {
+        "remainder": "2 members receive +1 extra task"
+      },
+      "p5t3": {
+        "remainder": "2 members rest off duty each round"
+      },
+      "p6t4": {
+        "remainder": "2 members rest off duty each round"
+      },
+      "p3t10": {
+        "remainder": "1 member receives +1 extra task"
+      },
+      "p8t12": {
+        "remainder": "4 members receive +1 extra task"
+      }
+    },
+    "compareTitle": "Random Task Assigner vs. Chore Wheel vs. Independent Draw",
+    "compareIntro": "Use a balanced assigner when workload equity and multi-period coverage matter, or switch to a spinner when you only need a single fun visual pick.",
+    "compareColFactor": "Comparison Factor",
+    "compareColAssigner": "Balanced Task Assigner",
+    "compareColWheel": "Chore Wheel Spinner",
+    "compareColIndependent": "Independent Random Draw",
+    "compareRows": {
+      "fairness": {
+        "label": "Workload Equity",
+        "assigner": "Strict max − min <= 1 per round and overall",
+        "wheel": "Manual removal needed; uneven remainders",
+        "independent": "Unbounded binomial variance; repeats cluster"
+      },
+      "repeats": {
+        "label": "Back-to-Back Prevention",
+        "assigner": "Cyclic shift rotates tasks away each period",
+        "wheel": "No memory across separate weeks",
+        "independent": "Same person can draw the same task repeatedly"
+      },
+      "multiPeriod": {
+        "label": "Multi-Period Roster",
+        "assigner": "Generates 2–12 balanced rounds at once",
+        "wheel": "One spin at a time",
+        "independent": "Requires manual spreadsheet tracking"
+      },
+      "bestFor": {
+        "label": "Best Use Case",
+        "assigner": "Households, agile duty rosters, event shifts",
+        "wheel": "Quick game-like single chore reveal",
+        "independent": "Unrelated one-off raffles or tests"
+      }
+    },
+    "algorithmTitle": "Unbiased Shuffle + Cyclic Load-Balancing Formula",
+    "algorithmBody": "Initial member and task orderings are randomized with Fisher-Yates using window.crypto.getRandomValues(). Tasks then fill consecutive modulo-P slots across rounds with an automatic gcd(P, T) cycle offset so total loads differ by at most 1 and consecutive repeats are minimized.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Privacy",
+    "privacyBody": "Every calculation, localStorage draft, and TXT or CSV export runs completely offline in browser memory. No personal names, staff schedules, or task lists are ever sent to or logged by any server.",
+    "relatedToolsPrompt": "Need visual chore spins, balanced teams, pairs, or seating plans?",
+    "linkChoreWheel": "Chore Wheel",
+    "linkTeamGenerator": "Random Team Generator",
+    "linkPairGenerator": "Random Pair Generator",
+    "linkSeatingChart": "Seating Chart Generator"
+  },
+  "ui": {
+    "presetsLabel": "Quick templates",
+    "presetChoresButton": "Household Chores",
+    "presetTeamDutyButton": "Team Duty Roster",
+    "presetEventRolesButton": "Event Roles",
+    "presetChoresMembers": "Maya\nLiam\nNoah\nChloe",
+    "presetChoresTasks": "Wash dishes\nVacuum living room\nClean bathroom\nTake out trash\nGrocery run\nWipe kitchen counters",
+    "presetTeamDutyMembers": "Alex\nJordan\nPriya\nSam\nTaylor",
+    "presetTeamDutyTasks": "Standup host\nRelease monitor\nBug triage\nMeeting notes",
+    "presetEventRolesMembers": "Hannah\nDevon\nLucas\nGrace\nOmar\nSofia",
+    "presetEventRolesTasks": "Registration desk\nAudio & mic check\nStage timing\nPhoto & video\nGuest welcome\nRefreshment table\nCleanup lead\nSocial updates",
+    "membersLabel": "Members (one per line)",
+    "membersPlaceholder": "Maya\nLiam\nNoah\nChloe",
+    "membersCount": "{count} members",
+    "tasksLabel": "Tasks or roles (one per line)",
+    "tasksPlaceholder": "Wash dishes\nTake out trash\nVacuum living room",
+    "tasksCount": "{count} tasks",
+    "modeLabel": "Assignment mode",
+    "modeSingle": "Single balanced draw",
+    "modeRotation": "Multi-period rotation",
+    "modeSingleHint": "Assigns all tasks once with member load difference <= 1; extra members are marked off duty.",
+    "modeRotationHint": "Builds 2 to 12 balanced periods with cyclic rotation to avoid consecutive repeats.",
+    "roundsLabel": "Number of periods",
+    "roundsHint": "Choose 2 to 12 rounds, weeks, or days.",
+    "periodUnitLabel": "Period label",
+    "unitWeek": "Week",
+    "unitDay": "Day",
+    "unitRound": "Round",
+    "periodWeek": "Week {num}",
+    "periodDay": "Day {num}",
+    "periodRound": "Round {num}",
+    "errorNoMembers": "Please enter at least one member name.",
+    "errorNoTasks": "Please enter at least one task or role.",
+    "assignButton": "Assign Tasks Fairly",
+    "generateRotationButton": "Generate {count}-Period Roster",
+    "reshuffleButton": "Re-shuffle Schedule",
+    "clearButton": "Clear",
+    "resultsTitle": "Assignment results",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Enter your members and tasks on the left, then click Assign Tasks Fairly to build a balanced schedule.",
+    "emptyStateHint": "Guaranteed max − min <= 1 task per member · 100% local in your browser",
+    "summarySingle": "{members} members · {tasks} tasks · Balanced single draw",
+    "summaryRotation": "{members} members · {tasks} tasks · {rounds} periods",
+    "viewModeLabel": "Result view",
+    "viewByMember": "By member",
+    "viewBySchedule": "Schedule table",
+    "rotationCycleNote": "Equal load every {equalCycle} periods · Full task rotation every {fullCycle}",
+    "taskCountShort": "{count} tasks",
+    "offDutyLabel": "Off duty",
+    "offDutyShort": "Rest",
+    "tableColTask": "Task / Role",
+    "tableColAssignee": "Assigned Member",
+    "tableColMember": "Member",
+    "tableColTotal": "Total",
+    "txtSingleHeader": "Balanced Task Assignment ({members} members, {tasks} tasks)",
+    "txtRotationHeader": "Multi-Period Task Rotation ({members} members, {tasks} tasks, {rounds} periods)",
+    "txtWorkloadSummary": "Total workload per member:",
+    "csvMember": "Member",
+    "csvTasks": "Assigned Tasks",
+    "csvTaskCount": "Task Count",
+    "csvTotal": "Total Tasks"
+  }
+}
