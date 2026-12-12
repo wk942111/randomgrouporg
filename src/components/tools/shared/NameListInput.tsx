@@ -36,7 +36,7 @@ export function NameListInput({
           placeholder={placeholder}
           className={`input-field ${minHeightClass} font-mono text-sm resize-y bg-neutral-50 focus:bg-white transition-colors`}
         />
-        <div className="absolute bottom-3 right-3 text-sm text-neutral-500 bg-white/80 px-2 py-1 rounded-md shadow-sm pointer-events-none">
+        <div className="absolute bottom-3 end-3 text-sm text-neutral-500 bg-white/80 px-2 py-1 rounded-md shadow-sm pointer-events-none">
           {countLabel}
         </div>
       </div>
