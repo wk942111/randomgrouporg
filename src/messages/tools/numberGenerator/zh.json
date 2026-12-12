@@ -161,7 +161,8 @@
     },
     "sixDigitNavLink": "6 位数",
     "threeDigitNavLink": "3 位数",
-    "fiveDigitNavLink": "5 位数"
+    "fiveDigitNavLink": "5 位数",
+    "eightDigitNavLink": "8 位数"
   },
   "sixDigit": {
     "name": "随机6位数生成器",
@@ -542,6 +543,148 @@
       "linkFourDigit": "需要 4 位 PIN 码或短编号？打开 4 位随机数生成器",
       "linkSixDigit": "需要 6 位 OTP 长度编码？打开 6 位随机数生成器",
       "linkPassword": "需要高强度静态账号密码？打开随机密码生成器"
+    }
+  },
+  "eightDigit": {
+    "name": "8位随机数生成器",
+    "title": "8位随机数生成器",
+    "subtitle": "一键生成 1–50 个无偏 8 位数字，自由切换 00000000–99999999 或 10000000–99999999。支持不重复、4+4 分组阅读、单条复制与 TXT/CSV 导出。",
+    "metaTitle": "8位随机数生成器 | 免费在线 00000000–99999999 8位随机编码",
+    "metaDescription": "免费 8位随机数在线生成器，基于浏览器 Web Crypto 拒绝采样本地生成 1–50 个含前导零 00000000–99999999 编码或八位整数，支持不重复、4+4 分组阅读与 TXT/CSV 导出。",
+    "seoKeywords": {
+      "primary": "8位随机数",
+      "secondary": [
+        "00000000到99999999",
+        "10000000到99999999",
+        "前导零",
+        "8位随机编码"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "8位随机数核心规格与速览",
+      "howTo": "如何使用8位随机数在线生成工具",
+      "useCases": "8位随机数字的典型应用场景",
+      "faq": "8位数字编码、信息熵与碰撞概率常见问题"
+    },
+    "directAnswer": "8位随机数通过浏览器本地 Web Crypto 拒绝采样无偏生成，支持含前导零 00000000–99999999（100,000,000 种，约 26.575 bits）或严格八位整数 10000000–99999999（90,000,000 种），单次最多 50 个且零上传。",
+    "features": [
+      "基于浏览器原生 Web Crypto 拒绝采样，单次无偏生成 1–50 个 8 位数字",
+      "自由切换含前导零（00000000–99999999，1 亿种）与严格八位整数（10000000–99999999，9,000 万种）",
+      "支持同批不重复抽取与 4+4 空格分组可读展示（如 4829 1057），复制始终为纯 8 位",
+      "点击任意单条结果即刻复制，支持批量复制全部以及 TXT / CSV 格式导出",
+      "内置 3–8 位精确组合空间、信息熵、生日碰撞阈值与格式选型速查，零数据上传"
+    ],
+    "quickFacts": [
+      {
+        "label": "00000000–99999999 空间",
+        "value": "100,000,000（约 26.575 bits）"
+      },
+      {
+        "label": "10000000–99999999 空间",
+        "value": "90,000,000（约 26.423 bits）"
+      },
+      {
+        "label": "50% 碰撞阈值",
+        "value": "N ≈ 11,774（1 亿空间）"
+      },
+      {
+        "label": "单次批量与随机源",
+        "value": "1–50 个 · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "设置生成数量与 8 位范围模式",
+        "description": "选择 1–50 的单次数量。勾选“允许前导零”输出 00000000–99999999 等宽码，取消则仅生成 10000000–99999999 正整数。"
+      },
+      {
+        "title": "配置不重复与 4+4 分组阅读",
+        "description": "保持“不重复”确保同批唯一；可按需开启 4+4 空格分组阅读，复制与导出始终保持纯 8 位数字。"
+      },
+      {
+        "title": "一键生成、单条复制或批量导出",
+        "description": "点击“生成 8 位数”在本地瞬间完成采样。点击单条卡片直接复制，或一键导出 TXT 与 CSV 文件。"
+      }
+    ],
+    "faq": [
+      {
+        "question": "00000000到99999999 与 10000000到99999999 分别有多少种 8 位组合？",
+        "answer": "允许前导零时，00000000 到 99999999 共有精确 100,000,000 种组合（log2(10^8) ≈ 26.575 bits）；关闭前导零则有 90,000,000 个严格八位正整数（约 26.423 bits），容量是 6 位数的 100 倍。"
+      },
+      {
+        "question": "独立随机抽取多少个 8 位数字会触发 50% 生日碰撞概率？",
+        "answer": "在 1 亿空间中有放回独立抽取时，生日悖论 50% 碰撞临界点约为 N ≈ 11,774（精确在 N = 11,775 达 50.00%）。抽 1,000 个碰撞仅 0.50%，9,000 万非零空间的 50% 阈值为 N = 11,171。"
+      },
+      {
+        "question": "导出 CSV 后如何保留 00481927 这类前导零不被表格抹掉？",
+        "answer": "导出的 CSV 完整保留 00481927 等前导零，但表格软件直接打开会将其转为数值。请通过“数据 → 从文本/CSV 导入”并将该列设为“文本”格式。"
+      },
+      {
+        "question": "什么时候该用 8位随机编码，而不是 6 位验证码或 UUID v4？",
+        "answer": "8位随机编码在保留数字小键盘快速录入的同时，防碰撞容量是 6 位验证码的 100 倍，适合订单号、票券与测试 ID；分布式全局主键或安全令牌请使用随机字符串或 122-bit UUID v4。"
+      },
+      {
+        "question": "在线生成 8 位数字会上传数据吗？能否当作静态长期密码？",
+        "answer": "所有 8 位数字均在浏览器本地经 Web Crypto 拒绝采样计算，零上传、零记录。但 26.575 bits 无法抵御离线暴力穷举，请仅用于限流验证与业务编号，勿作静态密码。"
+      }
+    ],
+    "ui": {
+      "countLabel": "生成多少个 8 位数",
+      "countHint": "单次可生成 1 到 {max} 个",
+      "leadingZeroLabel": "允许前导零（00000000–99999999）",
+      "leadingZeroHint": "开启：100,000,000 种编码（{on}）；关闭：90,000,000 个严格整数（{off}）。",
+      "uniqueLabel": "不重复",
+      "uniqueHint": "保证同一批次生成的 8 位数互不相同",
+      "groupedLabel": "空格分组可读模式（4829 1057）",
+      "groupedHint": "仅用于屏幕阅读，复制与导出始终为纯 8 位数字",
+      "generateButton": "生成 8 位数",
+      "regenerateButton": "再生成一次",
+      "resultsTitle": "生成的 8 位数",
+      "empty": "点击“生成 8 位数”开始抽取。",
+      "resultSummary": "数量：{count} · 空间：{size}（{range}）",
+      "clickToCopy": "点击任意编码即可复制纯 8 位数字",
+      "copySingle": "复制 {code}",
+      "copyButton": "复制全部",
+      "copied": "已复制！",
+      "exportTxt": "导出 TXT",
+      "exportCsv": "导出 CSV",
+      "csvIndex": "序号",
+      "csvNumber": "8 位数",
+      "historyTitle": "最近生成记录",
+      "clearHistory": "清空记录",
+      "securityTip": "适用于订单编号、电子票券、限流验证码与测试 ID，请勿用作静态长期登录密码。"
+    },
+    "guide": {
+      "title": "8位数字组合规模、信息熵与格式选型",
+      "intro": "借助无偏 Web Crypto 拒绝采样，1 亿种结果概率完全均等。参考下方 3–8 位精确规模表与格式对比，快速选定编码方案。",
+      "spaceLeadingTitle": "含前导零模式（00000000–99999999）",
+      "spaceLeadingDetail": "精确 {count} 种组合 · 信息熵约 {bits} bits · 50% 碰撞阈值 N ≈ {threshold}",
+      "spaceStrictTitle": "严格 8 位正整数（10000000–99999999）",
+      "spaceStrictDetail": "精确 {count} 种组合 · 信息熵约 {bits} bits · 50% 碰撞阈值 N ≈ {threshold}",
+      "tableTitle": "3 / 4 / 5 / 6 / 8 位随机数字精确规模与生日碰撞速查表",
+      "tableCaption": "展示 10^k 空间、9×10^(k-1) 非零空间、信息熵 log2(10^k) 与 50% 生日碰撞阈值。",
+      "colDigits": "位数",
+      "colRange": "含前导零范围",
+      "colFullSpace": "总空间 (10^k)",
+      "colStrictSpace": "非零空间",
+      "colEntropy": "信息熵",
+      "colCollision": "50% 碰撞阈值",
+      "digitRowLabel": "{digits} 位数",
+      "currentBadge": "当前",
+      "compareTitle": "8 位纯数字编码 vs 6 位验证码 vs 随机字符串 / UUID v4 选型对比",
+      "compareEightTitle": "8 位纯数字编码",
+      "compareEightBody": "1 亿种组合（~26.575 bits），50% 碰撞阈值 N ≈ 11,774。兼顾大容量与小键盘快输，适合订单号、票券与测试 ID。",
+      "compareSixTitle": "6 位验证码（6-digit）",
+      "compareSixBody": "100 万种组合（~19.932 bits），N = 1,178 即达 50% 碰撞。更短易口述，适合限流短期 OTP，但容量仅为 8 位的 1/100。",
+      "compareStringUuidTitle": "随机字符串 / UUID v4",
+      "compareStringUuidBody": "8 位字母数字（62^8 ≈ 2.18×10^14，~47.63 bits）与 122-bit UUID v4 适合全球分布式主键、API 令牌与高安全凭据。",
+      "safetyTitle": "Web Crypto 拒绝采样算法与浏览器本地零上传隐私边界",
+      "safetyBody": "底层基于浏览器 window.crypto.getRandomValues() 拒绝采样消除取模偏差，100% 本地运行零上传。因 26.575 bits 离线可穷举，切勿用作静态长期密码。",
+      "linkSixDigit": "6 位随机数生成器",
+      "linkFiveDigit": "5 位随机数生成器",
+      "linkNumberGenerator": "自定义范围随机数",
+      "linkStringGenerator": "随机字符串生成器",
+      "linkUuidGenerator": "随机 UUID 生成器"
     }
   }
 }

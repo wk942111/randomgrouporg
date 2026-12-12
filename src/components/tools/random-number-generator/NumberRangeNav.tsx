@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import {
+  EIGHT_DIGIT_PATH,
   FIVE_DIGIT_PATH,
   FOUR_DIGIT_PATH,
   NUMBER_PRESETS,
@@ -18,7 +19,7 @@ interface NumberRangeNavProps {
   currentPath?: string;
 }
 
-/** 随机数各页面共用的「常用范围」快捷入口：预设范围、3/4/5/6 位数和自定义范围 */
+/** 随机数各页面共用的「常用范围」快捷入口：预设范围、3/4/5/6/8 位数和自定义范围 */
 export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps) {
   const t = useTranslations('tools.numberGenerator.ui');
   const links = [
@@ -30,6 +31,7 @@ export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps)
     { href: FOUR_DIGIT_PATH, label: t('fourDigit.navLink') },
     { href: FIVE_DIGIT_PATH, label: t('fiveDigitNavLink') },
     { href: SIX_DIGIT_PATH, label: t('sixDigitNavLink') },
+    { href: EIGHT_DIGIT_PATH, label: t('eightDigitNavLink') },
     { href: TOOL_PATH, label: t('customLink') },
   ];
 

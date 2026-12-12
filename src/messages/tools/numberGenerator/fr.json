@@ -161,7 +161,8 @@
     },
     "sixDigitNavLink": "6 chiffres",
     "threeDigitNavLink": "3 chiffres",
-    "fiveDigitNavLink": "5 chiffres"
+    "fiveDigitNavLink": "5 chiffres",
+    "eightDigitNavLink": "8 chiffres"
   },
   "sixDigit": {
     "name": "Générateur de Nombres Aléatoires à 6 Chiffres",
@@ -542,6 +543,148 @@
       "linkFourDigit": "Besoin d’un PIN à 4 chiffres ? Ouvrir le Générateur à 4 Chiffres",
       "linkSixDigit": "Besoin de codes à 6 chiffres OTP ? Ouvrir le Générateur à 6 Chiffres",
       "linkPassword": "Besoin d’un mot de passe statique fort ? Ouvrir le Générateur de Mots de Passe"
+    }
+  },
+  "eightDigit": {
+    "name": "Générateur de 8 Chiffres Aléatoires",
+    "title": "Générateur de 8 Chiffres Aléatoires",
+    "subtitle": "Tirez 1 à 50 nombres de 8 chiffres sans biais (00000000–99999999 ou 10000000–99999999). Sans doublon, affichage 4+4, copie rapide et export TXT/CSV.",
+    "metaTitle": "8 Chiffres Aléatoires | Générateur 00000000–99999999",
+    "metaDescription": "Générez 8 chiffres aléatoires localement dans votre navigateur via Web Crypto : 1 à 50 valeurs sans doublon, zéros initiaux, copie rapide et TXT/CSV.",
+    "seoKeywords": {
+      "primary": "8 chiffres aléatoires",
+      "secondary": [
+        "00000000 à 99999999",
+        "10000000 à 99999999",
+        "zéros initiaux",
+        "code à 8 chiffres"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Spécifications des 8 Chiffres Aléatoires",
+      "howTo": "Comment Générer 8 Chiffres Aléatoires en Ligne",
+      "useCases": "Usages Courants des Nombres à 8 Chiffres",
+      "faq": "Questions sur le Code à 8 Chiffres et les Collisions"
+    },
+    "directAnswer": "Un générateur de 8 chiffres aléatoires crée des valeurs sans biais de 00000000 à 99999999 (100 000 000 combinaisons, ~26,575 bits d’entropie) ou des entiers stricts de 10000000 à 99999999 (90 000 000 valeurs, ~26,423 bits) localement dans le navigateur via échantillonnage par rejet Web Crypto, sans envoi serveur.",
+    "features": [
+      "Tirez de 1 à 50 nombres de 8 chiffres sans biais en un clic via Web Crypto local",
+      "Basculez entre zéros initiaux (00000000–99999999, 100 millions) et entiers stricts (10000000–99999999, 90 millions)",
+      "Option sans doublon par lot et affichage groupé 4+4 (4829 1057) pour une lecture fluide",
+      "Cliquez sur n’importe quel résultat pour copier 8 chiffres bruts ou exportez en TXT et CSV",
+      "Tableau mathématique de 3 à 8 chiffres : combinaisons, entropie et seuil de collision"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espace 00000000–99999999",
+        "value": "100 000 000 (~26,575 bits)"
+      },
+      {
+        "label": "Espace 10000000–99999999",
+        "value": "90 000 000 (~26,423 bits)"
+      },
+      {
+        "label": "Seuil 50 % collision",
+        "value": "N ≈ 11 774 (espace 10^8)"
+      },
+      {
+        "label": "Lot et générateur RNG",
+        "value": "1–50 codes · Web Crypto"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Choisissez la quantité et la plage de 8 chiffres",
+        "description": "Sélectionnez entre 1 et 50 nombres par tirage. Laissez « Autoriser les zéros initiaux (00000000–99999999) » coché pour un format fixe, ou décochez-le pour des entiers stricts de 10000000 à 99999999."
+      },
+      {
+        "title": "Réglez l’unicité et l’affichage 4+4",
+        "description": "Gardez « Sans doublons » activé pour garantir des codes uniques dans le lot. Activez si besoin « Affichage groupé (4829 1057) » pour faciliter la lecture tout en copiant 8 chiffres sans espace."
+      },
+      {
+        "title": "Générez, copiez ou exportez",
+        "description": "Cliquez sur « Générer un Nombre à 8 Chiffres » pour tirer localement via Web Crypto. Cliquez sur une tuile pour la copier seule, ou utilisez Tout copier, Exporter TXT et Exporter CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Combien de combinaisons existent de 00000000 à 99999999 par rapport à 10000000 à 99999999 ?",
+        "answer": "De 00000000 à 99999999 il existe exactement 100 000 000 combinaisons à 8 chiffres (log2(10^8) ≈ 26,575 bits d’entropie) avec zéros initiaux, contre exactement 90 000 000 entiers stricts de 10000000 à 99999999 (~26,423 bits), soit 100 fois plus qu’un format à 6 chiffres."
+      },
+      {
+        "question": "Après combien de tirages les nombres à 8 chiffres atteignent-ils 50 % de collision ?",
+        "answer": "Dans l’espace de 100 000 000 avec remise, le paradoxe des anniversaires franchit 50 % près de N ≈ 11 774 tirages indépendants (exactement 50,00 % à N = 11 775). À N = 1 000 le risque vaut 0,50 %, et dans l’espace strict de 90 000 000 le seuil de 50 % arrive à N = 11 171."
+      },
+      {
+        "question": "Comment conserver les zéros initiaux lors de l’ouverture d’un CSV dans Excel ?",
+        "answer": "Les fichiers CSV enregistrent fidèlement les valeurs comme 00481927 sur 8 caractères, mais les tableurs suppriment souvent les zéros initiaux en convertissant la colonne en nombre. Utilisez l’assistant d’importation de données et définissez le type de colonne sur Texte."
+      },
+      {
+        "question": "Quand préférer un code à 8 chiffres plutôt qu’un OTP à 6 chiffres ou un UUID v4 ?",
+        "answer": "Un code à 8 chiffres offre une capacité anticollision 100 fois supérieure à un OTP à 6 chiffres tout en restant rapide à saisir au pavé numérique, idéal pour numéros de commande, bons, billets et identifiants QA. Pour des clés distribuées ou jetons sensibles, utilisez une chaîne alphanumérique ou un UUID v4 de 122 bits."
+      },
+      {
+        "question": "Générer des nombres à 8 chiffres ici est-il privé et sûr pour un mot de passe fixe ?",
+        "answer": "Chaque tirage s’exécute à 100 % dans votre navigateur via échantillonnage par rejet Web Crypto sans aucun envoi serveur. Toutefois, ~26,575 bits (100 millions de cas) restent vulnérables hors ligne ; n’utilisez jamais 8 chiffres comme mot de passe permanent."
+      }
+    ],
+    "ui": {
+      "countLabel": "Combien de nombres à 8 chiffres",
+      "countHint": "De 1 à {max} à la fois",
+      "leadingZeroLabel": "Autoriser les zéros initiaux (00000000–99999999)",
+      "leadingZeroHint": "Activé : 100 000 000 codes ({on}). Désactivé : 90 000 000 entiers stricts ({off}).",
+      "uniqueLabel": "Sans doublons",
+      "uniqueHint": "Chaque code à 8 chiffres du même lot est garanti unique",
+      "groupedLabel": "Affichage groupé (4829 1057)",
+      "groupedHint": "Affichage seul ; la copie et l’export fournissent 8 chiffres sans espace",
+      "generateButton": "Générer un Nombre à 8 Chiffres",
+      "regenerateButton": "Générer à Nouveau",
+      "resultsTitle": "Nombres à 8 Chiffres Générés",
+      "empty": "Cliquez sur « Générer un Nombre à 8 Chiffres » pour créer un code.",
+      "resultSummary": "Quantité : {count} · Espace : {size} ({range})",
+      "clickToCopy": "Cliquez sur un code pour copier 8 chiffres sans espace",
+      "copySingle": "Copier {code}",
+      "copyButton": "Tout copier",
+      "copied": "Copié !",
+      "exportTxt": "Exporter TXT",
+      "exportCsv": "Exporter CSV",
+      "csvIndex": "#",
+      "csvNumber": "Nombre à 8 Chiffres",
+      "historyTitle": "Tirages récents",
+      "clearHistory": "Effacer l’historique",
+      "securityTip": "Idéal pour références de commande, billets, codes limités en tentatives et jeux de test QA—jamais comme mot de passe fixe."
+    },
+    "guide": {
+      "title": "Échelle, Entropie et Comparatif des 8 Chiffres Aléatoires",
+      "intro": "L’échantillonnage par rejet Web Crypto garantit une probabilité égale pour les 100 millions d’issues. Comparez ci-dessous les formats de 3 à 8 chiffres et leurs alternatives.",
+      "spaceLeadingTitle": "Avec Zéros Initiaux (00000000–99999999)",
+      "spaceLeadingDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50 % collision à N ≈ {threshold}",
+      "spaceStrictTitle": "Entiers Stricts à 8 Chiffres (10000000–99999999)",
+      "spaceStrictDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50 % collision à N ≈ {threshold}",
+      "tableTitle": "Tableau 3 à 8 Chiffres : Espace, Entropie et Seuil de Collision",
+      "tableCaption": "Nombres exacts de combinaisons (10^k et 9×10^(k-1)), entropie binaire log2(10^k) et seuil de collision à 50 % avec remise.",
+      "colDigits": "Longueur",
+      "colRange": "Plage (0-pad)",
+      "colFullSpace": "Espace (10^k)",
+      "colStrictSpace": "Sans 0 initial",
+      "colEntropy": "Entropie",
+      "colCollision": "Collision 50 %",
+      "digitRowLabel": "{digits} chiffres",
+      "currentBadge": "Actuel",
+      "compareTitle": "Codes à 8 Chiffres vs OTP à 6 Chiffres vs Chaînes Aléatoires et UUID v4",
+      "compareEightTitle": "Codes Numériques à 8 Chiffres",
+      "compareEightBody": "100 000 000 combinaisons (~26,575 bits), collision 50 % vers N ≈ 11 774. Rapide au pavé numérique pour commandes, bons, billets et tests QA.",
+      "compareSixTitle": "Codes de Vérification à 6 Chiffres",
+      "compareSixBody": "1 000 000 combinaisons (~19,932 bits), collision 50 % dès N = 1 178. Plus court pour OTP éphémères, mais 100× plus étroit pour de grands pools d’ID.",
+      "compareStringUuidTitle": "Chaînes Aléatoires et UUID v4",
+      "compareStringUuidBody": "Une chaîne alphanumérique de 8 caractères (~47,63 bits) ou un UUID v4 de 122 bits évite toute collision globale pour clés distribuées et jetons sensibles.",
+      "safetyTitle": "Échantillonnage Web Crypto et Confidentialité 100 % Locale",
+      "safetyBody": "Tout tourne localement via window.crypto.getRandomValues() avec rejet sans biais modulo, zéro envoi serveur. N’utilisez jamais 8 chiffres comme mot de passe permanent.",
+      "linkSixDigit": "Générateur 6 Chiffres",
+      "linkFiveDigit": "Générateur 5 Chiffres",
+      "linkNumberGenerator": "Générateur de Nombres",
+      "linkStringGenerator": "Générateur de Chaînes",
+      "linkUuidGenerator": "Générateur UUID"
     }
   }
 }

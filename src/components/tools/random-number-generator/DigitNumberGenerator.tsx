@@ -16,12 +16,13 @@ const ROLL_INTERVAL = 45;
 const ROLL_TICKS = 10;
 const ROLL_MAX_COUNT = 15;
 
-export type DigitLength = 3 | 5 | 6;
+export type DigitLength = 3 | 5 | 6 | 8;
 
 export type DigitUiNamespace =
   | 'tools.numberGenerator.threeDigit.ui'
   | 'tools.numberGenerator.fiveDigit.ui'
-  | 'tools.numberGenerator.sixDigit.ui';
+  | 'tools.numberGenerator.sixDigit.ui'
+  | 'tools.numberGenerator.eightDigit.ui';
 
 export interface DigitNumberGeneratorProps {
   digits: DigitLength;
@@ -80,6 +81,7 @@ function drawDigitBatch(
 
 function formatDigitDisplay(code: string, digits: DigitLength, grouped: boolean): string {
   if (!grouped) return code;
+  if (digits === 8) return `${code.slice(0, 4)} ${code.slice(4)}`;
   if (digits === 6) return `${code.slice(0, 3)} ${code.slice(3)}`;
   if (digits === 5) return `${code.slice(0, 2)} ${code.slice(2)}`;
   return code;
@@ -113,7 +115,7 @@ function OptionCheckbox({ label, hint, checked, onChange }: OptionCheckboxProps)
   );
 }
 
-/** 通用 3/5/6 位安全随机数字生成器：支持前导零、不重复、可选分组显示、单条点击复制与 TXT/CSV 导出 */
+/** 通用 3/5/6/8 位安全随机数字生成器：支持前导零、不重复、可选分组显示、单条点击复制与 TXT/CSV 导出 */
 export function DigitNumberGenerator({
   digits,
   currentPath,
@@ -286,9 +288,11 @@ export function DigitNumberGenerator({
                 >
                   <span
                     dir="ltr"
-                    className={`block font-mono font-extrabold tabular-nums tracking-wider text-4xl min-[360px]:text-5xl sm:text-7xl ${
-                      isRolling ? 'text-neutral-400' : 'text-primary-600'
-                    }`}
+                    className={`block font-mono font-extrabold tabular-nums tracking-wider ${
+                      digits === 8
+                        ? 'text-2xl min-[360px]:text-4xl sm:text-6xl'
+                        : 'text-4xl min-[360px]:text-5xl sm:text-7xl'
+                    } ${isRolling ? 'text-neutral-400' : 'text-primary-600'}`}
                   >
                     {formatDigitDisplay(shown[0], digits, isGrouped)}
                   </span>
@@ -305,9 +309,23 @@ export function DigitNumberGenerator({
 
             {shown && shown.length > 1 && (
               <>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-0.5">
+                <ul
+                  className={`grid gap-2 max-h-80 overflow-y-auto pr-0.5 ${
+                    digits === 8
+                      ? 'grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3'
+                      : 'grid-cols-2 sm:grid-cols-3'
+                  }`}
+                >
                   {shown.map((code, index) => {
                     const isCopied = copiedIndex === index;
+                    const itemTextSize =
+                      digits === 8
+                        ? shown.length <= 12
+                          ? 'text-sm min-[360px]:text-base sm:text-lg'
+                          : 'text-xs sm:text-sm'
+                        : shown.length <= 12
+                          ? 'text-lg sm:text-xl'
+                          : 'text-sm sm:text-base';
                     return (
                       <li key={`${code}-${index}`} className="min-w-0">
                         <button
@@ -319,7 +337,7 @@ export function DigitNumberGenerator({
                             isCopied
                               ? 'border-primary-500 bg-primary-50 text-primary-700'
                               : 'border-neutral-200 bg-white text-neutral-900 hover:border-primary-300 hover:text-primary-700'
-                          } ${shown.length <= 12 ? 'text-lg sm:text-xl' : 'text-sm sm:text-base'}`}
+                          } ${itemTextSize}`}
                         >
                           <span dir="ltr" className={isRolling ? 'text-neutral-400' : undefined}>
                             {isCopied ? t('copied') : formatDigitDisplay(code, digits, isGrouped)}
