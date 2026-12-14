@@ -1,0 +1,220 @@
+{
+  "name": "隨機 PIN 碼產生器",
+  "summary": "採用 Web Crypto CSPRNG 加密級隨機源線上產生 4 位、6 位、8 位或 3–12 位安全 PIN 碼，支援弱碼、連號與重複數字過濾及即時資訊熵計算，純本機零上傳。",
+  "seoKeywords": {
+    "primary": "PIN 碼產生器",
+    "secondary": [
+      "4位隨機PIN碼",
+      "6位安全PIN碼",
+      "不重複數字PIN",
+      "PIN碼資訊熵"
+    ]
+  },
+  "meta": {
+    "title": "PIN 碼產生器 — 免費線上 4位/6位安全PIN碼與資訊熵工具",
+    "description": "免費線上 PIN 碼產生器，支援 4 位、6 位、8 位及 3–12 位自訂長度，一鍵過濾連號、重複與常見弱 PIN，即時計算 PIN 碼資訊熵，瀏覽器本機零上傳。"
+  },
+  "title": "隨機安全 PIN 碼產生器",
+  "subtitle": "採用 Web Crypto 加密級隨機源本機產生 4 位、6 位、8 位或 3–12 位數字 PIN 碼，支援前導零、去重、禁連號與弱碼過濾並即時顯示資訊熵。",
+  "sectionTitles": {
+    "quickFacts": "PIN 碼產生器核心規格",
+    "howTo": "如何產生 6位安全PIN碼",
+    "useCases": "4位隨機PIN碼與不重複數字PIN場景",
+    "faq": "PIN碼資訊熵與安全常見問題"
+  },
+  "directAnswer": "PIN 碼產生器透過瀏覽器本機 window.crypto.getRandomValues() 無偏拒絕採樣產生 3 至 12 位純數字密碼，全程零上傳且不留存任何紀錄。標準 4 位 PIN 擁有 10,000 種組合（約 13.29 bits），6 位擁有 1,000,000 種組合（約 19.93 bits），8 位可達 1 億種組合（約 26.58 bits）。",
+  "features": [
+    "內建 4 位、6 位、8 位一鍵快捷長度及 3–12 位自訂滑桿，單次支援批次產生 1 至 50 組安全 PIN 碼",
+    "四項安全過濾開關：允許或禁止前導零（如 0482）、禁止重複數字（3–10 位）、阻擋連續遞增/遞減序列（1234/9876）及排除常見弱 PIN",
+    "即時精確計算過濾後的有效組合空間與香農資訊熵（bit），直覺掌握安全邊界",
+    "大號等寬數字清晰排版，支援單擊複製單筆、一鍵複製全部及匯出本機 TXT",
+    "底層採用 window.crypto.getRandomValues() 加密級 CSPRNG，100% 執行於瀏覽器記憶體，絕不上傳伺服器"
+  ],
+  "quickFacts": [
+    {
+      "label": "PIN 位數範圍",
+      "value": "3 至 12 位（快捷 4 / 6 / 8 位 · 預設 6 位）"
+    },
+    {
+      "label": "基礎資訊熵",
+      "value": "4 位 13.29 bits · 6 位 19.93 bits · 8 位 26.58 bits"
+    },
+    {
+      "label": "底層隨機源",
+      "value": "Web Crypto CSPRNG 無偏拒絕採樣"
+    },
+    {
+      "label": "隱私安全邊界",
+      "value": "100% 瀏覽器記憶體本機產生 · 零上傳"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇位數與數量",
+      "description": "點選 4/6/8 位預設或拖動 3–12 位滑桿，並設定 1–50 筆數量。"
+    },
+    {
+      "title": "設定安全過濾",
+      "description": "切換前導零、禁止重複（3–10 位）、阻擋連號及排除常見弱 PIN。"
+    },
+    {
+      "title": "檢視熵值並複製",
+      "description": "確認即時組合空間與資訊熵，點擊即可複製單筆，或批次複製、匯出 TXT。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "金融卡與密碼鎖的 4位隨機PIN碼",
+      "description": "提款卡、SIM 卡與密碼鎖常限 4 位，加密級隨機可避開生日與鍵盤直線。"
+    },
+    {
+      "title": "手機鎖屏與智慧門鎖的 6位安全PIN碼",
+      "description": "智慧型手機與門鎖常用 6 位（1,000,000 組合），搭配錯誤鎖定防止試錯。"
+    },
+    {
+      "title": "符合特殊規範的不重複數字PIN",
+      "description": "企業終端或保險箱禁止重複位時，開啟過濾即輸出 P(10, k) 合法排列。"
+    },
+    {
+      "title": "政策稽核中的 PIN碼資訊熵量化",
+      "description": "對比 10^k 基礎空間與過濾後熵值，輔助訂定裝置驗證安全規範。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "PIN 碼產生器如何確保每位數字無偏差？",
+      "answer": "每位數字經 window.crypto.getRandomValues() 拒絕採樣抽取，0–9 機率精確為 1/10，消除 Math.random() 的取模偏差。"
+    },
+    {
+      "question": "4位隨機PIN碼與 6位安全PIN碼差距多大？",
+      "answer": "4 位有 10,000 組合（13.29 bits），6 位有 1,000,000 組合（19.93 bits），空間擴大 100 倍，皆仰賴硬體錯誤鎖定。"
+    },
+    {
+      "question": "開啟不重複數字PIN過濾會更安全嗎？",
+      "answer": "禁止重複會把空間從 10^k 縮小至 P(10, k)（如 4 位由 10,000 降至 5,040 / 12.30 bits），僅建議於裝置強制要求時啟用。"
+    },
+    {
+      "question": "PIN碼資訊熵如何隨過濾開關即時計算？",
+      "answer": "香農熵依 H = log₂(N) 計算，N 為目前規則下合法 PIN 精確總數。無限制每位約 3.3219 bits，啟用過濾後精確扣減。"
+    },
+    {
+      "question": "何時該改用強密碼或助記口令？",
+      "answer": "數字 PIN 僅適合有限次鎖定的手機、金融卡與門鎖；網站登入、密碼庫與磁碟加密須用隨機強密碼或 6–8 詞助記口令。"
+    },
+    {
+      "question": "產生的 PIN 碼會上傳或儲存嗎？",
+      "answer": "全部透過 Web Crypto 於瀏覽器記憶體本機產生，零網路請求、零伺服器紀錄且不寫入 localStorage，關閉分頁即清除。"
+    }
+  ],
+  "guide": {
+    "title": "PIN 碼組合空間、資訊熵與驗證方式選型參考",
+    "intro": "線上 PIN 碼產生器可消除生日、連號與鍵盤圖案等人為規律，並呈現精確的數學強度邊界。下表整理 4 至 12 位 PIN 的組合空間與 P(10, k) 排列數，並比較三種常見驗證憑證的適用範圍。",
+    "entropyTableTitle": "不同位數 PIN 組合空間與資訊熵對照表（10ᵏ vs 不重複排列 P(10, k)）",
+    "colDigits": "PIN 位數",
+    "colCombosAll": "全部組合（10ᵏ）",
+    "colBitsAll": "基礎資訊熵",
+    "colNoRepeat": "不重複排列 P(10, k)",
+    "colUseCase": "典型適用場景",
+    "entropyRows": {
+      "d4": {
+        "label": "4 位",
+        "useCase": "金融卡、SIM 卡鎖與 3–5 次鎖定硬體終端"
+      },
+      "d6": {
+        "label": "6 位（預設）",
+        "useCase": "智慧型手機鎖屏、智慧門鎖與限流應用解鎖"
+      },
+      "d8": {
+        "label": "8 位",
+        "useCase": "磁碟加密啟動 PIN 與高安全等級數字門禁"
+      },
+      "d10": {
+        "label": "10 位",
+        "useCase": "長數字存取權杖與企業會議室接入碼"
+      },
+      "d12": {
+        "label": "12 位",
+        "useCase": "僅支援純數字鍵盤時的最高長度安全通行碼"
+      }
+    },
+    "compareTitle": "純數字 PIN 碼 vs 隨機強密碼 vs 助記詞密碼短語選型對比",
+    "compareIntro": "三種驗證憑證的安全邊界截然不同：PIN 碼仰賴硬體與系統的重試限制，而強密碼與助記口令依靠高資訊熵抵禦離線暴力破解。",
+    "compareColFactor": "對比維度",
+    "compareColPin": "純數字 PIN 碼（0–9）",
+    "compareColPassword": "隨機強密碼",
+    "compareColPassphrase": "助記詞密碼短語",
+    "compareRows": {
+      "charset": {
+        "label": "字元集與單位熵",
+        "pin": "10 個數字 · 每位約 3.32 bits",
+        "password": "62–94 字元 · 每位約 5.95–6.55 bits",
+        "passphrase": "2,048+ 詞表 · 每詞 ≥ 11.00 bits"
+      },
+      "inputSpeed": {
+        "label": "輸入便捷性",
+        "pin": "數字小鍵盤與觸控螢幕輸入最快",
+        "password": "手動輸入繁瑣，最適合密碼管理器自動填寫",
+        "passphrase": "好記憶且全鍵盤輸入流暢"
+      },
+      "boundary": {
+        "label": "安全防護邊界",
+        "pin": "必須仰賴重試限流、延遲或清除保護",
+        "password": "12–16 位以上可有效抵禦離線爆破",
+        "passphrase": "6–8 詞（66–88 bits）可抵禦離線破解"
+      },
+      "bestFor": {
+        "label": "最佳適用場景",
+        "pin": "手機解鎖、金融卡、智慧門鎖、SIM 卡",
+        "password": "網站帳號、API 金鑰與自動化服務",
+        "passphrase": "密碼庫主密碼、磁碟加密、SSH 私鑰"
+      }
+    },
+    "algorithmTitle": "Web Crypto CSPRNG 演算法與排列數學邊界",
+    "algorithmBody": "所有數字均透過 window.crypto.getRandomValues() 拒絕採樣抽取，杜絕取模偏差與偽隨機弱點。開啟「禁止重複數字」時，合法組合數會從 10ᵏ 縮減為排列數 P(10, k) = 10! / (10 − k)!，用於滿足特定裝置政策而非最大化理論熵。",
+    "privacyTitle": "瀏覽器純本機產生與零上傳隱私承諾",
+    "privacyBody": "全部運算嚴格限定在目前瀏覽器的本機記憶體中完成，不發出任何外部請求、不保留伺服器紀錄，也絕不寫入 localStorage。重新整理或關閉分頁後，所有已產生的 PIN 碼會立即釋放。",
+    "relatedToolsPrompt": "需要高強度字元密碼、好記助記口令、區間隨機數或自訂隨機字串？",
+    "linkPassword": "隨機密碼產生器",
+    "linkPassphrase": "Diceware 助記口令產生器",
+    "linkNumber": "隨機數產生器",
+    "linkString": "隨機字串產生器"
+  },
+  "ui": {
+    "lengthLabel": "PIN 位數",
+    "lengthBadge": "{length} 位",
+    "quickLengthsLabel": "快捷 PIN 位數",
+    "quickLengthOption": "{length} 位",
+    "customLengthHint": "自訂 3–12 位",
+    "batchCountLabel": "批次產生數量",
+    "filtersLegend": "安全過濾開關",
+    "allowLeadingZeroLabel": "允許前導零",
+    "allowLeadingZeroHint": "保留 0 開頭的號碼（如 0482）",
+    "noRepeatedDigitsLabel": "禁止重複數字",
+    "noRepeatedDigitsHint": "每位數字互不相同（排除 1123）",
+    "noRepeatedDigitsLimitNote": "僅支援 3–10 位（共 0–9 十個數字）",
+    "noSequentialLabel": "禁止連續遞增/遞減序列",
+    "noSequentialHint": "阻擋 3 位以上連號（如 1234 / 9876）",
+    "excludeWeakLabel": "排除常見弱 PIN",
+    "excludeWeakHint": "過濾 0000、1111、1234、2580 與鍵盤規律碼",
+    "generateButton": "重新產生 PIN 碼",
+    "resultsTitle": "產生的 PIN 碼",
+    "copyAll": "複製全部",
+    "copyOne": "複製",
+    "clickToCopy": "點擊複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "entropyMeterHeading": "即時組合空間與資訊熵",
+    "combinationsLabel": "有效組合空間",
+    "entropyLabel": "香農資訊熵",
+    "bitsValue": "{bits} bits",
+    "digitsUnit": "位",
+    "strength": {
+      "basic": "基礎級 (<14 bits)",
+      "standard": "標準 PIN (14–20 bits)",
+      "strong": "強 PIN (20–27 bits)",
+      "veryStrong": "高強度長 PIN (≥27 bits)"
+    },
+    "emptyState": "點擊「重新產生 PIN 碼」即可在瀏覽器本機產生安全 PIN 碼。",
+    "privacyNote": "所有 PIN 碼均透過 Web Crypto CSPRNG 在瀏覽器記憶體中本機產生，絕不上傳至伺服器，也不寫入本機儲存。"
+  }
+}

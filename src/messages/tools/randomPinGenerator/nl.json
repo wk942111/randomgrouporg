@@ -1,0 +1,220 @@
+{
+  "name": "Willekeurige Pincode Generator",
+  "summary": "Genereer cryptografisch veilige 4-, 6-, 8- of 3–12-cijferige pincodes met filters tegen zwakke patronen, live entropieberekening en 100% lokale Web Crypto.",
+  "seoKeywords": {
+    "primary": "pincode generator",
+    "secondary": [
+      "4-cijferige pincode",
+      "6-cijferige pincode",
+      "veilige pincode maken",
+      "pincode entropie"
+    ]
+  },
+  "meta": {
+    "title": "Pincode Generator — Gratis 4- & 6-Cijferige Veilige Pincode",
+    "description": "Gratis pincode generator voor aangepaste lengtes van 3 tot 12 cijfers. Filter zwakke reeksen, bekijk live pincode entropie en genereer lokaal via Web Crypto."
+  },
+  "title": "Willekeurige Pincode Generator",
+  "subtitle": "Maak cryptografisch willekeurige 4-, 6-, 8- of 3- tot 12-cijferige pincodes direct in je browser met filters voor voorloopnullen, herhalingen, reeksen en veelgebruikte zwakke codes.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de Pincode Generator",
+    "howTo": "Zo Kun Je een Veilige Pincode Maken",
+    "useCases": "Toepassingen voor 4-Cijferige en 6-Cijferige Pincode",
+    "faq": "Veelgestelde Vragen over Pincode Entropie"
+  },
+  "directAnswer": "Een pincode generator trekt 3 tot 12 volledig uniforme cijfers via lokale window.crypto.getRandomValues() afwijzingsbemonstering rechtstreeks in uw browser, zonder ooit gegevens naar een server te verzenden. Een 4-cijferige pincode biedt 10.000 combinaties (13,29 bits), een 6-cijferige 1.000.000 (19,93 bits) en een 8-cijferige 100.000.000 (26,58 bits).",
+  "features": [
+    "Snelle keuzeknoppen voor 4, 6 en 8 cijfers, een schuifregelaar voor 3–12 cijfers en batches van 1 tot 50 pincodes",
+    "Vier beveiligingsfilters: voorloopnul toestaan/blokkeren (0482), geen dubbele cijfers (3–10 cijfers), geen reeksen (1234/9876) en zwakke pincodes uitsluiten",
+    "Realtime berekening van de geldige combinatieruimte en Shannon-entropie in bits",
+    "Grote monospace-cijfers met één klik kopiëren per code, alles kopiëren en lokale TXT-export",
+    "Cryptografische window.crypto.getRandomValues() CSPRNG die uitsluitend in het browsergeheugen draait"
+  ],
+  "quickFacts": [
+    {
+      "label": "Pincodelengte",
+      "value": "3 tot 12 cijfers (presets 4, 6, 8 · standaard 6)"
+    },
+    {
+      "label": "Basisentropie",
+      "value": "4c = 13,29 bits · 6c = 19,93 bits · 8c = 26,58 bits"
+    },
+    {
+      "label": "Willekeurige Engine",
+      "value": "Web Crypto CSPRNG (onbevooroordeelde sampling)"
+    },
+    {
+      "label": "Privacygrens",
+      "value": "100% lokaal browser-RAM · nul uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies lengte en aantal pincodes",
+      "description": "Klik op 4, 6 of 8 cijfers of verschuif de regelaar tussen 3 en 12 cijfers en stel het aantal in tussen 1 en 50."
+    },
+    {
+      "title": "Stel veiligheidsfilters in",
+      "description": "Schakel voorloopnullen, unieke cijfers (tot 10 cijfers), blokkering van opeenvolgende reeksen en uitsluiting van bekende zwakke pincodes in of uit."
+    },
+    {
+      "title": "Controleer entropie en kopieer lokaal",
+      "description": "Bekijk direct het aantal geldige combinaties en de entropie, klik op een pincode om te kopiëren of exporteer alle codes naar TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Betaalpassen, simkaarten en sloten met 4-cijferige pincode",
+      "description": "Bankpassen, cijfersloten en voicemailboxen vereisen vaak 4 cijfers; echte CSPRNG-uitvoer voorkomt geboortedata en toetsenbordlijnen."
+    },
+    {
+      "title": "Telefoonschermen en slimme sloten met 6-cijferige pincode",
+      "description": "Moderne smartphones en slimme deursloten kiezen 6 cijfers (1.000.000 combinaties) in combinatie met blokkeerwachttijden bij foute pogingen."
+    },
+    {
+      "title": "Zakelijke apparaten: direct een veilige pincode maken",
+      "description": "IT-beheerders genereren 8- tot 12-cijferige toegangscodes voor BitLocker-opstartpins, vergaderbruggen en tijdelijke badges."
+    },
+    {
+      "title": "Beleidsaudits met live pincode entropie",
+      "description": "Beveiligingsspecialisten vergelijken de volledige 10^k-ruimte met de P(10, k)-permutatie zonder herhaling om de impact van regels te toetsen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe garandeert een pincode generator onbevooroordeelde cijfers?",
+      "answer": "Elk cijfer wordt getrokken via window.crypto.getRandomValues() met afwijzingsbemonstering zodat 0 tot en met 9 elk exact 1/10 kans hebben. In tegenstelling tot Math.random() vermijdt deze CSPRNG modulo-bias en voorspelbaarheid."
+    },
+    {
+      "question": "Wat is het veiligheidsverschil tussen een 4-cijferige pincode en een 6-cijferige pincode?",
+      "answer": "Een 4-cijferige pincode heeft 10.000 combinaties (13,29 bits), terwijl een 6-cijferige pincode 1.000.000 combinaties (19,93 bits) biedt — precies 100 keer zoveel. Beide vereisen poginglimieten in plaats van offline kraakbestendigheid."
+    },
+    {
+      "question": "Maakt het verbieden van herhaalde cijfers bij veilige pincode maken de code sterker?",
+      "answer": "Het blokkeren van dubbele cijfers verkleint de wiskundige zoekruimte juist van 10^k naar permutatie P(10, k): bij 4 cijfers daalt dit van 10.000 (13,29 bits) naar 5.040 (12,30 bits). Gebruik dit alleen wanneer een apparaat het vereist."
+    },
+    {
+      "question": "Hoe wordt de pincode entropie berekend met actieve filters?",
+      "answer": "Shannon-entropie is gelijk aan log₂(N), waarbij N het exacte aantal geldige pincodes onder alle actieve filters is. Zonder filters levert elk decimaal cijfer ~3,3219 bits; elk filter trekt uitgesloten patronen nauwkeurig af."
+    },
+    {
+      "question": "Wanneer gebruik je een wachtwoord of wachtwoordzin in plaats van een pincode?",
+      "answer": "Gebruik numerieke pincodes alleen op systemen met strenge poginglimieten zoals telefoons, bankpassen en slimme sloten. Gebruik voor weblogins, wachtwoordkluizen en schijfversleuteling een sterk wachtwoord of een wachtwoordzin van 6–8 woorden."
+    },
+    {
+      "question": "Worden gegenereerde pincodes naar een server verstuurd of opgeslagen?",
+      "answer": "Alle generatie draait uitsluitend in het RAM-geheugen van de browser via de Web Crypto API. Er worden geen cijfers naar servers verzonden, gelogd of in localStorage opgeslagen."
+    }
+  ],
+  "guide": {
+    "title": "Combinatieruimte, Entropie en Keuzegids voor Pincodes",
+    "intro": "Een cryptografische pincode generator schakelt menselijke gewoonten zoals geboortejaren en toetsenbordpatronen uit en toont exacte wiskundige grenzen. Bekijk hieronder 4 tot 12 cijfers inclusief P(10, k) en de vergelijking met wachtwoorden.",
+    "entropyTableTitle": "Pincodelengte vs. Combinaties & Shannon-entropie (10ᵏ vs. P(10, k))",
+    "colDigits": "Lengte",
+    "colCombosAll": "Alle Combinaties (10ᵏ)",
+    "colBitsAll": "Basisentropie",
+    "colNoRepeat": "Uniek P(10, k)",
+    "colUseCase": "Typisch Gebruik",
+    "entropyRows": {
+      "d4": {
+        "label": "4 cijfers",
+        "useCase": "Betaalpassen, simlock en apparaten met 3-pogingenlimiet"
+      },
+      "d6": {
+        "label": "6 cijfers (Standaard)",
+        "useCase": "Smartphones, slimme sloten en apps met blokkeervertraging"
+      },
+      "d8": {
+        "label": "8 cijfers",
+        "useCase": "Opstart-PIN voor schijfversleuteling en beveiligde keypads"
+      },
+      "d10": {
+        "label": "10 cijfers",
+        "useCase": "Lange numerieke toegangstokens en zakelijke vergadercodes"
+      },
+      "d12": {
+        "label": "12 cijfers",
+        "useCase": "Maximale numerieke codes op puur cijfermatige invoervelden"
+      }
+    },
+    "compareTitle": "Numerieke Pincode vs. Willekeurig Wachtwoord vs. Diceware-wachtwoordzin",
+    "compareIntro": "Kies het type dat bij uw dreigingsmodel past: pincodes steunen op hardwarematige poginglimieten, terwijl wachtwoorden en wachtwoordzinnen offline aanvallen weerstaan.",
+    "compareColFactor": "Vergelijkingsfactor",
+    "compareColPin": "Numerieke Pincode (0–9)",
+    "compareColPassword": "Willekeurig Wachtwoord",
+    "compareColPassphrase": "Diceware-wachtwoordzin",
+    "compareRows": {
+      "charset": {
+        "label": "Tekenset & Entropie",
+        "pin": "10 cijfers · ~3,32 bits per cijfer",
+        "password": "62–94 tekens · ~5,95–6,55 bits per teken",
+        "passphrase": "2.048+ woorden · 11,00+ bits per woord"
+      },
+      "inputSpeed": {
+        "label": "Invoersnelheid",
+        "pin": "Snelst op cijfertoetsenborden en touchscreens",
+        "password": "Handmatig traag; ideaal met wachtwoordmanager",
+        "passphrase": "Goed te onthouden en vlot te typen op volledig toetsenbord"
+      },
+      "boundary": {
+        "label": "Beveiligingsgrens",
+        "pin": "Vereist strikte online/hardware-blokkering bij fouten",
+        "password": "Weerstaat offline brute-force vanaf 12–16 tekens",
+        "passphrase": "Weerstaat offline aanvallen vanaf 6–8 woorden (66–88 bits)"
+      },
+      "bestFor": {
+        "label": "Beste Scenario's",
+        "pin": "Telefoonontgrendeling, bankpassen, sloten, simkaart",
+        "password": "Automatisch ingevulde weblogins en API-sleutels",
+        "passphrase": "Hoofdwachtwoorden, schijfversleuteling, SSH-sleutels"
+      }
+    },
+    "algorithmTitle": "Web Crypto CSPRNG en Permutatiewiskunde",
+    "algorithmBody": "Cijfers worden getrokken met window.crypto.getRandomValues() en afwijzingsbemonstering zonder modulo-bias. Door geen herhaalde cijfers in te schakelen krimpt de ruimte van 10ᵏ naar P(10, k) = 10! / (10 − k)!, handig voor strikte apparaatregels maar met minder theoretische entropie.",
+    "privacyTitle": "100% Lokale Browsergeneratie zonder Uploads",
+    "privacyBody": "Alle berekeningen vinden uitsluitend plaats in het RAM-geheugen van de browser zonder netwerkverzoeken, serverlogs of opslag in localStorage. Bij het sluiten of verversen van het tabblad verdwijnen alle codes direct.",
+    "relatedToolsPrompt": "Alfanumerieke wachtwoorden, makkelijk te onthouden wachtwoordzinnen, getallen of willekeurige tekenreeksen nodig?",
+    "linkPassword": "Wachtwoord Generator",
+    "linkPassphrase": "Wachtwoordzin Generator",
+    "linkNumber": "Willekeurig Getal Generator",
+    "linkString": "Willekeurige String Generator"
+  },
+  "ui": {
+    "lengthLabel": "Pincodelengte",
+    "lengthBadge": "{length} cijfers",
+    "quickLengthsLabel": "Snelle pincodelengtes",
+    "quickLengthOption": "{length} cijfers",
+    "customLengthHint": "Aangepast 3–12 cijfers",
+    "batchCountLabel": "Aantal pincodes",
+    "filtersLegend": "Beveiligingsfilters",
+    "allowLeadingZeroLabel": "Voorloopnul toestaan",
+    "allowLeadingZeroHint": "Codes behouden die met 0 beginnen (bijv. 0482)",
+    "noRepeatedDigitsLabel": "Geen herhaalde cijfers",
+    "noRepeatedDigitsHint": "Elk cijfer is uniek (blokkeert 1123)",
+    "noRepeatedDigitsLimitNote": "Alleen beschikbaar voor 3–10 cijfers (0–9)",
+    "noSequentialLabel": "Geen opeenvolgende reeksen",
+    "noSequentialHint": "Oplopende/aflopende reeksen blokkeren (1234 / 9876)",
+    "excludeWeakLabel": "Veelvoorkomende zwakke pincodes uitsluiten",
+    "excludeWeakHint": "0000, 1111, 1234, 2580 en toetsenbordpatronen blokkeren",
+    "generateButton": "Nieuwe Pincodes Genereren",
+    "resultsTitle": "Gegenereerde pincodes",
+    "copyAll": "Alles kopiëren",
+    "copyOne": "Kopiëren",
+    "clickToCopy": "Klik om te kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "TXT exporteren",
+    "entropyMeterHeading": "Combinatieruimte & entropie",
+    "combinationsLabel": "Geldige combinaties",
+    "entropyLabel": "Shannon-entropie",
+    "bitsValue": "{bits} bits",
+    "digitsUnit": "cijfers",
+    "strength": {
+      "basic": "Basis (<14 bits)",
+      "standard": "Standaard (14–20 bits)",
+      "strong": "Sterk (20–27 bits)",
+      "veryStrong": "Extra lang (≥27 bits)"
+    },
+    "emptyState": "Klik op Nieuwe Pincodes Genereren om lokaal CSPRNG-pincodes te maken.",
+    "privacyNote": "Lokaal gegenereerd in het browsergeheugen via Web Crypto CSPRNG — nooit verzonden of opgeslagen."
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "name": "Générateur de PIN Aléatoire",
+  "summary": "Générez des codes PIN cryptographiquement sûrs de 4, 6, 8 ou 3 à 12 chiffres avec filtres anti-motifs faibles, entropie en direct et Web Crypto 100 % local.",
+  "seoKeywords": {
+    "primary": "générateur de PIN",
+    "secondary": [
+      "code PIN 4 chiffres",
+      "code PIN 6 chiffres",
+      "code PIN sécurisé",
+      "entropie du PIN"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de PIN — Code PIN Sécurisé 4 & 6 Chiffres Gratuit",
+    "description": "Générateur de PIN gratuit pour des longueurs de 3 à 12 chiffres. Filtrez les suites faibles, calculez l'entropie du PIN en direct et générez via Web Crypto."
+  },
+  "title": "Générateur de PIN Aléatoire Sécurisé",
+  "subtitle": "Créez des codes PIN aléatoires de 4, 6, 8 ou 3 à 12 chiffres dans votre navigateur avec filtres zéro initial, chiffres uniques, séquences et PIN courants exclus.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de PIN",
+    "howTo": "Comment Créer un Code PIN Sécurisé",
+    "useCases": "Usages d'un Code PIN 4 Chiffres et 6 Chiffres",
+    "faq": "Questions Fréquentes sur l'Entropie du PIN"
+  },
+  "directAnswer": "Un générateur de PIN tire de 3 à 12 chiffres uniformes via window.crypto.getRandomValues() par échantillonnage par rejet localement dans le navigateur, sans aucun envoi serveur. Un PIN à 4 chiffres couvre 10 000 combinaisons (13,29 bits), 6 chiffres couvrent 1 000 000 (19,93 bits) et 8 chiffres atteignent 100 000 000 (26,58 bits).",
+  "features": [
+    "Préréglages en un clic pour 4, 6 et 8 chiffres, curseur personnalisé de 3 à 12 chiffres et lots de 1 à 50 codes",
+    "Filtres configurables : zéro initial autorisé ou bloqué, sans chiffres répétés (3–10 chiffres), sans suites (1234 / 9876) et exclusion des PIN faibles",
+    "Calcul en direct de l'espace combinatoire effectif et de l'entropie de Shannon en bits",
+    "Affichage monospace grande taille avec copie individuelle en un clic, copie globale et export TXT local",
+    "CSPRNG cryptographique window.crypto.getRandomValues() exécuté uniquement dans la RAM du navigateur"
+  ],
+  "quickFacts": [
+    {
+      "label": "Longueur du PIN",
+      "value": "3 à 12 chiffres (raccourcis 4, 6, 8 · défaut 6)"
+    },
+    {
+      "label": "Entropie de Base",
+      "value": "4 ch. = 13,29 bits · 6 ch. = 19,93 bits · 8 ch. = 26,58 bits"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Web Crypto CSPRNG (échantillonnage sans biais)"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100 % RAM locale du navigateur · zéro envoi"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir longueur et lot",
+      "description": "Sélectionnez 4, 6 ou 8 chiffres ou le curseur 3–12, puis de 1 à 50 PIN."
+    },
+    {
+      "title": "Régler les filtres",
+      "description": "Configurez zéro initial, sans doublons (3–10 chiffres), sans suites consécutives et exclusion des PIN faibles."
+    },
+    {
+      "title": "Vérifier et copier localement",
+      "description": "Vérifiez combinaisons et entropie, cliquez sur un code pour copier ou exportez en TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cartes bancaires et cartes SIM avec code PIN 4 chiffres",
+      "description": "Les cartes de paiement, boîtes vocales et cadenas numériques imposent souvent 4 chiffres ; un tirage CSPRNG évite dates de naissance et motifs clavier."
+    },
+    {
+      "title": "Smartphones et serrures avec code PIN 6 chiffres",
+      "description": "Les téléphones modernes et digicodes privilégient 6 chiffres (1 000 000 combinaisons) combinés à un verrouillage progressif après échecs."
+    },
+    {
+      "title": "Postes professionnels exigeant un code PIN sécurisé",
+      "description": "Les équipes informatiques émettent des codes de 8 à 12 chiffres pour le démarrage BitLocker, les ponts audio et les badges temporaires."
+    },
+    {
+      "title": "Audit de politiques via l'entropie du PIN",
+      "description": "Les ingénieurs sécurité comparent l'espace complet 10^k aux permutations P(10, k) sans répétition pour mesurer l'impact réel des règles."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment un générateur de PIN garantit-il des chiffres sans biais ?",
+      "answer": "Chaque chiffre vient de window.crypto.getRandomValues() par échantillonnage par rejet (probabilité exacte 1/10 de 0 à 9), supprimant le biais modulo de Math.random()."
+    },
+    {
+      "question": "Quelle différence entre un code PIN 4 chiffres et un code PIN 6 chiffres ?",
+      "answer": "4 chiffres offrent 10 000 combinaisons (13,29 bits) contre 1 000 000 (19,93 bits) pour 6 chiffres, soit 100 fois plus. Les deux reposent sur un blocage matériel."
+    },
+    {
+      "question": "Interdire les doublons renforce-t-il un code PIN sécurisé ?",
+      "answer": "Exclure les répétitions réduit l'espace de 10^k à P(10, k) : 4 chiffres passent de 10 000 à 5 040 (12,30 bits). Utilisez-le seulement si l'appareil l'exige."
+    },
+    {
+      "question": "Comment est calculée l'entropie du PIN avec les filtres actifs ?",
+      "answer": "L'entropie de Shannon vaut log₂(N), où N est le total exact de codes valides. Chaque chiffre vaut ~3,3219 bits moins les combinaisons filtrées."
+    },
+    {
+      "question": "Quand préférer un mot de passe ou une phrase secrète à un PIN ?",
+      "answer": "Réservez les PIN aux appareils limitant les essais (téléphones, cartes, serrures). Pour le web, les coffres et le chiffrement, utilisez un mot de passe fort ou 6–8 mots."
+    },
+    {
+      "question": "Les codes générés sont-ils transmis ou enregistrés sur un serveur ?",
+      "answer": "Toute la génération tourne dans la RAM du navigateur via Web Crypto API, sans requête réseau, journal serveur ni écriture dans localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Espace Combinatoire, Entropie et Guide de Choix de PIN",
+    "intro": "Un générateur de PIN cryptographique élimine les biais humains tels que les années de naissance ou lignes de clavier et révèle des bornes exactes. Consultez le tableau de 4 à 12 chiffres, les permutations P(10, k) et le comparatif ci-dessous.",
+    "entropyTableTitle": "Longueur du PIN vs Combinaisons et Entropie (10ᵏ vs P(10, k))",
+    "colDigits": "Longueur",
+    "colCombosAll": "Toutes Combinaisons (10ᵏ)",
+    "colBitsAll": "Entropie Base",
+    "colNoRepeat": "Sans Doublon P(10, k)",
+    "colUseCase": "Usage Typique",
+    "entropyRows": {
+      "d4": {
+        "label": "4 chiffres",
+        "useCase": "Cartes bancaires, SIM et claviers limités à 3 essais"
+      },
+      "d6": {
+        "label": "6 chiffres (Défaut)",
+        "useCase": "Smartphones, serrures connectées et apps à verrouillage"
+      },
+      "d8": {
+        "label": "8 chiffres",
+        "useCase": "PIN de démarrage chiffré et digicodes haute sécurité"
+      },
+      "d10": {
+        "label": "10 chiffres",
+        "useCase": "Jetons numériques longs et codes de conférence d'entreprise"
+      },
+      "d12": {
+        "label": "12 chiffres",
+        "useCase": "Codes numériques maximaux sur claviers uniquement chiffrés"
+      }
+    },
+    "compareTitle": "PIN Numérique vs Mot de Passe Aléatoire vs Phrase Secrète Diceware",
+    "compareIntro": "Adaptez le type d'identifiant à votre modèle de menace : le PIN repose sur la limitation d'essais matérielle, tandis que mots de passe et phrases résistent au cassage hors ligne.",
+    "compareColFactor": "Critère",
+    "compareColPin": "PIN Numérique (0–9)",
+    "compareColPassword": "Mot de Passe Aléatoire",
+    "compareColPassphrase": "Phrase Secrète Diceware",
+    "compareRows": {
+      "charset": {
+        "label": "Jeu de Caractères & Entropie",
+        "pin": "10 chiffres · ~3,32 bits par chiffre",
+        "password": "62–94 caractères · ~5,95–6,55 bits/car.",
+        "passphrase": "2 048+ mots · 11,00+ bits par mot"
+      },
+      "inputSpeed": {
+        "label": "Vitesse de Saisie",
+        "pin": "La plus rapide sur pavé numérique et écran tactile",
+        "password": "Lente à la main ; idéale avec gestionnaire",
+        "passphrase": "Facile à retenir et taper sur clavier complet"
+      },
+      "boundary": {
+        "label": "Limite de Sécurité",
+        "pin": "Exige un blocage strict après tentatives échouées",
+        "password": "Résiste hors ligne dès 12–16 caractères",
+        "passphrase": "Résiste hors ligne dès 6–8 mots (66–88 bits)"
+      },
+      "bestFor": {
+        "label": "Meilleurs Cas",
+        "pin": "Déverrouillage mobile, cartes, serrures, SIM",
+        "password": "Connexions web auto-remplies et clés API",
+        "passphrase": "Clés maîtresses, chiffrement disque, clés SSH"
+      }
+    },
+    "algorithmTitle": "Échantillonnage CSPRNG et Mathématiques de Permutation",
+    "algorithmBody": "Chaque chiffre repose sur window.crypto.getRandomValues() par échantillonnage par rejet, supprimant tout biais modulo. L'option sans doublon réduit l'espace de 10ᵏ à P(10, k) = 10! / (10 − k)!, utile pour des règles strictes mais réduisant l'entropie théorique.",
+    "privacyTitle": "Génération 100 % Locale en Navigateur et Zéro Envoi",
+    "privacyBody": "Chaque tirage s'exécute exclusivement dans la RAM du navigateur sans requête réseau, sans journal serveur ni écriture dans localStorage. Fermer ou actualiser l'onglet efface immédiatement tous les codes.",
+    "relatedToolsPrompt": "Besoin de mots de passe alphanumériques, phrases secrètes, nombres aléatoires ou chaînes personnalisées ?",
+    "linkPassword": "Générateur de Mots de Passe",
+    "linkPassphrase": "Générateur de Phrases Secrètes",
+    "linkNumber": "Générateur de Nombres Aléatoires",
+    "linkString": "Générateur de Chaînes Aléatoires"
+  },
+  "ui": {
+    "lengthLabel": "Longueur du PIN",
+    "lengthBadge": "{length} chiffres",
+    "quickLengthsLabel": "Longueurs rapides de PIN",
+    "quickLengthOption": "{length} chiffres",
+    "customLengthHint": "Personnalisé 3–12 chiffres",
+    "batchCountLabel": "Nombre de PIN",
+    "filtersLegend": "Filtres de sécurité",
+    "allowLeadingZeroLabel": "Autoriser un zéro initial",
+    "allowLeadingZeroHint": "Conserver les codes commençant par 0 (ex. 0482)",
+    "noRepeatedDigitsLabel": "Aucun chiffre répété",
+    "noRepeatedDigitsHint": "Chaque chiffre est unique (bloque 1123)",
+    "noRepeatedDigitsLimitNote": "Disponible uniquement pour 3–10 chiffres (0–9)",
+    "noSequentialLabel": "Aucune suite consécutive",
+    "noSequentialHint": "Bloquer les suites croissantes/décroissantes (1234 / 9876)",
+    "excludeWeakLabel": "Exclure les PIN faibles courants",
+    "excludeWeakHint": "Bloquer 0000, 1111, 1234, 2580 et motifs clavier",
+    "generateButton": "Générer de Nouveaux PIN",
+    "resultsTitle": "Codes PIN générés",
+    "copyAll": "Tout copier",
+    "copyOne": "Copier",
+    "clickToCopy": "Cliquer pour copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "entropyMeterHeading": "Espace combinatoire et entropie",
+    "combinationsLabel": "Combinaisons valides",
+    "entropyLabel": "Entropie de Shannon",
+    "bitsValue": "{bits} bits",
+    "digitsUnit": "chiffres",
+    "strength": {
+      "basic": "Basique (<14 bits)",
+      "standard": "Standard (14–20 bits)",
+      "strong": "Fort (20–27 bits)",
+      "veryStrong": "Haute longueur (≥27 bits)"
+    },
+    "emptyState": "Cliquez sur Générer de Nouveaux PIN pour créer des codes CSPRNG localement.",
+    "privacyNote": "Généré localement en mémoire via Web Crypto CSPRNG — jamais envoyé ni sauvegardé dans le navigateur."
+  }
+}

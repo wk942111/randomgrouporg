@@ -1,0 +1,220 @@
+{
+  "name": "Random PIN Generator",
+  "summary": "Generate cryptographically secure 4-, 6-, 8-, or custom 3–12 digit PIN codes with weak-pattern filters, live entropy analysis, and 100% browser-local Web Crypto randomness.",
+  "seoKeywords": {
+    "primary": "random PIN generator",
+    "secondary": [
+      "4 digit PIN generator",
+      "6 digit PIN generator",
+      "secure PIN code",
+      "PIN entropy calculator"
+    ]
+  },
+  "meta": {
+    "title": "Random PIN Generator — Free 4 & 6 Digit Secure PIN Tool",
+    "description": "Free random PIN generator for lengths from 3 to 12. Filter weak patterns, use our live PIN entropy calculator, and generate locally via Web Crypto CSPRNG."
+  },
+  "title": "Random PIN Generator",
+  "subtitle": "Create cryptographically random 4-digit, 6-digit, 8-digit, or custom 3-to-12-digit PIN codes with leading-zero, no-repeat, sequence, and weak-PIN filters in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random PIN Generator Specifications",
+    "howTo": "How to Create a Secure PIN Code",
+    "useCases": "4 Digit & 6 Digit PIN Generator Use Cases",
+    "faq": "PIN Entropy Calculator & Security FAQ"
+  },
+  "directAnswer": "A random PIN generator draws 3 to 12 uniform digits using browser-local window.crypto.getRandomValues() rejection sampling with zero server uploads. A standard 4-digit PIN spans 10,000 combinations (13.29 bits), a 6-digit PIN spans 1,000,000 (19.93 bits), and an 8-digit PIN spans 100,000,000 (26.58 bits).",
+  "features": [
+    "One-click presets for 4-, 6-, and 8-digit PINs plus custom lengths from 3 to 12 digits and batches of 1 to 50 codes",
+    "Configurable safety filters: allow or block leading zeros, disallow repeated digits, block sequential runs (1234 / 9876), and exclude common weak PINs",
+    "Live combinatorial space and Shannon entropy calculator showing exact bit strength and effective search space",
+    "Large tabular monospace display with single-click copy per PIN, copy-all, and local TXT export",
+    "Cryptographically secure window.crypto.getRandomValues() CSPRNG running strictly in browser RAM with zero uploads"
+  ],
+  "quickFacts": [
+    {
+      "label": "PIN Length Range",
+      "value": "3 to 12 digits (presets: 4, 6, 8 · default 6)"
+    },
+    {
+      "label": "Base Entropy Scale",
+      "value": "4d = 13.29 bits · 6d = 19.93 bits · 8d = 26.58 bits"
+    },
+    {
+      "label": "Randomness Engine",
+      "value": "Web Crypto CSPRNG (unbiased rejection sampling)"
+    },
+    {
+      "label": "Privacy Boundary",
+      "value": "100% browser-local RAM · zero uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose PIN length and batch count",
+      "description": "Click 4, 6, or 8 digits or drag the slider from 3 to 12 digits, then set the batch quantity between 1 and 50 PINs."
+    },
+    {
+      "title": "Configure numeric safety filters",
+      "description": "Toggle leading zeros, no repeated digits (up to 10 digits), no 3-digit ascending or descending runs, and common weak-PIN exclusion."
+    },
+    {
+      "title": "Review entropy and copy locally",
+      "description": "Inspect the live combination space and bit entropy, click any generated PIN to copy it, or copy all and export TXT locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Debit cards & padlocks with a 4 digit PIN generator",
+      "description": "ATM cards, luggage locks, voicemail boxes, and hardware tokens often enforce 4 digits; true CSPRNG output avoids birthdays and keypad lines."
+    },
+    {
+      "title": "Phone lock screens via a 6 digit PIN generator",
+      "description": "Modern smartphones, authenticator locks, and smart door keypads favor 6-digit passcodes (1,000,000 combinations) protected by lockout delays."
+    },
+    {
+      "title": "Enterprise devices needing a secure PIN code",
+      "description": "IT administrators issue 8-to-12-digit numeric passcodes for BitLocker startup PINs, conference bridge codes, and temporary badge access."
+    },
+    {
+      "title": "Policy audits using a PIN entropy calculator",
+      "description": "Security engineers compare unfiltered 10^k search spaces against P(10, k) no-repeat rules to verify how filters impact theoretical bit strength."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a random PIN generator guarantee unbiased digits?",
+      "answer": "Every digit is sampled via window.crypto.getRandomValues() with rejection sampling so each numeral from 0 to 9 occurs with an exact 1/10 probability. Unlike Math.random(), this CSPRNG avoids modulo bias and predictable state sequences."
+    },
+    {
+      "question": "What is the security difference between a 4 digit PIN generator and a 6 digit PIN generator?",
+      "answer": "A 4-digit PIN has 10,000 possibilities (13.29 bits), whereas a 6-digit PIN has 1,000,000 possibilities (19.93 bits)—100 times larger. Both rely on hardware rate limiting or attempt lockouts rather than resisting offline cracking."
+    },
+    {
+      "question": "Does blocking repeated digits make a secure PIN code stronger?",
+      "answer": "Disallowing repeats actually shrinks the mathematical search space from 10^k to P(10, k)—for example, a 4-digit PIN drops from 10,000 (13.29 bits) to 5,040 (12.30 bits). Enable it only when an external keypad policy forbids repeats."
+    },
+    {
+      "question": "How does the PIN entropy calculator compute exact bit strength?",
+      "answer": "Shannon entropy equals log₂(N), where N is the exact count of valid PINs under active rules. Each unrestricted decimal digit contributes log₂(10) ≈ 3.3219 bits, while sequence and weak-PIN exclusions deduct invalid candidates precisely."
+    },
+    {
+      "question": "When should I use a PIN instead of a password or passphrase?",
+      "answer": "Use numeric PINs only on systems that enforce strict retry lockouts, such as phones, smart locks, and ATM cards. Use full passwords or multi-word passphrases for web logins, vaults, and offline encryption keys."
+    },
+    {
+      "question": "Are generated PINs transmitted, logged, or stored anywhere?",
+      "answer": "All PIN generation executes strictly inside browser memory using the Web Crypto API. No digits are uploaded to any server, logged in analytics, or saved to localStorage."
+    }
+  ],
+  "guide": {
+    "title": "PIN Combinatorial Space, Entropy & Authentication Guide",
+    "intro": "A random PIN generator removes human biases like birth years and keypad patterns while revealing exact mathematical bounds. Review combination counts across 4 to 12 digits and compare PINs with passwords and passphrases below.",
+    "entropyTableTitle": "PIN Length vs. Combinations & Shannon Entropy (10ᵏ vs. P(10, k))",
+    "colDigits": "PIN Length",
+    "colCombosAll": "All Combinations (10ᵏ)",
+    "colBitsAll": "Base Entropy",
+    "colNoRepeat": "No-Repeat P(10, k)",
+    "colUseCase": "Typical Use Case",
+    "entropyRows": {
+      "d4": {
+        "label": "4 digits",
+        "useCase": "ATM/debit cards, SIM locks, and 3-attempt hardware pads"
+      },
+      "d6": {
+        "label": "6 digits (Default)",
+        "useCase": "Smartphones, smart locks, and rate-limited app passcodes"
+      },
+      "d8": {
+        "label": "8 digits",
+        "useCase": "Device encryption startup PINs and high-security keypads"
+      },
+      "d10": {
+        "label": "10 digits",
+        "useCase": "Long numeric access tokens and enterprise conference PINs"
+      },
+      "d12": {
+        "label": "12 digits",
+        "useCase": "Maximum-length numeric passcodes where letters are unavailable"
+      }
+    },
+    "compareTitle": "Numeric PIN vs. Random Password vs. Diceware Passphrase",
+    "compareIntro": "Select the credential type that matches your threat model: PINs depend on hardware attempt throttling, while passwords and passphrases resist high-speed offline guessing.",
+    "compareColFactor": "Comparison Factor",
+    "compareColPin": "Numeric PIN (0–9)",
+    "compareColPassword": "Random Password",
+    "compareColPassphrase": "Diceware Passphrase",
+    "compareRows": {
+      "charset": {
+        "label": "Charset & Entropy/Unit",
+        "pin": "10 digits · ~3.32 bits per digit",
+        "password": "62–94 chars · ~5.95–6.55 bits per char",
+        "passphrase": "2,048+ words · 11.00+ bits per word"
+      },
+      "inputSpeed": {
+        "label": "Keypad & Entry Speed",
+        "pin": "Fastest on numeric keypads and touchscreens",
+        "password": "Slow manually; ideal with password managers",
+        "passphrase": "Easy to recall and type on full keyboards"
+      },
+      "boundary": {
+        "label": "Security Boundary",
+        "pin": "Requires strict online/hardware lockout limits",
+        "password": "Resists offline brute force at 12–16+ chars",
+        "passphrase": "Resists offline attacks at 6–8+ words (66–88 bits)"
+      },
+      "bestFor": {
+        "label": "Best Scenarios",
+        "pin": "Phone unlock, bank cards, door locks, SIM PINs",
+        "password": "Auto-filled web logins and API secrets",
+        "passphrase": "Master vault keys, disk encryption, SSH keys"
+      }
+    },
+    "algorithmTitle": "CSPRNG Rejection Sampling & Permutation Math",
+    "algorithmBody": "Digits are drawn with window.crypto.getRandomValues() rejection sampling so every valid PIN is equally likely. Note that enabling no-repeat reduces the keyspace from 10ᵏ to P(10, k) = 10! / (10 − k)!, trading theoretical entropy to satisfy specific keypad rules.",
+    "privacyTitle": "100% Browser-Local Generation & Zero-Upload Boundary",
+    "privacyBody": "Every draw runs exclusively inside browser RAM with zero network requests, zero server logging, and zero localStorage persistence. Closing or refreshing the tab discards all generated PINs immediately.",
+    "relatedToolsPrompt": "Need alphanumeric passwords, memorable word phrases, raw numbers, or custom strings?",
+    "linkPassword": "Random Password Generator",
+    "linkPassphrase": "Random Passphrase Generator",
+    "linkNumber": "Random Number Generator",
+    "linkString": "Random String Generator"
+  },
+  "ui": {
+    "lengthLabel": "PIN length",
+    "lengthBadge": "{length} digits",
+    "quickLengthsLabel": "Quick PIN length presets",
+    "quickLengthOption": "{length} digits",
+    "customLengthHint": "Custom 3–12 digits",
+    "batchCountLabel": "Number of PINs",
+    "filtersLegend": "Security filters",
+    "allowLeadingZeroLabel": "Allow leading zero",
+    "allowLeadingZeroHint": "Keep codes starting with 0 (e.g., 0482)",
+    "noRepeatedDigitsLabel": "No repeated digits",
+    "noRepeatedDigitsHint": "Every digit is unique (blocks 1123)",
+    "noRepeatedDigitsLimitNote": "Only available for 3–10 digits (digits 0–9)",
+    "noSequentialLabel": "No sequential runs",
+    "noSequentialHint": "Block ascending/descending sequences (1234 / 9876)",
+    "excludeWeakLabel": "Exclude common weak PINs",
+    "excludeWeakHint": "Block 0000, 1111, 1234, 2580, and keypad patterns",
+    "generateButton": "Generate New PINs",
+    "resultsTitle": "Generated PIN codes",
+    "copyAll": "Copy all",
+    "copyOne": "Copy",
+    "clickToCopy": "Click to copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "entropyMeterHeading": "Combinatorial space & entropy",
+    "combinationsLabel": "Valid combinations",
+    "entropyLabel": "Shannon entropy",
+    "bitsValue": "{bits} bits",
+    "digitsUnit": "digits",
+    "strength": {
+      "basic": "Basic (<14 bits)",
+      "standard": "Standard (14–20 bits)",
+      "strong": "Strong (20–27 bits)",
+      "veryStrong": "High-length (≥27 bits)"
+    },
+    "emptyState": "Click Generate New PINs to create browser-local CSPRNG PIN codes.",
+    "privacyNote": "Generated locally in browser memory via Web Crypto CSPRNG — never uploaded or saved to browser storage."
+  }
+}

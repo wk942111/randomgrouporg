@@ -1,0 +1,220 @@
+{
+  "name": "Công Cụ Tạo Mã PIN Ngẫu Nhiên",
+  "summary": "Tạo mã PIN bảo mật chuẩn mật mã 4, 6, 8 hoặc 3–12 chữ số với bộ lọc mẫu yếu, tính entropy trực tiếp và Web Crypto chạy 100% cục bộ không gửi máy chủ.",
+  "seoKeywords": {
+    "primary": "tạo mã PIN",
+    "secondary": [
+      "mã PIN 4 chữ số",
+      "mã PIN 6 chữ số",
+      "mã PIN bảo mật",
+      "tính entropy PIN"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Mã PIN Ngẫu Nhiên — Mã PIN Bảo Mật 4 & 6 Chữ Số Miễn Phí",
+    "description": "Công cụ tạo mã PIN miễn phí độ dài tùy chỉnh từ 3 đến 12. Lọc mẫu dễ đoán, tính entropy PIN trực tiếp và sinh ngẫu nhiên bằng Web Crypto ngay trên trình duyệt."
+  },
+  "title": "Công Cụ Tạo Mã PIN Ngẫu Nhiên Bảo Mật",
+  "subtitle": "Sinh mã số ngẫu nhiên 4, 6, 8 hoặc 3–12 chữ số bằng Web Crypto trên trình duyệt với bộ lọc số 0 đầu, không lặp, chặn dãy liên tiếp và mã yếu.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Công Cụ Tạo Mã PIN",
+    "howTo": "Cách Tạo Mã PIN Bảo Mật An Toàn",
+    "useCases": "Ứng Dụng Mã PIN 4 Chữ Số và Mã PIN 6 Chữ Số",
+    "faq": "Câu Hỏi Thường Gặp Về Tính Entropy PIN"
+  },
+  "directAnswer": "Công cụ tạo mã PIN chọn ngẫu nhiên 3 đến 12 chữ số đồng đều bằng window.crypto.getRandomValues() với kỹ thuật lấy mẫu loại trừ ngay trên trình duyệt mà không tải lên máy chủ. Mã PIN 4 chữ số có 10.000 tổ hợp (13,29 bit), 6 chữ số có 1.000.000 (19,93 bit) và 8 chữ số đạt 100.000.000 (26,58 bit).",
+  "features": [
+    "Nút chọn nhanh 4, 6, 8 chữ số cùng thanh trượt tùy chỉnh 3–12 chữ số và tạo hàng loạt từ 1 đến 50 mã",
+    "Bốn bộ lọc an toàn: cho phép/chặn số 0 đầu (0482), không lặp chữ số (3–10 chữ số), chặn chuỗi tăng/giảm (1234/9876) và loại trừ PIN yếu phổ biến",
+    "Tính toán thời gian thực không gian tổ hợp hợp lệ và entropy Shannon theo bit",
+    "Hiển thị phông chữ đơn cách lớn rõ ràng, bấm một lần để sao chép từng mã, sao chép tất cả hoặc xuất TXT cục bộ",
+    "Nguồn ngẫu nhiên mật mã window.crypto.getRandomValues() CSPRNG chạy hoàn toàn trong RAM trình duyệt"
+  ],
+  "quickFacts": [
+    {
+      "label": "Độ Dài PIN",
+      "value": "3–12 số (4, 6, 8 · mặc định 6)"
+    },
+    {
+      "label": "Entropy Gốc",
+      "value": "4s 13,29 bit · 6s 19,93 bit · 8s 26,58 bit"
+    },
+    {
+      "label": "Thuật Toán",
+      "value": "Web Crypto CSPRNG không thiên lệch"
+    },
+    {
+      "label": "Riêng Tư",
+      "value": "100% RAM trình duyệt · không tải lên"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn độ dài và số lượng",
+      "description": "Chọn 4, 6, 8 số hoặc kéo 3–12 số và chọn 1–50 mã."
+    },
+    {
+      "title": "Bật bộ lọc an toàn",
+      "description": "Tùy chỉnh số 0 đầu, không lặp (3–10 số), chặn dãy liên tiếp và PIN yếu."
+    },
+    {
+      "title": "Xem entropy và sao chép",
+      "description": "Kiểm tra tổ hợp, bit entropy rồi bấm từng mã để chép hoặc xuất TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Thẻ ATM và khóa số dùng mã PIN 4 chữ số",
+      "description": "Thẻ ngân hàng, SIM và khóa vali dùng 4 số; CSPRNG tránh ngày sinh và dãy phím."
+    },
+    {
+      "title": "Điện thoại và khóa cửa dùng mã PIN 6 chữ số",
+      "description": "Điện thoại và khóa điện tử dùng 6 số (1.000.000 tổ hợp) kèm khóa chống thử sai."
+    },
+    {
+      "title": "Thiết bị doanh nghiệp cần mã PIN bảo mật",
+      "description": "Quản trị viên sinh mã 8–12 số cho BitLocker, phòng họp và thẻ tạm thời."
+    },
+    {
+      "title": "Đánh giá chính sách bằng tính entropy PIN",
+      "description": "So sánh 10^k với chỉnh hợp P(10, k) không lặp để đo tác động từng quy tắc."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Công cụ tạo mã PIN tránh thiên lệch ra sao?",
+      "answer": "Mỗi số rút từ window.crypto.getRandomValues() theo lấy mẫu loại trừ, xác suất 0–9 đúng 1/10, loại sai lệch Math.random()."
+    },
+    {
+      "question": "Mã PIN 4 chữ số khác mã PIN 6 chữ số bao nhiêu?",
+      "answer": "4 số có 10.000 tổ hợp (13,29 bit), 6 số có 1.000.000 (19,93 bit), gấp 100 lần; cả hai cần khóa giới hạn thử."
+    },
+    {
+      "question": "Cấm lặp số có làm mã PIN bảo mật mạnh hơn?",
+      "answer": "Cấm lặp giảm không gian từ 10^k xuống P(10, k): 4 số giảm từ 10.000 xuống 5.040 (12,30 bit). Chỉ bật khi thiết bị yêu cầu."
+    },
+    {
+      "question": "Tính entropy PIN hoạt động ra sao khi bật lọc?",
+      "answer": "Entropy bằng log₂(N) với N là tổng mã hợp lệ. Mỗi số góp ~3,3219 bit và trừ chính xác số mẫu bị chặn."
+    },
+    {
+      "question": "Khi nào nên dùng mật khẩu thay mã PIN?",
+      "answer": "PIN chỉ hợp thiết bị khóa thử sai như điện thoại, thẻ ATM. Tài khoản web, kho mật khẩu và mã hóa ổ đĩa cần mật khẩu hoặc cụm 6–8 từ."
+    },
+    {
+      "question": "Mã PIN có bị gửi lên máy chủ hay lưu lại?",
+      "answer": "Toàn bộ chạy trong RAM trình duyệt qua Web Crypto API, không tải lên máy chủ, không ghi log hay localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Không Gian Tổ Hợp, Entropy Và Chọn Mã PIN",
+    "intro": "Công cụ tạo mã PIN mật mã loại bỏ thói quen ngày sinh hay hàng phím và hiển thị biên toán học chính xác cho 4–12 chữ số, P(10, k) và ba phương thức xác thực.",
+    "entropyTableTitle": "Độ Dài PIN vs Tổ Hợp & Entropy (10ᵏ vs P(10, k))",
+    "colDigits": "Độ Dài",
+    "colCombosAll": "Tổ Hợp (10ᵏ)",
+    "colBitsAll": "Entropy Gốc",
+    "colNoRepeat": "Không Lặp P(10, k)",
+    "colUseCase": "Ứng Dụng",
+    "entropyRows": {
+      "d4": {
+        "label": "4 số",
+        "useCase": "Thẻ ATM, SIM, thiết bị khóa 3 lần sai"
+      },
+      "d6": {
+        "label": "6 số (Mặc định)",
+        "useCase": "Điện thoại, khóa cửa thông minh"
+      },
+      "d8": {
+        "label": "8 số",
+        "useCase": "PIN khởi động mã hóa ổ đĩa"
+      },
+      "d10": {
+        "label": "10 số",
+        "useCase": "Mã truy cập dài, phòng họp"
+      },
+      "d12": {
+        "label": "12 số",
+        "useCase": "Độ dài tối đa bàn phím chỉ số"
+      }
+    },
+    "compareTitle": "PIN Số vs Mật Khẩu Ngẫu Nhiên vs Cụm Từ Diceware",
+    "compareIntro": "PIN dựa vào khóa thử sai phần cứng; mật khẩu và cụm từ chống tấn công dò ngoại tuyến.",
+    "compareColFactor": "Tiêu Chí",
+    "compareColPin": "PIN Số (0–9)",
+    "compareColPassword": "Mật Khẩu",
+    "compareColPassphrase": "Cụm Từ Diceware",
+    "compareRows": {
+      "charset": {
+        "label": "Tập Ký Tự",
+        "pin": "10 số · ~3,32 bit/số",
+        "password": "62–94 ký tự · ~6 bit/ký tự",
+        "passphrase": "2.048+ từ · 11+ bit/từ"
+      },
+      "inputSpeed": {
+        "label": "Nhập Liệu",
+        "pin": "Nhanh nhất trên phím số",
+        "password": "Hợp trình quản lý mật khẩu",
+        "passphrase": "Dễ nhớ trên bàn phím đủ"
+      },
+      "boundary": {
+        "label": "Biên Bảo Mật",
+        "pin": "Cần khóa giới hạn thử sai",
+        "password": "Chống ngoại tuyến từ 12–16 ký tự",
+        "passphrase": "Chống ngoại tuyến từ 6–8 từ"
+      },
+      "bestFor": {
+        "label": "Tối Ưu Cho",
+        "pin": "Điện thoại, ATM, khóa, SIM",
+        "password": "Tài khoản web, khóa API",
+        "passphrase": "Mật khẩu chính, mã hóa đĩa, SSH"
+      }
+    },
+    "algorithmTitle": "CSPRNG & Chỉnh Hợp P(10, k)",
+    "algorithmBody": "Rút số bằng window.crypto.getRandomValues() lấy mẫu loại trừ không thiên lệch. Bật không lặp thu hẹp không gian từ 10ᵏ về P(10, k) = 10! / (10 − k)!.",
+    "privacyTitle": "100% Cục Bộ & Không Tải Lên",
+    "privacyBody": "Mọi phép tính chạy trong RAM trình duyệt, không gửi mạng, không ghi log hay localStorage. Đóng tab sẽ xóa ngay mã đã tạo.",
+    "relatedToolsPrompt": "Công cụ liên quan:",
+    "linkPassword": "Tạo Mật Khẩu",
+    "linkPassphrase": "Tạo Cụm Mật Khẩu",
+    "linkNumber": "Tạo Số Ngẫu Nhiên",
+    "linkString": "Tạo Chuỗi Ngẫu Nhiên"
+  },
+  "ui": {
+    "lengthLabel": "Độ dài mã PIN",
+    "lengthBadge": "{length} chữ số",
+    "quickLengthsLabel": "Chọn nhanh độ dài PIN",
+    "quickLengthOption": "{length} số",
+    "customLengthHint": "Tùy chỉnh 3–12 chữ số",
+    "batchCountLabel": "Số lượng mã PIN",
+    "filtersLegend": "Bộ lọc bảo mật",
+    "allowLeadingZeroLabel": "Cho phép số 0 ở đầu",
+    "allowLeadingZeroHint": "Giữ mã bắt đầu bằng số 0 (ví dụ: 0482)",
+    "noRepeatedDigitsLabel": "Không lặp chữ số",
+    "noRepeatedDigitsHint": "Mỗi chữ số duy nhất (chặn 1123)",
+    "noRepeatedDigitsLimitNote": "Chỉ áp dụng cho 3–10 chữ số (0–9)",
+    "noSequentialLabel": "Không chứa dãy liên tiếp",
+    "noSequentialHint": "Chặn chuỗi tăng/giảm liên tiếp (1234 / 9876)",
+    "excludeWeakLabel": "Loại trừ mã PIN yếu phổ biến",
+    "excludeWeakHint": "Chặn 0000, 1111, 1234, 2580 và mẫu phím",
+    "generateButton": "Tạo Mã PIN Mới",
+    "resultsTitle": "Mã PIN đã tạo",
+    "copyAll": "Sao chép tất cả",
+    "copyOne": "Sao chép",
+    "clickToCopy": "Nhấp để sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "entropyMeterHeading": "Không gian tổ hợp & entropy",
+    "combinationsLabel": "Tổ hợp hợp lệ",
+    "entropyLabel": "Entropy Shannon",
+    "bitsValue": "{bits} bit",
+    "digitsUnit": "chữ số",
+    "strength": {
+      "basic": "Cơ bản (<14 bit)",
+      "standard": "Tiêu chuẩn (14–20 bit)",
+      "strong": "Mạnh (20–27 bit)",
+      "veryStrong": "Độ dài cao (≥27 bit)"
+    },
+    "emptyState": "Nhấn Tạo Mã PIN Mới để sinh mã PIN CSPRNG cục bộ ngay trên trình duyệt.",
+    "privacyNote": "Tạo cục bộ trong bộ nhớ trình duyệt bằng Web Crypto CSPRNG — không gửi lên máy chủ hay lưu cục bộ."
+  }
+}

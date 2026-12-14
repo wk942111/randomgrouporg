@@ -1,0 +1,220 @@
+{
+  "name": "Zufälliger PIN-Generator",
+  "summary": "Erstellen Sie kryptografisch sichere 4-, 6-, 8- oder 3–12-stellige PIN-Codes mit Schwachmuster-Filtern, Live-Entropieberechnung und 100% lokalem Web Crypto.",
+  "seoKeywords": {
+    "primary": "PIN-Generator",
+    "secondary": [
+      "4-stellige PIN",
+      "6-stellige PIN",
+      "sichere PIN erstellen",
+      "PIN-Entropie berechnen"
+    ]
+  },
+  "meta": {
+    "title": "PIN-Generator — 4- & 6-stellige sichere PIN erstellen",
+    "description": "Kostenloser PIN-Generator für 3 bis 12 Stellen direkt im Browser. Schwache Muster filtern, PIN-Entropie berechnen und lokal per Web Crypto erzeugen."
+  },
+  "title": "Zufälliger PIN-Generator",
+  "subtitle": "Erzeugen Sie kryptografisch zufällige 4-, 6-, 8- oder 3- bis 12-stellige PIN-Codes direkt im Browser mit Filtern für führende Nullen, Wiederholungen, Zahlenfolgen und häufige schwache PINs.",
+  "sectionTitles": {
+    "quickFacts": "PIN-Generator Spezifikationen",
+    "howTo": "So lässt sich eine sichere PIN erstellen",
+    "useCases": "Einsatzbereiche für 4-stellige PIN und 6-stellige PIN",
+    "faq": "PIN-Entropie berechnen & Sicherheits-FAQ"
+  },
+  "directAnswer": "Ein PIN-Generator erzeugt 3 bis 12 gleichverteilte Ziffern über lokales window.crypto.getRandomValues() mit Verwerfungssampling ohne jeglichen Server-Upload. Eine 4-stellige PIN bietet 10.000 Kombinationen (13,29 Bit), eine 6-stellige 1.000.000 (19,93 Bit) und eine 8-stellige 100.000.000 (26,58 Bit).",
+  "features": [
+    "Schnellauswahl für 4-, 6- und 8-stellige PINs sowie benutzerdefinierte Längen von 3 bis 12 Ziffern und Batches bis 50 Codes",
+    "Sicherheitsfilter: führende Null erlauben/verbieten, keine doppelten Ziffern (3–10 Stellen), keine Zahlenfolgen (1234/9876) und Ausschluss schwacher PINs",
+    "Echtzeit-Berechnung des effektiven Kombinationsraums und der Shannon-Entropie in Bit",
+    "Große Monospace-Zifferndarstellung mit Ein-Klick-Kopie je PIN, Alle kopieren und lokalem TXT-Export",
+    "Kryptografischer CSPRNG via window.crypto.getRandomValues() ausschließlich im Browser-RAM ohne Uploads"
+  ],
+  "quickFacts": [
+    {
+      "label": "PIN-Längenbereich",
+      "value": "3 bis 12 Ziffern (Presets 4, 6, 8 · Standard 6)"
+    },
+    {
+      "label": "Basis-Entropie",
+      "value": "4 St. = 13,29 Bit · 6 St. = 19,93 Bit · 8 St. = 26,58 Bit"
+    },
+    {
+      "label": "Zufallsalgorithmus",
+      "value": "Web Crypto CSPRNG (verzerrungsfreies Sampling)"
+    },
+    {
+      "label": "Datenschutzgrenze",
+      "value": "100% lokaler Browser-RAM · null Uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "PIN-Länge und Anzahl wählen",
+      "description": "Klicken Sie auf 4, 6 oder 8 Stellen oder stellen Sie den Regler zwischen 3 und 12 Ziffern ein und wählen Sie 1 bis 50 Codes."
+    },
+    {
+      "title": "Sicherheitsfilter konfigurieren",
+      "description": "Aktivieren oder deaktivieren Sie führende Nullen, Ziffernwiederholungsverbot (bis 10 Stellen), Sequenzsperre und Ausschluss bekannter schwacher PINs."
+    },
+    {
+      "title": "Entropie prüfen und lokal kopieren",
+      "description": "Kontrollieren Sie Kombinationsraum und Entropie in Echtzeit, kopieren Sie einzelne PINs per Klick oder exportieren Sie den gesamten Satz als TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "EC-Karten, SIM-Karten und Schlösser mit 4-stelliger PIN",
+      "description": "Bankkarten, Gepäckschlösser und Mailboxen verlangen oft exakt 4 Ziffern; echte CSPRNG-Werte verhindern Geburtsdaten und Tastenmuster."
+    },
+    {
+      "title": "Smartphone-Sperrbildschirme mit 6-stelliger PIN",
+      "description": "Moderne Smartphones und Smart-Locks nutzen 6-stellige Codes (1.000.000 Kombinationen) in Verbindung mit zeitverzögerten Fehleingabe-Sperren."
+    },
+    {
+      "title": "Unternehmensgeräte: schnell eine sichere PIN erstellen",
+      "description": "IT-Teams generieren 8- bis 12-stellige Zahlencodes für BitLocker-Start-PINs, Konferenzbrücken und temporäre Zutrittsausweise."
+    },
+    {
+      "title": "Sicherheitsrichtlinien prüfen und PIN-Entropie berechnen",
+      "description": "Sicherheitsbeauftragte vergleichen den vollen Raum 10^k mit der Permutation P(10, k) ohne Wiederholung, um Regeln fundiert zu bewerten."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie garantiert ein PIN-Generator unverzerrte Zufallsziffern?",
+      "answer": "Jede Ziffer wird über window.crypto.getRandomValues() mit Verwerfungssampling gezogen, sodass 0 bis 9 exakt mit Wahrscheinlichkeit 1/10 auftreten. Anders als Math.random() vermeidet dieser CSPRNG Modulo-Verzerrungen und vorhersagbare Folgen."
+    },
+    {
+      "question": "Wie groß ist der Sicherheitsunterschied zwischen 4-stelliger PIN und 6-stelliger PIN?",
+      "answer": "Eine 4-stellige PIN besitzt 10.000 Möglichkeiten (13,29 Bit), während eine 6-stellige PIN 1.000.000 Möglichkeiten (19,93 Bit) bietet — genau 100-mal mehr. Beide erfordern harte Fehlversuchssperren statt Offline-Crack-Schutz."
+    },
+    {
+      "question": "Wird der Code sicherer, wenn man beim sichere PIN erstellen doppelte Ziffern verbietet?",
+      "answer": "Das Verbot doppelter Ziffern verkleinert den Suchraum mathematisch von 10^k auf P(10, k): Bei 4 Stellen sinkt die Anzahl von 10.000 (13,29 Bit) auf 5.040 (12,30 Bit). Aktivieren Sie diese Regel nur, wenn das Zielgerät sie vorschreibt."
+    },
+    {
+      "question": "Wie funktioniert das PIN-Entropie berechnen mit aktiven Filtern?",
+      "answer": "Die Shannon-Entropie entspricht log₂(N) für die exakte Anzahl N gültiger PINs unter allen gewählten Filtern. Ohne Filter liefert jede Dezimalziffer etwa 3,3219 Bit; jede aktivierte Sperre zieht ungültige Muster präzise ab."
+    },
+    {
+      "question": "Wann sollte man statt einer PIN ein Passwort oder eine Passphrase wählen?",
+      "answer": "Nutzen Sie numerische PINs ausschließlich für Systeme mit strengem Versuchslimit wie Smartphones, Karten und Türschlösser. Für Web-Konten, Passwort-Tresore und Festplattenverschlüsselung sind starke Passwörter oder 6–8-Wort-Passphrasen nötig."
+    },
+    {
+      "question": "Werden erzeugte PINs vom PIN-Generator übertragen oder gespeichert?",
+      "answer": "Sämtliche Berechnungen laufen ausschließlich im Browser-RAM über die Web Crypto API. Es werden keine Ziffern an Server gesendet, nicht protokolliert und niemals im localStorage abgelegt."
+    }
+  ],
+  "guide": {
+    "title": "PIN-Kombinationsraum, Entropie und Authentifizierungs-Vergleich",
+    "intro": "Ein kryptografischer PIN-Generator beseitigt menschliche Muster wie Geburtsjahre oder Tastenreihen und zeigt präzise mathematische Grenzen. Vergleichen Sie nachfolgend 4 bis 12 Stellen inklusive P(10, k) sowie Passwort-Alternativen.",
+    "entropyTableTitle": "PIN-Länge vs. Kombinationen & Shannon-Entropie (10ᵏ vs. P(10, k))",
+    "colDigits": "PIN-Länge",
+    "colCombosAll": "Alle Kombinationen (10ᵏ)",
+    "colBitsAll": "Basis-Entropie",
+    "colNoRepeat": "Ohne Wdh. P(10, k)",
+    "colUseCase": "Typischer Einsatz",
+    "entropyRows": {
+      "d4": {
+        "label": "4 Stellen",
+        "useCase": "Bankkarten, SIM-Sperre und Geräte mit 3-Versuche-Sperre"
+      },
+      "d6": {
+        "label": "6 Stellen (Standard)",
+        "useCase": "Smartphones, Smart-Locks und Apps mit Zeitverzögerung"
+      },
+      "d8": {
+        "label": "8 Stellen",
+        "useCase": "Start-PIN für Laufwerksverschlüsselung und Sicherheitszugänge"
+      },
+      "d10": {
+        "label": "10 Stellen",
+        "useCase": "Lange numerische Zugangstokens und Konferenz-PINs"
+      },
+      "d12": {
+        "label": "12 Stellen",
+        "useCase": "Maximale numerische Passcodes auf reinen Ziffernfeldern"
+      }
+    },
+    "compareTitle": "Numerische PIN vs. Zufallspasswort vs. Diceware-Passphrase",
+    "compareIntro": "Wählen Sie das Verfahren passend zum Bedrohungsmodell: PINs setzen auf Hardware-Sperren, während Passwörter und Passphrasen schnellen Offline-Angriffen standhalten.",
+    "compareColFactor": "Vergleichskriterium",
+    "compareColPin": "Numerische PIN (0–9)",
+    "compareColPassword": "Zufallspasswort",
+    "compareColPassphrase": "Diceware-Passphrase",
+    "compareRows": {
+      "charset": {
+        "label": "Zeichenvorrat & Entropie",
+        "pin": "10 Ziffern · ~3,32 Bit pro Ziffer",
+        "password": "62–94 Zeichen · ~5,95–6,55 Bit pro Zeichen",
+        "passphrase": "2.048+ Wörter · 11,00+ Bit pro Wort"
+      },
+      "inputSpeed": {
+        "label": "Eingabekomfort",
+        "pin": "Am schnellsten auf Ziffernblöcken und Touchscreens",
+        "password": "Manuell langsam; ideal für Passwortmanager",
+        "passphrase": "Gut merkbar und zügig auf voller Tastatur tippbar"
+      },
+      "boundary": {
+        "label": "Sicherheitsgrenze",
+        "pin": "Erfordert strikte Online-/Hardware-Fehlversuchssperre",
+        "password": "Schützt ab 12–16 Zeichen vor Offline-Brute-Force",
+        "passphrase": "Schützt ab 6–8 Wörtern (66–88 Bit) offline"
+      },
+      "bestFor": {
+        "label": "Beste Einsatzgebiete",
+        "pin": "Handy-Sperre, Bankkarten, Türschlösser, SIM-PIN",
+        "password": "Automatisch ausgefüllte Web-Logins und API-Keys",
+        "passphrase": "Master-Passwörter, Festplattenverschlüsselung, SSH"
+      }
+    },
+    "algorithmTitle": "Web Crypto CSPRNG und Permutationsmathematik",
+    "algorithmBody": "Jede Ziffer wird über window.crypto.getRandomValues() mit Verwerfungssampling gezogen, um Modulo-Verzerrungen auszuschließen. Das Verbot wiederholter Ziffern reduziert den Raum von 10ᵏ auf P(10, k) = 10! / (10 − k)! — sinnvoll für Gerätevorgaben, jedoch mit geringerer theoretischer Entropie.",
+    "privacyTitle": "100% lokale Browser-Erzeugung ohne Server-Uploads",
+    "privacyBody": "Alle Berechnungen laufen ausschließlich im Arbeitsspeicher Ihres Browsers — ohne Netzwerkanfragen, ohne Server-Logs und ohne localStorage-Einträge. Beim Schließen oder Neuladen des Tabs werden alle PINs sofort verworfen.",
+    "relatedToolsPrompt": "Benötigen Sie komplexe Passwörter, merkbare Passphrasen, Zufallszahlen oder Zeichenketten?",
+    "linkPassword": "Passwort-Generator",
+    "linkPassphrase": "Passphrase-Generator",
+    "linkNumber": "Zufallszahlen-Generator",
+    "linkString": "Zufallsstring-Generator"
+  },
+  "ui": {
+    "lengthLabel": "PIN-Länge",
+    "lengthBadge": "{length} Stellen",
+    "quickLengthsLabel": "Schnellauswahl für PIN-Länge",
+    "quickLengthOption": "{length} Stellen",
+    "customLengthHint": "Individuell 3–12 Stellen",
+    "batchCountLabel": "Anzahl der PINs",
+    "filtersLegend": "Sicherheitsfilter",
+    "allowLeadingZeroLabel": "Führende Null erlauben",
+    "allowLeadingZeroHint": "Codes mit 0 am Anfang zulassen (z. B. 0482)",
+    "noRepeatedDigitsLabel": "Keine doppelten Ziffern",
+    "noRepeatedDigitsHint": "Jede Ziffer kommt nur einmal vor (sperrt 1123)",
+    "noRepeatedDigitsLimitNote": "Nur für 3–10 Stellen verfügbar (Ziffern 0–9)",
+    "noSequentialLabel": "Keine Zahlenfolgen",
+    "noSequentialHint": "Auf-/absteigende Folgen sperren (1234 / 9876)",
+    "excludeWeakLabel": "Häufige schwache PINs ausschließen",
+    "excludeWeakHint": "0000, 1111, 1234, 2580 und Tastenmuster blockieren",
+    "generateButton": "Neue PINs generieren",
+    "resultsTitle": "Generierte PIN-Codes",
+    "copyAll": "Alle kopieren",
+    "copyOne": "Kopieren",
+    "clickToCopy": "Zum Kopieren klicken",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "entropyMeterHeading": "Kombinationsraum & Entropie",
+    "combinationsLabel": "Gültige Kombinationen",
+    "entropyLabel": "Shannon-Entropie",
+    "bitsValue": "{bits} Bit",
+    "digitsUnit": "Stellen",
+    "strength": {
+      "basic": "Basis (<14 Bit)",
+      "standard": "Standard (14–20 Bit)",
+      "strong": "Stark (20–27 Bit)",
+      "veryStrong": "Sehr lang (≥27 Bit)"
+    },
+    "emptyState": "Klicken Sie auf Neue PINs generieren, um lokal im Browser CSPRNG-PINs zu erstellen.",
+    "privacyNote": "Lokal im Browser-RAM per Web Crypto CSPRNG erzeugt — niemals hochgeladen oder im Browser gespeichert."
+  }
+}

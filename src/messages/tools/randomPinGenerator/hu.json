@@ -1,0 +1,220 @@
+{
+  "name": "Véletlen PIN-kód Generátor",
+  "summary": "Készítsen kriptográfiailag biztonságos 4, 6, 8 vagy 3–12 jegyű PIN-kódokat gyenge minták szűrésével, élő entrópia-számítással és 100%-ban helyi Web Crypto motorral.",
+  "seoKeywords": {
+    "primary": "PIN-kód generátor",
+    "secondary": [
+      "4 jegyű PIN-kód",
+      "6 jegyű PIN-kód",
+      "biztonságos PIN-kód",
+      "PIN entrópia számítás"
+    ]
+  },
+  "meta": {
+    "title": "PIN-kód Generátor — Ingyenes 4 & 6 Jegyű Biztonságos PIN",
+    "description": "Ingyenes PIN-kód generátor egyéni 3–12 hosszúsággal. Szűrje a gyenge sorozatokat, végezzen élő PIN entrópia számítást lokálisan a böngészőben Web Crypto-val."
+  },
+  "title": "Véletlen PIN-kód Generátor",
+  "subtitle": "Hozzon létre kriptográfiailag véletlen 4, 6, 8 vagy egyéni 3–12 jegyű PIN-kódokat közvetlenül a böngészőben kezdő nulla, ismétlődés, sorozat és gyenge PIN szűréssel.",
+  "sectionTitles": {
+    "quickFacts": "PIN-kód Generátor Műszaki Adatok",
+    "howTo": "Hogyan Készítsen Biztonságos PIN-kódot",
+    "useCases": "4 Jegyű PIN-kód és 6 Jegyű PIN-kód Alkalmazások",
+    "faq": "PIN Entrópia Számítás és Biztonsági GYIK"
+  },
+  "directAnswer": "A PIN-kód generátor 3 és 12 közötti egyenletes számjegyet sorsol a böngészőben futó window.crypto.getRandomValues() elutasításos mintavételezéssel, szerverre történő feltöltés nélkül. Egy 4 jegyű PIN 10 000 kombinációt (13,29 bit), egy 6 jegyű 1 000 000-t (19,93 bit), míg egy 8 jegyű 100 000 000-t (26,58 bit) ad.",
+  "features": [
+    "Gyorsgombok 4, 6 és 8 számjegyhez, egyéni 3–12 számjegyes csúszka és 1–50 kódos kötegelt generálás",
+    "Négy biztonsági szűrő: kezdő nulla engedélyezése/tiltása (0482), ismétlődés tiltása (3–10 jegy), sorozatok tiltása (1234/9876) és gyakori gyenge PIN-ek kizárása",
+    "Valós idejű érvényes kombinációs tér és Shannon-entrópia (bit) számítás",
+    "Nagyméretű, egyenletes szélességű kijelzés egykattintásos másolással, összes másolásával és helyi TXT exporttal",
+    "Kriptográfiai window.crypto.getRandomValues() CSPRNG kizárólag a böngésző RAM memóriájában"
+  ],
+  "quickFacts": [
+    {
+      "label": "PIN Hossz Tartomány",
+      "value": "3–12 számjegy (gyors 4, 6, 8 · alapért. 6)"
+    },
+    {
+      "label": "Alap Entrópia",
+      "value": "4j = 13,29 bit · 6j = 19,93 bit · 8j = 26,58 bit"
+    },
+    {
+      "label": "Véletlen Motor",
+      "value": "Web Crypto CSPRNG (torzításmentes sorsolás)"
+    },
+    {
+      "label": "Adatvédelmi Határ",
+      "value": "100% helyi böngésző RAM · nulla feltöltés"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassza ki a hosszt és a darabszámot",
+      "description": "Kattintson a 4, 6 vagy 8 számjegy gombra, vagy állítsa a csúszkát 3 és 12 közé, majd adja meg a mennyiséget 1 és 50 között."
+    },
+    {
+      "title": "Állítsa be a biztonsági szűrőket",
+      "description": "Kapcsolja be vagy ki a kezdő nullát, a számjegy-ismétlődés tiltását (10 jegyig), a 3 jegyű növekvő/csökkenő sorozatok tiltását és a gyenge PIN-ek kizárását."
+    },
+    {
+      "title": "Ellenőrizze az entrópiát és másoljon helyben",
+      "description": "Tekintse meg az érvényes kombinációkat és bit-entrópiát, kattintson bármely kódra a másoláshoz, vagy exportálja az egészet TXT-be."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Bankkártyák, SIM-zárak és lakatok: 4 jegyű PIN-kód",
+      "description": "Az ATM-kártyák, bőröndzárak és hangposták általában 4 számjegyet kérnek; a valódi CSPRNG kizárja a születési dátumokat és billentyűsávokat."
+    },
+    {
+      "title": "Telefonzár és okoszárak: 6 jegyű PIN-kód",
+      "description": "A modern okostelefonok és elektronikus zárak 6 jegyű kódokat (1 000 000 kombináció) használnak próbálkozási késleltetéssel védve."
+    },
+    {
+      "title": "Vállalati eszközök: hosszú, biztonságos PIN-kód",
+      "description": "A rendszergazdák 8–12 számjegyű kódokat adnak ki BitLocker indításhoz, konferenciahidakhoz és ideiglenes belépőkártyákhoz."
+    },
+    {
+      "title": "Szabályzat-ellenőrzés és PIN entrópia számítás",
+      "description": "A biztonsági szakértők összevetik a teljes 10^k teret az ismétlődésmentes P(10, k) permutációval a szabályok valós hatásának méréséhez."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan garantál a PIN-kód generátor torzításmentes számjegyeket?",
+      "answer": "Minden számjegyet a window.crypto.getRandomValues() elutasításos mintavételezése választ ki, így a 0–9 számjegyek mindegyike pontosan 1/10 valószínűséggel jelenik meg. A Math.random() függvénnyel szemben a CSPRNG mentes a maradéktorzítástól."
+    },
+    {
+      "question": "Mekkora a biztonsági különbség a 4 jegyű PIN-kód és a 6 jegyű PIN-kód között?",
+      "answer": "Egy 4 jegyű PIN 10 000 lehetőséget (13,29 bit), míg egy 6 jegyű PIN 1 000 000 lehetőséget (19,93 bit) kínál — pontosan százszor nagyobbat. Mindkettő hardveres próbálkozáskorlátra támaszkodik, nem offline törésállóságra."
+    },
+    {
+      "question": "Erősebb lesz-e egy biztonságos PIN-kód, ha tiltjuk az ismétlődő számjegyeket?",
+      "answer": "Az ismétlődés tiltása matematikailag szűkíti a keresési teret 10^k-ról P(10, k) permutációra: 4 jegynél 10 000-ről (13,29 bit) 5 040-re (12,30 bit) csökken. Csak akkor kapcsolja be, ha az adott készülék előírja."
+    },
+    {
+      "question": "Hogyan történik a PIN entrópia számítás aktív szűrők mellett?",
+      "answer": "A Shannon-entrópia értéke log₂(N), ahol N a bekapcsolt szabályoknak megfelelő összes érvényes PIN pontos száma. Korlátozás nélkül minden számjegy ~3,3219 bitet ad, a szűrők pedig pontosan levonják a kizárt mintákat."
+    },
+    {
+      "question": "Mikor érdemes PIN helyett erős jelszót vagy jelmondatot választani?",
+      "answer": "Numerikus PIN-t csak szigorú zárolási korláttal védett eszközökhöz (telefon, kártya, ajtózár) használjon. Webes fiókokhoz, jelszószéfekhez és lemeztitkosításhoz erős jelszó vagy 6–8 szavas jelmondat szükséges."
+    },
+    {
+      "question": "Továbbítja vagy menti a rendszer a generált PIN-kódokat?",
+      "answer": "A teljes generálás kizárólag a böngésző RAM memóriájában fut a Web Crypto API segítségével. Egyetlen számjegy sem kerül feltöltésre szerverre, naplóba vagy localStorage tárolóba."
+    }
+  ],
+  "guide": {
+    "title": "PIN Kombinációs Tér, Entrópia és Hitelesítési Útmutató",
+    "intro": "A kriptográfiai PIN-kód generátor kiküszöböli az emberi torzításokat — például a születési éveket és billentyűmintákat — és pontos matematikai határokat mutat. Alább összehasonlíthatja a 4–12 jegyű kódokat, a P(10, k) permutációkat és más hitelesítési módokat.",
+    "entropyTableTitle": "PIN Hossz vs. Kombinációk és Shannon-entrópia (10ᵏ vs. P(10, k))",
+    "colDigits": "PIN Hossz",
+    "colCombosAll": "Összes Kombináció (10ᵏ)",
+    "colBitsAll": "Alap Entrópia",
+    "colNoRepeat": "Ismétlés Nélkül P(10, k)",
+    "colUseCase": "Tipikus Felhasználás",
+    "entropyRows": {
+      "d4": {
+        "label": "4 számjegy",
+        "useCase": "Bankkártyák, SIM-zárak és 3 próbálkozásos eszközök"
+      },
+      "d6": {
+        "label": "6 számjegy (Alapért.)",
+        "useCase": "Okostelefonok, okoszárak és korlátozott alkalmazások"
+      },
+      "d8": {
+        "label": "8 számjegy",
+        "useCase": "Lemeztitkosítási indító PIN és fokozott biztonságú beléptetők"
+      },
+      "d10": {
+        "label": "10 számjegy",
+        "useCase": "Hosszú numerikus tokenek és vállalati konferenciakódok"
+      },
+      "d12": {
+        "label": "12 számjegy",
+        "useCase": "Maximális hosszúságú numerikus kódok csak számos tasztatúrára"
+      }
+    },
+    "compareTitle": "Numerikus PIN vs. Véletlen Jelszó vs. Diceware Jelmondat",
+    "compareIntro": "Válassza a fenyegetettségi modellhez illő megoldást: a PIN hardveres próbálkozáskorlátra épít, míg a jelszavak és jelmondatok ellenállnak az offline törésnek.",
+    "compareColFactor": "Szempont",
+    "compareColPin": "Numerikus PIN (0–9)",
+    "compareColPassword": "Véletlen Jelszó",
+    "compareColPassphrase": "Diceware Jelmondat",
+    "compareRows": {
+      "charset": {
+        "label": "Karakterkészlet és Entrópia",
+        "pin": "10 számjegy · ~3,32 bit / számjegy",
+        "password": "62–94 karakter · ~5,95–6,55 bit / karakter",
+        "passphrase": "2 048+ szó · 11,00+ bit / szó"
+      },
+      "inputSpeed": {
+        "label": "Beviteli Sebesség",
+        "pin": "Leggyorsabb számbillentyűzeten és érintőképernyőn",
+        "password": "Kézzel lassú; jelszókezelő automatikus kitöltéséhez ideális",
+        "passphrase": "Könnyen megjegyezhető és gépelhető teljes billentyűzeten"
+      },
+      "boundary": {
+        "label": "Biztonsági Határ",
+        "pin": "Szigorú online/hardveres zárolási limit szükséges",
+        "password": "12–16+ karaktertől ellenáll az offline brute-force-nak",
+        "passphrase": "6–8+ szóval (66–88 bit) ellenáll offline támadásnak"
+      },
+      "bestFor": {
+        "label": "Legjobb Felhasználás",
+        "pin": "Telefonzár, bankkártya, ajtózár, SIM PIN",
+        "password": "Automatikusan kitöltött webes fiókok és API-kulcsok",
+        "passphrase": "Mesterjelszó, teljes lemeztitkosítás, SSH-kulcsok"
+      }
+    },
+    "algorithmTitle": "Web Crypto CSPRNG és Permutációs Matematika",
+    "algorithmBody": "Minden számjegy a window.crypto.getRandomValues() elutasításos mintavételezésével készül, kiküszöbölve a maradéktorzítást. Az ismétlődés tiltása 10ᵏ-ról P(10, k) = 10! / (10 − k)! értékre csökkenti a teret, amely speciális szabályzatokhoz hasznos, de csökkenti az elméleti entrópiát.",
+    "privacyTitle": "100% Helyi Böngészős Generálás Feltöltés Nélkül",
+    "privacyBody": "Minden művelet kizárólag a böngésző RAM memóriájában fut hálózati kérések, szervernaplózás és localStorage mentés nélkül. A lap bezárásakor vagy frissítésekor a generált kódok azonnal törlődnek.",
+    "relatedToolsPrompt": "Alfanumerikus jelszavakra, megjegyezhető jelmondatokra, véletlen számokra vagy karakterláncokra van szüksége?",
+    "linkPassword": "Jelszó Generátor",
+    "linkPassphrase": "Jelmondat Generátor",
+    "linkNumber": "Véletlen Szám Generátor",
+    "linkString": "Véletlen Karakterlánc Generátor"
+  },
+  "ui": {
+    "lengthLabel": "PIN hossza",
+    "lengthBadge": "{length} jegy",
+    "quickLengthsLabel": "Gyors PIN-hossz beállítások",
+    "quickLengthOption": "{length} jegy",
+    "customLengthHint": "Egyéni 3–12 számjegy",
+    "batchCountLabel": "PIN-ek száma",
+    "filtersLegend": "Biztonsági szűrők",
+    "allowLeadingZeroLabel": "Kezdő nulla engedélyezése",
+    "allowLeadingZeroHint": "0-val kezdődő kódok megtartása (pl. 0482)",
+    "noRepeatedDigitsLabel": "Ismétlődő számjegyek tiltása",
+    "noRepeatedDigitsHint": "Minden számjegy egyedi (tiltja a 1123-at)",
+    "noRepeatedDigitsLimitNote": "Csak 3–10 számjegyhez érhető el (0–9)",
+    "noSequentialLabel": "Egymást követő sorozatok tiltása",
+    "noSequentialHint": "Növekvő/csökkenő sorok tiltása (1234 / 9876)",
+    "excludeWeakLabel": "Gyakori gyenge PIN-ek kizárása",
+    "excludeWeakHint": "0000, 1111, 1234, 2580 és billentyűminták kizárása",
+    "generateButton": "Új PIN-ek generálása",
+    "resultsTitle": "Generált PIN-kódok",
+    "copyAll": "Összes másolása",
+    "copyOne": "Másolás",
+    "clickToCopy": "Kattintson a másoláshoz",
+    "copied": "Másolva!",
+    "exportTxt": "TXT exportálás",
+    "entropyMeterHeading": "Kombinációs tér és entrópia",
+    "combinationsLabel": "Érvényes kombinációk",
+    "entropyLabel": "Shannon-entrópia",
+    "bitsValue": "{bits} bit",
+    "digitsUnit": "jegy",
+    "strength": {
+      "basic": "Alap (<14 bit)",
+      "standard": "Normál (14–20 bit)",
+      "strong": "Erős (20–27 bit)",
+      "veryStrong": "Nagy hosszúságú (≥27 bit)"
+    },
+    "emptyState": "Kattintson az Új PIN-ek generálása gombra helyi CSPRNG kódok készítéséhez.",
+    "privacyNote": "Helyben, a böngésző memóriájában készül Web Crypto CSPRNG-vel — soha nem kerül feltöltésre vagy mentésre."
+  }
+}

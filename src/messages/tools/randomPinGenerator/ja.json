@@ -1,0 +1,220 @@
+{
+  "name": "ランダム暗証番号・PIN 生成ツール",
+  "summary": "Web Crypto CSPRNG で 4桁・6桁・8桁・3〜12桁の安全な暗証番号（PINコード）をブラウザ内で即時生成。連番・重複・弱いPINの除外とリアルタイム情報エントロピー計算に対応。",
+  "seoKeywords": {
+    "primary": "暗証番号生成",
+    "secondary": [
+      "4桁 暗証番号",
+      "6桁 PINコード",
+      "重複なし 暗証番号",
+      "PIN エントロピー"
+    ]
+  },
+  "meta": {
+    "title": "暗証番号生成 — 無料 4桁・6桁 PINコード作成＆エントロピー計算",
+    "description": "無料の暗証番号生成ツールで 4桁・6桁・8桁や 3〜12桁の安全な PINコードをブラウザ内生成。連番や弱いPINの除外とリアルタイムの PIN エントロピー計算に対応。"
+  },
+  "title": "ランダム暗証番号生成ツール（PINコード）",
+  "subtitle": "Web Crypto CSPRNG で 4桁・6桁・8桁・3〜12桁の安全なPINをローカル生成。先頭ゼロ・重複禁止・連番・弱PIN除外と情報エントロピーを即表示します。",
+  "sectionTitles": {
+    "quickFacts": "暗証番号生成ツールの仕様",
+    "howTo": "安全な 6桁 PINコードの作成手順",
+    "useCases": "4桁 暗証番号と重複なし 暗証番号の活用例",
+    "faq": "PIN エントロピーと安全性に関する FAQ"
+  },
+  "directAnswer": "暗証番号生成ツールは、ブラウザ内蔵の window.crypto.getRandomValues() による棄却サンプリングを用いて 3〜12桁の一様な数字PINをサーバー送信ゼロで作成します。標準の 4桁PINは 10,000通り（約 13.29 bits）、6桁PINは 1,000,000通り（約 19.93 bits）、8桁PINは 1億通り（約 26.58 bits）の組み合わせ空間を持ちます。",
+  "features": [
+    "4桁・6桁・8桁のワンクリック切替と 3〜12桁カスタムスライダー、1〜50個の一括生成に対応",
+    "先頭ゼロの許可/禁止（例：0482）、重複数字の禁止（3〜10桁）、3桁以上の連番除外（1234/9876）、よくある弱いPINの除外機能",
+    "有効な組み合わせ総数とシャノン情報エントロピー（bit）をルール変更と同時にリアルタイム算出",
+    "視認性の高い等幅フォント表示で、1件クリックコピー・全件一括コピー・ローカルTXT出力に対応",
+    "window.crypto.getRandomValues() の暗号論的 CSPRNG を使用し、ブラウザメモリ内で完結・サーバー送信一切なし"
+  ],
+  "quickFacts": [
+    {
+      "label": "桁数レンジ",
+      "value": "3〜12桁（プリセット 4 / 6 / 8 · 初期値 6桁）"
+    },
+    {
+      "label": "基本エントロピー",
+      "value": "4桁 13.29 bits · 6桁 19.93 bits · 8桁 26.58 bits"
+    },
+    {
+      "label": "乱数アルゴリズム",
+      "value": "Web Crypto CSPRNG（偏りのない棄却サンプリング）"
+    },
+    {
+      "label": "プライバシー境界",
+      "value": "100% ブラウザ内メモリ処理 · サーバー送信ゼロ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "桁数と個数を選択",
+      "description": "4・6・8桁ボタンか 3〜12桁スライダーで長さを選び、1〜50個を設定します。"
+    },
+    {
+      "title": "安全フィルターを設定",
+      "description": "先頭ゼロ、重複禁止（3〜10桁）、連番除外、0000・1234 など弱PIN除外を切り替えます。"
+    },
+    {
+      "title": "確認してローカルコピー",
+      "description": "組み合わせ数とエントロピーを確認し、各PINをクリックコピーまたはTXT出力します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "カード・ダイヤル錠の 4桁 暗証番号",
+      "description": "ATMカードやSIMロックは4桁固定が多く、CSPRNGで誕生日やキー配列の偏りを防ぎます。"
+    },
+    {
+      "title": "スマホ・電子錠の 6桁 PINコード",
+      "description": "スマートフォンや電子錠は1,000,000通りの6桁コードと誤入力ロックを組み合わせて保護します。"
+    },
+    {
+      "title": "機器制約向けの重複なし 暗証番号",
+      "description": "重複数字を禁じる金庫や端末でも、重複禁止オンで順列 P(10, k) に適合する番号を作成できます。"
+    },
+    {
+      "title": "ポリシー設計での PIN エントロピー評価",
+      "description": "通常の 10^k とフィルター後の正確なビット数を比較し、適切な桁数基準を策定できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "暗証番号生成ではどう偏りのない乱数を保証しますか？",
+      "answer": "各桁を window.crypto.getRandomValues() の棄却サンプリングで抽出し、0〜9 を厳密に 1/10 確率で生成します。Math.random() の剰余バイアスを排除します。"
+    },
+    {
+      "question": "4桁 暗証番号と 6桁 PINコードの安全性の差は？",
+      "answer": "4桁は 10,000通り（13.29 bits）、6桁は 1,000,000通り（19.93 bits）とちょうど100倍違います。いずれも試行回数制限のある機器向けです。"
+    },
+    {
+      "question": "重複なし 暗証番号にすると強度は上がりますか？",
+      "answer": "重複禁止は空間を 10^k から順列 P(10, k) へ縮小します（4桁は 5,040通り / 12.30 bits）。機器側の規則で必須の場合のみ有効化してください。"
+    },
+    {
+      "question": "PIN エントロピーはどうリアルタイム計算されますか？",
+      "answer": "有効な候補総数 N に対し log₂(N) で算出します。無制限なら1桁約 3.3219 bits、フィルター有効時は除外候補を正確に差し引きます。"
+    },
+    {
+      "question": "PIN ではなく強パスワードやパスフレーズを使う場面は？",
+      "answer": "数字PINは回数制限のあるスマホ・カード・電子錠専用です。Webログインやディスク暗号化にはランダム強パスワードまたは6〜8語パスフレーズを使います。"
+    },
+    {
+      "question": "生成した暗証番号はサーバーに送信・保存されますか？",
+      "answer": "処理はすべて Web Crypto API でブラウザメモリ内ローカル完結します。サーバー送信、ログ記録、localStorage保存は一切行いません。"
+    }
+  ],
+  "guide": {
+    "title": "PIN の組み合わせ空間・エントロピーと認証方式の選び方",
+    "intro": "暗号論的な暗証番号生成は誕生日やキー配列の偏りを除き、正確な数学的強度を示します。4〜12桁と順列 P(10, k) および認証方式の違いを以下に整理しました。",
+    "entropyTableTitle": "桁数別の組み合わせ数とエントロピー（10ᵏ vs P(10, k)）",
+    "colDigits": "桁数",
+    "colCombosAll": "全組み合わせ (10ᵏ)",
+    "colBitsAll": "基本エントロピー",
+    "colNoRepeat": "重複なし P(10, k)",
+    "colUseCase": "主な用途",
+    "entropyRows": {
+      "d4": {
+        "label": "4桁",
+        "useCase": "銀行カード、SIMロック、3〜5回制限機器"
+      },
+      "d6": {
+        "label": "6桁（初期値）",
+        "useCase": "スマホ画面ロック、スマートロック"
+      },
+      "d8": {
+        "label": "8桁",
+        "useCase": "ディスク暗号化起動PIN、高セキュリティ端末"
+      },
+      "d10": {
+        "label": "10桁",
+        "useCase": "長桁アクセスコード、企業会議PIN"
+      },
+      "d12": {
+        "label": "12桁",
+        "useCase": "数字専用端末での最大長パスコード"
+      }
+    },
+    "compareTitle": "数字PIN vs ランダム強パスワード vs パスフレーズ比較",
+    "compareIntro": "PINはハードウェア試行制限が前提で、パスワードとパスフレーズはオフライン総当たり耐性を備えます。",
+    "compareColFactor": "比較項目",
+    "compareColPin": "数字PIN（0–9）",
+    "compareColPassword": "ランダム強パスワード",
+    "compareColPassphrase": "パスフレーズ",
+    "compareRows": {
+      "charset": {
+        "label": "文字種・単位エントロピー",
+        "pin": "数字10種 · 約3.32 bits/桁",
+        "password": "62〜94種 · 約5.95〜6.55 bits/字",
+        "passphrase": "2,048語+ · 11.00 bits+/語"
+      },
+      "inputSpeed": {
+        "label": "入力性",
+        "pin": "テンキー・タッチで最速",
+        "password": "手入力は煩雑・管理ツール向き",
+        "passphrase": "覚えやすくフルキーボード向き"
+      },
+      "boundary": {
+        "label": "安全境界",
+        "pin": "厳格な回数制限・遅延が必須",
+        "password": "12〜16文字以上でオフライン耐性",
+        "passphrase": "6〜8語（66〜88 bits）で耐性"
+      },
+      "bestFor": {
+        "label": "最適用途",
+        "pin": "スマホ、カード、電子錠、SIM",
+        "password": "Webログイン、APIキー",
+        "passphrase": "マスター鍵、ディスク暗号化、SSH"
+      }
+    },
+    "algorithmTitle": "CSPRNG 棄却サンプリングと順列数学",
+    "algorithmBody": "window.crypto.getRandomValues() の棄却サンプリングで剰余バイアスを除去します。重複禁止は空間を 10ᵏ から P(10, k) = 10! / (10 − k)! に縮小するため、機器規則準拠向けです。",
+    "privacyTitle": "100% ブラウザローカル生成・送信ゼロ",
+    "privacyBody": "全計算はブラウザRAM内のみで完結し、外部通信、サーバーログ、localStorage保存は一切ありません。タブを閉じると即座に破棄されます。",
+    "relatedToolsPrompt": "パスワード、パスフレーズ、乱数、文字列ツールはこちら：",
+    "linkPassword": "ランダムパスワード生成",
+    "linkPassphrase": "パスフレーズ生成ツール",
+    "linkNumber": "乱数ジェネレーター",
+    "linkString": "ランダム文字列生成"
+  },
+  "ui": {
+    "lengthLabel": "PIN の桁数",
+    "lengthBadge": "{length}桁",
+    "quickLengthsLabel": "よく使う PIN 桁数",
+    "quickLengthOption": "{length}桁",
+    "customLengthHint": "カスタム 3〜12桁",
+    "batchCountLabel": "生成個数",
+    "filtersLegend": "安全フィルター",
+    "allowLeadingZeroLabel": "先頭ゼロを許可",
+    "allowLeadingZeroHint": "0 から始まる番号を含める（例：0482）",
+    "noRepeatedDigitsLabel": "重複数字を禁止",
+    "noRepeatedDigitsHint": "すべての桁を異なる数字にする（1123 を除外）",
+    "noRepeatedDigitsLimitNote": "3〜10桁のみ対応（数字 0–9 の10種）",
+    "noSequentialLabel": "連続する昇順/降順を禁止",
+    "noSequentialHint": "3桁以上の連番を除外（例：1234 / 9876）",
+    "excludeWeakLabel": "よくある弱い PIN を除外",
+    "excludeWeakHint": "0000・1111・1234・2580 やキー配列パターンを除外",
+    "generateButton": "新しい PIN を生成",
+    "resultsTitle": "生成された PIN コード",
+    "copyAll": "すべてコピー",
+    "copyOne": "コピー",
+    "clickToCopy": "クリックでコピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "entropyMeterHeading": "組み合わせ空間と情報エントロピー",
+    "combinationsLabel": "有効組み合わせ数",
+    "entropyLabel": "シャノンエントロピー",
+    "bitsValue": "{bits} bits",
+    "digitsUnit": "桁",
+    "strength": {
+      "basic": "基本 (<14 bits)",
+      "standard": "標準 PIN (14–20 bits)",
+      "strong": "強力 (20–27 bits)",
+      "veryStrong": "高強度・長桁 (≥27 bits)"
+    },
+    "emptyState": "「新しい PIN を生成」をクリックしてブラウザ内で安全な PIN を作成します。",
+    "privacyNote": "すべての PIN は Web Crypto CSPRNG によりブラウザメモリ内でローカル生成され、サーバー送信や保存は行われません。"
+  }
+}

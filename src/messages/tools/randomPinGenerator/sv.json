@@ -1,0 +1,220 @@
+{
+  "name": "Slumpmässig PIN-kod Generator",
+  "summary": "Skapa kryptografiskt säkra 4-, 6-, 8- eller 3–12-siffriga PIN-koder med filter mot svaga mönster, direkt entropiberäkning och 100 % lokal Web Crypto.",
+  "seoKeywords": {
+    "primary": "PIN-kod generator",
+    "secondary": [
+      "4-siffrig PIN-kod",
+      "6-siffrig PIN-kod",
+      "säker PIN-kod",
+      "PIN-kod entropi"
+    ]
+  },
+  "meta": {
+    "title": "PIN-kod Generator — Gratis 4- & 6-Siffrig Säker PIN-kod",
+    "description": "Gratis PIN-kod generator med anpassad längd mellan 3 och 12 tecken. Filtrera svaga mönster, beräkna PIN-kod entropi live och generera lokalt med Web Crypto."
+  },
+  "title": "Slumpmässig PIN-kod Generator",
+  "subtitle": "Generera kryptografiskt slumpmässiga 4-, 6-, 8- eller 3–12-siffriga PIN-koder direkt i webbläsaren med filter för inledande nolla, dubbletter, sekvenser och vanliga svaga koder.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för PIN-kod Generator",
+    "howTo": "Så Skapar Du en Säker PIN-kod",
+    "useCases": "Användning av 4-Siffrig och 6-Siffrig PIN-kod",
+    "faq": "Vanliga Frågor om PIN-kod Entropi och Säkerhet"
+  },
+  "directAnswer": "En PIN-kod generator drar 3 till 12 likformiga siffror lokalt i webbläsaren med window.crypto.getRandomValues() och förkastningssampling utan serveruppladdning. En 4-siffrig PIN ger 10 000 kombinationer (13,29 bitar), 6 siffror ger 1 000 000 (19,93 bitar) och 8 siffror ger 100 000 000 (26,58 bitar).",
+  "features": [
+    "Snabbval för 4, 6 och 8 siffror, skjutreglage för 3–12 siffror samt batchgenerering av 1 till 50 koder",
+    "Fyra säkerhetsfilter: inledande nolla (0482), inga upprepade siffror (3–10 siffror), inga sekvenser (1234/9876) och blockering av svaga PIN-koder",
+    "Realtidsberäkning av giltigt kombinationsutrymme och Shannon-entropi i bitar",
+    "Stor monospace-visning med kopiering per kod i ett klick, kopiera alla samt lokal TXT-export",
+    "Kryptografisk window.crypto.getRandomValues() CSPRNG som enbart körs i webbläsarens RAM-minne"
+  ],
+  "quickFacts": [
+    {
+      "label": "PIN-längd",
+      "value": "3 till 12 siffror (snabbval 4, 6, 8 · standard 6)"
+    },
+    {
+      "label": "Basentropi",
+      "value": "4s = 13,29 bitar · 6s = 19,93 bitar · 8s = 26,58 bitar"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto CSPRNG (utan modulobias)"
+    },
+    {
+      "label": "Integritetsgräns",
+      "value": "100 % lokalt webbläsar-RAM · noll uppladdningar"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj längd och antal koder",
+      "description": "Klicka på 4, 6 eller 8 siffror eller dra reglaget mellan 3 och 12 siffror och välj mellan 1 och 50 koder."
+    },
+    {
+      "title": "Aktivera säkerhetsfilter",
+      "description": "Ställ in inledande nolla, förbud mot upprepade siffror (upp till 10 siffror), blockering av sifferserier och uteslutning av svaga PIN-koder."
+    },
+    {
+      "title": "Kontrollera entropi och kopiera lokalt",
+      "description": "Granska kombinationsutrymme och entropibitar, klicka på valfri PIN för att kopiera eller exportera hela listan som TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Bankkort, SIM-kort och lås med 4-siffrig PIN-kod",
+      "description": "Betalkort, resväskelås och röstbrevlådor kräver ofta 4 siffror; CSPRNG undviker födelseår och raka knapprader."
+    },
+    {
+      "title": "Mobilskärmar och kodlås med 6-siffrig PIN-kod",
+      "description": "Moderna telefoner och smarta dörrlås använder 6 siffror (1 000 000 kombinationer) skyddade av fördröjning vid fel försök."
+    },
+    {
+      "title": "Företagsenheter som behöver en säker PIN-kod",
+      "description": "IT-administratörer tar fram 8–12-siffriga koder för BitLocker-start, telefonkonferenser och tillfälliga passerkort."
+    },
+    {
+      "title": "Säkerhetsgranskning med PIN-kod entropi",
+      "description": "Säkerhetsingenjörer jämför 10^k mot permutationer P(10, k) utan upprepning för att mäta reglers faktiska effekt."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer en PIN-kod generator likformiga siffror?",
+      "answer": "Varje siffra dras via window.crypto.getRandomValues() med förkastningssampling så att 0 till 9 har exakt sannolikhet 1/10. Till skillnad från Math.random() saknar denna CSPRNG modulobias och förutsägbarhet."
+    },
+    {
+      "question": "Hur stor skillnad är det mellan en 4-siffrig PIN-kod och en 6-siffrig PIN-kod?",
+      "answer": "En 4-siffrig PIN har 10 000 kombinationer (13,29 bitar), medan en 6-siffrig PIN har 1 000 000 kombinationer (19,93 bitar) — exakt 100 gånger större utrymme. Båda förlitar sig på hårdvaruspärr efter fel försök."
+    },
+    {
+      "question": "Blir en säker PIN-kod starkare om man förbjuder upprepade siffror?",
+      "answer": "Att förbjuda upprepade siffror krymper faktiskt sökutrymmet matematiskt från 10^k till permutationen P(10, k): för 4 siffror sjunker antalet från 10 000 (13,29 bitar) till 5 040 (12,30 bitar). Använd bara regeln när enheten kräver det."
+    },
+    {
+      "question": "Hur beräknas PIN-kod entropi när filter är aktiverade?",
+      "answer": "Shannon-entropin är log₂(N), där N är exakt antal giltiga koder under aktiva regler. Utan filter bidrar varje decimalsiffra med ~3,3219 bitar, och varje aktivt filter drar bort exakt de blockerade kombinationerna."
+    },
+    {
+      "question": "När bör man välja lösenord eller lösenfras i stället för PIN-kod?",
+      "answer": "Använd sifferkoder enbart på system med strikt försöksbegränsning såsom telefoner, kort och dörrlås. För webbkonton, lösenordshanterare och diskkryptering krävs starka lösenord eller 6–8 ords lösenfraser."
+    },
+    {
+      "question": "Skickas eller sparas genererade PIN-koder någonstans?",
+      "answer": "All generering sker helt lokalt i webbläsarens RAM-minne via Web Crypto API. Inga siffror skickas till någon server, loggas aldrig och sparas aldrig i localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Kombinationsutrymme, Entropi och Guide för Val av PIN-kod",
+    "intro": "En kryptografisk PIN-kod generator tar bort mänskliga mönster som födelseår och knapprader och visar exakta matematiska gränser. Jämför nedan 4 till 12 siffror inklusive P(10, k) samt skillnaden mot lösenord och lösenfraser.",
+    "entropyTableTitle": "PIN-längd vs. Kombinationer & Shannon-entropi (10ᵏ vs. P(10, k))",
+    "colDigits": "PIN-längd",
+    "colCombosAll": "Alla Kombinationer (10ᵏ)",
+    "colBitsAll": "Basentropi",
+    "colNoRepeat": "Utan Upprep. P(10, k)",
+    "colUseCase": "Typisk Användning",
+    "entropyRows": {
+      "d4": {
+        "label": "4 siffror",
+        "useCase": "Bankkort, SIM-lås och enheter med 3-försöksspärr"
+      },
+      "d6": {
+        "label": "6 siffror (Standard)",
+        "useCase": "Smartphones, smarta dörrlås och appar med fördröjning"
+      },
+      "d8": {
+        "label": "8 siffror",
+        "useCase": "Start-PIN för diskkryptering och högsäkerhetsknappsatser"
+      },
+      "d10": {
+        "label": "10 siffror",
+        "useCase": "Långa numeriska åtkomstkoder och företagskonferenser"
+      },
+      "d12": {
+        "label": "12 siffror",
+        "useCase": "Maximala sifferkoder där bokstäver saknas"
+      }
+    },
+    "compareTitle": "Numerisk PIN vs. Slumpmässigt Lösenord vs. Diceware-lösenfras",
+    "compareIntro": "Välj metod efter hotmodell: PIN bygger på hårdvaruspärr mot gissningar, medan lösenord och lösenfraser motstår snabba offline-attacker.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColPin": "Numerisk PIN (0–9)",
+    "compareColPassword": "Slumpmässigt Lösenord",
+    "compareColPassphrase": "Diceware-lösenfras",
+    "compareRows": {
+      "charset": {
+        "label": "Teckenuppsättning & Entropi",
+        "pin": "10 siffror · ~3,32 bitar per siffra",
+        "password": "62–94 tecken · ~5,95–6,55 bitar/tecken",
+        "passphrase": "2 048+ ord · 11,00+ bitar per ord"
+      },
+      "inputSpeed": {
+        "label": "Inmatningshastighet",
+        "pin": "Snabbast på sifferknappsatser och pekskärmar",
+        "password": "Långsamt för hand; bäst med lösenordshanterare",
+        "passphrase": "Lätt att minnas och skriva på fullt tangentbord"
+      },
+      "boundary": {
+        "label": "Säkerhetsgräns",
+        "pin": "Kräver hård försöksgräns och fördröjning",
+        "password": "Motstår offline brute-force vid 12–16+ tecken",
+        "passphrase": "Motstår offline-attacker vid 6–8+ ord (66–88 bitar)"
+      },
+      "bestFor": {
+        "label": "Bästa Scenarier",
+        "pin": "Mobilupplåsning, bankkort, dörrlås, SIM-PIN",
+        "password": "Autofyllda webbinloggningar och API-nycklar",
+        "passphrase": "Huvudlösenord, diskkryptering och SSH-nycklar"
+      }
+    },
+    "algorithmTitle": "Web Crypto CSPRNG och Permutationsmatematik",
+    "algorithmBody": "Siffror dras med window.crypto.getRandomValues() och förkastningssampling för att undvika modulobias. Att stänga av upprepade siffror minskar utrymmet från 10ᵏ till P(10, k) = 10! / (10 − k)!, vilket uppfyller enhetskrav men sänker teoretisk entropi.",
+    "privacyTitle": "100 % Lokal Webbläsargenerering utan Uppladdning",
+    "privacyBody": "Varje beräkning körs enbart i webbläsarens RAM-minne utan nätverksanrop, serverloggar eller skrivning till localStorage. Stänger eller laddar du om fliken rensas alla koder omedelbart.",
+    "relatedToolsPrompt": "Behöver du starka lösenord, minnesvärda lösenfraser, slumptal eller anpassade teckensträngar?",
+    "linkPassword": "Lösenordsgenerator",
+    "linkPassphrase": "Lösenfrasgenerator",
+    "linkNumber": "Slumptalsgenerator",
+    "linkString": "Slumpsträngsgenerator"
+  },
+  "ui": {
+    "lengthLabel": "PIN-längd",
+    "lengthBadge": "{length} siffror",
+    "quickLengthsLabel": "Snabbval för PIN-längd",
+    "quickLengthOption": "{length} siffror",
+    "customLengthHint": "Anpassad 3–12 siffror",
+    "batchCountLabel": "Antal PIN-koder",
+    "filtersLegend": "Säkerhetsfilter",
+    "allowLeadingZeroLabel": "Tillåt inledande nolla",
+    "allowLeadingZeroHint": "Behåll koder som börjar med 0 (t.ex. 0482)",
+    "noRepeatedDigitsLabel": "Inga upprepade siffror",
+    "noRepeatedDigitsHint": "Varje siffra är unik (blockerar 1123)",
+    "noRepeatedDigitsLimitNote": "Endast tillgängligt för 3–10 siffror (0–9)",
+    "noSequentialLabel": "Inga sifferföljder",
+    "noSequentialHint": "Blockera stigande/fallande serier (1234 / 9876)",
+    "excludeWeakLabel": "Uteslut vanliga svaga PIN-koder",
+    "excludeWeakHint": "Blockera 0000, 1111, 1234, 2580 och knappmönster",
+    "generateButton": "Generera Nya PIN-koder",
+    "resultsTitle": "Genererade PIN-koder",
+    "copyAll": "Kopiera alla",
+    "copyOne": "Kopiera",
+    "clickToCopy": "Klicka för att kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "entropyMeterHeading": "Kombinationsutrymme & entropi",
+    "combinationsLabel": "Giltiga kombinationer",
+    "entropyLabel": "Shannon-entropi",
+    "bitsValue": "{bits} bitar",
+    "digitsUnit": "siffror",
+    "strength": {
+      "basic": "Grund (<14 bitar)",
+      "standard": "Standard (14–20 bitar)",
+      "strong": "Stark (20–27 bitar)",
+      "veryStrong": "Extra lång (≥27 bitar)"
+    },
+    "emptyState": "Klicka på Generera Nya PIN-koder för att skapa lokala CSPRNG-koder.",
+    "privacyNote": "Genereras lokalt i webbläsarens minne via Web Crypto CSPRNG — laddas aldrig upp eller sparas."
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "name": "Losowy Generator PIN",
+  "summary": "Generuj kryptograficznie bezpieczne kody PIN o długości 4, 6, 8 lub 3–12 cyfr z filtrami słabych wzorców, obliczeniem entropii na żywo i lokalnym Web Crypto.",
+  "seoKeywords": {
+    "primary": "generator PIN",
+    "secondary": [
+      "4-cyfrowy kod PIN",
+      "6-cyfrowy kod PIN",
+      "bezpieczny kod PIN",
+      "entropia kodu PIN"
+    ]
+  },
+  "meta": {
+    "title": "Generator PIN — Darmowy 4- i 6-Cyfrowy Bezpieczny Kod PIN",
+    "description": "Darmowy generator PIN do tworzenia kodów 4, 6, 8 lub 3–12 cyfr. Filtruj słabe wzorce, obliczaj entropię kodu PIN na żywo i generuj lokalnie przez Web Crypto."
+  },
+  "title": "Losowy Generator PIN",
+  "subtitle": "Twórz kryptograficznie losowe 4-, 6-, 8- lub 3–12-cyfrowe kody PIN w przeglądarce z filtrami zera wiodącego, powtórzeń, sekwencji i popularnych słabych PIN-ów.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia i Parametry",
+    "howTo": "Jak Utworzyć Bezpieczny Kod PIN",
+    "useCases": "Zastosowania dla 4-Cyfrowego i 6-Cyfrowego Kodu PIN",
+    "faq": "Pytania o Entropię Kodu PIN i Bezpieczeństwo"
+  },
+  "directAnswer": "Generator PIN losuje od 3 do 12 równomiernych cyfr za pomocą lokalnego window.crypto.getRandomValues() z metodą odrzucania bez wysyłania danych na serwer. 4-cyfrowy kod PIN daje 10 000 kombinacji (13,29 bita), 6-cyfrowy 1 000 000 (19,93 bita), a 8-cyfrowy aż 100 000 000 (26,58 bita).",
+  "features": [
+    "Szybki wybór 4, 6 i 8 cyfr, suwak własnej długości 3–12 cyfr oraz partie od 1 do 50 kodów naraz",
+    "Cztery filtry bezpieczeństwa: zero wiodące (0482), zakaz powtórzeń (3–10 cyfr), blokada sekwencji (1234/9876) i wykluczenie słabych PIN-ów",
+    "Obliczanie w czasie rzeczywistym efektywnej przestrzeni kombinacji i entropii Shannona w bitach",
+    "Duża czcionka o stałej szerokości z kopiowaniem pojedynczym kliknięciem, kopiowaniem całości i eksportem TXT",
+    "Kryptograficzny CSPRNG window.crypto.getRandomValues() działający wyłącznie w pamięci RAM przeglądarki"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zakres Długości",
+      "value": "3 do 12 cyfr (skróty 4, 6, 8 · domyślnie 6)"
+    },
+    {
+      "label": "Bazowa Entropia",
+      "value": "4c = 13,29 bita · 6c = 19,93 bita · 8c = 26,58 bita"
+    },
+    {
+      "label": "Silnik Losowy",
+      "value": "Web Crypto CSPRNG (losowanie bez błędu modulo)"
+    },
+    {
+      "label": "Granica Prywatności",
+      "value": "100% lokalny RAM przeglądarki · zero wysyłek"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz długość i liczbę kodów",
+      "description": "Kliknij 4, 6 lub 8 cyfr albo ustaw suwak między 3 a 12 cyframi i wybierz rozmiar partii od 1 do 50 kodów."
+    },
+    {
+      "title": "Skonfiguruj filtry bezpieczeństwa",
+      "description": "Włącz lub wyłącz zera wiodące, brak powtarzających się cyfr (do 10 cyfr), blokadę ciągów rosnących/malejących i wykluczenie słabych PIN-ów."
+    },
+    {
+      "title": "Sprawdź entropię i skopiuj lokalnie",
+      "description": "Zweryfikuj przestrzeń kombinacji oraz liczbę bitów, kliknij wybrany kod aby go skopiować lub wyeksportuj zestaw do TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Karty płatnicze, SIM i kłódki: 4-cyfrowy kod PIN",
+      "description": "Karty bankomatowe, zamki szyfrowe i poczty głosowe wymagają zwykle 4 cyfr; losowanie CSPRNG eliminuje daty urodzenia i linie klawiatury."
+    },
+    {
+      "title": "Smartfony i zamki elektroniczne: 6-cyfrowy kod PIN",
+      "description": "Nowoczesne telefony i zamki cyfrowe preferują 6 cyfr (1 000 000 kombinacji) wspierane blokadą czasową po błędnych próbach."
+    },
+    {
+      "title": "Urządzenia firmowe wymagające bezpiecznego kodu PIN",
+      "description": "Administratorzy IT wydają 8–12-cyfrowe kody dla rozruchu BitLocker, mostków telekonferencyjnych i tymczasowych kart dostępu."
+    },
+    {
+      "title": "Audyt polityk bezpieczeństwa: entropia kodu PIN",
+      "description": "Inżynierowie bezpieczeństwa porównują pełną przestrzeń 10^k z permutacjami P(10, k) bez powtórzeń, by dokładnie ocenić wpływ reguł."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak ten system losowy zapewnia brak zniekształceń statystycznych?",
+      "answer": "Każda cyfra jest losowana przez window.crypto.getRandomValues() z losowaniem z odrzucaniem, dzięki czemu cyfry 0–9 mają dokładne prawdopodobieństwo 1/10. W przeciwieństwie do Math.random(), CSPRNG eliminuje błąd modulo."
+    },
+    {
+      "question": "Czym różni się 4-cyfrowy kod PIN od wersji 6-cyfrowy kod PIN?",
+      "answer": "4-cyfrowy PIN ma 10 000 kombinacji (13,29 bita), natomiast 6-cyfrowy PIN ma 1 000 000 kombinacji (19,93 bita) — dokładnie 100 razy więcej. Oba wymagają sprzętowego limitu prób zamiast odporności offline."
+    },
+    {
+      "question": "Czy zakaz powtórzeń czyni bezpieczny kod PIN mocniejszym?",
+      "answer": "Wykluczenie powtórzeń matematycznie zmniejsza przestrzeń z 10^k do permutacji P(10, k): dla 4 cyfr spada ona z 10 000 (13,29 bita) do 5 040 (12,30 bita). Włącz tę opcję tylko, gdy wymaga jej konkretne urządzenie."
+    },
+    {
+      "question": "Jak wyliczana jest entropia kodu PIN przy włączonych filtrach?",
+      "answer": "Entropia Shannona wynosi log₂(N), gdzie N to dokładna liczba poprawnych PIN-ów spełniających aktywne filtry. Bez ograniczeń każda cyfra wnosi ~3,3219 bita, a każdy filtr dokładnie odejmuje wykluczone układy."
+    },
+    {
+      "question": "Kiedy wybrać losowe hasło lub frazę zamiast kodu PIN?",
+      "answer": "Stosuj numeryczne PIN-y wyłącznie tam, gdzie działa ścisła blokada błędnych prób, jak telefony, karty i zamki. Do logowania w sieci, sejfów haseł i szyfrowania dysku używaj silnych haseł lub fraz z 6–8 słów."
+    },
+    {
+      "question": "Czy wygenerowane kody PIN są przesyłane na serwer lub zapisywane?",
+      "answer": "Całe generowanie odbywa się wyłącznie w pamięci RAM przeglądarki przez Web Crypto API. Żadne cyfry nie są wysyłane do sieci, zapisywane w logach ani przechowywane w localStorage."
+    }
+  ],
+  "guide": {
+    "title": "Przestrzeń Kombinacji PIN, Entropia i Przewodnik Wyboru",
+    "intro": "Kryptograficzny generator PIN eliminuje ludzkie nawyki, takie jak roczniki urodzenia czy układy klawiatury, pokazując dokładne granice matematyczne. Poniżej zestawiono długości 4–12 cyfr z permutacjami P(10, k) oraz porównanie z hasłami.",
+    "entropyTableTitle": "Długość PIN a Liczba Kombinacji i Entropia (10ᵏ vs P(10, k))",
+    "colDigits": "Długość PIN",
+    "colCombosAll": "Wszystkie Kombinacje (10ᵏ)",
+    "colBitsAll": "Entropia Bazowa",
+    "colNoRepeat": "Bez Powtórzeń P(10, k)",
+    "colUseCase": "Typowe Zastosowanie",
+    "entropyRows": {
+      "d4": {
+        "label": "4 cyfry",
+        "useCase": "Karty bankowe, blokada SIM i urządzenia z limitem 3 prób"
+      },
+      "d6": {
+        "label": "6 cyfr (Domyślnie)",
+        "useCase": "Smartfony, zamki smart i aplikacje z opóźnieniem blokady"
+      },
+      "d8": {
+        "label": "8 cyfr",
+        "useCase": "PIN rozruchowy szyfrowania dysku i zabezpieczone klawiatury"
+      },
+      "d10": {
+        "label": "10 cyfr",
+        "useCase": "Długie tokeny numeryczne i firmowe kody telekonferencji"
+      },
+      "d12": {
+        "label": "12 cyfr",
+        "useCase": "Maksymalne kody numeryczne na polach wyłącznie cyfrowych"
+      }
+    },
+    "compareTitle": "Kod PIN vs Losowe Hasło vs Fraza Diceware",
+    "compareIntro": "Dobierz metodę do modelu zagrożeń: kod PIN polega na sprzętowym ograniczeniu prób, natomiast hasła i frazy chronią przed szybkim łamaniem offline.",
+    "compareColFactor": "Kryterium",
+    "compareColPin": "Kod PIN (0–9)",
+    "compareColPassword": "Losowe Hasło",
+    "compareColPassphrase": "Fraza Diceware",
+    "compareRows": {
+      "charset": {
+        "label": "Zbiór Znaków i Entropia",
+        "pin": "10 cyfr · ~3,32 bita na cyfrę",
+        "password": "62–94 znaki · ~5,95–6,55 bita/znak",
+        "passphrase": "2 048+ słów · 11,00+ bita na słowo"
+      },
+      "inputSpeed": {
+        "label": "Szybkość Wprowadzania",
+        "pin": "Najszybszy na klawiaturach numerycznych i dotykowych",
+        "password": "Wolny ręcznie; najlepszy z menedżerem haseł",
+        "passphrase": "Łatwy do zapamiętania i wpisania na pełnej klawiaturze"
+      },
+      "boundary": {
+        "label": "Granica Bezpieczeństwa",
+        "pin": "Wymaga ścisłej blokady prób lub czyszczenia pamięci",
+        "password": "Odporny na brute-force offline od 12–16 znaków",
+        "passphrase": "Odporny offline od 6–8 słów (66–88 bitów)"
+      },
+      "bestFor": {
+        "label": "Najlepsze Scenariusze",
+        "pin": "Odblokowanie telefonu, karty, zamki drzwi, SIM",
+        "password": "Logowania WWW z autouzupełnianiem i klucze API",
+        "passphrase": "Hasła główne, szyfrowanie dysku, klucze SSH"
+      }
+    },
+    "algorithmTitle": "Losowanie CSPRNG z Odrzucaniem i Permutacje",
+    "algorithmBody": "Cyfry są losowane przez window.crypto.getRandomValues() z metodą odrzucania, co usuwa błąd modulo. Włączenie zakazu powtórzeń zawęża przestrzeń z 10ᵏ do P(10, k) = 10! / (10 − k)!, spełniając wymogi urządzeń kosztem niższej entropii teoretycznej.",
+    "privacyTitle": "100% Lokalne Generowanie w Przeglądarce Bez Wysyłki",
+    "privacyBody": "Wszystkie obliczenia przebiegają wyłącznie w pamięci RAM przeglądarki bez żądań sieciowych, logów serwera ani zapisu w localStorage. Zamknięcie lub odświeżenie karty natychmiast usuwa kody.",
+    "relatedToolsPrompt": "Potrzebujesz haseł alfanumerycznych, łatwych do zapamiętania fraz, liczb losowych lub ciągów znaków?",
+    "linkPassword": "Generator Haseł",
+    "linkPassphrase": "Generator Fraz Haseł",
+    "linkNumber": "Generator Liczb Losowych",
+    "linkString": "Generator Ciągów Znaków"
+  },
+  "ui": {
+    "lengthLabel": "Długość kodu PIN",
+    "lengthBadge": "{length} cyfr",
+    "quickLengthsLabel": "Szybki wybór długości PIN",
+    "quickLengthOption": "{length} cyfr",
+    "customLengthHint": "Własna 3–12 cyfr",
+    "batchCountLabel": "Liczba kodów PIN",
+    "filtersLegend": "Filtry bezpieczeństwa",
+    "allowLeadingZeroLabel": "Zezwalaj na zero wiodące",
+    "allowLeadingZeroHint": "Zachowaj kody zaczynające się od 0 (np. 0482)",
+    "noRepeatedDigitsLabel": "Bez powtarzających się cyfr",
+    "noRepeatedDigitsHint": "Każda cyfra unikalna (blokuje 1123)",
+    "noRepeatedDigitsLimitNote": "Dostępne tylko dla 3–10 cyfr (0–9)",
+    "noSequentialLabel": "Bez ciągów kolejnych cyfr",
+    "noSequentialHint": "Blokuj ciągi rosnące/malejące (1234 / 9876)",
+    "excludeWeakLabel": "Wyklucz popularne słabe PIN-y",
+    "excludeWeakHint": "Blokuj 0000, 1111, 1234, 2580 i wzorce klawiatury",
+    "generateButton": "Generuj Nowe PIN-y",
+    "resultsTitle": "Wygenerowane kody PIN",
+    "copyAll": "Kopiuj wszystkie",
+    "copyOne": "Kopiuj",
+    "clickToCopy": "Kliknij, aby skopiować",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "entropyMeterHeading": "Przestrzeń kombinacji i entropia",
+    "combinationsLabel": "Poprawne kombinacje",
+    "entropyLabel": "Entropia Shannona",
+    "bitsValue": "{bits} bitów",
+    "digitsUnit": "cyfr",
+    "strength": {
+      "basic": "Podstawowy (<14 bitów)",
+      "standard": "Standardowy (14–20 bitów)",
+      "strong": "Silny (20–27 bitów)",
+      "veryStrong": "Bardzo długi (≥27 bitów)"
+    },
+    "emptyState": "Kliknij Generuj Nowe PIN-y, aby utworzyć kody CSPRNG lokalnie w przeglądarce.",
+    "privacyNote": "Generowane lokalnie w pamięci przeglądarki przez Web Crypto CSPRNG — bez wysyłki i zapisu."
+  }
+}
