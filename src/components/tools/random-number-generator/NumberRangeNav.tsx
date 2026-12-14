@@ -9,6 +9,7 @@ import {
   NUMBER_PRESETS,
   SIX_DIGIT_PATH,
   THREE_DIGIT_PATH,
+  TWO_DIGIT_PATH,
   getNumberPresetPath,
 } from '@/config/tools';
 
@@ -19,7 +20,7 @@ interface NumberRangeNavProps {
   currentPath?: string;
 }
 
-/** 随机数各页面共用的「常用范围」快捷入口：预设范围、3/4/5/6/8 位数和自定义范围 */
+/** 随机数各页面共用的「常用范围」快捷入口：预设范围、2/3/4/5/6/8 位数和自定义范围 */
 export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps) {
   const t = useTranslations('tools.numberGenerator.ui');
   const links = [
@@ -27,6 +28,7 @@ export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps)
       href: getNumberPresetPath(preset),
       label: t('presetLink', { min: preset.min, max: preset.max }),
     })),
+    { href: TWO_DIGIT_PATH, label: t('twoDigitNavLink') },
     { href: THREE_DIGIT_PATH, label: t('threeDigitNavLink') },
     { href: FOUR_DIGIT_PATH, label: t('fourDigit.navLink') },
     { href: FIVE_DIGIT_PATH, label: t('fiveDigitNavLink') },

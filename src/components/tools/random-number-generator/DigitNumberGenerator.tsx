@@ -6,7 +6,7 @@ import { NumberStepper } from '../shared/NumberStepper';
 import { ResultToolbar } from '../shared/ResultToolbar';
 import { NumberRangeNav } from './NumberRangeNav';
 import { copyText, csvCell } from '@/utils/download';
-import { randomInt } from '@/utils/random';
+import { randomInt, shuffle } from '@/utils/random';
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 50;
@@ -16,9 +16,10 @@ const ROLL_INTERVAL = 45;
 const ROLL_TICKS = 10;
 const ROLL_MAX_COUNT = 15;
 
-export type DigitLength = 3 | 5 | 6 | 8;
+export type DigitLength = 2 | 3 | 5 | 6 | 8;
 
 export type DigitUiNamespace =
+  | 'tools.numberGenerator.twoDigit.ui'
   | 'tools.numberGenerator.threeDigit.ui'
   | 'tools.numberGenerator.fiveDigit.ui'
   | 'tools.numberGenerator.sixDigit.ui'
@@ -30,6 +31,8 @@ export interface DigitNumberGeneratorProps {
   uiNamespace: DigitUiNamespace;
   fileName: string;
   enableGrouping?: boolean;
+  defaultLeadingZero?: boolean;
+  maxCount?: number;
 }
 
 interface DigitDraw {
@@ -62,11 +65,22 @@ function drawDigitBatch(
   digits: DigitLength,
   count: number,
   leadingZero: boolean,
-  unique: boolean
+  unique: boolean,
+  maxCount: number = MAX_COUNT
 ): string[] {
-  const safeCount = Math.min(MAX_COUNT, Math.max(MIN_COUNT, Math.trunc(count)));
+  const { fullSpace, minStrict, strictSpace } = getDigitBounds(digits);
+  const poolSize = leadingZero ? fullSpace : strictSpace;
+  const effectiveMax = unique ? Math.min(maxCount, poolSize) : maxCount;
+  const safeCount = Math.min(effectiveMax, Math.max(MIN_COUNT, Math.trunc(count)));
   if (!unique) {
     return Array.from({ length: safeCount }, () => drawDigitCode(digits, leadingZero));
+  }
+  if (poolSize <= 1000 && safeCount > poolSize / 2) {
+    const start = leadingZero ? 0 : minStrict;
+    const pool = Array.from({ length: poolSize }, (_, index) =>
+      String(start + index).padStart(digits, '0')
+    );
+    return shuffle(pool).slice(0, safeCount);
   }
   const seen = new Set<string>();
   const codes: string[] = [];
@@ -115,19 +129,21 @@ function OptionCheckbox({ label, hint, checked, onChange }: OptionCheckboxProps)
   );
 }
 
-/** 通用 3/5/6/8 位安全随机数字生成器：支持前导零、不重复、可选分组显示、单条点击复制与 TXT/CSV 导出 */
+/** 通用 2/3/5/6/8 位安全随机数字生成器：支持前导零、不重复、池容量上限、可选分组显示、单条点击复制与 TXT/CSV 导出 */
 export function DigitNumberGenerator({
   digits,
   currentPath,
   uiNamespace,
   fileName,
   enableGrouping = false,
+  defaultLeadingZero = digits !== 2,
+  maxCount = MAX_COUNT,
 }: DigitNumberGeneratorProps) {
   const t = useTranslations(uiNamespace);
   const locale = useLocale();
 
   const [count, setCount] = useState(1);
-  const [leadingZero, setLeadingZero] = useState(true);
+  const [leadingZero, setLeadingZero] = useState(defaultLeadingZero);
   const [unique, setUnique] = useState(true);
   const [groupedDisplay, setGroupedDisplay] = useState(false);
   const [result, setResult] = useState<DigitDraw | null>(null);
@@ -140,6 +156,8 @@ export function DigitNumberGenerator({
   const nextIdRef = useRef(1);
 
   const bounds = getDigitBounds(digits);
+  const currentPoolSize = leadingZero ? bounds.fullSpace : bounds.strictSpace;
+  const effectiveMaxCount = unique ? Math.min(maxCount, currentPoolSize) : maxCount;
   const isGrouped = enableGrouping && groupedDisplay;
 
   const formatNumber = (value: number) =>
@@ -161,8 +179,21 @@ export function DigitNumberGenerator({
   const createDraw = (): DigitDraw => ({
     id: nextIdRef.current++,
     leadingZero,
-    codes: drawDigitBatch(digits, count, leadingZero, unique),
+    codes: drawDigitBatch(digits, count, leadingZero, unique, maxCount),
   });
+
+  const handleLeadingZeroChange = (checked: boolean) => {
+    setLeadingZero(checked);
+    const nextPoolSize = checked ? bounds.fullSpace : bounds.strictSpace;
+    const nextMax = unique ? Math.min(maxCount, nextPoolSize) : maxCount;
+    setCount((previous) => Math.min(previous, nextMax));
+  };
+
+  const handleUniqueChange = (checked: boolean) => {
+    setUnique(checked);
+    const nextMax = checked ? Math.min(maxCount, currentPoolSize) : maxCount;
+    setCount((previous) => Math.min(previous, nextMax));
+  };
 
   useEffect(() => {
     if (nextIdRef.current === 1) {
@@ -191,7 +222,7 @@ export function DigitNumberGenerator({
       return;
     }
 
-    const randomFrame = () => drawDigitBatch(digits, count, leadingZero, false);
+    const randomFrame = () => drawDigitBatch(digits, count, leadingZero, false, maxCount);
     let ticks = 0;
     setRolling(randomFrame());
     timerRef.current = window.setInterval(() => {
@@ -237,10 +268,12 @@ export function DigitNumberGenerator({
           <NumberStepper
             label={t('countLabel')}
             value={count}
-            onChange={(value) => setCount(Math.min(MAX_COUNT, Math.max(MIN_COUNT, Math.round(value))))}
+            onChange={(value) =>
+              setCount(Math.min(effectiveMaxCount, Math.max(MIN_COUNT, Math.round(value))))
+            }
             min={MIN_COUNT}
-            max={MAX_COUNT}
-            hint={t('countHint', { max: MAX_COUNT })}
+            max={effectiveMaxCount}
+            hint={t('countHint', { max: effectiveMaxCount })}
           />
 
           <button
@@ -418,13 +451,13 @@ export function DigitNumberGenerator({
               off: isolateLtr(bounds.strictRange),
             })}
             checked={leadingZero}
-            onChange={setLeadingZero}
+            onChange={handleLeadingZeroChange}
           />
           <OptionCheckbox
             label={t('uniqueLabel')}
             hint={t('uniqueHint')}
             checked={unique}
-            onChange={setUnique}
+            onChange={handleUniqueChange}
           />
           {enableGrouping && (
             <OptionCheckbox
