@@ -1,0 +1,265 @@
+{
+  "name": "Pokerhand-Generator",
+  "summary": "Dela ut rättvisa 52-korts pokerhänder via Web Crypto för Texas Hold'em, Omaha (2+3) och 5-korts poker med stegvisa gator, 10-nivåers handbedömning och vinnarmarkering.",
+  "seoKeywords": {
+    "primary": "pokerhand-generator",
+    "secondary": [
+      "Texas Hold'em simulator",
+      "pokerhänder rangordning",
+      "Omaha handbedömare",
+      "5-korts poker"
+    ]
+  },
+  "meta": {
+    "title": "Pokerhand-Generator — Texas Hold'em Simulator & Omaha 2+3",
+    "description": "Gratis pokerhand-generator med 52-korts Web Crypto-lek. Kör en Texas Hold'em simulator för 1–9 spelare med stegvisa gator och vinnarvisning lokalt i webben."
+  },
+  "title": "Pokerhand-Generator",
+  "subtitle": "Blanda en enda 52-korts kortlek lokalt för Texas Hold'em, Omaha eller 5-korts poker, vänd upp Flop, Turn och River stegvis och ranka automatiskt bästa 5-kortshanden.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Pokerhand-Generator",
+    "howTo": "Så Delar och Bedömer du Pokerhänder",
+    "useCases": "Texas Hold'em Simulator och Träningsområden",
+    "faq": "Vanliga Frågor om Pokerhänder Rangordning & Omaha"
+  },
+  "directAnswer": "En pokerhand-generator delar ut opartiska kort från en blandad 52-korts kortlek lokalt via Web Crypto för Texas Hold'em (1–9 spelare), Omaha (strikt 2 hålkort + 3 bordskort) och 5-korts poker (1–6 händer). Motorn bedömer alla 10 officiella pokerhänder bland C(52,5) = 2 598 960 kombinationer, inklusive A-2-3-4-5 stege och kickers.",
+  "features": [
+    "Tre officiella varianter: Texas Hold'em (1–9 platser), Omaha med strikt 2+3-regel (1–9 platser) och 5-korts poker (1–6 händer)",
+    "En enda 52-korts kortlek blandad utan återläggning med Web Crypto Fisher–Yates — garanterat noll dubblettkort per giv",
+    "Flexibla gator: visa alla 5 gemensamma kort direkt eller stega igenom Pre-flop, Flop (+3), Turn (+1) och River (+1)",
+    "Exakt 10-nivåers utvärdering (Royal Flush till Högt Kort), låg A-2-3-4-5 stege, kicker-avgörande, delad pott och markering av de 5 bästa korten",
+    "Kortnotation (A♠ K♦), kopiering med ett klick, TXT/CSV-export samt lokal givhistorik med direkt återställning"
+  ],
+  "quickFacts": [
+    {
+      "label": "Stödda Varianter",
+      "value": "Texas Hold'em (1–9), Omaha (1–9), 5-Korts (1–6)"
+    },
+    {
+      "label": "5-Korts Utfallsrum",
+      "value": "C(52, 5) = 2 598 960 exakta händer · 10 nivåer"
+    },
+    {
+      "label": "Blandning & Integritet",
+      "value": "En 52-korts lek · Web Crypto Fisher–Yates"
+    },
+    {
+      "label": "Integritet & Syfte",
+      "value": "100% lokalt i webbläsaren · Endast studie & simulering"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj pokervariant och antal spelare",
+      "description": "Växla i din pokerhand-generator mellan Texas Hold'em (2 hålkort + 5 bordskort), 5-korts poker eller Omaha (4 hålkort + 5 bordskort) och ställ in 1–9 spelare (1–6 i 5-korts poker)."
+    },
+    {
+      "title": "Visa hela bordet eller stega Flop, Turn och River",
+      "description": "Klicka på Dela Ny Hand för omedelbar showdown, eller klicka på Steg för Steg för att börja Pre-flop och öppna Flop (+3), Turn (+1) och River (+1)."
+    },
+    {
+      "title": "Granska bästa 5 kort och exportera given",
+      "description": "Se den markerade vinnaren och de 5 vinnande korten på bordet. Klicka på valfri spelare för att framhäva dennes bästa 5 kort eller exportera TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Texas Hold'em simulator för brädläsningsträning",
+      "description": "Öva på att läsa koordinerade floppar, turn-kort och river-kickers gata för gata utan att blanda fysiska kort eller riskera dubbletter."
+    },
+    {
+      "title": "Omaha handbedömare för strikt 2+3-träning",
+      "description": "Hjälp Omaha-nybörjare undvika fällan med fyra kort i samma färg på bordet genom att alltid verifiera exakt 2 hålkort plus 3 bordskort."
+    },
+    {
+      "title": "Sannolikhetslektioner och 5-korts poker",
+      "description": "Visa kombinatorik, exakta C(52,5) = 2 598 960 sannolikheter och dragning utan återläggning genom att dela nya 5-korts poker händer på sekunder."
+    },
+    {
+      "title": "Snabb koll på pokerhänder rangordning",
+      "description": "Skapa exempelshowdowns för att förklara delad pott, låg A-2-3-4-5 stege, kickers och officiell pokerhänder rangordning under spelkvällar."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur garanterar denna pokerhand-generator noll dubblettkort?",
+      "answer": "Varje giv blandar en enda standardlek med 52 kort en gång med Fisher–Yates-algoritmen via window.crypto.getRandomValues() och delar ut kort i följd utan återläggning, vilket gör dubbletter matematiskt omöjliga."
+    },
+    {
+      "question": "Hur skiljer sig Omaha handbedömare från Texas Hold'em?",
+      "answer": "I Texas Hold'em kan spelaren använda 0, 1 eller 2 hålkort med bordet för bästa 5 av 7 kort. Omaha handbedömare kontrollerar strikt alla 60 giltiga kombinationer med exakt 2 av de 4 hålkorten och exakt 3 av de 5 bordskorten."
+    },
+    {
+      "question": "Stöder pokerhänder rangordning A-2-3-4-5 stege och kickers?",
+      "answer": "Alla 10 officiella kategorier från Royal Flush till Högt Kort jämförs med fullständiga kicker-vektorer. A-2-3-4-5 räknas som 5-hög stege (slås av 6-hög stege) och identiska bästa 5 kort markeras som delad pott."
+    },
+    {
+      "question": "Hur många unika händer finns i 5-korts poker med 52 kort?",
+      "answer": "En vanlig 52-korts kortlek ger exakt C(52,5) = 2 598 960 oordnade 5-kortskombinationer, från bara 4 Royal Flush (0,000154%) till 1 302 540 Högt Kort (50,1177%)."
+    },
+    {
+      "question": "Kan jag köra Texas Hold'em simulator gata för gata?",
+      "answer": "Genom att klicka på Steg för Steg eller avmarkera direkt visning startar varje Hold'em- eller Omaha-giv på Pre-flop med 0 synliga bordskort, så du manuellt kan öppna Flop (+3), Turn (+1) och River (+1) med live-utvärdering."
+    },
+    {
+      "question": "Är verktyget för spel om riktiga pengar eller laddas historiken upp?",
+      "answer": "All blandning, handbedömning, TXT/CSV-export och localStorage-historik körs 100% lokalt i din webbläsare utan att något skickas till någon server. Verktyget är enbart till för sannolikhetslära, övning och underhållning utan riktiga pengar."
+    }
+  ],
+  "guide": {
+    "title": "Odds, Rangordning & Variantguide för Pokerhand-Generator",
+    "intro": "Standardrankningen för 5-kortspoker följer exakt kombinatorisk sällsynthet i en 52-korts kortlek: mer sällsynta händer vinner alltid över vanligare. Se alla 10 exakta sannolikheter och jämförelsen mellan Hold'em, Omaha och 5-korts poker nedan.",
+    "oddsTableTitle": "Alla 10 Standardpokerhänder & Exakta 5-Korts Sannolikheter",
+    "oddsTableNote": "Beräknat ur en enda 52-korts kortlek utan jokrar över samtliga C(52,5) = 2 598 960 unika 5-kortskombinationer.",
+    "colRank": "Rang",
+    "colHand": "Pokerhand",
+    "colExample": "Exempel",
+    "colCombos": "Kombinationer",
+    "colProbability": "Sannolikhet",
+    "colOdds": "Odds Mot",
+    "totalRowLabel": "Totalt 5-Kortshänder",
+    "hands": {
+      "royalFlush": "Royal Flush",
+      "straightFlush": "Straight Flush (Färgstege)",
+      "fourOfAKind": "Fyrtal (Four of a Kind)",
+      "fullHouse": "Kåk (Full House)",
+      "flush": "Färg (Flush)",
+      "straight": "Stege (Straight)",
+      "threeOfAKind": "Triss (Three of a Kind)",
+      "twoPair": "Tvåpar",
+      "onePair": "Ett Par",
+      "highCard": "Högt Kort"
+    },
+    "compareTitle": "Texas Hold'em vs. Omaha vs. 5-Korts Poker",
+    "compareIntro": "Välj Texas Hold'em för 7-korts brädläsning, Omaha för strikt 2+3-träning eller 5-korts poker för direkta sannolikhetsövningar.",
+    "compareColFactor": "Regeldimension",
+    "compareColHoldem": "Texas Hold'em",
+    "compareColOmaha": "Omaha (2+3)",
+    "compareColDraw": "5-Korts Poker",
+    "compareRows": {
+      "holeCards": {
+        "label": "Egna Hålkort",
+        "holdem": "2 privata kort per spelare",
+        "omaha": "4 privata kort per spelare",
+        "draw": "5 privata kort per hand"
+      },
+      "boardCards": {
+        "label": "Gemensamma Kort",
+        "holdem": "5 på bordet (Flop 3, Turn 1, River 1)",
+        "omaha": "5 på bordet (Flop 3, Turn 1, River 1)",
+        "draw": "Inga (0 gemensamma kort)"
+      },
+      "bestHandRule": {
+        "label": "Bästa-5-Regel",
+        "holdem": "Valfria 5 av 7 (0, 1 eller 2 från hand)",
+        "omaha": "Strikt 2 hålkort + 3 bordskort",
+        "draw": "Exakt de 5 utdelade korten"
+      },
+      "maxPlayers": {
+        "label": "Bordskapacitet",
+        "holdem": "1–9 spelare (upp till 23 av 52 kort)",
+        "omaha": "1–9 spelare (upp till 41 av 52 kort)",
+        "draw": "1–6 händer (upp till 30 av 52 kort)"
+      },
+      "bestFor": {
+        "label": "Passar Bäst För",
+        "holdem": "Brädläsning, kickers & gatuträning",
+        "omaha": "2+3-övning & identifiera nuts",
+        "draw": "C(52,5)-kombinatorik & nybörjare"
+      }
+    },
+    "algorithmTitle": "Opartisk 52-Korts Fisher–Yates-Blandning via Web Crypto",
+    "algorithmBody": "Varje giv i vår pokerhand-generator bygger en färsk 52-korts kortlek och kör opartisk Fisher–Yates via window.crypto.getRandomValues() med förkastningssampling. Utan återläggning har varje 5-korts delmängd exakt likformig sannolikhet 1 / 2 598 960.",
+    "privacyTitle": "Endast Utbildningssimulering & Lokal Webbläsarintegritet",
+    "privacyBody": "Skapad enbart för nöje, regelstudier och sannolikhetsträning — aldrig för spel om riktiga pengar. All blandning, beräkning, export och historik sker 100% lokalt i webbläsaren utan att data skickas till någon server.",
+    "relatedToolsPrompt": "Behöver du enstaka spelkort, tärningar, slantsingling eller viktad slumpväljare?",
+    "linkCardGenerator": "Slumpmässig Kortgenerator",
+    "linkDiceRoller": "Tärningskastare",
+    "linkCoinFlip": "Singla Slant",
+    "linkWeightedPicker": "Viktad Slumpväljare"
+  },
+  "ui": {
+    "variantLabel": "Pokervariant",
+    "variantHoldem": "Texas Hold'em",
+    "variantDraw": "5-Korts",
+    "variantOmaha": "Omaha (2+3)",
+    "variantHoldemDesc": "1–9 spelare · 2 hålkort + 5 bordskort (bästa 5 av 7).",
+    "variantDrawDesc": "1–6 händer · 5 privata kort per hand, bedöms direkt.",
+    "variantOmahaDesc": "1–9 spelare · 4 hålkort + 5 bordskort (strikt 2 hålkort + 3 bordskort).",
+    "playersLabel": "Spelare / Händer",
+    "playersHint": "{min}–{max} platser ur en 52-korts lek",
+    "revealFullBoardLabel": "Visa alla 5 bordskort på en gång",
+    "revealFullBoardHint": "Avmarkera för att starta på Pre-flop och öppna Flop, Turn och River stegvis.",
+    "dealButton": "Dela Ny Hand",
+    "dealStepByStepButton": "Steg för Steg",
+    "deckStatus": "52-korts lek · {dealt} utdelade · {remaining} kvar · 0 dubbletter",
+    "historyHeading": "Senaste givar",
+    "clearHistoryButton": "Rensa",
+    "restoreButton": "Återställ",
+    "resultsTitle": "Utdelade pokerhänder",
+    "emptyState": "Välj en variant och klicka på Dela Ny Hand för att blanda 52 kort lokalt.",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "boardHeading": "Gemensamma kort",
+    "streetPreflop": "Pre-flop (0/5)",
+    "streetFlop": "Flop (3/5)",
+    "streetTurn": "Turn (4/5)",
+    "streetRiver": "River · Showdown (5/5)",
+    "dealFlopButton": "Vänd Flop (+3)",
+    "dealTurnButton": "Vänd Turn (+1)",
+    "dealRiverButton": "Vänd River (+1)",
+    "revealAllButton": "Visa Alla 5",
+    "resetToPreflopButton": "Tillbaka till Pre-flop",
+    "labelFlop": "Flop",
+    "labelTurn": "Turn",
+    "labelRiver": "River",
+    "cardBackAria": "Nedåtvänt kort",
+    "suitSpades": "Spader",
+    "suitHearts": "Hjärter",
+    "suitDiamonds": "Ruter",
+    "suitClubs": "Klöver",
+    "cardAriaLabel": "{suit} {rank}",
+    "playerLabel": "Spelare {number}",
+    "winnerBadge": "Vinnare",
+    "tieBadge": "Delad Pott",
+    "leaderBadge": "Leder",
+    "soloBanner": "Bästa 5-kortshand: {hand}",
+    "winnerBanner": "Vinnare: Spelare {player} — {hand}",
+    "leaderBanner": "Leder just nu: Spelare {player} — {hand}",
+    "tieBanner": "Delad pott ({players}) — {hand}",
+    "preflopBanner": "Pre-flop utdelad. Klicka på Vänd Flop (+3) eller Visa Alla 5 för att bedöma varje spelares bästa 5 kort.",
+    "preflopTag": "Pre-flop",
+    "holeCardsLabel": "Hand",
+    "bestFiveLabel": "Bästa 5",
+    "inspectHint": "Klicka på en spelare för att framhäva dennes bästa 5 kort på bordet.",
+    "highlightLegend": "Grön ram markerar vinnarens bästa 5 kort; blå ram visar den valda spelarens bästa 5 kort.",
+    "rankRoyalFlush": "Royal Flush",
+    "rankStraightFlush": "Straight Flush",
+    "rankFourOfAKind": "Fyrtal",
+    "rankFullHouse": "Kåk",
+    "rankFlush": "Färg",
+    "rankStraight": "Stege",
+    "rankThreeOfAKind": "Triss",
+    "rankTwoPair": "Tvåpar",
+    "rankOnePair": "Ett Par",
+    "rankHighCard": "Högt Kort",
+    "detailHigh": "{r1}-hög",
+    "detailOf": "{r1}",
+    "detailQuads": "{r1} (kicker {r2})",
+    "detailFullHouse": "{r1} över {r2}",
+    "detailTwoPair": "{r1} & {r2}",
+    "exportHeader": "Pokergiv — {variant} ({players} spelare)",
+    "exportBoard": "Bord ({street}): {cards}",
+    "exportWinner": "Vinnare: {winners} ({hand})",
+    "exportPlayerLine": "Spelare {number}: {hole} | {hand} | Bästa 5: {bestFive}",
+    "csvSeat": "Spelare",
+    "csvHole": "Hålkort",
+    "csvHandRank": "Handrang",
+    "csvBestFive": "Bästa 5 Kort",
+    "csvWinner": "Vinnare",
+    "csvYes": "Ja",
+    "csvNo": "Nej"
+  }
+}

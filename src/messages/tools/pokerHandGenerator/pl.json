@@ -1,0 +1,265 @@
+{
+  "name": "Generator Pokera",
+  "summary": "Rozdawaj uczciwe układy z jednej talii 52 kart przez Web Crypto dla Texas Hold'em, Omaha (2+3) i pokera pięciokartowego z odkrywaniem rund, oceną 10 układów i wskazaniem zwycięzcy.",
+  "seoKeywords": {
+    "primary": "generator pokera",
+    "secondary": [
+      "symulator Texas Hold'em",
+      "układy kart w pokerze",
+      "ocena rąk Omaha",
+      "poker pięciokartowy"
+    ]
+  },
+  "meta": {
+    "title": "Generator Pokera — Symulator Texas Hold'em, Omaha i 5 Kart",
+    "description": "Darmowy generator pokera z pojedynczą talią 52 kart Web Crypto. Uruchom symulator Texas Hold'em runda po rundzie dla 1–9 graczy lokalnie w przeglądarce."
+  },
+  "title": "Generator Pokera",
+  "subtitle": "Tasuj jedną standardową talię 52 kart lokalnie w przeglądarce, rozdawaj Texas Hold'em, Omaha lub pokera pięciokartowego, odkrywaj Flop, Turn i River oraz sprawdzaj zwycięskie 5 kart.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora Pokera",
+    "howTo": "Jak Rozdawać i Oceniać Układy Pokera",
+    "useCases": "Symulator Texas Hold'em i Zastosowania Szkoleniowe",
+    "faq": "Pytania o Układy Kart w Pokerze i Ocenę Rąk Omaha"
+  },
+  "directAnswer": "Generator pokera rozdaje bezstronne karty z jednej potasowanej talii 52 kart lokalnie przez Web Crypto dla Texas Hold'em (1–9 graczy), Omaha (ścisła reguła 2 karty własne + 3 wspólne) i pokera pięciokartowego (1–6 rąk). Silnik ocenia wszystkie 10 oficjalnych układów w C(52,5) = 2 598 960 kombinacji, wraz ze stritem A-2-3-4-5 i kickerami.",
+  "features": [
+    "Trzy klasyczne warianty: Texas Hold'em (1–9 miejsc), Omaha ze ścisłą regułą 2 z 4 + 3 z 5 (1–9 miejsc) oraz poker pięciokartowy (1–6 rąk)",
+    "Pojedyncza talia 52 kart tasowana bez zwracania algorytmem Fisher–Yates z Web Crypto — zero powtarzających się kart",
+    "Elastyczne odkrywanie stołu: pokaż 5 kart wspólnych od razu lub przechodź ręcznie przez Pre-flop, Flop (+3), Turn (+1) i River (+1)",
+    "Pełna ocena 10 układów (Poker Królewski do Wysokiej Karty), niski strit A-2-3-4-5, porównanie kickerów, podział puli i podświetlenie najlepszych 5 kart",
+    "Skrócony zapis (A♠ K♦), kopiowanie jednym kliknięciem, eksport TXT/CSV oraz lokalna historia rozdań z przywracaniem"
+  ],
+  "quickFacts": [
+    {
+      "label": "Obsługiwane Warianty",
+      "value": "Texas Hold'em (1–9), Omaha (1–9), 5 Kart (1–6)"
+    },
+    {
+      "label": "Przestrzeń 5-Kartowa",
+      "value": "C(52, 5) = 2 598 960 dokładnych układów · 10 rang"
+    },
+    {
+      "label": "Tasowanie i Uczciwość",
+      "value": "Jedna talia 52 kart · Web Crypto Fisher–Yates"
+    },
+    {
+      "label": "Prywatność i Przeznaczenie",
+      "value": "100% lokalnie w przeglądarce · Wyłącznie nauka i symulacja"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz wariant pokera i liczbę graczy",
+      "description": "Przełącz między Texas Hold'em (2 własne + 5 wspólnych), pokerem pięciokartowym lub Omaha (4 własne + 5 wspólnych) i ustaw 1–9 graczy (1–6 w wariancie 5 kart)."
+    },
+    {
+      "title": "Rozdaj cały stół lub odkrywaj Flop, Turn i River",
+      "description": "Kliknij Rozdaj Nową Rękę, aby od razu zobaczyć showdown, albo wybierz Krok po Kroku, by zacząć od Pre-flop i odsłaniać Flop (+3), Turn (+1) i River (+1)."
+    },
+    {
+      "title": "Sprawdź najlepsze 5 kart i wyeksportuj rozdanie",
+      "description": "Zobacz wyróżnionego zwycięzcę oraz 5 kluczowych kart na stole. Kliknij dowolnego gracza, by podświetlić jego najlepszy układ, lub wyeksportuj podsumowanie TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Symulator Texas Hold'em do ćwiczenia czytania stołu",
+      "description": "Trenuj analizę skoordynowanych flopów, kart na turnie oraz kickerów na riverze runda po rundzie bez ręcznego tasowania fizycznej talii."
+    },
+    {
+      "title": "Ocena rąk Omaha i trening reguły 2+3",
+      "description": "Ucz początkujących graczy Omaha unikania pułapki czterech kart w jednym kolorze na stole poprzez ścisłą weryfikację kombinacji 2 kart własnych z 3 wspólnymi."
+    },
+    {
+      "title": "Lekcje prawdopodobieństwa i poker pięciokartowy",
+      "description": "Prezentuj kombinatorykę, dokładne częstości C(52,5) = 2 598 960 oraz losowanie bez zwracania, rozdając w kilka sekund kolejne układy w pokera pięciokartowego."
+    },
+    {
+      "title": "Szybki przewodnik układy kart w pokerze",
+      "description": "Twórz przykładowe showdowny do tłumaczenia podziału puli, strita A-2-3-4-5, roli kickerów oraz oficjalnej hierarchii układów kart w pokerze."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak ten generator pokera gwarantuje brak powtarzających się kart?",
+      "answer": "Każde rozdanie tasuje raz pojedynczą talię 52 kart algorytmem Fisher–Yates opartym na window.crypto.getRandomValues() i rozdaje karty kolejno bez zwracania, dzięki czemu duplikaty są matematycznie niemożliwe."
+    },
+    {
+      "question": "Czym różni się ocena rąk Omaha od Texas Hold'em?",
+      "answer": "W Texas Hold'em gracz może użyć 0, 1 lub 2 kart własnych, by złożyć najlepsze 5 z 7 kart. Ocena rąk Omaha sprawdza wyłącznie 60 legalnych kombinacji złożonych z dokładnie 2 spośród 4 kart własnych oraz 3 spośród 5 kart wspólnych."
+    },
+    {
+      "question": "Czy układy kart w pokerze obejmują strit A-2-3-4-5 oraz kickery?",
+      "answer": "Wszystkie 10 oficjalnych kategorii od Pokera Królewskiego po Wysoką Kartę są porównywane wraz z pełnymi wektorami kickerów. Układ A-2-3-4-5 liczy się jako strit do 5 (słabszy od strita do 6), a równe układy oznaczają podział puli."
+    },
+    {
+      "question": "Ile unikalnych układów ma poker pięciokartowy z talii 52 kart?",
+      "answer": "Standardowa talia 52 kart bez jokerów daje dokładnie C(52,5) = 2 598 960 nieuporządkowanych kombinacji 5-kartowych — od 4 Pokerów Królewskich (0,000154%) do 1 302 540 Wysokich Kart (50,1177%)."
+    },
+    {
+      "question": "Czy mogę używać symulatora Texas Hold'em runda po rundzie?",
+      "answer": "Kliknięcie Krok po Kroku lub odznaczenie natychmiastowego odkrycia stołu rozpoczyna rozdanie Hold'em albo Omaha w fazie Pre-flop (0/5), pozwalając ręcznie odsłaniać Flop (+3), Turn (+1) i River (+1) z oceną na żywo."
+    },
+    {
+      "question": "Czy narzędzie służy do hazardu na pieniądze lub wysyła dane na serwer?",
+      "answer": "Tasowanie, ocena układów, eksport TXT/CSV oraz historia w localStorage działają w 100% lokalnie w przeglądarce bez żadnego wysyłania danych na serwery. Narzędzie służy wyłącznie do nauki prawdopodobieństwa, treningu i rozrywki bez prawdziwych stawek."
+    }
+  ],
+  "guide": {
+    "title": "Prawdopodobieństwa, Układy i Przewodnik Wariantów Generatora Pokera",
+    "intro": "Oficjalna hierarchia układów 5-kartowych wynika wprost z ich dokładnej rzadkości kombinatorycznej w talii 52 kart: rzadszy układ zawsze pokonuje częstszy. Sprawdź tabelę wszystkich 10 układów oraz porównanie Texas Hold'em, Omaha i pokera pięciokartowego.",
+    "oddsTableTitle": "10 Standardowych Układów Pokera i Dokładne Prawdopodobieństwa (5 Kart)",
+    "oddsTableNote": "Obliczone dla jednej talii 52 kart bez jokerów dla wszystkich C(52,5) = 2 598 960 unikalnych kombinacji 5-kartowych.",
+    "colRank": "Ranga",
+    "colHand": "Układ Pokera",
+    "colExample": "Przykład",
+    "colCombos": "Kombinacje",
+    "colProbability": "Prawdopodobieństwo",
+    "colOdds": "Szanse Przeciw",
+    "totalRowLabel": "Razem Układów 5-Kartowych",
+    "hands": {
+      "royalFlush": "Poker Królewski (Royal Flush)",
+      "straightFlush": "Poker (Straight Flush)",
+      "fourOfAKind": "Kareta (Four of a Kind)",
+      "fullHouse": "Ful (Full House)",
+      "flush": "Kolor (Flush)",
+      "straight": "Strit (Straight)",
+      "threeOfAKind": "Trójka (Three of a Kind)",
+      "twoPair": "Dwie Pary",
+      "onePair": "Para",
+      "highCard": "Wysoka Karta"
+    },
+    "compareTitle": "Texas Hold'em vs. Omaha vs. Poker Pięciokartowy",
+    "compareIntro": "Wybierz Texas Hold'em do czytania 7 kart, Omaha do treningu ścisłej zasady 2+3 lub pokera pięciokartowego do bezpośrednich ćwiczeń z kombinatoryki.",
+    "compareColFactor": "Cecha Zasad",
+    "compareColHoldem": "Texas Hold'em",
+    "compareColOmaha": "Omaha (2+3)",
+    "compareColDraw": "Poker Pięciokartowy",
+    "compareRows": {
+      "holeCards": {
+        "label": "Karty Własne",
+        "holdem": "2 karty dla każdego gracza",
+        "omaha": "4 karty dla każdego gracza",
+        "draw": "5 kart na rękę"
+      },
+      "boardCards": {
+        "label": "Karty Wspólne",
+        "holdem": "5 na stole (Flop 3, Turn 1, River 1)",
+        "omaha": "5 na stole (Flop 3, Turn 1, River 1)",
+        "draw": "Brak (0 kart wspólnych)"
+      },
+      "bestHandRule": {
+        "label": "Reguła Najlepszych 5",
+        "holdem": "Dowolne 5 z 7 (0, 1 lub 2 z ręki)",
+        "omaha": "Ściśle 2 własne + 3 ze stołu",
+        "draw": "Dokładnie 5 rozdanych kart"
+      },
+      "maxPlayers": {
+        "label": "Pojemność Stołu",
+        "holdem": "1–9 graczy (do 23 z 52 kart)",
+        "omaha": "1–9 graczy (do 41 z 52 kart)",
+        "draw": "1–6 rąk (do 30 z 52 kart)"
+      },
+      "bestFor": {
+        "label": "Najlepsze Dla",
+        "holdem": "Czytania stołu, kickerów i rund",
+        "omaha": "Treningu 2+3 i oceny nutsów",
+        "draw": "Zajęć z C(52,5) i nauki od podstaw"
+      }
+    },
+    "algorithmTitle": "Bezstronne Tasowanie 52 Kart Fisher–Yates przez Web Crypto",
+    "algorithmBody": "Każde rozdanie tworzy świeżą talię 52 kart i tasuje ją bezstronnym algorytmem Fisher–Yates zasilanym przez window.crypto.getRandomValues() z losowaniem odrzucającym. Rozdawanie bez zwracania gwarantuje równomierne prawdopodobieństwo 1 / 2 598 960 dla każdego układu 5 kart.",
+    "privacyTitle": "Wyłącznie Symulacja Edukacyjna i 100% Lokalna Prywatność",
+    "privacyBody": "Stworzone wyłącznie do rozrywki, nauki hierarchii układów oraz ćwiczeń z rachunku prawdopodobieństwa — nigdy do gier hazardowych na prawdziwe pieniądze. Tasowanie, obliczenia, eksport i historia pozostają w 100% lokalnie w przeglądarce bez wysyłania na serwer.",
+    "relatedToolsPrompt": "Potrzebujesz pojedynczych kart, kostek, rzutu monetą lub ważonego losowania?",
+    "linkCardGenerator": "Generator Losowych Kart",
+    "linkDiceRoller": "Rzut Kostką Online",
+    "linkCoinFlip": "Rzut Monetą",
+    "linkWeightedPicker": "Ważony Wybór Losowy"
+  },
+  "ui": {
+    "variantLabel": "Wariant pokera",
+    "variantHoldem": "Texas Hold'em",
+    "variantDraw": "5 Kart",
+    "variantOmaha": "Omaha (2+3)",
+    "variantHoldemDesc": "1–9 graczy · 2 karty własne + 5 wspólnych (najlepsze 5 z 7).",
+    "variantDrawDesc": "1–6 rąk · 5 kart własnych na rękę, ocenianych od razu.",
+    "variantOmahaDesc": "1–9 graczy · 4 karty własne + 5 wspólnych (ściśle 2 własne + 3 ze stołu).",
+    "playersLabel": "Gracze / Ręce",
+    "playersHint": "{min}–{max} miejsc z jednej talii 52 kart",
+    "revealFullBoardLabel": "Odkryj wszystkie 5 kart wspólnych od razu",
+    "revealFullBoardHint": "Odznacz, aby zacząć od Pre-flop i odsłaniać Flop, Turn oraz River krok po kroku.",
+    "dealButton": "Rozdaj Nową Rękę",
+    "dealStepByStepButton": "Krok po Kroku",
+    "deckStatus": "Talia 52 kart · rozdano {dealt} · zostało {remaining} · 0 duplikatów",
+    "historyHeading": "Ostatnie rozdania",
+    "clearHistoryButton": "Wyczyść",
+    "restoreButton": "Przywróć",
+    "resultsTitle": "Rozdane ręce pokera",
+    "emptyState": "Wybierz wariant i kliknij Rozdaj Nową Rękę, aby potasować 52 karty lokalnie.",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksport TXT",
+    "exportCsv": "Eksport CSV",
+    "boardHeading": "Karty wspólne",
+    "streetPreflop": "Pre-flop (0/5)",
+    "streetFlop": "Flop (3/5)",
+    "streetTurn": "Turn (4/5)",
+    "streetRiver": "River · Showdown (5/5)",
+    "dealFlopButton": "Odkryj Flop (+3)",
+    "dealTurnButton": "Odkryj Turn (+1)",
+    "dealRiverButton": "Odkryj River (+1)",
+    "revealAllButton": "Odkryj 5",
+    "resetToPreflopButton": "Wróć do Pre-flop",
+    "labelFlop": "Flop",
+    "labelTurn": "Turn",
+    "labelRiver": "River",
+    "cardBackAria": "Zakryta karta",
+    "suitSpades": "Pik",
+    "suitHearts": "Kier",
+    "suitDiamonds": "Karo",
+    "suitClubs": "Trefl",
+    "cardAriaLabel": "{rank} {suit}",
+    "playerLabel": "Gracz {number}",
+    "winnerBadge": "Zwycięzca",
+    "tieBadge": "Podział Puli",
+    "leaderBadge": "Lider",
+    "soloBanner": "Najlepszy układ 5 kart: {hand}",
+    "winnerBanner": "Zwycięzca: Gracz {player} — {hand}",
+    "leaderBanner": "Aktualny lider: Gracz {player} — {hand}",
+    "tieBanner": "Podział puli ({players}) — {hand}",
+    "preflopBanner": "Rozdano Pre-flop. Kliknij Odkryj Flop (+3) lub Odkryj 5, aby ocenić najlepsze układy 5 kart.",
+    "preflopTag": "Pre-flop",
+    "holeCardsLabel": "Ręka",
+    "bestFiveLabel": "Najlepsze 5",
+    "inspectHint": "Kliknij gracza, aby podświetlić jego najlepsze 5 kart na stole.",
+    "highlightLegend": "Zielona ramka oznacza zwycięskie 5 kart; niebieska ramka pokazuje najlepsze 5 wybranego gracza.",
+    "rankRoyalFlush": "Poker Królewski",
+    "rankStraightFlush": "Poker",
+    "rankFourOfAKind": "Kareta",
+    "rankFullHouse": "Ful",
+    "rankFlush": "Kolor",
+    "rankStraight": "Strit",
+    "rankThreeOfAKind": "Trójka",
+    "rankTwoPair": "Dwie Pary",
+    "rankOnePair": "Para",
+    "rankHighCard": "Wysoka Karta",
+    "detailHigh": "do {r1}",
+    "detailOf": "{r1}",
+    "detailQuads": "{r1} (kicker {r2})",
+    "detailFullHouse": "{r1} na {r2}",
+    "detailTwoPair": "{r1} i {r2}",
+    "exportHeader": "Rozdanie Pokera — {variant} ({players} graczy)",
+    "exportBoard": "Stół ({street}): {cards}",
+    "exportWinner": "Zwycięzca: {winners} ({hand})",
+    "exportPlayerLine": "Gracz {number}: {hole} | {hand} | Najlepsze 5: {bestFive}",
+    "csvSeat": "Gracz",
+    "csvHole": "Karty Własne",
+    "csvHandRank": "Układ",
+    "csvBestFive": "Najlepsze 5 Kart",
+    "csvWinner": "Zwycięzca",
+    "csvYes": "Tak",
+    "csvNo": "Nie"
+  }
+}
