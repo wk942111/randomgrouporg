@@ -1,0 +1,303 @@
+{
+  "name": "Slumpmässig Telefonnummer-generator",
+  "summary": "Skapa 1–50 säkra, fiktiva testtelefonnummer som inte går att ringa från officiella PTS-, NANPA-, Ofcom-, ACMA-, ARCEP- och BNetzA-serier i E.164, internationellt, nationellt eller siffror.",
+  "seoKeywords": {
+    "primary": "telefonnummer-generator",
+    "secondary": [
+      "fiktiva testnummer PTS",
+      "E.164-format",
+      "555 testnummer",
+      "slumpat testtelefonnummer"
+    ]
+  },
+  "meta": {
+    "title": "Telefonnummer-generator — Säkra PTS, E.164 & 555 Nummer",
+    "description": "Gratis telefonnummer-generator för QA och prototyper. Skapa 1–50 officiella nummer i E.164-format lokalt via Web Crypto med export till CSV, JSON och TXT."
+  },
+  "title": "Slumpmässig Telefonnummer-generator för Tester",
+  "subtitle": "Generera icke-uppringbara fiktiva testtelefonnummer hämtade uteslutande från telemyndigheters officiellt reserverade drama- och testserier – 100% lokalt i din webbläsare.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer & Säkerhetsgränser för Telefonnummer-generator",
+    "howTo": "Så Använder Du Vår Telefonnummer-generator",
+    "useCases": "QA-, API- & Prototypfall för Reserverade Testnummer",
+    "faq": "Vanliga Frågor om Telefonnummer-generator och PTS-serier"
+  },
+  "directAnswer": "En telefonnummer-generator skapar syntetiska, icke-uppringbara testnummer enbart från myndighetsreserverade serier som PTS +46 70 174 06 XX, NANPA 555-01XX, Ofcom 07700 900XXX, ACMA, ARCEP och BNetzA. Med webbläsarens Web Crypto getRandomValues() skapas 1 till 50 unika poster i E.164, internationellt, nationellt eller sifferformat utan serveruppladdning.",
+  "features": [
+    "Strikt begränsad till officiella drama- och testserier från telemyndigheter (PTS, NANPA, Ofcom, ACMA, ARCEP, BNetzA, japanskt 0000-prefix och ITU-T +999)",
+    "Fyra direkta utdataformat: ITU-T E.164 (+46701740642), internationellt läsbart, nationellt format och rena siffror",
+    "Batcher på 1 till 50 nummer med Web Crypto-förkastningssampling och Fisher-Yates-blandning för kompakt dubblettskydd",
+    "Egen säker E.164-mall låst till icke-tilldelningsbara prefix med automatisk kontroll på 7–15 siffror",
+    "Ett klick för kopiering av enskild rad, kopiera alla samt lokal nedladdning i TXT, CSV och JSON utan nätverksanrop"
+  ],
+  "quickFacts": [
+    {
+      "label": "Officiella Serier",
+      "value": "8 regionala serier + egen +999-testmall"
+    },
+    {
+      "label": "Utdataformat",
+      "value": "E.164, Internationellt, Nationellt & Siffror"
+    },
+    {
+      "label": "Batch & Unikhet",
+      "value": "1 till 50 unika eller upprepade testnummer"
+    },
+    {
+      "label": "Slump & Integritet",
+      "value": "Web Crypto CSPRNG · 100% lokalt · ej uppringbara"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj en officiellt reserverad testserie",
+      "description": "Välj en landserie från PTS, NANPA, Ofcom, ACMA, ARCEP, BNetzA, japanska 0000-platshållaren eller byt till den säkra +999-mallen."
+    },
+    {
+      "title": "Ställ in format, antal och dubblettfilter",
+      "description": "Välj E.164, internationellt, nationellt eller rena siffror, ange 1–50 nummer och behåll dubblettskyddet aktiverat."
+    },
+    {
+      "title": "Generera, kopiera eller exportera CSV, JSON och TXT",
+      "description": "Klicka på Generera Testnummer, klicka på en rad för att kopiera direkt eller ladda ner hela batchen som TXT, CSV eller JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "QA-formulär med slumpat testtelefonnummer",
+      "description": "Fyll registreringsformulär, kassasidor och automatiserade Cypress- eller Playwright-tester utan risk att ringa eller skicka SMS till riktiga personer."
+    },
+    {
+      "title": "API-payloads som kräver strikt E.164-format",
+      "description": "Validera backend-parsers, libphonenumber-normalisering och unika SQL-index med standardiserade +CC-strängar på upp till 15 siffror."
+    },
+    {
+      "title": "Manus och prototyper med fiktiva testnummer PTS och 555 testnummer",
+      "description": "Lägg tryggt in svenska PTS +46 70 174 06 XX, NANPA 555-0100–0199 eller Ofcom 07700 900XXX i skärmdumpar, Figma och filmmanus."
+    },
+    {
+      "title": "CRM-import med strukturerade testnummer-batcher",
+      "description": "Ladda ner strukturerad CSV eller JSON med upp till 50 olika regionala testnummer per körning för staging-databaser och kunddemos."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Kan denna telefonnummer-generator någonsin skapa riktiga personnummer?",
+      "answer": "Inga riktiga personnummer skapas någonsin. Varje förval är låst till serier som officiellt reserverats för fiktion och test av PTS, NANPA, Ofcom, ACMA, ARCEP, BNetzA eller icke-tilldelade prefix (+81 90-0000 och ITU-T +999)."
+    },
+    {
+      "question": "Kan fiktiva testnummer PTS eller 555 testnummer ta emot SMS eller OTP?",
+      "answer": "Reserverade fiktiva testnummer kan varken ringa, ta emot samtal eller ta emot SMS och OTP-koder. Operatörer håller dessa serier oroutade med avsikt så att QA-miljöer aldrig stör riktiga telefoner."
+    },
+    {
+      "question": "Vad är skillnaden mellan E.164-format och nationell formatering?",
+      "answer": "ITU-T E.164-format börjar med plustecken följt av landskod och abonnentsiffror utan mellanslag (t.ex. +46701740642, max 15 siffror). Nationellt format använder lokal nolla och skiljetecken som 070-174 06 42 eller (212) 555-0142."
+    },
+    {
+      "question": "Hur undviker ett slumpat testtelefonnummer dubbletter i små serier?",
+      "answer": "Webbläsarens window.crypto.getRandomValues() använder förkastningssampling utan modulobias. För kompakta serier upp till 1 000 nummer (som PTS Sverige med exakt 100 nummer) garanterar Fisher-Yates-blandning total unikhet."
+    },
+    {
+      "question": "Varför avvisar den egna mallen godtyckliga prefix?",
+      "answer": "Det egna E.164-läget tillämpar en strikt vitlista med säkra prefix—inklusive ITU-T +999 och officiella myndighetsserier—samt längdkontroll på 7–15 siffror för att förhindra riktiga nummer."
+    },
+    {
+      "question": "Skickar denna telefonnummer-generator testnummer eller mallar till servrar?",
+      "answer": "Ingen data lämnar någonsin din webbläsare. All kryptografisk Web Crypto-sampling, E.164-formatering, kopiering och export till TXT, CSV eller JSON sker 100% lokalt på din enhet utan serverloggar."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Officiella Fiktiva Testnummerserier från Telemyndigheter",
+    "tableIntro": "Referenstabell över nationellt reserverade drama- och QA-serier som verktyget använder för laglig och konfliktfri testning.",
+    "colCountry": "Land / Landskod",
+    "colRegulator": "Myndighet / Grund",
+    "colPattern": "Reserverat Mönster",
+    "colE164": "E.164-exempel",
+    "colPool": "Kapacitet",
+    "rows": [
+      {
+        "country": "USA / Kanada (+1)",
+        "regulator": "NANPA",
+        "pattern": "+1 (NPA) 555-01XX",
+        "e164Sample": "+12125550142",
+        "poolSize": "2 400"
+      },
+      {
+        "country": "UK Mobil (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 7700 900XXX",
+        "e164Sample": "+447700900318",
+        "poolSize": "1 000"
+      },
+      {
+        "country": "UK London Fast (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 20 7946 0XXX",
+        "e164Sample": "+442079460842",
+        "poolSize": "1 000"
+      },
+      {
+        "country": "Australien (+61)",
+        "regulator": "ACMA",
+        "pattern": "+61 491 570/571 XXX",
+        "e164Sample": "+61491570156",
+        "poolSize": "2 000"
+      },
+      {
+        "country": "Frankrike (+33)",
+        "regulator": "ARCEP",
+        "pattern": "+33 6 39 98 / 1 99 00 XX XX",
+        "e164Sample": "+33639981234",
+        "poolSize": "20 000"
+      },
+      {
+        "country": "Tyskland (+49)",
+        "regulator": "BNetzA",
+        "pattern": "+49 152 90182XXX / 30 23125XXX",
+        "e164Sample": "+4915290182410",
+        "poolSize": "2 000"
+      },
+      {
+        "country": "Japan (+81)",
+        "regulator": "Otilldelat 0000-prefix",
+        "pattern": "+81 90-0000-XXXX",
+        "e164Sample": "+819000004821",
+        "poolSize": "10 000"
+      },
+      {
+        "country": "Sverige (+46)",
+        "regulator": "PTS",
+        "pattern": "+46 70 174 06 XX",
+        "e164Sample": "+46701740642",
+        "poolSize": "100"
+      },
+      {
+        "country": "Generisk E.164 (+999)",
+        "regulator": "ITU-T otilldelad",
+        "pattern": "+999 555 01XX",
+        "e164Sample": "+9995550142",
+        "poolSize": "10–10^8"
+      }
+    ],
+    "tableNote": "Teknisk och integritetsgräns: varje nummer dras lokalt i webbläsaren via window.crypto.getRandomValues() förkastningssampling och laddas aldrig upp till någon server. USA/Kanada kombinerar 24 vanliga riktnummer (exklusive N11, 555 och 800/900) med NANPA 555-0100–0199; Japan använder det otilldelade 0000-prefixet. Inget nummer tillhör verkliga personer eller tar emot SMS/OTP.",
+    "comparisonTitle": "Jämförelse mellan E.164-standard, Visningsformat och Regex-gränstest",
+    "comparisonIntro": "Välj rätt format för varje mjukvarulager så att databaslagring, UI-inmatningsmasker och valideringstester förblir enhetliga.",
+    "comparisonCards": [
+      {
+        "title": "ITU-T E.164-standard",
+        "badge": "+46701740642",
+        "summary": "Kanonisk lagringssträng med plustecken, landskod och upp till 15 siffror helt utan mellanslag eller skiljetecken.",
+        "bestFor": "Bäst för: REST/GraphQL-API:er, unika SQL-index och libphonenumber."
+      },
+      {
+        "title": "Internationell & Nationell Visning",
+        "badge": "+46 70 174 06 42",
+        "summary": "Läsbar gruppering med mellanslag, parenteser, bindestreck och lokal nolla anpassad efter varje lands uppringningsvanor.",
+        "bestFor": "Bäst för: UI-platshållare, mask-QA, fakturor och filmmanus."
+      },
+      {
+        "title": "Regex- & Valideringsgränser",
+        "badge": "Siffror · +999 · 7–15",
+        "summary": "Rena siffersträngar och +999-mallar testar rensning av skiljetecken, maxlängd och landskodsruttning utan riktiga nummer.",
+        "bestFor": "Bäst för: regex-enhetstester, CSV-importörer och gränsfall."
+      }
+    ],
+    "relatedLinksIntro": "Behöver du fler syntetiska testdata för dina QA- och staging-miljöer?",
+    "linkUuid": "Slumpmässig UUID-generator",
+    "linkString": "Slumpmässig Sträng-generator",
+    "linkNumber": "Slumptalsgenerator",
+    "linkCountry": "Slumpmässig Land-generator"
+  },
+  "ui": {
+    "safetyBannerTitle": "Endast Officiellt Reserverade Fiktiva Testnummer — Inga Riktiga Abonnenter",
+    "safetyBannerBody": "Byggd enbart för mjukvaru-QA, formulärvalidering, UI-mockups och manus. Varje nummer kommer från en officiell testserie och kan inte ta emot samtal, SMS eller OTP.",
+    "regionLabel": "Land / Myndighetsreserverad Serie",
+    "regions": {
+      "us": {
+        "label": "USA / Kanada (+1)",
+        "shortLabel": "USA / CA (+1)"
+      },
+      "ukMobile": {
+        "label": "UK Mobil (+44)",
+        "shortLabel": "UK Mobil (+44)"
+      },
+      "ukLondon": {
+        "label": "UK London Fast (+44)",
+        "shortLabel": "London (+44)"
+      },
+      "au": {
+        "label": "Australien Mobil (+61)",
+        "shortLabel": "Australien (+61)"
+      },
+      "fr": {
+        "label": "Frankrike Mobil & Paris (+33)",
+        "shortLabel": "Frankrike (+33)"
+      },
+      "de": {
+        "label": "Tyskland Mobil & Berlin (+49)",
+        "shortLabel": "Tyskland (+49)"
+      },
+      "jp": {
+        "label": "Japan 0000-platshållare (+81)",
+        "shortLabel": "Japan (+81)"
+      },
+      "se": {
+        "label": "Sverige Mobil (+46)",
+        "shortLabel": "Sverige (+46)"
+      },
+      "generic": {
+        "label": "Egen E.164-testmall",
+        "shortLabel": "Egen Mall"
+      }
+    },
+    "customPatternLabel": "Icke-tilldelningsbart testmönster (använd X för slumpsiffror)",
+    "customPatternError": "Börja med ett säkert reserverat prefix (+999, +1 (NPA) 555-01XX, +44 7700 900, +61 491 570, +33 6 39 98, +46 70 174 06 eller +81 90-0000), ange 1–8 X och håll 7–15 siffror totalt.",
+    "customPatternInfo": "Giltig E.164-testmall: {digits} siffror · {pool} unika kombinationer",
+    "formatLabel": "Utdataformat",
+    "formats": {
+      "e164": {
+        "label": "E.164",
+        "sample": "+46701740642"
+      },
+      "international": {
+        "label": "Internationellt",
+        "sample": "+46 70 174 06 42"
+      },
+      "national": {
+        "label": "Nationellt",
+        "sample": "070-174 06 42"
+      },
+      "digits": {
+        "label": "Endast siffror",
+        "sample": "46701740642"
+      }
+    },
+    "countLabel": "Antal (1–{max})",
+    "countHint": "Generera mellan 1 och 50 reserverade testnummer per batch.",
+    "uniqueLabel": "Ta bort dubbletter i batchen",
+    "generateButton": "Generera Testnummer",
+    "clusterHint": "Bygger du en komplett QA-testdatauppsättning?",
+    "clusterUuidLink": "UUID-generator",
+    "clusterStringLink": "Sträng-generator",
+    "resultsTitle": "Genererade Testtelefonnummer",
+    "copyAll": "Kopiera alla",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportJson": "Exportera JSON",
+    "clearButton": "Rensa",
+    "dedupCappedNotice": "Dubblettskydd: du begärde {requested} unika nummer, men denna testmall rymmer bara {poolSize} kombinationer. Alla {generated} unika nummer genererades.",
+    "copyOneHint": "Klicka för att kopiera detta testtelefonnummer",
+    "copyItemLabel": "Kopiera testtelefonnummer {number}",
+    "copyOne": "Kopiera",
+    "empty": "Klicka på ”Generera Testnummer” för att skapa en ny batch.",
+    "statRegion": "Aktiv Serie",
+    "statFormat": "Format",
+    "statPoolSize": "Reserverad Pool",
+    "csvIndex": "#",
+    "csvFormatted": "Formaterat Nummer",
+    "csvE164": "E.164",
+    "csvRegion": "Region",
+    "csvRegulator": "Myndighet"
+  }
+}

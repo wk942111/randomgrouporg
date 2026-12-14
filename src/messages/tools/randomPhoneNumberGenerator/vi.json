@@ -1,0 +1,303 @@
+{
+  "name": "Trình Tạo Số Điện Thoại Ngẫu Nhiên",
+  "summary": "Tạo 1–50 số điện thoại kiểm thử giả lập không gọi được từ các dải số chính thức NANPA, Ofcom, ACMA, ARCEP, BNetzA và PTS theo chuẩn E.164, quốc tế, nội địa hoặc chữ số.",
+  "seoKeywords": {
+    "primary": "tạo số điện thoại",
+    "secondary": [
+      "số điện thoại ảo kiểm thử",
+      "định dạng E.164",
+      "dải số thử nghiệm 555",
+      "số giả lập cho QA"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Số Điện Thoại — Mã E.164 & Dải 555 An Toàn Cho QA",
+    "description": "Công cụ tạo số điện thoại miễn phí cho biểu mẫu QA và mockup. Xuất 1–50 số chuẩn định dạng E.164 từ dải chính thức qua Web Crypto cục bộ, hỗ trợ CSV, JSON, TXT."
+  },
+  "title": "Công Cụ Tạo Số Điện Thoại Kiểm Thử Ngẫu Nhiên",
+  "subtitle": "Sinh số kiểm thử giả lập không gọi được chỉ từ dải dự phòng chính thức của cơ quan viễn thông, chạy 100% trên trình duyệt.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Kỹ Thuật & Giới Hạn An Toàn",
+    "howTo": "Hướng Dẫn Sử Dụng Trình Tạo Số Điện Thoại",
+    "useCases": "Tình Huống QA, API & Mockup Với Dải Thử Nghiệm",
+    "faq": "Câu Hỏi Thường Gặp Về Tạo Số Điện Thoại Kiểm Thử"
+  },
+  "directAnswer": "Công cụ tạo số điện thoại sinh dải số kiểm thử không gọi được chỉ từ dải NANPA 555-01XX, Ofcom 07700 900XXX, ACMA, ARCEP, BNetzA và PTS. Dùng Web Crypto getRandomValues() trên trình duyệt để xuất 1–50 số không trùng theo E.164, quốc tế, nội địa hoặc chữ số, không gửi máy chủ.",
+  "features": [
+    "Giới hạn nghiêm ngặt trong các dải số hư cấu chính thức do cơ quan viễn thông công bố (NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS, đầu số giữ chỗ 0000 Nhật Bản và ITU-T +999)",
+    "Chuyển đổi tức thì 4 định dạng đầu ra: chuẩn ITU-T E.164 (+12125550142), định dạng quốc tế dễ đọc, định dạng nội địa và chuỗi chỉ gồm chữ số",
+    "Tạo hàng loạt từ 1 đến 50 số bằng lấy mẫu loại bỏ Web Crypto và xáo trộn Fisher-Yates nhằm khử trùng lặp tuyệt đối trên dải nhỏ",
+    "Mẫu E.164 tùy chỉnh khóa chặt theo danh sách tiền tố không cấp phát và kiểm tra tự động độ dài 7 đến 15 chữ số",
+    "Sao chép từng dòng chỉ với một cú nhấp, sao chép toàn bộ và tải xuống cục bộ định dạng TXT, CSV, JSON hoàn toàn không phát sinh kết nối mạng"
+  ],
+  "quickFacts": [
+    {
+      "label": "Dải Số Chính Thức",
+      "value": "8 dải khu vực + mẫu tùy chỉnh +999"
+    },
+    {
+      "label": "Định Dạng Đầu Ra",
+      "value": "E.164, Quốc tế, Nội địa và Chữ số thuần"
+    },
+    {
+      "label": "Số Lượng & Khử Trùng",
+      "value": "1 đến 50 số duy nhất hoặc cho phép lặp"
+    },
+    {
+      "label": "Ngẫu Nhiên & Riêng Tư",
+      "value": "Web Crypto CSPRNG · 100% cục bộ · không gọi được"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn dải số kiểm thử chính thức",
+      "description": "Chọn NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS, giữ chỗ 0000 Nhật Bản hoặc mẫu +999."
+    },
+    {
+      "title": "Đặt định dạng, số lượng và khử trùng",
+      "description": "Chọn E.164, quốc tế, nội địa hoặc chữ số, đặt 1–50 số và bật loại bỏ trùng lặp."
+    },
+    {
+      "title": "Tạo, sao chép hoặc xuất CSV/JSON/TXT",
+      "description": "Nhấn sinh số, nhấp từng dòng để sao chép hoặc tải cả danh sách dạng TXT, CSV, JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Biểu mẫu đăng ký với số giả lập cho QA",
+      "description": "Điền form và test Cypress/Playwright mà không gọi nhầm hay gửi SMS tới thuê bao thật."
+    },
+    {
+      "title": "Payload API dùng chuẩn định dạng E.164",
+      "description": "Kiểm tra parser, libphonenumber và khóa duy nhất SQL với chuỗi +CC tối đa 15 chữ số."
+    },
+    {
+      "title": "Kịch bản và UI với dải số thử nghiệm 555",
+      "description": "Dùng NANPA 555-01XX hoặc Ofcom 07700 900XXX trong ảnh chụp màn hình, Figma và kịch bản."
+    },
+    {
+      "title": "Nạp CRM bằng số điện thoại ảo kiểm thử",
+      "description": "Xuất CSV hoặc JSON tối đa 50 bản ghi khác nhau mỗi lần cho staging và demo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Số điện thoại ảo kiểm thử có trùng thuê bao thật không?",
+      "answer": "Không sinh số thật. Mọi cấu hình khóa chặt vào dải chính thức NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS cùng +81 90-0000 và ITU-T +999."
+    },
+    {
+      "question": "Dải số thử nghiệm 555 có nhận SMS hay OTP không?",
+      "answer": "Các số dự phòng không nhận cuộc gọi, SMS hay OTP vì nhà mạng không định tuyến những dải này."
+    },
+    {
+      "question": "Định dạng E.164 khác định dạng nội địa ra sao?",
+      "answer": "E.164 gồm dấu + kèm mã quốc gia và tối đa 15 chữ số liền nhau (+12125550142); định dạng nội địa có số 0 và dấu tách như 07700 900123."
+    },
+    {
+      "question": "Thuật toán nào tạo số điện thoại không trùng trên dải nhỏ?",
+      "answer": "window.crypto.getRandomValues() lấy mẫu loại bỏ không lệch modulo; dải ≤1.000 số như PTS Thụy Điển (100 số) dùng xáo trộn Fisher-Yates."
+    },
+    {
+      "question": "Vì sao mẫu tùy chỉnh chỉ cho phép tiền tố số giả lập cho QA?",
+      "answer": "Danh sách trắng chỉ mở +999 và dải chính thức cùng giới hạn 7–15 chữ số để tránh rò rỉ vào số thật."
+    },
+    {
+      "question": "Dữ liệu tạo ra có gửi lên máy chủ không?",
+      "answer": "Không gửi dữ liệu ra ngoài. Toàn bộ Web Crypto, định dạng và xuất TXT/CSV/JSON chạy 100% cục bộ trên trình duyệt."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Bảng Dải Số Hư Cấu Chính Thức Của Cơ Quan Viễn Thông",
+    "tableIntro": "Tham chiếu các dải số kiểm thử được cơ quan viễn thông dành riêng cho QA và sản phẩm.",
+    "colCountry": "Quốc Gia / Mã",
+    "colRegulator": "Cơ Quan",
+    "colPattern": "Mẫu Dự Phòng",
+    "colE164": "Ví Dụ E.164",
+    "colPool": "Dung Lượng",
+    "rows": [
+      {
+        "country": "Mỹ / Canada (+1)",
+        "regulator": "NANPA",
+        "pattern": "+1 (NPA) 555-01XX",
+        "e164Sample": "+12125550142",
+        "poolSize": "2.400"
+      },
+      {
+        "country": "Anh Di Động (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 7700 900XXX",
+        "e164Sample": "+447700900318",
+        "poolSize": "1.000"
+      },
+      {
+        "country": "Anh London (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 20 7946 0XXX",
+        "e164Sample": "+442079460842",
+        "poolSize": "1.000"
+      },
+      {
+        "country": "Úc (+61)",
+        "regulator": "ACMA",
+        "pattern": "+61 491 570/571 XXX",
+        "e164Sample": "+61491570156",
+        "poolSize": "2.000"
+      },
+      {
+        "country": "Pháp (+33)",
+        "regulator": "ARCEP",
+        "pattern": "+33 6 39 98 / 1 99 00 XX XX",
+        "e164Sample": "+33639981234",
+        "poolSize": "20.000"
+      },
+      {
+        "country": "Đức (+49)",
+        "regulator": "BNetzA",
+        "pattern": "+49 152 90182XXX / 30 23125XXX",
+        "e164Sample": "+4915290182410",
+        "poolSize": "2.000"
+      },
+      {
+        "country": "Nhật Bản (+81)",
+        "regulator": "Đầu 0000",
+        "pattern": "+81 90-0000-XXXX",
+        "e164Sample": "+819000004821",
+        "poolSize": "10.000"
+      },
+      {
+        "country": "Thụy Điển (+46)",
+        "regulator": "PTS",
+        "pattern": "+46 70 174 06 XX",
+        "e164Sample": "+46701740642",
+        "poolSize": "100"
+      },
+      {
+        "country": "E.164 (+999)",
+        "regulator": "ITU-T",
+        "pattern": "+999 555 01XX",
+        "e164Sample": "+9995550142",
+        "poolSize": "10–10^8"
+      }
+    ],
+    "tableNote": "Ranh giới kỹ thuật và bảo mật: mọi số kiểm thử đều được trích chọn cục bộ trong trình duyệt bằng thuật toán lấy mẫu loại bỏ window.crypto.getRandomValues() và không bao giờ gửi lên bất kỳ máy chủ nào. Dải Mỹ và Canada chỉ ghép 24 mã vùng địa lý hợp lệ với khối dự phòng NANPA 555-0100 đến 555-0199; Nhật Bản dùng tiền tố 0000 chưa cấp phát; toàn bộ đều không thuộc về cá nhân thực và không thể nhận cuộc gọi, tin nhắn SMS hay mã xác thực OTP.",
+    "comparisonTitle": "So Sánh Chuẩn E.164, Hiển Thị Và Kiểm Thử Regex",
+    "comparisonIntro": "Chọn định dạng phù hợp cho lưu trữ cơ sở dữ liệu, mặt nạ UI và kiểm thử biểu thức chính quy.",
+    "comparisonCards": [
+      {
+        "title": "Chuẩn ITU-T E.164",
+        "badge": "+12125550142",
+        "summary": "Dấu + kèm mã quốc gia và tối đa 15 chữ số liền nhau không dấu cách.",
+        "bestFor": "Phù hợp: API, khóa duy nhất SQL, libphonenumber."
+      },
+      {
+        "title": "Hiển Thị Quốc Tế & Nội Địa",
+        "badge": "+1 (212) 555-0142",
+        "summary": "Thêm khoảng trắng, ngoặc, gạch nối và số 0 theo thói quen từng nước.",
+        "bestFor": "Phù hợp: UI placeholder, QA mặt nạ nhập liệu, kịch bản."
+      },
+      {
+        "title": "Biên Regex & Xác Thực",
+        "badge": "Chữ số · +999 · 7–15",
+        "summary": "Chữ số thuần và mẫu +999 kiểm tra lọc dấu câu và giới hạn độ dài an toàn.",
+        "bestFor": "Phù hợp: unit test regex, nhập CSV và trường hợp biên."
+      }
+    ],
+    "relatedLinksIntro": "Bạn cần thêm dữ liệu giả lập đồng bộ cho quy trình kiểm thử QA và staging?",
+    "linkUuid": "Trình Tạo UUID Ngẫu Nhiên",
+    "linkString": "Trình Tạo Chuỗi Ngẫu Nhiên",
+    "linkNumber": "Trình Tạo Số Ngẫu Nhiên",
+    "linkCountry": "Trình Tạo Quốc Gia Ngẫu Nhiên"
+  },
+  "ui": {
+    "safetyBannerTitle": "Chỉ Tạo Số Kiểm Thử Hư Cấu Chính Thức — Không Phải Số Cá Nhân Thật",
+    "safetyBannerBody": "Thiết kế riêng cho QA phần mềm, kiểm thử biểu mẫu, mockup giao diện và kịch bản. Toàn bộ số đều lấy từ dải dự phòng của cơ quan viễn thông và không nhận được cuộc gọi, SMS hay OTP.",
+    "regionLabel": "Quốc Gia / Dải Số Dự Phòng Chính Thức",
+    "regions": {
+      "us": {
+        "label": "Mỹ / Canada (+1)",
+        "shortLabel": "Mỹ / CA (+1)"
+      },
+      "ukMobile": {
+        "label": "Anh Di Động (+44)",
+        "shortLabel": "Anh Di Động (+44)"
+      },
+      "ukLondon": {
+        "label": "Anh Cố Định London (+44)",
+        "shortLabel": "London (+44)"
+      },
+      "au": {
+        "label": "Úc Di Động (+61)",
+        "shortLabel": "Úc (+61)"
+      },
+      "fr": {
+        "label": "Pháp Di Động & Paris (+33)",
+        "shortLabel": "Pháp (+33)"
+      },
+      "de": {
+        "label": "Đức Di Động & Berlin (+49)",
+        "shortLabel": "Đức (+49)"
+      },
+      "jp": {
+        "label": "Nhật Bản Giữ Chỗ 0000 (+81)",
+        "shortLabel": "Nhật Bản (+81)"
+      },
+      "se": {
+        "label": "Thụy Điển Di Động (+46)",
+        "shortLabel": "Thụy Điển (+46)"
+      },
+      "generic": {
+        "label": "Mẫu E.164 Kiểm Thử Tùy Chỉnh",
+        "shortLabel": "Mẫu Tùy Chỉnh"
+      }
+    },
+    "customPatternLabel": "Mẫu Không Cấp Phát (dùng X cho chữ số ngẫu nhiên)",
+    "customPatternError": "Hãy bắt đầu bằng tiền tố dự phòng an toàn (+999, +1 (NPA) 555-01XX, +44 7700 900, +61 491 570, +33 6 39 98, +46 70 174 06 hoặc +81 90-0000), gồm 1–8 ký tự X và tổng cộng 7–15 chữ số.",
+    "customPatternInfo": "Mẫu E.164 hợp lệ: {digits} chữ số · {pool} tổ hợp duy nhất",
+    "formatLabel": "Định Dạng Đầu Ra",
+    "formats": {
+      "e164": {
+        "label": "E.164",
+        "sample": "+12125550142"
+      },
+      "international": {
+        "label": "Quốc tế",
+        "sample": "+1 (212) 555-0142"
+      },
+      "national": {
+        "label": "Nội địa",
+        "sample": "(212) 555-0142"
+      },
+      "digits": {
+        "label": "Chỉ chữ số",
+        "sample": "12125550142"
+      }
+    },
+    "countLabel": "Số Lượng (1–{max})",
+    "countHint": "Sinh từ 1 đến 50 số kiểm thử dự phòng mỗi đợt.",
+    "uniqueLabel": "Loại bỏ số trùng trong cùng đợt",
+    "generateButton": "Tạo Số Kiểm Thử",
+    "clusterHint": "Đang xây dựng bộ dữ liệu QA hoàn chỉnh?",
+    "clusterUuidLink": "Trình Tạo UUID",
+    "clusterStringLink": "Trình Tạo Chuỗi",
+    "resultsTitle": "Danh Sách Số Kiểm Thử Đã Tạo",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "exportJson": "Xuất JSON",
+    "clearButton": "Xóa",
+    "dedupCappedNotice": "Bảo vệ khử trùng lặp: bạn yêu cầu {requested} số duy nhất nhưng mẫu hiện tại chỉ có {poolSize} tổ hợp. Đã xuất toàn bộ {generated} số duy nhất.",
+    "copyOneHint": "Nhấp để sao chép số kiểm thử này",
+    "copyItemLabel": "Sao chép số kiểm thử thứ {number}",
+    "copyOne": "Sao chép",
+    "empty": "Nhấn «Tạo Số Kiểm Thử» để sinh một danh sách mới.",
+    "statRegion": "Dải Đang Chọn",
+    "statFormat": "Định Dạng",
+    "statPoolSize": "Dung Lượng Dải",
+    "csvIndex": "#",
+    "csvFormatted": "Số Định Dạng",
+    "csvE164": "E.164",
+    "csvRegion": "Khu Vực",
+    "csvRegulator": "Cơ Quan"
+  }
+}

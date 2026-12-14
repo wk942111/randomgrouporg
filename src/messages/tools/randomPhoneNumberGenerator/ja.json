@@ -1,0 +1,303 @@
+{
+  "name": "ランダム電話番号ジェネレーター",
+  "summary": "NANPA・Ofcom・ACMA・ARCEP・BNetzA・PTS の公式予約架空テスト番号帯から安全なテスト電話番号を 1〜50 件ローカル生成。E.164・国際・国内・数字出力と CSV/JSON/TXT に対応。",
+  "seoKeywords": {
+    "primary": "電話番号ジェネレーター",
+    "secondary": [
+      "テスト用ダミー電話番号",
+      "E.164 国際形式",
+      "555 架空テスト番号",
+      "フォーム検証用番号"
+    ]
+  },
+  "meta": {
+    "title": "電話番号ジェネレーター — 安全な E.164・555 架空テスト番号",
+    "description": "無料の電話番号ジェネレーターで QA 検証向けの E.164 国際形式テスト番号を 1〜50 件生成。公式予約番号帯のみを使用し Web Crypto でローカル完結、CSV/JSON/TXT 出力対応。"
+  },
+  "title": "ランダム電話番号ジェネレーター",
+  "subtitle": "各国通信規制当局が公式予約した発信不可の架空テスト番号帯のみをブラウザ内で安全に生成。QA フォーム検証や UI モックアップに最適です。",
+  "sectionTitles": {
+    "quickFacts": "電話番号ジェネレーターの仕様と安全範囲",
+    "howTo": "電話番号ジェネレーターの使い方",
+    "useCases": "公式予約テスト番号帯の主な開発・検証用途",
+    "faq": "電話番号ジェネレーターと通信規制に関するよくある質問"
+  },
+  "directAnswer": "電話番号ジェネレーターは NANPA 555-01XX、Ofcom 07700 900XXX、ACMA、ARCEP、BNetzA、PTS の公式予約番号帯のみから発信不可のテスト番号を生成します。Web Crypto getRandomValues() で 1〜50 件をローカル出力し、E.164・国際・国内・数字形式に対応、サーバー送信ゼロです。",
+  "features": [
+    "各国通信規制当局の公式架空・テスト予約番号帯のみに厳格限定（NANPA・Ofcom・ACMA・ARCEP・BNetzA・PTS・日本 0000 プレースホルダー・ITU-T +999）",
+    "4 種類の形式を即時切替：ITU-T E.164（+12125550142）、国際表記、国内表記、ハイフンなし数字のみ",
+    "Web Crypto 棄却サンプリングにより 1〜50 件を偏りなく抽出、小規模プールは Fisher-Yates シャッフルで完全重複排除",
+    "未割り当て予約プレフィックスにロックされたカスタム E.164 テストテンプレート（最大 15 桁検証付き）",
+    "1 行クリックコピーに加え、全件コピーと TXT・CSV・JSON ローカルダウンロードに対応し通信ゼロで完結"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応公式テスト帯",
+      "value": "8 地域プリセット + カスタム +999 テンプレート"
+    },
+    {
+      "label": "出力フォーマット",
+      "value": "E.164・国際表記・国内表記・数字のみ"
+    },
+    {
+      "label": "件数と重複排除",
+      "value": "1〜50 件一括生成・バッチ内重複排除対応"
+    },
+    {
+      "label": "乱数とプライバシー",
+      "value": "Web Crypto ローカル完結・発信不可・送信ゼロ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "公式予約テスト番号帯を選択",
+      "description": "NANPA・Ofcom・ACMA・ARCEP・BNetzA・PTS・日本 0000 プレースホルダー・+999 テンプレートから選びます。"
+    },
+    {
+      "title": "形式・件数・重複排除を設定",
+      "description": "E.164・国際・国内・数字のみを切り替え、1〜50 件と重複排除を指定します。"
+    },
+    {
+      "title": "生成して CSV/JSON/TXT 出力",
+      "description": "生成後に各行をクリックコピー、または TXT・CSV・JSON で一括保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "登録画面のフォーム検証用番号データ",
+      "description": "登録フォームや Playwright/Cypress テストに発信不可番号を使い、実在ユーザーへの誤連絡を防ぎます。"
+    },
+    {
+      "title": "API 向けの E.164 国際形式検証",
+      "description": "先頭 + と国番号・最大 15 桁の標準 E.164 で libphonenumber や DB ユニーク制約を検証します。"
+    },
+    {
+      "title": "脚本・UI モック用 555 架空テスト番号",
+      "description": "NANPA 555-01XX や Ofcom 07700 900XXX を画面設計や脚本に安全に配置できます。"
+    },
+    {
+      "title": "CRM 向けテスト用ダミー電話番号一括生成",
+      "description": "重複のない多国籍テスト番号を最大 50 件まとめ、CSV や JSON でステージング環境へ投入できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "テスト用ダミー電話番号が実在個人と一致しますか？",
+      "answer": "実在の契約番号は生成されません。全プリセットは NANPA・Ofcom・ACMA・ARCEP・BNetzA・PTS の公式予約帯、日本 0000 局番、ITU-T +999 に厳格限定されています。"
+    },
+    {
+      "question": "555 架空テスト番号で SMS や OTP は受信できますか？",
+      "answer": "公式予約の架空番号では通話や SMS・OTP 認証コードは受信できません。キャリア側で非ルーティング扱いとなっており実端末へ影響しません。"
+    },
+    {
+      "question": "E.164 国際形式と国内表記の違いは？",
+      "answer": "E.164 は + と国番号・加入者数字のみで構成される最大 15 桁の標準表記（例: +12125550142）です。国内表記は 090-0000-1234 など画面表示向きです。"
+    },
+    {
+      "question": "乱数アルゴリズムと小規模プールの重複排除方法は？",
+      "answer": "window.crypto.getRandomValues() の棄却サンプリングで偏りを排除します。スウェーデン PTS（100 件）など 1,000 件以下のプールは Fisher-Yates シャッフルで完全重複排除します。"
+    },
+    {
+      "question": "カスタムテンプレートでフォーム検証用番号以外のプレフィックスが弾かれる理由は？",
+      "answer": "ITU-T +999 と各国公式テストプレフィックスのみを許可するホワイトリストと 7〜15 桁検証により、実在番号の誤生成を防ぎます。"
+    },
+    {
+      "question": "生成データやテンプレートはサーバーへ送信されますか？",
+      "answer": "外部送信は一切ありません。Web Crypto 乱数抽出、E.164 整形、コピー、TXT・CSV・JSON 出力まですべてブラウザ内でローカル完結します。"
+    }
+  ],
+  "guide": {
+    "tableTitle": "各国規制当局の公式架空・テスト予約番号帯一覧",
+    "tableIntro": "開発・QA・UI 設計・脚本で安全に使える各国の公式予約テスト番号帯とプール容量の一覧です。",
+    "colCountry": "国 / 国番号",
+    "colRegulator": "規制当局",
+    "colPattern": "予約パターン",
+    "colE164": "E.164 例",
+    "colPool": "容量",
+    "rows": [
+      {
+        "country": "米国・カナダ (+1)",
+        "regulator": "NANPA",
+        "pattern": "+1 (NPA) 555-01XX",
+        "e164Sample": "+12125550142",
+        "poolSize": "2,400"
+      },
+      {
+        "country": "英国モバイル (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 7700 900XXX",
+        "e164Sample": "+447700900318",
+        "poolSize": "1,000"
+      },
+      {
+        "country": "英国ロンドン (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 20 7946 0XXX",
+        "e164Sample": "+442079460842",
+        "poolSize": "1,000"
+      },
+      {
+        "country": "豪州モバイル (+61)",
+        "regulator": "ACMA",
+        "pattern": "+61 491 570/571 XXX",
+        "e164Sample": "+61491570156",
+        "poolSize": "2,000"
+      },
+      {
+        "country": "フランス (+33)",
+        "regulator": "ARCEP",
+        "pattern": "+33 6 39 98 / 1 99 00 XX XX",
+        "e164Sample": "+33639981234",
+        "poolSize": "20,000"
+      },
+      {
+        "country": "ドイツ (+49)",
+        "regulator": "BNetzA",
+        "pattern": "+49 152 90182XXX / 30 23125XXX",
+        "e164Sample": "+4915290182410",
+        "poolSize": "2,000"
+      },
+      {
+        "country": "日本例 (+81)",
+        "regulator": "未割り当て 0000",
+        "pattern": "+81 90-0000-XXXX",
+        "e164Sample": "+819000004821",
+        "poolSize": "10,000"
+      },
+      {
+        "country": "スウェーデン (+46)",
+        "regulator": "PTS",
+        "pattern": "+46 70 174 06 XX",
+        "e164Sample": "+46701740642",
+        "poolSize": "100"
+      },
+      {
+        "country": "汎用 E.164 (+999)",
+        "regulator": "ITU-T 未割り当て",
+        "pattern": "+999 555 01XX",
+        "e164Sample": "+9995550142",
+        "poolSize": "10–10^8"
+      }
+    ],
+    "tableNote": "技術・プライバシー境界：全番号をブラウザの window.crypto.getRandomValues() 棄却サンプリングでローカル生成しサーバー送信ゼロ。北米は 24 主要市外局番と NANPA 555-0100–0199 を組合せ、日本は未割り当て 0000 局番を使用。実在個人番号ではなく SMS/OTP 受信も不可です。",
+    "comparisonTitle": "E.164 標準・表示形式・正規表現境界テスト比較",
+    "comparisonIntro": "システム層に合わせて出力形式を選ぶことで検証を安全に統一できます。",
+    "comparisonCards": [
+      {
+        "title": "ITU-T E.164 標準",
+        "badge": "+12125550142",
+        "summary": "先頭 +・国番号・最大 15 桁の記号なし正規表現です。",
+        "bestFor": "用途：API、DB ユニークキー、libphonenumber。"
+      },
+      {
+        "title": "国際・国内可読形式",
+        "badge": "+1 (212) 555-0142",
+        "summary": "各国の括弧・ハイフン・国内 0 付きの読みやすい表記です。",
+        "bestFor": "用途：UI プレースホルダー、入力マスク QA、脚本。"
+      },
+      {
+        "title": "正規表現・境界検証",
+        "badge": "数字・+999・7–15 桁",
+        "summary": "数字列と +999 テンプレートで記号除去と桁数制限を安全検証。",
+        "bestFor": "用途：正規表現単体テスト、CSV 検証、境界アサーション。"
+      }
+    ],
+    "relatedLinksIntro": "QA やステージング環境向けの関連ダミーデータも生成しますか？",
+    "linkUuid": "ランダム UUID ジェネレーター",
+    "linkString": "ランダム文字列ジェネレーター",
+    "linkNumber": "乱数ジェネレーター",
+    "linkCountry": "ランダム国名ジェネレーター"
+  },
+  "ui": {
+    "safetyBannerTitle": "公式予約の架空テスト番号のみ生成 — 実在の個人番号ではありません",
+    "safetyBannerBody": "ソフトウェア QA・フォーム検証・UI モックアップ・脚本用途専用です。すべて各国通信規制当局の予約テスト番号帯から生成され、通話・SMS・OTP 認証には使用できません。",
+    "regionLabel": "国・地域 / 規制当局の予約テスト帯",
+    "regions": {
+      "us": {
+        "label": "米国 / カナダ (+1)",
+        "shortLabel": "米国・カナダ (+1)"
+      },
+      "ukMobile": {
+        "label": "英国モバイル (+44)",
+        "shortLabel": "英国携帯 (+44)"
+      },
+      "ukLondon": {
+        "label": "英国ロンドン固定電話 (+44)",
+        "shortLabel": "ロンドン固定 (+44)"
+      },
+      "au": {
+        "label": "オーストラリア携帯 (+61)",
+        "shortLabel": "豪州 (+61)"
+      },
+      "fr": {
+        "label": "フランス携帯・パリ固定 (+33)",
+        "shortLabel": "フランス (+33)"
+      },
+      "de": {
+        "label": "ドイツ携帯・ベルリン固定 (+49)",
+        "shortLabel": "ドイツ (+49)"
+      },
+      "jp": {
+        "label": "日本テスト用 0000 プレースホルダー (+81)",
+        "shortLabel": "日本プレースホルダー (+81)"
+      },
+      "se": {
+        "label": "スウェーデン携帯 (+46)",
+        "shortLabel": "スウェーデン (+46)"
+      },
+      "generic": {
+        "label": "カスタム E.164 テストテンプレート",
+        "shortLabel": "カスタムテスト"
+      }
+    },
+    "customPatternLabel": "未割り当てテスト番号パターン（ランダム桁は X で指定）",
+    "customPatternError": "安全な予約プレフィックス（+999、+1 (NPA) 555-01XX、+44 7700 900、+61 491 570、+33 6 39 98、+46 70 174 06、+81 90-0000）で開始し、1〜8 個の X を含め、総桁数を 7〜15 桁にしてください。",
+    "customPatternInfo": "有効な E.164 テストテンプレート：計 {digits} 桁・ユニーク組み合わせ {pool} 件",
+    "formatLabel": "出力フォーマット",
+    "formats": {
+      "e164": {
+        "label": "E.164 標準",
+        "sample": "+12125550142"
+      },
+      "international": {
+        "label": "国際表記",
+        "sample": "+1 (212) 555-0142"
+      },
+      "national": {
+        "label": "国内表記",
+        "sample": "(212) 555-0142"
+      },
+      "digits": {
+        "label": "数字のみ",
+        "sample": "12125550142"
+      }
+    },
+    "countLabel": "生成件数（1–{max}）",
+    "countHint": "1 回のバッチで 1〜50 件の公式予約テスト番号を生成できます。",
+    "uniqueLabel": "バッチ内の重複を除外する",
+    "generateButton": "テスト番号を生成",
+    "clusterHint": "QA テストデータを一式そろえますか？",
+    "clusterUuidLink": "UUID ジェネレーター",
+    "clusterStringLink": "文字列ジェネレーター",
+    "resultsTitle": "生成されたテスト電話番号",
+    "copyAll": "すべてコピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "exportJson": "JSON 出力",
+    "clearButton": "クリア",
+    "dedupCappedNotice": "重複排除の上限保護：{requested} 件のユニーク番号が指定されましたが、このテンプレートの容量は {poolSize} 件のため、全 {generated} 件のユニーク番号を出力しました。",
+    "copyOneHint": "クリックしてこのテスト電話番号をコピー",
+    "copyItemLabel": "{number} 番目のテスト電話番号をコピー",
+    "copyOne": "コピー",
+    "empty": "「テスト番号を生成」をクリックして新しいバッチを作成してください。",
+    "statRegion": "選択中の番号帯",
+    "statFormat": "出力形式",
+    "statPoolSize": "予約プール容量",
+    "csvIndex": "#",
+    "csvFormatted": "整形済み番号",
+    "csvE164": "E.164",
+    "csvRegion": "国・地域",
+    "csvRegulator": "規制当局"
+  }
+}

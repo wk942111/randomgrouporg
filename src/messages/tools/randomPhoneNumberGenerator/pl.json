@@ -1,0 +1,303 @@
+{
+  "name": "Losowy Generator Numerów Telefonu",
+  "summary": "Wygeneruj 1–50 bezpiecznych, fikcyjnych numerów testowych z oficjalnych zakresów NANPA, Ofcom, ACMA, ARCEP, BNetzA i PTS w formacie E.164, międzynarodowym, krajowym lub cyfr.",
+  "seoKeywords": {
+    "primary": "generator numerów telefonu",
+    "secondary": [
+      "fikcyjny numer do testów",
+      "format E.164",
+      "numery testowe 555",
+      "losowy numer testowy"
+    ]
+  },
+  "meta": {
+    "title": "Generator Numerów Telefonu — Bezpieczne E.164 i 555",
+    "description": "Darmowy generator numerów telefonu do QA: twórz 1–50 oficjalnych numerów w formacie E.164 lokalnie przez Web Crypto z eksportem CSV, JSON i TXT."
+  },
+  "title": "Losowy Generator Numerów Telefonu do Testów",
+  "subtitle": "Twórz fikcyjne, nieaktywne numery testowe wyłącznie z oficjalnych pul zarezerwowanych przez regulatorów telekomunikacyjnych w Ameryce Północnej, Europie, Australii i Japonii—100% lokalnie w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja i Zakres Bezpieczeństwa Generatora Numerów Telefonu",
+    "howTo": "Jak Korzystać z Narzędzia Generator Numerów Telefonu",
+    "useCases": "Zastosowania QA, API i Makiet dla Numerów Testowych",
+    "faq": "FAQ: Generator Numerów Telefonu i Zgodność Telekomunikacyjna"
+  },
+  "directAnswer": "Generator numerów telefonu tworzy syntetyczne, niedostępne do połączeń numery testowe wyłącznie z oficjalnych pul regulatorów, takich jak NANPA 555-01XX, Ofcom 07700 900XXX, ACMA, ARCEP, BNetzA i PTS. Dzięki lokalnemu Web Crypto getRandomValues() zwraca od 1 do 50 unikalnych pozycji w formacie E.164, międzynarodowym, krajowym lub samych cyfr bez wysyłania danych na serwer.",
+  "features": [
+    "Ściśle ograniczony do oficjalnych bloków fikcyjnych i testowych regulatorów (NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS, japoński prefiks 0000 oraz ITU-T +999)",
+    "Cztery natychmiastowe formaty wyjściowe: ITU-T E.164 (+12125550142), międzynarodowy czytelny, krajowy oraz same cyfry",
+    "Partie od 1 do 50 pozycji z próbkowaniem przez odrzucanie Web Crypto i tasowaniem Fisher-Yates dla małych pul",
+    "Własny bezpieczny wzorzec E.164 z białą listą nieprzydzielonych prefiksów i automatyczną kontrolą długości 7–15 cyfr",
+    "Kopiowanie pojedynczego wiersza jednym kliknięciem, kopiowanie zbiorcze oraz lokalny eksport TXT, CSV i JSON bez zapytań sieciowych"
+  ],
+  "quickFacts": [
+    {
+      "label": "Oficjalne Zakresy",
+      "value": "8 pul regionalnych + własny szablon +999"
+    },
+    {
+      "label": "Formaty Wyjściowe",
+      "value": "E.164, Międzynarodowy, Krajowy i Cyfry"
+    },
+    {
+      "label": "Partia i Deduplikacja",
+      "value": "1–50 unikalnych lub powtarzalnych numerów"
+    },
+    {
+      "label": "Losowość i Prywatność",
+      "value": "Web Crypto CSPRNG · 100% lokalnie · brak połączeń"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz oficjalny zakres testowy regulatora",
+      "description": "Wskaż pulę NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS, japoński zastępnik 0000 lub bezpieczny szablon własny +999."
+    },
+    {
+      "title": "Ustaw format, liczbę pozycji i deduplikację",
+      "description": "Przełącz między E.164, formatem międzynarodowym, krajowym lub cyframi, wybierz 1–50 numerów i zostaw włączone usuwanie duplikatów."
+    },
+    {
+      "title": "Wygeneruj, skopiuj lub wyeksportuj CSV, JSON i TXT",
+      "description": "Kliknij Generuj Numery Testowe, skopiuj wybrany wiersz jednym kliknięciem albo pobierz cały zestaw jako TXT, CSV lub JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Formularze QA wykorzystujące fikcyjny numer do testów",
+      "description": "Wypełniaj formularze rejestracji, ekrany płatności i testy Cypress lub Playwright bez ryzyka wykonania połączenia lub wysłania SMS do prawdziwych abonentów."
+    },
+    {
+      "title": "Ładunki API wymagające ścisłego formatu E.164",
+      "description": "Weryfikuj parsery backendowe, normalizację libphonenumber oraz unikalne indeksy SQL za pomocą poprawnych ciągów +CC do 15 cyfr."
+    },
+    {
+      "title": "Scenariusze filmowe i makiety UI z numery testowe 555",
+      "description": "Bezpiecznie umieszczaj oficjalne numery NANPA 555-0100–0199 lub Ofcom 07700 900XXX w zrzutach ekranu, projektach Figma i rekwizytach."
+    },
+    {
+      "title": "Zasilanie CRM przez losowy numer testowy w partiach",
+      "description": "Eksportuj ustrukturyzowane pliki CSV lub JSON zawierające do 50 unikalnych numerów regionalnych na jedno uruchomienie dla środowisk stagingowych."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Czy wygenerowane numery testowe mogą należeć do prawdziwych osób?",
+      "answer": "Żaden rzeczywisty numer abonencki nigdy nie powstaje. Każdy profil jest zablokowany na oficjalnych pulach fikcyjnych i testowych NANPA, Ofcom, ACMA, ARCEP, BNetzA, PTS oraz nieprzydzielonych prefiksach (+81 90-0000 i ITU-T +999)."
+    },
+    {
+      "question": "Czy numery testowe 555 odbierają wiadomości SMS lub kody OTP?",
+      "answer": "Zarezerwowane numery fikcyjne nie dzwonią i nie odbierają połączeń głosowych, SMS ani kodów weryfikacyjnych OTP. Operatorzy celowo wyłączają ich trasowanie, aby testy QA nigdy nie docierały do realnych urządzeń."
+    },
+    {
+      "question": "Czym różni się format E.164 od zapisu krajowego?",
+      "answer": "Standard ITU-T E.164 zaczyna się od znaku +, po którym następuje kod kraju i cyfry abonenta bez spacji do 15 cyfr (np. +12125550142). Zapis krajowy zawiera lokalne zera kierunkowe i znaki jak (212) 555-0142 lub 07700 900123."
+    },
+    {
+      "question": "Jak losowy numer testowy unika duplikatów w małych pulach?",
+      "answer": "Przeglądarkowe window.crypto.getRandomValues() wykonuje próbkowanie przez odrzucanie bez obciążenia modulo. Dla pul do 1 000 numerów (jak szwedzki PTS ze 100 pozycjami) tasowanie Fisher-Yates gwarantuje pełną unikalność."
+    },
+    {
+      "question": "Dlaczego własny szablon odrzuca prefiksy spoza puli fikcyjny numer do testów?",
+      "answer": "Tryb własnego wzorca E.164 wymusza ścisłą białą listę bezpiecznych prefiksów—w tym nieprzydzielony kod +999 ITU-T i zakresy regulatorów—oraz kontrolę 7–15 cyfr, co wyklucza wyciek do prawdziwych numerów."
+    },
+    {
+      "question": "Czy wygenerowane numery lub wzorce są przesyłane na serwer?",
+      "answer": "Żadne dane nie opuszczają przeglądarki. Całe losowanie Web Crypto, formatowanie E.164, kopiowanie oraz eksport TXT, CSV i JSON wykonują się w 100% lokalnie na urządzeniu bez logów i ruchu sieciowego."
+    }
+  ],
+  "guide": {
+    "tableTitle": "Oficjalna Tabela Fikcyjnych Zakresów Regulatorów Telekomunikacyjnych",
+    "tableIntro": "Zestawienie narodowych pul numerów dramatycznych i testowych wykorzystywanych przez to narzędzie w zgodnych z prawem testach QA.",
+    "colCountry": "Kraj / Prefiks",
+    "colRegulator": "Regulator / Podstawa",
+    "colPattern": "Zarezerwowany Wzorzec",
+    "colE164": "Przykład E.164",
+    "colPool": "Wielkość Puli",
+    "rows": [
+      {
+        "country": "USA / Kanada (+1)",
+        "regulator": "NANPA",
+        "pattern": "+1 (NPA) 555-01XX",
+        "e164Sample": "+12125550142",
+        "poolSize": "2 400"
+      },
+      {
+        "country": "UK Komórkowe (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 7700 900XXX",
+        "e164Sample": "+447700900318",
+        "poolSize": "1 000"
+      },
+      {
+        "country": "UK Londyn Stacjonarne (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 20 7946 0XXX",
+        "e164Sample": "+442079460842",
+        "poolSize": "1 000"
+      },
+      {
+        "country": "Australia (+61)",
+        "regulator": "ACMA",
+        "pattern": "+61 491 570/571 XXX",
+        "e164Sample": "+61491570156",
+        "poolSize": "2 000"
+      },
+      {
+        "country": "Francja (+33)",
+        "regulator": "ARCEP",
+        "pattern": "+33 6 39 98 / 1 99 00 XX XX",
+        "e164Sample": "+33639981234",
+        "poolSize": "20 000"
+      },
+      {
+        "country": "Niemcy (+49)",
+        "regulator": "BNetzA",
+        "pattern": "+49 152 90182XXX / 30 23125XXX",
+        "e164Sample": "+4915290182410",
+        "poolSize": "2 000"
+      },
+      {
+        "country": "Japonia (+81)",
+        "regulator": "Nieprzydzielony prefiks 0000",
+        "pattern": "+81 90-0000-XXXX",
+        "e164Sample": "+819000004821",
+        "poolSize": "10 000"
+      },
+      {
+        "country": "Szwecja (+46)",
+        "regulator": "PTS",
+        "pattern": "+46 70 174 06 XX",
+        "e164Sample": "+46701740642",
+        "poolSize": "100"
+      },
+      {
+        "country": "Ogólny E.164 (+999)",
+        "regulator": "ITU-T nieprzydzielony",
+        "pattern": "+999 555 01XX",
+        "e164Sample": "+9995550142",
+        "poolSize": "10–10^8"
+      }
+    ],
+    "tableNote": "Granice techniczne i prywatności: każdy numer jest losowany lokalnie w przeglądarce za pomocą próbkowania przez odrzucanie window.crypto.getRandomValues() i nigdy nie trafia na serwer. USA/Kanada łączy 24 typowe numery kierunkowe (bez N11, 555 i 800/900) z NANPA 555-0100–0199; Japonia stosuje nieprzydzielony prefiks 0000. Żaden numer nie należy do realnych osób ani nie odbiera SMS/OTP.",
+    "comparisonTitle": "Porównanie Standardu E.164, Formatów Wyświetlania i Testów Regex",
+    "comparisonIntro": "Dopasuj format wyjściowy do warstwy systemu, aby spójnie przetestować zapis w bazie, maski formularzy i reguły walidacji.",
+    "comparisonCards": [
+      {
+        "title": "Międzynarodowy Standard E.164",
+        "badge": "+12125550142",
+        "summary": "Kanoniczny ciąg ze znakiem +, kodem kraju i maksymalnie 15 cyframi bez spacji ani znaków interpunkcyjnych.",
+        "bestFor": "Najlepszy do: API REST/GraphQL, unikalnych indeksów SQL i libphonenumber."
+      },
+      {
+        "title": "Wyświetlanie Międzynarodowe i Krajowe",
+        "badge": "+1 (212) 555-0142",
+        "summary": "Czytelne grupowanie ze spacjami, nawiasami, myślnikami i lokalnymi zerami zgodne z konwencją danego kraju.",
+        "bestFor": "Najlepszy do: placeholderów UI, QA masek wejścia, faktur i scenariuszy."
+      },
+      {
+        "title": "Granice Regex i Walidacji",
+        "badge": "Cyfry · +999 · 7–15",
+        "summary": "Same cyfry i szablony +999 weryfikują czyszczenie znaków, limity długości i routing bez naruszania prawdziwych linii.",
+        "bestFor": "Najlepszy do: testów jednostkowych regex, importerów CSV i przypadków brzegowych."
+      }
+    ],
+    "relatedLinksIntro": "Potrzebujesz powiązanych danych syntetycznych do testów QA i stagingu?",
+    "linkUuid": "Losowy Generator UUID",
+    "linkString": "Losowy Generator Ciągów",
+    "linkNumber": "Generator Liczb Losowych",
+    "linkCountry": "Losowy Generator Krajów"
+  },
+  "ui": {
+    "safetyBannerTitle": "Wyłącznie Oficjalne Fikcyjne Numery Testowe — Nigdy Prawdziwi Abonenci",
+    "safetyBannerBody": "Stworzone wyłącznie do QA oprogramowania, walidacji formularzy, makiet UI i scenariuszy. Każdy numer pochodzi z oficjalnego zakresu testowego i nie odbiera połączeń, SMS ani kodów OTP.",
+    "regionLabel": "Kraj / Oficjalny Zakres Regulatora",
+    "regions": {
+      "us": {
+        "label": "USA / Kanada (+1)",
+        "shortLabel": "USA / CA (+1)"
+      },
+      "ukMobile": {
+        "label": "UK Komórkowe (+44)",
+        "shortLabel": "UK Kom. (+44)"
+      },
+      "ukLondon": {
+        "label": "UK Londyn Stacjonarne (+44)",
+        "shortLabel": "Londyn (+44)"
+      },
+      "au": {
+        "label": "Australia Komórkowe (+61)",
+        "shortLabel": "Australia (+61)"
+      },
+      "fr": {
+        "label": "Francja Komórkowe i Paryż (+33)",
+        "shortLabel": "Francja (+33)"
+      },
+      "de": {
+        "label": "Niemcy Komórkowe i Berlin (+49)",
+        "shortLabel": "Niemcy (+49)"
+      },
+      "jp": {
+        "label": "Japonia Zastępnik 0000 (+81)",
+        "shortLabel": "Japonia (+81)"
+      },
+      "se": {
+        "label": "Szwecja Komórkowe (+46)",
+        "shortLabel": "Szwecja (+46)"
+      },
+      "generic": {
+        "label": "Własny Wzorzec Testowy E.164",
+        "shortLabel": "Własny Wzorzec"
+      }
+    },
+    "customPatternLabel": "Nieprzydzielany wzorzec testowy (X oznacza losową cyfrę)",
+    "customPatternError": "Zacznij od bezpiecznego prefiksu (+999, +1 (NPA) 555-01XX, +44 7700 900, +61 491 570, +33 6 39 98, +46 70 174 06 lub +81 90-0000), użyj 1–8 znaków X i zachowaj 7–15 cyfr.",
+    "customPatternInfo": "Poprawny szablon E.164: {digits} cyfr · {pool} unikalnych kombinacji",
+    "formatLabel": "Format Wyjściowy",
+    "formats": {
+      "e164": {
+        "label": "E.164",
+        "sample": "+12125550142"
+      },
+      "international": {
+        "label": "Międzynarodowy",
+        "sample": "+1 (212) 555-0142"
+      },
+      "national": {
+        "label": "Krajowy",
+        "sample": "(212) 555-0142"
+      },
+      "digits": {
+        "label": "Tylko cyfry",
+        "sample": "12125550142"
+      }
+    },
+    "countLabel": "Liczba (1–{max})",
+    "countHint": "Wygeneruj od 1 do 50 zarezerwowanych numerów testowych w partii.",
+    "uniqueLabel": "Usuń duplikaty w partii",
+    "generateButton": "Generuj Numery Testowe",
+    "clusterHint": "Tworzysz pełny zestaw danych testowych QA?",
+    "clusterUuidLink": "Generator UUID",
+    "clusterStringLink": "Generator Ciągów",
+    "resultsTitle": "Wygenerowane Numery Testowe",
+    "copyAll": "Kopiuj wszystko",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "exportJson": "Eksportuj JSON",
+    "clearButton": "Wyczyść",
+    "dedupCappedNotice": "Ochrona deduplikacji: zażądano {requested} unikalnych numerów, ale ten szablon zawiera tylko {poolSize} kombinacji. Wygenerowano wszystkie {generated} unikalne numery.",
+    "copyOneHint": "Kliknij, aby skopiować ten numer testowy",
+    "copyItemLabel": "Kopiuj numer testowy {number}",
+    "copyOne": "Kopiuj",
+    "empty": "Kliknij „Generuj Numery Testowe”, aby utworzyć nową partię.",
+    "statRegion": "Aktywny Zakres",
+    "statFormat": "Format",
+    "statPoolSize": "Zarezerwowana Pula",
+    "csvIndex": "#",
+    "csvFormatted": "Sformatowany Numer",
+    "csvE164": "E.164",
+    "csvRegion": "Region",
+    "csvRegulator": "Regulator"
+  }
+}

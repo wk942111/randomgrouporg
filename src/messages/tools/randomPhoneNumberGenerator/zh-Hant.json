@@ -1,0 +1,303 @@
+{
+  "name": "隨機電話號碼產生器",
+  "summary": "在瀏覽器本機產生 1–50 組各國電信監管機構官方保留的虛構測試電話號碼，支援 E.164、國際可讀、本地格式與 CSV/JSON/TXT 匯出。",
+  "seoKeywords": {
+    "primary": "電話號碼產生器",
+    "secondary": [
+      "隨機測試手機號碼",
+      "E.164 標準格式",
+      "555 虛構測試號段",
+      "表單測試假號碼"
+    ]
+  },
+  "meta": {
+    "title": "電話號碼產生器 — 安全 E.164 與 555 虛構測試號段工具",
+    "description": "免費線上電話號碼產生器，專為軟體開發 QA 與介面原型提供官方保留的 E.164 標準格式測試號碼。透過瀏覽器本機 Web Crypto 零上傳產生，支援 CSV/JSON/TXT 匯出。"
+  },
+  "title": "隨機電話號碼產生器",
+  "subtitle": "僅從各國電信監管機構官方保留的虛構測試號段本機產生不可撥通號碼，專供 QA 表單驗證、UI 原型與劇本道具使用。",
+  "sectionTitles": {
+    "quickFacts": "電話號碼產生器核心規格與安全邊界",
+    "howTo": "如何使用電話號碼產生器",
+    "useCases": "官方保留測試號段的典型開發與原型應用",
+    "faq": "電話號碼產生器與電信合規常見問題"
+  },
+  "directAnswer": "電話號碼產生器僅從 NANPA 555-01XX、Ofcom 07700 900XXX、ACMA、ARCEP、BNetzA 與 PTS 等官方保留測試號段產生不可撥通的虛構號碼。透過瀏覽器 Web Crypto getRandomValues() 本機輸出 1–50 組去重結果，支援 E.164、國際、本地與純數字，零上傳。",
+  "features": [
+    "嚴格限定於各國電信監管機構官方保留虛構測試號段（NANPA、Ofcom、ACMA、ARCEP、BNetzA、PTS、日本 0000 佔位前綴與 ITU-T +999）",
+    "四種格式即時切換：ITU-T E.164（+12125550142）、國際可讀格式、國家本地格式與純數字串",
+    "單批產生 1–50 組，依托 Web Crypto 拒絕採樣演算法並於小容量池啟用 Fisher-Yates 洗牌精確去重",
+    "支援自訂不可分配測試號段範本，內建安全前綴白名單與 E.164 15 位長度上限驗證",
+    "支援單筆一鍵複製、全部複製以及本機 TXT、CSV、JSON 三種格式匯出，100% 離線零網路請求"
+  ],
+  "quickFacts": [
+    {
+      "label": "支援官方保留段",
+      "value": "8 國/地區保留段 + 自訂 +999 測試範本"
+    },
+    {
+      "label": "輸出格式",
+      "value": "E.164、國際可讀、本地格式與純數字"
+    },
+    {
+      "label": "批次與去重",
+      "value": "每次 1 至 50 組，支援批次內去重"
+    },
+    {
+      "label": "隨機與隱私邊界",
+      "value": "Web Crypto 本機隨機 · 零上傳 · 不可撥通"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇官方保留測試號段",
+      "description": "選定 NANPA、Ofcom、ACMA、ARCEP、BNetzA、PTS、日本 0000 佔位或自訂 +999 範本。"
+    },
+    {
+      "title": "設定格式、數量與去重",
+      "description": "切換 E.164、國際、本地或純數字，設定 1–50 組數量並開啟批次去重。"
+    },
+    {
+      "title": "產生並匯出 CSV/JSON/TXT",
+      "description": "點擊產生後可單列複製，或一鍵複製全部並匯出 TXT、CSV 或 JSON。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "註冊與結帳表單測試假號碼",
+      "description": "填充註冊頁與 Playwright/Cypress 自動化測試，杜絕向真實用戶誤發簡訊或撥號。"
+    },
+    {
+      "title": "API 所需的 E.164 標準格式",
+      "description": "輸出帶 + 國碼且最長 15 位的標準字串，驗證後端解析、libphonenumber 與資料庫唯一索引。"
+    },
+    {
+      "title": "劇本與原型用 555 虛構測試號段",
+      "description": "在產品截圖、Figma 設計稿與影視道具中安全使用北美 555-01XX 或英國 07700 900XXX 戲劇號碼。"
+    },
+    {
+      "title": "CRM 批次造數隨機測試手機號碼",
+      "description": "單次產生 1–50 組去重多國虛擬號碼，直接匯出 CSV/JSON 匯入測試資料庫。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "產生的隨機測試手機號碼會撞上真實號碼嗎？",
+      "answer": "絕不會產生可撥通的真實號碼。全部預設鎖定於 NANPA、Ofcom、ACMA、ARCEP、BNetzA、PTS 官方測試段及日本 0000 與 ITU-T +999 前綴。"
+    },
+    {
+      "question": "555 虛構測試號段能收簡訊或 OTP 嗎？",
+      "answer": "官方保留測試號段無法接聽通話，也不能接收簡訊或 OTP 驗證碼。電信業者將其保持為不可路由狀態，確保 QA 測試不干擾真實機主。"
+    },
+    {
+      "question": "E.164 標準格式與本地格式有何差異？",
+      "answer": "E.164 以 + 加國碼與純數字組成，無空白標點且 ≤15 位（如 +12125550142）；本地格式含前綴 0 與分隔符（如 07700 900123），適合介面顯示。"
+    },
+    {
+      "question": "底層演算法與小容量號段如何去重？",
+      "answer": "基於瀏覽器 window.crypto.getRandomValues() 拒絕採樣演算法，消除取模偏差。容量 ≤1,000 的精簡池（如瑞典 PTS 100 組）採用 Fisher-Yates 洗牌精確去重。"
+    },
+    {
+      "question": "自訂範本為何限制表單測試假號碼前綴？",
+      "answer": "自訂模式內建安全前綴白名單（僅允許 +999 與官方保留段）並驗證 7–15 位長度，從源頭避免誤產生真實有效號碼。"
+    },
+    {
+      "question": "電話號碼產生器會上傳資料到伺服器嗎？",
+      "answer": "全程零上傳、零網路請求。所有 Web Crypto 抽樣、格式化、複製與 TXT/CSV/JSON 匯出皆 100% 於瀏覽器本機完成。"
+    }
+  ],
+  "guide": {
+    "tableTitle": "各國電信監管機構官方保留測試號段對照表",
+    "tableIntro": "彙整北美、歐洲、澳洲與日本等地區專供 QA、UI 原型與影視道具使用的官方保留測試號段。",
+    "colCountry": "國家 / 國碼",
+    "colRegulator": "監管機構",
+    "colPattern": "保留號段格式",
+    "colE164": "E.164 範例",
+    "colPool": "容量",
+    "rows": [
+      {
+        "country": "美國 / 加拿大 (+1)",
+        "regulator": "NANPA",
+        "pattern": "+1 (NPA) 555-01XX",
+        "e164Sample": "+12125550142",
+        "poolSize": "2,400"
+      },
+      {
+        "country": "英國行動 (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 7700 900XXX",
+        "e164Sample": "+447700900318",
+        "poolSize": "1,000"
+      },
+      {
+        "country": "英國倫敦 (+44)",
+        "regulator": "Ofcom",
+        "pattern": "+44 20 7946 0XXX",
+        "e164Sample": "+442079460842",
+        "poolSize": "1,000"
+      },
+      {
+        "country": "澳洲 (+61)",
+        "regulator": "ACMA",
+        "pattern": "+61 491 570/571 XXX",
+        "e164Sample": "+61491570156",
+        "poolSize": "2,000"
+      },
+      {
+        "country": "法國 (+33)",
+        "regulator": "ARCEP",
+        "pattern": "+33 6 39 98 / 1 99 00 XX XX",
+        "e164Sample": "+33639981234",
+        "poolSize": "20,000"
+      },
+      {
+        "country": "德國 (+49)",
+        "regulator": "BNetzA",
+        "pattern": "+49 152 90182XXX / 30 23125XXX",
+        "e164Sample": "+4915290182410",
+        "poolSize": "2,000"
+      },
+      {
+        "country": "日本佔位 (+81)",
+        "regulator": "不可分配 0000",
+        "pattern": "+81 90-0000-XXXX",
+        "e164Sample": "+819000004821",
+        "poolSize": "10,000"
+      },
+      {
+        "country": "瑞典 (+46)",
+        "regulator": "PTS",
+        "pattern": "+46 70 174 06 XX",
+        "e164Sample": "+46701740642",
+        "poolSize": "100"
+      },
+      {
+        "country": "通用 E.164 (+999)",
+        "regulator": "ITU-T 未分配",
+        "pattern": "+999 555 01XX",
+        "e164Sample": "+9995550142",
+        "poolSize": "10–10^8"
+      }
+    ],
+    "tableNote": "技術與隱私邊界：全部號碼於瀏覽器透過 window.crypto.getRandomValues() 本機隨機抽取，零伺服器上傳。北美僅組合 24 個常規區碼與 NANPA 555-0100–0199；日本採用不可分配 0000 前綴；所有號碼皆非真實用戶，無法接收簡訊或 OTP。",
+    "comparisonTitle": "E.164 標準、顯示格式與正則邊界選型對比",
+    "comparisonIntro": "依研發環節挑選號碼格式，兼顧 API 儲存、UI 遮罩與正則測試。",
+    "comparisonCards": [
+      {
+        "title": "E.164 國際標準",
+        "badge": "+12125550142",
+        "summary": "加號加國碼與純數字的標準字串，無空白標點且 ≤15 位。",
+        "bestFor": "適用：API、資料庫唯一鍵與 libphonenumber。"
+      },
+      {
+        "title": "國際與本地顯示",
+        "badge": "+1 (212) 555-0142",
+        "summary": "依各國習慣含括號、連字號、空白與前綴 0，易讀性高。",
+        "bestFor": "適用：UI 佔位、輸入遮罩 QA、截圖與劇本。"
+      },
+      {
+        "title": "正則與邊界測試",
+        "badge": "純數字 · +999 · 7–15 位",
+        "summary": "純數字與 +999 範本用於驗證清洗規則、位數上下限與國碼路由。",
+        "bestFor": "適用：正則單測、CSV 匯入與邊界斷言。"
+      }
+    ],
+    "relatedLinksIntro": "還需要配套的測試主鍵、隨機字串或國家資料？",
+    "linkUuid": "隨機 UUID 產生器",
+    "linkString": "隨機字串產生器",
+    "linkNumber": "隨機數產生器",
+    "linkCountry": "隨機國家產生器"
+  },
+  "ui": {
+    "safetyBannerTitle": "僅產生官方保留的虛構測試號碼 · 絕非真實個人手機號碼",
+    "safetyBannerBody": "專供軟體開發、QA 表單驗證、UI 佔位符與劇本文件使用。全部號碼源自各國電信監管機構官方保留測試號段，不可撥通，亦無法接收簡訊或 OTP 驗證碼。",
+    "regionLabel": "國家 / 監管機構官方保留號段",
+    "regions": {
+      "us": {
+        "label": "美國 / 加拿大 (+1)",
+        "shortLabel": "美/加 (+1)"
+      },
+      "ukMobile": {
+        "label": "英國行動 (+44)",
+        "shortLabel": "英國行動 (+44)"
+      },
+      "ukLondon": {
+        "label": "英國倫敦市話 (+44)",
+        "shortLabel": "倫敦市話 (+44)"
+      },
+      "au": {
+        "label": "澳洲行動 (+61)",
+        "shortLabel": "澳洲 (+61)"
+      },
+      "fr": {
+        "label": "法國行動與巴黎市話 (+33)",
+        "shortLabel": "法國 (+33)"
+      },
+      "de": {
+        "label": "德國行動與柏林市話 (+49)",
+        "shortLabel": "德國 (+49)"
+      },
+      "jp": {
+        "label": "日本不可分配測試佔位 (+81)",
+        "shortLabel": "日本佔位 (+81)"
+      },
+      "se": {
+        "label": "瑞典行動 (+46)",
+        "shortLabel": "瑞典 (+46)"
+      },
+      "generic": {
+        "label": "自訂 E.164 測試號段範本",
+        "shortLabel": "自訂範本"
+      }
+    },
+    "customPatternLabel": "不可分配測試號段範本（以 X 代表隨機數字）",
+    "customPatternError": "請以安全保留前綴開頭（+999、+1 (NPA) 555-01XX、+44 7700 900、+61 491 570、+33 6 39 98、+46 70 174 06 或 +81 90-0000），包含 1–8 個 X 佔位符，且總數字為 7–15 位。",
+    "customPatternInfo": "合法 E.164 測試範本：共 {digits} 位數字 · {pool} 種唯一組合",
+    "formatLabel": "輸出格式",
+    "formats": {
+      "e164": {
+        "label": "E.164 標準",
+        "sample": "+12125550142"
+      },
+      "international": {
+        "label": "國際可讀",
+        "sample": "+1 (212) 555-0142"
+      },
+      "national": {
+        "label": "本地格式",
+        "sample": "(212) 555-0142"
+      },
+      "digits": {
+        "label": "純數字",
+        "sample": "12125550142"
+      }
+    },
+    "countLabel": "批次產生數量（1–{max}）",
+    "countHint": "每批可產生 1 至 50 組官方保留測試號碼。",
+    "uniqueLabel": "批次內去重（不重複）",
+    "generateButton": "產生測試號碼",
+    "clusterHint": "正在準備整套 QA 測試資料？",
+    "clusterUuidLink": "UUID 產生器",
+    "clusterStringLink": "字串產生器",
+    "resultsTitle": "已產生的測試電話號碼",
+    "copyAll": "複製全部",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "exportJson": "匯出 JSON",
+    "clearButton": "清除",
+    "dedupCappedNotice": "去重上限保護：您要求了 {requested} 組唯一號碼，但此測試範本僅含 {poolSize} 種組合，已為您產生全部 {generated} 組唯一測試號碼。",
+    "copyOneHint": "點擊複製此測試電話號碼",
+    "copyItemLabel": "複製第 {number} 組測試電話號碼",
+    "copyOne": "複製",
+    "empty": "點擊「產生測試號碼」立即建立新批次。",
+    "statRegion": "目前號段",
+    "statFormat": "輸出格式",
+    "statPoolSize": "保留池容量",
+    "csvIndex": "#",
+    "csvFormatted": "格式化號碼",
+    "csvE164": "E.164 格式",
+    "csvRegion": "國家/地區",
+    "csvRegulator": "監管機構"
+  }
+}
