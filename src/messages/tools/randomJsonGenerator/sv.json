@@ -1,0 +1,215 @@
+{
+  "name": "Slumpmässig JSON-generator",
+  "summary": "Skapa giltig RFC 8259 mock-JSON med 4 schemamallar, 10 fälttyper, 1 till 50 poster och lokal .json-nedladdning direkt i webbläsaren.",
+  "seoKeywords": {
+    "primary": "slumpmässig JSON-generator",
+    "secondary": [
+      "mock JSON-data",
+      "JSON-testdata",
+      "exempel JSON-payload",
+      "falsk JSON-generator"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässig JSON-generator — Gratis Mock JSON-data",
+    "description": "Gratis slumpmässig JSON-generator som skapar mock JSON-data med 4 mallar, 10 fälttyper och 1–50 poster. Körs 100 % lokalt direkt i din webbläsare."
+  },
+  "title": "Slumpmässig JSON-generator",
+  "subtitle": "Bygg giltiga RFC 8259-payloads från 4 startmallar eller en egen schemaeditor med 10 datatyper, flexibel indentering och direkt .json-nedladdning.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för slumpmässig JSON-generator",
+    "howTo": "Så skapar du mock JSON-data snabbt",
+    "useCases": "Utvecklarflöden med JSON-testdata",
+    "faq": "Vanliga frågor om scheman och export"
+  },
+  "directAnswer": "En slumpmässig JSON-generator skapar giltiga RFC 8259-payloads direkt i webbläsaren via window.crypto.getRandomValues(). Välj bland 4 mallar eller anpassa upp till 16 fält med 10 datatyper, generera 1 till 50 poster med 2 eller 4 mellanslag eller minifierat format och kopiera eller ladda ner .json-filen offline.",
+  "features": [
+    "Fyra färdiga schemamallar för användarprofil, produktkatalog, API-händelselogg och nästlad beställning",
+    "Interaktiv schemaeditor med stöd för upp till 16 fält över 10 typer inklusive UUID v4, ISO-8601-datum, enum och nästlat objekt",
+    "Flexibel utdata för 1 till 50 poster, 2 eller 4 mellanslag, minifierad enradsutskrift samt array eller data-omslag",
+    "Skrivskyddad förhandsvisning med syntaxmarkering och realtidsräknare för poster, fält, rader och UTF-8-storlek",
+    "100 % lokal Web Crypto CSPRNG-generering utan serveruppladdning med kopiering och .json-nedladdning med ett klick"
+  ],
+  "quickFacts": [
+    {
+      "label": "Post- och fältgränser",
+      "value": "1 till 50 poster · upp till 16 fält"
+    },
+    {
+      "label": "Datatyper som stöds",
+      "value": "10 typer (UUID, float, enum, objekt)"
+    },
+    {
+      "label": "Slumpkälla",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Format och integritet",
+      "value": "RFC 8259 .json · 100 % lokalt i webbläsaren"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj en mall eller anpassa egna schemafält",
+      "description": "Börja med Användarprofil, Produktkatalog, Händelselogg eller Beställning, byt nyckelnamn, välj bland 10 fälttyper och ange kommaseparerade enum-värden."
+    },
+    {
+      "title": "Ställ in antal poster, indentering och rotstruktur",
+      "description": "Välj mellan 1 och 50 poster, sätt 2 mellanslag, 4 mellanslag eller minifierad utdata och växla mellan en toppnivå-array eller ett omslutande data-objekt."
+    },
+    {
+      "title": "Granska, kopiera eller ladda ner .json-filen",
+      "description": "Kontrollera den syntaxmarkerade koden och filstorleken, generera nya slumpvärden med ett klick, kopiera till urklipp eller spara direkt som .json."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Frontend-prototyper med mock JSON-data",
+      "description": "Fyll tabeller, kort, filter och sidnumrering innan backend-endpoints är klara. Användar- och produktmallarna ger realistiska datastrukturer på några sekunder."
+    },
+    {
+      "title": "API-kontrakt och strukturerad JSON-testdata",
+      "description": "Skapa payloads med UUID v4, ISO-8601 UTC-tidsstämplar, decimaltal och nästlade objekt för att testa OpenAPI-validerare, GraphQL och webhooks."
+    },
+    {
+      "title": "Automatiserad QA med en falsk JSON-generator",
+      "description": "Producera varierade satser med 1 till 50 poster och egna enum-värden för att testa parsning och databasfrön utan att exponera riktiga kunduppgifter."
+    },
+    {
+      "title": "Dokumentation och exempel JSON-payload",
+      "description": "Exportera snyggt indenterade filer eller data-omslutna API-svar direkt till README-guider, Swagger-specifikationer, Postman-samlingar och guider."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur skapar en slumpmässig JSON-generator opartiska värden?",
+      "answer": "Webbläsarens Web Crypto window.crypto.getRandomValues() levererar 32-bitars heltal med förkastningssampling utan moduloförskjutning för varje UUID, heltal, pris eller enum. Native JSON.stringify säkrar sedan giltig RFC 8259-syntax."
+    },
+    {
+      "question": "Vilka fälttyper finns när man skapar JSON-testdata?",
+      "answer": "Tio inbyggda generatorer täcker UUID v4, heltal, decimaltal med två decimaler, boolean, namn eller produkt, RFC 2606 example.com-e-post, ISO-8601 UTC-datum, anpassad enum, hex-färg och nästlat objekt upp till 16 fält."
+    },
+    {
+      "question": "När bör team använda en falsk JSON-generator i stället för produktionsdata?",
+      "answer": "Syntetiska payloads skyddar personuppgifter och GDPR eftersom genererade namn och reserverade RFC 2606-adresser inte innehåller någon verklig kunddata. Filer kan delas säkert i Git och CI-flöden."
+    },
+    {
+      "question": "Kan en exempel JSON-payload växlas mellan array och data-objekt?",
+      "answer": "Rotstrukturreglaget växlar omedelbart mellan en toppnivå-array och ett omslagsobjekt med nyckeln data utan att radera de poster som redan genererats."
+    },
+    {
+      "question": "Hur många poster skapas per körning av mock JSON-data?",
+      "answer": "Varje körning genererar mellan 1 och 50 strukturerade poster med upp till 16 fält vardera. Gränsen på 50 poster ger snabb syntaxmarkering och smidig kopiering även på mobila enheter."
+    },
+    {
+      "question": "Skickas mina anpassade scheman eller genererade data till en server?",
+      "answer": "All schemaredigering, slumpgenerering, formatering, kopiering och .json-nedladdning körs enbart i webbläsarens lokala minne utan nätverkstrafik eller extern lagring."
+    }
+  ],
+  "guide": {
+    "title": "Referensguide för mock JSON-typer, jämförelse och lokal integritet",
+    "intro": "Varje resultat från denna slumpmässig JSON-generator följer strikt RFC 8259 och tydlig typmappning. Använd tabellerna nedan för att välja rätt fälttyper och teststrategi.",
+    "typeTableTitle": "Datatyper som stöds och JSON-exempel",
+    "colFieldType": "Generatortyp",
+    "colJsonType": "JSON-typ",
+    "colExample": "Exempelutdata",
+    "colTestingUse": "Vanlig testanvändning",
+    "typeRows": {
+      "string": "Användar- eller produktnamn, säkra RFC 2606-adresser och sökfilter",
+      "integer": "Åldrar, lagersaldon, HTTP-latens i millisekunder och sidantal",
+      "float": "Priser med två decimaler, orderbelopp, rabatter och betyg",
+      "boolean": "Funktionsflaggor, betalningsstatus, aktiva konton och filtervillkor",
+      "uuid": "Primärnycklar i databaser, spårnings-ID och idempotenta API-anrop",
+      "date": "ISO-8601 UTC-tidsstämplar, händelseloggar, sortering och tidszoner",
+      "nestedObject": "Leveransuppgifter, produktattribut eller spårningskontext för djup parsning"
+    },
+    "compareTitle": "Mock JSON vs. Enkelfältsverktyg vs. Statiska fixtures",
+    "compareIntro": "Välj testdatastrategi efter syfte: flerfältsprototyper, fristående identifierare eller deterministiska regressionsfiler.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColMockJson": "Mock JSON-generator",
+    "compareColSingleField": "Enkelfält (UUID / Sträng)",
+    "compareColStaticFixture": "Statisk JSON-fixture",
+    "compareRows": {
+      "structure": {
+        "label": "Datastruktur",
+        "mockJson": "Typade objekt med flera fält, arrayer och underobjekt i RFC 8259 JSON",
+        "singleField": "Platt lista med enstaka ID, strängar eller adresser utan objektschema",
+        "staticFixture": "Handskriven JSON-fil i kodbasen med oföränderliga värden"
+      },
+      "variation": {
+        "label": "Variation",
+        "mockJson": "Nya CSPRNG-värden vid varje klick över 1–50 poster och egna enums",
+        "singleField": "Unika token med hög entropi fokuserade på ett enda format",
+        "staticFixture": "Ingen variation mellan körningar; deterministisk men döljer kantfall"
+      },
+      "bestFor": {
+        "label": "Bästa användning",
+        "mockJson": "Frontend-tabeller, REST/GraphQL-mocks, Postman och databasseeding",
+        "singleField": "API-nycklar, unika ID samt test-IP- och MAC-adresser",
+        "staticFixture": "Snapshot-tester, strikta CI-kontroller och buggreproduktion"
+      }
+    },
+    "algoTitle": "Web Crypto-sampling och RFC 8259-serialisering",
+    "algoBody": "Alla slumpval hämtas via window.crypto.getRandomValues() med förkastningssampling utan moduloförskjutning och serialiseras med JSON.stringify till giltig UTF-8 med RFC 2606-domäner.",
+    "privacyTitle": "100 % lokalt i webbläsaren utan uppladdning",
+    "privacyBody": "Dina interna fältnamn, enum-listor och genererade JSON-payloads stannar helt i webbläsarens lokala minne. Ingenting skickas över nätverket eller sparas externt.",
+    "relatedToolsPrompt": "Behöver du enskilda identifierare, slumpsträngar eller nätverksadresser?",
+    "linkUuidGenerator": "Slumpmässig UUID-generator",
+    "linkStringGenerator": "Slumpmässig stränggenerator",
+    "linkIpGenerator": "Slumpmässig IP-generator",
+    "linkMacGenerator": "Slumpmässig MAC-adressgenerator"
+  },
+  "ui": {
+    "presetLabel": "Schemamallar",
+    "presets": {
+      "userProfile": "Användarprofil",
+      "productCatalog": "Produktkatalog",
+      "eventLog": "API-händelselogg",
+      "orderRecord": "Nästlad order"
+    },
+    "schemaFieldsLabel": "Schemafält ({count}/{max})",
+    "addFieldButton": "+ Lägg till fält",
+    "fieldNamePlaceholder": "fältNamn",
+    "fieldNameAria": "Fältets nyckelnamn",
+    "fieldTypeAria": "Fältets datatyp",
+    "removeFieldAria": "Ta bort fält {name}",
+    "enumPlaceholder": "Kommaseparerade värden (t.ex. active, pending)",
+    "enumValuesAria": "Anpassade enum-värden",
+    "fieldTypes": {
+      "uuid": "UUID v4",
+      "integer": "Heltal",
+      "float": "Decimaltal",
+      "boolean": "Boolesk",
+      "name": "Namn",
+      "email": "E-post",
+      "date": "ISO-datum",
+      "enum": "Enum",
+      "color": "Hex-färg",
+      "nestedObject": "Nästlat objekt"
+    },
+    "countLabel": "Antal poster ({min}–{max})",
+    "indentLabel": "Indentering",
+    "indents": {
+      "2": "2 mellanslag",
+      "4": "4 mellanslag",
+      "minified": "Minifierad"
+    },
+    "wrapperLabel": "Rotstruktur",
+    "wrappers": {
+      "array": "Array [...]",
+      "object": "Objekt { \"data\": [...] }"
+    },
+    "generateButton": "Generera JSON",
+    "regenerateButton": "Generera om",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100 % lokal generering i webbläsaren — scheman och data laddas aldrig upp.",
+    "resultsTitle": "Genererad JSON-utdata",
+    "copyJson": "Kopiera JSON",
+    "copied": "Kopierad!",
+    "downloadJson": "Ladda ner .json",
+    "metricRecords": "Poster",
+    "metricFields": "Fält",
+    "metricLines": "Rader",
+    "metricSize": "Storlek"
+  }
+}

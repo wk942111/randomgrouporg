@@ -1,0 +1,215 @@
+{
+  "name": "Gerador de JSON Aleatório",
+  "summary": "Gere dados JSON de teste válidos no padrão RFC 8259 com 4 modelos de esquema, 10 tipos de campo, 1 a 50 registros e download .json local.",
+  "seoKeywords": {
+    "primary": "gerador JSON aleatório",
+    "secondary": [
+      "dados JSON fictícios",
+      "mock JSON online",
+      "JSON de teste",
+      "exemplo payload JSON"
+    ]
+  },
+  "meta": {
+    "title": "Gerador JSON Aleatório — Dados JSON Fictícios Grátis",
+    "description": "Gerador JSON aleatório grátis para criar dados JSON fictícios com 4 modelos, 10 tipos de campo e 1 a 50 registros. Executa 100% local no navegador."
+  },
+  "title": "Gerador JSON Aleatório",
+  "subtitle": "Monte payloads RFC 8259 com 4 modelos prontos ou editor de esquema personalizado com 10 tipos de dados, indentação flexível e download .json instantâneo.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do gerador JSON aleatório",
+    "howTo": "Como criar um mock JSON online",
+    "useCases": "Casos de uso para dados JSON fictícios",
+    "faq": "Perguntas frequentes sobre esquemas e saída"
+  },
+  "directAnswer": "Um gerador JSON aleatório produz payloads RFC 8259 diretamente no navegador usando window.crypto.getRandomValues(). Escolha entre 4 modelos prontos ou personalize até 16 campos com 10 tipos de dados, gere de 1 a 50 registros com 2 ou 4 espaços ou formato minificado e copie ou baixe o arquivo .json offline.",
+  "features": [
+    "Quatro modelos de esquema prontos: perfil de usuário, catálogo de produtos, log de eventos de API e pedido aninhado",
+    "Editor interativo para até 16 campos com 10 tipos geradores, incluindo UUID v4, data ISO-8601, enum e objeto aninhado",
+    "Configuração flexível de 1 a 50 registros, indentação de 2 ou 4 espaços, linha minificada e raiz em array ou objeto data",
+    "Pré-visualização somente leitura com destaque de sintaxe e métricas ao vivo de registros, campos, linhas e bytes UTF-8",
+    "Amostragem CSPRNG 100% local via window.crypto.getRandomValues() sem envio a servidores, com cópia e download .json"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limites de registros e campos",
+      "value": "1 a 50 registros · até 16 campos"
+    },
+    {
+      "label": "Tipos de dados suportados",
+      "value": "10 tipos (UUID, float, enum, objeto)"
+    },
+    {
+      "label": "Fonte de aleatoriedade",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Formato e privacidade",
+      "value": "RFC 8259 .json · 100% local no navegador"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha um modelo ou personalize seus campos",
+      "description": "Comece com Perfil de usuário, Catálogo, Log de API ou Pedido, renomeie chaves, alterne entre 10 tipos e informe opções de enum separadas por vírgula."
+    },
+    {
+      "title": "Defina quantidade, indentação e estrutura raiz",
+      "description": "Ajuste entre 1 e 50 registros, escolha 2 espaços, 4 espaços ou saída minificada e selecione um array direto ou um envelope com a chave data."
+    },
+    {
+      "title": "Revise, copie ou baixe o arquivo .json",
+      "description": "Verifique o código colorido e o tamanho em bytes, gere novos valores com um clique, copie para a área de transferência ou salve diretamente em .json."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Prototipagem frontend com dados JSON fictícios",
+      "description": "Preencha tabelas, cartões, filtros e estados de paginação antes de o backend ficar pronto. Os modelos de usuário e produto criam exemplos realistas na hora."
+    },
+    {
+      "title": "Validação de contratos de API e JSON de teste",
+      "description": "Monte cargas estruturadas com UUID v4, timestamps ISO-8601 UTC, valores decimais e objetos aninhados para validar OpenAPI, GraphQL e webhooks."
+    },
+    {
+      "title": "Automação de QA usando mock JSON online",
+      "description": "Produza lotes variados de 1 a 50 registros com status enum e booleanos próprios para testar parsers e scripts de seed sem expor dados reais de clientes."
+    },
+    {
+      "title": "Documentação técnica e exemplo payload JSON",
+      "description": "Exporte arquivos indentados ou respostas envelopadas na chave data para guias README, exemplos Swagger, coleções do Postman e tutoriais da equipe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como um gerador JSON aleatório cria valores sem viés?",
+      "answer": "A API Web Crypto window.crypto.getRandomValues() fornece inteiros de 32 bits com amostragem por rejeição sem viés de módulo para cada UUID, número, decimal ou enum. Em seguida, JSON.stringify garante sintaxe RFC 8259 válida."
+    },
+    {
+      "question": "Quais tipos de campo estão disponíveis para JSON de teste?",
+      "answer": "Dez geradores cobrem UUID v4, inteiro, decimal com duas casas, booleano, nome ou produto, e-mail RFC 2606 example.com, data ISO-8601 UTC, enum customizado, cor hexadecimal e objeto aninhado em até 16 campos."
+    },
+    {
+      "question": "Por que usar dados JSON fictícios em vez de cópias de produção?",
+      "answer": "Payloads sintéticos protegem a privacidade e a conformidade com a LGPD porque os nomes gerados e e-mails reservados RFC 2606 não contêm dados pessoais reais. Podem ser compartilhados com segurança no Git e em pipelines de CI."
+    },
+    {
+      "question": "É possível alternar um exemplo payload JSON entre array e objeto data?",
+      "answer": "O seletor de estrutura raiz alterna instantaneamente entre um array de topo e um objeto envelope cuja chave data contém o array gerado, preservando os registros atuais."
+    },
+    {
+      "question": "Quantos registros cabem em cada lote de mock JSON online?",
+      "answer": "Cada execução cria de 1 a 50 registros estruturados com até 16 campos cada. Manter o teto em 50 garante destaque instantâneo, edição fluida em celulares e arquivos leves para copiar ou baixar."
+    },
+    {
+      "question": "Meus esquemas personalizados ou dados gerados são enviados a servidores?",
+      "answer": "Todas as edições de esquema, sorteios aleatórios, formatações, cópias e downloads .json acontecem exclusivamente na memória local do navegador, sem requisições de rede nem armazenamento remoto."
+    }
+  ],
+  "guide": {
+    "title": "Guia de tipos JSON fictícios, comparativo e privacidade local",
+    "intro": "Cada saída deste gerador JSON aleatório segue a gramática RFC 8259 e mapeamento tipado rigoroso. Use as tabelas abaixo para escolher tipos de campo e comparar abordagens de teste.",
+    "typeTableTitle": "Tipos de dados suportados e exemplos de saída JSON",
+    "colFieldType": "Tipo gerador",
+    "colJsonType": "Tipo JSON",
+    "colExample": "Exemplo de saída",
+    "colTestingUse": "Uso comum em testes",
+    "typeRows": {
+      "string": "Nomes de usuário ou produto, e-mails RFC 2606 seguros e filtros de busca",
+      "integer": "Idades, estoque, latência HTTP em milissegundos e totais de paginação",
+      "float": "Preços com duas casas decimais, valores de pedidos e pontuações",
+      "boolean": "Feature flags, status de pagamento, contas ativas e filtros lógicos",
+      "uuid": "Chaves primárias de banco, IDs de rastreamento e chamadas idempotentes",
+      "date": "Timestamps ISO-8601 UTC, logs de eventos, ordenação e fuso horário",
+      "nestedObject": "Dados de entrega, atributos de produto ou contexto de trace aninhado"
+    },
+    "compareTitle": "Mock JSON vs. Geradores de campo único vs. Fixtures estáticos",
+    "compareIntro": "Escolha a estratégia certa para o seu teste: prototipagem com múltiplos campos, tokens atômicos ou arquivos determinísticos de regressão.",
+    "compareColFactor": "Critério",
+    "compareColMockJson": "Gerador Mock JSON",
+    "compareColSingleField": "Campo único (UUID / String)",
+    "compareColStaticFixture": "Fixture JSON estático",
+    "compareRows": {
+      "structure": {
+        "label": "Estrutura",
+        "mockJson": "Objetos multi-campo tipados, arrays e subobjetos em JSON RFC 8259",
+        "singleField": "Lista simples de IDs, strings ou endereços sem esquema de objeto",
+        "staticFixture": "Arquivo JSON escrito manualmente no repositório com valores fixos"
+      },
+      "variation": {
+        "label": "Variedade",
+        "mockJson": "Novos valores CSPRNG a cada clique em 1–50 registros e enums próprios",
+        "singleField": "Tokens únicos de alta entropia focados em um único formato",
+        "staticFixture": "Sem variação entre execuções; determinístico mas oculta casos extremos"
+      },
+      "bestFor": {
+        "label": "Melhor uso",
+        "mockJson": "Tabelas frontend, mocks REST/GraphQL, Postman e seeds de banco",
+        "singleField": "Chaves de API, IDs únicos e endereços IP ou MAC para testes",
+        "staticFixture": "Testes de snapshot, asserções rígidas de CI e reprodução de bugs"
+      }
+    },
+    "algoTitle": "Amostragem Web Crypto e serialização RFC 8259",
+    "algoBody": "Cada sorteio usa window.crypto.getRandomValues() com amostragem por rejeição livre de viés de módulo antes da serialização via JSON.stringify em UTF-8 válido e domínios reservados RFC 2606.",
+    "privacyTitle": "Privacidade 100% local no navegador sem uploads",
+    "privacyBody": "Seus nomes de campos internos, listas enum e payloads JSON gerados ficam restritos à memória local do navegador. Nada é enviado pela rede nem gravado em servidores externos.",
+    "relatedToolsPrompt": "Precisa de identificadores individuais, strings aleatórias ou endereços de rede?",
+    "linkUuidGenerator": "Gerador de UUID Aleatório",
+    "linkStringGenerator": "Gerador de Strings Aleatórias",
+    "linkIpGenerator": "Gerador de Endereços IP",
+    "linkMacGenerator": "Gerador de Endereços MAC"
+  },
+  "ui": {
+    "presetLabel": "Modelos de esquema",
+    "presets": {
+      "userProfile": "Perfil de usuário",
+      "productCatalog": "Catálogo de produtos",
+      "eventLog": "Log de API",
+      "orderRecord": "Pedido aninhado"
+    },
+    "schemaFieldsLabel": "Campos do esquema ({count}/{max})",
+    "addFieldButton": "+ Adicionar campo",
+    "fieldNamePlaceholder": "nomeCampo",
+    "fieldNameAria": "Nome da chave do campo",
+    "fieldTypeAria": "Tipo de dado do campo",
+    "removeFieldAria": "Remover campo {name}",
+    "enumPlaceholder": "Valores separados por vírgula (ex.: active, pending)",
+    "enumValuesAria": "Valores enum personalizados",
+    "fieldTypes": {
+      "uuid": "UUID v4",
+      "integer": "Inteiro",
+      "float": "Decimal",
+      "boolean": "Booleano",
+      "name": "Nome",
+      "email": "E-mail",
+      "date": "Data ISO",
+      "enum": "Enum",
+      "color": "Cor Hex",
+      "nestedObject": "Objeto aninhado"
+    },
+    "countLabel": "Quantidade de registros ({min}–{max})",
+    "indentLabel": "Indentação",
+    "indents": {
+      "2": "2 espaços",
+      "4": "4 espaços",
+      "minified": "Minificado"
+    },
+    "wrapperLabel": "Estrutura raiz",
+    "wrappers": {
+      "array": "Array [...]",
+      "object": "Objeto { \"data\": [...] }"
+    },
+    "generateButton": "Gerar JSON",
+    "regenerateButton": "Regenerar",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "Geração 100% local no navegador — esquemas e dados nunca são enviados.",
+    "resultsTitle": "Saída JSON gerada",
+    "copyJson": "Copiar JSON",
+    "copied": "Copiado!",
+    "downloadJson": "Baixar .json",
+    "metricRecords": "Registros",
+    "metricFields": "Campos",
+    "metricLines": "Linhas",
+    "metricSize": "Tamanho"
+  }
+}

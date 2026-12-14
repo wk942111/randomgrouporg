@@ -1,0 +1,215 @@
+{
+  "name": "Générateur JSON Aléatoire",
+  "summary": "Créez des données JSON fictives conformes RFC 8259 avec 4 modèles de schéma, 10 types de champs, 1 à 50 entrées et téléchargement .json local.",
+  "seoKeywords": {
+    "primary": "générateur JSON aléatoire",
+    "secondary": [
+      "données JSON fictives",
+      "mock JSON en ligne",
+      "exemple payload JSON",
+      "schéma JSON de test"
+    ]
+  },
+  "meta": {
+    "title": "Générateur JSON Aléatoire — Données JSON Fictives Gratuites",
+    "description": "Générateur JSON aléatoire gratuit pour créer des données JSON fictives avec 4 modèles, 10 types de champs et 1 à 50 entrées, 100 % local dans le navigateur."
+  },
+  "title": "Générateur JSON Aléatoire",
+  "subtitle": "Construisez des charges utiles RFC 8259 à partir de 4 modèles prêts à l'emploi ou d'un éditeur personnalisé à 10 types de données avec export .json instantané.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du générateur JSON aléatoire",
+    "howTo": "Comment créer un mock JSON en ligne",
+    "useCases": "Usages développeur pour données JSON fictives",
+    "faq": "Questions fréquentes sur les schémas et l'export"
+  },
+  "directAnswer": "Un générateur JSON aléatoire produit des charges utiles RFC 8259 directement dans votre navigateur grâce à window.crypto.getRandomValues(). Choisissez parmi 4 modèles ou personnalisez jusqu'à 16 champs sur 10 types de données, générez de 1 à 50 enregistrements indentés ou minifiés, puis copiez ou téléchargez le fichier .json hors ligne.",
+  "features": [
+    "Quatre modèles de schéma prêts à l'emploi : profil utilisateur, catalogue produit, journal d'événements API et commande imbriquée",
+    "Éditeur interactif prenant en charge jusqu'à 16 champs sur 10 types dont UUID v4, date ISO-8601, énumération et objet imbriqué",
+    "Réglage souple de 1 à 50 entrées, indentation à 2 ou 4 espaces, sortie minifiée et racine en tableau ou objet data",
+    "Aperçu en lecture seule avec coloration syntaxique et compteurs en direct d'entrées, champs, lignes et octets UTF-8",
+    "Échantillonnage CSPRNG 100 % local via window.crypto.getRandomValues() sans aucun envoi serveur ni stockage distant"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limites entrées & champs",
+      "value": "1 à 50 entrées · jusqu'à 16 champs"
+    },
+    {
+      "label": "Types de données",
+      "value": "10 types (UUID, float, enum, objet)"
+    },
+    {
+      "label": "Source aléatoire",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Format & confidentialité",
+      "value": "RFC 8259 .json · 100 % local navigateur"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir un modèle ou éditer vos champs personnalisés",
+      "description": "Démarrez avec Profil utilisateur, Catalogue produit, Journal API ou Commande, puis renommez les clés, sélectionnez parmi 10 types et saisissez vos valeurs enum."
+    },
+    {
+      "title": "Régler le volume, l'indentation et l'enveloppe racine",
+      "description": "Définissez entre 1 et 50 enregistrements, choisissez 2 espaces, 4 espaces ou la sortie minifiée, puis optez pour un tableau racine ou une enveloppe data."
+    },
+    {
+      "title": "Inspecter, copier ou télécharger le fichier .json",
+      "description": "Vérifiez la coloration syntaxique et la taille en octets, régénérez des valeurs fraîches en un clic, copiez le contenu ou téléchargez le fichier .json prêt à l'emploi."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Prototypage frontend avec des données JSON fictives",
+      "description": "Alimentez tableaux, cartes, filtres et paginations avant la mise en ligne du backend. Les modèles utilisateur et produit offrent des structures réalistes en quelques secondes."
+    },
+    {
+      "title": "Validation de contrats API et schéma JSON de test",
+      "description": "Assemblez des objets complets combinant UUID v4, horodatages ISO-8601 UTC, montants décimaux et sous-objets pour tester OpenAPI, GraphQL et webhooks."
+    },
+    {
+      "title": "Tests QA automatisés via mock JSON en ligne",
+      "description": "Générez des lots variés de 1 à 50 entrées avec statuts enum et booléens personnalisés pour éprouver vos parseurs et scripts de peuplement sans exposer de vraies données clients."
+    },
+    {
+      "title": "Documentation technique et exemple payload JSON",
+      "description": "Exportez des fichiers proprement indentés ou des réponses enveloppées dans une clé data pour vos guides README, spécifications Swagger et collections Postman."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment un générateur JSON aléatoire garantit-il des valeurs sans biais ?",
+      "answer": "L'interface Web Crypto window.crypto.getRandomValues() fournit des entiers aléatoires 32 bits par échantillonnage par rejet sans biais de modulo pour chaque UUID, nombre, prix ou enum. La sérialisation native JSON.stringify assure ensuite une syntaxe RFC 8259 stricte."
+    },
+    {
+      "question": "Quels types de champs sont disponibles pour un schéma JSON de test ?",
+      "answer": "Dix générateurs intégrés couvrent UUID v4, entier, nombre flottant à deux décimales, booléen, nom ou produit, e-mail RFC 2606 example.com, date ISO-8601 UTC, énumération libre, couleur hexadécimale et objet imbriqué sur 16 champs maximum."
+    },
+    {
+      "question": "Pourquoi préférer des données JSON fictives aux exports de production ?",
+      "answer": "Les jeux synthétiques protègent la vie privée et la conformité RGPD car les noms inventés et adresses RFC 2606 ne contiennent aucune donnée personnelle réelle. Ils peuvent être partagés sereinement dans Git, les pipelines CI et les tickets."
+    },
+    {
+      "question": "Peut-on basculer un exemple payload JSON entre tableau et objet data ?",
+      "answer": "Deux modes de structure racine permettent de passer instantanément d'un tableau JSON nu à un objet enveloppe contenant la clé data. Le changement conserve les enregistrements déjà générés."
+    },
+    {
+      "question": "Combien d'enregistrements un lot de mock JSON en ligne peut-il contenir ?",
+      "answer": "Chaque génération produit de 1 à 50 enregistrements structurés comportant jusqu'à 16 champs chacun. Ce plafond garantit une coloration syntaxique instantanée et une copie fluide sur mobile comme sur ordinateur."
+    },
+    {
+      "question": "Mes schémas personnalisés ou fichiers générés sont-ils envoyés à un serveur ?",
+      "answer": "Toutes les modifications de schéma, tirages aléatoires, mises en forme, copies et téléchargements .json s'exécutent uniquement dans la mémoire locale du navigateur. Aucune donnée ne quitte votre appareil."
+    }
+  ],
+  "guide": {
+    "title": "Guide des types JSON fictifs, comparaison et confidentialité locale",
+    "intro": "Chaque sortie de ce générateur JSON aléatoire respecte la grammaire RFC 8259 et un mappage de types déterministe. Consultez les tableaux ci-dessous pour choisir vos champs et votre stratégie de données de test.",
+    "typeTableTitle": "Types de données pris en charge et exemples de sortie",
+    "colFieldType": "Type générateur",
+    "colJsonType": "Type JSON",
+    "colExample": "Exemple de sortie",
+    "colTestingUse": "Usage de test courant",
+    "typeRows": {
+      "string": "Noms d'utilisateurs ou produits, e-mails RFC 2606 réservés et filtres de recherche",
+      "integer": "Âges, stocks, latences HTTP en millisecondes et compteurs de pagination",
+      "float": "Prix à deux décimales, montants de commandes, remises et scores",
+      "boolean": "Drapeaux de fonctionnalités, statuts de paiement et filtres actifs",
+      "uuid": "Clés primaires de base de données, identifiants de trace et clés d'idempotence",
+      "date": "Horodatages ISO-8601 UTC, journaux d'événements, tris et fuseaux horaires",
+      "nestedObject": "Détails de livraison, attributs produit ou contexte de trace pour parsing profond"
+    },
+    "compareTitle": "Mock JSON vs Générateurs mono-champ vs Fixtures statiques",
+    "compareIntro": "Sélectionnez l'approche adaptée à votre objectif de test : prototypage multi-champs, jetons unitaires ou instantanés de régression figés.",
+    "compareColFactor": "Critère",
+    "compareColMockJson": "Générateur Mock JSON",
+    "compareColSingleField": "Outils mono-champ (UUID / Chaîne)",
+    "compareColStaticFixture": "Fixture JSON statique",
+    "compareRows": {
+      "structure": {
+        "label": "Structure des données",
+        "mockJson": "Objets multi-champs typés, tableaux et sous-objets sérialisés selon RFC 8259",
+        "singleField": "Liste plate d'identifiants, chaînes ou adresses sans schéma objet",
+        "staticFixture": "Fichier JSON rédigé à la main dans le dépôt avec valeurs fixes"
+      },
+      "variation": {
+        "label": "Fraîcheur & variété",
+        "mockJson": "Nouvelles valeurs CSPRNG à chaque clic sur 1 à 50 entrées et enums libres",
+        "singleField": "Jetons uniques à forte entropie ciblant un seul format à la fois",
+        "staticFixture": "Aucune variation entre exécutions ; déterministe mais masque les cas limites"
+      },
+      "bestFor": {
+        "label": "Meilleur usage",
+        "mockJson": "Tableaux frontend, mocks REST/GraphQL, corps Postman et seeding BDD",
+        "singleField": "Clés API, IDs uniques, adresses IP et MAC de test",
+        "staticFixture": "Tests de non-régression snapshot, assertions CI strictes et repro de bugs"
+      }
+    },
+    "algoTitle": "Échantillonnage Web Crypto & sérialisation RFC 8259",
+    "algoBody": "Chaque tirage aléatoire passe par window.crypto.getRandomValues() avec échantillonnage par rejet sans biais de modulo, puis est sérialisé via JSON.stringify en UTF-8 valide avec des domaines e-mail RFC 2606 réservés.",
+    "privacyTitle": "Confidentialité 100 % locale sans aucun téléversement",
+    "privacyBody": "Vos noms de champs métiers, listes enum internes et charges utiles JSON restent strictement dans la mémoire du navigateur. Aucune requête réseau ni journalisation externe n'est effectuée.",
+    "relatedToolsPrompt": "Besoin d'identifiants isolés, de chaînes aléatoires ou d'adresses réseau ?",
+    "linkUuidGenerator": "Générateur UUID Aléatoire",
+    "linkStringGenerator": "Générateur de Chaînes Aléatoires",
+    "linkIpGenerator": "Générateur d'Adresses IP",
+    "linkMacGenerator": "Générateur d'Adresses MAC"
+  },
+  "ui": {
+    "presetLabel": "Modèles de schéma",
+    "presets": {
+      "userProfile": "Profil utilisateur",
+      "productCatalog": "Catalogue produit",
+      "eventLog": "Journal API",
+      "orderRecord": "Commande"
+    },
+    "schemaFieldsLabel": "Champs du schéma ({count}/{max})",
+    "addFieldButton": "+ Ajouter un champ",
+    "fieldNamePlaceholder": "nomChamp",
+    "fieldNameAria": "Nom de la clé du champ",
+    "fieldTypeAria": "Type de données du champ",
+    "removeFieldAria": "Supprimer le champ {name}",
+    "enumPlaceholder": "Valeurs séparées par virgules (ex. active, pending)",
+    "enumValuesAria": "Valeurs enum personnalisées",
+    "fieldTypes": {
+      "uuid": "UUID v4",
+      "integer": "Entier",
+      "float": "Décimal",
+      "boolean": "Booléen",
+      "name": "Nom",
+      "email": "E-mail",
+      "date": "Date ISO",
+      "enum": "Énumération",
+      "color": "Couleur Hex",
+      "nestedObject": "Objet imbriqué"
+    },
+    "countLabel": "Nombre d'entrées ({min}–{max})",
+    "indentLabel": "Indentation",
+    "indents": {
+      "2": "2 espaces",
+      "4": "4 espaces",
+      "minified": "Minifié"
+    },
+    "wrapperLabel": "Structure racine",
+    "wrappers": {
+      "array": "Tableau [...]",
+      "object": "Objet { \"data\": [...] }"
+    },
+    "generateButton": "Générer le JSON",
+    "regenerateButton": "Régénérer",
+    "csprngBadge": "CSPRNG : window.crypto.getRandomValues()",
+    "privacyNote": "Génération 100 % locale dans le navigateur — aucun envoi de schéma ni de données.",
+    "resultsTitle": "Sortie JSON générée",
+    "copyJson": "Copier le JSON",
+    "copied": "Copié !",
+    "downloadJson": "Télécharger .json",
+    "metricRecords": "Entrées",
+    "metricFields": "Champs",
+    "metricLines": "Lignes",
+    "metricSize": "Taille"
+  }
+}

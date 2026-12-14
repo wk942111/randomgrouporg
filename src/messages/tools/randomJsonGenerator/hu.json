@@ -1,0 +1,215 @@
+{
+  "name": "Véletlen JSON generátor",
+  "summary": "Készíts érvényes RFC 8259 teszt JSON adatokat 4 sémasablonnal, 10 mezőtípussal, 1–50 rekorddal és helyi .json letöltéssel a böngészőben.",
+  "seoKeywords": {
+    "primary": "véletlen JSON generátor",
+    "secondary": [
+      "mock JSON adatok",
+      "JSON tesztadat generálás",
+      "minta JSON payload",
+      "ál JSON fájl"
+    ]
+  },
+  "meta": {
+    "title": "Véletlen JSON generátor — Ingyenes Mock JSON adatok",
+    "description": "Ingyenes véletlen JSON generátor mock JSON adatok létrehozásához 4 sablonnal, 10 mezőtípussal és 1–50 rekorddal. 100%-ban helyben fut a böngészőben."
+  },
+  "title": "Véletlen JSON generátor",
+  "subtitle": "Állíts össze érvényes RFC 8259 tesztadatokat 4 előre elkészített sablonból vagy egyedi sémaszerkesztővel, 10 adattípussal és azonnali .json letöltéssel.",
+  "sectionTitles": {
+    "quickFacts": "A véletlen JSON generátor fő paraméterei",
+    "howTo": "Hogyan működik a JSON tesztadat generálás",
+    "useCases": "Fejlesztői felhasználás mock JSON adatokhoz",
+    "faq": "Gyakori kérdések a sémákról és exportról"
+  },
+  "directAnswer": "A véletlen JSON generátor érvényes RFC 8259 tesztadatokat hoz létre közvetlenül a böngészőben a window.crypto.getRandomValues() segítségével. Válassz 4 sablon közül vagy állíts össze legfeljebb 16 mezőt 10 adattípusból, generálj 1–50 rekordot 2 vagy 4 szóközzel vagy tömörítve, majd másold ki vagy töltsd le offline .json fájlként.",
+  "features": [
+    "Négy kész sémasablon: felhasználói profil, termékkatalógus, API eseménynapló és beágyazott rendelés",
+    "Interaktív sémaszerkesztő akár 16 egyedi mezővel és 10 típussal, köztük UUID v4, ISO-8601 dátum, enum és beágyazott objektum",
+    "Rugalmas beállítás 1–50 rekordhoz, 2 vagy 4 szóközös behúzás, tömörített egysoros kimenet és tömb vagy data burkoló",
+    "Csak olvasható szintaxiskiemelt JSON előnézet élő rekord-, mező-, sor- és UTF-8 bájtmutatókkal",
+    "100%-ban helyi Web Crypto CSPRNG mintavételezés szerveres feltöltés nélkül, egykattintásos másolással és .json letöltéssel"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rekord- és mezőkorlát",
+      "value": "1–50 rekord · legfeljebb 16 mező"
+    },
+    {
+      "label": "Támogatott adattípusok",
+      "value": "10 típus (UUID, float, enum, objektum)"
+    },
+    {
+      "label": "Véletlen forrás",
+      "value": "Web Crypto CSPRNG (getRandomValues)"
+    },
+    {
+      "label": "Formátum és adatvédelem",
+      "value": "RFC 8259 .json · 100% helyben böngészőben"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Válassz sablont vagy szerkessz egyedi mezőket",
+      "description": "Indulj a Felhasználó, Termékkatalógus, API napló vagy Rendelés sablonból, nevezd át a kulcsokat, válassz 10 mezőtípus közül és adj meg vesszővel elválasztott enum értékeket."
+    },
+    {
+      "title": "Állítsd be a darabszámot, behúzást és gyökérszerkezetet",
+      "description": "Válassz 1 és 50 rekord között, állíts be 2 szóközös, 4 szóközös vagy tömörített formázást, és válts a közvetlen tömb vagy data kulcsú objektum között."
+    },
+    {
+      "title": "Ellenőrizd, másold vagy töltsd le a .json fájlt",
+      "description": "Nézd át a kiemelt kimenetet és a valós idejű méretet, frissíts új véletlen rekordokat egy kattintással, másold vágólapra vagy mentsd el .json fájlként."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Frontend prototípusok mock JSON adatokkal",
+      "description": "Tölts fel táblázatokat, kártyalistákat és lapozást még a backend végpontok elkészülte előtt. A felhasználói és terméksablonok másodpercek alatt életszerű adatokat adnak."
+    },
+    {
+      "title": "API szerződések és JSON tesztadat generálás",
+      "description": "Állíts össze strukturált objektumokat UUID v4 azonosítóval, ISO-8601 UTC időbélyeggel, tizedes árakkal és beágyazott blokkokkal OpenAPI, GraphQL és webhook tesztekhez."
+    },
+    {
+      "title": "Automatizált QA és biztonságos ál JSON fájl",
+      "description": "Készíts 1–50 változatos rekordot egyedi enum állapotokkal és logikai jelzőkkel a feldolgozók és adatbázis-seed szkriptek ellenőrzéséhez valódi ügyféladatok nélkül."
+    },
+    {
+      "title": "Dokumentáció és minta JSON payload példák",
+      "description": "Exportálj rendezett behúzású fájlokat vagy data kulcsba csomagolt API válaszokat README leírásokhoz, Swagger példákhoz és Postman gyűjteményekhez."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan készít torzításmentes értékeket a véletlen JSON generátor?",
+      "answer": "A böngésző window.crypto.getRandomValues() felülete elutasításos mintavétellel ad torzításmentes 32 bites egész számokat minden UUID, egész, tizedes és enum értékhez. Ezután a natív JSON.stringify garantálja az RFC 8259 szintaxist."
+    },
+    {
+      "question": "Milyen mezőtípusokat támogat a JSON tesztadat generálás?",
+      "answer": "Tíz beépített generátor fedi le az UUID v4, egész szám, két tizedesjegyű lebegőpontos szám, logikai érték, név vagy termék, RFC 2606 example.com e-mail, ISO-8601 UTC dátum, egyedi enum, HEX szín és beágyazott objektum típusokat 16 mezőig."
+    },
+    {
+      "question": "Mikor érdemes ál JSON fájlt használni éles export helyett?",
+      "answer": "A szintetikus tesztadatok védik a személyes adatokat és a GDPR megfelelést, mivel a kitalált nevek és az RFC 2606 tartományú címek egyáltalán nem tartalmaznak valódi ügyféladatot, így biztonságosan megoszthatók Gitben és CI-ben."
+    },
+    {
+      "question": "Átkapcsolható a minta JSON payload tömb és data objektum között?",
+      "answer": "A gyökérszerkezet kapcsoló azonnal vált a legfelső szintű JSON tömb és a data kulcsot tartalmazó burkoló objektum között anélkül, hogy elveszítené a már legenerált rekordokat."
+    },
+    {
+      "question": "Hány rekord készíthető egy adag mock JSON adatok futtatásakor?",
+      "answer": "Egy futtatással 1 és 50 közötti strukturált rekord állítható elő, rekordonként legfeljebb 16 mezővel. Az 50 rekordos felső határ mobilon is azonnali szintaxiskiemelést és gyors másolást biztosít."
+    },
+    {
+      "question": "Elküldi a rendszer a saját sémáimat vagy a generált adatokat szerverre?",
+      "answer": "Minden sémaszerkesztés, véletlen sorsolás, formázás, vágólapra másolás és .json letöltés kizárólag a böngésző helyi memóriájában történik, hálózati forgalom és távoli tárolás nélkül."
+    }
+  ],
+  "guide": {
+    "title": "Mock JSON adattípusok, összehasonlítás és helyi adatvédelmi útmutató",
+    "intro": "Ez a véletlen JSON generátor szigorú RFC 8259 nyelvtan és determinisztikus típusleképezés alapján dolgozik. Az alábbi táblázatok segítenek a mezőtípusok és tesztadat-stratégiák kiválasztásában.",
+    "typeTableTitle": "Támogatott mock JSON adattípusok és kimeneti példák",
+    "colFieldType": "Generátor típus",
+    "colJsonType": "JSON típus",
+    "colExample": "Példa kimenet",
+    "colTestingUse": "Gyakori tesztelési cél",
+    "typeRows": {
+      "string": "Felhasználó- vagy terméknevek, biztonságos RFC 2606 e-mailek és keresési szűrők",
+      "integer": "Életkor, készletdarabszám, HTTP válaszidő milliszekundumban és lapozási számok",
+      "float": "Két tizedesjegyű árak, rendelési végösszegek, kedvezmények és értékelések",
+      "boolean": "Funkciókapcsolók, fizetési állapot, aktív fiókok és szűrési feltételek",
+      "uuid": "Adatbázis elsődleges kulcsok, nyomkövetési ID-k és idempotens API kérések",
+      "date": "ISO-8601 UTC időbélyegek, eseménynaplók, rendezés és időzóna-tesztek",
+      "nestedObject": "Szállítási adatok, termékjellemzők vagy trace kontextus mély útvonal-feldolgozáshoz"
+    },
+    "compareTitle": "Mock JSON vs. Egymezős generátorok vs. Statikus fixture fájlok",
+    "compareIntro": "Válaszd a tesztelési célhoz illő megközelítést: többmezős API prototípus, önálló azonosítók vagy determinisztikus regressziós minták.",
+    "compareColFactor": "Szempont",
+    "compareColMockJson": "Mock JSON generátor",
+    "compareColSingleField": "Egymezős eszközök (UUID / Szöveg)",
+    "compareColStaticFixture": "Statikus JSON fixture",
+    "compareRows": {
+      "structure": {
+        "label": "Adatszerkezet",
+        "mockJson": "Többmezős típusos objektumok, tömbök és alobjektumok RFC 8259 JSON-ban",
+        "singleField": "Egyszerű azonosító-, szöveg- vagy címlista objektumséma nélkül",
+        "staticFixture": "Kézzel írt, tárolóba mentett JSON fájl változatlan értékekkel"
+      },
+      "variation": {
+        "label": "Változatosság",
+        "mockJson": "Friss CSPRNG értékek minden kattintáskor 1–50 rekordra és egyedi enumokra",
+        "singleField": "Nagy entrópiájú egyedi tokenek egyetlen formátumra összpontosítva",
+        "staticFixture": "Nincs eltérés futtatások között; determinisztikus, de elfedheti a szélső eseteket"
+      },
+      "bestFor": {
+        "label": "Legjobb felhasználás",
+        "mockJson": "Frontend táblázatok, REST/GraphQL mockok, Postman és adatbázis seed",
+        "singleField": "API kulcsok, egyedi azonosítók, valamint teszt IP és MAC címek",
+        "staticFixture": "Snapshot tesztek, szigorú CI ellenőrzések és hibareprodukció"
+      }
+    },
+    "algoTitle": "Web Crypto mintavételezés és RFC 8259 szerializálás",
+    "algoBody": "Minden véletlen húzás a window.crypto.getRandomValues() API-n és modulótorzítást kizáró elutasításos mintavételen halad át, majd a natív JSON.stringify érvényes UTF-8 kimenetet készít RFC 2606 e-mail tartományokkal.",
+    "privacyTitle": "100%-ban helyi, feltöltés nélküli adatvédelmi határ",
+    "privacyBody": "A belső mezőnevek, egyedi enum listák és létrehozott JSON adatcsomagok kizárólag a böngésző helyi memóriájában maradnak. Semmi nem kerül hálózati továbbításra vagy távoli tárolásra.",
+    "relatedToolsPrompt": "Önálló azonosítókra, véletlen karakterláncokra vagy hálózati címekre van szükséged?",
+    "linkUuidGenerator": "Véletlen UUID generátor",
+    "linkStringGenerator": "Véletlen szöveg generátor",
+    "linkIpGenerator": "Véletlen IP-cím generátor",
+    "linkMacGenerator": "Véletlen MAC-cím generátor"
+  },
+  "ui": {
+    "presetLabel": "Sémasablonok",
+    "presets": {
+      "userProfile": "Felhasználói profil",
+      "productCatalog": "Termékkatalógus",
+      "eventLog": "API eseménynapló",
+      "orderRecord": "Beágyazott rendelés"
+    },
+    "schemaFieldsLabel": "Sémamezők ({count}/{max})",
+    "addFieldButton": "+ Mező hozzáadása",
+    "fieldNamePlaceholder": "mezoNev",
+    "fieldNameAria": "Mező kulcsneve",
+    "fieldTypeAria": "Mező adattípusa",
+    "removeFieldAria": "{name} mező törlése",
+    "enumPlaceholder": "Vesszővel elválasztott értékek (pl. active, pending)",
+    "enumValuesAria": "Egyedi enum értékek",
+    "fieldTypes": {
+      "uuid": "UUID v4",
+      "integer": "Egész szám",
+      "float": "Tizedes szám",
+      "boolean": "Logikai",
+      "name": "Név",
+      "email": "E-mail",
+      "date": "ISO dátum",
+      "enum": "Enum",
+      "color": "Hex szín",
+      "nestedObject": "Beágyazott objektum"
+    },
+    "countLabel": "Rekordok száma ({min}–{max})",
+    "indentLabel": "Behúzás",
+    "indents": {
+      "2": "2 szóköz",
+      "4": "4 szóköz",
+      "minified": "Tömörített"
+    },
+    "wrapperLabel": "Gyökérszerkezet",
+    "wrappers": {
+      "array": "Tömb [...]",
+      "object": "Objektum { \"data\": [...] }"
+    },
+    "generateButton": "JSON generálása",
+    "regenerateButton": "Újragenerálás",
+    "csprngBadge": "CSPRNG: window.crypto.getRandomValues()",
+    "privacyNote": "100%-ban helyi generálás a böngészőben — a sémák és adatok sosem töltődnek fel.",
+    "resultsTitle": "Generált JSON kimenet",
+    "copyJson": "JSON másolása",
+    "copied": "Másolva!",
+    "downloadJson": ".json letöltése",
+    "metricRecords": "Rekordok",
+    "metricFields": "Mezők",
+    "metricLines": "Sorok",
+    "metricSize": "Méret"
+  }
+}
