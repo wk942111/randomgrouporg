@@ -1,0 +1,271 @@
+{
+  "name": "Gerador de Escalação Aleatória",
+  "summary": "Monte ordens de rebatida, escalações de 5 titulares com reservas ou ordem de apresentações com posições fixas, embaralhamento Web Crypto e exportação CSV.",
+  "seoKeywords": {
+    "primary": "escalação aleatória",
+    "secondary": [
+      "sorteio de ordem de apresentação",
+      "titulares e reservas",
+      "ordem de rebatida",
+      "sortear ordem de jogadores"
+    ]
+  },
+  "meta": {
+    "title": "Gerador de Escalação Aleatória — Titulares e Reservas",
+    "description": "Crie escalação aleatória grátis com divisão de titulares e reservas, posições travadas e ordem de rebatida. Embaralhamento Web Crypto local no navegador e CSV."
+  },
+  "title": "Gerador de Escalação Aleatória",
+  "subtitle": "Organize até 200 jogadores, palestrantes ou participantes em posições numeradas justas com modelos prontos, bloqueio de vaga fixa, banco de reservas e exportação.",
+  "sectionTitles": {
+    "quickFacts": "Especificações da Escalação Aleatória",
+    "howTo": "Como Sortear Ordem de Jogadores e Titulares",
+    "useCases": "Cenários de Esportes, Aulas e Apresentações",
+    "faq": "Perguntas Frequentes sobre Escalação Aleatória"
+  },
+  "directAnswer": "O gerador de escalação aleatória organiza de 2 a 200 jogadores, apresentadores ou competidores em uma sequência numerada imparcial com travamento de posições fixas e divisão de banco. Usando Fisher–Yates via Web Crypto no navegador, treinadores e anfitriões montam equipes ou falas sem enviar dados a servidores.",
+  "features": [
+    "Quatro modelos prontos: ordem de rebatida com 9 jogadores, 5 titulares com reservas, sequência de apresentações e modo personalizado",
+    "Bloqueio de posição fixa para travar o 1º lugar na barra lateral ou fixar qualquer vaga gerada antes de reembaralhar o restante",
+    "Divisão automática entre N titulares numerados e fila de reservas embaralhada (B1, B2…) com igual probabilidade",
+    "Cópia rápida de cada linha individual mais exportação completa em TXT e CSV com horário e marcação de vagas travadas",
+    "Cálculo 100% local com Web Crypto Fisher–Yates, histórico automático das últimas 10 escalações e restauração em um clique"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidade da Lista",
+      "value": "2 a 200 participantes por escalação"
+    },
+    {
+      "label": "Modelos Integrados",
+      "value": "9 rebatedores · 5 titulares · Palestras · Livre"
+    },
+    {
+      "label": "Motor de Sorteio",
+      "value": "Web Crypto + Fisher–Yates · 1 / (n − k)! uniforme"
+    },
+    {
+      "label": "Privacidade e Registros",
+      "value": "100% local no navegador · 10 rodadas · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha um modelo e cole os nomes",
+      "description": "Selecione 9 Rebatedores, 5 Titulares + Reservas, Ordem de Apresentação ou Personalizado e digite um nome por linha, até 200 participantes."
+    },
+    {
+      "title": "Ajuste titulares, banco e posições travadas",
+      "description": "Ative a divisão de titulares e banco para definir quantas vagas ativas sortear, e trave o 1º lugar ou qualquer cartão gerado antes de reembaralhar."
+    },
+    {
+      "title": "Sorteie, copie linhas ou exporte",
+      "description": "Clique em Gerar Escalação ou Reembaralhar para rodar uma nova permutação Web Crypto, copie posições isoladas ou baixe o resumo em TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Beisebol e softbol com ordem de rebatida justa",
+      "description": "Alterne a ordem de rebatida de 9 atletas a cada partida mantendo a equidade no campeonato e travando apenas o primeiro rebatedor quando a estratégia pedir."
+    },
+    {
+      "title": "Basquete, futsal e e-sports com titulares e reservas",
+      "description": "Sorteie 5 titulares a partir de um elenco de 8 a 12 jogadores e organize automaticamente titulares e reservas em uma fila justa de rodízio."
+    },
+    {
+      "title": "Aulas e eventos com sorteio de ordem de apresentação",
+      "description": "Execute um sorteio de ordem de apresentação transparente para seminários, pitches ou entrevistas, fixando horários específicos para convidados remotos."
+    },
+    {
+      "title": "Torneios amadores para sortear ordem de jogadores",
+      "description": "Use o navegador do celular para sortear ordem de jogadores em revezamentos, peladas ou jogos de tabuleiro com cópia por linha e histórico salvo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como a escalação aleatória garante justiça matemática sem viés?",
+      "answer": "O embaralhamento utiliza window.crypto.getRandomValues() com amostragem por rejeição e algoritmo Fisher–Yates. Em uma lista de n participantes com k posições travadas, cada arranjo restante ocorre com probabilidade exata de 1 / (n − k)!."
+    },
+    {
+      "question": "Como funciona o travamento de posições fixas na ordem de rebatida?",
+      "answer": "Escolher um nome no seletor da posição #1 ou ativar Travar em qualquer cartão mantém aquela pessoa fixa nos próximos sorteios. Apenas os nomes destravados passam pelo novo embaralhamento Fisher–Yates nas vagas livres e no banco."
+    },
+    {
+      "question": "Como a divisão de titulares e reservas define a fila do banco?",
+      "answer": "Ao ativar a separação com N titulares, todos os participantes destravados passam por um único embaralhamento uniforme; os N primeiros ocupam a escalação ativa e os demais formam a fila de reservas numerada de B1 em diante."
+    },
+    {
+      "question": "Quando usar o sorteio de ordem de apresentação em vez de um embaralhador simples?",
+      "answer": "O modo dedicado oferece travamento de horários fixos, cópia individual de cada posição, exportação CSV estruturada com coluna de bloqueio e histórico local de 10 rodadas, recursos ausentes em embaralhadores simples."
+    },
+    {
+      "question": "Qual é o limite de nomes ao sortear ordem de jogadores de uma vez?",
+      "answer": "O gerador aceita entre 2 e 200 nomes por execução, cobrindo elencos de beisebol, basquete, revezamentos esportivos, turmas universitárias e rodadas completas de entrevistas."
+    },
+    {
+      "question": "Os nomes dos atletas ou escalações exportadas são enviados para servidores?",
+      "answer": "Toda leitura da lista, embaralhamento Web Crypto, histórico local de 10 rodadas e exportação em TXT ou CSV acontecem 100% na memória do navegador, sem nenhum envio de dados para servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Guia de Configuração de Escalações e Comparação de Ferramentas",
+    "intro": "Cada esporte ou evento exige titulares, reservas e travas diferentes. Consulte as duas tabelas abaixo para definir a configuração certa.",
+    "scenariosTableTitle": "Configurações Recomendadas por Cenário",
+    "scenariosTableIntro": "Titulares, reservas, estratégia de bloqueio e permutações exatas (n!) em cinco formatos.",
+    "colScenario": "Cenário",
+    "colStarters": "Titulares",
+    "colBench": "Reservas",
+    "colLockStrategy": "Estratégia de Travamento",
+    "colPermutations": "Ordens Exatas",
+    "scenarioRows": {
+      "baseball": {
+        "name": "Beisebol / Softbol (9 rebatedores)",
+        "starters": "9",
+        "bench": "1–6",
+        "lockStrategy": "Travar #1 (leadoff) ou #4 (cleanup) e sortear as demais vagas",
+        "permutations": "9! = 362,880"
+      },
+      "basketball": {
+        "name": "Basquete / Futsal / 5v5 E-sports",
+        "starters": "5",
+        "bench": "1–7",
+        "lockStrategy": "Sorteio totalmente livre ou travar o capitão na posição #1",
+        "permutations": "5! = 120"
+      },
+      "presentations": {
+        "name": "Seminários, Pitches e Entrevistas",
+        "starters": "6–30",
+        "bench": "0",
+        "lockStrategy": "Fixar horários de convidados remotos e embaralhar o restante",
+        "permutations": "n! ordem total"
+      },
+      "relay": {
+        "name": "Revezamento de Atletismo / Natação",
+        "starters": "4",
+        "bench": "1–2",
+        "lockStrategy": "Fixar 1ª largada e 4ª chegada, sorteando os trechos intermediários",
+        "permutations": "4! = 24"
+      },
+      "party": {
+        "name": "Jogos de Tabuleiro e Debates",
+        "starters": "4–12",
+        "bench": "0–2",
+        "lockStrategy": "Manter todas as vagas destravadas para turnos 100% uniformes",
+        "permutations": "n! ordem total"
+      }
+    },
+    "compareTitle": "Escalação Aleatória vs. Ordem de Draft vs. Embaralhador vs. Equipes",
+    "compareIntro": "Compare quatro utilitários de ordenação e agrupamento para escolher o fluxo adequado ao seu campeonato ou evento.",
+    "compareColFactor": "Critério",
+    "compareColLineup": "Escalação Aleatória",
+    "compareColDraft": "Ordem de Draft",
+    "compareColList": "Embaralhador de Lista",
+    "compareColTeam": "Gerador de Equipes",
+    "compareRows": {
+      "structure": {
+        "label": "Estrutura de Saída",
+        "lineup": "Vagas numeradas de titulares + fila de reservas",
+        "draft": "Tabela linear ou snake em várias rodadas",
+        "list": "Lista simples embaralhada em coluna única",
+        "team": "Divisão em vários times equilibrados"
+      },
+      "locking": {
+        "label": "Posições Fixas",
+        "lineup": "Trava o #1 ou qualquer titular antes de reembaralhar",
+        "draft": "Pesos de loteria configuráveis por equipe",
+        "list": "Apenas embaralhamento completo da lista",
+        "team": "Sem travamento de posição individual"
+      },
+      "benchSplit": {
+        "label": "Titulares e Banco",
+        "lineup": "Separação nativa de N titulares + reservas B1..Bk",
+        "draft": "Todos os participantes escolhem por rodada",
+        "list": "Permite apenas cortar os N primeiros itens",
+        "team": "Divide todo o elenco em K times"
+      },
+      "bestFor": {
+        "label": "Ideal Para",
+        "lineup": "Rebatida, 5 titulares, revezamentos e apresentações",
+        "draft": "Ligas fantasy e sorteios com peso",
+        "list": "Embaralhar rapidamente linhas de texto",
+        "team": "Formar times adversários ou grupos"
+      }
+    },
+    "algorithmTitle": "Algoritmo Fisher–Yates Condicional com Web Crypto",
+    "algorithmBody": "Cada sorteio usa window.crypto.getRandomValues() com amostragem por rejeição. Com k vagas travadas em n nomes, os n − k livres passam por Fisher–Yates com probabilidade 1 / (n − k)!.",
+    "privacyTitle": "Privacidade 100% Local sem Servidor",
+    "privacyBody": "Listas, vagas travadas, histórico de 10 rodadas e arquivos TXT ou CSV ficam apenas no navegador sem envios externos.",
+    "relatedToolsPrompt": "Precisa de draft snake, embaralhamento simples de texto, divisão em equipes ou sorteio de um nome?",
+    "linkDraftOrder": "Gerador de Ordem de Draft",
+    "linkListRandomizer": "Embaralhador de Lista",
+    "linkTeamGenerator": "Gerador de Equipes Aleatórias",
+    "linkNamePicker": "Sorteador de Nomes"
+  },
+  "ui": {
+    "presetLabel": "Modelo de cenário",
+    "presetBaseball": "9 Rebatedores",
+    "presetStarters5": "5 Titulares + Banco",
+    "presetSpeaking": "Ordem de Fala",
+    "presetCustom": "Personalizado",
+    "sampleBaseball": "Lucas Almeida\nMariana Costa\nGabriel Santos\nBeatriz Oliveira\nPedro Henrique\nJuliana Lima\nRafael Souza\nCamila Ferreira\nMatheus Rocha\nLarissa Mendes\nBruno Cardoso",
+    "sampleStarters5": "Thiago Nunes\nFernanda Silva\nVinícius Moura\nAmanda Ribeiro\nDiego Martins\nCarolina Dias\nIgor Batista\nPatrícia Gomes",
+    "sampleSpeaking": "Dra. Ana Paula\nCarlos Eduardo\nSofia Pereira\nRicardo Alves\nHelena Duarte\nJoão Victor\nIsabela Freitas\nEduardo Nogueira",
+    "sampleCustom": "Jogador A\nJogador B\nJogador C\nJogador D\nJogador E\nJogador F\nJogador G\nJogador H",
+    "rosterLabel": "Lista de jogadores / palestrantes",
+    "sampleButton": "Carregar exemplo",
+    "clearButton": "Limpar",
+    "rosterPlaceholder": "Digite um nome por linha\nLucas Almeida\nMariana Costa\nGabriel Santos",
+    "rosterCountSummary": "{count} / {max} participantes",
+    "rosterFormatHint": "Um por linha · linhas vazias ignoradas",
+    "splitBenchLabel": "Dividir em titulares e reservas",
+    "splitBenchHint": "Sorteie N titulares em ordem e coloque os demais na fila de reservas.",
+    "starterCountLabel": "Número de titulares",
+    "benchPreviewSummary": "{starters} titulares · {bench} reservas",
+    "lockFirstLabel": "Travar posição #1 rapidamente (opcional)",
+    "lockFirstNoneOption": "Nenhuma (totalmente aleatório)",
+    "clearLocksButton": "Limpar travas ({count})",
+    "lockHint": "Você também pode travar ou destravar qualquer vaga diretamente nos cartões de resultado.",
+    "errorMinParticipants": "Insira pelo menos 2 participantes para gerar uma escalação aleatória.",
+    "generateButton": "Gerar Escalação",
+    "reshuffleButton": "Reembaralhar Escalação",
+    "resultsTitle": "Escalação gerada",
+    "resultsSummary": "{starters} ativos · {bench} reservas · {locked} travados",
+    "copyAllButton": "Copiar Tudo",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Escolha um modelo, digite os participantes à esquerda e clique em Gerar Escalação.",
+    "emptyStateSubhint": "Trave a posição #1 ou qualquer titular após gerar para manter vagas fixas ao reembaralhar.",
+    "startersSectionTitle": "Titulares",
+    "fullOrderSectionTitle": "Ordem de saída",
+    "benchSectionTitle": "Banco / Reservas",
+    "roleLeadoff": "Leadoff",
+    "roleCleanup": "Cleanup",
+    "lockAction": "Travar",
+    "lockedTag": "Travado",
+    "lockSlotAria": "Travar {name} na posição #{position}",
+    "unlockSlotAria": "Destravar {name} na posição #{position}",
+    "copyRowButton": "Copiar",
+    "copiedShort": "Copiado",
+    "copyRowAria": "Copiar posição #{position} {name}",
+    "copyBenchRowAria": "Copiar reserva B{position} {name}",
+    "historyHeading": "Escalações recentes ({count})",
+    "clearHistoryButton": "Limpar histórico",
+    "historyRecordMeta": "{starters} titulares · {bench} reservas · {locked} travados",
+    "historyRestore": "Restaurar",
+    "historyView": "Detalhes",
+    "historyHide": "Ocultar",
+    "exportHeaderTitle": "Resultado da Escalação Aleatória",
+    "exportPresetLabel": "Modelo",
+    "exportTimestampLabel": "Gerado em",
+    "csvSection": "Seção",
+    "csvPosition": "Posição",
+    "csvName": "Participante",
+    "csvLocked": "Travado",
+    "csvGeneratedAt": "Gerado em",
+    "csvStarterValue": "Titular",
+    "csvOrderValue": "Ordem",
+    "csvBenchValue": "Reserva",
+    "csvYes": "Sim",
+    "csvNo": "Não"
+  }
+}

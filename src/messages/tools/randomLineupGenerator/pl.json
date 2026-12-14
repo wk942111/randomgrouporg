@@ -1,0 +1,271 @@
+{
+  "name": "Generator Losowego Składu",
+  "summary": "Twórz sprawiedliwe składy 9 odbijających, piątki wyjściowe z ławką rezerwowych lub kolejność wystąpień z blokowaniem miejsc, Web Crypto i eksportem CSV.",
+  "seoKeywords": {
+    "primary": "losowy skład",
+    "secondary": [
+      "kolejność wystąpień losowanie",
+      "pierwsza piątka i ławka",
+      "kolejność odbijania baseball",
+      "losowanie kolejności graczy"
+    ]
+  },
+  "meta": {
+    "title": "Generator Losowego Składu — Pierwsza Piątka i Ławka",
+    "description": "Darmowy generator losowego składu z podziałem na pierwsza piątka i ławka, blokowaniem miejsc i eksportem CSV. Lokalne tasowanie Web Crypto w przeglądarce."
+  },
+  "title": "Generator Losowego Składu i Kolejności",
+  "subtitle": "Rozlosuj do 200 zawodników, prelegentów lub członków zespołu na numerowane miejsca z gotowymi szablonami, blokowaniem pozycji, ławką rezerwowych i eksportem.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora Losowego Składu",
+    "howTo": "Jak Działa Losowanie Kolejności Graczy w 3 Krokach",
+    "useCases": "Zastosowania Sportowe, Szkolne i Zespołowe",
+    "faq": "Najczęstsze Pytania o Losowy Skład"
+  },
+  "directAnswer": "Generator losowego składu przydziela od 2 do 200 zawodników, prelegentów lub uczestników do bezstronnych numerowanych pozycji z opcją blokowania miejsc oraz wydzielenia ławki rezerwowych. Dzięki lokalnemu tasowaniu Fisher–Yates przez Web Crypto tworzysz uczciwe składy i listy bez wysyłania danych na serwer.",
+  "features": [
+    "Cztery gotowe szablony: 9 odbijających w baseballu, 5 graczy wyjściowych z ławką, kolejność wystąpień oraz tryb własny",
+    "Blokowanie stałych miejsc pozwala przypiąć numer #1 z panelu bocznego lub zablokować dowolną kartę przed kolejnym tasowaniem",
+    "Automatyczny podział na N numerowanych graczy wyjściowych i potasowaną kolejkę rezerwowych (B1, B2…) z równym prawdopodobieństwem",
+    "Szybkie kopiowanie pojedynczych wierszy na każdej pozycji oraz pełny eksport TXT i CSV ze znacznikiem czasu i statusem blokady",
+    "100% lokalne obliczenia Web Crypto Fisher–Yates z automatyczną historią 10 ostatnich losowań i natychmiastowym przywracaniem"
+  ],
+  "quickFacts": [
+    {
+      "label": "Pojemność Listy",
+      "value": "2 do 200 uczestników na jedno losowanie"
+    },
+    {
+      "label": "Wbudowane Szablony",
+      "value": "9 odbijających · 5 wyjściowych · Prelegenci · Własny"
+    },
+    {
+      "label": "Silnik Losowania",
+      "value": "Web Crypto + Fisher–Yates · 1 / (n − k)! równo"
+    },
+    {
+      "label": "Prywatność i Historia",
+      "value": "100% lokalnie w przeglądarce · 10 rund · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz szablon i wklej listę osób",
+      "description": "Wybierz 9 Odbijających, 5 Wyjściowych + Ławka, Kolejność Wystąpień lub Własny i wpisz po jednym nazwisku w wierszu, do 200 osób."
+    },
+    {
+      "title": "Ustaw rezerwowych i zablokowane miejsca",
+      "description": "Włącz podział na skład wyjściowy i ławkę dla N miejsc aktywnych, a potem opcjonalnie zablokuj pozycję #1 lub wybrane wiersze."
+    },
+    {
+      "title": "Tasuj, kopiuj pojedynczo lub eksportuj",
+      "description": "Kliknij Generuj Skład lub Tasuj Ponownie, aby uzyskać nową permutację Web Crypto, skopiuj wybrane pozycje albo pobierz TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Baseball i softball: kolejność odbijania baseball",
+      "description": "Co mecz rotuj kolejność odbijania baseball dla 9 zawodników w sprawiedliwy sposób, blokując przy tym numer #1 lub #4 według założeń taktycznych."
+    },
+    {
+      "title": "Koszykówka i esport: pierwsza piątka i ławka",
+      "description": "Wylosuj 5 graczy z 8–12-osobowej kadry tak, aby pierwsza piątka i ławka tworzyły przejrzysty, rotacyjny porządek zmian."
+    },
+    {
+      "title": "Zajęcia i konferencje: kolejność wystąpień losowanie",
+      "description": "Przeprowadź uczciwe kolejność wystąpień losowanie na prezentacje, pitche i rozmowy rekrutacyjne, blokując godziny gości zdalnych."
+    },
+    {
+      "title": "Rozgrywki amatorskie: losowanie kolejności graczy",
+      "description": "Wykonaj szybkie losowanie kolejności graczy w sztafetach, debatach lub grach planszowych prosto z telefonu wraz z historią losowań."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator losowego składu utrzymuje pełną bezstronność permutacji?",
+      "answer": "Tasowanie wykorzystuje window.crypto.getRandomValues() z metodą odrzucania oraz bezstronny algorytm Fisher–Yates bez obciążenia modulo. Dla n osób i k zablokowanych miejsc każdy wolny układ ma dokładnie prawdopodobieństwo 1 / (n − k)!."
+    },
+    {
+      "question": "Jak blokować stałe pozycje przy szablonie kolejność odbijania baseball?",
+      "answer": "Wybór zawodnika z listy szybkiej blokady pozycji #1 lub kliknięcie Zablokuj przy dowolnej karcie unieruchamia tę osobę. Podczas ponownego tasowania tylko odblokowane nazwiska wracają do algorytmu Fisher–Yates."
+    },
+    {
+      "question": "W jaki sposób tryb pierwsza piątka i ławka dzieli rezerwowych?",
+      "answer": "Po włączeniu podziału z limitem N graczy wyjściowych wszystkie wolne osoby przechodzą jedno równomierne tasowanie: pierwsze N trafia do składu podstawowego, a reszta otrzymuje numery rezerwowe od B1."
+    },
+    {
+      "question": "Czym różni się kolejność wystąpień losowanie od prostego mieszania listy?",
+      "answer": "Specjalizowany widok zapewnia przypinanie stałych godzin, pojedyncze kopiowanie z numerem pozycji, strukturalny eksport CSV z kolumną blokady oraz przywracalną historię 10 rund."
+    },
+    {
+      "question": "Ile osób obsługuje losowanie kolejności graczy w jednej sesji?",
+      "answer": "Pojedyncze losowanie obejmuje od 2 do 200 uczestników naraz, co wystarcza dla pełnych kadr baseballowych, koszykarskich, sztafet lekkoatletycznych i dużych grup studenckich."
+    },
+    {
+      "question": "Czy nazwiska zawodników lub eksportowane składy trafiają na serwer?",
+      "answer": "Całe przetwarzanie listy, tasowanie Web Crypto, lokalna historia 10 rund oraz pobieranie plików TXT i CSV działają w 100% lokalnie w pamięci przeglądarki bez wysyłania danych na zewnątrz."
+    }
+  ],
+  "guide": {
+    "title": "Przewodnik Konfiguracji Składów i Porównanie Narzędzi",
+    "intro": "Różne dyscypliny i wydarzenia wymagają odmiennej liczby graczy wyjściowych, rezerwowych oraz strategii blokowania. Skorzystaj z poniższych tabel, aby dobrać optymalny układ.",
+    "scenariosTableTitle": "Zalecane Ustawienia Składu, Ławki i Blokad",
+    "scenariosTableIntro": "Typowa liczba wyjściowych, rezerwowych, strategia blokowania i dokładna liczba permutacji (n!) w pięciu popularnych formatach.",
+    "colScenario": "Scenariusz",
+    "colStarters": "Wyjściowi",
+    "colBench": "Ławka",
+    "colLockStrategy": "Zalecana Strategia Blokad",
+    "colPermutations": "Dokładne Układy",
+    "scenarioRows": {
+      "baseball": {
+        "name": "Baseball / Softball (9 odbijających)",
+        "starters": "9",
+        "bench": "1–6",
+        "lockStrategy": "Zablokuj #1 (leadoff) lub #4 (cleanup), resztę potasuj",
+        "permutations": "9! = 362,880"
+      },
+      "basketball": {
+        "name": "Koszykówka / Futsal / 5v5 Esport",
+        "starters": "5",
+        "bench": "1–7",
+        "lockStrategy": "Pełne losowanie lub kapitan przypięty na pozycji #1",
+        "permutations": "5! = 120"
+      },
+      "presentations": {
+        "name": "Prezentacje, Pitche i Rozmowy",
+        "starters": "6–30",
+        "bench": "0",
+        "lockStrategy": "Zablokuj stałe godziny prelegentów zdalnych, resztę wylosuj",
+        "permutations": "n! pełna kolejność"
+      },
+      "relay": {
+        "name": "Sztafeta Lekkoatletyczna / Pływacka",
+        "starters": "4",
+        "bench": "1–2",
+        "lockStrategy": "Ustal zmianę #1 i finiszera #4, środek rozlosuj",
+        "permutations": "4! = 24"
+      },
+      "party": {
+        "name": "Gry Planszowe i Debaty",
+        "starters": "4–12",
+        "bench": "0–2",
+        "lockStrategy": "Odblokuj wszystkie miejsca dla w pełni równych tur",
+        "permutations": "n! pełna kolejność"
+      }
+    },
+    "compareTitle": "Losowy Skład vs. Kolejność Draftu vs. Tasowanie Listy vs. Zespoły",
+    "compareIntro": "Porównaj cztery lokalne narzędzia do porządkowania i dzielenia uczestników, aby wybrać właściwy przepływ pracy.",
+    "compareColFactor": "Kryterium",
+    "compareColLineup": "Losowy Skład",
+    "compareColDraft": "Kolejność Draftu",
+    "compareColList": "Tasowanie Listy",
+    "compareColTeam": "Generator Zespołów",
+    "compareRows": {
+      "structure": {
+        "label": "Struktura Wyniku",
+        "lineup": "Numerowani wyjściowi + opcjonalna ławka",
+        "draft": "Wielorundowa tablica liniowa lub snake",
+        "list": "Pojedyncza płaska potasowana lista",
+        "team": "Kilka zrównoważonych drużyn"
+      },
+      "locking": {
+        "label": "Stałe Pozycje",
+        "lineup": "Blokuj #1 lub dowolnego startera przed tasowaniem",
+        "draft": "Ważone szanse loterii dla drużyn",
+        "list": "Tylko pełne tasowanie całej listy",
+        "team": "Brak blokowania pojedynczych numerów"
+      },
+      "benchSplit": {
+        "label": "Wyjściowi i Ławka",
+        "lineup": "Wbudowane N wyjściowych + ławka B1..Bk",
+        "draft": "Każdy menedżer wybiera w każdej rundzie",
+        "list": "Jedynie opcjonalne odcięcie pierwszych N",
+        "team": "Dzieli całą pulę na K zespołów"
+      },
+      "bestFor": {
+        "label": "Najlepsze Do",
+        "lineup": "Odbijanie, piątki, sztafety i prelegenci",
+        "draft": "Ligi fantasy i losowania ważone",
+        "list": "Szybkie mieszanie dowolnych wierszy tekstu",
+        "team": "Podział graczy na drużyny przeciwne"
+      }
+    },
+    "algorithmTitle": "Warunkowy Algorytm Web Crypto Fisher–Yates",
+    "algorithmBody": "Każde tasowanie pobiera nieobciążone liczby 32-bitowe z window.crypto.getRandomValues() z próbkowaniem odrzucającym. Gdy k spośród n miejsc jest zablokowanych, algorytm Fisher–Yates tasuje tylko n − k wolnych nazwisk z dokładnym prawdopodobieństwem 1 / (n − k)!.",
+    "privacyTitle": "100% Lokalna Prywatność Bez Wysyłania na Serwer",
+    "privacyBody": "Nazwiska uczestników, zablokowane pozycje, historia ostatnich 10 losowań oraz eksportowane pliki TXT i CSV pozostają wyłącznie w Twojej przeglądarce bez przesyłania danych zewnętrznie.",
+    "relatedToolsPrompt": "Potrzebujesz draftu typu snake, prostego mieszania listy, podziału na zespoły albo losowania jednej osoby?",
+    "linkDraftOrder": "Generator Kolejności Draftu",
+    "linkListRandomizer": "Tasowanie Listy",
+    "linkTeamGenerator": "Generator Losowych Zespołów",
+    "linkNamePicker": "Losowanie Imion"
+  },
+  "ui": {
+    "presetLabel": "Szablon scenariusza",
+    "presetBaseball": "9 Odbijających",
+    "presetStarters5": "5 Wyjściowych + Ławka",
+    "presetSpeaking": "Kolejność Wystąpień",
+    "presetCustom": "Własny Układ",
+    "sampleBaseball": "Jan Kowalski\nZuzanna Nowak\nAntoni Wiśniewski\nMaja Wójcik\nFranciszek Kamiński\nHanna Lewandowska\nAleksander Zieliński\nZofia Szymańska\nJakub Woźniak\nJulia Dąbrowska\nSzymon Kozłowski",
+    "sampleStarters5": "Michał Jankowski\nNatalia Mazur\nKacper Kwiatkowski\nWiktoria Krawczyk\nFilip Piotrowski\nAlicja Grabowska\nMateusz Pawłowski\nOliwia Michalska",
+    "sampleSpeaking": "Dr Anna Król\nPiotr Wieczorek\nKarolina Wróbel\nTomasz Jabłoński\nMarta Adamczyk\nPaweł Dudek\nAgnieszka Stępień\nŁukasz Górski",
+    "sampleCustom": "Gracz A\nGracz B\nGracz C\nGracz D\nGracz E\nGracz F\nGracz G\nGracz H",
+    "rosterLabel": "Lista zawodników / prelegentów",
+    "sampleButton": "Wczytaj przykład",
+    "clearButton": "Wyczyść",
+    "rosterPlaceholder": "Wpisz jedno nazwisko w wierszu\nJan Kowalski\nZuzanna Nowak\nAntoni Wiśniewski",
+    "rosterCountSummary": "{count} / {max} uczestników",
+    "rosterFormatHint": "Jeden w wierszu · puste wiersze pomijane",
+    "splitBenchLabel": "Podziel na wyjściowych i ławkę",
+    "splitBenchHint": "Wylosuj N graczy wyjściowych w kolejności, a resztę umieść na ławce rezerwowych.",
+    "starterCountLabel": "Liczba graczy wyjściowych",
+    "benchPreviewSummary": "{starters} wyjściowych · {bench} ławka",
+    "lockFirstLabel": "Szybka blokada pozycji #1 (opcjonalnie)",
+    "lockFirstNoneOption": "Brak (w pełni losowo)",
+    "clearLocksButton": "Odblokuj wszystko ({count})",
+    "lockHint": "Po wygenerowaniu możesz także zablokować lub odblokować dowolną pozycję na kartach wyników.",
+    "errorMinParticipants": "Wpisz co najmniej 2 uczestników, aby wygenerować losowy skład.",
+    "generateButton": "Generuj Skład",
+    "reshuffleButton": "Tasuj Ponownie",
+    "resultsTitle": "Wygenerowany skład",
+    "resultsSummary": "{starters} aktywnych · {bench} ławka · {locked} zablok.",
+    "copyAllButton": "Kopiuj Wszystko",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Wybierz szablon, wklej uczestników po lewej i kliknij Generuj Skład.",
+    "emptyStateSubhint": "Zablokuj numer #1 lub dowolne miejsce po losowaniu, aby zachować je przy kolejnym tasowaniu.",
+    "startersSectionTitle": "Skład wyjściowy",
+    "fullOrderSectionTitle": "Kolejność wystąpień",
+    "benchSectionTitle": "Ławka / Rezerwowi",
+    "roleLeadoff": "Leadoff",
+    "roleCleanup": "Cleanup",
+    "lockAction": "Zablokuj",
+    "lockedTag": "Zablok.",
+    "lockSlotAria": "Zablokuj {name} na pozycji #{position}",
+    "unlockSlotAria": "Odblokuj {name} z pozycji #{position}",
+    "copyRowButton": "Kopiuj",
+    "copiedShort": "Gotowe",
+    "copyRowAria": "Kopiuj pozycję #{position} {name}",
+    "copyBenchRowAria": "Kopiuj rezerwowego B{position} {name}",
+    "historyHeading": "Ostatnie losowania ({count})",
+    "clearHistoryButton": "Wyczyść historię",
+    "historyRecordMeta": "{starters} wyjściowych · {bench} ławka · {locked} zablok.",
+    "historyRestore": "Przywróć",
+    "historyView": "Szczegóły",
+    "historyHide": "Ukryj",
+    "exportHeaderTitle": "Wynik Losowego Składu",
+    "exportPresetLabel": "Szablon",
+    "exportTimestampLabel": "Wygenerowano",
+    "csvSection": "Sekcja",
+    "csvPosition": "Pozycja",
+    "csvName": "Uczestnik",
+    "csvLocked": "Zablokowany",
+    "csvGeneratedAt": "Wygenerowano",
+    "csvStarterValue": "Wyjściowy",
+    "csvOrderValue": "Kolejność",
+    "csvBenchValue": "Ławka",
+    "csvYes": "Tak",
+    "csvNo": "Nie"
+  }
+}
