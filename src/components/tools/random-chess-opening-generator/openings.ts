@@ -1,0 +1,685 @@
+/**
+ * Curated database of 60 verified classic chess openings & major variations
+ * evenly covering all 5 Encyclopaedia of Chess Openings (ECO) volumes (A–E: 12 each).
+ *
+ * Every FEN is derived deterministically from the starting position via `replaySanMoves`
+ * so board state, SAN sequence, and FEN are guaranteed 100% consistent.
+ */
+
+import { formatSanSequence, replaySanMoves, type ReplayStep } from './chessEngine';
+
+export type EcoVolume = 'A' | 'B' | 'C' | 'D' | 'E';
+export type FirstMoveGroup = 'e4' | 'd4' | 'c4' | 'Nf3' | 'other';
+export type OpeningStyle = 'sharp' | 'positional' | 'gambit' | 'solid' | 'classical';
+export type TrainingSide = 'white' | 'black' | 'both';
+
+export interface ChessOpeningDefinition {
+  id: string;
+  eco: string;
+  volume: EcoVolume;
+  name: string;
+  firstMove: FirstMoveGroup;
+  style: OpeningStyle;
+  trainingSide: TrainingSide;
+  moves: readonly string[];
+}
+
+export interface ChessOpeningResolved extends ChessOpeningDefinition {
+  sanLine: string;
+  finalFen: string;
+  steps: ReplayStep[];
+}
+
+export const CHESS_OPENINGS_DATA: readonly ChessOpeningDefinition[] = [
+  // =========================================================================
+  // ECO Volume A (A00–A99): Flank, English, Réti, Benoni, Benko & Dutch (12)
+  // =========================================================================
+  {
+    id: 'polish-opening',
+    eco: 'A00',
+    volume: 'A',
+    name: 'Polish Opening (Orangutan)',
+    firstMove: 'other',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['b4', 'e5', 'Bb2', 'Bxb4', 'Bxe5', 'Nf6', 'Nf3', 'O-O'],
+  },
+  {
+    id: 'nimzo-larsen-attack',
+    eco: 'A01',
+    volume: 'A',
+    name: 'Nimzo-Larsen Attack',
+    firstMove: 'other',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['b3', 'e5', 'Bb2', 'Nc6', 'e3', 'd5', 'Bb5', 'Bd6'],
+  },
+  {
+    id: 'birds-opening',
+    eco: 'A02',
+    volume: 'A',
+    name: "Bird's Opening: Dutch Attack",
+    firstMove: 'other',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['f4', 'd5', 'Nf3', 'Nf6', 'e3', 'g6', 'Be2', 'Bg7', 'O-O', 'O-O'],
+  },
+  {
+    id: 'reti-opening',
+    eco: 'A09',
+    volume: 'A',
+    name: 'Réti Opening: Advance Variation',
+    firstMove: 'Nf3',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['Nf3', 'd5', 'c4', 'd4', 'e3', 'Nc6', 'exd4', 'Nxd4', 'Nxd4', 'Qxd4'],
+  },
+  {
+    id: 'kings-indian-attack',
+    eco: 'A07',
+    volume: 'A',
+    name: "King's Indian Attack",
+    firstMove: 'Nf3',
+    style: 'solid',
+    trainingSide: 'white',
+    moves: ['Nf3', 'd5', 'g3', 'Nf6', 'Bg2', 'c6', 'O-O', 'Bg4', 'd3', 'Nbd7'],
+  },
+  {
+    id: 'english-agincourt',
+    eco: 'A13',
+    volume: 'A',
+    name: 'English Opening: Agincourt Defense',
+    firstMove: 'c4',
+    style: 'positional',
+    trainingSide: 'both',
+    moves: ['c4', 'e6', 'Nf3', 'd5', 'g3', 'Nf6', 'Bg2', 'Be7', 'O-O', 'O-O'],
+  },
+  {
+    id: 'english-reversed-sicilian',
+    eco: 'A28',
+    volume: 'A',
+    name: 'English Opening: Four Knights Reversed Sicilian',
+    firstMove: 'c4',
+    style: 'classical',
+    trainingSide: 'white',
+    moves: ['c4', 'e5', 'Nc3', 'Nf6', 'Nf3', 'Nc6', 'g3', 'd5', 'cxd5', 'Nxd5'],
+  },
+  {
+    id: 'english-symmetrical',
+    eco: 'A30',
+    volume: 'A',
+    name: 'English Opening: Symmetrical Hedgehog',
+    firstMove: 'c4',
+    style: 'positional',
+    trainingSide: 'both',
+    moves: ['c4', 'c5', 'Nf3', 'Nf6', 'g3', 'b6', 'Bg2', 'Bb7', 'O-O', 'e6'],
+  },
+  {
+    id: 'trompowsky-attack',
+    eco: 'A45',
+    volume: 'A',
+    name: 'Trompowsky Attack',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'Bg5', 'Ne4', 'Bf4', 'c5', 'f3', 'Qa5+', 'c3', 'Nf6'],
+  },
+  {
+    id: 'benko-gambit',
+    eco: 'A57',
+    volume: 'A',
+    name: 'Benko Gambit Accepted',
+    firstMove: 'd4',
+    style: 'gambit',
+    trainingSide: 'black',
+    moves: ['d4', 'Nf6', 'c4', 'c5', 'd5', 'b5', 'cxb5', 'a6', 'bxa6', 'Bxa6'],
+  },
+  {
+    id: 'modern-benoni',
+    eco: 'A65',
+    volume: 'A',
+    name: 'Modern Benoni',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['d4', 'Nf6', 'c4', 'c5', 'd5', 'e6', 'Nc3', 'exd5', 'cxd5', 'd6', 'e4', 'g6'],
+  },
+  {
+    id: 'dutch-leningrad',
+    eco: 'A87',
+    volume: 'A',
+    name: 'Dutch Defense: Leningrad Variation',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['d4', 'f5', 'c4', 'Nf6', 'g3', 'g6', 'Bg2', 'Bg7', 'Nf3', 'O-O', 'O-O', 'd6'],
+  },
+
+  // =========================================================================
+  // ECO Volume B (B00–B99): Semi-Open Games (Sicilian, Caro-Kann, Pirc...) (12)
+  // =========================================================================
+  {
+    id: 'scandinavian-defense',
+    eco: 'B01',
+    volume: 'B',
+    name: 'Scandinavian Defense: Main Line',
+    firstMove: 'e4',
+    style: 'solid',
+    trainingSide: 'black',
+    moves: ['e4', 'd5', 'exd5', 'Qxd5', 'Nc3', 'Qa5', 'd4', 'Nf6', 'Nf3', 'c6'],
+  },
+  {
+    id: 'alekhine-defense',
+    eco: 'B04',
+    volume: 'B',
+    name: "Alekhine's Defense: Modern Variation",
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['e4', 'Nf6', 'e5', 'Nd5', 'd4', 'd6', 'Nf3', 'Bg4', 'Be2', 'e6'],
+  },
+  {
+    id: 'modern-defense',
+    eco: 'B06',
+    volume: 'B',
+    name: 'Modern Defense: Robatsch',
+    firstMove: 'e4',
+    style: 'positional',
+    trainingSide: 'black',
+    moves: ['e4', 'g6', 'd4', 'Bg7', 'Nc3', 'd6', 'f4', 'a6', 'Nf3', 'b5'],
+  },
+  {
+    id: 'pirc-austrian',
+    eco: 'B09',
+    volume: 'B',
+    name: 'Pirc Defense: Austrian Attack',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['e4', 'd6', 'd4', 'Nf6', 'Nc3', 'g6', 'f4', 'Bg7', 'Nf3', 'O-O', 'Bd3', 'Na6'],
+  },
+  {
+    id: 'caro-kann-advance',
+    eco: 'B12',
+    volume: 'B',
+    name: 'Caro-Kann Defense: Advance Variation',
+    firstMove: 'e4',
+    style: 'solid',
+    trainingSide: 'both',
+    moves: ['e4', 'c6', 'd4', 'd5', 'e5', 'Bf5', 'Nf3', 'e6', 'Be2', 'c5'],
+  },
+  {
+    id: 'caro-kann-classical',
+    eco: 'B18',
+    volume: 'B',
+    name: 'Caro-Kann Defense: Classical Variation',
+    firstMove: 'e4',
+    style: 'classical',
+    trainingSide: 'black',
+    moves: ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Bf5', 'Ng3', 'Bg6', 'h4', 'h6'],
+  },
+  {
+    id: 'sicilian-smith-morra',
+    eco: 'B21',
+    volume: 'B',
+    name: 'Sicilian Defense: Smith-Morra Gambit',
+    firstMove: 'e4',
+    style: 'gambit',
+    trainingSide: 'white',
+    moves: ['e4', 'c5', 'd4', 'cxd4', 'c3', 'dxc3', 'Nxc3', 'Nc6', 'Nf3', 'd6'],
+  },
+  {
+    id: 'sicilian-alapin',
+    eco: 'B22',
+    volume: 'B',
+    name: 'Sicilian Defense: Alapin Variation',
+    firstMove: 'e4',
+    style: 'solid',
+    trainingSide: 'white',
+    moves: ['e4', 'c5', 'c3', 'Nf6', 'e5', 'Nd5', 'd4', 'cxd4', 'Nf3', 'Nc6'],
+  },
+  {
+    id: 'sicilian-closed',
+    eco: 'B23',
+    volume: 'B',
+    name: 'Sicilian Defense: Closed Variation',
+    firstMove: 'e4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['e4', 'c5', 'Nc3', 'Nc6', 'g3', 'g6', 'Bg2', 'Bg7', 'd3', 'd6'],
+  },
+  {
+    id: 'sicilian-sveshnikov',
+    eco: 'B33',
+    volume: 'B',
+    name: 'Sicilian Defense: Sveshnikov Variation',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['e4', 'c5', 'Nf3', 'Nc6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'e5', 'Ndb5', 'd6'],
+  },
+  {
+    id: 'sicilian-dragon-yugoslav',
+    eco: 'B76',
+    volume: 'B',
+    name: 'Sicilian Defense: Dragon Yugoslav Attack',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'g6', 'Be3', 'Bg7', 'f3', 'O-O'],
+  },
+  {
+    id: 'sicilian-najdorf',
+    eco: 'B90',
+    volume: 'B',
+    name: 'Sicilian Defense: Najdorf Variation',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6', 'Be3', 'e5'],
+  },
+
+  // =========================================================================
+  // ECO Volume C (C00–C99): Open Games (1. e4 e5) & French Defense (12)
+  // =========================================================================
+  {
+    id: 'french-advance',
+    eco: 'C02',
+    volume: 'C',
+    name: 'French Defense: Advance Variation',
+    firstMove: 'e4',
+    style: 'positional',
+    trainingSide: 'both',
+    moves: ['e4', 'e6', 'd4', 'd5', 'e5', 'c5', 'c3', 'Nc6', 'Nf3', 'Qb6'],
+  },
+  {
+    id: 'french-classical',
+    eco: 'C11',
+    volume: 'C',
+    name: 'French Defense: Classical Steinitz',
+    firstMove: 'e4',
+    style: 'classical',
+    trainingSide: 'black',
+    moves: ['e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'e5', 'Nfd7', 'f4', 'c5', 'Nf3', 'Nc6'],
+  },
+  {
+    id: 'french-winawer',
+    eco: 'C18',
+    volume: 'C',
+    name: 'French Defense: Winawer Variation',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['e4', 'e6', 'd4', 'd5', 'Nc3', 'Bb4', 'e5', 'c5', 'a3', 'Bxc3+', 'bxc3', 'Ne7'],
+  },
+  {
+    id: 'vienna-gambit',
+    eco: 'C29',
+    volume: 'C',
+    name: 'Vienna Game: Vienna Gambit',
+    firstMove: 'e4',
+    style: 'gambit',
+    trainingSide: 'white',
+    moves: ['e4', 'e5', 'Nc3', 'Nf6', 'f4', 'd5', 'fxe5', 'Nxe4', 'Nf3', 'Bg4'],
+  },
+  {
+    id: 'kings-gambit-accepted',
+    eco: 'C34',
+    volume: 'C',
+    name: "King's Gambit Accepted: Fischer Defense",
+    firstMove: 'e4',
+    style: 'gambit',
+    trainingSide: 'white',
+    moves: ['e4', 'e5', 'f4', 'exf4', 'Nf3', 'd6', 'd4', 'g5', 'h4', 'g4'],
+  },
+  {
+    id: 'petrov-defense',
+    eco: 'C42',
+    volume: 'C',
+    name: "Petrov's Defense (Russian Game)",
+    firstMove: 'e4',
+    style: 'solid',
+    trainingSide: 'black',
+    moves: ['e4', 'e5', 'Nf3', 'Nf6', 'Nxe5', 'd6', 'Nf3', 'Nxe4', 'd4', 'd5', 'Bd3', 'Nc6'],
+  },
+  {
+    id: 'scotch-game',
+    eco: 'C45',
+    volume: 'C',
+    name: 'Scotch Game: Classical Variation',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4', 'Nxd4', 'Nf6', 'Nxc6', 'bxc6', 'e5', 'Qe7'],
+  },
+  {
+    id: 'evans-gambit',
+    eco: 'C51',
+    volume: 'C',
+    name: 'Italian Game: Evans Gambit',
+    firstMove: 'e4',
+    style: 'gambit',
+    trainingSide: 'white',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'b4', 'Bxb4', 'c3', 'Ba5', 'd4', 'exd4'],
+  },
+  {
+    id: 'italian-giuoco-piano',
+    eco: 'C54',
+    volume: 'C',
+    name: 'Italian Game: Giuoco Piano',
+    firstMove: 'e4',
+    style: 'classical',
+    trainingSide: 'both',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3', 'Nf6', 'd3', 'd6', 'O-O', 'O-O'],
+  },
+  {
+    id: 'two-knights-polerio',
+    eco: 'C58',
+    volume: 'C',
+    name: 'Two Knights Defense: Polerio Defense',
+    firstMove: 'e4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'Ng5', 'd5', 'exd5', 'Na5', 'Bb5+', 'c6'],
+  },
+  {
+    id: 'ruy-lopez-berlin',
+    eco: 'C67',
+    volume: 'C',
+    name: 'Ruy Lopez: Berlin Defense',
+    firstMove: 'e4',
+    style: 'solid',
+    trainingSide: 'black',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'Nf6', 'O-O', 'Nxe4', 'd4', 'Nd6', 'Bxc6', 'dxc6'],
+  },
+  {
+    id: 'ruy-lopez-closed',
+    eco: 'C88',
+    volume: 'C',
+    name: 'Ruy Lopez: Closed Morphy Defense',
+    firstMove: 'e4',
+    style: 'classical',
+    trainingSide: 'both',
+    moves: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6', 'Ba4', 'Nf6', 'O-O', 'Be7', 'Re1', 'b5', 'Bb3', 'O-O'],
+  },
+
+  // =========================================================================
+  // ECO Volume D (D00–D99): Closed & Semi-Closed (Queen's Gambit, Slav, London, Grünfeld) (12)
+  // =========================================================================
+  {
+    id: 'london-system',
+    eco: 'D02',
+    volume: 'D',
+    name: 'London System',
+    firstMove: 'd4',
+    style: 'solid',
+    trainingSide: 'white',
+    moves: ['d4', 'd5', 'Nf3', 'Nf6', 'Bf4', 'c5', 'e3', 'Nc6', 'c3', 'e6', 'Nbd2'],
+  },
+  {
+    id: 'colle-system',
+    eco: 'D05',
+    volume: 'D',
+    name: 'Colle System',
+    firstMove: 'd4',
+    style: 'solid',
+    trainingSide: 'white',
+    moves: ['d4', 'd5', 'Nf3', 'Nf6', 'e3', 'e6', 'Bd3', 'c5', 'c3', 'Nc6', 'Nbd2'],
+  },
+  {
+    id: 'albin-countergambit',
+    eco: 'D08',
+    volume: 'D',
+    name: "Queen's Gambit: Albin Countergambit",
+    firstMove: 'd4',
+    style: 'gambit',
+    trainingSide: 'black',
+    moves: ['d4', 'd5', 'c4', 'e5', 'dxe5', 'd4', 'Nf3', 'Nc6', 'g3', 'Be6'],
+  },
+  {
+    id: 'slav-czech',
+    eco: 'D17',
+    volume: 'D',
+    name: 'Slav Defense: Czech Variation',
+    firstMove: 'd4',
+    style: 'solid',
+    trainingSide: 'black',
+    moves: ['d4', 'd5', 'c4', 'c6', 'Nf3', 'Nf6', 'Nc3', 'dxc4', 'a4', 'Bf5', 'e3', 'e6'],
+  },
+  {
+    id: 'queens-gambit-accepted',
+    eco: 'D27',
+    volume: 'D',
+    name: "Queen's Gambit Accepted: Classical",
+    firstMove: 'd4',
+    style: 'classical',
+    trainingSide: 'both',
+    moves: ['d4', 'd5', 'c4', 'dxc4', 'Nf3', 'Nf6', 'e3', 'e6', 'Bxc4', 'c5', 'O-O', 'a6'],
+  },
+  {
+    id: 'qgd-exchange',
+    eco: 'D35',
+    volume: 'D',
+    name: "Queen's Gambit Declined: Exchange Variation",
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['d4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'cxd5', 'exd5', 'Bg5', 'Be7', 'e3', 'c6'],
+  },
+  {
+    id: 'qgd-harrwitz',
+    eco: 'D37',
+    volume: 'D',
+    name: "Queen's Gambit Declined: Harrwitz Attack",
+    firstMove: 'd4',
+    style: 'classical',
+    trainingSide: 'both',
+    moves: ['d4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Nf3', 'Be7', 'Bf4', 'O-O', 'e3', 'c5'],
+  },
+  {
+    id: 'semi-slav-meran',
+    eco: 'D47',
+    volume: 'D',
+    name: 'Semi-Slav Defense: Meran Variation',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['d4', 'd5', 'c4', 'c6', 'Nf3', 'Nf6', 'Nc3', 'e6', 'e3', 'Nbd7', 'Bd3', 'dxc4', 'Bxc4', 'b5'],
+  },
+  {
+    id: 'qgd-tartakower',
+    eco: 'D58',
+    volume: 'D',
+    name: "Queen's Gambit Declined: Tartakower Defense",
+    firstMove: 'd4',
+    style: 'classical',
+    trainingSide: 'black',
+    moves: ['d4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6', 'Bg5', 'Be7', 'e3', 'h6', 'Bh4', 'O-O', 'Nf3', 'b6'],
+  },
+  {
+    id: 'neo-grunfeld',
+    eco: 'D78',
+    volume: 'D',
+    name: 'Neo-Grünfeld Defense: Classical',
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'g3', 'd5', 'Bg2', 'Bg7', 'cxd5', 'Nxd5', 'Nf3', 'O-O'],
+  },
+  {
+    id: 'grunfeld-exchange',
+    eco: 'D85',
+    volume: 'D',
+    name: 'Grünfeld Defense: Exchange Variation',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'd5', 'cxd5', 'Nxd5', 'e4', 'Nxc3', 'bxc3', 'Bg7'],
+  },
+  {
+    id: 'grunfeld-russian',
+    eco: 'D97',
+    volume: 'D',
+    name: 'Grünfeld Defense: Russian System',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'd5', 'Nf3', 'Bg7', 'Qb3', 'dxc4', 'Qxc4', 'O-O'],
+  },
+
+  // =========================================================================
+  // ECO Volume E (E00–E99): Indian Defenses & Catalan Opening (12)
+  // =========================================================================
+  {
+    id: 'catalan-open',
+    eco: 'E04',
+    volume: 'E',
+    name: 'Catalan Opening: Open Catalan',
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'g3', 'd5', 'Bg2', 'dxc4', 'Nf3', 'a6', 'O-O', 'Nc6'],
+  },
+  {
+    id: 'catalan-closed',
+    eco: 'E06',
+    volume: 'E',
+    name: 'Catalan Opening: Closed Catalan',
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'g3', 'd5', 'Bg2', 'Be7', 'Nf3', 'O-O', 'O-O', 'c6'],
+  },
+  {
+    id: 'bogo-indian',
+    eco: 'E11',
+    volume: 'E',
+    name: 'Bogo-Indian Defense',
+    firstMove: 'd4',
+    style: 'solid',
+    trainingSide: 'black',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'Nf3', 'Bb4+', 'Bd2', 'Qe7', 'g3', 'Nc6'],
+  },
+  {
+    id: 'queens-indian',
+    eco: 'E15',
+    volume: 'E',
+    name: "Queen's Indian Defense",
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'black',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'Nf3', 'b6', 'g3', 'Ba6', 'b3', 'Bb4+', 'Bd2', 'Be7'],
+  },
+  {
+    id: 'nimzo-indian-samisch',
+    eco: 'E24',
+    volume: 'E',
+    name: 'Nimzo-Indian Defense: Sämisch Variation',
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'a3', 'Bxc3+', 'bxc3', 'c5', 'e3', 'Nc6'],
+  },
+  {
+    id: 'nimzo-indian-classical',
+    eco: 'E32',
+    volume: 'E',
+    name: 'Nimzo-Indian Defense: Classical Capablanca',
+    firstMove: 'd4',
+    style: 'classical',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'Qc2', 'O-O', 'a3', 'Bxc3+', 'Qxc3'],
+  },
+  {
+    id: 'nimzo-indian-rubinstein',
+    eco: 'E46',
+    volume: 'E',
+    name: 'Nimzo-Indian Defense: Rubinstein System',
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4', 'e3', 'O-O', 'Nge2', 'd5', 'a3', 'Be7'],
+  },
+  {
+    id: 'kid-fianchetto',
+    eco: 'E62',
+    volume: 'E',
+    name: "King's Indian Defense: Fianchetto Variation",
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'Nf3', 'd6', 'g3', 'O-O', 'Bg2', 'Nc6'],
+  },
+  {
+    id: 'kid-averbakh',
+    eco: 'E73',
+    volume: 'E',
+    name: "King's Indian Defense: Averbakh System",
+    firstMove: 'd4',
+    style: 'positional',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'e4', 'd6', 'Be2', 'O-O', 'Bg5', 'c5'],
+  },
+  {
+    id: 'kid-four-pawns',
+    eco: 'E76',
+    volume: 'E',
+    name: "King's Indian Defense: Four Pawns Attack",
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'white',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'e4', 'd6', 'f4', 'O-O', 'Nf3', 'c5'],
+  },
+  {
+    id: 'kid-samisch',
+    eco: 'E81',
+    volume: 'E',
+    name: "King's Indian Defense: Sämisch Variation",
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'both',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'e4', 'd6', 'f3', 'O-O', 'Be3', 'e5'],
+  },
+  {
+    id: 'kid-mar-del-plata',
+    eco: 'E97',
+    volume: 'E',
+    name: "King's Indian Defense: Mar del Plata",
+    firstMove: 'd4',
+    style: 'sharp',
+    trainingSide: 'black',
+    moves: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'e4', 'd6', 'Nf3', 'O-O', 'Be2', 'e5', 'O-O', 'Nc6', 'd5', 'Ne7'],
+  },
+];
+
+export const ECO_VOLUMES: readonly EcoVolume[] = ['A', 'B', 'C', 'D', 'E'] as const;
+export const FIRST_MOVE_GROUPS: readonly FirstMoveGroup[] = ['e4', 'd4', 'c4', 'Nf3', 'other'] as const;
+export const OPENING_STYLES: readonly OpeningStyle[] = [
+  'sharp',
+  'positional',
+  'gambit',
+  'solid',
+  'classical',
+] as const;
+export const TRAINING_SIDES: readonly TrainingSide[] = ['white', 'black', 'both'] as const;
+
+let cachedOpenings: ChessOpeningResolved[] | null = null;
+
+/**
+ * Resolve all 60 openings with dynamically replayed steps and verified FENs.
+ * Cached on first access.
+ */
+export function getResolvedOpenings(): readonly ChessOpeningResolved[] {
+  if (cachedOpenings) return cachedOpenings;
+  cachedOpenings = CHESS_OPENINGS_DATA.map((def) => {
+    const steps = replaySanMoves(def.moves);
+    const finalStep = steps[steps.length - 1];
+    return {
+      ...def,
+      sanLine: formatSanSequence(def.moves),
+      finalFen: finalStep.fen,
+      steps,
+    };
+  });
+  return cachedOpenings;
+}
