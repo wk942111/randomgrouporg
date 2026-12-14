@@ -1,0 +1,266 @@
+{
+  "name": "Double Elimination Bracket Generator",
+  "summary": "Build interactive 4–32 team double elimination brackets with automatic BYEs, winners and losers paths, grand finals bracket reset, score tracking, and CSV export.",
+  "seoKeywords": {
+    "primary": "double elimination bracket",
+    "secondary": [
+      "winners and losers bracket",
+      "bracket reset",
+      "tournament seeding",
+      "bye handling"
+    ]
+  },
+  "meta": {
+    "title": "Double Elimination Bracket Generator — Winners & Losers",
+    "description": "Free double elimination bracket generator for 4–32 teams. Track winners and losers brackets, automatic BYEs, and grand finals bracket reset in your browser."
+  },
+  "title": "Double Elimination Bracket Generator",
+  "subtitle": "Create 4 to 32 team tournament brackets with automatic BYEs, live winners and losers trees, grand finals bracket reset, score inputs, and CSV export.",
+  "sectionTitles": {
+    "quickFacts": "Double Elimination Bracket Specifications",
+    "howTo": "How to Build a Winners and Losers Bracket",
+    "useCases": "Tournament Seeding & Competitive Event Uses",
+    "faq": "Bracket Reset & Bye Handling FAQ"
+  },
+  "directAnswer": "A double elimination bracket gives 4 to 32 teams a second chance by requiring two losses before elimination, running 2N−2 to 2N−1 total matches across winners, losers, and grand finals stages. Built with browser-local Web Crypto shuffling, automatic BYE advancement, and bracket reset logic, organizers run esports and sports tournaments privately with zero server uploads.",
+  "features": [
+    "Supports 4 to 32 teams or players with one-click 4, 8, and 16-team presets plus automatic first-round BYE placement",
+    "Web Crypto Fisher–Yates random draw or standard tournament seeding (1 vs N, 2 vs N−1) that protects top seeds",
+    "Live interactive winners bracket, crossover losers bracket, and grand finals with automatic bracket reset detection",
+    "Click any contestant to advance or enter optional match scores with instant W–L standings and elimination badges",
+    "100% browser-local execution with private URL hash sharing, summary copy, and TXT or CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Team Capacity",
+      "value": "4 to 32 teams (auto BYEs for non-powers of 2)"
+    },
+    {
+      "label": "Match Formula",
+      "value": "2N−2 matches (2N−1 with Grand Finals reset)"
+    },
+    {
+      "label": "Bracket Stages",
+      "value": "Winners · Crossover Losers · Grand Finals"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT, CSV & hash share"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Enter teams and select seeding",
+      "description": "Paste 4 to 32 team names, one per line, or click the 4, 8, or 16-team presets. Pick Web Crypto random shuffle or preserve your seeded ranking order."
+    },
+    {
+      "title": "Advance winners and record scores",
+      "description": "Click Generate Bracket to build the winners, losers, and finals trees. Click any team to advance or enter scores; losers drop into crossover slots while BYEs advance automatically."
+    },
+    {
+      "title": "Resolve grand finals and export",
+      "description": "In GF1, a win by the losers champion unlocks the GF2 bracket reset decider. Copy the bracket summary, export TXT or CSV, or share via private URL hash."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Esports & fighting game winners and losers bracket",
+      "description": "Run Street Fighter, Tekken, Smash Bros., Valorant, or Dota 2 events for 8 to 32 players so an early upset never ends a contender's run."
+    },
+    {
+      "title": "Ranked leagues with standard tournament seeding",
+      "description": "Seed 4 to 32 pool, darts, table tennis, or cornhole players so #1 and #2 seeds stay on opposite halves until winners finals."
+    },
+    {
+      "title": "Odd-count cups needing clean bye handling",
+      "description": "Organize 6, 10, 12, or 24-team community cups where top seeds receive Round 1 BYEs and empty losers slots advance cleanly."
+    },
+    {
+      "title": "Championship finals with bracket reset rules",
+      "description": "Enforce true two-loss elimination at LANs and charity cups whenever the lower-bracket survivor wins the first grand final."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a double elimination bracket determine total matches?",
+      "answer": "Every team except the champion must lose twice, producing N−1 winners matches, N−2 losers matches, and 1 or 2 finals matches. An N-team event therefore totals 2N−2 matches, or 2N−1 when a reset occurs."
+    },
+    {
+      "question": "How does the bracket reset rule work in Grand Finals?",
+      "answer": "The winners champion enters Grand Finals unbeaten while the losers champion has one loss. If the winners champion takes GF1, the tournament ends; if the losers champion wins GF1, GF2 unlocks as a final decider."
+    },
+    {
+      "question": "How does bye handling work for non-power-of-2 teams?",
+      "answer": "Non-power-of-2 counts expand to the next power of two (4, 8, 16, or 32) and assign Round 1 BYEs to top seeds. Those seeds advance automatically while corresponding empty losers slots propagate without stalling."
+    },
+    {
+      "question": "How does tournament seeding reduce early rematches?",
+      "answer": "Initial placement uses standard mirrored seeding (1v8, 4v5, 2v7, 3v6) or Web Crypto Fisher–Yates shuffling. Later winners-bracket dropouts reverse or swap halves when entering losers rounds to prevent immediate rematches."
+    },
+    {
+      "question": "Can I edit earlier results or enter match scores?",
+      "answer": "Entering unequal scores automatically advances the higher-scoring side, or you can click any contestant directly. Changing an earlier winner automatically prunes dependent downstream picks to keep the tree consistent."
+    },
+    {
+      "question": "Are team rosters and match scores uploaded to a server?",
+      "answer": "All Web Crypto shuffling, routing, score tracking, and CSV exports run 100% locally in browser memory. Zero rosters leave your device, and optional share links use client-side private URL hashes."
+    }
+  ],
+  "guide": {
+    "title": "Double Elimination Bracket Math & Format Comparison",
+    "intro": "Every double elimination bracket follows an exact match bound (2N−2 to 2N−1), crossover dropdown routing, and true two-loss elimination. Use the tables below to budget venue time and compare four tournament formats.",
+    "scaleTableTitle": "Exact Match & Round Table (4–32 Teams)",
+    "colTeams": "Teams (N)",
+    "colWinnersMatches": "WB (N−1)",
+    "colLosersMatches": "LB (N−2)",
+    "colGrandFinals": "Finals",
+    "colTotalMatches": "Total (2N−2..2N−1)",
+    "colRounds": "WB / LB Rounds",
+    "scaleTableNote": "Non-power-of-2 fields (e.g., 6, 12, or 24 teams) pad to size S with S−N Round 1 BYEs while playable matches remain strictly 2N−2 to 2N−1.",
+    "compareTitle": "Double Elimination vs. Single Elimination vs. Swiss vs. Round Robin",
+    "compareIntro": "Choose a format based on available stations, fairness after an early upset, and ranking accuracy.",
+    "compareColFactor": "Factor",
+    "compareColDouble": "Double Elim",
+    "compareColSingle": "Single Elim",
+    "compareColSwiss": "Swiss System",
+    "compareColRoundRobin": "Round Robin",
+    "compareRows": {
+      "elimination": {
+        "label": "Elimination",
+        "double": "Out after 2 losses (+ reset)",
+        "single": "Out after 1 loss",
+        "swiss": "None — play all rounds",
+        "roundRobin": "None — play everyone"
+      },
+      "matches8": {
+        "label": "8-Team Matches",
+        "double": "14–15 matches",
+        "single": "7 matches",
+        "swiss": "12 matches (3 rds)",
+        "roundRobin": "28 matches (7 rds)"
+      },
+      "matches16": {
+        "label": "16-Team Matches",
+        "double": "30–31 matches",
+        "single": "15 matches",
+        "swiss": "32 matches (4 rds)",
+        "roundRobin": "120 matches (15 rds)"
+      },
+      "runnerUp": {
+        "label": "2nd-Place Fairness",
+        "double": "High — LB Final decides #2",
+        "single": "Low — #2 may face #1 early",
+        "swiss": "High via Buchholz",
+        "roundRobin": "Complete ranking"
+      },
+      "bestFor": {
+        "label": "Best For",
+        "double": "Esports, FGC & cups (4–32)",
+        "single": "Fast knockouts",
+        "swiss": "Chess & TCG (8–64)",
+        "roundRobin": "Small leagues (4–10)"
+      }
+    },
+    "algorithmTitle": "Web Crypto Fisher–Yates Seeding & Crossover Routing",
+    "algorithmBody": "Random draws use window.crypto.getRandomValues() rejection sampling and Fisher–Yates shuffling for unbiased placement. Seeded draws map entrants onto mirrored slots and invert winners dropouts in the losers tree to avoid early rematches.",
+    "privacyTitle": "100% Browser-Local & Zero-Upload Privacy",
+    "privacyBody": "All roster edits, advancements, scores, and TXT/CSV exports execute locally in browser memory. Zero participant data reaches any server, and share links encode setups in private URL hashes stripped before analytics.",
+    "relatedToolsPrompt": "Need single knockouts, Swiss rounds, round-robin schedules, or draft order?",
+    "linkSingleBracket": "Single Elimination Bracket",
+    "linkSwiss": "Swiss Tournament Generator",
+    "linkRoundRobin": "Round Robin Generator",
+    "linkDraftOrder": "Draft Order Generator"
+  },
+  "ui": {
+    "teamsLabel": "Teams or players (one per line, 4–32)",
+    "teamsPlaceholder": "Team Alpha\nTeam Bravo\nTeam Charlie\nTeam Delta\nTeam Echo\nTeam Foxtrot\nTeam Golf\nTeam Hotel",
+    "teamCount": "{count} teams",
+    "quickFillLabel": "Quick fill:",
+    "presetCountButton": "{count} teams",
+    "presetTeamName": "Team {number}",
+    "sampleButton": "Load sample",
+    "sampleTeams": "Apex Wolves\nBlue Comets\nCrimson Hawks\nDelta Storm\nEmerald Foxes\nFrost Knights\nGolden Bears\nHarbor Sharks",
+    "clearButton": "Clear",
+    "titleLabel": "Tournament title (optional)",
+    "titlePlaceholder": "Spring Double Elimination Cup",
+    "seedingLabel": "Seeding order",
+    "seedRandom": "Random shuffle",
+    "seedOrdered": "Preserve seed order",
+    "seedRandomHint": "Shuffles all entrants using Web Crypto before filling standard bracket slots.",
+    "seedOrderedHint": "Uses line order as seeds (#1 first); top seeds receive any Round 1 BYEs.",
+    "generateButton": "Generate Bracket",
+    "redrawButton": "Regenerate Bracket",
+    "shareButton": "Share config",
+    "shareCopied": "Link copied!",
+    "sharedLoadedBanner": "Loaded shared bracket setup locally from private link. Click Generate Bracket when ready.",
+    "errorTooFew": "Enter at least {min} teams or players to build a double elimination bracket.",
+    "errorTooMany": "Maximum {max} teams supported (currently {count}).",
+    "resultsHeading": "Double elimination bracket",
+    "progressPill": "{completed}/{total} matches decided",
+    "byesPill": "{count} BYE(s)",
+    "resetTriggeredPill": "Bracket Reset active",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "resetResultsButton": "Reset results",
+    "emptyTitle": "Ready to build your double elimination bracket",
+    "emptyHint": "Enter 4 to 32 teams above (or use the 4/8/16 quick-fill buttons), pick random or seeded order, and click Generate Bracket.",
+    "championBanner": "Champion: {name}",
+    "runnerUpMeta": "2nd: {name}",
+    "thirdPlaceMeta": "3rd: {name}",
+    "resetBanner": "Bracket Reset triggered! The Losers Bracket champion won GF1, so both finalists now have 1 loss — play GF2 to crown the champion.",
+    "tabAll": "All stages",
+    "tabWinners": "Winners Bracket",
+    "tabLosers": "Losers Bracket",
+    "tabFinals": "Grand Finals",
+    "interactionHint": "Click a team to advance or type scores to auto-advance.",
+    "winnersSectionTitle": "Winners Bracket",
+    "winnersSectionHint": "Undefeated path — 1st loss drops to Losers Bracket",
+    "losersSectionTitle": "Losers Bracket",
+    "losersSectionHint": "Elimination path — 2nd loss eliminates team",
+    "finalsSectionTitle": "Grand Finals & Bracket Reset",
+    "finalsSectionHint": "Losers champ must beat Winners champ twice",
+    "wbRound": "WB Round {number}",
+    "wbQuarters": "WB Quarterfinals",
+    "wbSemis": "WB Semifinals",
+    "wbFinals": "WB Finals",
+    "lbRound": "LB Round {number}",
+    "lbSemis": "LB Semifinals",
+    "lbFinals": "LB Finals",
+    "grandFinal1Title": "Grand Finals (GF1)",
+    "grandFinal2Title": "Bracket Reset (GF2)",
+    "championLabel": "Champion",
+    "byeLabel": "BYE",
+    "tbdLabel": "TBD",
+    "autoAdvanceBadge": "Auto",
+    "decidedBadge": "Done",
+    "resetNotNeeded": "Not needed — Winners Bracket champion won GF1 undefeated.",
+    "resetNotNeededShort": "Not needed",
+    "pendingLabel": "Pending",
+    "winnerLabel": "Winner",
+    "vsLabel": "vs",
+    "advanceAria": "Advance {name}",
+    "scoreAria": "Score for {name}",
+    "summaryLine": "Double Elimination — {teams} teams · {completed}/{total} matches decided · {byes} BYE(s)",
+    "standingsHeading": "Live team status & records",
+    "colSeed": "Seed",
+    "colTeam": "Team / Player",
+    "colRecord": "W–L",
+    "colStatus": "Status",
+    "statusChampion": "Champion",
+    "statusRunnerUp": "Runner-up",
+    "statusThird": "3rd Place",
+    "statusWinners": "Winners (0L)",
+    "statusLosers": "Losers (1L)",
+    "statusEliminated": "Eliminated (2L)",
+    "csvBracket": "Bracket",
+    "csvRound": "Round",
+    "csvMatch": "Match",
+    "csvTeamA": "Team 1",
+    "csvScoreA": "Score 1",
+    "csvTeamB": "Team 2",
+    "csvScoreB": "Score 2",
+    "csvWinner": "Winner"
+  }
+}
