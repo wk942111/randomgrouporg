@@ -1,0 +1,258 @@
+{
+  "name": "Générateur de Planning",
+  "summary": "Créez des plannings de quarts sur 1 à 14 jours localement via Web Crypto avec équilibrage des postes, protection contre les doubles gardes et export CSV.",
+  "seoKeywords": {
+    "primary": "générateur de planning",
+    "secondary": [
+      "planning de garde",
+      "horaire des équipes",
+      "rotation des quarts",
+      "tableau de service"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Planning — Planning de Garde Gratuit",
+    "description": "Utilisez ce générateur de planning gratuit pour créer un planning de garde sur 1 à 14 jours avec rotation équitable, anti-double quart et export CSV local."
+  },
+  "title": "Générateur de Planning Aléatoire",
+  "subtitle": "Construisez des tableaux de service équilibrés sur 1 à 14 jours entre matin, après-midi et nuit avec compteurs individuels, protection anti-double quart et export CSV.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de Planning",
+    "howTo": "Comment Créer un Planning de Garde",
+    "useCases": "Usages pour Horaire des Équipes et Tableau de Service",
+    "faq": "Questions sur la Rotation des Quarts"
+  },
+  "directAnswer": "Un générateur de planning répartit automatiquement les membres d'une équipe sur des quarts quotidiens de 1 à 14 jours grâce au mélange local Web Crypto Fisher-Yates dans le navigateur. Avec l'équilibrage et la protection contre deux quarts le même jour activés, chaque personne obtient un volume égal (écart maximal de 1) sans envoi serveur et avec export CSV ou TXT.",
+  "features": [
+    "Périodes souples du lundi au vendredi (5 jours), semaine complète (7 jours) ou de 1 à 14 jours avec modèles prêts à l'emploi",
+    "Jusqu'à 8 quarts quotidiens personnalisables (matin, après-midi, nuit) avec 1 à 10 personnes configurables par quart",
+    "Équilibrage automatique des totaux qui privilégie les membres ayant le moins de quarts afin de limiter l'écart à 1",
+    "Protection contre les doubles quarts le même jour qui empêche d'affecter une personne deux fois dans la même journée",
+    "Matrice jour par quart lisible, badges de total par personne, fiches individuelles et export 100 % local en TXT et CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Durée du Planning",
+      "value": "Lun–Ven, Lun–Dim ou 1 à 14 jours"
+    },
+    {
+      "label": "Capacité Quotidienne",
+      "value": "1 à 8 quarts/jour · 1 à 10 pers./quart"
+    },
+    {
+      "label": "Règles d'Équité",
+      "value": "Charge équilibrée + sans double garde"
+    },
+    {
+      "label": "Moteur & Confidentialité",
+      "value": "Web Crypto · 100 % local · CSV & TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez votre équipe et choisissez la période",
+      "description": "Indiquez un nom par ligne ou chargez un modèle prêt, puis choisissez lun–ven, semaine complète ou 1 à 14 jours."
+    },
+    {
+      "title": "Réglez les quarts, effectifs et options",
+      "description": "Renommez Matin, Après-midi et Nuit, réglez 1 à 10 personnes par quart et activez équilibrage et anti-double garde."
+    },
+    {
+      "title": "Générez la matrice et exportez localement",
+      "description": "Cliquez sur Générer le planning pour voir la matrice et les totaux par personne. Relancez, changez de vue ou téléchargez TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Horaire des équipes pour cafés, boutiques et restaurants",
+      "description": "Répartissez ouverture, midi et fermeture sur 7 jours avec des totaux homogènes et sans double garde le week-end."
+    },
+    {
+      "title": "Planning de garde pour équipes support et astreintes IT",
+      "description": "Planifiez permanence de jour et astreinte du soir sur 5 ou 14 jours avec compteurs transparents pour toute l'équipe."
+    },
+    {
+      "title": "Rotation des quarts en clinique, laboratoire ou bénévolat",
+      "description": "Affectez accueil, surveillance ou postes d'événement sur plusieurs créneaux pour partager équitablement les heures chargées."
+    },
+    {
+      "title": "Tableau de service pour classes, clubs et associations",
+      "description": "Organisez les permanences quotidiennes sur 1 à 14 jours et partagez un fichier CSV clair en un clic."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur de planning assure-t-il une répartition équitable des quarts ?",
+      "answer": "Avec l'équilibrage activé, chaque créneau mélange les candidats via window.crypto.getRandomValues() puis choisit ceux ayant le moins de quarts cumulés. Si le besoin quotidien ne dépasse pas l'effectif, l'écart maximal reste de 1."
+    },
+    {
+      "question": "Comment fonctionne la protection anti-double quart dans ce planning de garde ?",
+      "answer": "Le filtre suit chaque personne déjà planifiée sur la journée et l'écarte des autres quarts tant que d'autres membres sont libres. Si les besoins dépassent l'effectif, les membres uniques sont placés d'abord et les doublons inévitables sont signalés."
+    },
+    {
+      "question": "Peut-on adapter l'horaire des équipes au-delà d'une semaine classique ?",
+      "answer": "Le sélecteur couvre Lun–Ven (5 jours), Lun–Dim (7 jours) et toute durée de 1 à 14 jours, avec jusqu'à 8 quarts quotidiens de 1 à 10 personnes et export CSV."
+    },
+    {
+      "question": "Que se passe-t-il si l'on désactive l'équilibrage dans la rotation des quarts ?",
+      "answer": "Sans équilibrage, chaque quart utilise un tirage Fisher-Yates indépendant sans suivi du cumul précédent, utile pour des tirages ponctuels ou simulations."
+    },
+    {
+      "question": "Pourquoi ce tableau de service repose-t-il sur Web Crypto plutôt que Math.random() ?",
+      "answer": "L'échantillonnage par rejet sur window.crypto.getRandomValues() supprime le biais de modulo et les séquences prévisibles, garantissant une probabilité mathématique égale à chaque membre à égalité."
+    },
+    {
+      "question": "Les noms des employés ou élèves sont-ils envoyés vers un serveur ?",
+      "answer": "Tous les tirages, contrôles, brouillons localStorage et exports TXT/CSV tournent à 100 % dans la mémoire locale du navigateur, sans envoi vers un serveur."
+    }
+  ],
+  "guide": {
+    "title": "Comparatif des Modes de Planification et Outils",
+    "intro": "Comparez ci-dessous les modes de rotation et les outils proches pour doser équité stricte, tirage libre et rythme fixe.",
+    "modesTableTitle": "Modes de Rotation : Équilibré vs Tirage Pur vs Cycle Fixe",
+    "modesTableIntro": "Choisissez équilibré au quotidien, tirage pur pour les tirages ponctuels et cycle fixe pour les contrats invariables.",
+    "modesColFactor": "Critère",
+    "modesColBalanced": "Rotation Équilibrée",
+    "modesColPureRandom": "Tirage Pur",
+    "modesColFixed": "Cycle Fixe",
+    "modeRows": {
+      "fairness": {
+        "label": "Équité des Quarts",
+        "balanced": "Élevée — vise floor(S/P)..ceil(S/P) et varie les types",
+        "pureRandom": "Variable — le hasard peut surcharger certains",
+        "fixed": "Correcte sur cycle long, inégale sur courte durée"
+      },
+      "doubleShift": {
+        "label": "Anti-Double Garde",
+        "balanced": "Filtre journalier intégré et transition nuit→matin",
+        "pureRandom": "Optionnel ; sans filtre, deux quarts le même jour arrivent",
+        "fixed": "Vérification manuelle requise et fragile aux absences"
+      },
+      "biasResistance": {
+        "label": "Impartialité",
+        "balanced": "Départage Web Crypto supprimant tout favoritisme",
+        "pureRandom": "Imprévisibilité maximale sur chaque créneau",
+        "fixed": "Prévisible ; week-ends et nuits restent figés"
+      },
+      "bestFor": {
+        "label": "Cas Idéal",
+        "balanced": "Cafés, support, cliniques, classes et bénévoles",
+        "pureRandom": "Tirages ponctuels, simulations ou tests",
+        "fixed": "Horaires contractuels permanents"
+      }
+    },
+    "compareToolsTitle": "Générateur de Planning vs Répartiteur de Tâches vs Roue",
+    "compareToolsIntro": "Choisissez entre matrice quotidienne multi-postes, liste de tâches distinctes ou tirage ludique unique.",
+    "compareColFactor": "Dimension",
+    "compareColScheduler": "Planning",
+    "compareColAssigner": "Tâches",
+    "compareColWheel": "Roue",
+    "toolRows": {
+      "structure": {
+        "label": "Structure",
+        "scheduler": "Matrice Jour × Quart (1–14 j × jusqu'à 8 quarts) + fiches",
+        "assigner": "Liste Membre × Tâches ou rotation sur 2–12 périodes",
+        "wheel": "Roue interactive sélectionnant un élément par tour"
+      },
+      "staffing": {
+        "label": "Effectif/Créneau",
+        "scheduler": "1 à 10 personnes par quart individuel",
+        "assigner": "1 responsable par tâche avec repos automatique",
+        "wheel": "1 tâche ou nom tiré par rotation"
+      },
+      "conflictGuard": {
+        "label": "Conflits",
+        "scheduler": "Anti-double garde journalière et nuit→matin",
+        "assigner": "Décalage modulaire gcd limitant les répétitions",
+        "wheel": "Tirages indépendants avec retrait manuel"
+      },
+      "bestFor": {
+        "label": "Usage Idéal",
+        "scheduler": "Quarts de travail, astreintes et permanences",
+        "assigner": "Corvées, rôles agiles et postes d'événement",
+        "wheel": "Jeux en famille ou choix visuel rapide"
+      }
+    },
+    "algorithmTitle": "Mélange Web Crypto + Charge Minimale",
+    "algorithmBody": "Chaque quart mélange les candidats par Fisher-Yates via window.crypto.getRandomValues(). Avec les règles actives, un tri stable privilégie zéro quart aujourd'hui, le plus faible total cumulé et le moins de passages sur ce type de quart, départageant les égalités cryptographiquement.",
+    "privacyTitle": "Confidentialité 100 % Locale Sans Envoi",
+    "privacyBody": "Noms, réglages de quarts, brouillons localStorage et fichiers TXT/CSV restent uniquement dans la mémoire du navigateur, sans aucune transmission serveur.",
+    "relatedToolsPrompt": "Besoin de répartir des tâches, lancer une roue, former des équipes ou créer un tournoi toutes rondes ?",
+    "linkTaskAssigner": "Répartiteur de Tâches",
+    "linkChoreWheel": "Roue des Corvées",
+    "linkTeamGenerator": "Générateur d'Équipes",
+    "linkRoundRobin": "Calendrier Toutes Rondes"
+  },
+  "ui": {
+    "presetsLabel": "Modèles rapides",
+    "presetCafeButton": "Café 3 Quarts",
+    "presetSupportButton": "Astreinte Support",
+    "presetClassroomButton": "Service de Classe",
+    "presetCafeMembers": "Camille\nLucas\nChloé\nNathan\nLéa\nHugo\nManon",
+    "presetSupportMembers": "Thomas\nInès\nJulien\nSarah\nMaxime\nClara",
+    "presetSupportShift1": "Support Jour",
+    "presetSupportShift2": "Astreinte Soir",
+    "presetClassroomMembers": "Emma\nLéo\nJade\nLouis\nLouise\nGabriel",
+    "presetClassroomShift1": "Préparation Matin",
+    "presetClassroomShift2": "Rangement Soir",
+    "defaultShiftMorning": "Quart Matin",
+    "defaultShiftAfternoon": "Quart Après-midi",
+    "defaultShiftNight": "Quart Nuit",
+    "membersLabel": "Membres de l'équipe (un par ligne)",
+    "membersPlaceholder": "Camille\nLucas\nChloé\nNathan\nLéa\nHugo",
+    "membersCount": "{count} membres",
+    "periodLabel": "Période du planning",
+    "periodWeekdays": "Lun–Ven (5j)",
+    "periodFullWeek": "Lun–Dim (7j)",
+    "periodCustom": "Sur mesure (1–14j)",
+    "customDaysLabel": "Nombre de jours",
+    "customDaysHint": "Choisissez entre 1 et 14 jours consécutifs.",
+    "dayMon": "Lundi",
+    "dayTue": "Mardi",
+    "dayWed": "Mercredi",
+    "dayThu": "Jeudi",
+    "dayFri": "Vendredi",
+    "daySat": "Samedi",
+    "daySun": "Dimanche",
+    "dayCustom": "Jour {num}",
+    "shiftsLabel": "Quarts quotidiens et effectifs",
+    "dailySlotsLabel": "{count} postes / jour",
+    "shiftNamePlaceholder": "Nom du quart {num}",
+    "staffPerShiftShort": "Pers.",
+    "removeShiftLabel": "Supprimer ce quart",
+    "newShiftDefaultName": "Quart {num}",
+    "addShiftButton": "Ajouter un quart",
+    "toggleBalanceLabel": "Équilibrer le nombre total de quarts",
+    "toggleBalanceHint": "Privilégie les membres ayant le moins de quarts cumulés pour répartir la charge.",
+    "toggleNoDoubleLabel": "Éviter deux quarts le même jour",
+    "toggleNoDoubleHint": "Empêche d'affecter la même personne à deux quarts dans une journée si l'effectif suffit.",
+    "errorNoMembers": "Veuillez saisir au moins un nom de membre.",
+    "errorNoShifts": "Veuillez conserver au moins un quart nommé.",
+    "generateButton": "Générer le planning",
+    "reshuffleButton": "Relancer le tirage",
+    "clearButton": "Effacer",
+    "resultsTitle": "Planning des quarts",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "emptyState": "Saisissez les membres et les quarts à gauche, puis cliquez sur Générer le planning pour créer une matrice équilibrée.",
+    "emptyStateHint": "Départage Web Crypto · 100 % local dans le navigateur · Export CSV",
+    "summaryLine": "{days} jours · {shifts} quarts/jour · {slots} affectations",
+    "memberCountsLabel": "Total de quarts par personne",
+    "doubleShiftNotice": "Note : {count} double quart(s) le même jour est apparu car les postes quotidiens dépassent l'effectif ou la protection est désactivée.",
+    "unfilledNotice": "Note : {count} poste(s) reste non pourvu car un quart demande plus de personnes que l'effectif total.",
+    "viewModeLabel": "Affichage",
+    "viewMatrix": "Tableau matrice",
+    "viewByMember": "Par membre",
+    "tableColDay": "Jour",
+    "unfilledShort": "Vacant",
+    "unfilledBadge": "+{count} libre",
+    "shiftCountShort": "{count} quarts",
+    "noShiftsAssigned": "Aucun quart attribué",
+    "txtHeader": "Planning des quarts ({days} jours, {shifts} quarts/jour, {members} membres)",
+    "txtSummaryHeading": "Total de quarts par personne :",
+    "csvMember": "Membre",
+    "csvTotalShifts": "Total des quarts"
+  }
+}

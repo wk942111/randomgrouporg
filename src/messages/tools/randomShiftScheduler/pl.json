@@ -1,0 +1,258 @@
+{
+  "name": "Generator Grafiku",
+  "summary": "Twórz sprawiedliwe grafiki zmian i dyżurów na 1–14 dni lokalnie w przeglądarce przez Web Crypto z równym podziałem, blokadą podwójnych zmian i eksportem CSV.",
+  "seoKeywords": {
+    "primary": "generator grafiku",
+    "secondary": [
+      "grafik pracy online",
+      "harmonogram zmian",
+      "planowanie dyżurów",
+      "sprawiedliwy grafik"
+    ]
+  },
+  "meta": {
+    "title": "Generator Grafiku — Darmowy Grafik Pracy Online",
+    "description": "Darmowy generator grafiku pozwala stworzyć grafik pracy online na 1–14 dni z równym podziałem zmian, ochroną przed podwójnym dyżurem i eksportem CSV."
+  },
+  "title": "Losowy Generator Grafiku Zmian",
+  "subtitle": "Twórz zrównoważone grafiki na 1 do 14 dni z podziałem na zmiany poranne, popołudniowe i nocne, licznikiem zmian dla każdej osoby oraz szybkim eksportem CSV.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora Grafiku",
+    "howTo": "Jak Stworzyć Grafik Pracy Online",
+    "useCases": "Harmonogram Zmian i Planowanie Dyżurów w Praktyce",
+    "faq": "Pytania o Sprawiedliwy Grafik i Rotację"
+  },
+  "directAnswer": "Generator grafiku przydziela członków zespołu do dziennych zmian na okres od 1 do 14 dni za pomocą lokalnego tasowania Web Crypto Fisher-Yates w przeglądarce. Po włączeniu wyrównania obciążeń i blokady dwóch zmian tego samego dnia każdy otrzymuje równą liczbę dyżurów (różnica najwyżej 1) bez wysyłania danych na serwer i z eksportem CSV lub TXT.",
+  "features": [
+    "Elastyczne zakresy pon.–pt. (5 dni), pon.–niedz. (7 dni) lub własne 1–14 dni wraz z gotowymi szablonami dla kawiarni, wsparcia i klasy",
+    "Do 8 edytowalnych zmian dziennie (poranna, popołudniowa, nocna) z niezależną liczbą od 1 do 10 osób na każdą zmianę",
+    "Wyrównywanie liczby zmian wybiera najpierw osoby z najmniejszą liczbą dyżurów, utrzymując różnicę w granicach 1 przy pełnej obsadzie",
+    "Ochrona przed podwójną zmianą w tym samym dniu blokuje dwa dyżury jednej osoby dziennie i łagodzi przejścia noc→rano",
+    "Czytelna macierz dzień × zmiana, plakietki z sumą zmian na osobę, widok kart członków oraz 100% lokalny eksport TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zakres Grafiku",
+      "value": "Pon.–pt., pon.–niedz. lub 1–14 dni"
+    },
+    {
+      "label": "Liczba Zmian i Osób",
+      "value": "1–8 zmian/dzień · 1–10 osób/zmianę"
+    },
+    {
+      "label": "Reguły Równości",
+      "value": "Równy podział + bez dwóch zmian w dzień"
+    },
+    {
+      "label": "Silnik i Prywatność",
+      "value": "Web Crypto · 100% lokalnie · CSV i TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz listę osób i wybierz liczbę dni",
+      "description": "Podaj po jednym nazwisku w wierszu lub wczytaj gotowy szablon dla lokalu, zespołu wsparcia albo klasy, a następnie wybierz 5 dni, pełny tydzień lub 1–14 dni."
+    },
+    {
+      "title": "Skonfiguruj zmiany, obsadę oraz zasady równości",
+      "description": "Nazwij zmiany (np. Poranna, Popołudniowa, Nocna), ustaw od 1 do 10 osób na zmianę i włącz równe rozłożenie zmian oraz blokadę podwójnych dyżurów w jednym dniu."
+    },
+    {
+      "title": "Wygeneruj tabelę zmian i wyeksportuj lokalnie",
+      "description": "Kliknij Generuj grafik, aby zobaczyć macierz dni i podsumowanie zmian dla każdego pracownika. Możesz losować ponownie, przełączyć widok na osoby lub pobrać TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Grafik pracy online dla kawiarni, sklepów i restauracji",
+      "description": "Rozdziel zmiany otwarcia, środka dnia i zamknięcia na 7 dni tak, aby każdy pracownik miał równą liczbę zmian i nie pracował podwójnie w weekend."
+    },
+    {
+      "title": "Planowanie dyżurów w zespołach IT i obsłudze klienta",
+      "description": "Przydziel dzienne wsparcie i wieczorne dyżury on-call na 5 lub 14 dni z pełną widocznością łącznej liczby zmian każdego członka zespołu."
+    },
+    {
+      "title": "Harmonogram zmian dla przychodni, laboratoriów i wolontariuszy",
+      "description": "Obsadź recepcję, nadzór sali lub punkty na wydarzeniach w kilku blokach dziennych, sprawiedliwie dzieląc godziny szczytu i późne zmiany."
+    },
+    {
+      "title": "Sprawiedliwy grafik dla klas szkolnych, kół i akademików",
+      "description": "Ustal codzienne dyżury porządkowe, biblioteczne lub laboratoryjne na 1–14 dni nauki i udostępnij gotowy arkusz CSV w kilka sekund."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator grafiku dba o równą liczbę zmian dla wszystkich?",
+      "answer": "Przy włączonym wyrównywaniu każda zmiana najpierw tasuje kandydatów funkcją window.crypto.getRandomValues(), a potem wybiera osoby o najmniejszej sumie zmian. Dopóki zapotrzebowanie dzienne nie przekracza liczebności zespołu, wyniki mieszczą się między floor(S/P) a ceil(S/P) z różnicą maksymalnie 1 zmiany."
+    },
+    {
+      "question": "Jak działa ochrona przed podwójnym dyżurem w tym grafiku pracy online?",
+      "answer": "Blokada podwójnych zmian śledzi osoby już przypisane danego dnia i wyklucza je z kolejnych zmian tej samej doby, jeśli w zespole są wolni członkowie. Gdy suma dziennych miejsc przekracza liczbę osób, najpierw przydzielane są wszystkie unikalne osoby, a podsumowanie pokazuje liczbę nieuniknionych podwójnych dyżurów."
+    },
+    {
+      "question": "Jakie okresy i liczby zmian obsługuje ten harmonogram zmian?",
+      "answer": "Harmonogram zmian obsługuje tydzień roboczy pon.–pt. (5 dni), pełny tydzień pon.–niedz. (7 dni) oraz dowolny zakres 1–14 dni, do 8 zmian dziennie po 1–10 osób z eksportem CSV."
+    },
+    {
+      "question": "Co się zmieni po wyłączeniu opcji sprawiedliwy grafik i przejściu na czyste losowanie?",
+      "answer": "Wyłączenie wyrównania przełącza każdą zmianę na niezależne tasowanie Fisher-Yates bez śledzenia skumulowanej liczby dyżurów. Taki tryb sprawdza się w jednorazowych losowaniach lub symulacjach, gdzie naturalna wariancja jest pożądana."
+    },
+    {
+      "question": "Dlaczego planowanie dyżurów korzysta z Web Crypto zamiast Math.random()?",
+      "answer": "Losowanie z odrzucaniem oparte na window.crypto.getRandomValues() eliminuje błąd modulo oraz przewidywalne cykle przy rozstrzyganiu remisów. Każda osoba o równym obciążeniu ma dokładnie takie samo prawdopodobieństwo matematyczne wylosowania wolnej zmiany."
+    },
+    {
+      "question": "Czy nazwiska pracowników lub uczniów są wysyłane na serwer?",
+      "answer": "Całe tasowanie, weryfikacja reguł, zapis roboczy w localStorage oraz pobieranie plików TXT i CSV działają w 100% lokalnie w pamięci przeglądarki. Żadne nazwiska ani harmonogramy nigdy nie opuszczają Twojego urządzenia."
+    }
+  ],
+  "guide": {
+    "title": "Porównanie Trybów Układania Grafiku i Narzędzi",
+    "intro": "Poniższe tabele porównują trzy tryby planowania oraz pokrewne narzędzia, aby ułatwić dobór najlepszego procesu dla zespołu.",
+    "modesTableTitle": "Tryby Planowania: Rotacja Zrównoważona vs. Czyste Losowanie vs. Stały Cykl",
+    "modesTableIntro": "Wybierz rotację zrównoważoną na co dzień, czyste losowanie do jednorazowych przydziałów, a stały cykl dla niezmiennych umów.",
+    "modesColFactor": "Kryterium",
+    "modesColBalanced": "Rotacja Zrównoważona",
+    "modesColPureRandom": "Czyste Losowanie",
+    "modesColFixed": "Stały Cykl",
+    "modeRows": {
+      "fairness": {
+        "label": "Równość Obciążenia",
+        "balanced": "Wysoka — celuje w floor(S/P)..ceil(S/P) i równoważy typy",
+        "pureRandom": "Zmienna — losowość może obciążyć wybrane osoby",
+        "fixed": "Dobra w długich cyklach, sztywna przy krótkich okresach"
+      },
+      "doubleShift": {
+        "label": "Podwójna Zmiana",
+        "balanced": "Wbudowany filtr dzienny i łagodzenie noc→rano",
+        "pureRandom": "Opcjonalna; bez filtra podwójne zmiany się zdarzają",
+        "fixed": "Wymaga ręcznej weryfikacji i sypie się przy urlopach"
+      },
+      "biasResistance": {
+        "label": "Bezstronność",
+        "balanced": "Remisy rozstrzyga Web Crypto, bez faworyzowania",
+        "pureRandom": "Maksymalna nieprzewidywalność każdej zmiany",
+        "fixed": "Przewidywalna; weekendy i noce często nie rotują"
+      },
+      "bestFor": {
+        "label": "Zastosowanie",
+        "balanced": "Kawiarnie, wsparcie IT, przychodnie, szkoły, wolontariat",
+        "pureRandom": "Jednorazowe losowania dyżurów, testy i symulacje",
+        "fixed": "Stałe kontrakty z niezmiennymi dniami pracy"
+      }
+    },
+    "compareToolsTitle": "Generator Grafiku vs. Przydzielacz Zadań vs. Koło Obowiązków",
+    "compareToolsIntro": "Dobierz narzędzie: wieloosobowa macierz zmian, lista różnych zadań albo koło dla pojedynczego losowania.",
+    "compareColFactor": "Cecha",
+    "compareColScheduler": "Grafik",
+    "compareColAssigner": "Zadania",
+    "compareColWheel": "Koło",
+    "toolRows": {
+      "structure": {
+        "label": "Układ",
+        "scheduler": "Macierz Dzień × Zmiana (1–14 dni × do 8 zmian) + karty",
+        "assigner": "Lista Osoba × Zadania lub rotacja na 2–12 okresów",
+        "wheel": "Koło losujące jedną pozycję na obrót"
+      },
+      "staffing": {
+        "label": "Osoby/Slot",
+        "scheduler": "1–10 osób na każdą pojedynczą zmianę",
+        "assigner": "1 osoba na zadanie z automatycznym wolnym",
+        "wheel": "1 obowiązek lub osoba w obrocie"
+      },
+      "conflictGuard": {
+        "label": "Konflikty",
+        "scheduler": "Blokada dwóch zmian w dzień i noc→rano",
+        "assigner": "Przesunięcie modularne gcd przeciw powtórzeniom",
+        "wheel": "Niezależne obroty z ręcznym usuwaniem"
+      },
+      "bestFor": {
+        "label": "Scenariusz",
+        "scheduler": "Zmiany robocze, dyżury on-call i tabele dzienne",
+        "assigner": "Obowiązki domowe, role sprintowe, eventy",
+        "wheel": "Rodzinna zabawa lub szybki wybór zadania"
+      }
+    },
+    "algorithmTitle": "Web Crypto + Algorytm Najmniejszego Obciążenia",
+    "algorithmBody": "Kandydaci są tasowani przez Fisher-Yates z window.crypto.getRandomValues(). Przy włączonych zabezpieczeniach stabilne sortowanie wybiera najpierw osoby bez zmiany dziś, potem z najmniejszą sumą i liczbą zmian danego typu, rozstrzygając remisy kryptograficznie.",
+    "privacyTitle": "100% Lokalnie — Zero Wysyłania Danych",
+    "privacyBody": "Wszystkie nazwiska, ustawienia zmian, szkice localStorage i pliki TXT/CSV pozostają wyłącznie w pamięci przeglądarki bez przesyłania na serwer.",
+    "relatedToolsPrompt": "Potrzebujesz podzielić listę zadań, zakręcić kołem obowiązków, wylosować drużyny albo ułożyć terminarz każdy z każdym?",
+    "linkTaskAssigner": "Losowy Przydzielacz Zadań",
+    "linkChoreWheel": "Koło Obowiązków",
+    "linkTeamGenerator": "Generator Drużyn",
+    "linkRoundRobin": "Terminarz Każdy z Każdym"
+  },
+  "ui": {
+    "presetsLabel": "Szybkie szablony",
+    "presetCafeButton": "Kawiarnia 3 Zmiany",
+    "presetSupportButton": "Dyżur Wsparcia",
+    "presetClassroomButton": "Dyżur Klasowy",
+    "presetCafeMembers": "Anna\nKacper\nZofia\nJakub\nMaja\nSzymon\nHanna",
+    "presetSupportMembers": "Piotr\nKarolina\nTomasz\nNatalia\nMichał\nJulia",
+    "presetSupportShift1": "Wsparcie Dzienne",
+    "presetSupportShift2": "Dyżur Wieczorny",
+    "presetClassroomMembers": "Alicja\nFilip\nLena\nJan\nOliwia\nAntoni",
+    "presetClassroomShift1": "Przygotowanie Rano",
+    "presetClassroomShift2": "Porządek Po Lekcjach",
+    "defaultShiftMorning": "Zmiana Poranna",
+    "defaultShiftAfternoon": "Zmiana Popołudniowa",
+    "defaultShiftNight": "Zmiana Nocna",
+    "membersLabel": "Członkowie zespołu (po jednym w wierszu)",
+    "membersPlaceholder": "Anna\nKacper\nZofia\nJakub\nMaja\nSzymon",
+    "membersCount": "{count} osób",
+    "periodLabel": "Okres grafiku",
+    "periodWeekdays": "Pon.–pt. (5d)",
+    "periodFullWeek": "Pon.–nd. (7d)",
+    "periodCustom": "Własny (1–14d)",
+    "customDaysLabel": "Liczba dni",
+    "customDaysHint": "Wybierz zakres od 1 do 14 kolejnych dni.",
+    "dayMon": "Poniedziałek",
+    "dayTue": "Wtorek",
+    "dayWed": "Środa",
+    "dayThu": "Czwartek",
+    "dayFri": "Piątek",
+    "daySat": "Sobota",
+    "daySun": "Niedziela",
+    "dayCustom": "Dzień {num}",
+    "shiftsLabel": "Zmiany dzienne i obsada",
+    "dailySlotsLabel": "{count} miejsc / dzień",
+    "shiftNamePlaceholder": "Nazwa zmiany {num}",
+    "staffPerShiftShort": "Osób",
+    "removeShiftLabel": "Usuń zmianę",
+    "newShiftDefaultName": "Zmiana {num}",
+    "addShiftButton": "Dodaj zmianę",
+    "toggleBalanceLabel": "Równo rozkładaj liczbę zmian",
+    "toggleBalanceHint": "Priorytetowo wybiera osoby z najmniejszą łączną liczbą zmian.",
+    "toggleNoDoubleLabel": "Unikaj dwóch zmian tego samego dnia",
+    "toggleNoDoubleHint": "Zapobiega przydzielaniu jednej osobie dwóch zmian jednego dnia przy pełnym składzie.",
+    "errorNoMembers": "Wpisz co najmniej jedno imię lub nazwisko.",
+    "errorNoShifts": "Zostaw co najmniej jedną nazwaną zmianę.",
+    "generateButton": "Generuj grafik",
+    "reshuffleButton": "Wylosuj ponownie",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Grafik zmian",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Wpisz osoby i zmiany po lewej stronie, a następnie kliknij Generuj grafik, aby utworzyć sprawiedliwą tabelę.",
+    "emptyStateHint": "Tasowanie Web Crypto · 100% lokalnie w przeglądarce · Szybki eksport CSV",
+    "summaryLine": "{days} dni · {shifts} zmian/dzień · {slots} przydziałów",
+    "memberCountsLabel": "Łączna liczba zmian na osobę",
+    "doubleShiftNotice": "Uwaga: wystąpiło {count} podwójnych zmian w tym samym dniu, ponieważ liczba miejsc przekroczyła skład lub wyłączono ochronę.",
+    "unfilledNotice": "Uwaga: {count} miejsc pozostało wolnych, ponieważ pojedyncza zmiana wymagała więcej osób niż liczy zespół.",
+    "viewModeLabel": "Widok",
+    "viewMatrix": "Tabela macierzowa",
+    "viewByMember": "Według osoby",
+    "tableColDay": "Dzień",
+    "unfilledShort": "Brak",
+    "unfilledBadge": "+{count} wolne",
+    "shiftCountShort": "{count} zmian",
+    "noShiftsAssigned": "Brak przypisanych zmian",
+    "txtHeader": "Grafik zmian ({days} dni, {shifts} zmian/dzień, {members} osób)",
+    "txtSummaryHeading": "Łączna liczba zmian na osobę:",
+    "csvMember": "Osoba",
+    "csvTotalShifts": "Łącznie zmian"
+  }
+}

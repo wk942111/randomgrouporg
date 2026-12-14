@@ -1,0 +1,258 @@
+{
+  "name": "Random Shift Scheduler",
+  "summary": "Generate fair 1–14 day staff and duty shift schedules locally with Web Crypto shuffling, even workload balancing, same-day double-shift guards, and CSV export.",
+  "seoKeywords": {
+    "primary": "random shift scheduler",
+    "secondary": [
+      "duty roster generator",
+      "work shift planner",
+      "fair shift rotation",
+      "employee schedule maker"
+    ]
+  },
+  "meta": {
+    "title": "Random Shift Scheduler — Fair Duty Roster Generator",
+    "description": "Free random shift scheduler and duty roster generator for 1–14 day rosters with fair shift rotation, same-day double-shift prevention, and local CSV export."
+  },
+  "title": "Random Shift Scheduler",
+  "subtitle": "Build balanced 1 to 14 day work, duty, or volunteer rosters across morning, afternoon, and night shifts with per-person counts and one-click CSV export.",
+  "sectionTitles": {
+    "quickFacts": "Random Shift Scheduler Specifications",
+    "howTo": "How to Build a Duty Roster Schedule",
+    "useCases": "Work Shift Planner & Duty Roster Uses",
+    "faq": "Fair Shift Rotation & Schedule Maker FAQ"
+  },
+  "directAnswer": "A random shift scheduler assigns team members across customizable daily shifts for 1 to 14 days using browser-local Web Crypto Fisher-Yates shuffling. With fair load balancing and same-day double-shift protection enabled, every member receives an even share of shifts (within 1 shift whenever feasible) with zero server uploads and instant CSV or TXT export.",
+  "features": [
+    "Flexible 5-day weekday, 7-day full-week, or custom 1 to 14 day scheduling horizons with localized day labels",
+    "Customizable shift slots (up to 8 shifts per day, 1 to 10 staff per shift) plus ready-made cafe, support, and classroom templates",
+    "Toggleable fair load balancing that selects lowest-count members first so total shift gaps stay within 1 whenever staffing allows",
+    "Same-day double-shift protection that prevents assigning one person to two shifts on the same day when enough staff are available",
+    "Clear day-by-shift matrix table, per-member workload summary cards, and 100% browser-local copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Schedule Horizon",
+      "value": "Mon–Fri, Mon–Sun, or 1 to 14 custom days"
+    },
+    {
+      "label": "Shift Capacity",
+      "value": "1 to 8 shifts/day · 1 to 10 staff/shift"
+    },
+    {
+      "label": "Fairness Controls",
+      "value": "Even load balance + no same-day double"
+    },
+    {
+      "label": "Engine & Privacy",
+      "value": "Web Crypto · 100% local · CSV & TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add team members and choose the schedule period",
+      "description": "Enter one name per line—or load a cafe, support, or classroom template—then choose Mon–Fri, Mon–Sun, or 1 to 14 custom days."
+    },
+    {
+      "title": "Configure daily shifts, staffing, and rules",
+      "description": "Name shifts such as Morning, Afternoon, and Night, set 1 to 10 staff per shift, and toggle fair balancing plus same-day double protection."
+    },
+    {
+      "title": "Generate the matrix and export locally",
+      "description": "Click Generate Shift Schedule to view the matrix and per-member totals. Reshuffle anytime, switch to By-Member cards, or export TXT and CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Retail, cafe, and restaurant work shift planner",
+      "description": "Assign opening, midday, and closing staff across 7 days with balanced totals and zero accidental weekend double shifts."
+    },
+    {
+      "title": "IT support and on-call duty roster generator",
+      "description": "Distribute daytime triage and evening on-call coverage across engineers for 5- or 14-day cycles with transparent counts."
+    },
+    {
+      "title": "Clinic, lab, and volunteer fair shift rotation",
+      "description": "Schedule front-desk hosts, lab monitors, or event marshals across daily time blocks so everyone shares peak and late shifts."
+    },
+    {
+      "title": "Classroom and club employee schedule maker",
+      "description": "Organize daily library desks, lab monitors, or student duties across 1 to 14 school days and export a clean CSV spreadsheet."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random shift scheduler keep shift counts fair across all members?",
+      "answer": "When fair balancing is enabled, each slot shuffles candidates via window.crypto.getRandomValues() and prioritizes whoever holds the fewest total shifts. When daily slots do not exceed roster size, totals stay within floor(S/P) and ceil(S/P), differing by at most 1."
+    },
+    {
+      "question": "How does same-day double-shift protection work in this duty roster generator?",
+      "answer": "Same-day protection tracks everyone already scheduled that day and excludes them from later shifts while unassigned staff remain. If daily slots exceed headcount, unique members fill first and unavoidable doubles appear in the summary."
+    },
+    {
+      "question": "Can I use this work shift planner for custom periods beyond a standard 5-day week?",
+      "answer": "Period presets cover Monday–Friday (5 days), Monday–Sunday (7 days), and any custom span from 1 to 14 days. Define up to 8 shifts per day with 1 to 10 staff each and export to CSV."
+    },
+    {
+      "question": "What happens when fair shift rotation is turned off for a pure random draw?",
+      "answer": "Turning off load balancing runs an independent Fisher-Yates shuffle on every shift without tracking prior totals. Use this mode for raffle-style draws or simulations needing natural random variance."
+    },
+    {
+      "question": "Why does this employee schedule maker rely on Web Crypto instead of Math.random()?",
+      "answer": "Rejection-sampled integers from window.crypto.getRandomValues() eliminate modulo bias and predictable cycles when breaking ties. Every equally eligible member holds an identical mathematical chance for any open slot."
+    },
+    {
+      "question": "Are staff names and shift schedules uploaded to any server?",
+      "answer": "All shuffling, constraint checks, localStorage drafts, and TXT or CSV downloads run 100% inside browser memory. Zero employee names or shift rosters ever touch an external server."
+    }
+  ],
+  "guide": {
+    "title": "Shift Scheduling Modes & Fairness Reference",
+    "intro": "Compare scheduling modes and related grouping tools below to balance shift equity, unpredictability, and fixed routines.",
+    "modesTableTitle": "Scheduling Modes: Balanced Rotation vs. Pure Random vs. Fixed Cycle",
+    "modesTableIntro": "Pick balanced rotation for everyday equity, pure random for lottery draws, or fixed cycles for unchanging contracts.",
+    "modesColFactor": "Factor",
+    "modesColBalanced": "Balanced Rotation",
+    "modesColPureRandom": "Pure Random",
+    "modesColFixed": "Fixed Cycle",
+    "modeRows": {
+      "fairness": {
+        "label": "Total Shift Equity",
+        "balanced": "High — targets floor(S/P)..ceil(S/P) and spreads shift types",
+        "pureRandom": "Variable — random variance can overload some staff",
+        "fixed": "Even over long cycles, uneven on short spans"
+      },
+      "doubleShift": {
+        "label": "Same-Day Double Guard",
+        "balanced": "Built-in daily filter plus night-to-morning avoidance",
+        "pureRandom": "Optional; overlaps occur naturally when disabled",
+        "fixed": "Manual checks required; breaks easily on absences"
+      },
+      "biasResistance": {
+        "label": "Impartiality",
+        "balanced": "Web Crypto tie-breaks eliminate manager favoritism",
+        "pureRandom": "Maximum unpredictability on every single slot",
+        "fixed": "Fully predictable; weekends stay static"
+      },
+      "bestFor": {
+        "label": "Best Scenario",
+        "balanced": "Cafes, support desks, clinics, classrooms, volunteers",
+        "pureRandom": "One-off raffles, stress-testing, lottery draws",
+        "fixed": "Permanent contractual shifts with fixed days"
+      }
+    },
+    "compareToolsTitle": "Random Shift Scheduler vs. Task Assigner vs. Chore Wheel",
+    "compareToolsIntro": "Choose based on whether you need a daily multi-staff shift matrix, distinct task distribution, or a single visual spin.",
+    "compareColFactor": "Dimension",
+    "compareColScheduler": "Shift Scheduler",
+    "compareColAssigner": "Task Assigner",
+    "compareColWheel": "Chore Wheel",
+    "toolRows": {
+      "structure": {
+        "label": "Output Structure",
+        "scheduler": "Day × Shift matrix (1–14d × up to 8 shifts) + member cards",
+        "assigner": "Member × Task list or 2–12 period duty rotation",
+        "wheel": "Interactive spinner picking one item per spin"
+      },
+      "staffing": {
+        "label": "Staff per Slot",
+        "scheduler": "1 to 10 configurable staff per shift",
+        "assigner": "1 assignee per task with automatic rest tracking",
+        "wheel": "1 selected chore or name per spin"
+      },
+      "conflictGuard": {
+        "label": "Conflict Guard",
+        "scheduler": "Same-day double block + night-to-morning tie-breaker",
+        "assigner": "Modular gcd offset minimizing consecutive repeats",
+        "wheel": "Independent spins with manual removal"
+      },
+      "bestFor": {
+        "label": "Ideal Use",
+        "scheduler": "Work shifts, on-call desks, multi-slot duty tables",
+        "assigner": "Household chores, sprint duties, event roles",
+        "wheel": "Family games or quick one-off chore picks"
+      }
+    },
+    "algorithmTitle": "Web Crypto Shuffle + Minimum-Load Logic",
+    "algorithmBody": "Each shift slot shuffles candidates with Fisher-Yates using window.crypto.getRandomValues(). Active guards then sort stably by zero shifts today, lowest cumulative count, and fewest prior shifts of that type, breaking ties cryptographically.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Privacy",
+    "privacyBody": "All staff or student names, shift settings, localStorage drafts, and TXT or CSV exports stay inside browser memory. Zero roster data is transmitted or stored on any server.",
+    "relatedToolsPrompt": "Need task lists, visual chore spins, balanced teams, or round-robin pairings?",
+    "linkTaskAssigner": "Random Task Assigner",
+    "linkChoreWheel": "Chore Wheel",
+    "linkTeamGenerator": "Random Team Generator",
+    "linkRoundRobin": "Round-Robin Generator"
+  },
+  "ui": {
+    "presetsLabel": "Quick templates",
+    "presetCafeButton": "Cafe 3-Shift Crew",
+    "presetSupportButton": "Support On-Call",
+    "presetClassroomButton": "Classroom Duty",
+    "presetCafeMembers": "Maya\nLiam\nNoah\nChloe\nOmar\nGrace\nLucas",
+    "presetSupportMembers": "Alex\nPriya\nJordan\nSam\nTaylor\nDevon",
+    "presetSupportShift1": "Daytime Triage",
+    "presetSupportShift2": "Evening On-Call",
+    "presetClassroomMembers": "Hannah\nEthan\nSofia\nLeo\nZoe\nCaleb",
+    "presetClassroomShift1": "Morning Setup",
+    "presetClassroomShift2": "Afternoon Cleanup",
+    "defaultShiftMorning": "Morning Shift",
+    "defaultShiftAfternoon": "Afternoon Shift",
+    "defaultShiftNight": "Night Shift",
+    "membersLabel": "Team members (one per line)",
+    "membersPlaceholder": "Maya\nLiam\nNoah\nChloe\nOmar\nGrace",
+    "membersCount": "{count} members",
+    "periodLabel": "Schedule period",
+    "periodWeekdays": "Mon–Fri (5d)",
+    "periodFullWeek": "Mon–Sun (7d)",
+    "periodCustom": "Custom (1–14d)",
+    "customDaysLabel": "Number of days",
+    "customDaysHint": "Choose any span between 1 and 14 consecutive days.",
+    "dayMon": "Monday",
+    "dayTue": "Tuesday",
+    "dayWed": "Wednesday",
+    "dayThu": "Thursday",
+    "dayFri": "Friday",
+    "daySat": "Saturday",
+    "daySun": "Sunday",
+    "dayCustom": "Day {num}",
+    "shiftsLabel": "Daily shifts & staff needed",
+    "dailySlotsLabel": "{count} slots / day",
+    "shiftNamePlaceholder": "Shift {num} name",
+    "staffPerShiftShort": "Staff",
+    "removeShiftLabel": "Remove shift",
+    "newShiftDefaultName": "Shift {num}",
+    "addShiftButton": "Add Shift",
+    "toggleBalanceLabel": "Balance total shift counts evenly",
+    "toggleBalanceHint": "Prioritizes members with the fewest total shifts so workloads stay fair.",
+    "toggleNoDoubleLabel": "Avoid same-day double shifts",
+    "toggleNoDoubleHint": "Prevents assigning the same person to two shifts on one day whenever headcount allows.",
+    "errorNoMembers": "Please enter at least one member name.",
+    "errorNoShifts": "Please enter at least one named shift.",
+    "generateButton": "Generate Shift Schedule",
+    "reshuffleButton": "Re-shuffle Schedule",
+    "clearButton": "Clear",
+    "resultsTitle": "Shift schedule",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Enter your members and daily shifts on the left, then click Generate Shift Schedule to create a fair roster.",
+    "emptyStateHint": "Web Crypto unbiased tie-breaks · 100% browser-local · Instant CSV export",
+    "summaryLine": "{days} days · {shifts} shifts/day · {slots} assigned slots",
+    "memberCountsLabel": "Total shifts per member",
+    "doubleShiftNotice": "Note: {count} same-day double shift(s) occurred because daily slots exceeded total members or protection was off.",
+    "unfilledNotice": "Note: {count} shift slot(s) could not be filled because a single shift required more staff than total members.",
+    "viewModeLabel": "Display view",
+    "viewMatrix": "Matrix table",
+    "viewByMember": "By member",
+    "tableColDay": "Day",
+    "unfilledShort": "Unfilled",
+    "unfilledBadge": "+{count} open",
+    "shiftCountShort": "{count} shifts",
+    "noShiftsAssigned": "No shifts assigned",
+    "txtHeader": "Shift Schedule ({days} days, {shifts} shifts/day, {members} members)",
+    "txtSummaryHeading": "Total shifts per member:",
+    "csvMember": "Member",
+    "csvTotalShifts": "Total Shifts"
+  }
+}

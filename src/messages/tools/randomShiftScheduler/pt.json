@@ -1,0 +1,258 @@
+{
+  "name": "Gerador de Escalas",
+  "summary": "Crie escalas de trabalho e plantões de 1 a 14 dias localmente com Web Crypto, divisão equilibrada de turnos, proteção contra dobra no mesmo dia e CSV.",
+  "seoKeywords": {
+    "primary": "gerador de escalas",
+    "secondary": [
+      "escala de trabalho",
+      "escala de plantão",
+      "rodízio de turnos",
+      "planilha de turnos"
+    ]
+  },
+  "meta": {
+    "title": "Gerador de Escalas — Escala de Trabalho e Plantão Grátis",
+    "description": "Use o gerador de escalas gratuito para montar sua escala de trabalho de 1 a 14 dias com rodízio equilibrado, proteção contra dobra diária e exportação CSV."
+  },
+  "title": "Gerador de Escalas Aleatórias",
+  "subtitle": "Monte escalas equilibradas de 1 a 14 dias entre turnos da manhã, tarde e noite com contagem por pessoa, proteção contra dobra no mesmo dia e exportação em CSV.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Gerador de Escalas",
+    "howTo": "Como Montar uma Escala de Trabalho",
+    "useCases": "Usos para Escala de Plantão e Rodízio de Turnos",
+    "faq": "Perguntas Frequentes sobre Planilha de Turnos"
+  },
+  "directAnswer": "O gerador de escalas distribui membros de uma equipe em turnos diários por 1 a 14 dias usando embaralhamento Web Crypto Fisher-Yates diretamente no navegador. Com o equilíbrio de carga e o bloqueio de dobra no mesmo dia ativados, todos recebem quantidades iguais de turnos (diferença máxima de 1) com zero envio ao servidor e exportação em CSV ou TXT.",
+  "features": [
+    "Períodos flexíveis de segunda a sexta (5 dias), semana completa (7 dias) ou personalizado de 1 a 14 dias com modelos prontos",
+    "Até 8 turnos diários personalizáveis (manhã, tarde, noite e mais) com 1 a 10 pessoas configuráveis por turno",
+    "Equilíbrio automático de carga que prioriza quem acumulou menos turnos, mantendo a diferença total dentro de 1 sempre que possível",
+    "Proteção contra dobra no mesmo dia que evita escalar a mesma pessoa em dois turnos seguidos na mesma data",
+    "Matriz clara de dia por turno, contagem total por integrante, cartões individuais e exportação 100% local em TXT e CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Período da Escala",
+      "value": "Seg–Sex, Seg–Dom ou 1 a 14 dias"
+    },
+    {
+      "label": "Capacidade por Dia",
+      "value": "1 a 8 turnos/dia · 1 a 10 pessoas/turno"
+    },
+    {
+      "label": "Regras de Justiça",
+      "value": "Carga equilibrada + sem dobra diária"
+    },
+    {
+      "label": "Motor e Privacidade",
+      "value": "Web Crypto · 100% local · CSV e TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Insira a equipe e escolha o período",
+      "description": "Digite um nome por linha ou carregue um modelo pronto, depois escolha seg–sex, semana inteira ou 1 a 14 dias."
+    },
+    {
+      "title": "Configure turnos, vagas e regras",
+      "description": "Nomeie turnos como Manhã, Tarde e Noite, ajuste de 1 a 10 pessoas e ative equilíbrio e bloqueio de dobra diária."
+    },
+    {
+      "title": "Gere a matriz e exporte localmente",
+      "description": "Clique em Gerar Escala para ver a tabela e os totais por pessoa. Sorteie de novo, mude a visualização ou baixe TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Escala de trabalho para cafés, lojas e restaurantes",
+      "description": "Organize abertura, meio-dia e fechamento em 7 dias mantendo carga equilibrada e evitando dobras nos fins de semana."
+    },
+    {
+      "title": "Escala de plantão para equipes de TI e atendimento",
+      "description": "Divida triagem diurna e plantão noturno em ciclos de 5 ou 14 dias com contagem exata visível para todo o time."
+    },
+    {
+      "title": "Rodízio de turnos para clínicas, laboratórios e voluntários",
+      "description": "Distribua recepção, monitoria ou eventos em vários blocos diários para partilhar igualmente os horários de pico."
+    },
+    {
+      "title": "Planilha de turnos para turmas escolares e clubes",
+      "description": "Planeje equipes diárias de biblioteca ou limpeza entre 1 e 14 dias e exporte uma planilha CSV pronta."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o gerador de escalas mantém o total de turnos justo para todos?",
+      "answer": "Com o equilíbrio ativado, cada vaga embaralha candidatos com window.crypto.getRandomValues() e prioriza quem tem menos turnos. Quando a demanda diária não supera o grupo, todos ficam entre floor(S/P) e ceil(S/P), variando no máximo em 1."
+    },
+    {
+      "question": "Como funciona a proteção contra dobra na escala de trabalho?",
+      "answer": "O bloqueio de dobra registra quem já trabalha no dia e exclui essa pessoa dos turnos seguintes enquanto houver colegas livres. Se as vagas superarem a equipe, aloca primeiro nomes únicos e informa as dobras inevitáveis."
+    },
+    {
+      "question": "Posso montar uma escala de plantão para mais de 5 dias úteis?",
+      "answer": "O seletor inclui Seg–Sex (5 dias), Seg–Dom (7 dias) e intervalo de 1 a 14 dias consecutivos, com até 8 turnos diários de 1 a 10 pessoas e download em CSV."
+    },
+    {
+      "question": "O que muda ao desativar o equilíbrio no rodízio de turnos?",
+      "answer": "Sem equilíbrio de carga, cada turno executa um sorteio Fisher-Yates independente sem considerar o acumulado. Esse modo serve para sorteios livres ou simulações aleatórias."
+    },
+    {
+      "question": "Por que esta planilha de turnos usa Web Crypto em vez de Math.random()?",
+      "answer": "A amostragem por rejeição em window.crypto.getRandomValues() elimina viés de módulo e ciclos previsíveis no desempate, garantindo probabilidade matemática idêntica a membros empatados."
+    },
+    {
+      "question": "Os nomes da equipe ou os horários são enviados para algum servidor?",
+      "answer": "Todo o sorteio, regras, rascunhos em localStorage e downloads TXT/CSV rodam 100% na memória do navegador, sem enviar nenhum dado a servidores."
+    }
+  ],
+  "guide": {
+    "title": "Comparativo de Modos de Escala e Ferramentas",
+    "intro": "Compare abaixo os três modos de escalonamento e ferramentas relacionadas para equilibrar justiça de carga, sorteio livre e rotina fixa.",
+    "modesTableTitle": "Modos de Escala: Rodízio Equilibrado vs. Sorteio Puro vs. Ciclo Fixo",
+    "modesTableIntro": "Use rodízio equilibrado no dia a dia, sorteio puro para dinâmicas pontuais e ciclo fixo para contratos imutáveis.",
+    "modesColFactor": "Critério",
+    "modesColBalanced": "Rodízio Equilibrado",
+    "modesColPureRandom": "Sorteio Puro",
+    "modesColFixed": "Ciclo Fixo",
+    "modeRows": {
+      "fairness": {
+        "label": "Justiça de Carga",
+        "balanced": "Alta — busca floor(S/P)..ceil(S/P) e varia tipos de turno",
+        "pureRandom": "Variável — a sorte pode concentrar turnos extras",
+        "fixed": "Boa em ciclos longos, desigual em períodos curtos"
+      },
+      "doubleShift": {
+        "label": "Bloqueio de Dobra",
+        "balanced": "Filtro diário nativo e suavização de noite para manhã",
+        "pureRandom": "Opcional; sem proteção ocorrem dobras no mesmo dia",
+        "fixed": "Exige conferência manual e falha com ausências"
+      },
+      "biasResistance": {
+        "label": "Imparcialidade",
+        "balanced": "Desempate Web Crypto elimina suspeitas de favoritismo",
+        "pureRandom": "Imprevisibilidade máxima em cada vaga sorteada",
+        "fixed": "Totalmente previsível; fins de semana ficam fixos"
+      },
+      "bestFor": {
+        "label": "Melhor Cenário",
+        "balanced": "Cafés, suporte, clínicas, escolas e voluntários",
+        "pureRandom": "Sorteios eventuais, testes ou dinâmicas rápidas",
+        "fixed": "Turnos permanentes com dias contratuais fixos"
+      }
+    },
+    "compareToolsTitle": "Gerador de Escalas vs. Distribuidor de Tarefas vs. Roleta",
+    "compareToolsIntro": "Escolha entre matriz diária multi-vagas, lista equilibrada de tarefas distintas ou giro visual único.",
+    "compareColFactor": "Dimensão",
+    "compareColScheduler": "Escalas",
+    "compareColAssigner": "Tarefas",
+    "compareColWheel": "Roleta",
+    "toolRows": {
+      "structure": {
+        "label": "Saída",
+        "scheduler": "Matriz Dia × Turno (1–14d × até 8 turnos) + cartões",
+        "assigner": "Lista Pessoa × Tarefas ou rodízio de 2–12 períodos",
+        "wheel": "Roleta interativa sorteando um item por giro"
+      },
+      "staffing": {
+        "label": "Pessoas/Vaga",
+        "scheduler": "1 a 10 integrantes por turno individual",
+        "assigner": "1 pessoa por tarefa com folga automática",
+        "wheel": "1 tarefa ou nome sorteado por giro"
+      },
+      "conflictGuard": {
+        "label": "Conflitos",
+        "scheduler": "Bloqueio de dobra diária e desempate noite→manhã",
+        "assigner": "Deslocamento modular gcd contra repetições seguidas",
+        "wheel": "Giros independentes com remoção manual"
+      },
+      "bestFor": {
+        "label": "Uso Ideal",
+        "scheduler": "Turnos de trabalho, plantões e tabelas diárias",
+        "assigner": "Tarefas domésticas, sprints e funções de eventos",
+        "wheel": "Brincadeiras em família ou escolha rápida"
+      }
+    },
+    "algorithmTitle": "Web Crypto + Prioridade de Menor Carga",
+    "algorithmBody": "Cada turno embaralha candidatos com Fisher-Yates via window.crypto.getRandomValues(). Com regras ativas, ordenação estável prioriza zero turnos no dia, menor total acumulado e menor repetição do turno, desempatando por aleatoriedade criptográfica.",
+    "privacyTitle": "Privacidade 100% Local sem Envio",
+    "privacyBody": "Nomes, turnos, rascunhos em localStorage e arquivos TXT/CSV permanecem apenas na memória do navegador, sem transmissão a servidores.",
+    "relatedToolsPrompt": "Precisa dividir listas de tarefas, girar uma roleta, formar equipes ou gerar rodadas todos contra todos?",
+    "linkTaskAssigner": "Distribuidor de Tarefas",
+    "linkChoreWheel": "Roleta de Tarefas",
+    "linkTeamGenerator": "Gerador de Equipes",
+    "linkRoundRobin": "Tabela Todos Contra Todos"
+  },
+  "ui": {
+    "presetsLabel": "Modelos rápidos",
+    "presetCafeButton": "Café 3 Turnos",
+    "presetSupportButton": "Plantão Suporte",
+    "presetClassroomButton": "Escala Escolar",
+    "presetCafeMembers": "Ana\nBruno\nCarla\nDiego\nFernanda\nGabriel\nHelena",
+    "presetSupportMembers": "Lucas\nMariana\nRafael\nJuliana\nThiago\nCamila",
+    "presetSupportShift1": "Triagem Diurna",
+    "presetSupportShift2": "Plantão Noturno",
+    "presetClassroomMembers": "Beatriz\nMatheus\nLarissa\nPedro\nSofia\nGustavo",
+    "presetClassroomShift1": "Organização Manhã",
+    "presetClassroomShift2": "Arrumação Tarde",
+    "defaultShiftMorning": "Turno Manhã",
+    "defaultShiftAfternoon": "Turno Tarde",
+    "defaultShiftNight": "Turno Noite",
+    "membersLabel": "Membros da equipe (um por linha)",
+    "membersPlaceholder": "Ana\nBruno\nCarla\nDiego\nFernanda\nGabriel",
+    "membersCount": "{count} membros",
+    "periodLabel": "Período da escala",
+    "periodWeekdays": "Seg–Sex (5d)",
+    "periodFullWeek": "Seg–Dom (7d)",
+    "periodCustom": "Personalizado (1–14d)",
+    "customDaysLabel": "Quantidade de dias",
+    "customDaysHint": "Escolha qualquer período entre 1 e 14 dias consecutivos.",
+    "dayMon": "Segunda",
+    "dayTue": "Terça",
+    "dayWed": "Quarta",
+    "dayThu": "Quinta",
+    "dayFri": "Sexta",
+    "daySat": "Sábado",
+    "daySun": "Domingo",
+    "dayCustom": "Dia {num}",
+    "shiftsLabel": "Turnos diários e vagas",
+    "dailySlotsLabel": "{count} vagas / dia",
+    "shiftNamePlaceholder": "Nome do turno {num}",
+    "staffPerShiftShort": "Vagas",
+    "removeShiftLabel": "Remover turno",
+    "newShiftDefaultName": "Turno {num}",
+    "addShiftButton": "Adicionar turno",
+    "toggleBalanceLabel": "Equilibrar total de turnos (rodízio justo)",
+    "toggleBalanceHint": "Prioriza quem tem menos turnos acumulados para manter a carga justa.",
+    "toggleNoDoubleLabel": "Evitar dobra no mesmo dia",
+    "toggleNoDoubleHint": "Impede escalar a mesma pessoa em dois turnos no mesmo dia quando há equipe suficiente.",
+    "errorNoMembers": "Digite pelo menos um nome de integrante.",
+    "errorNoShifts": "Mantenha pelo menos um turno com nome.",
+    "generateButton": "Gerar Escala",
+    "reshuffleButton": "Sortear Novamente",
+    "clearButton": "Limpar",
+    "resultsTitle": "Resultado da escala",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Informe os nomes e os turnos à esquerda e clique em Gerar Escala para montar a matriz equilibrada.",
+    "emptyStateHint": "Desempate Web Crypto · 100% local no navegador · Exportação CSV",
+    "summaryLine": "{days} dias · {shifts} turnos/dia · {slots} alocações",
+    "memberCountsLabel": "Total de turnos por pessoa",
+    "doubleShiftNotice": "Aviso: ocorreram {count} dobra(s) no mesmo dia porque as vagas diárias superaram a equipe ou a proteção está desligada.",
+    "unfilledNotice": "Aviso: {count} vaga(s) ficou sem preenchimento porque um turno exigiu mais pessoas que o total da equipe.",
+    "viewModeLabel": "Visualização",
+    "viewMatrix": "Tabela matriz",
+    "viewByMember": "Por pessoa",
+    "tableColDay": "Dia",
+    "unfilledShort": "Vago",
+    "unfilledBadge": "+{count} vago",
+    "shiftCountShort": "{count} turnos",
+    "noShiftsAssigned": "Sem turnos atribuídos",
+    "txtHeader": "Escala de Turnos ({days} dias, {shifts} turnos/dia, {members} membros)",
+    "txtSummaryHeading": "Total de turnos por pessoa:",
+    "csvMember": "Integrante",
+    "csvTotalShifts": "Total de Turnos"
+  }
+}

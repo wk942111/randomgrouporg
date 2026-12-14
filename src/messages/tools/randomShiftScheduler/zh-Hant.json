@@ -1,0 +1,258 @@
+{
+  "name": "隨機排班表",
+  "summary": "免費線上產生 1–14 天公平隨機排班表與值日表，支援早中晚多班次人數設定、均攤班次、防同天連班及本機 CSV/TXT 匯出。",
+  "seoKeywords": {
+    "primary": "隨機排班表",
+    "secondary": [
+      "值日表產生器",
+      "員工排班工具",
+      "公平輪班排表",
+      "免費線上排班"
+    ]
+  },
+  "meta": {
+    "title": "隨機排班表 — 免費線上值日表產生器與公平輪班工具",
+    "description": "線上隨機排班表與值日表產生器，支援 1–14 天多班次均攤總班次、防同天連班與 Web Crypto 本機無偏洗牌，一鍵複製並匯出 CSV。"
+  },
+  "title": "隨機排班表產生器",
+  "subtitle": "自由輸入成員名單、排班天數與早中晚各班次所需人數，一鍵產生公平均衡的值日排班矩陣與每人總班次統計，支援本機複製與匯出 CSV。",
+  "sectionTitles": {
+    "quickFacts": "隨機排班表核心規格",
+    "howTo": "如何線上產生值日表與排班表",
+    "useCases": "員工排班工具與公平輪班排表情境",
+    "faq": "免費線上排班與輪班常見問題"
+  },
+  "directAnswer": "隨機排班表是一款在瀏覽器本機運作的公平排班與值日排表工具，結合 Web Crypto Fisher-Yates 洗牌演算法於 1 至 14 天內自動分配每日 1 至 8 個班次（每班 1 至 10 人）。開啟均攤班次與防同天連班後，每人總班次差距可穩定維持在 1 班以內，全程零上傳並支援一鍵複製與匯出 CSV/TXT。",
+  "features": [
+    "支援週一至週五、週一至週日或自訂 1 至 14 天排班週期，內建餐飲門市、技術值守與班級值日三大快速範本",
+    "彈性增減每日班次（最多 8 個班次），各自設定早班、中班、晚班等每班所需人數（1 至 10 人）",
+    "支援開啟公平輪排（均攤總班次），優先抽取累計班次最少的成員，在人力充足時將負載差控制在 1 班以內",
+    "支援開啟防同天連班保護，避免同一人當天連續排到兩個班次，並兼顧前一日末班接隔日早班的柔順避讓",
+    "結果區同步顯示天 × 班次排班矩陣表、每人總班次統計徽章與依成員明細卡片，全程瀏覽器本機零上傳並可匯出 CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "排班週期範圍",
+      "value": "週一至週五、全週或自訂 1–14 天"
+    },
+    {
+      "label": "班次與人數上限",
+      "value": "每日 1–8 個班次 · 每班 1–10 人"
+    },
+    {
+      "label": "公平保護開關",
+      "value": "均攤總班次 + 防同天連班"
+    },
+    {
+      "label": "隨機引擎與隱私",
+      "value": "Web Crypto · 100% 本機 · CSV/TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "輸入成員名單並選定週期",
+      "description": "逐行輸入員工、同學或志工姓名，或套用門市、值守、班級範本，再選週一至週五、全週或 1–14 天。"
+    },
+    {
+      "title": "設定班次、人數與公平規則",
+      "description": "自訂早中晚等班次名稱與每班人數（1–10 人），依需求開啟均攤班次數量與防同天連班開關。"
+    },
+    {
+      "title": "產生排班矩陣並匯出分享",
+      "description": "點擊產生即可檢視天 × 班次矩陣與每人總班次徽章，可隨時重抽、切依成員檢視或匯出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "門市餐飲與零售團隊的員工排班工具",
+      "description": "為早班、中班與晚班快速產生 7 天班表，確保全員週總班次均攤且避免週末同天連班。"
+    },
+    {
+      "title": "研發維運與客服值守的公平輪班排表",
+      "description": "將白班分診與晚間值守依 5 天或 14 天公平輪排，公開呈現每人累計值班次數。"
+    },
+    {
+      "title": "班級教室與社團活動的值日表產生器",
+      "description": "為學生值日生、實驗室安全員或志工產生週一至週五值日表，匯出 CSV 直接傳群組。"
+    },
+    {
+      "title": "家庭合租與志願服務的免費線上排班",
+      "description": "免登入在手機或電腦完成多天多時段排班，臨時換人或增減天數只需一鍵重抽。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "隨機排班表如何確保每位成員的總班次盡量均攤？",
+      "answer": "開啟均攤班次後，系統先以 window.crypto.getRandomValues() 無偏打亂候選人，再優先抽選累計班次最少的成員。每日總需求不超過總人數時，任意兩人總班次差可控制在 1 班以內。"
+    },
+    {
+      "question": "值日表產生器如何避免同一人在同一天連班？",
+      "answer": "防同天連班會在每天記錄已排班成員，並在後續班次排除當天已值班人員。若當日總名額超過團隊人數，系統先排滿全部不重複成員並提示無法避免的連班次數。"
+    },
+    {
+      "question": "這款員工排班工具支援哪些排班天數與班次設定？",
+      "answer": "排班週期支援週一至週五（5 天）、全週（7 天）及 1–14 天自訂，每日最多 8 個班次、每班 1–10 人，並支援一鍵匯出 CSV。"
+    },
+    {
+      "question": "關閉公平輪排開關後，公平輪班排表會切換成什麼模式？",
+      "answer": "關閉均攤後，每個班次改為彼此獨立的純隨機 Fisher-Yates 抽籤，不再追蹤累計次數，適合臨時趣味抽籤或隨機演練。"
+    },
+    {
+      "question": "為何免費線上排班採用 Web Crypto 而非 Math.random()？",
+      "answer": "基於 window.crypto.getRandomValues() 的拒絕採樣可消除取模偏差與偽隨機規律，讓累計班次相同的成員擁有嚴格相等的抽籤機率。"
+    },
+    {
+      "question": "輸入的員工或同學姓名會上傳到伺服器嗎？",
+      "answer": "全部洗牌、條件檢核、localStorage 本機草稿及 CSV/TXT 匯出皆 100% 在瀏覽器記憶體中離線執行，絕不上傳任何名單與排班表。"
+    }
+  ],
+  "guide": {
+    "title": "排班模式對照與工具選型參考",
+    "intro": "下表比較三種常見排班模式與相近分組工具的適用邊界，協助你快速選出最省心的排班方案。",
+    "modesTableTitle": "三大排班模式對照：均衡輪排 vs 純隨機抽籤 vs 固定輪轉",
+    "modesTableIntro": "日常值班首選均衡輪排，臨時抽籤用純隨機，長期固定作息用固定輪轉。",
+    "modesColFactor": "比較面向",
+    "modesColBalanced": "均衡輪排",
+    "modesColPureRandom": "純隨機抽籤",
+    "modesColFixed": "固定輪轉",
+    "modeRows": {
+      "fairness": {
+        "label": "班次公平性",
+        "balanced": "極高，人力充足時總班次差 ≤ 1 且早晚班均攤",
+        "pureRandom": "波動較大，隨機變異可能讓少數人班次偏多",
+        "fixed": "長週期均衡，但 5 天等短週期易分布不均"
+      },
+      "doubleShift": {
+        "label": "防同天連班",
+        "balanced": "內建同天去重過濾並緩和末班接早班",
+        "pureRandom": "可選，關閉時可能出現同天重疊",
+        "fixed": "需人工檢查，異動人員後容易衝突"
+      },
+      "biasResistance": {
+        "label": "抗偏見能力",
+        "balanced": "Web Crypto 打破平局，消除偏袒疑慮",
+        "pureRandom": "每個班次完全不可預測",
+        "fixed": "完全可預測，週末夜班易固定在少數人"
+      },
+      "bestFor": {
+        "label": "適用情境",
+        "balanced": "門市、值守、診所、班級值日與志工",
+        "pureRandom": "臨時抽獎式值日、測試或演練",
+        "fixed": "合約約定人員與時段不變的固定班"
+      }
+    },
+    "compareToolsTitle": "隨機排班表 vs 隨機任務分配 vs 家務轉盤選型對照",
+    "compareToolsIntro": "多時段多人矩陣用本頁，不重複任務清單均分用任務分配，單次趣味抽籤用家務轉盤。",
+    "compareColFactor": "功能面向",
+    "compareColScheduler": "隨機排班表",
+    "compareColAssigner": "隨機任務分配",
+    "compareColWheel": "家務轉盤",
+    "toolRows": {
+      "structure": {
+        "label": "排布結構",
+        "scheduler": "天 × 班次矩陣（1–14 天 × 最多 8 班）及個人卡片",
+        "assigner": "成員 × 任務清單或 2–12 期輪換表",
+        "wheel": "視覺化轉盤，每次抽出單一結果"
+      },
+      "staffing": {
+        "label": "單名額人數",
+        "scheduler": "每班個別設定 1–10 名值班人員",
+        "assigner": "每項任務 1 人負責，餘員自動輪休",
+        "wheel": "每次轉動選出 1 個項目或成員"
+      },
+      "conflictGuard": {
+        "label": "衝突保護",
+        "scheduler": "防同天連班 + 末班接早班柔順避讓",
+        "assigner": "連續槽位加 gcd 偏移減少連續重複",
+        "wheel": "各次獨立，可手動移出已選項"
+      },
+      "bestFor": {
+        "label": "典型情境",
+        "scheduler": "早中晚排班、值守與多時段值日",
+        "assigner": "合租家務、敏捷值日與活動崗位",
+        "wheel": "家庭聚會趣味抽家務或單次決定"
+      }
+    },
+    "algorithmTitle": "Web Crypto 無偏洗牌與最小負載優先演算法",
+    "algorithmBody": "每個班次先以基於 window.crypto.getRandomValues() 的 Fisher-Yates 演算法打亂候選人，再依「當天未排班 → 累計總班次最少 → 該班次歷史最少」穩定排序，同分平局以加密隨機公平裁決。",
+    "privacyTitle": "100% 瀏覽器本機運算與零上傳隱私",
+    "privacyBody": "所有員工或同學姓名、班次設定、localStorage 草稿與 CSV/TXT 匯出皆在本機瀏覽器記憶體中完成，不向任何伺服器上傳或記錄名單。",
+    "relatedToolsPrompt": "還需要任務清單分配、趣味家務轉盤、隨機分隊或循環賽賽程？",
+    "linkTaskAssigner": "均衡任務分配器",
+    "linkChoreWheel": "家務轉盤",
+    "linkTeamGenerator": "隨機分隊產生器",
+    "linkRoundRobin": "循環賽賽程產生器"
+  },
+  "ui": {
+    "presetsLabel": "快速排班範本",
+    "presetCafeButton": "門市三班制",
+    "presetSupportButton": "值守兩班制",
+    "presetClassroomButton": "班級值日表",
+    "presetCafeMembers": "林晨\n周明\n陳雪\n趙宇\n孫悅\n高遠\n沈佳",
+    "presetSupportMembers": "張偉\n李敏\n王磊\n劉洋\n許諾\n陸川",
+    "presetSupportShift1": "白班分診",
+    "presetSupportShift2": "晚班值守",
+    "presetClassroomMembers": "蘇晴\n鄭浩\n吳桐\n林溪\n程遠\n何安",
+    "presetClassroomShift1": "早間值日",
+    "presetClassroomShift2": "放學整理",
+    "defaultShiftMorning": "早班",
+    "defaultShiftAfternoon": "中班",
+    "defaultShiftNight": "晚班",
+    "membersLabel": "成員名單（每行一人）",
+    "membersPlaceholder": "林晨\n周明\n陳雪\n趙宇\n孫悅\n高遠",
+    "membersCount": "{count} 位成員",
+    "periodLabel": "排班週期",
+    "periodWeekdays": "週一至週五",
+    "periodFullWeek": "週一至週日",
+    "periodCustom": "自訂 1–14 天",
+    "customDaysLabel": "排班天數",
+    "customDaysHint": "可自由設定 1 至 14 天的連續排班週期。",
+    "dayMon": "週一",
+    "dayTue": "週二",
+    "dayWed": "週三",
+    "dayThu": "週四",
+    "dayFri": "週五",
+    "daySat": "週六",
+    "daySun": "週日",
+    "dayCustom": "第 {num} 天",
+    "shiftsLabel": "每日班次與每班人數",
+    "dailySlotsLabel": "每日共 {count} 人次",
+    "shiftNamePlaceholder": "班次 {num} 名稱",
+    "staffPerShiftShort": "人數",
+    "removeShiftLabel": "刪除此班次",
+    "newShiftDefaultName": "班次 {num}",
+    "addShiftButton": "新增班次",
+    "toggleBalanceLabel": "盡量均攤班次數量（公平輪排）",
+    "toggleBalanceHint": "優先安排目前累計班次最少的成員，維持每人總班次均衡。",
+    "toggleNoDoubleLabel": "避免同一人同天連班",
+    "toggleNoDoubleHint": "當成員人數充足時，同一天內不會把同一人安排到多個班次。",
+    "errorNoMembers": "請至少輸入一位成員姓名。",
+    "errorNoShifts": "請至少保留一個已命名的班次。",
+    "generateButton": "產生隨機排班表",
+    "reshuffleButton": "重新隨機抽籤",
+    "clearButton": "清空名單",
+    "resultsTitle": "排班結果",
+    "copyButton": "複製文字",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "emptyState": "在左側填寫成員名單並設定班次與天數，點擊「產生隨機排班表」即可建立清晰排班矩陣。",
+    "emptyStateHint": "Web Crypto 無偏洗牌 · 100% 瀏覽器本機運作 · 支援匯出 CSV",
+    "summaryLine": "共 {days} 天 · 每日 {shifts} 班次 · 已排 {slots} 人次",
+    "memberCountsLabel": "每人總班次統計",
+    "doubleShiftNotice": "提醒：出現 {count} 次同天連班，原因是當日總班次人次超過總成員數或已關閉防連班開關。",
+    "unfilledNotice": "提醒：有 {count} 個班次空缺，因為單一班次所需人數超過總成員數。",
+    "viewModeLabel": "檢視方式",
+    "viewMatrix": "排班矩陣表",
+    "viewByMember": "依成員檢視",
+    "tableColDay": "日期 / 天次",
+    "unfilledShort": "空缺",
+    "unfilledBadge": "缺 {count} 人",
+    "shiftCountShort": "{count} 班",
+    "noShiftsAssigned": "本週期未排班",
+    "txtHeader": "隨機排班表（共 {days} 天，每日 {shifts} 個班次，{members} 位成員）",
+    "txtSummaryHeading": "各成員總班次統計：",
+    "csvMember": "成員",
+    "csvTotalShifts": "總班次數"
+  }
+}

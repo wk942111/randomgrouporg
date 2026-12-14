@@ -1,0 +1,258 @@
+{
+  "name": "Generador de Turnos",
+  "summary": "Crea cuadrantes de 1 a 14 días localmente con Web Crypto, reparto equitativo de turnos, protección contra doble turno diario y exportación CSV.",
+  "seoKeywords": {
+    "primary": "generador de turnos",
+    "secondary": [
+      "cuadrante de turnos",
+      "horario de trabajo",
+      "rotación de guardias",
+      "planificador de turnos"
+    ]
+  },
+  "meta": {
+    "title": "Generador de Turnos — Cuadrante de Turnos Gratis",
+    "description": "Usa este generador de turnos gratuito para crear un cuadrante de turnos de 1 a 14 días con reparto justo, control de doble turno diario y exportación CSV."
+  },
+  "title": "Generador de Turnos Aleatorios",
+  "subtitle": "Organiza horarios equilibrados de 1 a 14 días entre turnos de mañana, tarde y noche con conteo por persona, protección contra doblar el mismo día y exportación CSV.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Generador de Turnos",
+    "howTo": "Cómo Crear un Cuadrante de Turnos",
+    "useCases": "Usos para Horario de Trabajo y Rotación de Guardias",
+    "faq": "Preguntas sobre el Planificador de Turnos"
+  },
+  "directAnswer": "Un generador de turnos asigna miembros de un equipo a turnos diarios durante 1 a 14 días mediante barajado local Web Crypto Fisher-Yates en el navegador. Con el reparto equilibrado y la protección contra doble turno diario activos, cada persona recibe la misma carga (diferencia máxima de 1) sin subir datos y con descarga en CSV o TXT.",
+  "features": [
+    "Horizontes flexibles de lunes a viernes (5 días), semana completa (7 días) o personalizado de 1 a 14 días con plantillas listas",
+    "Hasta 8 turnos diarios editables (mañana, tarde, noche y más) con entre 1 y 10 personas configurables por turno",
+    "Equilibrio de carga opcional que prioriza a quienes acumulan menos turnos para mantener la diferencia máxima en 1",
+    "Protección contra doble turno el mismo día que evita asignar a la misma persona dos veces en una sola jornada",
+    "Matriz clara de día por turno, totales por persona, tarjetas individuales y exportación 100% local en TXT y CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Duración del Cuadrante",
+      "value": "Lun–Vie, Lun–Dom o 1 a 14 días"
+    },
+    {
+      "label": "Capacidad Diaria",
+      "value": "1 a 8 turnos/día · 1 a 10 personas/turno"
+    },
+    {
+      "label": "Reglas de Equidad",
+      "value": "Reparto equilibrado + sin doble turno"
+    },
+    {
+      "label": "Motor y Privacidad",
+      "value": "Web Crypto · 100% local · CSV y TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escribe la lista de miembros y elige el periodo",
+      "description": "Introduce un nombre por línea o carga una plantilla, luego elige lun–vie, semana completa o 1 a 14 días."
+    },
+    {
+      "title": "Configura los turnos, plazas y reglas",
+      "description": "Edita Mañana, Tarde y Noche, define 1 a 10 personas por turno y activa reparto equitativo y bloqueo de doble turno."
+    },
+    {
+      "title": "Genera la matriz y exporta localmente",
+      "description": "Pulsa Generar Horario para ver la matriz diaria y totales por persona. Sortea de nuevo, cambia de vista o descarga TXT y CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Horario de trabajo para cafeterías, tiendas y restaurantes",
+      "description": "Reparte apertura, mediodía y cierre en 7 días equilibrando el total semanal y evitando dobles jornadas."
+    },
+    {
+      "title": "Rotación de guardias para equipos de soporte y sistemas",
+      "description": "Distribuye atención diurna y guardia nocturna en ciclos de 5 o 14 días con totales transparentes por persona."
+    },
+    {
+      "title": "Cuadrante de turnos para clínicas, laboratorios y voluntarios",
+      "description": "Coordina recepción, supervisión o eventos en varios bloques diarios compartiendo equitativamente las horas punta."
+    },
+    {
+      "title": "Planificador de turnos para aulas, clubes y residencias",
+      "description": "Organiza encargados diarios de biblioteca o limpieza de 1 a 14 días y comparte la tabla CSV al instante."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo garantiza el generador de turnos un reparto justo entre todos?",
+      "answer": "Con el equilibrio activo, cada plaza baraja candidatos con window.crypto.getRandomValues() y prioriza a quienes suman menos turnos. Si la demanda diaria no supera la plantilla, todos quedan entre floor(S/P) y ceil(S/P), variando como máximo en 1."
+    },
+    {
+      "question": "¿Cómo evita el cuadrante de turnos que alguien doble en el mismo día?",
+      "answer": "La protección contra doble turno registra quién ya trabaja ese día y lo excluye de los turnos restantes mientras queden miembros libres. Si las plazas superan el grupo, asigna primero personas únicas y avisa de los dobles inevitables."
+    },
+    {
+      "question": "¿Sirve este horario de trabajo para periodos distintos a 5 días?",
+      "answer": "El selector incluye Lun–Vie (5 días), Lun–Dom (7 días) y rango de 1 a 14 días consecutivos, con hasta 8 turnos diarios de 1 a 10 personas y descarga en CSV."
+    },
+    {
+      "question": "¿Qué ocurre al desactivar el equilibrio en la rotación de guardias?",
+      "answer": "Sin equilibrio de carga, cada turno realiza un sorteo Fisher-Yates independiente sin considerar los totales previos, ideal para rifas puntuales o simulaciones."
+    },
+    {
+      "question": "¿Por qué este planificador de turnos usa Web Crypto en lugar de Math.random()?",
+      "answer": "El muestreo por rechazo de window.crypto.getRandomValues() elimina el sesgo de módulo y los ciclos predecibles al desempatar, dando probabilidad matemática idéntica a candidatos empatados."
+    },
+    {
+      "question": "¿Se suben los nombres del personal o los horarios a algún servidor?",
+      "answer": "Todo el barajado, reglas, borradores en localStorage y descargas TXT/CSV corren 100% en la memoria de tu navegador, sin enviar ningún dato a servidores."
+    }
+  ],
+  "guide": {
+    "title": "Comparativa de Modos de Turnos y Herramientas",
+    "intro": "Compara abajo los tres modos de planificación y herramientas afines para equilibrar equidad, aleatoriedad y rutina fija.",
+    "modesTableTitle": "Modos de Turnos: Rotación Equilibrada vs. Sorteo Puro vs. Ciclo Fijo",
+    "modesTableIntro": "Usa rotación equilibrada en el día a día, sorteo puro para rifas puntuales y ciclo fijo para contratos invariables.",
+    "modesColFactor": "Criterio",
+    "modesColBalanced": "Rotación Equilibrada",
+    "modesColPureRandom": "Sorteo Puro",
+    "modesColFixed": "Ciclo Fijo",
+    "modeRows": {
+      "fairness": {
+        "label": "Equidad de Turnos",
+        "balanced": "Alta — busca floor(S/P)..ceil(S/P) y balancea tipos",
+        "pureRandom": "Variable — el azar puede recargar a unos pocos",
+        "fixed": "Buena en ciclos largos, desigual en periodos cortos"
+      },
+      "doubleShift": {
+        "label": "Doble Turno",
+        "balanced": "Filtro diario integrado y suavizado noche→mañana",
+        "pureRandom": "Opcional; sin filtro ocurren dobles el mismo día",
+        "fixed": "Requiere revisión manual y falla ante ausencias"
+      },
+      "biasResistance": {
+        "label": "Imparcialidad",
+        "balanced": "Desempates Web Crypto eliminan favoritismos",
+        "pureRandom": "Imprevisibilidad máxima en cada turno individual",
+        "fixed": "Predecible; fines de semana y noches quedan fijos"
+      },
+      "bestFor": {
+        "label": "Escenario Ideal",
+        "balanced": "Cafeterías, soporte, clínicas, aulas y voluntarios",
+        "pureRandom": "Rifas puntuales, simulaciones o pruebas rápidas",
+        "fixed": "Horarios permanentes con días contractuales fijos"
+      }
+    },
+    "compareToolsTitle": "Generador de Turnos vs. Asignador de Tareas vs. Ruleta",
+    "compareToolsIntro": "Elige entre matriz diaria multi-plaza, reparto equitativo de tareas distintas o un giro visual rápido.",
+    "compareColFactor": "Dimensión",
+    "compareColScheduler": "Turnos",
+    "compareColAssigner": "Tareas",
+    "compareColWheel": "Ruleta",
+    "toolRows": {
+      "structure": {
+        "label": "Salida",
+        "scheduler": "Matriz Día × Turno (1–14d × hasta 8 turnos) + tarjetas",
+        "assigner": "Lista Persona × Tareas o rotación de 2–12 periodos",
+        "wheel": "Ruleta interactiva que elige un elemento por giro"
+      },
+      "staffing": {
+        "label": "Personas/Bloque",
+        "scheduler": "1 a 10 personas configurables por turno",
+        "assigner": "1 persona por tarea con descanso automático",
+        "wheel": "1 tarea o persona elegida por giro"
+      },
+      "conflictGuard": {
+        "label": "Conflictos",
+        "scheduler": "Bloqueo de doble turno diario y noche→mañana",
+        "assigner": "Desplazamiento modular gcd contra repeticiones seguidas",
+        "wheel": "Giros independientes con eliminación manual"
+      },
+      "bestFor": {
+        "label": "Uso Ideal",
+        "scheduler": "Turnos laborales, guardias y cuadrantes diarios",
+        "assigner": "Tareas del hogar, roles de sprint y eventos",
+        "wheel": "Juegos familiares o elección visual única"
+      }
+    },
+    "algorithmTitle": "Barajado Web Crypto + Menor Carga",
+    "algorithmBody": "Cada turno mezcla candidatos con Fisher-Yates vía window.crypto.getRandomValues(). Con reglas activas, el orden estable prioriza cero turnos hoy, menor total acumulado y menos repeticiones del turno, desempatando criptográficamente.",
+    "privacyTitle": "Privacidad 100% Local sin Envíos",
+    "privacyBody": "Nombres, turnos, borradores localStorage y archivos TXT/CSV permanecen solo en la memoria del navegador, sin transmitirse a servidores.",
+    "relatedToolsPrompt": "¿Necesitas repartir tareas, girar una ruleta, crear equipos o armar un todos contra todos?",
+    "linkTaskAssigner": "Asignador de Tareas",
+    "linkChoreWheel": "Ruleta de Tareas",
+    "linkTeamGenerator": "Generador de Equipos",
+    "linkRoundRobin": "Generador Todos Contra Todos"
+  },
+  "ui": {
+    "presetsLabel": "Plantillas rápidas",
+    "presetCafeButton": "Café 3 Turnos",
+    "presetSupportButton": "Guardia Soporte",
+    "presetClassroomButton": "Turnos de Aula",
+    "presetCafeMembers": "Lucía\nMateo\nSofía\nDiego\nValeria\nHugo\nElena",
+    "presetSupportMembers": "Carlos\nMarta\nJavier\nPaula\nAndrés\nClara",
+    "presetSupportShift1": "Atención Diurna",
+    "presetSupportShift2": "Guardia Nocturna",
+    "presetClassroomMembers": "Alba\nDaniel\nNuria\nPablo\nIrene\nMarcos",
+    "presetClassroomShift1": "Preparación Mañana",
+    "presetClassroomShift2": "Orden Tarde",
+    "defaultShiftMorning": "Turno Mañana",
+    "defaultShiftAfternoon": "Turno Tarde",
+    "defaultShiftNight": "Turno Noche",
+    "membersLabel": "Miembros del equipo (uno por línea)",
+    "membersPlaceholder": "Lucía\nMateo\nSofía\nDiego\nValeria\nHugo",
+    "membersCount": "{count} miembros",
+    "periodLabel": "Periodo del horario",
+    "periodWeekdays": "Lun–Vie (5d)",
+    "periodFullWeek": "Lun–Dom (7d)",
+    "periodCustom": "Personalizado (1–14d)",
+    "customDaysLabel": "Número de días",
+    "customDaysHint": "Elige cualquier duración entre 1 y 14 días consecutivos.",
+    "dayMon": "Lunes",
+    "dayTue": "Martes",
+    "dayWed": "Miércoles",
+    "dayThu": "Jueves",
+    "dayFri": "Viernes",
+    "daySat": "Sábado",
+    "daySun": "Domingo",
+    "dayCustom": "Día {num}",
+    "shiftsLabel": "Turnos diarios y personal necesario",
+    "dailySlotsLabel": "{count} plazas / día",
+    "shiftNamePlaceholder": "Nombre del turno {num}",
+    "staffPerShiftShort": "Personas",
+    "removeShiftLabel": "Eliminar turno",
+    "newShiftDefaultName": "Turno {num}",
+    "addShiftButton": "Añadir turno",
+    "toggleBalanceLabel": "Equilibrar total de turnos (rotación justa)",
+    "toggleBalanceHint": "Prioriza a quienes tienen menos turnos acumulados para repartir la carga.",
+    "toggleNoDoubleLabel": "Evitar doble turno el mismo día",
+    "toggleNoDoubleHint": "Evita asignar a la misma persona dos turnos en un día cuando hay personal suficiente.",
+    "errorNoMembers": "Introduce al menos un nombre de miembro.",
+    "errorNoShifts": "Mantén al menos un turno con nombre.",
+    "generateButton": "Generar Horario",
+    "reshuffleButton": "Sortear de Nuevo",
+    "clearButton": "Limpiar",
+    "resultsTitle": "Cuadrante de turnos",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Añade los miembros y turnos a la izquierda y pulsa Generar Horario para ver la matriz equilibrada.",
+    "emptyStateHint": "Desempates Web Crypto · 100% local en tu navegador · Exportación CSV",
+    "summaryLine": "{days} días · {shifts} turnos/día · {slots} asignaciones",
+    "memberCountsLabel": "Total de turnos por persona",
+    "doubleShiftNotice": "Aviso: hubo {count} doble turno(s) el mismo día porque las plazas diarias superaron la plantilla o la protección está desactivada.",
+    "unfilledNotice": "Aviso: {count} plaza(s) quedó sin cubrir porque un turno pidió más personas que el total del equipo.",
+    "viewModeLabel": "Vista",
+    "viewMatrix": "Tabla matriz",
+    "viewByMember": "Por persona",
+    "tableColDay": "Día",
+    "unfilledShort": "Sin cubrir",
+    "unfilledBadge": "+{count} libre",
+    "shiftCountShort": "{count} turnos",
+    "noShiftsAssigned": "Sin turnos asignados",
+    "txtHeader": "Cuadrante de Turnos ({days} días, {shifts} turnos/día, {members} miembros)",
+    "txtSummaryHeading": "Total de turnos por persona:",
+    "csvMember": "Miembro",
+    "csvTotalShifts": "Total de Turnos"
+  }
+}
