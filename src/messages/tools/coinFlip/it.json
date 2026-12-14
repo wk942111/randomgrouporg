@@ -246,6 +246,18 @@
       "note": "Su 10 lanci equi, 5 Teste (24,61%) è il singolo esito più frequente e tra 4 e 6 Teste cade il 65,63% di tutte le serie.",
       "csvFlip": "Lancio",
       "csvResult": "Risultato"
+    },
+    "batch": {
+      "quickPresetsLabel": "Scelte rapide",
+      "previewIdleTitle": "{count} lanci indipendenti",
+      "previewIdleHint": "La modalità rapida calcola in locale tutti i {count} lanci Web Crypto con scarto, punteggio z, serie più lunghe ed export CSV/TXT.",
+      "deviationLabel": "Scarto da {expected}",
+      "zScoreLabel": "Punteggio standard (z)",
+      "longestSideStreak": "Serie più lunga di {side}",
+      "sequenceTitle": "Anteprima della sequenza",
+      "sequenceSummary": "Visualizzati {shown} su {total} lanci",
+      "expandAll": "Mostra tutti ({total})",
+      "collapsePreview": "Mostra i primi {count}"
     }
   },
   "tenTimes": {
@@ -503,6 +515,143 @@
       "linkTenTimes": "Lanciare una moneta 10 volte",
       "linkHundredTimes": "Lanciare una moneta 100 volte",
       "linkYesNoWheel": "Ruota Sì o No"
+    }
+  },
+  "thousandTimes": {
+    "name": "Lanciare una moneta 1000 volte",
+    "title": "Lanciare una moneta 1000 volte – Legge dei grandi numeri",
+    "subtitle": "Esegui mille lanci equi indipendenti con un clic in una dashboard statistica leggera con percentuali esatte, scarto da 500, punteggio z, serie più lunghe ed esportazione completa CSV o TXT.",
+    "metaTitle": "Moneta 1000 volte – Legge dei grandi numeri e binomiale",
+    "metaDescription": "Lancia una moneta 1000 volte online in un clic. Verifica la legge dei grandi numeri, gli intervalli di confidenza, il punteggio z, le serie e l’export CSV.",
+    "seoKeywords": {
+      "primary": "moneta 1000 volte",
+      "secondary": [
+        "legge dei grandi numeri",
+        "distribuzione binomiale",
+        "deviazione standard",
+        "export CSV"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Specifiche di Lanciare una Moneta 1000 Volte e Sintesi",
+      "howTo": "Come Simulare Mille Lanci di Moneta Online",
+      "useCases": "Usi Comuni del Simulatore Testa o Croce",
+      "faq": "Domande Frequenti su Lanciare una Moneta 1000 Volte"
+    },
+    "directAnswer": "Lanciare una moneta 1000 volte segue la distribuzione binomiale simmetrica B(1000, 0.5) con media attesa di 500 teste e deviazione standard σ = √250 ≈ 15,81. Circa il 68,3% delle serie cade tra 484 e 516 teste, il 95,4% tra 468 e 532 e il 99,7% tra 453 e 547 localmente nel browser.",
+    "features": [
+      "Motore rapido per lotti da 1.000 lanci che evita 1.000 monete 3D pesanti nel DOM su smartphone",
+      "Percentuali esatte di testa e croce, barra con tacca al 50%, scarto rispetto a 500 e punteggio z",
+      "Rilevamento automatico della serie consecutiva più lunga di teste e di croci in ogni lotto",
+      "Griglia compatta dei primi 100 esiti con espansione completa a 1.000 e download TXT o CSV",
+      "Prove di Bernoulli indipendenti via Web Crypto API nel browser con zero invii a server esterni"
+    ],
+    "quickFacts": [
+      {
+        "label": "Valore atteso (μ)",
+        "value": "500 teste / 500 croci (50,0%)"
+      },
+      {
+        "label": "Deviazione standard (σ)",
+        "value": "√250 ≈ 15,81 lanci (±1,58%)"
+      },
+      {
+        "label": "Fascia 95,4% (±2σ)",
+        "value": "468–532 teste (46,8%–53,2%)"
+      },
+      {
+        "label": "Casualità e privacy",
+        "value": "Web Crypto locale · 0 upload"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Avvia il lotto da mille lanci",
+        "description": "Clicca «Lancia 1000 monete» o tocca la moneta virtuale per eseguire subito mille estrazioni indipendenti 50/50 senza rallentare il browser."
+      },
+      {
+        "title": "Controlla scarto, punteggio z e serie",
+        "description": "Esamina la barra delle proporzioni, lo scarto rispetto a 500, il punteggio z in unità σ e le serie consecutive massime di testa e croce."
+      },
+      {
+        "title": "Ispeziona o scarica l’intera sequenza",
+        "description": "Osserva i primi 100 esiti ordinati, espandi tutti i mille risultati oppure usa Copia, Esporta TXT ed Esporta CSV per fogli di calcolo."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Come dimostra una prova da mille lanci la legge dei grandi numeri?",
+        "answer": "Aumentare la numerosità del campione dimostra la legge dei grandi numeri restringendo lo scarto percentuale attorno al 50%. Con 10 lanci la fascia ±2σ va dal 20% all’80%, con 100 lanci dal 40% al 60%, mentre con mille lanci il 95,4% delle serie converge tra 46,8% e 53,2%."
+      },
+      {
+        "question": "Come si comporta la distribuzione binomiale per n = 1.000 lanci equi?",
+        "answer": "Mille prove eque seguono la distribuzione binomiale simmetrica B(1000, 0.5) su 2^1000 ≈ 1,07×10^301 sequenze ordinate. Ottenere esattamente 500 teste ha solo il 2,52% di probabilità perché la massa si distribuisce su molti valori vicini, mentre l’intervallo 484–516 raccoglie circa il 68,3%."
+      },
+      {
+        "question": "Qual è la deviazione standard e come si legge il punteggio z?",
+        "answer": "Su n = 1.000 prove 50/50 indipendenti la deviazione standard vale σ = √(1000 × 0,25) = √250 ≈ 15,81 lanci, pari a 1,58 punti percentuali. Il punteggio z divide lo scarto (teste osservate meno 500) per 15,81 indicando subito se il lotto rientra in ±1σ, ±2σ o ±3σ."
+      },
+      {
+        "question": "È disponibile un export CSV con tutti i mille risultati in ordine?",
+        "answer": "Ogni serie completata offre copia negli appunti, download TXT ed export CSV a due colonne numerate da 1 a 1.000 con l’esito ordinato di ciascun lancio. Il file con BOM UTF-8 si apre correttamente in Excel, Fogli Google, Python e R."
+      },
+      {
+        "question": "Una serie di 10 esiti uguali è normale e i dati restano privati?",
+        "answer": "Una serie massima di 9–11 lati identici consecutivi è perfettamente normale in mille lanci equi, con sequenze di almeno 10 in oltre il 62% dei lotti. Ogni lancio usa campionamento per rifiuto senza distorsioni tramite window.crypto.getRandomValues() localmente nel browser, senza alcun invio a server."
+      }
+    ],
+    "odds": {
+      "title": "Distribuzione Binomiale di Moneta 1000 Volte e Intervalli di Confidenza",
+      "intro": "Ciascun lancio è una prova di Bernoulli indipendente e identicamente distribuita con p = 0,5, perciò il numero di teste segue B(1000, 0.5) con media μ = 500 e σ = √250 ≈ 15,81. A n = 1.000 la curva discreta aderisce con precisione alla regola normale 68–95–99,7 su 2^1000 ≈ 1,07×10^301 sequenze.",
+      "tableTitle": "Intervalli di confidenza e fasce attese per B(1000, 0.5)",
+      "colBand": "Intervallo / Metrica",
+      "colHeadsRange": "Conteggio Teste",
+      "colShare": "Quota Teste",
+      "colProbability": "Probabilità",
+      "rowExact": "Media esatta (0σ)",
+      "rowSigma1": "Entro ±1σ (±15,81)",
+      "rowSigma2": "Entro ±2σ (±31,62)",
+      "rowSigma3": "Entro ±3σ (±47,43)",
+      "totalRowLabel": "Spazio campionario totale",
+      "compareTitle": "Legge dei grandi numeri: 3/5 vs 10 vs 100 vs 1.000 lanci",
+      "compareColPreset": "Preset",
+      "compareColSigma": "Media μ · σ (σ/n)",
+      "compareColBand": "Fascia ±2σ (%)",
+      "compareColUse": "Ideale Per",
+      "compareRows": [
+        {
+          "preset": "3 / 5 Lanci",
+          "sigma": "μ = 1,5–2,5 · σ = 0,87–1,12",
+          "band": "Dispari · 0% pareggio",
+          "use": "Spareggi al meglio di 3 o 5 con vincitore garantito."
+        },
+        {
+          "preset": "10 Lanci",
+          "sigma": "μ = 5 · σ = 1,58 (15,81%)",
+          "band": "20,0%–80,0% (±30 pp)",
+          "use": "Tabelle binomiali esatte su 1.024 percorsi ed esercizi rapidi."
+        },
+        {
+          "preset": "100 Lanci",
+          "sigma": "μ = 50 · σ = 5,00 (5,00%)",
+          "band": "40,0%–60,0% (±10 pp)",
+          "use": "Griglie 10×10 in classe per mostrare perché 50/50 esatto è raro."
+        },
+        {
+          "preset": "1.000 Lanci",
+          "sigma": "μ = 500 · σ = 15,81 (1,58%)",
+          "band": "46,8%–53,2% (±3,2 pp)",
+          "use": "Esperimenti sulla legge dei grandi numeri, test z e dataset CSV."
+        }
+      ],
+      "privacyHeading": "Campionamento Web Crypto Indipendente e Privacy Locale",
+      "privacyNote": "Ogni lancio attinge entropia crittografica da window.crypto.getRandomValues() con campionamento per rifiuto privo di distorsione modulo, garantendo mille prove di Bernoulli 50/50 strettamente indipendenti senza Math.random. Tutti i calcoli, le serie e gli export CSV/TXT girano al 100% localmente nel browser senza invii a server.",
+      "relatedLinksLabel": "Esplora altri strumenti di moneta e probabilità:",
+      "linkMain": "Testa o Croce",
+      "linkHundredTimes": "Lanciare una moneta 100 volte",
+      "linkTenTimes": "Lanciare una moneta 10 volte",
+      "linkFiveTimes": "Lanciare una moneta 5 volte",
+      "linkD100": "Dado d100"
     }
   }
 }

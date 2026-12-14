@@ -246,6 +246,18 @@
       "note": "Em 10 lançamentos justos, 5 caras (24,61%) é o resultado isolado mais provável, e de 4 a 6 caras somam 65,63% das séries.",
       "csvFlip": "Lance",
       "csvResult": "Resultado"
+    },
+    "batch": {
+      "quickPresetsLabel": "Atalhos rápidos",
+      "previewIdleTitle": "{count} lançamentos independentes",
+      "previewIdleHint": "O modo em lote calcula os {count} sorteios Web Crypto localmente e exibe desvio, escore z, maiores sequências e exportação CSV/TXT.",
+      "deviationLabel": "Desvio de {expected}",
+      "zScoreLabel": "Escore padrão (z)",
+      "longestSideStreak": "Maior sequência de {side}",
+      "sequenceTitle": "Prévia da sequência",
+      "sequenceSummary": "Exibindo {shown} de {total} lançamentos",
+      "expandAll": "Mostrar todos ({total})",
+      "collapsePreview": "Mostrar os {count} primeiros"
     }
   },
   "tenTimes": {
@@ -503,6 +515,143 @@
       "linkTenTimes": "Jogar a Moeda 10 Vezes",
       "linkHundredTimes": "Jogar a Moeda 100 Vezes",
       "linkYesNoWheel": "Roleta Sim ou Não"
+    }
+  },
+  "thousandTimes": {
+    "name": "Jogar a Moeda 1000 Vezes",
+    "title": "Jogar a Moeda 1000 Vezes – Simulador da Lei dos Grandes Números",
+    "subtitle": "Execute mil lançamentos independentes em um clique com painel estatístico leve exibindo porcentagens exatas, desvio em relação a 500, escore z, maiores sequências e exportação completa em CSV ou TXT.",
+    "metaTitle": "Moeda 1000 Vezes – Lei dos Grandes Números e Binomial",
+    "metaDescription": "Simule jogar a moeda 1000 vezes online em um clique. Veja a lei dos grandes números, faixas de confiança, escore z, maiores sequências e exportação CSV.",
+    "seoKeywords": {
+      "primary": "moeda 1000 vezes",
+      "secondary": [
+        "lei dos grandes números",
+        "distribuição binomial",
+        "desvio padrão",
+        "exportar CSV"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Especificações de Jogar a Moeda 1000 Vezes e Resumo Estatístico",
+      "howTo": "Como Simular Mil Lançamentos de Moeda Online",
+      "useCases": "Usos Populares do Simulador de Cara ou Coroa",
+      "faq": "Perguntas Frequentes sobre Jogar a Moeda 1000 Vezes"
+    },
+    "directAnswer": "Lançar uma moeda 1000 vezes segue a distribuição binomial simétrica B(1000, 0.5), com média esperada de 500 caras e desvio padrão σ = √250 ≈ 15,81. Cerca de 68,3% das séries ficam entre 484 e 516 caras, 95,4% entre 468 e 532, e 99,7% entre 453 e 547 localmente no navegador.",
+    "features": [
+      "Motor rápido em lote para 1.000 lançamentos sem renderizar 1.000 moedas 3D pesadas no DOM móvel",
+      "Percentuais exatos de cara e coroa, barra com marca central de 50%, desvio de 500 e escore padrão z",
+      "Detecção automática da maior sequência consecutiva de caras e da maior sequência consecutiva de coroas",
+      "Grade compacta dos 100 primeiros resultados com opção de expandir todos os 1.000 e baixar TXT ou CSV",
+      "Ensaios de Bernoulli independentes via Web Crypto API no navegador com zero envio a servidores"
+    ],
+    "quickFacts": [
+      {
+        "label": "Valor Esperado (μ)",
+        "value": "500 caras / 500 coroas (50,0%)"
+      },
+      {
+        "label": "Desvio Padrão (σ)",
+        "value": "√250 ≈ 15,81 caras (±1,58%)"
+      },
+      {
+        "label": "Faixa de 95,4% (±2σ)",
+        "value": "468–532 caras (46,8%–53,2%)"
+      },
+      {
+        "label": "Aleatoriedade e Privacidade",
+        "value": "Web Crypto local · 0 envios"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Dispare o lote de mil lançamentos",
+        "description": "Clique em “Jogar 1000 moedas” ou toque na moeda virtual para gerar mil sorteios independentes 50/50 instantaneamente sem travar o dispositivo."
+      },
+      {
+        "title": "Analise o desvio, escore z e sequências",
+        "description": "Compare a proporção na barra central, a diferença em relação a 500, o escore padrão em unidades de σ e as maiores sequências de cara e coroa."
+      },
+      {
+        "title": "Explore ou baixe a sequência completa",
+        "description": "Veja os 100 primeiros resultados na grade compacta, expanda todos os mil itens se desejar ou use Copiar, Exportar TXT e Exportar CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Como mil lançamentos demonstram a lei dos grandes números na prática?",
+        "answer": "Aumentar o tamanho da amostra comprova a lei dos grandes números ao estreitar a variação percentual em torno de 50%. Em 10 jogadas a faixa de ±2σ vai de 20% a 80%, em 100 jogadas fica entre 40% e 60%, e com mil jogadas cerca de 95,4% das séries convergem para 46,8%–53,2%."
+      },
+      {
+        "question": "Como se comporta a distribuição binomial em n = 1.000 jogadas justas?",
+        "answer": "Mil ensaios justos seguem a distribuição binomial B(1000, 0.5) sobre 2^1000 ≈ 1,07×10^301 sequências ordenadas. Obter exatamente 500 caras ocorre em apenas 2,52% das séries porque a probabilidade se espalha por dezenas de totais próximos, enquanto 484–516 caras concentram cerca de 68,3% dos casos."
+      },
+      {
+        "question": "Qual é o desvio padrão e como interpretar o escore z em mil lançamentos?",
+        "answer": "Para n = 1.000 ensaios independentes com p = 0,5, o desvio padrão vale σ = √(1000 × 0,25) = √250 ≈ 15,81 caras, equivalente a 1,58 ponto percentual. O escore z divide o desvio (caras observadas menos 500) por 15,81, indicando imediatamente se a amostra está dentro de ±1σ, ±2σ ou ±3σ."
+      },
+      {
+        "question": "Posso exportar CSV com todos os mil resultados em ordem para aula?",
+        "answer": "Cada lote concluído permite copiar para a área de transferência, baixar TXT e exportar CSV com duas colunas numeradas de 1 a 1.000 indicando cara ou coroa em ordem exata. O arquivo inclui BOM UTF-8 para abrir corretamente no Excel, Google Planilhas, Python ou R."
+      },
+      {
+        "question": "Sequências longas são normais em mil jogadas e meus dados ficam privados?",
+        "answer": "Uma maior sequência de 9 a 11 resultados iguais seguidos é completamente esperada em mil sorteios justos, com corridas de 10 ou mais ocorrendo em mais de 62% dos lotes. Cada sorteio utiliza amostragem sem viés via window.crypto.getRandomValues() localmente no navegador, sem qualquer envio a servidores."
+      }
+    ],
+    "odds": {
+      "title": "Distribuição Binomial de Moeda 1000 Vezes e Convergência Estatística",
+      "intro": "Cada lançamento é um ensaio de Bernoulli independente e identicamente distribuído com p = 0,5, fazendo o total de caras seguir B(1000, 0.5) com média μ = 500 e desvio σ = √250 ≈ 15,81. Com n = 1.000, a curva binomial acompanha de perto a regra normal 68–95–99,7 sobre 2^1000 ≈ 1,07×10^301 sequências.",
+      "tableTitle": "Intervalos de confiança de B(1000, 0.5) e faixas esperadas",
+      "colBand": "Intervalo / Métrica",
+      "colHeadsRange": "Total de Caras",
+      "colShare": "Proporção de Caras",
+      "colProbability": "Probabilidade",
+      "rowExact": "Média exata (0σ)",
+      "rowSigma1": "Faixa ±1σ (±15,81)",
+      "rowSigma2": "Faixa ±2σ (±31,62)",
+      "rowSigma3": "Faixa ±3σ (±47,43)",
+      "totalRowLabel": "Espaço amostral total",
+      "compareTitle": "Convergência da Lei dos Grandes Números: 3/5 vs 10 vs 100 vs 1.000",
+      "compareColPreset": "Predefinição",
+      "compareColSigma": "Média μ · σ (σ/n)",
+      "compareColBand": "Faixa ±2σ (%)",
+      "compareColUse": "Melhor Para",
+      "compareRows": [
+        {
+          "preset": "3 / 5 Jogadas",
+          "sigma": "μ = 1,5–2,5 · σ = 0,87–1,12",
+          "band": "Ímpar · 0% empate",
+          "use": "Desempates decisivos em melhor de 3 ou melhor de 5 sem empate."
+        },
+        {
+          "preset": "10 Jogadas",
+          "sigma": "μ = 5 · σ = 1,58 (15,81%)",
+          "band": "20,0%–80,0% (±30pp)",
+          "use": "Tabelas binomiais exatas de 1.024 caminhos e aulas introdutórias."
+        },
+        {
+          "preset": "100 Jogadas",
+          "sigma": "μ = 50 · σ = 5,00 (5,00%)",
+          "band": "40,0%–60,0% (±10pp)",
+          "use": "Grades 10×10 em sala de aula mostrando por que 50/50 exato é raro."
+        },
+        {
+          "preset": "1.000 Jogadas",
+          "sigma": "μ = 500 · σ = 15,81 (1,58%)",
+          "band": "46,8%–53,2% (±3,2pp)",
+          "use": "Experimentos da lei dos grandes números, testes z e conjuntos CSV."
+        }
+      ],
+      "privacyHeading": "Amostragem Web Crypto Independente e Privacidade Local",
+      "privacyNote": "Cada lançamento obtém entropia criptográfica via window.crypto.getRandomValues() com amostragem por rejeição livre de viés de módulo, garantindo mil ensaios de Bernoulli 50/50 estritamente independentes sem Math.random. Todos os cálculos, estatísticas e exportações CSV/TXT ocorrem 100% localmente no seu navegador com zero envio a servidores.",
+      "relatedLinksLabel": "Explore mais ferramentas de moeda e probabilidade:",
+      "linkMain": "Cara ou Coroa",
+      "linkHundredTimes": "Jogar a Moeda 100 Vezes",
+      "linkTenTimes": "Jogar a Moeda 10 Vezes",
+      "linkFiveTimes": "Jogar a Moeda 5 Vezes",
+      "linkD100": "Dado d100"
     }
   }
 }

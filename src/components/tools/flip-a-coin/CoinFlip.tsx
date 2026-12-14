@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useLocale, useTranslations } from 'next-intl';
 import { NumberStepper } from '../shared/NumberStepper';
 import { OptionToggle } from '../shared/OptionToggle';
+import { ResultToolbar } from '../shared/ResultToolbar';
+import { csvCell } from '@/utils/download';
 import { randomInt } from '@/utils/random';
 import {
   BEST_OF,
@@ -19,9 +21,14 @@ import {
 } from './coinUtils';
 
 const MIN_COUNT = 1;
-const MAX_COUNT = 100;
+const MAX_COUNT = 1000;
+/** 超过此数量时启用轻量大数统计面板，避免在 DOM 中渲染大量 3D 硬币节点 */
+const VISUAL_COIN_LIMIT = 100;
+const QUICK_COUNTS = [1, 3, 5, 10, 100, 1000] as const;
+const SEQUENCE_PREVIEW_LIMIT = 100;
 const HISTORY_SIZE = 10;
 const FLIP_MS = 1300;
+const BATCH_FLIP_MS = 450;
 const SERIES_FLIP_MS = 900;
 const SERIES_PAUSE_MS = 350;
 
@@ -40,6 +47,69 @@ interface SeriesProgress {
   revealed: number;
 }
 
+interface BatchMetrics {
+  total: number;
+  heads: number;
+  tails: number;
+  headsShare: number;
+  tailsShare: number;
+  expected: number;
+  deviation: number;
+  zScore: number;
+  longestHeads: number;
+  longestTails: number;
+}
+
+function analyzeBatch(sides: Side[]): BatchMetrics {
+  let heads = 0;
+  let longestHeads = 0;
+  let longestTails = 0;
+  let currentHeads = 0;
+  let currentTails = 0;
+
+  for (const side of sides) {
+    if (side === 'heads') {
+      heads += 1;
+      currentHeads += 1;
+      currentTails = 0;
+      if (currentHeads > longestHeads) longestHeads = currentHeads;
+    } else {
+      currentTails += 1;
+      currentHeads = 0;
+      if (currentTails > longestTails) longestTails = currentTails;
+    }
+  }
+
+  const total = sides.length;
+  const tails = total - heads;
+  const expected = total / 2;
+  const deviation = heads - expected;
+  const stdDev = Math.sqrt(total * 0.25);
+  const zScore = stdDev > 0 ? deviation / stdDev : 0;
+
+  return {
+    total,
+    heads,
+    tails,
+    headsShare: total > 0 ? heads / total : 0,
+    tailsShare: total > 0 ? tails / total : 0,
+    expected,
+    deviation,
+    zScore,
+    longestHeads,
+    longestTails,
+  };
+}
+
+function formatSignedNumber(value: number, fractionDigits: number): string {
+  const rounded = Number(value.toFixed(fractionDigits));
+  if (Object.is(rounded, -0) || rounded === 0) {
+    return fractionDigits > 0 ? (0).toFixed(fractionDigits) : '0';
+  }
+  const absText = Math.abs(rounded).toFixed(fractionDigits);
+  return rounded > 0 ? `+${absText}` : `−${absText}`;
+}
+
 function prefersReducedMotion(): boolean {
   try {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,6 +121,11 @@ function prefersReducedMotion(): boolean {
 const SIDE_CHIP: Record<Side, string> = {
   heads: 'bg-amber-100 text-amber-900 border-amber-300',
   tails: 'bg-slate-100 text-slate-700 border-slate-300',
+};
+
+const SEQUENCE_CELL_STYLE: Record<Side, string> = {
+  heads: 'bg-amber-100 text-amber-900 border-amber-200',
+  tails: 'bg-slate-100 text-slate-700 border-slate-200',
 };
 
 const FACE_STYLE: Record<Side, string> = {
@@ -113,20 +188,22 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
   const locale = useLocale();
 
   const startCount = Math.min(MAX_COUNT, Math.max(MIN_COUNT, Math.round(initialCount)));
-  const startCoinCount = initialMode === 'free' ? startCount : 1;
+  const startVisualCount =
+    initialMode === 'free' ? (startCount > VISUAL_COIN_LIMIT ? 1 : startCount) : 1;
 
   const [mode, setMode] = useState<CoinMode>(initialMode);
   const [count, setCount] = useState(startCount);
   const [rotations, setRotations] = useState<number[]>(() =>
-    Array.from({ length: startCoinCount }, () => 0)
+    Array.from({ length: startVisualCount }, () => 0)
   );
   const [isFlipping, setIsFlipping] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [series, setSeries] = useState<SeriesProgress | null>(null);
   const [stats, setStats] = useState<CoinStats>(EMPTY_STATS);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [showAllSequence, setShowAllSequence] = useState(false);
 
-  const rotationsRef = useRef<number[]>(Array.from({ length: startCoinCount }, () => 0));
+  const rotationsRef = useRef<number[]>(Array.from({ length: startVisualCount }, () => 0));
   const timersRef = useRef<number[]>([]);
   const historyIdRef = useRef(0);
 
@@ -137,14 +214,28 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
 
   useEffect(() => clearTimers, []);
 
-  const percentFormat = useMemo(
-    () => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }),
+  const { percentFormat, exactPercentFormat, integerFormat } = useMemo(
+    () => ({
+      percentFormat: new Intl.NumberFormat(locale, {
+        style: 'percent',
+        maximumFractionDigits: 1,
+        numberingSystem: 'latn',
+      }),
+      exactPercentFormat: new Intl.NumberFormat(locale, {
+        style: 'percent',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+        numberingSystem: 'latn',
+      }),
+      integerFormat: new Intl.NumberFormat(locale, { numberingSystem: 'latn' }),
+    }),
     [locale]
   );
 
   const labels: Record<Side, string> = { heads: t('sides.heads'), tails: t('sides.tails') };
   const shortLabels: Record<Side, string> = { heads: t('short.heads'), tails: t('short.tails') };
   const coinCount = mode === 'free' ? count : 1;
+  const isLargeBatch = mode === 'free' && coinCount > VISUAL_COIN_LIMIT;
   const bestOf = mode === 'free' ? 0 : BEST_OF[mode];
 
   const updateRotations = (next: number[]) => {
@@ -158,7 +249,9 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
     setIsFlipping(false);
     setOutcome(null);
     setSeries(null);
-    updateRotations(Array.from({ length: nextCount }, () => 0));
+    setShowAllSequence(false);
+    const visualCount = nextCount > VISUAL_COIN_LIMIT ? 1 : nextCount;
+    updateRotations(Array.from({ length: visualCount }, () => 0));
   };
 
   const complete = (result: Outcome) => {
@@ -178,10 +271,31 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
   const handleFlip = () => {
     if (isFlipping) return;
     clearTimers();
+    setShowAllSequence(false);
     const reduced = prefersReducedMotion();
 
     if (mode === 'free') {
       const sides = Array.from({ length: count }, flipSide);
+
+      if (count > VISUAL_COIN_LIMIT) {
+        const headsCount = sides.reduce((acc, s) => acc + (s === 'heads' ? 1 : 0), 0);
+        const leadSide: Side = headsCount >= sides.length - headsCount ? 'heads' : 'tails';
+        const rest = [restRotation(leadSide)];
+        if (reduced) {
+          updateRotations(rest);
+          complete({ kind: 'flip', sides });
+          return;
+        }
+        setOutcome(null);
+        setIsFlipping(true);
+        updateRotations([nextRotation(rotationsRef.current[0] ?? 0, leadSide, 2 + randomInt(2))]);
+        schedule(() => {
+          updateRotations(rest);
+          complete({ kind: 'flip', sides });
+        }, BATCH_FLIP_MS);
+        return;
+      }
+
       const rest = sides.map(restRotation);
       if (reduced) {
         updateRotations(rest);
@@ -232,8 +346,9 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
     setHistory([]);
   };
 
+  const activeFlipMs = mode !== 'free' ? SERIES_FLIP_MS : isLargeBatch ? BATCH_FLIP_MS : FLIP_MS;
   const transition = isFlipping
-    ? `transform ${mode === 'free' ? FLIP_MS : SERIES_FLIP_MS}ms cubic-bezier(0.25, 0.7, 0.3, 1)`
+    ? `transform ${activeFlipMs}ms cubic-bezier(0.25, 0.7, 0.3, 1)`
     : 'none';
 
   const flipLabel =
@@ -246,6 +361,16 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
   const total = stats.heads + stats.tails;
   const headsShare = total ? stats.heads / total : 0;
   const tailsShare = total ? stats.tails / total : 0;
+
+  const batchOutcomeSides =
+    outcome && outcome.kind === 'flip' && outcome.sides.length > VISUAL_COIN_LIMIT
+      ? outcome.sides
+      : null;
+
+  const batchMetrics = useMemo(
+    () => (batchOutcomeSides ? analyzeBatch(batchOutcomeSides) : null),
+    [batchOutcomeSides]
+  );
 
   const countSides = (sides: Side[]) => {
     const heads = sides.filter((side) => side === 'heads').length;
@@ -273,6 +398,14 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
     </ol>
   );
 
+  const getBatchRows = (sides: Side[]) => [
+    [t('hundredTimes.csvFlip'), t('hundredTimes.csvResult')],
+    ...sides.map((side, index) => [String(index + 1), labels[side]]),
+  ];
+  const getBatchText = (sides: Side[]) => getBatchRows(sides).map((row) => row.join('\t')).join('\n');
+  const getBatchCsv = (sides: Side[]) =>
+    getBatchRows(sides).map((row) => row.map(csvCell).join(',')).join('\n');
+
   const renderResult = () => {
     if (series) {
       return (
@@ -285,7 +418,21 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
       );
     }
     if (isFlipping) return <p className="text-xl text-neutral-500">{t('flipping')}</p>;
-    if (!outcome) return <p className="text-neutral-400 px-2">{t('resultEmpty')}</p>;
+    if (!outcome) {
+      if (isLargeBatch) {
+        return (
+          <div className="space-y-1.5 px-2">
+            <p dir="auto" className="text-base font-semibold text-neutral-800 break-words">
+              {t('batch.previewIdleTitle', { count })}
+            </p>
+            <p dir="auto" className="text-sm text-neutral-500 break-words">
+              {t('batch.previewIdleHint', { count })}
+            </p>
+          </div>
+        );
+      }
+      return <p className="text-neutral-400 px-2">{t('resultEmpty')}</p>;
+    }
 
     if (outcome.kind === 'series') {
       return (
@@ -308,6 +455,40 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
       );
     }
 
+    if (batchMetrics) {
+      return (
+        <div className="w-full space-y-3 min-w-0">
+          <p dir="auto" className="text-sm text-neutral-500">
+            {t('multiSummary', { count: batchMetrics.total })}
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            {(['heads', 'tails'] as Side[]).map((side) => {
+              const sideCount = side === 'heads' ? batchMetrics.heads : batchMetrics.tails;
+              const sideShare = side === 'heads' ? batchMetrics.headsShare : batchMetrics.tailsShare;
+              return (
+                <div key={side} className={`rounded-xl border-2 px-2.5 py-2.5 sm:px-3 sm:py-3 min-w-0 ${SIDE_CHIP[side]}`}>
+                  <p dir="auto" className="text-xs sm:text-sm font-medium break-words">
+                    {labels[side]}
+                  </p>
+                  <p dir="ltr" className="text-2xl sm:text-3xl font-bold tabular-nums">
+                    {integerFormat.format(sideCount)}
+                  </p>
+                  <p dir="ltr" className="text-xs sm:text-sm font-semibold opacity-80 tabular-nums">
+                    {exactPercentFormat.format(sideShare)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+          <div className="relative flex h-3 rounded-full bg-neutral-200 overflow-hidden" aria-hidden="true">
+            <div className="h-full bg-amber-400 transition-all" style={{ width: `${batchMetrics.headsShare * 100}%` }} />
+            <div className="h-full bg-slate-400 transition-all" style={{ width: `${batchMetrics.tailsShare * 100}%` }} />
+            <span className="pointer-events-none absolute inset-y-0 inset-x-0 mx-auto w-0.5 bg-neutral-900/50" />
+          </div>
+        </div>
+      );
+    }
+
     const { heads, tails } = countSides(outcome.sides);
     return (
       <div className="w-full space-y-2">
@@ -327,27 +508,43 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
   const gridClass =
     coinCount <= 4 ? 'grid-cols-2 max-w-[240px]' : coinCount <= 20 ? 'grid-cols-5 max-w-[340px]' : 'grid-cols-6 sm:grid-cols-10';
 
+  const visibleSequence = batchOutcomeSides
+    ? showAllSequence
+      ? batchOutcomeSides
+      : batchOutcomeSides.slice(0, SEQUENCE_PREVIEW_LIMIT)
+    : [];
+
   return (
-    <div className="card p-6 bg-white">
-      <div className="flex flex-col lg:flex-row gap-8 lg:items-center">
-        {/* 硬币 */}
-        <div className="lg:w-1/2 flex justify-center min-w-0">
-          {coinCount === 1 ? (
-            <button
-              type="button"
-              onClick={handleFlip}
-              disabled={isFlipping}
-              aria-label={t('coinLabel')}
-              className="w-44 h-44 sm:w-52 sm:h-52 my-4 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 disabled:cursor-wait"
-            >
-              <Coin
-                rotation={rotations[0] ?? 0}
-                transition={transition}
-                large
-                shortLabels={shortLabels}
-                labels={labels}
-              />
-            </button>
+    <div className="card p-4 sm:p-6 bg-white">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 lg:items-center">
+        {/* 硬币展示区：100 枚以内展示 3D 硬币阵列；大于 100 枚切换单枚轻量 3D 指示币避免 DOM 膨胀 */}
+        <div className="lg:w-1/2 flex flex-col items-center justify-center min-w-0">
+          {coinCount === 1 || isLargeBatch ? (
+            <>
+              <button
+                type="button"
+                onClick={handleFlip}
+                disabled={isFlipping}
+                aria-label={t('coinLabel')}
+                className="w-40 h-40 sm:w-52 sm:h-52 my-3 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 disabled:cursor-wait"
+              >
+                <Coin
+                  rotation={rotations[0] ?? 0}
+                  transition={transition}
+                  large
+                  shortLabels={shortLabels}
+                  labels={labels}
+                />
+              </button>
+              {isLargeBatch && (
+                <span
+                  dir="ltr"
+                  className="inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs sm:text-sm font-semibold text-primary-800 tabular-nums"
+                >
+                  × {integerFormat.format(coinCount)}
+                </span>
+              )}
+            </>
           ) : (
             <div className={`grid w-full gap-2 ${gridClass}`} aria-hidden="true">
               {Array.from({ length: coinCount }, (_, index) => (
@@ -386,9 +583,105 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
         </div>
       </div>
 
+      {/* 大批量（>100 次）专属统计仪表盘与抽样序列预览 */}
+      {batchOutcomeSides && batchMetrics && (
+        <div className="mt-6 space-y-5 border-t border-neutral-100 pt-6 min-w-0">
+          <dl className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 min-w-0">
+              <dt dir="auto" className="text-xs text-neutral-500 break-words">
+                {t('batch.deviationLabel', { expected: integerFormat.format(batchMetrics.expected) })}
+              </dt>
+              <dd dir="ltr" className="mt-1 text-xl font-bold text-neutral-900 tabular-nums">
+                {formatSignedNumber(batchMetrics.deviation, Number.isInteger(batchMetrics.expected) ? 0 : 1)}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 min-w-0">
+              <dt dir="auto" className="text-xs text-neutral-500 break-words">
+                {t('batch.zScoreLabel')}
+              </dt>
+              <dd dir="ltr" className="mt-1 text-xl font-bold text-neutral-900 tabular-nums">
+                {formatSignedNumber(batchMetrics.zScore, 2)}σ
+              </dd>
+            </div>
+            <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 min-w-0">
+              <dt dir="auto" className="text-xs text-amber-900/80 break-words">
+                {t('batch.longestSideStreak', { side: labels.heads })}
+              </dt>
+              <dd dir="ltr" className="mt-1 text-xl font-bold text-amber-900 tabular-nums">
+                {integerFormat.format(batchMetrics.longestHeads)}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3 min-w-0">
+              <dt dir="auto" className="text-xs text-slate-700 break-words">
+                {t('batch.longestSideStreak', { side: labels.tails })}
+              </dt>
+              <dd dir="ltr" className="mt-1 text-xl font-bold text-slate-800 tabular-nums">
+                {integerFormat.format(batchMetrics.longestTails)}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="space-y-3 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h3 dir="auto" className="text-sm font-semibold text-neutral-900 break-words">
+                  {t('batch.sequenceTitle')}
+                </h3>
+                <p dir="auto" className="text-xs text-neutral-500">
+                  {t('batch.sequenceSummary', {
+                    shown: integerFormat.format(visibleSequence.length),
+                    total: integerFormat.format(batchOutcomeSides.length),
+                  })}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {batchOutcomeSides.length > SEQUENCE_PREVIEW_LIMIT && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllSequence((prev) => !prev)}
+                    className="btn btn-secondary text-sm py-2 px-3"
+                  >
+                    {showAllSequence
+                      ? t('batch.collapsePreview', { count: SEQUENCE_PREVIEW_LIMIT })
+                      : t('batch.expandAll', { total: integerFormat.format(batchOutcomeSides.length) })}
+                  </button>
+                )}
+                <ResultToolbar
+                  getText={() => getBatchText(batchOutcomeSides)}
+                  getCsv={() => getBatchCsv(batchOutcomeSides)}
+                  fileName={`coin_flips_${batchOutcomeSides.length}`}
+                  labels={{
+                    copy: t('experiment.copyButton'),
+                    copied: t('experiment.copied'),
+                    exportTxt: t('experiment.exportTxt'),
+                    exportCsv: t('experiment.exportCsv'),
+                  }}
+                />
+              </div>
+            </div>
+
+            <div
+              className={`grid grid-cols-5 min-[420px]:grid-cols-10 gap-1 ${
+                showAllSequence ? 'max-h-72 overflow-y-auto pe-1' : ''
+              }`}
+            >
+              {visibleSequence.map((side, index) => (
+                <span
+                  key={index}
+                  title={`#${index + 1}: ${labels[side]}`}
+                  className={`min-w-0 truncate rounded border px-0.5 py-1 text-center text-[11px] font-semibold leading-tight select-none ${SEQUENCE_CELL_STYLE[side]}`}
+                >
+                  {shortLabels[side]}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="mt-8 grid gap-8 border-t border-neutral-100 pt-6 lg:grid-cols-2">
         {/* 设置 */}
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           <h3 className="text-base font-medium text-neutral-900">{t('settingsTitle')}</h3>
           <OptionToggle<CoinMode>
             label={t('modeLabel')}
@@ -405,18 +698,50 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
             ]}
           />
           {mode === 'free' ? (
-            <NumberStepper
-              label={t('countLabel')}
-              value={count}
-              onChange={(next) => {
-                if (isFlipping || next === count) return;
-                setCount(next);
-                resetCoins(next);
-              }}
-              min={MIN_COUNT}
-              max={MAX_COUNT}
-              hint={t('countHint', { max: MAX_COUNT })}
-            />
+            <div className="space-y-3 min-w-0">
+              <NumberStepper
+                label={t('countLabel')}
+                value={count}
+                onChange={(next) => {
+                  if (isFlipping || next === count) return;
+                  setCount(next);
+                  resetCoins(next);
+                }}
+                min={MIN_COUNT}
+                max={MAX_COUNT}
+                hint={t('countHint', { max: MAX_COUNT })}
+              />
+              <div className="space-y-1.5">
+                <p dir="auto" className="text-xs font-medium text-neutral-500">
+                  {t('batch.quickPresetsLabel')}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_COUNTS.map((preset) => {
+                    const active = count === preset;
+                    return (
+                      <button
+                        key={preset}
+                        type="button"
+                        disabled={isFlipping}
+                        onClick={() => {
+                          if (isFlipping || preset === count) return;
+                          setCount(preset);
+                          resetCoins(preset);
+                        }}
+                        dir="ltr"
+                        className={`rounded-full border px-3 py-1 text-xs sm:text-sm font-medium tabular-nums transition-colors disabled:opacity-50 ${
+                          active
+                            ? 'border-primary-600 bg-primary-600 text-white'
+                            : 'border-neutral-200 bg-white text-neutral-700 hover:border-primary-300 hover:text-primary-700'
+                        }`}
+                      >
+                        {integerFormat.format(preset)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           ) : (
             <p className="rounded-lg bg-primary-50 border border-primary-100 px-4 py-3 text-sm text-primary-800">
               {t('seriesHint', { bestOf, need: Math.ceil(bestOf / 2) })}
@@ -435,8 +760,8 @@ export function CoinFlip({ initialMode = 'free', initialCount = 1 }: CoinFlipPro
               {(['heads', 'tails'] as Side[]).map((side) => (
                 <div key={side} className="rounded-lg border border-neutral-200 p-3 min-w-0">
                   <p className="text-sm text-neutral-500 break-words">{labels[side]}</p>
-                  <p className="text-2xl font-semibold text-neutral-900 tabular-nums">
-                    {stats[side]}{' '}
+                  <p dir="ltr" className="text-2xl font-semibold text-neutral-900 tabular-nums">
+                    {integerFormat.format(stats[side])}{' '}
                     <span className="text-sm font-normal text-neutral-500">
                       {percentFormat.format(side === 'heads' ? headsShare : tailsShare)}
                     </span>

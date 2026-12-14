@@ -246,6 +246,18 @@
       "note": "Vid 10 rättvisa kast är exakt 5 Krona (24,61 %) vanligast, och 4 till 6 Krona inträffar i 65,63 % av alla serier.",
       "csvFlip": "Kast",
       "csvResult": "Utfall"
+    },
+    "batch": {
+      "quickPresetsLabel": "Snabbval",
+      "previewIdleTitle": "{count} oberoende slantsinglingar",
+      "previewIdleHint": "Snabbläget beräknar alla {count} Web Crypto-kast lokalt med avvikelse, z-värde, längsta sviter och CSV/TXT-export.",
+      "deviationLabel": "Avvikelse från {expected}",
+      "zScoreLabel": "Standardpoäng (z)",
+      "longestSideStreak": "Längsta {side}-svit",
+      "sequenceTitle": "Förhandsvisning av sekvens",
+      "sequenceSummary": "Visar {shown} av {total} kast",
+      "expandAll": "Visa alla {total}",
+      "collapsePreview": "Visa första {count}"
     }
   },
   "tenTimes": {
@@ -503,6 +515,143 @@
       "linkTenTimes": "Singla slant 10 gånger",
       "linkHundredTimes": "Singla slant 100 gånger",
       "linkYesNoWheel": "Ja-eller-nej-hjul"
+    }
+  },
+  "thousandTimes": {
+    "name": "Singla slant 1000 gånger",
+    "title": "Singla slant 1000 gånger – Stora talens lag-simulator",
+    "subtitle": "Kör tusen oberoende rättvisa kast med ett klick i en lätt statistikpanel som visar exakta procent, avvikelse från 500, z-värde, längsta sviter samt komplett CSV- och TXT-export.",
+    "metaTitle": "Slant 1000 gånger – Stora talens lag & binomialfördelning",
+    "metaDescription": "Singla slant 1000 gånger online med ett klick. Utforska stora talens lag, konfidensintervall, z-värde, längsta sviter och lokal CSV-export direkt i webbläsaren.",
+    "seoKeywords": {
+      "primary": "slant 1000 gånger",
+      "secondary": [
+        "stora talens lag",
+        "binomialfördelning",
+        "standardavvikelse",
+        "CSV-export"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Singla slant 1000 gånger: specifikationer & statistik",
+      "howTo": "Så simulerar du tusen slantsinglingar online",
+      "useCases": "Vanliga användningsområden för slantsingling online",
+      "faq": "Vanliga frågor om att singla slant 1000 gånger"
+    },
+    "directAnswer": "Att singla slant 1000 gånger följer den symmetriska binomialfördelningen B(1000, 0.5) med väntevärdet 500 krona och standardavvikelsen σ = √250 ≈ 15,81. Omkring 68,3% av alla rättvisa serier hamnar inom 484–516 krona, 95,4% inom 468–532 och 99,7% inom 453–547 helt lokalt direkt i webbläsaren.",
+    "features": [
+      "Snabb batchmotor för 1 000 kast utan att rendera 1 000 tunga 3D-mynt i mobilens DOM",
+      "Exakta andelar för krona och klave, 50%-balansstapel, avvikelse från 500 och standardiserat z-värde",
+      "Automatisk mätning av längsta obrutna svit av krona respektive klave i varje omgång",
+      "Kompakt rutnät för de första 100 kasten med full vy för alla 1 000 samt kopiering och TXT/CSV",
+      "Oberoende Bernoulliförsök via lokal Web Crypto API helt utan uppladdning till servrar"
+    ],
+    "quickFacts": [
+      {
+        "label": "Väntevärde (μ)",
+        "value": "500 krona / 500 klave (50,0%)"
+      },
+      {
+        "label": "Standardavvikelse (σ)",
+        "value": "√250 ≈ 15,81 kast (±1,58%)"
+      },
+      {
+        "label": "95,4%-intervall (±2σ)",
+        "value": "468–532 krona (46,8%–53,2%)"
+      },
+      {
+        "label": "Slump och integritet",
+        "value": "Web Crypto lokalt · 0 uppladdningar"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Starta serien på tusen kast",
+        "description": "Klicka på ”Singla 1000 mynt” eller tryck på myntet för att direkt köra tusen oberoende 50/50-dragningar lokalt utan lagg."
+      },
+      {
+        "title": "Avläs avvikelse, z-värde och sviter",
+        "description": "Granska andelsstapeln, den exakta skillnaden mot 500, z-värdet i σ-enheter samt längsta sammanhängande svit för både krona och klave."
+      },
+      {
+        "title": "Granska eller exportera hela serien",
+        "description": "Se de första 100 ordnade kasten, fäll ut alla tusen rader vid behov eller spara hela datamängden via Kopiera, TXT eller CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Hur visar tusen kast stora talens lag i praktiken?",
+        "answer": "Större stickprov visar stora talens lag eftersom den procentuella spridningen kring 50% krymper kraftigt. Vid 10 kast spänner ±2σ mellan 20% och 80%, vid 100 kast mellan 40% och 60%, medan tusen kast drar ihop 95,4%-bandet till 46,8%–53,2%."
+      },
+      {
+        "question": "Hur ser binomialfördelningen ut för n = 1 000 rättvisa kast?",
+        "answer": "Tusen rättvisa kast följer den symmetriska binomialfördelningen B(1000, 0.5) över 2^1000 ≈ 1,07×10^301 ordnade följder. Exakt 500 krona sker bara i 2,52% av serierna eftersom sannolikheten sprids över många närliggande tal, medan 484–516 täcker cirka 68,3%."
+      },
+      {
+        "question": "Vad är standardavvikelsen och hur tolkas z-värdet vid 1 000 kast?",
+        "answer": "För n = 1 000 oberoende 50/50-försök är standardavvikelsen σ = √(1000 × 0,25) = √250 ≈ 15,81 kast, motsvarande 1,58 procentenheter. Z-värdet delar avvikelsen (antalet krona minus 500) med 15,81 så att du direkt ser om resultatet ligger inom ±1σ, ±2σ eller ±3σ."
+      },
+      {
+        "question": "Finns CSV-export med alla tusen kast i rätt ordning för skolarbete?",
+        "answer": "Varje körning erbjuder urklippskopia, TXT-fil och CSV-export med två kolumner numrerade 1 till 1 000 tillsammans med varje kastresultat. Filen har UTF-8 BOM och öppnas direkt utan teckenfel i Excel, Google Kalkylark, Python och R."
+      },
+      {
+        "question": "Är långa sviter normala på 1 000 kast och hålls resultaten privata?",
+        "answer": "En längsta svit på 9 till 11 likadana sidor i rad är helt normal på tusen rättvisa kast, där en svit på minst 10 uppstår i över 62% av omgångarna. Varje kast använder förkastningsurval utan snedvridning via window.crypto.getRandomValues() lokalt i webbläsaren utan att något skickas till en server."
+      }
+    ],
+    "odds": {
+      "title": "Binomialfördelning för Slant 1000 Gånger & Konfidensintervall",
+      "intro": "Varje kast är ett oberoende likafördelat Bernoulliförsök med p = 0,5, så antalet krona följer B(1000, 0.5) med μ = 500 och σ = √250 ≈ 15,81. Vid n = 1 000 stämmer den diskreta kurvan mycket väl med den normala 68–95–99,7-regeln över 2^1000 ≈ 1,07×10^301 ordnade följder.",
+      "tableTitle": "Konfidensintervall och förväntade spann för B(1000, 0.5)",
+      "colBand": "Intervall / Mått",
+      "colHeadsRange": "Antal Krona",
+      "colShare": "Andel Krona",
+      "colProbability": "Sannolikhet",
+      "rowExact": "Exakt medelvärde (0σ)",
+      "rowSigma1": "Inom ±1σ (±15,81)",
+      "rowSigma2": "Inom ±2σ (±31,62)",
+      "rowSigma3": "Inom ±3σ (±47,43)",
+      "totalRowLabel": "Hela utfallsrummet",
+      "compareTitle": "Stora talens lag: 3/5 vs 10 vs 100 vs 1 000 kast",
+      "compareColPreset": "Förval",
+      "compareColSigma": "Medel μ · σ (σ/n)",
+      "compareColBand": "±2σ Andelsspann",
+      "compareColUse": "Bäst För",
+      "compareRows": [
+        {
+          "preset": "3 / 5 Kast",
+          "sigma": "μ = 1,5–2,5 · σ = 0,87–1,12",
+          "band": "Udda · 0% oavgjort",
+          "use": "Snabba bäst av 3- eller bäst av 5-avgöranden utan oavgjort."
+        },
+        {
+          "preset": "10 Kast",
+          "sigma": "μ = 5 · σ = 1,58 (15,81%)",
+          "band": "20,0%–80,0% (±30 pe)",
+          "use": "Exakta binomialtabeller över 1 024 utfall och korta övningar."
+        },
+        {
+          "preset": "100 Kast",
+          "sigma": "μ = 50 · σ = 5,00 (5,00%)",
+          "band": "40,0%–60,0% (±10 pe)",
+          "use": "10×10-klassrumsrutnät som visar varför exakt 50/50 är sällsynt."
+        },
+        {
+          "preset": "1 000 Kast",
+          "sigma": "μ = 500 · σ = 15,81 (1,58%)",
+          "band": "46,8%–53,2% (±3,2 pe)",
+          "use": "Laborationer kring stora talens lag, z-test och CSV-analys."
+        }
+      ],
+      "privacyHeading": "Oberoende Web Crypto-urval & Lokal Integritet",
+      "privacyNote": "Varje kast hämtar kryptografisk entropi från window.crypto.getRandomValues() med modulofri förkastningssampling, vilket garanterar tusen strikt oberoende 50/50 Bernoulliförsök utan Math.random. All statistik, svitanalys och CSV/TXT-export körs 100% lokalt i din webbläsare utan serveruppladdningar.",
+      "relatedLinksLabel": "Fler verktyg för mynt och sannolikhet:",
+      "linkMain": "Krona eller Klave",
+      "linkHundredTimes": "Singla slant 100 gånger",
+      "linkTenTimes": "Singla slant 10 gånger",
+      "linkFiveTimes": "Singla slant 5 gånger",
+      "linkD100": "d100 tärning"
     }
   }
 }

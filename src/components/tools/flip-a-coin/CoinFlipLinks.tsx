@@ -19,6 +19,7 @@ export async function CoinFlipLinks({ locale, currentPath = TOOL_PATH }: CoinFli
     { href: getCoinPresetPath(5), label: t('fiveTimes.name') },
     { href: getCoinPresetPath(10), label: t('tenTimes.name') },
     { href: getCoinPresetPath(100), label: t('hundredTimes.name') },
+    { href: getCoinPresetPath(1000), label: t('thousandTimes.name') },
   ].filter(({ href }) => href !== currentPath);
 
   return (

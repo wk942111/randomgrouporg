@@ -246,6 +246,18 @@
       "note": "Sur 10 lancers équilibrés, 5 Faces (24,61 %) est le résultat le plus probable, et 4 à 6 Faces représentent 65,63 % des séries.",
       "csvFlip": "Lancer",
       "csvResult": "Résultat"
+    },
+    "batch": {
+      "quickPresetsLabel": "Raccourcis rapides",
+      "previewIdleTitle": "{count} lancers indépendants",
+      "previewIdleHint": "Le mode rapide calcule localement les {count} tirages Web Crypto avec écart à la moyenne, score z, plus longues séries et export CSV/TXT.",
+      "deviationLabel": "Écart à {expected}",
+      "zScoreLabel": "Score standard (z)",
+      "longestSideStreak": "Plus longue série de {side}",
+      "sequenceTitle": "Aperçu de la séquence",
+      "sequenceSummary": "{shown} lancers affichés sur {total}",
+      "expandAll": "Afficher les {total}",
+      "collapsePreview": "Afficher les {count} premiers"
     }
   },
   "tenTimes": {
@@ -503,6 +515,143 @@
       "linkTenTimes": "Lancer une pièce 10 fois",
       "linkHundredTimes": "Lancer une pièce 100 fois",
       "linkYesNoWheel": "Roue Oui ou Non"
+    }
+  },
+  "thousandTimes": {
+    "name": "Lancer une pièce 1000 fois",
+    "title": "Lancer une pièce 1000 fois – Simulateur loi des grands nombres",
+    "subtitle": "Effectuez mille tirages équilibrés indépendants en un clic dans un tableau statistique léger affichant les pourcentages exacts, l’écart à 500, le score z, les séries maximales et l’export CSV ou TXT.",
+    "metaTitle": "Pièce 1000 fois – Loi des grands nombres et loi binomiale",
+    "metaDescription": "Simulez un lancer de pièce 1000 fois en ligne en un clic. Observez la loi des grands nombres, les intervalles de confiance, le score z, les séries et CSV.",
+    "seoKeywords": {
+      "primary": "pièce 1000 fois",
+      "secondary": [
+        "loi des grands nombres",
+        "loi binomiale",
+        "écart-type",
+        "export CSV"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Caractéristiques de Lancer une Pièce 1000 Fois et Statistiques",
+      "howTo": "Comment Simuler Mille Lancers de Pièce en Ligne",
+      "useCases": "Usages Courants du Tirage Pile ou Face en Ligne",
+      "faq": "Questions Fréquentes sur Lancer une Pièce 1000 Fois"
+    },
+    "directAnswer": "Lancer une pièce 1000 fois suit la loi binomiale symétrique B(1000, 0.5) avec une espérance de 500 faces et un écart-type σ = √250 ≈ 15,81. Environ 68,3 % des séries donnent 484–516 faces, 95,4 % donnent 468–532 et 99,7 % donnent 453–547 localement dans votre navigateur.",
+    "features": [
+      "Moteur rapide par lot de 1 000 lancers évitant de rendre 1 000 pièces 3D lourdes dans le DOM mobile",
+      "Pourcentages précis de face et pile, barre à repère central 50 %, écart à 500 et score z en temps réel",
+      "Détection automatique de la plus longue série consécutive de faces et de la plus longue série de piles",
+      "Aperçu compact des 100 premiers tirages avec option d’affichage complet et téléchargement TXT ou CSV",
+      "Épreuves de Bernoulli indépendantes via Web Crypto API dans le navigateur sans aucun envoi serveur"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espérance (μ)",
+        "value": "500 faces / 500 piles (50,0 %)"
+      },
+      {
+        "label": "Écart-type (σ)",
+        "value": "√250 ≈ 15,81 lancers (±1,58 %)"
+      },
+      {
+        "label": "Intervalle 95,4 % (±2σ)",
+        "value": "468–532 faces (46,8 %–53,2 %)"
+      },
+      {
+        "label": "Aléatoire et confidentialité",
+        "value": "Web Crypto local · 0 envoi"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Lancez le lot de mille tirages",
+        "description": "Cliquez sur « Lancer 1000 pièces » ou touchez la pièce virtuelle pour exécuter immédiatement mille tirages indépendants 50/50 sans ralentissement."
+      },
+      {
+        "title": "Lisez l’écart, le score z et les séries",
+        "description": "Consultez la barre de proportion, l’écart exact par rapport à 500, le score z en multiples de σ ainsi que les plus longues séries de chaque côté."
+      },
+      {
+        "title": "Parcourez ou exportez toute la séquence",
+        "description": "Inspectez les 100 premiers résultats ordonnés, dépliez les mille entrées si besoin ou utilisez Copier, Exporter TXT et Exporter CSV."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Comment mille tirages illustrent-ils la loi des grands nombres ?",
+        "answer": "L’augmentation de la taille d’échantillon illustre la loi des grands nombres en resserrant l’dispersion relative autour de 50 %. Pour 10 tirages l’intervalle ±2σ va de 20 % à 80 %, pour 100 tirages de 40 % à 60 %, et pour mille tirages 95,4 % des séries se concentrent entre 46,8 % et 53,2 %."
+      },
+      {
+        "question": "Quelle est la forme de la loi binomiale pour n = 1 000 lancers équilibrés ?",
+        "answer": "Mille épreuves équilibrées suivent la loi binomiale symétrique B(1000, 0.5) sur 2^1000 ≈ 1,07×10^301 séquences ordonnées. Obtenir exactement 500 faces n’a qu’une probabilité de 2,52 % car la masse se répartit sur de nombreux comptes voisins, tandis que 484–516 faces regroupent environ 68,3 % des cas."
+      },
+      {
+        "question": "Comment calculer l’écart-type et lire le score z sur mille tirages ?",
+        "answer": "Pour n = 1 000 essais indépendants à 50/50, l’écart-type vaut σ = √(1000 × 0,25) = √250 ≈ 15,81 lancers, soit 1,58 point de pourcentage. Le score z divise l’écart observé (nombre de faces moins 500) par 15,81 afin de situer instantanément votre série dans ±1σ, ±2σ ou ±3σ."
+      },
+      {
+        "question": "Puis-je obtenir un export CSV complet des mille résultats ordonnés ?",
+        "answer": "Chaque lot généré propose la copie dans le presse-papiers, le fichier TXT et un export CSV à deux colonnes numérotées de 1 à 1 000 indiquant chaque face ou pile dans l’ordre. Le fichier avec BOM UTF-8 s’ouvre directement dans Excel, Google Sheets, Python ou R."
+      },
+      {
+        "question": "Une longue série est-elle normale sur mille lancers et mes données restent-elles privées ?",
+        "answer": "Une plus longue série de 9 à 11 côtés identiques est tout à fait ordinaire sur mille tirages équilibrés, une série d’au moins 10 survenant dans plus de 62 % des lots. Chaque tirage repose sur un échantillonnage par rejet sans biais via window.crypto.getRandomValues() en local dans votre navigateur, sans envoi vers un serveur."
+      }
+    ],
+    "odds": {
+      "title": "Loi Binomiale de Pièce 1000 Fois et Tableau de Convergence",
+      "intro": "Chaque lancer constitue une épreuve de Bernoulli indépendante et identiquement distribuée avec p = 0,5, donc le total de faces suit B(1000, 0.5) de moyenne μ = 500 et d’écart-type σ = √250 ≈ 15,81. À n = 1 000, la courbe discrète suit fidèlement la règle normale 68–95–99,7 sur 2^1000 ≈ 1,07×10^301 séquences.",
+      "tableTitle": "Intervalles de confiance de B(1000, 0.5) et plages attendues",
+      "colBand": "Intervalle / Mesure",
+      "colHeadsRange": "Nombre de Faces",
+      "colShare": "Part de Faces",
+      "colProbability": "Probabilité",
+      "rowExact": "Moyenne exacte (0σ)",
+      "rowSigma1": "Dans ±1σ (±15,81)",
+      "rowSigma2": "Dans ±2σ (±31,62)",
+      "rowSigma3": "Dans ±3σ (±47,43)",
+      "totalRowLabel": "Espace complet",
+      "compareTitle": "Loi des grands nombres : 3/5 vs 10 vs 100 vs 1 000 tirages",
+      "compareColPreset": "Préréglage",
+      "compareColSigma": "Moyenne μ · σ (σ/n)",
+      "compareColBand": "Plage ±2σ (%)",
+      "compareColUse": "Idéal Pour",
+      "compareRows": [
+        {
+          "preset": "3 / 5 Tirages",
+          "sigma": "μ = 1,5–2,5 · σ = 0,87–1,12",
+          "band": "Impair · 0 % égalité",
+          "use": "Départages au meilleur des 3 ou des 5 avec vainqueur garanti."
+        },
+        {
+          "preset": "10 Tirages",
+          "sigma": "μ = 5 · σ = 1,58 (15,81 %)",
+          "band": "20,0 %–80,0 % (±30 pts)",
+          "use": "Tables binomiales exactes sur 1 024 issues et exercices courts."
+        },
+        {
+          "preset": "100 Tirages",
+          "sigma": "μ = 50 · σ = 5,00 (5,00 %)",
+          "band": "40,0 %–60,0 % (±10 pts)",
+          "use": "Grilles 10×10 en classe montrant pourquoi 50/50 exact reste rare."
+        },
+        {
+          "preset": "1 000 Tirages",
+          "sigma": "μ = 500 · σ = 15,81 (1,58 %)",
+          "band": "46,8 %–53,2 % (±3,2 pts)",
+          "use": "Démonstrations de la loi des grands nombres, tests z et analyses CSV."
+        }
+      ],
+      "privacyHeading": "Échantillonnage Web Crypto Indépendant et Confidentialité Locale",
+      "privacyNote": "Chaque tirage puise son entropie cryptographique dans window.crypto.getRandomValues() avec échantillonnage par rejet sans biais de modulo, garantissant mille épreuves de Bernoulli 50/50 strictement indépendantes sans Math.random. Tous les calculs, analyses de séries et exports CSV/TXT s’exécutent 100 % localement dans votre navigateur sans aucun transfert serveur.",
+      "relatedLinksLabel": "Autres outils de pièce et de probabilité :",
+      "linkMain": "Pile ou Face",
+      "linkHundredTimes": "Lancer une pièce 100 fois",
+      "linkTenTimes": "Lancer une pièce 10 fois",
+      "linkFiveTimes": "Lancer une pièce 5 fois",
+      "linkD100": "Dé d100"
     }
   }
 }
