@@ -1,0 +1,230 @@
+{
+  "name": "二項分布計算機",
+  "summary": "独立ベルヌーイ試行の二項確率 P(X=k)、累積確率、期待値・標準偏差、正規・ポアソン近似比較、1,000回 Web Crypto ローカルシミュレーションを即座に計算します。",
+  "seoKeywords": {
+    "primary": "二項分布計算機",
+    "secondary": [
+      "二項確率計算",
+      "累積二項確率",
+      "ベルヌーイ試行",
+      "確率質量関数"
+    ]
+  },
+  "meta": {
+    "title": "二項分布計算機 — 確率質量関数・累積確率オンライン計算",
+    "description": "無料の二項分布計算機。独立ベルヌーイ試行の確率質量関数 PMF・CDF、期待値、分散、正規・ポアソン近似誤差比較、1,000回ローカル模擬と CSV 出力に対応。"
+  },
+  "title": "二項分布計算機",
+  "subtitle": "独立ベルヌーイ試行の厳密な一点確率・累積確率・期待値・分散を算出し、正規近似やポアソン近似との誤差比較およびブラウザ内暗号論的乱数シミュレーションを実行します。",
+  "sectionTitles": {
+    "quickFacts": "主要仕様と計算パラメーター",
+    "howTo": "累積二項確率の計算手順",
+    "useCases": "ベルヌーイ試行と二項確率計算の活用例",
+    "faq": "二項分布計算機のよくある質問"
+  },
+  "directAnswer": "二項分布計算機は、1回あたりの成功確率が p で一定な n 回の独立ベルヌーイ試行において成功回数が k 回となる厳密な確率を算出します。n（1〜10,000）、p（0〜1）、目標 k を入力すると、単点確率・4種の累積確率・期待値・標準偏差・近似比較と1,000回 Web Crypto 模擬をブラウザ内で即座に得られます。",
+  "features": [
+    "Lanczos 対数ガンマで組合せを評価し、n = 10,000 まで階乗オーバーフローなし",
+    "PMF/CDF 切替棒グラフで選択裾を強調し、バーをクリックして k を即座に変更",
+    "コイン・サイコロ・A/Bテスト・ガチャ・4択クイズのプリセット搭載",
+    "±0.5 連続性補正付き正規近似・ポアソン近似との誤差と適用条件を自動表示",
+    "window.crypto.getRandomValues() の 1,000/10,000 回模擬と TXT/CSV 出力対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "試行回数上限 (n)",
+      "value": "1〜10,000 回の独立試行"
+    },
+    {
+      "label": "算出指標",
+      "value": "P(X=k)、P(X<k)、P(X≤k)、P(X>k)、P(X≥k)、μ、σ"
+    },
+    {
+      "label": "演算・乱数エンジン",
+      "value": "Lanczos 対数ガンマ + Web Crypto CSPRNG"
+    },
+    {
+      "label": "プライバシーと出力",
+      "value": "100% ブラウザ完結 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "n・p・k を入力（またはプリセット選択）",
+      "description": "試行回数 n（1〜10,000）、確率 p（0〜1）、目標 k（0〜n）を入力するか、コイン・サイコロ・A/B・ガチャ・クイズを選択します。"
+    },
+    {
+      "title": "厳密な PMF・累積確率・近似誤差を確認",
+      "description": "確率カードをクリックしてグラフ上の裾を強調し、期待値 np、分散 np(1−p)、正規・ポアソン差分を確認します。"
+    },
+    {
+      "title": "Web Crypto 模擬で検証し CSV 出力",
+      "description": "棒や行をクリックして k を切り替え、1,000/10,000 回のローカル模擬で大数の法則を確認して TXT/CSV で保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "コイン投げ・サイコロ・ベルヌーイ試行演習",
+      "description": "公正コイン10回で表が5回以上（62.30%）や4択20問の勘で6問以上正解（38.28%）を即座に検算できます。"
+    },
+    {
+      "title": "A/Bテスト転換率と累積二項確率の評価",
+      "description": "基準8%のページで100人中10件以上転換した上側確率（27.80%）から偶然の揺らぎか有意差かを判断できます。"
+    },
+    {
+      "title": "ガチャ排出率と二項確率計算の確認",
+      "description": "排出率2%で50回引いても確定ではなく、1回以上当選63.58%・未当選36.42%となる理由を数値で確認できます。"
+    },
+    {
+      "title": "品質管理の復元抽出と確率質量関数表",
+      "description": "大量ロット向けに PMF・CDF 分布表を CSV 出力し、離散厳密値とポアソン・正規近似の誤差を並べて検証できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "大きな試行回数 n で二項確率計算がオーバーフローしない仕組みは何ですか？",
+      "answer": "二項確率は C(n, k) × p^k × (1 − p)^(n − k) で定義されます。Lanczos 対数ガンマ関数を用いて対数空間で階乗を評価するため、n = 10,000 でも IEEE-754 浮動小数点オーバーフローを起こさず倍精度を維持します。"
+    },
+    {
+      "question": "独立ベルヌーイ試行が満たすべき4つの数学的条件は何ですか？",
+      "answer": "ベルヌーイ試行では、試行回数 n が固定（1〜10,000）であること、各回の結果が成功または失敗の2値のみであること、単回成功確率 p（0 ≤ p ≤ 1）が毎回一定であること、および各試行が統計的に独立であることが必須です。"
+    },
+    {
+      "question": "累積二項確率 P(X ≤ k) と P(X ≥ k) はどのように算出されますか？",
+      "answer": "累積二項確率は整数値ごとの厳密な確率質量関数（PMF）を直接加算して求めます。下側累積 P(X ≤ k) は x = 0 から k まで、上側累積 P(X ≥ k) は x = k から n までを足し合わせて桁落ちを防ぎます。"
+    },
+    {
+      "question": "正規近似とポアソン近似はどの条件で確率質量関数に近づきますか？",
+      "answer": "±0.5 の連続性補正を用いた正規近似は np ≥ 5 かつ n(1 − p) ≥ 5 の条件で精度が高くなり、ポアソン近似（λ = np）は n ≥ 20 かつ p ≤ 0.05 の希少事象で厳密値に接近します。"
+    },
+    {
+      "question": "二項分布と超幾何分布計算機はどのように使い分けますか？",
+      "answer": "二項分布は復元抽出や十分大きな母集団で成功確率が一定のモデルであり、超幾何分布は有限母集団 N からの非復元抽出を扱います。標本比 n / N が 5% を超える場合は超幾何分布が必須です。"
+    },
+    {
+      "question": "二項分布計算機は入力パラメーターや CSV データをサーバーへ送信しますか？",
+      "answer": "対数ガンマ計算、PMF/CDF グラフ描画、window.crypto.getRandomValues() によるベルヌーイ模擬、localStorage 保存、CSV 出力はすべてブラウザ内で100%ローカル処理され、外部サーバーへ一切送信されません。"
+    }
+  ],
+  "guide": {
+    "title": "厳密二項分布とポアソン近似・正規近似・超幾何分布の比較ガイド",
+    "intro": "この二項分布計算機は Lanczos 対数ガンマ演算と無偏 Web Crypto 模擬を組み合わせています。以下の表で各手法の境界と誤差を確認できます。",
+    "compareTableTitle": "二項分布・ポアソン近似・正規近似・超幾何分布の適用境界比較表",
+    "colMethod": "計算手法",
+    "colAssumptions": "前提条件",
+    "colParams": "パラメーター要件",
+    "colComplexity": "計算量",
+    "colUseCases": "主な適用シーン",
+    "methods": {
+      "exact": {
+        "name": "厳密二項分布（本ツール採用）",
+        "assumptions": "独立したベルヌーイ試行かつ成功確率 p が一定",
+        "useCases": "n ≤ 10,000 の全離散計算、歪んだ裾確率、A/Bテスト、ガチャ"
+      },
+      "poisson": {
+        "name": "ポアソン近似",
+        "assumptions": "平均発生率 λ = np で近似する独立希少事象",
+        "useCases": "低不良率の欠陥件数、低確率ガチャ（p ≤ 0.05）"
+      },
+      "normal": {
+        "name": "正規近似",
+        "assumptions": "±0.5 連続性補正付きの左右対称な鐘形曲線",
+        "useCases": "np ≥ 5 かつ n(1 − p) ≥ 5 を満たす大標本の中央付近"
+      },
+      "hypergeometric": {
+        "name": "超幾何分布",
+        "assumptions": "有限母集団 N からの非復元抽出（確率が毎回変動）",
+        "useCases": "カード初手確率、有限ロット抜取検査、抽選会検証"
+      }
+    },
+    "benchmarkTitle": "代表シナリオにおける厳密値とポアソン・正規近似の裾誤差比較",
+    "benchColScenario": "シナリオ",
+    "benchColParams": "パラメーター",
+    "benchColExact": "厳密二項確率",
+    "benchColPoisson": "ポアソン近似（差）",
+    "benchColNormal": "正規近似（差）",
+    "bench": {
+      "coin": "公正コイン10回、表が5回以上",
+      "gacha": "排出率2%で50連、1回以上当選",
+      "abTest": "基準8%・100人訪問、10件以上転換",
+      "quiz": "4択20問を勘で回答、6問以上正解"
+    },
+    "exampleTitle": "計算例：排出率 2% で 50 回試行（n = 50, p = 0.02）",
+    "exampleBody": "p = 0.02 で独立試行を 50 回行うと期待値 μ = 1.0000、標準偏差 σ = 0.9899 となり、P(X = 0) = 36.42%、P(X = 1) = 37.16%、P(X ≥ 1) = 63.58% です。np = 1 < 5 のため正規近似は 69.32%（+5.74 pp）と過大評価しますが、ポアソン近似は 63.21%（−0.37 pp）と高精度です。",
+    "privacyTitle": "対数ガンマの数値安定性とローカル完結プライバシー",
+    "privacyBody": "Lanczos 対数ガンマ関数を用いて対数領域で二項係数を求めることで、n = 10,000 までオーバーフローを防ぎつつ IEEE-754 倍精度を保ちます。数式計算と window.crypto.getRandomValues() 模擬はすべてブラウザ内メモリで完結し、外部送信は一切ありません。",
+    "relatedToolsPrompt": "非復元抽出の確率、コイントス、サイコロ、重み付き抽選が必要ですか？",
+    "linkHypergeometric": "超幾何分布計算機",
+    "linkCoinFlip": "コイントス",
+    "linkDiceRoller": "サイコロシミュレーター",
+    "linkWeightedPicker": "重み付きランダム選択"
+  },
+  "ui": {
+    "presetsHeading": "クイックプリセット",
+    "resetButton": "リセット",
+    "preset_coin": "コイン (10 / 0.5)",
+    "preset_dice": "サイコロ (12 / 1/6)",
+    "preset_abTest": "A/Bテスト (100 / 8%)",
+    "preset_gacha": "ガチャ (50 / 2%)",
+    "preset_quiz": "4択クイズ (20 / 25%)",
+    "labelTrialsN": "試行回数",
+    "hintTrialsN": "独立ベルヌーイ試行の合計回数（1〜10,000 の整数）。",
+    "labelProbP": "1回あたりの成功確率",
+    "hintProbP": "0〜1 の小数で入力（例：0.5 = 50%）。",
+    "labelTargetK": "目標成功回数",
+    "hintTargetK": "調べたい成功回数（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "現在の n に対する有効範囲：0〜{max}。",
+    "errorInvalidInput": "n と k には整数、p には 0〜1 の有効な小数を入力してください。",
+    "errorTrialsRange": "試行回数 n は 1〜10,000 の整数で指定してください。",
+    "errorProbRange": "成功確率 p は 0 ≤ p ≤ 1 の範囲で指定してください。",
+    "errorTargetRange": "目標成功回数 k は 0 ≤ k ≤ n の範囲で指定してください。",
+    "simHeading": "CSPRNG ベルヌーイ試行模擬",
+    "simDescription": "偏りのない window.crypto.getRandomValues() で独立試行を反復し、大数の法則を実測します。",
+    "simRunButton": "{trials} 回シミュレーション実行",
+    "resultsTitle": "厳密確率と分布結果",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "emptyState": "左側に有効なパラメーター n・p・k を入力すると厳密な二項確率が即座に表示されます。",
+    "probExactLabel": "ちょうど k 回成功",
+    "probAtLeastLabel": "k 回以上成功",
+    "probAtMostLabel": "k 回以下成功",
+    "probLessThanLabel": "k 回未満",
+    "probGreaterThanLabel": "k 回より多い",
+    "approxCardTitle": "P(X ≥ k) の近似比較",
+    "approxNormalLabel": "正規近似 (±0.5)",
+    "approxNormalFit": "np≥5・nq≥5 適合 · 差 {diff}",
+    "approxNormalCaution": "np<5 または nq<5 · 歪み注意",
+    "approxPoissonLabel": "ポアソン近似 (λ=np)",
+    "approxPoissonFit": "n≥20・p≤0.05 適合 · 差 {diff}",
+    "approxPoissonCaution": "希少事象基準外",
+    "statMean": "期待値 (μ)",
+    "statVariance": "分散 (σ²)",
+    "statStdDev": "標準偏差 (σ)",
+    "statMode": "最頻値",
+    "chartHeadingPmf": "確率質量関数グラフ (PMF)",
+    "chartHeadingCdf": "累積分布関数グラフ (CDF)",
+    "chartClickHint": "棒クリックで k を切替、上の確率カードクリックで裾領域を強調",
+    "legendHighlighted": "選択領域：",
+    "legendSimulated": "CSPRNG 実測値",
+    "simResultTitle": "実測結果（{trials} 回 CSPRNG 試行）",
+    "simColMetric": "指標",
+    "simColTheory": "理論値",
+    "simColObserved": "実測値",
+    "simColDiff": "差分",
+    "tableHeading": "PMF・CDF 完全分布表",
+    "tableCollapse": "先頭 12 行のみ表示",
+    "tableExpandAll": "全 {count} 行を表示",
+    "tableColSim": "実測",
+    "txtHeader": "二項分布結果 (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG 模擬 ({trials} 回): P(X=k)={exact}, P(X>=k)={atLeast}, 実測平均={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "実測回数",
+    "csvSimProb": "実測確率"
+  }
+}

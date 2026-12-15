@@ -1,0 +1,230 @@
+{
+  "name": "Binomial Distribution Calculator",
+  "summary": "Calculate exact binomial probabilities P(X=k), cumulative tails, mean, variance, normal/Poisson approximations, and 1,000-trial Web Crypto simulations locally.",
+  "seoKeywords": {
+    "primary": "binomial distribution calculator",
+    "secondary": [
+      "binomial probability formula",
+      "cumulative binomial probability",
+      "Bernoulli trials",
+      "PMF and CDF"
+    ]
+  },
+  "meta": {
+    "title": "Binomial Distribution Calculator — PMF and CDF",
+    "description": "Free binomial distribution calculator for Bernoulli trials. Compute exact PMF and CDF, mean, variance, Normal or Poisson approximations, and CSV tables."
+  },
+  "title": "Binomial Distribution Calculator",
+  "subtitle": "Compute exact probability mass, cumulative tails, expected value, variance, and Normal or Poisson approximations for independent Bernoulli trials with browser-local Web Crypto simulation.",
+  "sectionTitles": {
+    "quickFacts": "Binomial Calculator Key Specifications",
+    "howTo": "How to Compute Cumulative Binomial Probability",
+    "useCases": "Bernoulli Trials & Binomial Probability Formula Uses",
+    "faq": "Binomial Distribution Calculator FAQ"
+  },
+  "directAnswer": "A binomial distribution calculator computes exact probabilities for k successes across n independent Bernoulli trials, each with fixed success probability p. Enter n from 1 to 10,000, p between 0 and 1, and target k to get P(X=k), cumulative tails, mean, standard deviation, approximations, and 1,000-trial Web Crypto simulations locally.",
+  "features": [
+    "Lanczos log-gamma engine evaluating exact binomial PMF and CDF without factorial overflow for n up to 10,000",
+    "Interactive dual PMF and CDF bar chart highlighting any selected tail region where clicking a bar updates target k instantly",
+    "Built-in presets for fair coin flips, dice rolls, A/B test conversion rates, gacha drop rates, and multiple-choice guessing",
+    "Live comparison against Normal approximation (with ±0.5 continuity correction) and Poisson approximation with rule-of-thumb checks",
+    "Empirical 1,000-trial or 10,000-trial Bernoulli simulator backed by window.crypto.getRandomValues() plus one-click copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Trials Limit (n)",
+      "value": "1 to 10,000 independent trials"
+    },
+    {
+      "label": "Outputs Computed",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Precision Engine",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Enter trials n, success rate p, and target k (or pick a preset)",
+      "description": "Set independent trial count n (1–10,000), single-trial probability p (0–1), and target successes k (0–n), or click a preset for coins, dice, A/B testing, gacha drops, or quizzes."
+    },
+    {
+      "title": "Inspect exact PMF, cumulative tails, and approximations",
+      "description": "Click any of the five probability cards to shade its tail on the PMF/CDF chart, while checking expected value np, variance np(1−p), standard deviation, and Normal or Poisson accuracy."
+    },
+    {
+      "title": "Verify with Web Crypto simulation and export CSV",
+      "description": "Click any chart bar or table row to switch k, run 1,000 or 10,000 browser-local Bernoulli simulations to observe the Law of Large Numbers, and download the full distribution as TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Coin flips, dice rolls, and classroom Bernoulli trials",
+      "description": "Verify textbook problems such as getting at least 5 heads in 10 fair coin flips (62.30%) or guessing 6 or more answers right on a 20-question 4-choice quiz (38.28%)."
+    },
+    {
+      "title": "A/B test conversions and cumulative binomial probability",
+      "description": "Evaluate whether observing 10 or more conversions among 100 independent visitors at an 8% baseline rate (27.80%) is normal random noise or statistically unusual."
+    },
+    {
+      "title": "Gacha drop rates and binomial probability formula checks",
+      "description": "Measure why 50 independent pulls at a 2% drop rate give a 63.58% chance of at least 1 hit and a 36.42% chance of zero hits rather than a 100% guarantee."
+    },
+    {
+      "title": "Quality assurance and PMF and CDF inspection tables",
+      "description": "Generate exportable CSV probability tables for large-batch defect sampling with replacement, comparing exact binomial tails directly against Poisson and Normal approximations."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the binomial probability formula avoid overflow for large n?",
+      "answer": "Binomial probability equals C(n, k) multiplied by p^k and (1 − p)^(n − k). Evaluating logarithms of factorials via the Lanczos log-gamma function prevents IEEE-754 overflow up to n = 10,000 while preserving full double precision."
+    },
+    {
+      "question": "What conditions must independent Bernoulli trials satisfy?",
+      "answer": "Bernoulli trials require a fixed trial count n (1 to 10,000), exactly two mutually exclusive outcomes (success or failure), constant success probability p (0 ≤ p ≤ 1) on every trial, and statistical independence between trials."
+    },
+    {
+      "question": "How are cumulative binomial probability tails P(X ≤ k) and P(X ≥ k) computed?",
+      "answer": "Cumulative binomial probability sums exact discrete PMF terms across integer outcomes. Lower tail P(X ≤ k) sums x from 0 through k, while upper tail P(X ≥ k) sums x from k through n."
+    },
+    {
+      "question": "When are Normal and Poisson approximations close to exact PMF and CDF values?",
+      "answer": "Normal approximation with ±0.5 continuity correction stays close when both np ≥ 5 and n(1 − p) ≥ 5, whereas Poisson approximation (λ = np) fits rare events with n ≥ 20 and p ≤ 0.05."
+    },
+    {
+      "question": "How does a binomial model differ from a hypergeometric calculator?",
+      "answer": "Binomial modeling assumes constant success probability with replacement or an effectively infinite population, while hypergeometric modeling tracks changing odds when drawing without replacement from a finite population exceeding 5% sampling ratio (n / N > 0.05)."
+    },
+    {
+      "question": "Does the binomial distribution calculator upload my inputs or simulation results?",
+      "answer": "Every log-gamma calculation, PMF/CDF chart update, window.crypto.getRandomValues() Bernoulli simulation, localStorage preference, and CSV export runs 100% inside your browser with zero server uploads."
+    }
+  ],
+  "guide": {
+    "title": "Exact Binomial vs. Poisson, Normal & Hypergeometric Guide",
+    "intro": "Behind this binomial distribution calculator is Lanczos log-gamma arithmetic paired with unbiased Web Crypto simulation. Use the reference tables below to choose between exact binomial calculation and common approximations.",
+    "compareTableTitle": "Binomial, Poisson, Normal & Hypergeometric Boundary Comparison",
+    "colMethod": "Method",
+    "colAssumptions": "Core Assumptions",
+    "colParams": "Parameter Bounds",
+    "colComplexity": "Complexity",
+    "colUseCases": "Typical Use Cases",
+    "methods": {
+      "exact": {
+        "name": "Exact Binomial (Used Here)",
+        "assumptions": "Independent Bernoulli trials with constant probability p",
+        "useCases": "All discrete n ≤ 10,000, skewed tails, A/B tests, drop rates"
+      },
+      "poisson": {
+        "name": "Poisson Approximation",
+        "assumptions": "Rare independent events approximated by rate λ = np",
+        "useCases": "Low-rate defect counts, rare gacha pulls (p ≤ 0.05)"
+      },
+      "normal": {
+        "name": "Normal Approximation",
+        "assumptions": "Bell-shaped symmetric curve with ±0.5 continuity correction",
+        "useCases": "Large balanced samples where np ≥ 5 and n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Hypergeometric",
+        "assumptions": "Without-replacement draws from a finite population N",
+        "useCases": "Card decks, finite QA lots, and multi-ticket raffles"
+      }
+    },
+    "benchmarkTitle": "Exact Binomial vs. Poisson & Normal Tail Benchmarks",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parameters",
+    "benchColExact": "Exact Binomial",
+    "benchColPoisson": "Poisson Approx (Diff)",
+    "benchColNormal": "Normal Approx (Diff)",
+    "bench": {
+      "coin": "10 fair coin flips, at least 5 heads",
+      "gacha": "50 pulls at 2% drop rate, at least 1 hit",
+      "abTest": "100 visitors at 8% baseline, at least 10 conversions",
+      "quiz": "20 4-choice questions guessed, at least 6 right"
+    },
+    "exampleTitle": "Worked Example: 50 Pulls at a 2% Drop Rate (n = 50, p = 0.02)",
+    "exampleBody": "Running 50 independent trials at p = 0.02 yields μ = 1.0000 and σ = 0.9899, with P(X = 0) = 36.42%, P(X = 1) = 37.16%, and P(X ≥ 1) = 63.58%. Because np = 1 is below 5, Normal approximation overestimates P(X ≥ 1) at 69.32% (+5.74 pp), while Poisson stays close at 63.21% (−0.37 pp).",
+    "privacyTitle": "Log-Gamma Stability & Local Zero-Upload Privacy",
+    "privacyBody": "Computing binomial coefficients in log space via Lanczos log-gamma avoids overflow up to n = 10,000 with full IEEE-754 accuracy. Both exact formulas and window.crypto.getRandomValues() simulations run locally in browser memory with zero network uploads.",
+    "relatedToolsPrompt": "Need without-replacement odds, coin flips, dice rolls, or weighted sampling?",
+    "linkHypergeometric": "Hypergeometric Calculator",
+    "linkCoinFlip": "Flip a Coin",
+    "linkDiceRoller": "Dice Roller",
+    "linkWeightedPicker": "Weighted Random Picker"
+  },
+  "ui": {
+    "presetsHeading": "Quick presets",
+    "resetButton": "Reset",
+    "preset_coin": "Coin (10 / 0.5)",
+    "preset_dice": "d6 Sixes (12 / 1/6)",
+    "preset_abTest": "A/B Test (100 / 8%)",
+    "preset_gacha": "Gacha (50 / 2%)",
+    "preset_quiz": "Quiz (20 / 25%)",
+    "labelTrialsN": "Number of trials",
+    "hintTrialsN": "Total independent Bernoulli trials (1–10,000).",
+    "labelProbP": "Success probability",
+    "hintProbP": "Single-trial probability as a decimal from 0 to 1 (e.g. 0.5 = 50%).",
+    "labelTargetK": "Target successes",
+    "hintTargetK": "Desired number of successes (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Valid integer outcomes for current n: 0 to {max}.",
+    "errorInvalidInput": "Enter valid whole numbers for n and k, and a decimal from 0 to 1 for p.",
+    "errorTrialsRange": "Number of trials n must be an integer between 1 and 10,000.",
+    "errorProbRange": "Success probability p must satisfy 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Target successes k must satisfy 0 ≤ k ≤ n.",
+    "simHeading": "CSPRNG Bernoulli simulator",
+    "simDescription": "Observe the Law of Large Numbers with unbiased window.crypto.getRandomValues() Bernoulli trials.",
+    "simRunButton": "Run {trials} Simulations",
+    "resultsTitle": "Exact probabilities & distribution",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Enter valid parameters n, p, and k on the left to compute exact binomial probabilities.",
+    "probExactLabel": "Exactly k successes",
+    "probAtLeastLabel": "At least k successes",
+    "probAtMostLabel": "At most k successes",
+    "probLessThanLabel": "Fewer than k",
+    "probGreaterThanLabel": "More than k",
+    "approxCardTitle": "Approximations for P(X ≥ k)",
+    "approxNormalLabel": "Normal (±0.5)",
+    "approxNormalFit": "np≥5 & nq≥5 · Diff {diff}",
+    "approxNormalCaution": "np<5 or nq<5 · Skewed tail",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 & p≤0.05 · Diff {diff}",
+    "approxPoissonCaution": "Outside rare-event bound",
+    "statMean": "Expected value (μ)",
+    "statVariance": "Variance (σ²)",
+    "statStdDev": "Std. dev (σ)",
+    "statMode": "Mode",
+    "chartHeadingPmf": "Probability mass function (PMF)",
+    "chartHeadingCdf": "Cumulative distribution function (CDF)",
+    "chartClickHint": "Click any bar to change k; click any card above to highlight its tail",
+    "legendHighlighted": "Selected region:",
+    "legendSimulated": "CSPRNG simulated",
+    "simResultTitle": "Empirical results ({trials} CSPRNG trials)",
+    "simColMetric": "Metric",
+    "simColTheory": "Theory",
+    "simColObserved": "Simulated",
+    "simColDiff": "Difference",
+    "tableHeading": "Complete PMF & CDF table",
+    "tableCollapse": "Show first 12 rows",
+    "tableExpandAll": "Show all {count} rows",
+    "tableColSim": "Simulated",
+    "txtHeader": "Binomial Distribution (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG Simulation ({trials} trials): P(X=k)={exact}, P(X>=k)={atLeast}, Mean={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Simulated Hits",
+    "csvSimProb": "Simulated Probability"
+  }
+}

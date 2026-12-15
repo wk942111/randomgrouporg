@@ -1,0 +1,230 @@
+{
+  "name": "Binomiale Calculator",
+  "summary": "Bereken exacte binomiale kansen P(X=k), cumulatieve staarten, verwachtingswaarde, variantie, Normaal-/Poisson-benadering en 1.000 Web Crypto-simulaties lokaal.",
+  "seoKeywords": {
+    "primary": "binomiale calculator",
+    "secondary": [
+      "binomiale verdeling",
+      "Bernoulli-experimenten",
+      "cumulatieve kans",
+      "kansmassafunctie"
+    ]
+  },
+  "meta": {
+    "title": "Binomiale Calculator — Binomiale Verdeling, PMF & CDF",
+    "description": "Gratis binomiale calculator voor Bernoulli-experimenten. Bereken exacte PMF en CDF, gemiddelde, variantie, Normaal- en Poisson-benadering en CSV-export."
+  },
+  "title": "Binomiale Calculator",
+  "subtitle": "Bereken exacte puntkansen, cumulatieve staarten, verwachtingswaarde, variantie en Normaal- of Poisson-benaderingen voor onafhankelijke Bernoulli-experimenten met lokale Web Crypto-simulatie.",
+  "sectionTitles": {
+    "quickFacts": "Binomiale Calculator Specificaties",
+    "howTo": "Hoe Bereken Je een Cumulatieve Kans?",
+    "useCases": "Bernoulli-experimenten en Binomiale Verdeling in de Praktijk",
+    "faq": "Binomiale Calculator Veelgestelde Vragen"
+  },
+  "directAnswer": "Een binomiale calculator berekent de exacte kans op k successen bij n onafhankelijke Bernoulli-experimenten met vaste succeskans p. Vul n van 1 tot 10.000, p tussen 0 en 1 en doelwaarde k in voor P(X=k), cumulatieve staarten, gemiddelde, standaardafwijking, benaderingen en 1.000 lokale simulaties.",
+  "features": [
+    "Lanczos log-gamma-engine berekent exacte PMF en CDF zonder faculteit-overflow voor n tot 10.000 in IEEE-754-precisie",
+    "Interactieve staafgrafiek schakelbaar tussen PMF en CDF met staartmarkering; klik op een staaf om k direct te wijzigen",
+    "Ingebouwde presets voor muntworp, dobbelsteen, A/B-testconversie, gacha-dropkansen en meerkeuzetoets",
+    "Directe vergelijking met Normaalbenadering (±0,5 continuïteitscorrectie) en Poisson-benadering inclusief vuistregelcheck",
+    "1.000- of 10.000-voudige Bernoulli-simulator via window.crypto.getRandomValues() plus kopiëren en TXT/CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limiet experimenten (n)",
+      "value": "1 tot 10.000 onafhankelijke pogingen"
+    },
+    {
+      "label": "Berekende waarden",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Reken- & toevalsengine",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacy & export",
+      "value": "100% lokaal in browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Vul n, succeskans p en doel k in (of kies een preset)",
+      "description": "Geef het aantal pogingen n (1–10.000), de kans p (0–1) en het aantal successen k (0–n) op, of kies een preset voor munt, dobbelsteen, A/B-test, gacha of quiz."
+    },
+    {
+      "title": "Bekijk exacte PMF, cumulatieve staarten en benaderingen",
+      "description": "Klik op een van de vijf kanskaarten om de bijbehorende staart in het PMF/CDF-diagram te markeren en controleer μ = np, σ² = np(1−p) en de afwijking van Normaal en Poisson."
+    },
+    {
+      "title": "Verifieer met Web Crypto-simulatie en exporteer naar CSV",
+      "description": "Klik op een grafiekstaaf of tabelrij om k aan te passen, start 1.000 of 10.000 lokale Bernoulli-simulaties voor de wet van de grote aantallen en download TXT of CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Muntworpen, dobbelstenen en Bernoulli-experimenten op school",
+      "description": "Controleer lesopgaven zoals minstens 5 keer kop bij 10 eerlijke muntworpen (62,30%) of minstens 6 goede gokken bij een 20-vragentoets met 4 antwoordopties (38,28%)."
+    },
+    {
+      "title": "A/B-testconversies en cumulatieve kans beoordelen",
+      "description": "Toets of 10 of meer conversies onder 100 onafhankelijke bezoekers bij een basispercentage van 8% (exacte bovenstaart 27,80%) binnen normale toevalsspreiding valt."
+    },
+    {
+      "title": "Gacha-dropkansen en binomiale verdeling doorrekenen",
+      "description": "Zie waarom 50 onafhankelijke pogingen met 2% kans precies 63,58% kans op minstens 1 treffer en 36,42% kans op nul treffers opleveren in plaats van 100% zekerheid."
+    },
+    {
+      "title": "Kwaliteitscontrole en exporteerbare kansmassafunctie-tabellen",
+      "description": "Genereer volledige CSV-tabellen voor grootschalige steekproeven met teruglegging en vergelijk exacte binomiale staarten rechtstreeks met Poisson- en Normaalbenaderingen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe voorkomt de binomiale verdeling overflow bij grote waarden van n?",
+      "answer": "De binomiale kans is gelijk aan C(n, k) maal p^k en (1 − p)^(n − k). Door logaritmen van faculteiten met de Lanczos log-gamma-functie te berekenen blijft IEEE-754-precisie zonder overflow behouden tot n = 10.000."
+    },
+    {
+      "question": "Aan welke voorwaarden moeten onafhankelijke Bernoulli-experimenten voldoen?",
+      "answer": "Bernoulli-experimenten vereisen een vast aantal pogingen n (1 tot 10.000), exact twee uitsluitende uitkomsten (succes of mislukking), een constante kans p (0 ≤ p ≤ 1) per poging en onderlinge onafhankelijkheid."
+    },
+    {
+      "question": "Hoe wordt de cumulatieve kans P(X ≤ k) en P(X ≥ k) berekend?",
+      "answer": "De cumulatieve kans telt exacte discrete termen van de kansmassafunctie op over gehele uitkomsten: P(X ≤ k) sommeert x van 0 tot en met k, terwijl P(X ≥ k) sommeert van k tot en met n."
+    },
+    {
+      "question": "Wanneer benaderen Normaal en Poisson de exacte kansmassafunctie nauwkeurig?",
+      "answer": "De Normaalbenadering met ±0,5 continuïteitscorrectie werkt nauwkeurig zodra np ≥ 5 en n(1 − p) ≥ 5, terwijl de Poisson-benadering (λ = np) goed aansluit bij zeldzame gebeurtenissen met n ≥ 20 en p ≤ 0,05."
+    },
+    {
+      "question": "Wat is het verschil tussen een binomiale en een hypergeometrische calculator?",
+      "answer": "Het binomiale model gaat uit van constante kans met teruglegging of een zeer grote populatie, terwijl het hypergeometrische model vereist is bij trekken zonder teruglegging zodra de steekproef boven 5% van een eindige populatie komt (n / N > 0,05)."
+    },
+    {
+      "question": "Verstuurt de binomiale calculator mijn invoer of CSV-bestanden naar een server?",
+      "answer": "Elke log-gamma-berekening, PMF/CDF-grafiekupdate, window.crypto.getRandomValues()-simulatie, localStorage-instelling en CSV-export draait 100% lokaal in je browser zonder enige serverupload."
+    }
+  ],
+  "guide": {
+    "title": "Naslag: Exacte Binomiale vs. Poisson-, Normaal- & Hypergeometrische Verdeling",
+    "intro": "Achter deze binomiale calculator werken Lanczos log-gamma-berekeningen en zuivere Web Crypto-simulaties. Gebruik de onderstaande tabellen om exacte berekening en benaderingen te vergelijken.",
+    "compareTableTitle": "Toepassingsgrenzen: Binomiaal, Poisson, Normaal & Hypergeometrisch",
+    "colMethod": "Methode",
+    "colAssumptions": "Kernaannames",
+    "colParams": "Parametergrenzen",
+    "colComplexity": "Complexiteit",
+    "colUseCases": "Typische toepassingen",
+    "methods": {
+      "exact": {
+        "name": "Exact Binomiaal (Hier gebruikt)",
+        "assumptions": "Onafhankelijke Bernoulli-pogingen met vaste kans p",
+        "useCases": "Alle discrete n ≤ 10.000, scheve staarten, A/B-tests, gacha"
+      },
+      "poisson": {
+        "name": "Poisson-benadering",
+        "assumptions": "Zeldzame onafhankelijke gebeurtenissen met tempo λ = np",
+        "useCases": "Lage defectpercentages en zeldzame trekkingen (p ≤ 0,05)"
+      },
+      "normal": {
+        "name": "Normaalbenadering",
+        "assumptions": "Symmetrische klokkromme met ±0,5 continuïteitscorrectie",
+        "useCases": "Grote gebalanceerde steekproeven met np ≥ 5 en n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Hypergeometrisch",
+        "assumptions": "Trekken zonder teruglegging uit eindige populatie N",
+        "useCases": "Kaartspellen, eindige QA-partijen en loterijen"
+      }
+    },
+    "benchmarkTitle": "Staartafwijkingen: Exact Binomiaal vs. Poisson & Normaal",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parameters",
+    "benchColExact": "Exact Binomiaal",
+    "benchColPoisson": "Poisson (Verschil)",
+    "benchColNormal": "Normaal (Verschil)",
+    "bench": {
+      "coin": "10 eerlijke muntworpen, minstens 5 keer kop",
+      "gacha": "50 pogingen met 2% kans, minstens 1 treffer",
+      "abTest": "100 bezoekers bij 8% basis, minstens 10 conversies",
+      "quiz": "20 vierkeuzevragen gokken, minstens 6 goed"
+    },
+    "exampleTitle": "Uitgewerkt voorbeeld: 50 pogingen bij 2% kans (n = 50, p = 0,02)",
+    "exampleBody": "Vijftig onafhankelijke pogingen met p = 0,02 geven μ = 1,0000 en σ = 0,9899, met P(X = 0) = 36,42%, P(X = 1) = 37,16% en P(X ≥ 1) = 63,58%. Omdat np = 1 kleiner is dan 5, overschat Normaal P(X ≥ 1) met 69,32% (+5,74 pp), terwijl Poisson dichtbij blijft op 63,21% (−0,37 pp).",
+    "privacyTitle": "Log-Gamma Stabiliteit & 100% Lokale Privacy Zonder Uploads",
+    "privacyBody": "Het berekenen van binomiaalcoëfficiënten in logaritmische ruimte via Lanczos log-gamma voorkomt overflow tot n = 10.000 met volledige IEEE-754-precisie. Zowel de formules als window.crypto.getRandomValues()-simulaties draaien lokaal in browsergeheugen zonder netwerkverkeer.",
+    "relatedToolsPrompt": "Kansen zonder teruglegging, munt opgooien, dobbelstenen of gewogen loting nodig?",
+    "linkHypergeometric": "Hypergeometrische Calculator",
+    "linkCoinFlip": "Munt Opgooien",
+    "linkDiceRoller": "Dobbelsteen Gooien",
+    "linkWeightedPicker": "Gewogen Willekeurige Kiezer"
+  },
+  "ui": {
+    "presetsHeading": "Snelle presets",
+    "resetButton": "Resetten",
+    "preset_coin": "Munt (10 / 0,5)",
+    "preset_dice": "d6 Zessen (12 / 1/6)",
+    "preset_abTest": "A/B-test (100 / 8%)",
+    "preset_gacha": "Gacha (50 / 2%)",
+    "preset_quiz": "Quiz (20 / 25%)",
+    "labelTrialsN": "Aantal pogingen",
+    "hintTrialsN": "Totaal onafhankelijke Bernoulli-pogingen (1–10.000).",
+    "labelProbP": "Succeskans",
+    "hintProbP": "Kans per poging als decimaal van 0 tot 1 (bv. 0.5 = 50%).",
+    "labelTargetK": "Gewenste successen",
+    "hintTargetK": "Aantal successen om te toetsen (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Geldige gehele waarden voor huidige n: 0 tot {max}.",
+    "errorInvalidInput": "Vul geldige gehele getallen in voor n en k, en een decimaal van 0 tot 1 voor p.",
+    "errorTrialsRange": "Het aantal pogingen n moet een geheel getal tussen 1 en 10.000 zijn.",
+    "errorProbRange": "Succeskans p moet voldoen aan 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Gewenste successen k moet voldoen aan 0 ≤ k ≤ n.",
+    "simHeading": "CSPRNG Bernoulli-simulator",
+    "simDescription": "Bekijk de wet van de grote aantallen met zuivere window.crypto.getRandomValues()-pogingen.",
+    "simRunButton": "{trials} simulaties starten",
+    "resultsTitle": "Exacte kansen & verdeling",
+    "copyButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "emptyState": "Vul links geldige parameters n, p en k in om exacte binomiale kansen te berekenen.",
+    "probExactLabel": "Exact k successen",
+    "probAtLeastLabel": "Minstens k successen",
+    "probAtMostLabel": "Hoogstens k successen",
+    "probLessThanLabel": "Minder dan k",
+    "probGreaterThanLabel": "Meer dan k",
+    "approxCardTitle": "Benaderingen voor P(X ≥ k)",
+    "approxNormalLabel": "Normaal (±0,5)",
+    "approxNormalFit": "np≥5 & nq≥5 · Verschil {diff}",
+    "approxNormalCaution": "np<5 of nq<5 · Scheve staart",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 & p≤0,05 · Verschil {diff}",
+    "approxPoissonCaution": "Buiten zeldzaam-grens",
+    "statMean": "Verwachting (μ)",
+    "statVariance": "Variantie (σ²)",
+    "statStdDev": "Standaardafw. (σ)",
+    "statMode": "Modus",
+    "chartHeadingPmf": "Kansmassafunctie (PMF)",
+    "chartHeadingCdf": "Cumulatieve verdelingsfunctie (CDF)",
+    "chartClickHint": "Klik op een staaf voor k; klik op een kaart boven om de staart te markeren",
+    "legendHighlighted": "Geselecteerd gebied:",
+    "legendSimulated": "CSPRNG gesimuleerd",
+    "simResultTitle": "Empirische resultaten ({trials} CSPRNG-pogingen)",
+    "simColMetric": "Maatstaf",
+    "simColTheory": "Theorie",
+    "simColObserved": "Gesimuleerd",
+    "simColDiff": "Verschil",
+    "tableHeading": "Volledige PMF- & CDF-tabel",
+    "tableCollapse": "Toon eerste 12 rijen",
+    "tableExpandAll": "Toon alle {count} rijen",
+    "tableColSim": "Gesimuleerd",
+    "txtHeader": "Binomiale Verdeling (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG-simulatie ({trials} pogingen): P(X=k)={exact}, P(X>=k)={atLeast}, Gemiddelde={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Gesimuleerde Treffers",
+    "csvSimProb": "Gesimuleerde Kans"
+  }
+}

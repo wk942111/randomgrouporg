@@ -1,0 +1,230 @@
+{
+  "name": "二項分布計算機",
+  "summary": "線上精準計算二項分布機率 P(X=k)、累積尾機率、期望值、變異數、常態/卜瓦松近似對比與 1,000 次 Web Crypto 本機伯努利模擬。",
+  "seoKeywords": {
+    "primary": "二項分布計算機",
+    "secondary": [
+      "二項機率公式",
+      "累積二項機率",
+      "伯努利試驗",
+      "機率質量函數"
+    ]
+  },
+  "meta": {
+    "title": "二項分布計算機 — 線上計算機率質量函數與累積機率",
+    "description": "免費線上二項分布計算機，針對獨立伯努利試驗精準求解機率質量函數 PMF、CDF、期望值、標準差、常態與卜瓦松近似對比，支援本機模擬與 CSV 匯出。"
+  },
+  "title": "二項分布計算機",
+  "subtitle": "針對獨立伯努利試驗精準求解單點機率、累積尾機率、期望值與變異數，同步對比常態與卜瓦松近似誤差，並提供 100% 瀏覽器本機加密隨機模擬驗證。",
+  "sectionTitles": {
+    "quickFacts": "核心參數與計算規格",
+    "howTo": "如何線上計算累積二項機率",
+    "useCases": "伯努利試驗與二項機率公式典型情境",
+    "faq": "二項分布計算機常見問題"
+  },
+  "directAnswer": "二項分布計算機用於精確求解 n 次獨立伯努利試驗中恰好或累計出現 k 次成功的機率，每次試驗成功機率固定為 p。輸入 1 至 10,000 的試驗次數 n、0 至 1 的機率 p 與目標次數 k，即可在瀏覽器本機取得精確單點機率、四項累積尾機率、期望值、變異數、近似誤差對比及 1,000 次加密隨機模擬。",
+  "features": [
+    "Lanczos 對數伽馬演算法在對數空間求解組合數，n 高達 10,000 零階乘溢位",
+    "即時 PMF/CDF 雙視圖互動長條圖，高亮所選尾部，點擊長條切換目標 k",
+    "內建擲硬幣、擲骰子、A/B 測試、抽卡掉率與猜題預設，一鍵驗證",
+    "即時對比 ±0.5 連續性修正常態近似與卜瓦松近似誤差，自動判定適用門檻",
+    "基於 window.crypto.getRandomValues() 的 1,000/10,000 次模擬，支援複製與 TXT/CSV 匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "試驗次數上限 (n)",
+      "value": "1 至 10,000 次獨立試驗"
+    },
+    {
+      "label": "核心輸出指標",
+      "value": "P(X=k)、P(X<k)、P(X≤k)、P(X>k)、P(X≥k)、μ、σ"
+    },
+    {
+      "label": "精度與隨機引擎",
+      "value": "Lanczos 對數伽馬 + Web Crypto CSPRNG"
+    },
+    {
+      "label": "隱私與匯出格式",
+      "value": "100% 瀏覽器本機運算 · TXT 與 CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "輸入 n、p 與 k（或選用預設）",
+      "description": "填寫試驗次數 n（1–10,000）、機率 p（0–1）和目標 k（0–n），或點選硬幣、骰子、A/B 測試、抽卡、猜題預設。"
+    },
+    {
+      "title": "檢視精確機率與近似對比",
+      "description": "點擊任意機率卡片高亮 PMF/CDF 對應區間，同時核對期望值 np、變異數 np(1−p) 以及常態與卜瓦松偏差。"
+    },
+    {
+      "title": "執行本機模擬並匯出 CSV",
+      "description": "點擊長條或表格列切換 k，執行 1,000/10,000 次本機伯努利模擬驗證大數法則，並匯出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "擲硬幣、擲骰子與課堂伯努利試驗",
+      "description": "核對連擲 10 次公平硬幣至少 5 次正面（62.30%）或在 20 題四選一中猜對至少 6 題（38.28%）。"
+    },
+    {
+      "title": "A/B 測試轉換率與累積二項機率",
+      "description": "評估基準 8% 下 100 名訪客出現 10 次以上轉換（27.80%）屬於隨機波動或是顯著提升。"
+    },
+    {
+      "title": "抽卡掉率評估與二項機率公式",
+      "description": "解釋為何 2% 掉率連抽 50 次有 63.58% 至少命中 1 次、36.42% 完全落空，而非 100% 必中。"
+    },
+    {
+      "title": "品質檢驗與機率質量函數報表",
+      "description": "匯出大批量有放回抽檢的 PMF/CDF CSV 表格，直接對比卜瓦松近似與常態近似誤差。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "二項機率公式在大試驗次數 n 下如何避免階乘溢位？",
+      "answer": "二項機率公式定義為 C(n, k) 乘以 p^k 再乘以 (1 − p)^(n − k)。在對數空間使用 Lanczos 對數伽馬函數計算 ln(n!)，可在 n 高達 10,000 時完全避免 IEEE-754 浮點數溢位並維持雙精度。"
+    },
+    {
+      "question": "獨立伯努利試驗必須滿足哪些核心數學條件？",
+      "answer": "標準伯努利試驗必須同時滿足四項前提：試驗總次數 n 固定（1 至 10,000）、每次試驗僅有成功或失敗兩種互斥結果、單次成功機率 p（0 ≤ p ≤ 1）恆定不變，且各次試驗相互獨立。"
+    },
+    {
+      "question": "累積二項機率 P(X ≤ k) 與 P(X ≥ k) 是如何加總計算的？",
+      "answer": "累積二項機率透過逐項累加精確離散機率質量函數（PMF）得出：下尾 P(X ≤ k) 對 x 從 0 到 k 加總，上尾 P(X ≥ k) 對 x 從 k 到 n 加總，避免減法有效位數損失。"
+    },
+    {
+      "question": "常態近似與卜瓦松近似在哪些參數區間接近精確機率質量函數？",
+      "answer": "帶 ±0.5 連續性修正的常態近似需同時滿足 np ≥ 5 且 n(1 − p) ≥ 5 才接近精確分布，而卜瓦松近似（λ = np）則適用於 n ≥ 20 且 p ≤ 0.05 的小機率稀有事件。"
+    },
+    {
+      "question": "二項分布模型與超幾何分布計算機有什麼本質差異？",
+      "answer": "二項分布假設每次試驗成功機率恆定（有放回或母體近乎無限），而超幾何分布用於有限母體 N 的無放回抽樣；當抽樣比例 n / N 超過 5% 時必須使用超幾何模型。"
+    },
+    {
+      "question": "使用二項分布計算機會上傳我的參數或 CSV 匯出檔案嗎？",
+      "answer": "所有對數伽馬公式求解、PMF/CDF 圖表繪製、window.crypto.getRandomValues() 伯努利模擬、本機偏好保存以及 CSV 匯出皆在瀏覽器記憶體中 100% 本機完成，絕不向任何伺服器上傳資料。"
+    }
+  ],
+  "guide": {
+    "title": "精確二項分布與卜瓦松近似、常態近似及超幾何分布選型指南",
+    "intro": "這套二項分布計算機結合 Lanczos 對數伽馬高精度求解與無偏 Web Crypto 隨機模擬。參考下方對照表，可清楚判斷不同分布與近似方法的適用邊界與尾部誤差特徵。",
+    "compareTableTitle": "二項分布、卜瓦松近似與常態近似適用邊界與精度對照表",
+    "colMethod": "計算方法",
+    "colAssumptions": "核心前提條件",
+    "colParams": "參數要求",
+    "colComplexity": "計算複雜度",
+    "colUseCases": "典型適用情境",
+    "methods": {
+      "exact": {
+        "name": "精確二項分布（目前採用）",
+        "assumptions": "各次伯努利試驗相互獨立且單次機率 p 恆定",
+        "useCases": "所有 n ≤ 10,000 的離散機率、偏態尾部、A/B 測試與抽卡"
+      },
+      "poisson": {
+        "name": "卜瓦松近似",
+        "assumptions": "獨立稀有事件，以平均發生率 λ = np 近似",
+        "useCases": "低不良率缺陷計數、低掉率抽卡統計（p ≤ 0.05）"
+      },
+      "normal": {
+        "name": "常態近似",
+        "assumptions": "鐘形對稱連續曲線，搭配 ±0.5 連續性修正",
+        "useCases": "滿足 np ≥ 5 且 n(1 − p) ≥ 5 的大樣本均衡區間估算"
+      },
+      "hypergeometric": {
+        "name": "超幾何分布",
+        "assumptions": "從有限母體 N 中執行無放回抽樣",
+        "useCases": "卡牌起手機率、有限批次品管與多票抽獎稽核"
+      }
+    },
+    "benchmarkTitle": "經典情境精確二項分布與卜瓦松/常態尾部近似誤差基準表",
+    "benchColScenario": "典型情境",
+    "benchColParams": "模型參數",
+    "benchColExact": "精確二項機率",
+    "benchColPoisson": "卜瓦松近似（誤差）",
+    "benchColNormal": "常態近似（誤差）",
+    "bench": {
+      "coin": "連擲 10 次公平硬幣，至少 5 次正面",
+      "gacha": "2% 掉率獨立抽 50 次，至少命中 1 次",
+      "abTest": "8% 基準 100 名訪客，至少 10 次轉換",
+      "quiz": "20 題四選一純猜題，至少答對 6 題"
+    },
+    "exampleTitle": "精確算例：2% 掉率連抽 50 次（n = 50, p = 0.02）",
+    "exampleBody": "在 p = 0.02 下執行 50 次獨立試驗，期望值 μ = 1.0000、標準差 σ = 0.9899，精確結果為 P(X = 0) = 36.42%、P(X = 1) = 37.16%、至少命中 1 次 P(X ≥ 1) = 63.58%。由於 np = 1 小於 5，常態近似會將 P(X ≥ 1) 高估至 69.32%（+5.74 pp），而卜瓦松近似為 63.21%（−0.37 pp）。",
+    "privacyTitle": "對數伽馬防溢位演算法與本機零上傳隱私邊界",
+    "privacyBody": "透過對數空間的 Lanczos 對數伽馬函數求解組合係數，可在 n 高達 10,000 時避免階乘溢位並維持 IEEE-754 雙精度。所有精確公式運算與 window.crypto.getRandomValues() 模擬皆完全於瀏覽器本機執行，零網路上傳。",
+    "relatedToolsPrompt": "需要無放回抽樣機率、線上擲硬幣、擲骰子或加權抽籤工具？",
+    "linkHypergeometric": "超幾何分布計算機",
+    "linkCoinFlip": "線上擲硬幣",
+    "linkDiceRoller": "線上擲骰子",
+    "linkWeightedPicker": "加權隨機選擇器"
+  },
+  "ui": {
+    "presetsHeading": "快捷預設",
+    "resetButton": "重設",
+    "preset_coin": "擲硬幣 (10 / 0.5)",
+    "preset_dice": "擲骰子 (12 / 1/6)",
+    "preset_abTest": "A/B 測試 (100 / 8%)",
+    "preset_gacha": "抽卡掉率 (50 / 2%)",
+    "preset_quiz": "猜題 (20 / 25%)",
+    "labelTrialsN": "獨立試驗次數",
+    "hintTrialsN": "總試驗次數（1 至 10,000 的正整數）。",
+    "labelProbP": "單次成功機率",
+    "hintProbP": "輸入 0 到 1 之間的小數（例如 0.5 代表 50%）。",
+    "labelTargetK": "目標成功次數",
+    "hintTargetK": "期望關注的成功次數（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "目前 n 的合法整數範圍：0 至 {max}。",
+    "errorInvalidInput": "請為 n 與 k 輸入有效整數，並為 p 輸入 0 至 1 之間的小數。",
+    "errorTrialsRange": "試驗次數 n 必須為 1 至 10,000 之間的整數。",
+    "errorProbRange": "單次成功機率 p 必須滿足 0 ≤ p ≤ 1。",
+    "errorTargetRange": "目標成功次數 k 必須滿足 0 ≤ k ≤ n。",
+    "simHeading": "CSPRNG 伯努利試驗模擬",
+    "simDescription": "呼叫無偏 window.crypto.getRandomValues() 本機模擬獨立伯努利試驗，直觀呈現大數法則。",
+    "simRunButton": "執行 {trials} 次本機模擬",
+    "resultsTitle": "精確機率與分布結果",
+    "copyButton": "複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "emptyState": "請在左側輸入合法參數 n、p 與 k，以即時計算精確二項分布機率。",
+    "probExactLabel": "恰好 k 次成功",
+    "probAtLeastLabel": "至少 k 次成功",
+    "probAtMostLabel": "至多 k 次成功",
+    "probLessThanLabel": "少於 k 次",
+    "probGreaterThanLabel": "多於 k 次",
+    "approxCardTitle": "P(X ≥ k) 近似對比",
+    "approxNormalLabel": "常態近似 (±0.5)",
+    "approxNormalFit": "符合 np≥5 且 nq≥5 · 差值 {diff}",
+    "approxNormalCaution": "np<5 或 nq<5 · 偏態誤差較大",
+    "approxPoissonLabel": "卜瓦松近似 (λ=np)",
+    "approxPoissonFit": "符合 n≥20 且 p≤0.05 · 差值 {diff}",
+    "approxPoissonCaution": "超出小機率近似區間",
+    "statMean": "期望值 (μ)",
+    "statVariance": "變異數 (σ²)",
+    "statStdDev": "標準差 (σ)",
+    "statMode": "眾數",
+    "chartHeadingPmf": "機率質量分布圖 (PMF)",
+    "chartHeadingCdf": "累積分布函數圖 (CDF)",
+    "chartClickHint": "點擊任意長條切換 k；點擊上方機率卡片可高亮對應尾部區間",
+    "legendHighlighted": "目前高亮區間：",
+    "legendSimulated": "CSPRNG 模擬頻次",
+    "simResultTitle": "實證模擬結果（{trials} 次 CSPRNG 試驗）",
+    "simColMetric": "指標",
+    "simColTheory": "理論值",
+    "simColObserved": "模擬實測",
+    "simColDiff": "偏差",
+    "tableHeading": "完整 PMF 與 CDF 明細表",
+    "tableCollapse": "收合至前 12 列",
+    "tableExpandAll": "展開全部 {count} 列",
+    "tableColSim": "模擬頻次",
+    "txtHeader": "二項分布計算結果 (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG 模擬 ({trials} 次): P(X=k)={exact}, P(X>=k)={atLeast}, 樣本平均={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "模擬命中次數",
+    "csvSimProb": "模擬頻率"
+  }
+}

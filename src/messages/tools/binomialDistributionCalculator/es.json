@@ -1,0 +1,230 @@
+{
+  "name": "Calculadora de Distribución Binomial",
+  "summary": "Calcula probabilidades binomiales exactas P(X=k), colas acumuladas, media, varianza, aproximaciones Normal/Poisson y 1.000 simulaciones Web Crypto localmente.",
+  "seoKeywords": {
+    "primary": "calculadora de distribución binomial",
+    "secondary": [
+      "fórmula binomial",
+      "probabilidad binomial acumulada",
+      "ensayos de Bernoulli",
+      "función de masa y acumulada"
+    ]
+  },
+  "meta": {
+    "title": "Calculadora de Distribución Binomial — Fórmula y PMF",
+    "description": "Calculadora de distribución binomial gratis para ensayos de Bernoulli. Obtén P(X=k), media, varianza, aproximaciones Normal y Poisson y tablas CSV."
+  },
+  "title": "Calculadora de Distribución Binomial",
+  "subtitle": "Calcula probabilidades exactas, colas acumuladas, esperanza, varianza y aproximaciones Normal o Poisson para ensayos de Bernoulli con simulación Web Crypto local.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Cálculo Binomial",
+    "howTo": "Cómo Calcular la Probabilidad Binomial Acumulada",
+    "useCases": "Usos de Ensayos de Bernoulli y Fórmula Binomial",
+    "faq": "Calculadora de Distribución Binomial: Preguntas Frecuentes"
+  },
+  "directAnswer": "Una calculadora de distribución binomial determina probabilidades exactas de lograr k éxitos en n ensayos de Bernoulli independientes, cada uno con probabilidad fija p. Ingresa n de 1 a 10.000, p entre 0 y 1 y el objetivo k para obtener P(X=k), colas acumuladas, media, desviación estándar, aproximaciones y 1.000 simulaciones locales.",
+  "features": [
+    "Motor log-gamma de Lanczos evaluando PMF y CDF exactos sin desbordamiento factorial hasta n = 10.000 con doble precisión IEEE-754",
+    "Gráfico de barras interactivo alternable entre función de masa y acumulada (PMF/CDF) resaltando la cola seleccionada al hacer clic",
+    "Preajustes integrados para moneda justa, dados, tasa de conversión A/B, tasas de gacha y exámenes de opción múltiple",
+    "Comparación instantánea con aproximación Normal (corrección de continuidad ±0,5) y aproximación de Poisson con verificación de criterios",
+    "Simulador de Bernoulli de 1.000 o 10.000 pruebas con window.crypto.getRandomValues() más copia rápida y exportación TXT y CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Límite de Ensayos (n)",
+      "value": "1 a 10.000 ensayos independientes"
+    },
+    {
+      "label": "Métricas Calculadas",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Motor de Precisión",
+      "value": "Log-gamma de Lanczos + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacidad y Exportación",
+      "value": "100% local en navegador · TXT y CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ingresa n, p y k (o elige un preajuste)",
+      "description": "Introduce ensayos n (1–10.000), probabilidad p (0–1) y objetivo k (0–n), o pulsa un preajuste de moneda, dado, prueba A/B, gacha o examen."
+    },
+    {
+      "title": "Revisa PMF exacto, colas acumuladas y aproximaciones",
+      "description": "Pulsa cualquier tarjeta de probabilidad para sombrear su cola en el gráfico PMF/CDF y revisa media np, varianza np(1−p) y errores Normal o Poisson."
+    },
+    {
+      "title": "Verifica con Web Crypto y exporta CSV",
+      "description": "Pulsa cualquier barra o fila para cambiar k, ejecuta 1.000 o 10.000 simulaciones locales y descarga el resultado en TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Monedas, dados y ensayos de Bernoulli en clase",
+      "description": "Comprueba problemas clásicos como sacar al menos 5 caras en 10 lanzamientos de moneda justa (62,30%) o acertar 6 o más respuestas al azar en un test de 20 preguntas con 4 opciones (38,28%)."
+    },
+    {
+      "title": "Conversiones de pruebas A/B y probabilidad binomial acumulada",
+      "description": "Evalúa si observar 10 o más conversiones entre 100 visitantes independientes con una tasa base del 8% (cola superior exacta de 27,80%) entra en la variabilidad aleatoria o indica una mejora."
+    },
+    {
+      "title": "Tasas de drop gacha y comprobación con fórmula binomial",
+      "description": "Comprende por qué 50 tiradas independientes al 2% ofrecen un 63,58% de probabilidad de lograr al menos 1 acierto y un 36,42% de obtener cero aciertos, en lugar de un 100% garantizado."
+    },
+    {
+      "title": "Control de calidad y tabla de función de masa y acumulada",
+      "description": "Genera tablas de distribución exportables a CSV para muestreo de lotes grandes con reemplazo, contrastando colas binomiales exactas frente a aproximaciones de Poisson y Normal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo evita la fórmula binomial el desbordamiento cuando n es grande?",
+      "answer": "La probabilidad binomial equivale a C(n, k) multiplicado por p^k y (1 − p)^(n − k). Evaluar logaritmos de factoriales mediante log-gamma de Lanczos evita el desbordamiento IEEE-754 hasta n = 10.000 manteniendo doble precisión."
+    },
+    {
+      "question": "¿Qué requisitos deben cumplir los ensayos de Bernoulli independientes?",
+      "answer": "Los ensayos de Bernoulli requieren un número fijo de pruebas n (1 a 10.000), exactamente dos resultados excluyentes (éxito o fracaso), probabilidad constante p (0 ≤ p ≤ 1) en cada prueba e independencia estadística."
+    },
+    {
+      "question": "¿Cómo se calcula la probabilidad binomial acumulada P(X ≤ k) y P(X ≥ k)?",
+      "answer": "La probabilidad binomial acumulada suma términos discretos exactos de la función de masa sobre valores enteros. La cola inferior P(X ≤ k) suma x de 0 a k, mientras P(X ≥ k) suma x de k a n."
+    },
+    {
+      "question": "¿Cuándo se acercan las aproximaciones Normal y de Poisson a la función de masa y acumulada?",
+      "answer": "La aproximación Normal con corrección de continuidad ±0,5 es precisa cuando np ≥ 5 y n(1 − p) ≥ 5, mientras que la aproximación de Poisson (λ = np) ajusta eventos raros con n ≥ 20 y p ≤ 0,05."
+    },
+    {
+      "question": "¿En qué se diferencia la distribución binomial de una calculadora hipergeométrica?",
+      "answer": "El modelo binomial supone probabilidad constante con reemplazo o población prácticamente infinita, mientras el modelo hipergeométrico rastrea probabilidades cambiantes sin reemplazo cuando la muestra supera el 5% de una población finita (n / N > 0,05)."
+    },
+    {
+      "question": "¿La calculadora de distribución binomial sube mis datos o exportaciones CSV a algún servidor?",
+      "answer": "Cada cálculo log-gamma, actualización del gráfico PMF/CDF, simulación con window.crypto.getRandomValues(), guardado en localStorage y exportación CSV se ejecuta 100% en tu navegador sin enviar datos a servidores."
+    }
+  ],
+  "guide": {
+    "title": "Guía: Binomial Exacta vs. Poisson, Normal e Hipergeométrica",
+    "intro": "Detrás de esta calculadora de distribución binomial operan la aritmética log-gamma de Lanczos y simulaciones Web Crypto sin sesgo. Consulta las tablas inferiores para elegir entre el cálculo exacto y las aproximaciones.",
+    "compareTableTitle": "Límites de Uso: Binomial, Poisson, Normal e Hipergeométrica",
+    "colMethod": "Método",
+    "colAssumptions": "Supuestos Clave",
+    "colParams": "Rango de Parámetros",
+    "colComplexity": "Complejidad",
+    "colUseCases": "Usos Típicos",
+    "methods": {
+      "exact": {
+        "name": "Binomial Exacta (Usada Aquí)",
+        "assumptions": "Ensayos de Bernoulli independientes con probabilidad fija p",
+        "useCases": "Cualquier n ≤ 10.000, colas sesgadas, pruebas A/B y gacha"
+      },
+      "poisson": {
+        "name": "Aproximación de Poisson",
+        "assumptions": "Eventos raros independientes modelados con tasa λ = np",
+        "useCases": "Conteo de defectos poco frecuentes y sorteos con p ≤ 0,05"
+      },
+      "normal": {
+        "name": "Aproximación Normal",
+        "assumptions": "Curva continua simétrica con corrección de continuidad ±0,5",
+        "useCases": "Muestras grandes equilibradas con np ≥ 5 y n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Hipergeométrica",
+        "assumptions": "Extracciones sin reemplazo desde población finita N",
+        "useCases": "Barajas de cartas, lotes finitos de calidad y rifas"
+      }
+    },
+    "benchmarkTitle": "Referencia de Error en Colas: Binomial Exacta vs. Poisson y Normal",
+    "benchColScenario": "Escenario",
+    "benchColParams": "Parámetros",
+    "benchColExact": "Binomial Exacta",
+    "benchColPoisson": "Poisson (Dif.)",
+    "benchColNormal": "Normal (Dif.)",
+    "bench": {
+      "coin": "10 lanzamientos de moneda justa, al menos 5 caras",
+      "gacha": "50 tiradas al 2% de probabilidad, al menos 1 acierto",
+      "abTest": "100 visitantes al 8% base, al menos 10 conversiones",
+      "quiz": "20 preguntas de 4 opciones al azar, al menos 6 aciertos"
+    },
+    "exampleTitle": "Ejemplo Resuelto: 50 Tiradas al 2% de Drop (n = 50, p = 0,02)",
+    "exampleBody": "Realizar 50 ensayos independientes con p = 0,02 arroja μ = 1,0000 y σ = 0,9899, con P(X = 0) = 36,42%, P(X = 1) = 37,16% y P(X ≥ 1) = 63,58%. Como np = 1 es menor que 5, la Normal sobreestima P(X ≥ 1) en 69,32% (+5,74 pp), mientras Poisson queda cerca en 63,21% (−0,37 pp).",
+    "privacyTitle": "Estabilidad Log-Gamma y Privacidad Local Sin Subidas",
+    "privacyBody": "Calcular coeficientes binomiales en espacio logarítmico mediante log-gamma de Lanczos evita desbordamientos hasta n = 10.000 con precisión IEEE-754. Tanto las fórmulas exactas como las simulaciones window.crypto.getRandomValues() se ejecutan en memoria del navegador con cero envíos de red.",
+    "relatedToolsPrompt": "¿Necesitas probabilidades sin reemplazo, lanzar moneda, dados o selector ponderado?",
+    "linkHypergeometric": "Calculadora Hipergeométrica",
+    "linkCoinFlip": "Lanzar una Moneda",
+    "linkDiceRoller": "Lanzador de Dados",
+    "linkWeightedPicker": "Selector Aleatorio Ponderado"
+  },
+  "ui": {
+    "presetsHeading": "Preajustes rápidos",
+    "resetButton": "Restablecer",
+    "preset_coin": "Moneda (10 / 0.5)",
+    "preset_dice": "Dado d6 (12 / 1/6)",
+    "preset_abTest": "Test A/B (100 / 8%)",
+    "preset_gacha": "Gacha (50 / 2%)",
+    "preset_quiz": "Examen (20 / 25%)",
+    "labelTrialsN": "Número de ensayos",
+    "hintTrialsN": "Total de ensayos independientes de Bernoulli (1–10.000).",
+    "labelProbP": "Probabilidad de éxito",
+    "hintProbP": "Probabilidad por ensayo en decimal de 0 a 1 (ej. 0.5 = 50%).",
+    "labelTargetK": "Éxitos objetivo",
+    "hintTargetK": "Número deseado de éxitos (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Valores enteros válidos para el n actual: 0 a {max}.",
+    "errorInvalidInput": "Ingresa enteros válidos para n y k, y un decimal de 0 a 1 para p.",
+    "errorTrialsRange": "El número de ensayos n debe ser un entero entre 1 y 10.000.",
+    "errorProbRange": "La probabilidad de éxito p debe cumplir 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Los éxitos objetivo k deben cumplir 0 ≤ k ≤ n.",
+    "simHeading": "Simulador de Bernoulli CSPRNG",
+    "simDescription": "Observa la Ley de los Grandes Números con ensayos imparciales mediante window.crypto.getRandomValues().",
+    "simRunButton": "Ejecutar {trials} Simulaciones",
+    "resultsTitle": "Probabilidades exactas y distribución",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "emptyState": "Introduce parámetros válidos n, p y k a la izquierda para calcular probabilidades binomiales exactas.",
+    "probExactLabel": "Exactamente k éxitos",
+    "probAtLeastLabel": "Al menos k éxitos",
+    "probAtMostLabel": "Como máximo k éxitos",
+    "probLessThanLabel": "Menos de k",
+    "probGreaterThanLabel": "Más de k",
+    "approxCardTitle": "Aproximaciones para P(X ≥ k)",
+    "approxNormalLabel": "Normal (±0,5)",
+    "approxNormalFit": "np≥5 y nq≥5 · Dif. {diff}",
+    "approxNormalCaution": "np<5 o nq<5 · Cola sesgada",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 y p≤0,05 · Dif. {diff}",
+    "approxPoissonCaution": "Fuera del rango de eventos raros",
+    "statMean": "Valor esperado (μ)",
+    "statVariance": "Varianza (σ²)",
+    "statStdDev": "Desv. estándar (σ)",
+    "statMode": "Moda",
+    "chartHeadingPmf": "Función de masa de probabilidad (PMF)",
+    "chartHeadingCdf": "Función de distribución acumulada (CDF)",
+    "chartClickHint": "Haz clic en cualquier barra para cambiar k; pulsa una tarjeta superior para resaltar su cola",
+    "legendHighlighted": "Región seleccionada:",
+    "legendSimulated": "Simulado CSPRNG",
+    "simResultTitle": "Resultados empíricos ({trials} ensayos CSPRNG)",
+    "simColMetric": "Métrica",
+    "simColTheory": "Teoría",
+    "simColObserved": "Simulado",
+    "simColDiff": "Diferencia",
+    "tableHeading": "Tabla completa de PMF y CDF",
+    "tableCollapse": "Mostrar primeras 12 filas",
+    "tableExpandAll": "Mostrar todas las {count} filas",
+    "tableColSim": "Simulado",
+    "txtHeader": "Distribución Binomial (n={n}, p={p}, k={k})",
+    "txtSimSummary": "Simulación CSPRNG ({trials} ensayos): P(X=k)={exact}, P(X>=k)={atLeast}, Media={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Aciertos Simulados",
+    "csvSimProb": "Probabilidad Simulada"
+  }
+}

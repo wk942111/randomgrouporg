@@ -1,0 +1,230 @@
+{
+  "name": "Máy Tính Nhị Thức",
+  "summary": "Tính chính xác xác suất nhị thức P(X=k), xác suất tích lũy, kỳ vọng, phương sai, xấp xỉ Chuẩn/Poisson và mô phỏng 1.000 lượt Web Crypto cục bộ.",
+  "seoKeywords": {
+    "primary": "máy tính nhị thức",
+    "secondary": [
+      "phân phối nhị thức",
+      "phép thử Bernoulli",
+      "xác suất tích lũy",
+      "công thức nhị thức"
+    ]
+  },
+  "meta": {
+    "title": "Máy Tính Nhị Thức — Tính PMF, CDF & Phân Phối Nhị Thức",
+    "description": "Máy tính nhị thức miễn phí cho phép thử Bernoulli. Tính chính xác PMF, CDF, kỳ vọng, độ lệch chuẩn, xấp xỉ Chuẩn và Poisson cùng xuất CSV tại trình duyệt."
+  },
+  "title": "Máy Tính Nhị Thức",
+  "subtitle": "Tính P(X=k), đuôi tích lũy, kỳ vọng, phương sai, xấp xỉ Chuẩn/Poisson cho phép thử Bernoulli với mô phỏng Web Crypto cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông Số Kỹ Thuật Tính Toán Nhị Thức",
+    "howTo": "Cách Tính Xác Suất Tích Lũy Nhị Thức",
+    "useCases": "Ứng Dụng Phép Thử Bernoulli và Công Thức Nhị Thức",
+    "faq": "Câu Hỏi Thường Gặp Về Máy Tính Nhị Thức"
+  },
+  "directAnswer": "Máy tính nhị thức tính chính xác xác suất có k lần thành công trong n phép thử Bernoulli độc lập với xác suất p cố định. Nhập n từ 1 đến 10.000, p từ 0 đến 1 và k để xem P(X=k), đuôi tích lũy, kỳ vọng, độ lệch chuẩn và 1.000 lượt mô phỏng.",
+  "features": [
+    "Động cơ log-gamma Lanczos tính PMF và CDF không tràn số tới n = 10.000",
+    "Biểu đồ cột PMF/CDF tương tác, tô vùng đuôi và nhấp cột để đổi k",
+    "Mẫu sẵn tung xu, xúc xắc, A/B test, gacha và đoán trắc nghiệm",
+    "Đối chiếu xấp xỉ Chuẩn (±0,5) và Poisson kèm kiểm tra ngưỡng áp dụng",
+    "Mô phỏng 1.000/10.000 lượt bằng window.crypto.getRandomValues() và xuất TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Giới hạn số phép thử (n)",
+      "value": "1 đến 10.000 phép thử độc lập"
+    },
+    {
+      "label": "Chỉ số đầu ra",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Động cơ tính toán",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Bảo mật & Xuất file",
+      "value": "100% cục bộ trình duyệt · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Nhập n, p, k hoặc chọn mẫu",
+      "description": "Điền n (1–10.000), p (0–1), k (0–n) hoặc chọn nhanh mẫu tung xu, xúc xắc, A/B test, gacha hay trắc nghiệm."
+    },
+    {
+      "title": "Xem PMF, đuôi tích lũy và xấp xỉ",
+      "description": "Nhấp thẻ xác suất để tô vùng đuôi trên biểu đồ PMF/CDF và so sánh μ, σ cùng sai số Chuẩn/Poisson."
+    },
+    {
+      "title": "Mô phỏng Web Crypto và xuất CSV",
+      "description": "Nhấp cột hoặc dòng bảng để đổi k, chạy 1.000/10.000 lượt mô phỏng cục bộ và tải TXT hoặc CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tung xu, xúc xắc và phép thử Bernoulli",
+      "description": "Kiểm tra nhanh tung 10 lần đồng xu được ít nhất 5 mặt ngửa (62,30%) hay đoán 20 câu 4 đáp án đúng từ 6 câu (38,28%)."
+    },
+    {
+      "title": "Chuyển đổi A/B test và xác suất tích lũy",
+      "description": "Đánh giá 10+ chuyển đổi trên 100 khách ở mức nền 8% (đuôi trên 27,80%) là nhiễu ngẫu nhiên hay tín hiệu cải thiện."
+    },
+    {
+      "title": "Tỷ lệ gacha và công thức nhị thức",
+      "description": "Giải thích vì sao 50 lượt quay tỷ lệ 2% cho 63,58% trúng ít nhất 1 lần và 36,42% trượt trắng chứ không chắc chắn 100%."
+    },
+    {
+      "title": "Kiểm soát chất lượng và phân phối nhị thức",
+      "description": "Xuất bảng PMF/CDF dạng CSV cho mẫu có hoàn lại và so sánh trực tiếp đuôi chính xác với Poisson và Chuẩn."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Công thức nhị thức tránh tràn số khi n lớn thế nào?",
+      "answer": "Xác suất nhị thức bằng C(n, k) × p^k × (1 − p)^(n − k). Log-gamma Lanczos tính trên không gian logarit nên tránh tràn IEEE-754 tới n = 10.000."
+    },
+    {
+      "question": "Phép thử Bernoulli độc lập cần điều kiện gì?",
+      "answer": "Phép thử Bernoulli cần số lần n cố định (1–10.000), đúng 2 kết quả loại trừ nhau, xác suất p (0 ≤ p ≤ 1) không đổi và độc lập."
+    },
+    {
+      "question": "Xác suất tích lũy P(X ≤ k) và P(X ≥ k) tính ra sao?",
+      "answer": "Xác suất tích lũy cộng trực tiếp từng giá trị PMF rời rạc: P(X ≤ k) cộng x từ 0 đến k, còn P(X ≥ k) cộng x từ k đến n."
+    },
+    {
+      "question": "Khi nào xấp xỉ Chuẩn và Poisson sát phân phối nhị thức?",
+      "answer": "Xấp xỉ Chuẩn (±0,5) sát khi np ≥ 5 và n(1 − p) ≥ 5, còn Poisson (λ = np) phù hợp biến cố hiếm khi n ≥ 20 và p ≤ 0,05."
+    },
+    {
+      "question": "Phân phối nhị thức khác máy tính siêu bội ở điểm nào?",
+      "answer": "Nhị thức dùng cho lấy mẫu có hoàn lại hoặc tổng thể lớn, còn siêu bội áp dụng khi rút không hoàn lại vượt 5% tổng thể hữu hạn (n / N > 0,05)."
+    },
+    {
+      "question": "Máy tính nhị thức có tải dữ liệu lên máy chủ không?",
+      "answer": "Mọi tính toán log-gamma, biểu đồ, mô phỏng window.crypto.getRandomValues() và xuất CSV chạy 100% cục bộ trong trình duyệt, không gửi dữ liệu ra máy chủ."
+    }
+  ],
+  "guide": {
+    "title": "So Sánh Nhị Thức, Poisson, Chuẩn & Siêu Bội",
+    "intro": "Đằng sau máy tính nhị thức là log-gamma Lanczos và mô phỏng Web Crypto không thiên lệch. Bảng dưới giúp chọn đúng phương pháp.",
+    "compareTableTitle": "Ngưỡng Áp Dụng: Nhị Thức, Poisson, Chuẩn & Siêu Bội",
+    "colMethod": "Phương pháp",
+    "colAssumptions": "Giả định chính",
+    "colParams": "Ngưỡng tham số",
+    "colComplexity": "Độ phức tạp",
+    "colUseCases": "Ứng dụng",
+    "methods": {
+      "exact": {
+        "name": "Nhị thức chính xác (Đang dùng)",
+        "assumptions": "Phép thử Bernoulli độc lập, p cố định",
+        "useCases": "Mọi n ≤ 10.000, đuôi lệch, A/B test, gacha"
+      },
+      "poisson": {
+        "name": "Xấp xỉ Poisson",
+        "assumptions": "Biến cố hiếm độc lập với λ = np",
+        "useCases": "Đếm lỗi hiếm, tỷ lệ nhỏ (p ≤ 0,05)"
+      },
+      "normal": {
+        "name": "Xấp xỉ Chuẩn",
+        "assumptions": "Đường cong chuông kèm hiệu chỉnh ±0,5",
+        "useCases": "Mẫu lớn cân bằng np ≥ 5 và n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Siêu bội",
+        "assumptions": "Rút không hoàn lại từ tổng thể N",
+        "useCases": "Bộ bài, lô kiểm định hữu hạn, bốc thăm"
+      }
+    },
+    "benchmarkTitle": "Sai Số Đuôi: Nhị Thức vs Poisson & Chuẩn",
+    "benchColScenario": "Tình huống",
+    "benchColParams": "Tham số",
+    "benchColExact": "Chính xác",
+    "benchColPoisson": "Poisson (Lệch)",
+    "benchColNormal": "Chuẩn (Lệch)",
+    "bench": {
+      "coin": "10 lần tung xu, ít nhất 5 mặt ngửa",
+      "gacha": "50 lượt quay 2%, ít nhất 1 lần trúng",
+      "abTest": "100 khách nền 8%, ít nhất 10 chuyển đổi",
+      "quiz": "20 câu 4 đáp án, đoán đúng từ 6 câu"
+    },
+    "exampleTitle": "Ví Dụ: 50 Lượt Quay 2% (n = 50, p = 0,02)",
+    "exampleBody": "Với n = 50, p = 0,02 ta có μ = 1,0000, σ = 0,9899, P(X = 0) = 36,42%, P(X = 1) = 37,16% và P(X ≥ 1) = 63,58%. Vì np = 1 < 5, Chuẩn ước lượng quá cao 69,32% (+5,74 pp), còn Poisson sát ở 63,21% (−0,37 pp).",
+    "privacyTitle": "Log-Gamma Ổn Định & 100% Cục Bộ",
+    "privacyBody": "Log-gamma Lanczos tránh tràn giai thừa tới n = 10.000 với độ chính xác IEEE-754. Công thức và mô phỏng window.crypto.getRandomValues() chạy hoàn toàn tại trình duyệt, không tải dữ liệu lên mạng.",
+    "relatedToolsPrompt": "Cần xác suất không hoàn lại, tung xu, xúc xắc hoặc chọn có trọng số?",
+    "linkHypergeometric": "Máy Tính Siêu Bội",
+    "linkCoinFlip": "Tung Đồng Xu",
+    "linkDiceRoller": "Đổ Xúc Xắc",
+    "linkWeightedPicker": "Bộ Chọn Ngẫu Nhiên Có Trọng Số"
+  },
+  "ui": {
+    "presetsHeading": "Mẫu nhanh",
+    "resetButton": "Đặt lại",
+    "preset_coin": "Đồng xu (10 / 0,5)",
+    "preset_dice": "Xúc xắc d6 (12 / 1/6)",
+    "preset_abTest": "A/B Test (100 / 8%)",
+    "preset_gacha": "Gacha (50 / 2%)",
+    "preset_quiz": "Trắc nghiệm (20 / 25%)",
+    "labelTrialsN": "Số phép thử",
+    "hintTrialsN": "Tổng số phép thử Bernoulli độc lập (1–10.000).",
+    "labelProbP": "Xác suất thành công",
+    "hintProbP": "Xác suất mỗi lần dạng thập phân từ 0 đến 1 (vd. 0.5 = 50%).",
+    "labelTargetK": "Số lần thành công k",
+    "hintTargetK": "Số lần thành công mục tiêu (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Giá trị nguyên hợp lệ cho n hiện tại: 0 đến {max}.",
+    "errorInvalidInput": "Nhập số nguyên hợp lệ cho n, k và số thập phân từ 0 đến 1 cho p.",
+    "errorTrialsRange": "Số phép thử n phải là số nguyên từ 1 đến 10.000.",
+    "errorProbRange": "Xác suất thành công p phải thỏa 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Số lần mục tiêu k phải thỏa 0 ≤ k ≤ n.",
+    "simHeading": "Mô phỏng Bernoulli CSPRNG",
+    "simDescription": "Quan sát Luật Số Lớn bằng các phép thử không thiên lệch từ window.crypto.getRandomValues().",
+    "simRunButton": "Chạy {trials} lượt mô phỏng",
+    "resultsTitle": "Xác suất chính xác & phân phối",
+    "copyButton": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "emptyState": "Nhập tham số hợp lệ n, p, k bên trái để tính xác suất nhị thức chính xác.",
+    "probExactLabel": "Đúng k lần thành công",
+    "probAtLeastLabel": "Ít nhất k lần thành công",
+    "probAtMostLabel": "Tối đa k lần thành công",
+    "probLessThanLabel": "Ít hơn k lần",
+    "probGreaterThanLabel": "Nhiều hơn k lần",
+    "approxCardTitle": "So sánh xấp xỉ cho P(X ≥ k)",
+    "approxNormalLabel": "Chuẩn (±0,5)",
+    "approxNormalFit": "np≥5 & nq≥5 · Lệch {diff}",
+    "approxNormalCaution": "np<5 hoặc nq<5 · Đuôi lệch",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 & p≤0,05 · Lệch {diff}",
+    "approxPoissonCaution": "Ngoài ngưỡng biến cố hiếm",
+    "statMean": "Kỳ vọng (μ)",
+    "statVariance": "Phương sai (σ²)",
+    "statStdDev": "Độ lệch chuẩn (σ)",
+    "statMode": "Mốt",
+    "chartHeadingPmf": "Hàm khối lượng xác suất (PMF)",
+    "chartHeadingCdf": "Hàm phân phối tích lũy (CDF)",
+    "chartClickHint": "Nhấp bất kỳ cột nào để đổi k; nhấp thẻ phía trên để tô nổi vùng đuôi",
+    "legendHighlighted": "Vùng đang chọn:",
+    "legendSimulated": "Mô phỏng CSPRNG",
+    "simResultTitle": "Kết quả thực nghiệm ({trials} lượt CSPRNG)",
+    "simColMetric": "Chỉ số",
+    "simColTheory": "Lý thuyết",
+    "simColObserved": "Mô phỏng",
+    "simColDiff": "Chênh lệch",
+    "tableHeading": "Bảng PMF & CDF đầy đủ",
+    "tableCollapse": "Thu gọn 12 dòng đầu",
+    "tableExpandAll": "Hiện đủ {count} dòng",
+    "tableColSim": "Mô phỏng",
+    "txtHeader": "Phân Phối Nhị Thức (n={n}, p={p}, k={k})",
+    "txtSimSummary": "Mô phỏng CSPRNG ({trials} lượt): P(X=k)={exact}, P(X>=k)={atLeast}, Trung bình={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Lượt Trúng Mô Phỏng",
+    "csvSimProb": "Xác Suất Mô Phỏng"
+  }
+}

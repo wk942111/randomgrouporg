@@ -1,0 +1,230 @@
+{
+  "name": "Kalkulator Dwumianowy",
+  "summary": "Oblicz dokładne prawdopodobieństwa dwumianowe P(X=k), dystrybuantę, średnią, wariancję, przybliżenie normalne/Poissona oraz 1 000 symulacji Web Crypto lokalnie.",
+  "seoKeywords": {
+    "primary": "kalkulator dwumianowy",
+    "secondary": [
+      "rozkład dwumianowy",
+      "próby Bernoulliego",
+      "prawdopodobieństwo skumulowane",
+      "funkcja masy prawdopodobieństwa"
+    ]
+  },
+  "meta": {
+    "title": "Kalkulator Dwumianowy — Rozkład Dwumianowy, PMF & CDF",
+    "description": "Darmowy kalkulator dwumianowy dla prób Bernoulliego. Oblicz dokładne PMF i CDF, średnią, wariancję, przybliżenia normalne i Poissona oraz eksport CSV."
+  },
+  "title": "Kalkulator Dwumianowy",
+  "subtitle": "Oblicz dokładne prawdopodobieństwa punktowe, ogony skumulowane, wartość oczekiwaną, wariancję oraz przybliżenia normalne i Poissona dla niezależnych prób Bernoulliego z lokalną symulacją Web Crypto.",
+  "sectionTitles": {
+    "quickFacts": "Kalkulator Dwumianowy — Specyfikacja Techniczna",
+    "howTo": "Jak Obliczyć Prawdopodobieństwo Skumulowane?",
+    "useCases": "Próby Bernoulliego i Rozkład Dwumianowy w Praktyce",
+    "faq": "Kalkulator Dwumianowy — Częste Pytania"
+  },
+  "directAnswer": "Kalkulator dwumianowy wyznacza dokładne prawdopodobieństwo uzyskania k sukcesów w n niezależnych próbach Bernoulliego o stałym prawdopodobieństwie sukcesu p. Wpisz n od 1 do 10 000, p z przedziału od 0 do 1 oraz cel k, aby otrzymać P(X=k), ogony skumulowane, średnią, odchylenie standardowe, przybliżenia oraz 1 000 symulacji lokalnych.",
+  "features": [
+    "Silnik log-gamma Lanczosa wyznacza dokładne PMF i CDF bez przepełnienia silni aż do n = 10 000 w podwójnej precyzji IEEE-754",
+    "Interaktywny wykres słupkowy z przełącznikiem PMF/CDF i podświetleniem wybranego ogona; kliknięcie słupka natychmiast zmienia k",
+    "Gotowe szablony dla rzutu monetą, kością, konwersji testów A/B, szans dropu gacha oraz testów wielokrotnego wyboru",
+    "Natychmiastowe porównanie z przybliżeniem normalnym (korekta ciągłości ±0,5) oraz Poissona wraz z oceną warunków stosowalności",
+    "Symulator 1 000 lub 10 000 prób Bernoulliego oparty na window.crypto.getRandomValues() oraz szybkie kopiowanie i eksport TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limit liczby prób (n)",
+      "value": "Od 1 do 10 000 niezależnych prób"
+    },
+    {
+      "label": "Obliczane wielkości",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Silnik matematyczny",
+      "value": "Log-gamma Lanczosa + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Prywatność i eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wprowadź liczbę prób n, prawdopodobieństwo p i cel k (lub szablon)",
+      "description": "Podaj liczbę prób n (1–10 000), prawdopodobieństwo pojedynczego sukcesu p (0–1) oraz cel k (0–n), albo wybierz szablon monety, kości, testu A/B, gacha czy quizu."
+    },
+    {
+      "title": "Sprawdź dokładne PMF, ogony skumulowane i przybliżenia",
+      "description": "Kliknij dowolną z pięciu kart prawdopodobieństwa, aby podświetlić odpowiadający ogon na wykresie PMF/CDF i porównać średnią np, wariancję np(1−p) oraz błędy normalne i Poissona."
+    },
+    {
+      "title": "Zweryfikuj symulacją Web Crypto i pobierz plik CSV",
+      "description": "Kliknij słupek wykresu lub wiersz tabeli, aby zmienić k, uruchom 1 000 lub 10 000 lokalnych symulacji ilustrujących prawo wielkich liczb i wyeksportuj rozkład do TXT lub CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rzuty monetą, kością i szkolne próby Bernoulliego",
+      "description": "Sprawdź klasyczne zadania, takie jak uzyskanie co najmniej 5 orłów w 10 uczciwych rzutach monetą (62,30%) lub trafienie min. 6 z 20 pytań zamkniętych przy 4 opcjach losowo (38,28%)."
+    },
+    {
+      "title": "Konwersje testów A/B i prawdopodobieństwo skumulowane",
+      "description": "Oceń, czy zaobserwowanie 10 lub więcej konwersji wśród 100 niezależnych odwiedzających przy bazie 8% (dokładny górny ogon 27,80%) to losowy szum czy istotny sygnał."
+    },
+    {
+      "title": "Szanse dropu gacha a rozkład dwumianowy",
+      "description": "Zrozum, dlaczego 50 niezależnych losowań przy szansie 2% daje dokładnie 63,58% na co najmniej 1 trafienie oraz 36,42% ryzyka zera trafień zamiast 100% gwarancji."
+    },
+    {
+      "title": "Kontrola jakości i tabela funkcji masy prawdopodobieństwa",
+      "description": "Generuj tabele CSV dla dużych partii badanych ze zwracaniem, zestawiając dokładne ogony dyskretne z przybliżeniami Poissona i rozkładu normalnego."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak rozkład dwumianowy unika przepełnienia silni dla dużego n?",
+      "answer": "Prawdopodobieństwo dwumianowe równa się C(n, k) pomnożonemu przez p^k oraz (1 − p)^(n − k). Wyznaczanie logarytmów silni funkcją log-gamma Lanczosa zapobiega przepełnieniu IEEE-754 aż do n = 10 000."
+    },
+    {
+      "question": "Jakie warunki muszą spełniać niezależne próby Bernoulliego?",
+      "answer": "Próby Bernoulliego wymagają stałej liczby prób n (1 do 10 000), dokładnie dwóch wykluczających się wyników (sukces lub porażka), niezmiennego p (0 ≤ p ≤ 1) w każdej próbie oraz niezależności."
+    },
+    {
+      "question": "Jak obliczane jest prawdopodobieństwo skumulowane P(X ≤ k) i P(X ≥ k)?",
+      "answer": "Prawdopodobieństwo skumulowane sumuje dokładne dyskretne wartości funkcji masy prawdopodobieństwa po liczbach całkowitych: P(X ≤ k) sumuje x od 0 do k, a P(X ≥ k) sumuje x od k do n."
+    },
+    {
+      "question": "Kiedy przybliżenia normalne i Poissona są bliskie dokładnej funkcji masy prawdopodobieństwa?",
+      "answer": "Przybliżenie normalne z korektą ciągłości ±0,5 jest trafne przy np ≥ 5 i n(1 − p) ≥ 5, natomiast przybliżenie Poissona (λ = np) pasuje do rzadkich zdarzeń z n ≥ 20 i p ≤ 0,05."
+    },
+    {
+      "question": "Czym kalkulator dwumianowy różni się od kalkulatora hipergeometrycznego?",
+      "answer": "Model dwumianowy zakłada stałe prawdopodobieństwo ze zwracaniem lub bardzo dużą populację, podczas gdy model hipergeometryczny uwzględnia zmienne szanse bez zwracania, gdy próba przekracza 5% populacji (n / N > 0,05)."
+    },
+    {
+      "question": "Czy kalkulator dwumianowy wysyła moje parametry lub pliki CSV na serwer?",
+      "answer": "Każde obliczenie log-gamma, wykres PMF/CDF, symulacja window.crypto.getRandomValues(), zapis w localStorage i eksport CSV działają w 100% lokalnie w przeglądarce bez żadnego wysyłania danych na serwer."
+    }
+  ],
+  "guide": {
+    "title": "Poradnik: Dokładny Rozkład Dwumianowy vs Poisson, Normalny i Hipergeometryczny",
+    "intro": "Za tym kalkulatorem dwumianowym stoją arytmetyka log-gamma Lanczosa oraz nieobciążona symulacja Web Crypto. Poniższe tabele ułatwiają wybór między obliczeniem dokładnym a przybliżeniami.",
+    "compareTableTitle": "Granice Stosowania: Dwumianowy, Poissona, Normalny i Hipergeometryczny",
+    "colMethod": "Metoda",
+    "colAssumptions": "Kluczowe Założenia",
+    "colParams": "Warunki Parametrów",
+    "colComplexity": "Złożoność",
+    "colUseCases": "Typowe Zastosowania",
+    "methods": {
+      "exact": {
+        "name": "Dokładny dwumianowy (Używany tutaj)",
+        "assumptions": "Niezależne próby Bernoulliego ze stałym prawdopodobieństwem p",
+        "useCases": "Każde n ≤ 10 000, skośne ogony, testy A/B, gacha"
+      },
+      "poisson": {
+        "name": "Przybliżenie Poissona",
+        "assumptions": "Rzadkie niezależne zdarzenia modelowane parametrem λ = np",
+        "useCases": "Niskie wskaźniki wad i rzadkie trafienia (p ≤ 0,05)"
+      },
+      "normal": {
+        "name": "Przybliżenie normalne",
+        "assumptions": "Symetryczna krzywa dzwonowa z korektą ciągłości ±0,5",
+        "useCases": "Duże zrównoważone próby spełniające np ≥ 5 i n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Rozkład hipergeometryczny",
+        "assumptions": "Losowanie bez zwracania ze skończonej populacji N",
+        "useCases": "Talie kart, skończone partie kontroli jakości i loterie"
+      }
+    },
+    "benchmarkTitle": "Błędy Ogonów: Dokładny Dwumianowy vs Poisson i Normalny",
+    "benchColScenario": "Scenariusz",
+    "benchColParams": "Parametry",
+    "benchColExact": "Dokładny Dwumianowy",
+    "benchColPoisson": "Poisson (Różn.)",
+    "benchColNormal": "Normalny (Różn.)",
+    "bench": {
+      "coin": "10 uczciwych rzutów monetą, min. 5 orłów",
+      "gacha": "50 losowań o szansie 2%, min. 1 trafienie",
+      "abTest": "100 wizyt przy bazie 8%, min. 10 konwersji",
+      "quiz": "20 pytań 4-opcjowych losowo, min. 6 trafień"
+    },
+    "exampleTitle": "Przykład Liczbowy: 50 Losowań przy Szansie 2% (n = 50, p = 0,02)",
+    "exampleBody": "Wykonanie 50 niezależnych prób przy p = 0,02 daje μ = 1,0000 i σ = 0,9899, przy czym P(X = 0) = 36,42%, P(X = 1) = 37,16% oraz P(X ≥ 1) = 63,58%. Ponieważ np = 1 jest mniejsze od 5, przybliżenie normalne zawyża wynik do 69,32% (+5,74 pp), a Poisson daje bliskie 63,21% (−0,37 pp).",
+    "privacyTitle": "Stabilność Log-Gamma i Lokalna Prywatność Bez Wysyłania",
+    "privacyBody": "Obliczanie współczynników dwumianowych w przestrzeni logarytmicznej metodą log-gamma Lanczosa wyklucza przepełnienie do n = 10 000 przy pełnej precyzji IEEE-754. Zarówno wzory, jak i symulacje window.crypto.getRandomValues() działają wyłącznie w pamięci przeglądarki bez przesyłania danych w sieci.",
+    "relatedToolsPrompt": "Potrzebujesz losowania bez zwracania, rzutu monetą, kości lub wyboru ważonego?",
+    "linkHypergeometric": "Kalkulator Hipergeometryczny",
+    "linkCoinFlip": "Rzut Monetą",
+    "linkDiceRoller": "Rzut Kością",
+    "linkWeightedPicker": "Ważony Wybór Losowy"
+  },
+  "ui": {
+    "presetsHeading": "Szybkie szablony",
+    "resetButton": "Resetuj",
+    "preset_coin": "Moneta (10 / 0,5)",
+    "preset_dice": "Kość k6 (12 / 1/6)",
+    "preset_abTest": "Test A/B (100 / 8%)",
+    "preset_gacha": "Gacha (50 / 2%)",
+    "preset_quiz": "Quiz (20 / 25%)",
+    "labelTrialsN": "Liczba prób",
+    "hintTrialsN": "Łączna liczba niezależnych prób Bernoulliego (1–10 000).",
+    "labelProbP": "Prawdopodobieństwo sukcesu",
+    "hintProbP": "Szansa w jednej próbie jako ułamek od 0 do 1 (np. 0.5 = 50%).",
+    "labelTargetK": "Docelowe sukcesy",
+    "hintTargetK": "Oczekiwana liczba sukcesów (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Poprawne wartości całkowite dla bieżącego n: od 0 do {max}.",
+    "errorInvalidInput": "Wpisz poprawne liczby całkowite dla n i k oraz ułamek od 0 do 1 dla p.",
+    "errorTrialsRange": "Liczba prób n musi być liczbą całkowitą od 1 do 10 000.",
+    "errorProbRange": "Prawdopodobieństwo sukcesu p musi spełniać 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Liczba sukcesów k musi spełniać 0 ≤ k ≤ n.",
+    "simHeading": "Symulator Bernoulliego CSPRNG",
+    "simDescription": "Obserwuj prawo wielkich liczb dzięki nieobciążonym próbom window.crypto.getRandomValues().",
+    "simRunButton": "Uruchom {trials} symulacji",
+    "resultsTitle": "Dokładne prawdopodobieństwa i rozkład",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Podaj poprawne parametry n, p i k po lewej stronie, aby obliczyć dokładny rozkład dwumianowy.",
+    "probExactLabel": "Dokładnie k sukcesów",
+    "probAtLeastLabel": "Co najmniej k sukcesów",
+    "probAtMostLabel": "Co najwyżej k sukcesów",
+    "probLessThanLabel": "Mniej niż k",
+    "probGreaterThanLabel": "Więcej niż k",
+    "approxCardTitle": "Przybliżenia dla P(X ≥ k)",
+    "approxNormalLabel": "Normalne (±0,5)",
+    "approxNormalFit": "np≥5 i nq≥5 · Różn. {diff}",
+    "approxNormalCaution": "np<5 lub nq<5 · Skośny ogon",
+    "approxPoissonLabel": "Poissona (λ=np)",
+    "approxPoissonFit": "n≥20 i p≤0,05 · Różn. {diff}",
+    "approxPoissonCaution": "Poza progiem rzadkich zdarzeń",
+    "statMean": "Średnia (μ)",
+    "statVariance": "Wariancja (σ²)",
+    "statStdDev": "Odchyl. std. (σ)",
+    "statMode": "Moda",
+    "chartHeadingPmf": "Funkcja masy prawdopodobieństwa (PMF)",
+    "chartHeadingCdf": "Dystrybuanta (CDF)",
+    "chartClickHint": "Kliknij słupek, aby zmienić k; kliknij kartę powyżej, aby podświetlić ogon",
+    "legendHighlighted": "Wybrany obszar:",
+    "legendSimulated": "Symulacja CSPRNG",
+    "simResultTitle": "Wyniki empiryczne ({trials} prób CSPRNG)",
+    "simColMetric": "Miara",
+    "simColTheory": "Teoria",
+    "simColObserved": "Symulacja",
+    "simColDiff": "Różnica",
+    "tableHeading": "Pełna tabela PMF i CDF",
+    "tableCollapse": "Pokaż pierwsze 12 wierszy",
+    "tableExpandAll": "Pokaż wszystkie {count} wierszy",
+    "tableColSim": "Symulacja",
+    "txtHeader": "Rozkład Dwumianowy (n={n}, p={p}, k={k})",
+    "txtSimSummary": "Symulacja CSPRNG ({trials} prób): P(X=k)={exact}, P(X>=k)={atLeast}, Średnia={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Trafienia Symulacji",
+    "csvSimProb": "Prawdopodobieństwo Symulacji"
+  }
+}

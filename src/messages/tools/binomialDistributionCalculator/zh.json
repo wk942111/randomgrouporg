@@ -1,0 +1,230 @@
+{
+  "name": "二项分布计算器",
+  "summary": "在线精准计算二项分布概率 P(X=k)、累积尾概率、期望、方差、正态/泊松近似对比与 1,000 次 Web Crypto 本地伯努利模拟。",
+  "seoKeywords": {
+    "primary": "二项分布计算器",
+    "secondary": [
+      "二项概率公式",
+      "累积二项概率",
+      "伯努利试验",
+      "概率质量函数"
+    ]
+  },
+  "meta": {
+    "title": "二项分布计算器 — 在线计算概率质量函数与累积概率",
+    "description": "免费在线二项分布计算器，面向独立伯努利试验精准求解概率质量函数 PMF、CDF、期望、标准差、正态与泊松近似对比，支持 1,000 次本地模拟与 CSV 导出。"
+  },
+  "title": "二项分布计算器",
+  "subtitle": "面向独立伯努利试验精准求解单点概率、累积尾概率、期望与方差，同步对比正态与泊松近似误差，并提供 100% 浏览器本地加密随机模拟验证。",
+  "sectionTitles": {
+    "quickFacts": "核心参数与计算规格",
+    "howTo": "如何在线计算累积二项概率",
+    "useCases": "伯努利试验与二项概率公式典型场景",
+    "faq": "二项分布计算器常见问题"
+  },
+  "directAnswer": "二项分布计算器用于精确求解 n 次独立伯努利试验中恰好或累计出现 k 次成功的概率，每次试验成功概率固定为 p。输入 1 至 10,000 的试验次数 n、0 至 1 的概率 p 与目标次数 k，即可在浏览器本地获取精确单点概率、四项累积尾概率、期望方差、近似误差对比及 1,000 次加密随机模拟。",
+  "features": [
+    "Lanczos 对数伽马算法在对数空间求解组合数，n 高达 10,000 零阶乘溢出",
+    "实时 PMF/CDF 双视图交互柱状图，高亮所选尾部，点击柱条切换目标 k",
+    "内置抛硬币、掷骰子、A/B 测试、抽卡掉率与猜题预设，一键体验",
+    "即时对比 ±0.5 连续性修正正态近似与泊松近似误差，自动判定适用阈值",
+    "基于 window.crypto.getRandomValues() 的 1,000/10,000 次模拟，支持复制与 TXT/CSV 导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "试验次数上限 (n)",
+      "value": "1 至 10,000 次独立试验"
+    },
+    {
+      "label": "核心输出指标",
+      "value": "P(X=k)、P(X<k)、P(X≤k)、P(X>k)、P(X≥k)、μ、σ"
+    },
+    {
+      "label": "精度与随机引擎",
+      "value": "Lanczos 对数伽马 + Web Crypto CSPRNG"
+    },
+    {
+      "label": "隐私与导出格式",
+      "value": "100% 浏览器本地运行 · TXT 与 CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "输入 n、p 与 k（或选用预设）",
+      "description": "填写试验次数 n（1–10,000）、概率 p（0–1）和目标 k（0–n），或点选硬币、骰子、A/B 测试、抽卡、猜题预设。"
+    },
+    {
+      "title": "查看精确概率与近似对比",
+      "description": "点击任意概率卡片高亮 PMF/CDF 对应区间，同时核对期望 np、方差 np(1−p) 以及正态与泊松偏差。"
+    },
+    {
+      "title": "运行本地模拟并导出 CSV",
+      "description": "点击柱条或表格行切换 k，运行 1,000/10,000 次本地伯努利模拟验证大数定律，并导出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "抛硬币、掷骰子与课堂伯努利试验",
+      "description": "核对连抛 10 次均匀硬币至少 5 次正面（62.30%）或在 20 道四选一中猜对至少 6 题（38.28%）。"
+    },
+    {
+      "title": "A/B 测试转化率与累积二项概率",
+      "description": "评估基线 8% 下 100 名访客出现 10 次及以上转化（27.80%）属于随机波动还是显著提升。"
+    },
+    {
+      "title": "抽卡掉率评估与二项概率公式",
+      "description": "解释为何 2% 掉率连抽 50 次有 63.58% 至少命中 1 次、36.42% 颗粒无收，而非 100% 必出。"
+    },
+    {
+      "title": "工业质检与概率质量函数报表",
+      "description": "导出大批量有放回抽检的 PMF/CDF CSV 表格，直接对比泊松近似与正态近似误差。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "二项概率公式在大试验次数 n 下如何避免阶乘溢出？",
+      "answer": "二项概率公式定义为 C(n, k) 乘以 p^k 再乘以 (1 − p)^(n − k)。在对数空间使用 Lanczos 对数伽马函数计算 ln(n!)，可在 n 高达 10,000 时完全避免 IEEE-754 浮点数溢出并保持双精度。"
+    },
+    {
+      "question": "独立伯努利试验必须满足哪些核心数学条件？",
+      "answer": "标准伯努利试验必须同时满足四项前提：试验总次数 n 固定（1 至 10,000）、每次试验仅有成功或失败两种互斥结果、单次成功概率 p（0 ≤ p ≤ 1）恒定不变，且各次试验相互独立。"
+    },
+    {
+      "question": "累积二项概率 P(X ≤ k) 与 P(X ≥ k) 是如何求和得到的？",
+      "answer": "累积二项概率通过逐项累加精确离散概率质量函数（PMF）得出：下尾 P(X ≤ k) 对 x 从 0 到 k 求和，上尾 P(X ≥ k) 对 x 从 k 到 n 求和，避免减法有效数字损失。"
+    },
+    {
+      "question": "正态近似与泊松近似在什么参数区间内接近精确概率质量函数？",
+      "answer": "带 ±0.5 连续性修正的正态近似需同时满足 np ≥ 5 且 n(1 − p) ≥ 5 才接近精确分布，而泊松近似（λ = np）则适用于 n ≥ 20 且 p ≤ 0.05 的小概率稀有事件。"
+    },
+    {
+      "question": "二项分布模型与超几何分布计算器有什么本质区别？",
+      "answer": "二项分布假设每次试验成功概率恒定（有放回或总体近乎无限），而超几何分布用于有限总体 N 的无放回抽样；当抽样比例 n / N 超过 5% 时必须使用超几何模型。"
+    },
+    {
+      "question": "使用二项分布计算器会上传我的参数或 CSV 导出文件吗？",
+      "answer": "所有对数伽马公式求解、PMF/CDF 图表绘制、window.crypto.getRandomValues() 伯努利模拟、本地偏好保存以及 CSV 导出均在浏览器内存中 100% 本地完成，绝不向任何服务器上传数据。"
+    }
+  ],
+  "guide": {
+    "title": "精确二项分布与泊松近似、正态近似及超几何分布选型指南",
+    "intro": "这套二项分布计算器结合 Lanczos 对数伽马高精度求解与无偏 Web Crypto 随机模拟。参考下方对照表，可清晰判断不同分布与近似方法的适用边界与尾部误差特征。",
+    "compareTableTitle": "二项分布、泊松近似与正态近似适用边界与精度对照表",
+    "colMethod": "计算方法",
+    "colAssumptions": "核心前提条件",
+    "colParams": "参数要求",
+    "colComplexity": "计算复杂度",
+    "colUseCases": "典型适用场景",
+    "methods": {
+      "exact": {
+        "name": "精确二项分布（当前采用）",
+        "assumptions": "各次伯努利试验相互独立且单次概率 p 恒定",
+        "useCases": "所有 n ≤ 10,000 的离散概率、偏态尾部、A/B 测试与抽卡"
+      },
+      "poisson": {
+        "name": "泊松近似",
+        "assumptions": "独立稀有事件，以平均发生率 λ = np 近似",
+        "useCases": "低不良率缺陷计数、低掉率抽卡统计（p ≤ 0.05）"
+      },
+      "normal": {
+        "name": "正态近似",
+        "assumptions": "钟形对称连续曲线，配合 ±0.5 连续性修正",
+        "useCases": "满足 np ≥ 5 且 n(1 − p) ≥ 5 的大样本均衡区间估算"
+      },
+      "hypergeometric": {
+        "name": "超几何分布",
+        "assumptions": "从有限总体 N 中执行无放回抽样",
+        "useCases": "卡牌起手概率、有限批次质检与多票抽奖审计"
+      }
+    },
+    "benchmarkTitle": "经典场景精确二项分布与泊松/正态尾部近似误差基准表",
+    "benchColScenario": "典型场景",
+    "benchColParams": "模型参数",
+    "benchColExact": "精确二项概率",
+    "benchColPoisson": "泊松近似（误差）",
+    "benchColNormal": "正态近似（误差）",
+    "bench": {
+      "coin": "连抛 10 次均匀硬币，至少 5 次正面",
+      "gacha": "2% 掉率独立抽 50 次，至少命中 1 次",
+      "abTest": "8% 基线 100 名访客，至少 10 次转化",
+      "quiz": "20 道四选一纯猜题，至少答对 6 题"
+    },
+    "exampleTitle": "精确算例：2% 掉率连抽 50 次（n = 50, p = 0.02）",
+    "exampleBody": "在 p = 0.02 下执行 50 次独立试验，期望 μ = 1.0000、标准差 σ = 0.9899，精确结果为 P(X = 0) = 36.42%、P(X = 1) = 37.16%、至少命中 1 次 P(X ≥ 1) = 63.58%。由于 np = 1 小于 5，正态近似会将 P(X ≥ 1) 高估至 69.32%（+5.74 pp），而泊松近似为 63.21%（−0.37 pp）。",
+    "privacyTitle": "对数伽马防溢出算法与本地零上传隐私边界",
+    "privacyBody": "通过对数空间的 Lanczos 对数伽马函数求解组合系数，可在 n 高达 10,000 时避免阶乘溢出并保持 IEEE-754 双精度。所有精确公式计算与 window.crypto.getRandomValues() 模拟均完全运行于浏览器本地，零网络上传。",
+    "relatedToolsPrompt": "需要无放回抽样概率、在线抛硬币、掷骰子或加权抽签工具？",
+    "linkHypergeometric": "超几何分布计算器",
+    "linkCoinFlip": "在线抛硬币",
+    "linkDiceRoller": "在线掷骰子",
+    "linkWeightedPicker": "加权随机选择器"
+  },
+  "ui": {
+    "presetsHeading": "快捷预设",
+    "resetButton": "重置",
+    "preset_coin": "抛硬币 (10 / 0.5)",
+    "preset_dice": "掷骰子 (12 / 1/6)",
+    "preset_abTest": "A/B 测试 (100 / 8%)",
+    "preset_gacha": "抽卡掉率 (50 / 2%)",
+    "preset_quiz": "猜题 (20 / 25%)",
+    "labelTrialsN": "独立试验次数",
+    "hintTrialsN": "总试验次数（1 至 10,000 的正整数）。",
+    "labelProbP": "单次成功概率",
+    "hintProbP": "输入 0 到 1 之间的小数（如 0.5 表示 50%）。",
+    "labelTargetK": "目标成功次数",
+    "hintTargetK": "期望关注的成功次数（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "当前 n 的合法整数取值范围：0 至 {max}。",
+    "errorInvalidInput": "请为 n 与 k 输入有效整数，并为 p 输入 0 至 1 之间的小数。",
+    "errorTrialsRange": "试验次数 n 必须为 1 至 10,000 之间的整数。",
+    "errorProbRange": "单次成功概率 p 必须满足 0 ≤ p ≤ 1。",
+    "errorTargetRange": "目标成功次数 k 必须满足 0 ≤ k ≤ n。",
+    "simHeading": "CSPRNG 伯努利试验模拟",
+    "simDescription": "调用无偏 window.crypto.getRandomValues() 本地模拟独立伯努利试验，直观呈现大数定律。",
+    "simRunButton": "运行 {trials} 次本地模拟",
+    "resultsTitle": "精确概率与分布结果",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "emptyState": "请在左侧输入合法的参数 n、p 与 k，以即时计算精确二项分布概率。",
+    "probExactLabel": "恰好 k 次成功",
+    "probAtLeastLabel": "至少 k 次成功",
+    "probAtMostLabel": "至多 k 次成功",
+    "probLessThanLabel": "少于 k 次",
+    "probGreaterThanLabel": "多于 k 次",
+    "approxCardTitle": "P(X ≥ k) 近似对比",
+    "approxNormalLabel": "正态近似 (±0.5)",
+    "approxNormalFit": "满足 np≥5 且 nq≥5 · 差值 {diff}",
+    "approxNormalCaution": "np<5 或 nq<5 · 偏态误差较大",
+    "approxPoissonLabel": "泊松近似 (λ=np)",
+    "approxPoissonFit": "满足 n≥20 且 p≤0.05 · 差值 {diff}",
+    "approxPoissonCaution": "超出小概率近似区间",
+    "statMean": "期望值 (μ)",
+    "statVariance": "方差 (σ²)",
+    "statStdDev": "标准差 (σ)",
+    "statMode": "众数",
+    "chartHeadingPmf": "概率质量分布图 (PMF)",
+    "chartHeadingCdf": "累积分布函数图 (CDF)",
+    "chartClickHint": "点击任意柱条切换 k；点击上方概率卡片可高亮对应尾部区间",
+    "legendHighlighted": "当前高亮区间：",
+    "legendSimulated": "CSPRNG 模拟频次",
+    "simResultTitle": "实证模拟结果（{trials} 次 CSPRNG 试验）",
+    "simColMetric": "指标",
+    "simColTheory": "理论值",
+    "simColObserved": "模拟实测",
+    "simColDiff": "偏差",
+    "tableHeading": "完整 PMF 与 CDF 明细表",
+    "tableCollapse": "收起至前 12 行",
+    "tableExpandAll": "展开全部 {count} 行",
+    "tableColSim": "模拟频次",
+    "txtHeader": "二项分布计算结果 (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG 模拟 ({trials} 次): P(X=k)={exact}, P(X>=k)={atLeast}, 样本均值={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "模拟命中次数",
+    "csvSimProb": "模拟频率"
+  }
+}

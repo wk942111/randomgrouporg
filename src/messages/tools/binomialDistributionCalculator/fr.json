@@ -1,0 +1,230 @@
+{
+  "name": "Calculateur de Loi Binomiale",
+  "summary": "Calculez les probabilités binomiales exactes P(X=k), queues cumulées, espérance, variance, approximations Normale/Poisson et 1 000 simulations Web Crypto en local.",
+  "seoKeywords": {
+    "primary": "calculateur de loi binomiale",
+    "secondary": [
+      "formule loi binomiale",
+      "probabilité binomiale cumulée",
+      "épreuves de Bernoulli",
+      "fonction de masse"
+    ]
+  },
+  "meta": {
+    "title": "Calculateur de Loi Binomiale — PMF, CDF & Cumul",
+    "description": "Calculateur de loi binomiale gratuit pour épreuves de Bernoulli. Obtenez P(X=k), espérance, variance, approximations Normale et Poisson et export CSV."
+  },
+  "title": "Calculateur de Loi Binomiale",
+  "subtitle": "Calculez probabilités exactes, queues cumulées, espérance, variance et approximations Normale ou Poisson pour des épreuves de Bernoulli avec simulation Web Crypto.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Calcul Binomial",
+    "howTo": "Comment Calculer une Probabilité Binomiale Cumulée",
+    "useCases": "Épreuves de Bernoulli et Formule Loi Binomiale en Pratique",
+    "faq": "Calculateur de Loi Binomiale : Questions Fréquentes"
+  },
+  "directAnswer": "Un calculateur de loi binomiale détermine la probabilité exacte d'obtenir k succès sur n épreuves de Bernoulli indépendantes de probabilité constante p. Saisissez n de 1 à 10 000, p entre 0 et 1 et la cible k pour obtenir P(X=k), queues cumulées, espérance, écart-type, approximations et 1 000 simulations locales.",
+  "features": [
+    "Moteur log-gamma de Lanczos évaluant PMF et CDF exacts sans débordement factoriel jusqu'à n = 10 000 en double précision IEEE-754",
+    "Diagramme à barres interactif commutable entre fonction de masse (PMF) et fonction de répartition (CDF) avec surbrillance de queue",
+    "Préréglages intégrés pour pile ou face, dés, taux de conversion A/B, taux de drop gacha et QCM tirés au hasard",
+    "Comparaison immédiate avec l'approximation Normale (correction de continuité ±0,5) et l'approximation de Poisson avec test de validité",
+    "Simulateur de Bernoulli de 1 000 ou 10 000 essais via window.crypto.getRandomValues(), plus copie rapide et export TXT ou CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limite d'Essais (n)",
+      "value": "1 à 10 000 essais indépendants"
+    },
+    {
+      "label": "Indicateurs Calculés",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Moteur Mathématique",
+      "value": "Log-gamma de Lanczos + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100 % local navigateur · TXT et CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez n, p et k (ou un préréglage)",
+      "description": "Indiquez n (1–10 000), p (0–1) et k (0–n), ou cliquez sur un préréglage pièce, dé, test A/B, gacha ou QCM."
+    },
+    {
+      "title": "Analysez PMF, queues cumulées et approximations",
+      "description": "Cliquez sur une carte de probabilité pour colorer sa queue sur le graphique PMF/CDF et vérifier μ, σ² et les écarts Normal ou Poisson."
+    },
+    {
+      "title": "Simulez via Web Crypto et exportez en CSV",
+      "description": "Cliquez sur une barre ou ligne pour changer k, lancez 1 000 ou 10 000 simulations locales et téléchargez en TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Pile ou face, dés et épreuves de Bernoulli scolaires",
+      "description": "Vérifiez instantanément des exercices classiques comme obtenir au moins 5 faces sur 10 lancers équilibrés (62,30 %) ou réussir au moins 6 questions sur 20 au hasard à un QCM à 4 choix (38,28 %)."
+    },
+    {
+      "title": "Conversions de tests A/B et probabilité binomiale cumulée",
+      "description": "Évaluez si observer 10 conversions ou plus parmi 100 visiteurs indépendants à un taux de base de 8 % (queue supérieure exacte de 27,80 %) relève du hasard ou d'un écart notable."
+    },
+    {
+      "title": "Taux de tirage gacha et formule loi binomiale",
+      "description": "Comprenez pourquoi 50 tirages indépendants à 2 % offrent exactement 63,58 % de chances d'obtenir au moins 1 succès et 36,42 % de risque de zéro succès au lieu d'une garantie à 100 %."
+    },
+    {
+      "title": "Contrôle qualité et table de fonction de masse",
+      "description": "Générez des tables CSV complètes de distribution pour l'inspection de grands lots avec remise, en comparant les queues binomiales exactes aux approximations de Poisson et Normale."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment la formule loi binomiale évite-t-elle le dépassement pour un grand n ?",
+      "answer": "La probabilité binomiale vaut C(n, k) multiplié par p^k et (1 − p)^(n − k). L'évaluation logarithmique des factorielles via log-gamma de Lanczos supprime tout débordement IEEE-754 jusqu'à n = 10 000 en conservant la double précision."
+    },
+    {
+      "question": "Quelles conditions des épreuves de Bernoulli indépendantes doivent-elles respecter ?",
+      "answer": "Les épreuves de Bernoulli exigent un nombre fixe d'essais n (1 à 10 000), exactement deux issues exclusives (succès ou échec), une probabilité constante p (0 ≤ p ≤ 1) à chaque essai et une indépendance statistique."
+    },
+    {
+      "question": "Comment la probabilité binomiale cumulée P(X ≤ k) et P(X ≥ k) est-elle sommée ?",
+      "answer": "La probabilité binomiale cumulée additionne les termes discrets exacts de la fonction de masse sur les entiers : P(X ≤ k) somme x de 0 à k, tandis que P(X ≥ k) somme x de k à n."
+    },
+    {
+      "question": "Quand les approximations Normale et de Poisson approchent-elles la fonction de masse exacte ?",
+      "answer": "L'approximation Normale avec correction de continuité ±0,5 reste précise lorsque np ≥ 5 et n(1 − p) ≥ 5, tandis que l'approximation de Poisson (λ = np) convient aux événements rares avec n ≥ 20 et p ≤ 0,05."
+    },
+    {
+      "question": "Quelle différence entre loi binomiale et calculateur hypergéométrique ?",
+      "answer": "Le modèle binomial suppose une probabilité constante avec remise ou une population quasi infinie, alors que le modèle hypergéométrique suit des tirages sans remise dès que l'échantillon dépasse 5 % d'une population finie (n / N > 0,05)."
+    },
+    {
+      "question": "Le calculateur de loi binomiale envoie-t-il mes paramètres ou exports CSV vers un serveur ?",
+      "answer": "Chaque calcul log-gamma, rendu graphique PMF/CDF, simulation via window.crypto.getRandomValues(), préférence localStorage et export CSV s'exécute à 100 % localement dans le navigateur sans aucun transfert serveur."
+    }
+  ],
+  "guide": {
+    "title": "Guide : Loi Binomiale Exacte vs Poisson, Normale et Hypergéométrique",
+    "intro": "Ce calculateur de loi binomiale associe l'arithmétique log-gamma de Lanczos et une simulation Web Crypto sans biais. Utilisez les tableaux ci-dessous pour comparer calcul exact et approximations courantes.",
+    "compareTableTitle": "Limites d'Application : Binomiale, Poisson, Normale et Hypergéométrique",
+    "colMethod": "Méthode",
+    "colAssumptions": "Hypothèses Clés",
+    "colParams": "Conditions Paramétriques",
+    "colComplexity": "Complexité",
+    "colUseCases": "Usages Typiques",
+    "methods": {
+      "exact": {
+        "name": "Loi Binomiale Exacte (Active)",
+        "assumptions": "Épreuves de Bernoulli indépendantes à probabilité fixe p",
+        "useCases": "Tout n ≤ 10 000, queues asymétriques, tests A/B, gacha"
+      },
+      "poisson": {
+        "name": "Approximation de Poisson",
+        "assumptions": "Événements rares indépendants modélisés par le taux λ = np",
+        "useCases": "Comptage de défauts rares et tirages à p ≤ 0,05"
+      },
+      "normal": {
+        "name": "Approximation Normale",
+        "assumptions": "Courbe en cloche symétrique avec correction de continuité ±0,5",
+        "useCases": "Grands échantillons équilibrés où np ≥ 5 et n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Loi Hypergéométrique",
+        "assumptions": "Tirages sans remise dans une population finie N",
+        "useCases": "Jeux de cartes, lots finis de contrôle qualité et tombolas"
+      }
+    },
+    "benchmarkTitle": "Écarts de Queue : Loi Binomiale Exacte vs Poisson et Normale",
+    "benchColScenario": "Scénario",
+    "benchColParams": "Paramètres",
+    "benchColExact": "Binomiale Exacte",
+    "benchColPoisson": "Poisson (Écart)",
+    "benchColNormal": "Normale (Écart)",
+    "bench": {
+      "coin": "10 lancers équilibrés, au moins 5 faces",
+      "gacha": "50 tirages à 2 %, au moins 1 succès",
+      "abTest": "100 visiteurs à 8 % de base, au moins 10 conversions",
+      "quiz": "20 QCM à 4 choix au hasard, au moins 6 réussites"
+    },
+    "exampleTitle": "Exemple Chiffré : 50 Tirages à 2 % (n = 50, p = 0,02)",
+    "exampleBody": "Effectuer 50 essais indépendants à p = 0,02 donne μ = 1,0000 et σ = 0,9899, avec P(X = 0) = 36,42 %, P(X = 1) = 37,16 % et P(X ≥ 1) = 63,58 %. Comme np = 1 est inférieur à 5, l'approximation Normale surestime P(X ≥ 1) à 69,32 % (+5,74 pp), alors que Poisson reste proche à 63,21 % (−0,37 pp).",
+    "privacyTitle": "Stabilité Log-Gamma et Confidentialité Locale Sans Envoi",
+    "privacyBody": "Le calcul des coefficients binomiaux en espace logarithmique par log-gamma de Lanczos évite tout débordement jusqu'à n = 10 000 avec précision IEEE-754. Les formules exactes et les simulations window.crypto.getRandomValues() tournent entièrement dans la mémoire du navigateur sans aucun envoi réseau.",
+    "relatedToolsPrompt": "Besoin de tirages sans remise, pile ou face, dés ou sélection pondérée ?",
+    "linkHypergeometric": "Calculateur Hypergéométrique",
+    "linkCoinFlip": "Pile ou Face",
+    "linkDiceRoller": "Lanceur de Dés",
+    "linkWeightedPicker": "Sélecteur Aléatoire Pondéré"
+  },
+  "ui": {
+    "presetsHeading": "Préréglages rapides",
+    "resetButton": "Réinitialiser",
+    "preset_coin": "Pièce (10 / 0,5)",
+    "preset_dice": "Dé d6 (12 / 1/6)",
+    "preset_abTest": "Test A/B (100 / 8 %)",
+    "preset_gacha": "Gacha (50 / 2 %)",
+    "preset_quiz": "QCM (20 / 25 %)",
+    "labelTrialsN": "Nombre d'essais",
+    "hintTrialsN": "Total d'épreuves de Bernoulli indépendantes (1–10 000).",
+    "labelProbP": "Probabilité de succès",
+    "hintProbP": "Probabilité unitaire décimale entre 0 et 1 (ex. 0.5 = 50 %).",
+    "labelTargetK": "Succès cibles",
+    "hintTargetK": "Nombre souhaité de succès (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Valeurs entières valides pour ce n : 0 à {max}.",
+    "errorInvalidInput": "Saisissez des entiers valides pour n et k, et un décimal entre 0 et 1 pour p.",
+    "errorTrialsRange": "Le nombre d'essais n doit être un entier entre 1 et 10 000.",
+    "errorProbRange": "La probabilité de succès p doit satisfaire 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Le nombre cible k doit satisfaire 0 ≤ k ≤ n.",
+    "simHeading": "Simulateur de Bernoulli CSPRNG",
+    "simDescription": "Observez la loi des grands nombres grâce à des tirages sans biais window.crypto.getRandomValues().",
+    "simRunButton": "Lancer {trials} Simulations",
+    "resultsTitle": "Probabilités exactes et distribution",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "emptyState": "Saisissez des paramètres valides n, p et k à gauche pour calculer les probabilités binomiales exactes.",
+    "probExactLabel": "Exactement k succès",
+    "probAtLeastLabel": "Au moins k succès",
+    "probAtMostLabel": "Au plus k succès",
+    "probLessThanLabel": "Moins de k",
+    "probGreaterThanLabel": "Plus de k",
+    "approxCardTitle": "Approximations pour P(X ≥ k)",
+    "approxNormalLabel": "Normale (±0,5)",
+    "approxNormalFit": "np≥5 & nq≥5 · Écart {diff}",
+    "approxNormalCaution": "np<5 ou nq<5 · Queue asymétrique",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 & p≤0,05 · Écart {diff}",
+    "approxPoissonCaution": "Hors régime d'événements rares",
+    "statMean": "Espérance (μ)",
+    "statVariance": "Variance (σ²)",
+    "statStdDev": "Écart-type (σ)",
+    "statMode": "Mode",
+    "chartHeadingPmf": "Fonction de masse (PMF)",
+    "chartHeadingCdf": "Fonction de répartition (CDF)",
+    "chartClickHint": "Cliquez sur une barre pour changer k ; cliquez sur une carte ci-dessus pour surligner la queue",
+    "legendHighlighted": "Zone sélectionnée :",
+    "legendSimulated": "Simulé CSPRNG",
+    "simResultTitle": "Résultats empiriques ({trials} essais CSPRNG)",
+    "simColMetric": "Indicateur",
+    "simColTheory": "Théorie",
+    "simColObserved": "Simulé",
+    "simColDiff": "Écart",
+    "tableHeading": "Tableau complet PMF et CDF",
+    "tableCollapse": "Afficher les 12 premières lignes",
+    "tableExpandAll": "Afficher les {count} lignes",
+    "tableColSim": "Simulé",
+    "txtHeader": "Loi Binomiale (n={n}, p={p}, k={k})",
+    "txtSimSummary": "Simulation CSPRNG ({trials} essais) : P(X=k)={exact}, P(X>=k)={atLeast}, Moyenne={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Succès Simulés",
+    "csvSimProb": "Probabilité Simulée"
+  }
+}

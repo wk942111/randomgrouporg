@@ -1,0 +1,230 @@
+{
+  "name": "Binomial Kalkylator",
+  "summary": "Beräkna exakta binomiala sannolikheter P(X=k), kumulativa svansar, väntevärde, varians, Normal-/Poissonapproximation och 1 000 Web Crypto-simuleringar lokalt.",
+  "seoKeywords": {
+    "primary": "binomial kalkylator",
+    "secondary": [
+      "binomialfördelning",
+      "Bernoulliförsök",
+      "kumulativ sannolikhet",
+      "sannolikhetsfunktion"
+    ]
+  },
+  "meta": {
+    "title": "Binomial Kalkylator — Binomialfördelning, PMF & CDF",
+    "description": "Gratis binomial kalkylator för Bernoulliförsök. Beräkna exakt PMF och CDF, väntevärde, varians, Normal- och Poissonapproximation samt CSV-export."
+  },
+  "title": "Binomial Kalkylator",
+  "subtitle": "Beräkna exakta punktsannolikheter, kumulativa svansar, väntevärde, varians samt Normal- och Poissonapproximation för oberoende Bernoulliförsök med lokal Web Crypto-simulering.",
+  "sectionTitles": {
+    "quickFacts": "Binomial Kalkylator — Specifikationer",
+    "howTo": "Hur Beräknar Man Kumulativ Sannolikhet?",
+    "useCases": "Bernoulliförsök och Binomialfördelning i Praktiken",
+    "faq": "Binomial Kalkylator — Vanliga Frågor"
+  },
+  "directAnswer": "En binomial kalkylator beräknar exakt sannolikhet för k lyckade utfall i n oberoende Bernoulliförsök med fast sannolikhet p per försök. Ange n mellan 1 och 10 000, p mellan 0 och 1 samt mål k för P(X=k), kumulativa svansar, väntevärde, standardavvikelse, approximationer och 1 000 lokala simuleringar.",
+  "features": [
+    "Lanczos log-gamma-motor beräknar exakt PMF och CDF utan fakultetsöverflöde upp till n = 10 000 med dubbel IEEE-754-precision",
+    "Interaktivt stapeldiagram med PMF- och CDF-läge som markerar vald svans; klicka på valfri stapel för att byta k direkt",
+    "Färdiga förval för slantsingling, tärningskast, A/B-testkonvertering, gacha-chanser och flervalsquiz",
+    "Direkt jämförelse mot Normalapproximation (±0,5 kontinuitetskorrektion) och Poissonapproximation med tumregelkontroll",
+    "1 000- eller 10 000-omgångars Bernoullisimulator via window.crypto.getRandomValues() samt kopiering och TXT/CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Gräns för försök (n)",
+      "value": "1 till 10 000 oberoende försök"
+    },
+    {
+      "label": "Beräknade mått",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ"
+    },
+    {
+      "label": "Beräknings- & slumpkärna",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Integritet & export",
+      "value": "100 % lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ange försök n, sannolikhet p och mål k (eller välj förval)",
+      "description": "Fyll i antal försök n (1–10 000), sannolikhet p (0–1) och önskat antal träffar k (0–n), eller välj ett snabbval för mynt, tärning, A/B-test, gacha eller quiz."
+    },
+    {
+      "title": "Granska exakt PMF, kumulativa svansar och approximationer",
+      "description": "Klicka på något av de fem sannolikhetskorten för att skugga motsvarande svans i PMF/CDF-diagrammet och jämföra μ = np, varians np(1−p) och avvikelsen för Normal och Poisson."
+    },
+    {
+      "title": "Verifiera med Web Crypto-simulering och exportera CSV",
+      "description": "Klicka på valfri stapel eller tabellrad för att byta k, kör 1 000 eller 10 000 lokala Bernoullisimuleringar för stora talens lag och ladda ned TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Slantsingling, tärningar och Bernoulliförsök i skolan",
+      "description": "Kontrollera typuppgifter som minst 5 krona på 10 rättvisa slantsinglingar (62,30 %) eller minst 6 rätt genom gissning på 20 fyrvalsfrågor (38,28 %)."
+    },
+    {
+      "title": "A/B-testkonvertering och kumulativ sannolikhet",
+      "description": "Bedöm om 10 eller fler konverteringar bland 100 oberoende besökare vid 8 % basnivå (exakt övre svans 27,80 %) är vanlig slumpvariation eller ett verkligt lyft."
+    },
+    {
+      "title": "Gacha-odds och kontroll med binomialfördelning",
+      "description": "Se tydligt varför 50 oberoende dragningar vid 2 % chans ger exakt 63,58 % för minst 1 träff och 36,42 % risk för noll träffar istället för 100 % garanti."
+    },
+    {
+      "title": "Kvalitetskontroll och tabell över sannolikhetsfunktion",
+      "description": "Skapa exporterbara CSV-tabeller för stora urval med återläggning och jämför exakta binomiala svansar sida vid sida med Poisson- och Normalapproximation."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur undviker binomialfördelning överflöde när n är stort?",
+      "answer": "Binomial sannolikhet är C(n, k) multiplicerat med p^k och (1 − p)^(n − k). Genom att beräkna fakultetslogaritmer via Lanczos log-gamma undviks IEEE-754-överflöde upp till n = 10 000 med full precision."
+    },
+    {
+      "question": "Vilka villkor måste oberoende Bernoulliförsök uppfylla?",
+      "answer": "Bernoulliförsök kräver ett fast antal försök n (1 till 10 000), exakt två ömsesidigt uteslutande utfall (lyckat eller misslyckat), konstant sannolikhet p (0 ≤ p ≤ 1) i varje försök samt oberoende."
+    },
+    {
+      "question": "Hur summeras kumulativ sannolikhet P(X ≤ k) och P(X ≥ k)?",
+      "answer": "Kumulativ sannolikhet summerar exakta diskreta värden från sannolikhetsfunktionen över heltalsutfall: P(X ≤ k) summerar x från 0 till k, medan P(X ≥ k) summerar x från k till n."
+    },
+    {
+      "question": "När stämmer Normal- och Poissonapproximation väl med exakt sannolikhetsfunktion?",
+      "answer": "Normalapproximation med ±0,5 kontinuitetskorrektion är träffsäker när både np ≥ 5 och n(1 − p) ≥ 5, medan Poissonapproximation (λ = np) passar sällsynta händelser med n ≥ 20 och p ≤ 0,05."
+    },
+    {
+      "question": "Hur skiljer sig en binomial kalkylator från en hypergeometrisk kalkylator?",
+      "answer": "Binomialmodellen antar konstant sannolikhet med återläggning eller mycket stor population, medan den hypergeometriska modellen behövs vid dragning utan återläggning när urvalet överstiger 5 % (n / N > 0,05)."
+    },
+    {
+      "question": "Skickar denna binomial kalkylator mina inmatningar eller CSV-filer till en server?",
+      "answer": "Varje log-gamma-beräkning, PMF/CDF-diagram, window.crypto.getRandomValues()-simulering, localStorage-inställning och CSV-export körs till 100 % lokalt i webbläsaren utan att skicka data till någon server."
+    }
+  ],
+  "guide": {
+    "title": "Referensguide: Exakt Binomial vs Poisson, Normal & Hypergeometrisk",
+    "intro": "Bakom denna binomial kalkylator arbetar Lanczos log-gamma-aritmetik tillsammans med opartisk Web Crypto-simulering. Tabellen nedan visar när exakt beräkning respektive approximationer passar bäst.",
+    "compareTableTitle": "Gränsvillkor: Binomial, Poisson, Normal & Hypergeometrisk Fördelning",
+    "colMethod": "Metod",
+    "colAssumptions": "Kärnantaganden",
+    "colParams": "Parametergränser",
+    "colComplexity": "Komplexitet",
+    "colUseCases": "Typiska Användningsområden",
+    "methods": {
+      "exact": {
+        "name": "Exakt Binomial (Används här)",
+        "assumptions": "Oberoende Bernoulliförsök med konstant sannolikhet p",
+        "useCases": "Alla diskreta n ≤ 10 000, skeva svansar, A/B-test, gacha"
+      },
+      "poisson": {
+        "name": "Poissonapproximation",
+        "assumptions": "Sällsynta oberoende händelser med medeltakt λ = np",
+        "useCases": "Låga defekttal och sällsynta dragningar (p ≤ 0,05)"
+      },
+      "normal": {
+        "name": "Normalapproximation",
+        "assumptions": "Symmetrisk klockkurva med ±0,5 kontinuitetskorrektion",
+        "useCases": "Stora balanserade urval där np ≥ 5 och n(1 − p) ≥ 5"
+      },
+      "hypergeometric": {
+        "name": "Hypergeometrisk",
+        "assumptions": "Dragning utan återläggning ur ändlig population N",
+        "useCases": "Kortlekar, ändliga kvalitetslotter och lotterier"
+      }
+    },
+    "benchmarkTitle": "Svansavvikelser: Exakt Binomial vs Poisson & Normal",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parametrar",
+    "benchColExact": "Exakt Binomial",
+    "benchColPoisson": "Poisson (Avvik.)",
+    "benchColNormal": "Normal (Avvik.)",
+    "bench": {
+      "coin": "10 rättvisa slantsinglingar, minst 5 krona",
+      "gacha": "50 dragningar med 2 % chans, minst 1 träff",
+      "abTest": "100 besökare vid 8 % bas, minst 10 konverteringar",
+      "quiz": "20 fyrvalsfrågor på slump, minst 6 rätt"
+    },
+    "exampleTitle": "Genomräknat Exempel: 50 Dragningar vid 2 % (n = 50, p = 0,02)",
+    "exampleBody": "Femtio oberoende försök med p = 0,02 ger μ = 1,0000 och σ = 0,9899, med P(X = 0) = 36,42 %, P(X = 1) = 37,16 % och P(X ≥ 1) = 63,58 %. Eftersom np = 1 är under 5 överskattar Normal P(X ≥ 1) till 69,32 % (+5,74 pp), medan Poisson ligger nära på 63,21 % (−0,37 pp).",
+    "privacyTitle": "Log-Gamma-Stabilitet & 100 % Lokal Integritet Utan Uppladdning",
+    "privacyBody": "Beräkning av binomialkoefficienter i logaritmrymd med Lanczos log-gamma eliminerar överflöde upp till n = 10 000 med IEEE-754-precision. Både formler och window.crypto.getRandomValues()-simuleringar körs enbart i webbläsarens minne utan nätverksöverföring.",
+    "relatedToolsPrompt": "Behöver du dragning utan återläggning, slantsingling, tärningar eller viktat val?",
+    "linkHypergeometric": "Hypergeometrisk Kalkylator",
+    "linkCoinFlip": "Singla Slant",
+    "linkDiceRoller": "Tärningskastare",
+    "linkWeightedPicker": "Viktad Slumpväljare"
+  },
+  "ui": {
+    "presetsHeading": "Snabbval",
+    "resetButton": "Återställ",
+    "preset_coin": "Mynt (10 / 0,5)",
+    "preset_dice": "T6 Sexor (12 / 1/6)",
+    "preset_abTest": "A/B-test (100 / 8 %)",
+    "preset_gacha": "Gacha (50 / 2 %)",
+    "preset_quiz": "Quiz (20 / 25 %)",
+    "labelTrialsN": "Antal försök",
+    "hintTrialsN": "Totalt antal oberoende Bernoulliförsök (1–10 000).",
+    "labelProbP": "Sannolikhet per försök",
+    "hintProbP": "Sannolikhet som decimaltal från 0 till 1 (t.ex. 0.5 = 50 %).",
+    "labelTargetK": "Målantal träffar",
+    "hintTargetK": "Önskat antal lyckade utfall (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Giltiga heltal för aktuellt n: 0 till {max}.",
+    "errorInvalidInput": "Ange giltiga heltal för n och k samt ett decimaltal från 0 till 1 för p.",
+    "errorTrialsRange": "Antalet försök n måste vara ett heltal mellan 1 och 10 000.",
+    "errorProbRange": "Sannolikheten p måste uppfylla 0 ≤ p ≤ 1.",
+    "errorTargetRange": "Målantalet k måste uppfylla 0 ≤ k ≤ n.",
+    "simHeading": "CSPRNG Bernoullisimulator",
+    "simDescription": "Se stora talens lag med opartiska försök via window.crypto.getRandomValues().",
+    "simRunButton": "Kör {trials} simuleringar",
+    "resultsTitle": "Exakta sannolikheter & fördelning",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "emptyState": "Ange giltiga parametrar n, p och k till vänster för att beräkna exakta binomiala sannolikheter.",
+    "probExactLabel": "Exakt k träffar",
+    "probAtLeastLabel": "Minst k träffar",
+    "probAtMostLabel": "Högst k träffar",
+    "probLessThanLabel": "Färre än k",
+    "probGreaterThanLabel": "Fler än k",
+    "approxCardTitle": "Approximationer för P(X ≥ k)",
+    "approxNormalLabel": "Normal (±0,5)",
+    "approxNormalFit": "np≥5 & nq≥5 · Diff {diff}",
+    "approxNormalCaution": "np<5 eller nq<5 · Skev svans",
+    "approxPoissonLabel": "Poisson (λ=np)",
+    "approxPoissonFit": "n≥20 & p≤0,05 · Diff {diff}",
+    "approxPoissonCaution": "Utanför sällsynt-gräns",
+    "statMean": "Väntevärde (μ)",
+    "statVariance": "Varians (σ²)",
+    "statStdDev": "Std.avvikelse (σ)",
+    "statMode": "Typvärde",
+    "chartHeadingPmf": "Sannolikhetsfunktion (PMF)",
+    "chartHeadingCdf": "Fördelningsfunktion (CDF)",
+    "chartClickHint": "Klicka på en stapel för att byta k; klicka på kort ovan för att markera svans",
+    "legendHighlighted": "Valt område:",
+    "legendSimulated": "CSPRNG simulerat",
+    "simResultTitle": "Empiriska resultat ({trials} CSPRNG-försök)",
+    "simColMetric": "Mått",
+    "simColTheory": "Teori",
+    "simColObserved": "Simulerat",
+    "simColDiff": "Avvikelse",
+    "tableHeading": "Fullständig PMF- & CDF-tabell",
+    "tableCollapse": "Visa första 12 rader",
+    "tableExpandAll": "Visa alla {count} rader",
+    "tableColSim": "Simulerat",
+    "txtHeader": "Binomialfördelning (n={n}, p={p}, k={k})",
+    "txtSimSummary": "CSPRNG-simulering ({trials} försök): P(X=k)={exact}, P(X>=k)={atLeast}, Medel={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Simulerade Träffar",
+    "csvSimProb": "Simulerad Sannolikhet"
+  }
+}
