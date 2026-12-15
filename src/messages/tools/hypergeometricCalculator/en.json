@@ -1,0 +1,219 @@
+{
+  "name": "Hypergeometric Calculator",
+  "summary": "Calculate exact without-replacement probabilities P(X=k), cumulative odds, expected value, variance, and 1,000-trial Web Crypto simulations locally.",
+  "seoKeywords": {
+    "primary": "hypergeometric calculator",
+    "secondary": [
+      "hypergeometric distribution calculator",
+      "sampling without replacement",
+      "card draw odds",
+      "cumulative probability"
+    ]
+  },
+  "meta": {
+    "title": "Hypergeometric Calculator — Card Draw Odds & PMF",
+    "description": "Free hypergeometric calculator for sampling without replacement. Compute exact PMF, cumulative probability, mean, variance, and CSV tables locally."
+  },
+  "title": "Hypergeometric Calculator",
+  "subtitle": "Compute exact probability mass, cumulative odds, expected value, and variance for finite-population draws without replacement, verified with browser-local Web Crypto simulation.",
+  "sectionTitles": {
+    "quickFacts": "Hypergeometric Calculator Specifications",
+    "howTo": "How to Compute Cumulative Probability & Exact Odds",
+    "useCases": "Card Draw Odds & Sampling Without Replacement Uses",
+    "faq": "Hypergeometric Distribution Calculator FAQ"
+  },
+  "directAnswer": "A hypergeometric calculator computes exact probabilities when drawing n items without replacement from a finite population of N items containing K successes. Enter N up to 1,000,000, K, n, and target k to get P(X=k), cumulative odds, mean, variance, a 1,000-trial Web Crypto simulation, and local CSV export.",
+  "features": [
+    "Lanczos log-gamma combinatorial engine computing exact PMF and all four cumulative tails without factorial overflow up to N = 1,000,000",
+    "One-click presets for MTG 60-card decks, Yu-Gi-Oh! 40-card decks, 52-card poker hands, quality control lots, and raffle drawings",
+    "Interactive probability mass bar chart where clicking any bar switches target k and updates all cumulative probabilities immediately",
+    "Empirical 1,000-trial or 10,000-trial CSPRNG urn simulation powered by window.crypto.getRandomValues() alongside theoretical values",
+    "Instant finite-population sampling ratio (n/N) check against binomial approximation plus one-click copy, TXT, and full CSV distribution export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Population Limit (N)",
+      "value": "1 to 1,000,000 items"
+    },
+    {
+      "label": "Outputs Computed",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Precision Engine",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Enter N, K, n, and target k (or pick a preset)",
+      "description": "Specify total population size N, success count K, sample draws n, and desired hits k, or click a one-click preset for MTG, Yu-Gi-Oh!, poker, QA inspection, or raffle draws."
+    },
+    {
+      "title": "Read exact PMF, cumulative odds, and moments",
+      "description": "Inspect P(X=k) and all four cumulative probability cards immediately alongside expected value, variance, standard deviation, mode, and binomial comparison."
+    },
+    {
+      "title": "Verify with CSPRNG simulation and export CSV",
+      "description": "Click any bar in the PMF chart to inspect another target k, run 1,000 or 10,000 Web Crypto without-replacement draws, and export the complete distribution table to CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "TCG card draw odds for MTG & Yu-Gi-Oh! decks",
+      "description": "Measure exact opening-hand consistency such as drawing at least 1 of 4 key cards in a 7-card MTG hand from a 60-card deck (39.95%) or 1 of 3 copies in a 5-card Yu-Gi-Oh! hand (33.76%)."
+    },
+    {
+      "title": "Poker hand odds & sampling without replacement",
+      "description": "Calculate exact probabilities of hitting aces, suited connectors, or outs from a 52-card deck where every dealt card changes remaining odds."
+    },
+    {
+      "title": "Quality control & cumulative probability acceptance",
+      "description": "Evaluate finite manufacturing lot inspections—such as finding 2 or more defective units when sampling 20 items from a batch of 200 containing 10 defects (26.28%)."
+    },
+    {
+      "title": "Raffle audits & hypergeometric distribution calculator checks",
+      "description": "Verify multi-ticket raffle win probabilities, classroom probability labs, and hypergeometric homework answers against empirical Web Crypto urn simulations."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a hypergeometric calculator compute exact probabilities?",
+      "answer": "Hypergeometric probability equals C(K, k) multiplied by C(N − K, n − k) divided by C(N, n). Evaluating combinations with Lanczos log-gamma prevents factorial overflow for populations up to 1,000,000 while keeping IEEE-754 double precision."
+    },
+    {
+      "question": "When should I use hypergeometric distribution instead of binomial distribution?",
+      "answer": "Hypergeometric modeling is required whenever sampling without replacement draws more than 5% of a finite population (n / N > 0.05). Below 5%, binomial approximation stays close; above 5%, binomial ignores the finite-population correction factor (N − n)/(N − 1)."
+    },
+    {
+      "question": "What are the valid parameter bounds for N, K, n, and k?",
+      "answer": "Population size N must be an integer from 1 to 1,000,000, with 0 ≤ K ≤ N and 0 ≤ n ≤ N. Non-zero probability occurs only within the support max(0, n − (N − K)) ≤ k ≤ min(n, K)."
+    },
+    {
+      "question": "How are cumulative probability values P(X ≤ k) and P(X ≥ k) calculated?",
+      "answer": "Cumulative probabilities sum exact hypergeometric PMF terms across every valid integer outcome in the support. P(X ≤ k) sums x from kMin to k, while P(X ≥ k) sums x from k to kMax."
+    },
+    {
+      "question": "How does the 1,000-trial CSPRNG urn simulation verify card draw odds?",
+      "answer": "Each empirical trial performs unbiased sequential without-replacement draws powered by window.crypto.getRandomValues() via rejection sampling, then compares observed hit frequencies and sample mean directly against theoretical expectations."
+    },
+    {
+      "question": "Does the hypergeometric calculator upload my parameters or CSV exports?",
+      "answer": "Every combinatorial computation, PMF chart update, Web Crypto simulation, localStorage draft, and CSV export runs 100% locally inside your browser. Zero inputs or calculation results are ever sent to an external server."
+    }
+  ],
+  "guide": {
+    "title": "Hypergeometric vs. Binomial Distribution Reference",
+    "intro": "Behind this hypergeometric calculator is Lanczos log-gamma arithmetic paired with unbiased Web Crypto sampling. Review when finite without-replacement modeling diverges from binomial approximation below.",
+    "compareTableTitle": "Hypergeometric (Without Replacement) vs. Binomial (With Replacement)",
+    "colDistribution": "Distribution",
+    "colSampling": "Sampling Method",
+    "colFormula": "PMF Formula",
+    "colMoments": "Mean & Variance",
+    "colApproximation": "Approximation Threshold",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hypergeometric (Used Here)",
+        "sampling": "Without replacement from finite population N",
+        "approx": "Exact for all finite N; essential whenever n / N > 5%"
+      },
+      "binomial": {
+        "name": "Binomial",
+        "sampling": "With replacement or effectively infinite population",
+        "approx": "Close to hypergeometric only when n / N ≤ 5%"
+      }
+    },
+    "benchmarkTitle": "Classic Card & Inspection Probability Benchmarks",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parameters",
+    "benchColRatio": "n / N",
+    "benchColExact": "Exact Hypergeometric",
+    "benchColBinomial": "Binomial Approx (Diff)",
+    "bench": {
+      "mtg": "MTG 60-card deck, 4 copies, 7-card hand",
+      "yugioh": "Yu-Gi-Oh! 40-card deck, 3 copies, 5-card hand",
+      "poker": "52-card poker deck, 4 aces, 5-card hand",
+      "qa": "QA lot of 200, 10 defects, 20 inspected"
+    },
+    "exampleTitle": "Worked 60-Card Deck Example (n / N = 11.67%)",
+    "exampleBody": "Drawing 7 cards without replacement from a 60-card deck containing 4 key copies yields P(X = 0) = 60.05%, P(X = 1) = 33.63%, and P(X ≥ 1) = 39.95% (mean 0.4667). Because n / N exceeds 5%, a binomial model underestimates P(X ≥ 1) at 38.30%—off by 1.65 percentage points.",
+    "privacyTitle": "Log-Gamma Stability & Local Zero-Upload Privacy",
+    "privacyBody": "Computing logarithms of binomial coefficients via Lanczos log-gamma eliminates overflow even at N = 1,000,000. Both exact formulas and window.crypto.getRandomValues() simulations run entirely in browser memory with zero network uploads.",
+    "relatedToolsPrompt": "Need with-replacement binomial odds, card shuffling, or raffle draws?",
+    "linkBinomial": "Binomial Distribution Calculator",
+    "linkCardGenerator": "Random Card Generator",
+    "linkPokerHand": "Poker Hand Generator",
+    "linkRafflePicker": "Raffle Winner Picker"
+  },
+  "ui": {
+    "presetsHeading": "Quick presets",
+    "resetButton": "Reset",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "QA Lot (200 / 10 / 20)",
+    "preset_raffle": "Raffle (100 / 5 / 10)",
+    "labelN": "Population size",
+    "hintN": "Total items in the deck, lot, or pool (1–1,000,000).",
+    "labelK": "Successes in population",
+    "hintK": "Total target items in the population (0 ≤ K ≤ N).",
+    "labelSampleN": "Sample size (draws)",
+    "hintSampleN": "Items drawn without replacement (0 ≤ n ≤ N).",
+    "labelTargetK": "Target successes",
+    "hintTargetK": "Desired hits in the sample (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Valid non-zero support for current N, K, n: {min} to {max}.",
+    "errorInvalidInt": "Enter non-negative whole numbers for N, K, n, and k.",
+    "errorPopulationRange": "Population size N must be between 1 and 1,000,000.",
+    "errorSuccessPopRange": "Population successes K must satisfy 0 ≤ K ≤ N.",
+    "errorSampleRange": "Sample draws n must satisfy 0 ≤ n ≤ N.",
+    "errorTargetRange": "Target successes k must satisfy 0 ≤ k ≤ n.",
+    "simHeading": "CSPRNG urn simulation",
+    "simDescription": "Verify exact theory using unbiased window.crypto.getRandomValues() draws without replacement.",
+    "simRunButton": "Run {trials} Simulations",
+    "resultsTitle": "Exact probabilities & distribution",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Enter valid parameters N, K, n, and k on the left to compute exact hypergeometric probabilities.",
+    "outOfSupportNotice": "Target k = {k} lies outside the possible outcome range [{min}, {max}], so P(X = {k}) is exactly 0%.",
+    "probExactLabel": "Exactly k successes",
+    "probAtLeastLabel": "At least k successes",
+    "probAtMostLabel": "At most k successes",
+    "probLessThanLabel": "Fewer than k",
+    "probGreaterThanLabel": "More than k",
+    "binomialCompareLabel": "Binomial approx P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · Diff {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · Close approx",
+    "statMean": "Expected value (μ)",
+    "statVariance": "Variance (σ²)",
+    "statStdDev": "Std. dev (σ)",
+    "statMode": "Mode",
+    "chartHeading": "Probability mass distribution (PMF)",
+    "chartClickHint": "Click any bar to inspect k",
+    "legendTheory": "Theoretical PMF",
+    "legendSimulated": "CSPRNG simulated",
+    "simResultTitle": "Empirical results ({trials} CSPRNG trials)",
+    "simColMetric": "Metric",
+    "simColTheory": "Theory",
+    "simColObserved": "Simulated",
+    "simColDiff": "Difference",
+    "tableHeading": "Complete PMF & CDF table",
+    "tableCollapse": "Show first 12 rows",
+    "tableExpandAll": "Show all {count} rows",
+    "tableColSim": "Simulated",
+    "txtHeader": "Hypergeometric Distribution (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG Simulation ({trials} trials): P(X=k)={exact}, P(X>=k)={atLeast}, Mean={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Simulated Hits",
+    "csvSimProb": "Simulated Probability"
+  }
+}

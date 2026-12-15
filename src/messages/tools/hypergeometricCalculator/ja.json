@@ -1,0 +1,219 @@
+{
+  "name": "超幾何分布計算機",
+  "summary": "非復元抽出の厳密確率 P(X=k)、累積確率、期待値・分散を即座に計算。TCG初手プリセット、1,000回Web Crypto検証、CSV出力対応。",
+  "seoKeywords": {
+    "primary": "超幾何分布計算機",
+    "secondary": [
+      "非復元抽出確率",
+      "初手確率計算",
+      "累積確率計算",
+      "超幾何分布公式"
+    ]
+  },
+  "meta": {
+    "title": "超幾何分布計算機 — 非復元抽出確率・初手確率計算",
+    "description": "無料の超幾何分布計算機で非復元抽出確率と累積確率計算を厳密算出。期待値・分散・グラフ表示、1,000回ブラウザ内乱数検証、CSV出力に対応しています。"
+  },
+  "title": "超幾何分布計算機",
+  "subtitle": "有限母集団からの非復元抽出における確率質量・累積確率・期待値・分散を厳密計算し、ブラウザ内 Web Crypto シミュレーションで実測検証できます。",
+  "sectionTitles": {
+    "quickFacts": "超幾何分布計算機の主な仕様",
+    "howTo": "累積確率計算と厳密確率の求め方",
+    "useCases": "初手確率計算と非復元抽出確率の活用例",
+    "faq": "超幾何分布公式と計算に関するよくある質問"
+  },
+  "directAnswer": "超幾何分布計算機は、総数 N（最大 1,000,000）かつ当たり数 K の有限母集団から非復元で n 個抽出する際に k 個当たる厳密確率を算出します。N・K・n・k を入力するだけで P(X=k) と 4 種の累積確率、期待値、分散、1,000 回 Web Crypto 実測検証、CSV 出力をブラウザ内で完結できます。",
+  "features": [
+    "Lanczos 対数ガンマ関数（log-gamma）により最大 N = 1,000,000 まで階乗オーバーフローなしで厳密計算",
+    "MTG 60 枚デッキ・遊戯王 40 枚デッキ・トランプ 52 枚・抜取品質検査・抽選の 5 プリセットを搭載",
+    "棒グラフ（PMF）の各バーをクリックするだけで対象 k を切り替え、全累積確率を即時更新",
+    "window.crypto.getRandomValues() による 1,000 回・10,000 回の非復元抽出シミュレーションで理論値と対照",
+    "抽出比 n/N の 5% 閾値判定と二項分布近似との差分表示、コピー・TXT・完全 CSV 分布表の出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "母集団上限 (N)",
+      "value": "1 〜 1,000,000 件"
+    },
+    {
+      "label": "算出指標",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "計算エンジン",
+      "value": "Lanczos 対数ガンマ + Web Crypto CSPRNG"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100% ブラウザローカル計算 · TXT / CSV 対応"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "N・K・n・k を入力するかプリセットを選択",
+      "description": "母集団サイズ N、成功数 K、非復元抽出数 n、目標数 k を入力するか、MTG・遊戯王・トランプ・品質検査・抽選のプリセットを読み込みます。"
+    },
+    {
+      "title": "厳密 PMF・累積確率・期待値と分散を確認",
+      "description": "P(X=k) と 4 種の累積確率カードが即時更新され、期待値・分散・標準偏差・最頻値に加え、同条件の二項分布近似との差分も一目で確認できます。"
+    },
+    {
+      "title": "CSPRNG 検証と完全 CSV 出力を実行",
+      "description": "棒グラフのバーをクリックして別の k を確認し、1,000 回または 10,000 回の非復元試行で理論値と比較後、分布表を CSV 出力できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "MTG・遊戯王デッキの初手確率計算",
+      "description": "60 枚デッキに 4 枚投入したカードを初手 7 枚で 1 枚以上引く確率（39.95%）や、40 枚デッキ 3 枚投入を初手 5 枚で引く確率（33.76%）を厳密に把握できます。"
+    },
+    {
+      "title": "ポーカーとトランプの非復元抽出確率分析",
+      "description": "52 枚のトランプから 5 枚配る際にエースを 1 枚以上引く確率（34.12%）など、配られた札が山に戻らない状況の勝率やアウツ計算に役立ちます。"
+    },
+    {
+      "title": "製造ロット抜取検査の累積確率計算",
+      "description": "不良品 10 個を含む 200 個のロットから 20 個を非復元検査し、不良品が 2 個以上検出される累積確率（26.28%）を品質管理基準の設計に活用できます。"
+    },
+    {
+      "title": "抽選会の当選確認と超幾何分布公式の学習検証",
+      "description": "複数口応募の当選確率確認や統計学の演習解答チェックに加え、1,000 回の暗号論的ランダム試行と並べて大数の法則を視覚的に検証できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "超幾何分布公式はどのように厳密な非復元確率を求めますか？",
+      "answer": "超幾何分布の確率質量は C(K, k) × C(N − K, n − k) ÷ C(N, n) で定義されます。Lanczos 対数ガンマ関数を用いて対数領域で組み合わせ比を計算するため、N = 1,000,000 でも階乗オーバーフローを起こさず IEEE-754 倍精度を維持します。"
+    },
+    {
+      "question": "超幾何分布と二項分布はどの基準で使い分けますか？",
+      "answer": "有限母集団からの非復元抽出で抽出比 n/N が 5% を超える場合は、必ず超幾何分布を使用します。n/N が 5% 以下なら二項分布近似も近い値になりますが、5% 超では有限母集団修正係数 (N − n)/(N − 1) を無視する二項分布は誤差が大きくなります。"
+    },
+    {
+      "question": "N・K・n・k の有効範囲と非ゼロ確率の条件は何ですか？",
+      "answer": "母集団 N は 1〜1,000,000 の整数で、0 ≤ K ≤ N、0 ≤ n ≤ N、0 ≤ k ≤ n を満たす必要があります。確率が 0 より大きくなる範囲は max(0, n − (N − K)) ≤ k ≤ min(n, K) のみです。"
+    },
+    {
+      "question": "超幾何分布計算機は P(X ≤ k) や P(X ≥ k) の累積確率をどう算出しますか？",
+      "answer": "累積確率は有効サポート範囲内の各整数 x に対する厳密な PMF を合算して求めます。P(X ≤ k) は下限 kMin から k まで、P(X ≥ k) は k から上限 kMax までの和として正規化誤差なく算出します。"
+    },
+    {
+      "question": "1,000 回の CSPRNG 検証はどのように初手確率計算を裏付けますか？",
+      "answer": "各試行はブラウザ標準の window.crypto.getRandomValues() と棄却サンプリングを用いて偏りのない非復元抽出を実行し、観測された的中率と標本平均を理論確率と並べて検証します。"
+    },
+    {
+      "question": "超幾何分布計算機の入力値や CSV データはサーバーに送信されますか？",
+      "answer": "対数ガンマ計算、グラフ描画、Web Crypto シミュレーション、localStorage 保存、CSV エクスポートはすべてブラウザ内のローカルメモリで完結します。入力パラメータや結果が外部サーバーへ送信・アップロードされることは一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "超幾何分布と二項分布の比較・アルゴリズム解説",
+    "intro": "超幾何分布計算機の内部では Lanczos 対数ガンマ演算と偏りのない Web Crypto 抽出を組み合わせています。非復元抽出と復元抽出の数式および近似基準を以下で確認してください。",
+    "compareTableTitle": "超幾何分布（非復元）と二項分布（復元）の公式・適用基準比較表",
+    "colDistribution": "確率分布",
+    "colSampling": "抽出方法",
+    "colFormula": "確率質量公式",
+    "colMoments": "期待値と分散",
+    "colApproximation": "近似可能な条件",
+    "dist": {
+      "hypergeometric": {
+        "name": "超幾何分布（本ツール採用）",
+        "sampling": "有限母集団 N からの非復元抽出（1 回ごとに残比率が変化）",
+        "approx": "すべての有限 N で厳密。n/N > 5% では必須"
+      },
+      "binomial": {
+        "name": "二項分布",
+        "sampling": "復元抽出または無限母集団（各試行の成功確率 p が一定）",
+        "approx": "抽出比 n/N ≤ 5% のときに限り超幾何分布を近似可能"
+      }
+    },
+    "benchmarkTitle": "カードゲーム初手・抜取検査の代表ベンチマーク一覧",
+    "benchColScenario": "代表的なシナリオ",
+    "benchColParams": "パラメータ",
+    "benchColRatio": "抽出比 n/N",
+    "benchColExact": "超幾何厳密値",
+    "benchColBinomial": "二項近似（差分）",
+    "bench": {
+      "mtg": "MTG 60 枚デッキ・4 枚採用・初手 7 枚",
+      "yugioh": "遊戯王 40 枚デッキ・3 枚採用・初手 5 枚",
+      "poker": "52 枚トランプ・エース 4 枚・手札 5 枚",
+      "qa": "品質ロット 200 個・不良 10 個・検査 20 個"
+    },
+    "exampleTitle": "60 枚デッキ初手 7 枚の計算例（n/N = 11.67%）",
+    "exampleBody": "60 枚デッキに 4 枚入れたカードを非復元で 7 枚引くと、P(X=0)=60.05%、P(X=1)=33.63%、P(X≥1)=39.95%（期待値 0.4667）となります。抽出比 11.67% は 5% 超のため二項近似（38.30%）は 1.65 ポイント過小評価します。",
+    "privacyTitle": "対数ガンマ安定計算とブラウザローカル完結の境界",
+    "privacyBody": "組み合わせ係数の対数を Lanczos 対数ガンマ関数で処理するため、N = 1,000,000 でも 171! 超のオーバーフローが発生しません。数式計算も window.crypto.getRandomValues() 試行もローカル動作でサーバー送信ゼロです。",
+    "relatedToolsPrompt": "復元抽出の二項分布計算、ランダムドロー、抽選ツールはこちら：",
+    "linkBinomial": "二項分布計算機",
+    "linkCardGenerator": "ランダムカード生成",
+    "linkPokerHand": "ポーカーハンド生成",
+    "linkRafflePicker": "抽選・ラッフルツール"
+  },
+  "ui": {
+    "presetsHeading": "クイックプリセット",
+    "resetButton": "リセット",
+    "preset_mtg": "MTG (60/4/7)",
+    "preset_yugioh": "遊戯王 (40/3/5)",
+    "preset_poker": "ポーカー (52/4/5)",
+    "preset_qa": "品質検査 (200/10/20)",
+    "preset_raffle": "抽選 (100/5/10)",
+    "labelN": "母集団サイズ",
+    "hintN": "デッキ・ロット・全体の総数（1〜1,000,000）。",
+    "labelK": "母集団の成功数",
+    "hintK": "全体に含まれる当たり・対象枚数（0 ≤ K ≤ N）。",
+    "labelSampleN": "抽出数（非復元）",
+    "hintSampleN": "戻さずに引く枚数・サンプル数（0 ≤ n ≤ N）。",
+    "labelTargetK": "目標成功数",
+    "hintTargetK": "サンプル内で引きたい回数（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "現在の条件で非ゼロ確率となる範囲：{min} 〜 {max}。",
+    "errorInvalidInt": "N・K・n・k には 0 以上の整数を入力してください。",
+    "errorPopulationRange": "母集団サイズ N は 1〜1,000,000 の範囲で指定してください。",
+    "errorSuccessPopRange": "母集団の成功数 K は 0 ≤ K ≤ N を満たす必要があります。",
+    "errorSampleRange": "抽出数 n は 0 ≤ n ≤ N を満たす必要があります。",
+    "errorTargetRange": "目標成功数 k は 0 ≤ k ≤ n を満たす必要があります。",
+    "simHeading": "CSPRNG 非復元シミュレーション",
+    "simDescription": "ブラウザ標準の window.crypto.getRandomValues() で偏りのない非復元抽出を実行し理論値と比較します。",
+    "simRunButton": "{trials} 回シミュレーション実行",
+    "resultsTitle": "厳密確率と分布結果",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "emptyState": "左側に有効な N・K・n・k を入力すると厳密な超幾何確率を計算します。",
+    "outOfSupportNotice": "目標 k = {k} は発生可能範囲 [{min}, {max}] の外にあるため、P(X = {k}) は厳密に 0% です。",
+    "probExactLabel": "ちょうど k 回",
+    "probAtLeastLabel": "k 回以上",
+    "probAtMostLabel": "k 回以下",
+    "probLessThanLabel": "k 回未満",
+    "probGreaterThanLabel": "k 回超",
+    "binomialCompareLabel": "二項近似 P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · 差分 {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · 近似一致",
+    "statMean": "期待値 (μ)",
+    "statVariance": "分散 (σ²)",
+    "statStdDev": "標準偏差 (σ)",
+    "statMode": "最頻値",
+    "chartHeading": "確率質量分布グラフ (PMF)",
+    "chartClickHint": "バーをクリックして k を切替",
+    "legendTheory": "理論値 PMF",
+    "legendSimulated": "CSPRNG 実測",
+    "simResultTitle": "実測検証結果（CSPRNG {trials} 回試行）",
+    "simColMetric": "指標",
+    "simColTheory": "理論値",
+    "simColObserved": "実測値",
+    "simColDiff": "差分",
+    "tableHeading": "PMF / CDF 完全分布表",
+    "tableCollapse": "先頭 12 行のみ表示",
+    "tableExpandAll": "全 {count} 行を表示",
+    "tableColSim": "実測",
+    "txtHeader": "超幾何分布結果 (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG 実測 ({trials} 回): P(X=k)={exact}, P(X>=k)={atLeast}, 平均={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "実測回数",
+    "csvSimProb": "実測確率"
+  }
+}

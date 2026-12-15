@@ -1,0 +1,219 @@
+{
+  "name": "초기하 분포 계산기",
+  "summary": "비복원 추출의 정확한 확률 P(X=k), 누적 확률, 기댓값과 분산을 즉시 계산하고 1,000회 Web Crypto 모의실험 및 CSV 내보내기를 지원합니다.",
+  "seoKeywords": {
+    "primary": "초기하 분포 계산기",
+    "secondary": [
+      "비복원 추출 확률",
+      "카드 첫패 확률",
+      "누적 확률 계산",
+      "초기하 분포 공식"
+    ]
+  },
+  "meta": {
+    "title": "초기하 분포 계산기 — 비복원 추출 확률 및 카드 첫패",
+    "description": "무료 초기하 분포 계산기로 비복원 추출 확률과 누적 확률 계산을 정확히 수행하세요. 기댓값·분산·PMF 그래프와 1,000회 로컬 암호화 시뮬레이션 및 CSV 내보내기를 지원합니다."
+  },
+  "title": "초기하 분포 계산기",
+  "subtitle": "유한 모집단 비복원 추출의 확률질량, 전체 누적 확률, 기댓값, 분산을 정확히 계산하고 브라우저 로컬 Web Crypto 시뮬레이션으로 검증합니다.",
+  "sectionTitles": {
+    "quickFacts": "초기하 분포 계산기 주요 사양",
+    "howTo": "누적 확률 계산 및 분포 검증 방법",
+    "useCases": "카드 첫패 확률 및 비복원 추출 활용 사례",
+    "faq": "초기하 분포 공식 및 자주 묻는 질문"
+  },
+  "directAnswer": "초기하 분포 계산기는 성공 원소가 K개 포함된 크기 N(최대 1,000,000)의 유한 모집단에서 비복원으로 n개 추출할 때 k개 적중할 정확한 확률을 계산합니다. N, K, n, k를 입력하면 P(X=k), 4종 누적 확률, 평균, 분산, 1,000회 Web Crypto 시뮬레이션, 로컬 CSV 내보내기를 즉시 제공합니다.",
+  "features": [
+    "Lanczos 로그 감마(log-gamma) 조합 연산으로 N = 1,000,000까지 팩토리얼 오버플로 없이 정밀 계산",
+    "매직 더 개더링 60장 덱, 유희왕 40장 덱, 포커 52장, 품질검사, 추첨 등 5종 원클릭 프리셋 제공",
+    "막대 그래프(PMF)의 각 막대를 클릭해 목표 k를 즉시 전환하고 모든 누적 확률을 실시간 확인",
+    "window.crypto.getRandomValues() 기반 1,000회·10,000회 비복원 추출 모의실험으로 이론값과 직접 대조",
+    "표본비율 n/N의 5% 임계치 판정 및 이항분포 근사 오차 비교, 복사·TXT·전체 CSV 분포표 내보내기 지원"
+  ],
+  "quickFacts": [
+    {
+      "label": "모집단 상한 (N)",
+      "value": "1 ~ 1,000,000개"
+    },
+    {
+      "label": "계산 지표",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "정밀 엔진",
+      "value": "Lanczos 로그 감마 + Web Crypto CSPRNG"
+    },
+    {
+      "label": "개인정보 및 내보내기",
+      "value": "100% 브라우저 로컬 연산 · TXT 및 CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "N, K, n, k 입력 또는 프리셋 선택",
+      "description": "모집단 크기 N, 성공 수 K, 비복원 추출 수 n, 목표 횟수 k를 입력하거나 MTG·유희왕·포커·품질검사·추첨 프리셋을 클릭해 대표 파라미터를 불러옵니다."
+    },
+    {
+      "title": "정확한 PMF, 누적 확률, 평균 및 분산 확인",
+      "description": "오른쪽 카드에서 P(X=k)와 4종 누적 확률을 즉시 확인하고 기댓값, 분산, 표준편차, 최빈값과 이항분포 근사 차이를 함께 검토합니다."
+    },
+    {
+      "title": "CSPRNG 모의실험 검증 및 CSV 내보내기",
+      "description": "분포 막대 그래프에서 다른 k를 클릭해 비교하고, 1,000회 또는 10,000회 비복원 난수 실험을 실행한 뒤 전체 분포표를 CSV로 저장합니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "MTG·유희왕 카드 첫패 확률 분석",
+      "description": "60장 덱에 4장 투입한 핵심 카드를 7장 첫패로 1장 이상 뽑을 확률(39.95%)과 40장 덱 3장 투입을 5장 첫패로 뽑을 확률(33.76%)을 정확히 산출합니다."
+    },
+    {
+      "title": "포커 패 확률 및 비복원 추출 확률 계산",
+      "description": "52장 트럼프 카드에서 5장을 나눠 받을 때 에이스 1장 이상 나올 확률(34.12%)처럼 이미 뽑힌 카드가 되돌아가지 않는 상황의 정확한 확률을 계산합니다."
+    },
+    {
+      "title": "품질관리 로트 샘플링 누적 확률 계산",
+      "description": "불량품 10개가 섞인 200개 제품 로트에서 20개를 비복원 검사할 때 불량품이 2개 이상 발견될 누적 확률(26.28%)을 합격 기준 설계에 활용합니다."
+    },
+    {
+      "title": "경품 추첨 검증 및 초기하 분포 공식 학습",
+      "description": "복수 응모권 당첨 확률 검증과 확률통계 과제 검산에 활용하며, 1,000회 암호화 난수 추출 결과와 이론 공식을 나란히 비교할 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "초기하 분포 공식으로 정확한 비복원 추출 확률을 어떻게 계산하나요?",
+      "answer": "초기하 확률은 C(K, k)와 C(N − K, n − k)의 곱을 C(N, n)으로 나눈 값입니다. Lanczos 로그 감마 함수를 사용해 로그 공간에서 조합비를 계산하므로 N = 1,000,000에서도 팩토리얼 오버플로 없이 IEEE-754 배정밀도를 유지합니다."
+    },
+    {
+      "question": "이항분포 대신 초기하 분포를 써야 하는 기준은 무엇인가요?",
+      "answer": "유한 모집단에서 비복원 추출 비율 n/N이 5%를 초과할 때 초기하 분포가 필수입니다. n/N ≤ 5%에서는 이항 근사가 유사하지만, 5%를 넘으면 이항분포가 유한모집단 수정계수 (N − n)/(N − 1)을 무시해 오차가 커집니다."
+    },
+    {
+      "question": "매개변수 N, K, n, k의 허용 범위와 비영(non-zero) 확률 구간은?",
+      "answer": "모집단 N은 1부터 1,000,000 사이의 정수이며 0 ≤ K ≤ N, 0 ≤ n ≤ N, 0 ≤ k ≤ n을 충족해야 합니다. 확률이 0보다 큰 구간은 max(0, n − (N − K)) ≤ k ≤ min(n, K)로 한정됩니다."
+    },
+    {
+      "question": "초기하 분포 계산기는 P(X ≤ k)와 P(X ≥ k) 누적 확률을 어떻게 구하나요?",
+      "answer": "누적 확률은 유효 구간 내 모든 정수 결과의 정확한 PMF를 합산해 계산합니다. P(X ≤ k)는 하한 kMin부터 k까지, P(X ≥ k)는 k부터 상한 kMax까지의 합으로 정확히 산출됩니다."
+    },
+    {
+      "question": "1,000회 CSPRNG 시뮬레이션은 카드 첫패 확률을 어떻게 검증하나요?",
+      "answer": "각 시행은 브라우저 내장 window.crypto.getRandomValues()와 기각 샘플링으로 편향 없는 비복원 추출을 수행하며, 관측 빈도와 표본 평균을 이론 기대치와 나란히 대조합니다."
+    },
+    {
+      "question": "초기하 분포 계산기의 입력값이나 CSV 파일이 서버로 전송되나요?",
+      "answer": "모든 로그 감마 조합 계산, 차트 렌더링, Web Crypto 시뮬레이션, localStorage 임시 저장 및 CSV 내보내기는 브라우저 로컬 메모리에서만 실행됩니다. 입력 데이터나 결과는 외부 서버로 절대 업로드되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "초기하 분포 vs 이항분포 비교 및 알고리즘 안내",
+    "intro": "내부 연산 엔진은 Lanczos 로그 감마 조합 계산과 편향 없는 Web Crypto 추출을 결합했습니다. 아래 비교표에서 비복원 추출과 복원 추출의 수식 차이 및 근사 임계 조건을 확인하세요.",
+    "compareTableTitle": "초기하 분포(비복원)와 이항분포(복원) 공식 및 근사 기준 비교표",
+    "colDistribution": "확률분포",
+    "colSampling": "추출 방식",
+    "colFormula": "확률질량 공식",
+    "colMoments": "기댓값 및 분산",
+    "colApproximation": "상호 근사 조건",
+    "dist": {
+      "hypergeometric": {
+        "name": "초기하 분포 (현재 적용)",
+        "sampling": "유한 모집단 N에서 비복원 추출(매회 잔여 비율 변동)",
+        "approx": "모든 유한 N에서 정확하며 n/N > 5%일 때 필수"
+      },
+      "binomial": {
+        "name": "이항분포",
+        "sampling": "복원 추출 또는 무한 모집단(성공 확률 p 일정)",
+        "approx": "추출 비율 n/N ≤ 5%일 때만 초기하 분포를 근사"
+      }
+    },
+    "benchmarkTitle": "대표 카드 첫패 및 품질검사 정확 확률 기준표",
+    "benchColScenario": "대표 시나리오",
+    "benchColParams": "매개변수",
+    "benchColRatio": "추출비 n/N",
+    "benchColExact": "초기하 정확값",
+    "benchColBinomial": "이항 근사 (차이)",
+    "bench": {
+      "mtg": "MTG 60장 덱, 핵심 카드 4장, 7장 첫패",
+      "yugioh": "유희왕 40장 덱, 핵심 카드 3장, 5장 첫패",
+      "poker": "52장 포커 덱, 에이스 4장, 5장 핸드",
+      "qa": "품질 로트 200개, 불량 10개, 20개 샘플"
+    },
+    "exampleTitle": "60장 덱 7장 첫패 계산 예시 (n/N = 11.67%)",
+    "exampleBody": "핵심 카드 4장이 든 60장 덱에서 비복원으로 7장을 뽑으면 P(X=0)=60.05%, P(X=1)=33.63%, 1장 이상 뽑을 확률 P(X≥1)=39.95%(기댓값 0.4667)입니다. 추출비 11.67%가 5%를 크게 넘기 때문에 이항 근사(38.30%)는 1.65%p 낮게 추정합니다.",
+    "privacyTitle": "로그 감마 안정성 및 브라우저 로컬 무전송 원칙",
+    "privacyBody": "Lanczos 로그 감마 함수로 조합 계수의 로그를 계산해 N = 1,000,000에서도 171! 이상의 부동소수점 오버플로를 원천 차단합니다. 수식 계산과 window.crypto.getRandomValues() 모의실험 모두 로컬에서만 동작하며 서버 업로드가 전혀 없습니다.",
+    "relatedToolsPrompt": "복원 이항분포 계산, 랜덤 카드 뽑기, 추첨 도구가 필요하신가요?",
+    "linkBinomial": "이항분포 계산기",
+    "linkCardGenerator": "랜덤 카드 생성기",
+    "linkPokerHand": "포커 핸드 생성기",
+    "linkRafflePicker": "추첨 당첨자 뽑기"
+  },
+  "ui": {
+    "presetsHeading": "빠른 프리셋",
+    "resetButton": "초기화",
+    "preset_mtg": "MTG (60/4/7)",
+    "preset_yugioh": "유희왕 (40/3/5)",
+    "preset_poker": "포커 (52/4/5)",
+    "preset_qa": "품질검사 (200/10/20)",
+    "preset_raffle": "추첨 (100/5/10)",
+    "labelN": "모집단 크기",
+    "hintN": "덱, 로트 또는 전체 항목 수 (1–1,000,000).",
+    "labelK": "모집단 성공 수",
+    "hintK": "전체 중 목표 조건을 만족하는 수 (0 ≤ K ≤ N).",
+    "labelSampleN": "추출 횟수 (비복원)",
+    "hintSampleN": "되돌려 놓지 않고 뽑는 개수 (0 ≤ n ≤ N).",
+    "labelTargetK": "목표 성공 수",
+    "hintTargetK": "표본에서 원하는 적중 수 (0 ≤ k ≤ n).",
+    "hintTargetKRange": "현재 조건의 비영(non-zero) 확률 구간: {min} ~ {max}.",
+    "errorInvalidInt": "N, K, n, k에 0 이상의 정수를 입력하세요.",
+    "errorPopulationRange": "모집단 크기 N은 1에서 1,000,000 사이여야 합니다.",
+    "errorSuccessPopRange": "모집단 성공 수 K는 0 ≤ K ≤ N이어야 합니다.",
+    "errorSampleRange": "추출 수 n은 0 ≤ n ≤ N이어야 합니다.",
+    "errorTargetRange": "목표 성공 수 k는 0 ≤ k ≤ n이어야 합니다.",
+    "simHeading": "CSPRNG 비복원 시뮬레이션",
+    "simDescription": "브라우저 내장 window.crypto.getRandomValues()로 편향 없는 비복원 추출을 실행해 이론값과 비교합니다.",
+    "simRunButton": "{trials}회 시뮬레이션 실행",
+    "resultsTitle": "정확한 확률 및 분포 결과",
+    "copyButton": "복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT 내보내기",
+    "exportCsv": "CSV 내보내기",
+    "emptyState": "왼쪽에 유효한 N, K, n, k 값을 입력하면 정확한 초기하 확률이 계산됩니다.",
+    "outOfSupportNotice": "목표 k = {k}는 가능한 결과 구간 [{min}, {max}] 밖이므로 P(X = {k})는 정확히 0%입니다.",
+    "probExactLabel": "정확히 k회 성공",
+    "probAtLeastLabel": "최소 k회 성공",
+    "probAtMostLabel": "최대 k회 성공",
+    "probLessThanLabel": "k회 미만",
+    "probGreaterThanLabel": "k회 초과",
+    "binomialCompareLabel": "이항 근사 P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · 차이 {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · 근사 일치",
+    "statMean": "기댓값 (μ)",
+    "statVariance": "분산 (σ²)",
+    "statStdDev": "표준편차 (σ)",
+    "statMode": "최빈값",
+    "chartHeading": "확률질량분포 막대 그래프 (PMF)",
+    "chartClickHint": "막대를 클릭해 k 전환",
+    "legendTheory": "이론 PMF",
+    "legendSimulated": "CSPRNG 실측",
+    "simResultTitle": "실측 검증 결과 (CSPRNG {trials}회)",
+    "simColMetric": "지표",
+    "simColTheory": "이론값",
+    "simColObserved": "실측값",
+    "simColDiff": "오차",
+    "tableHeading": "전체 PMF / CDF 확률표",
+    "tableCollapse": "처음 12행만 보기",
+    "tableExpandAll": "전체 {count}행 보기",
+    "tableColSim": "실측",
+    "txtHeader": "초기하 분포 결과 (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG 시뮬레이션 ({trials}회): P(X=k)={exact}, P(X>=k)={atLeast}, 평균={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "실측 횟수",
+    "csvSimProb": "실측 확률"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "name": "Hipergeometrikus Kalkulátor",
+  "summary": "Számíts pontos visszatevés nélküli valószínűséget P(X=k), kumulatív esélyt, várható értéket, szórást és 1 000 Web Crypto szimulációt helyben.",
+  "seoKeywords": {
+    "primary": "hipergeometrikus kalkulátor",
+    "secondary": [
+      "hipergeometrikus eloszlás",
+      "visszatevés nélküli mintavétel",
+      "kártyahúzás valószínűsége",
+      "kumulatív valószínűség"
+    ]
+  },
+  "meta": {
+    "title": "Hipergeometrikus Kalkulátor — Kártyahúzás Valószínűsége",
+    "description": "Ingyenes hipergeometrikus kalkulátor visszatevés nélküli mintavételhez. Pontos PMF, kumulatív valószínűség, szórás és CSV-tábla helyben a böngészőben."
+  },
+  "title": "Hipergeometrikus Kalkulátor",
+  "subtitle": "Számítsd ki a pontos valószínűségi tömegfüggvényt, a kumulatív esélyeket, a várható értéket és a varianciát visszatevés nélküli húzásokhoz helyi Web Crypto szimulációval.",
+  "sectionTitles": {
+    "quickFacts": "Hipergeometrikus Kalkulátor Specifikációk",
+    "howTo": "Kumulatív Valószínűség és Pontos PMF Számítása",
+    "useCases": "Kártyahúzás Valószínűsége és Visszatevés Nélküli Mintavétel",
+    "faq": "Gyakori Kérdések a Hipergeometrikus Eloszlásról"
+  },
+  "directAnswer": "A hipergeometrikus kalkulátor pontos valószínűségeket ad meg, amikor N méretű (legfeljebb 1 000 000) és K sikeres elemet tartalmazó sokaságból n elemet visszatevés nélkül húzunk. Add meg N, K, n és k értékeit P(X=k), kumulatív valószínűség, várható érték, variancia, 1 000 Web Crypto szimuláció és helyi CSV export eléréséhez.",
+  "features": [
+    "Lanczos log-gamma kombinatorikai motor pontos PMF és négy kumulatív érték számítására faktoriális túlcsordulás nélkül N = 1 000 000-ig",
+    "Egykattintásos sablonok MTG 60 lapos paklihoz, Yu-Gi-Oh! 40 lapos paklihoz, 52 lapos pókerhez, minőségellenőrzéshez és tombolához",
+    "Interaktív PMF oszlopdiagram, ahol bármely oszlopra kattintva váltható a k cél és azonnal frissül minden valószínűség",
+    "Empirikus CSPRNG urnaszimuláció 1 000 vagy 10 000 visszatevés nélküli húzással window.crypto.getRandomValues() alapon",
+    "Azonnali n/N arány ellenőrzés a binomiális 5%-os küszöbhöz képest, másolás, TXT és teljes CSV eloszlástábla export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Sokaság Korlát (N)",
+      "value": "1 – 1 000 000 elem"
+    },
+    {
+      "label": "Számított Mutatók",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Számítási Motor",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Adatvédelem & Export",
+      "value": "100% helyben a böngészőben · TXT és CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add meg N, K, n, k értékét vagy válassz sablont",
+      "description": "Írd be a sokaság méretét (N), a sikeres elemeket (K), a visszatevés nélküli húzásszámot (n) és a célt (k), vagy tölts be MTG, Yu-Gi-Oh!, póker, minőségügyi vagy tombola sablont."
+    },
+    {
+      "title": "Olvasd le a pontos PMF, kumulatív és statisztikai értékeket",
+      "description": "Azonnal megjelenik P(X=k) és mind a négy kumulatív kártya a várható érték, variancia, szórás, módusz és binomiális összehasonlítás mellett."
+    },
+    {
+      "title": "Ellenőrizd CSPRNG szimulációval és exportálj CSV-t",
+      "description": "Kattints a PMF diagram bármely oszlopára egy másik k megtekintéséhez, futtass 1 000 vagy 10 000 Web Crypto húzást, és mentsd a táblázatot CSV-be."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kártyahúzás valószínűsége MTG és Yu-Gi-Oh! paklikban",
+      "description": "Mérd a kezdőkéz megbízhatóságát, például 60 lapból 4 kulcslap esetén 7 lapos húzásnál legalább 1 találat esélye 39,95%, 40 lapból 3 lapnál 5 húzásra 33,76%."
+    },
+    {
+      "title": "Pókerkezek és visszatevés nélküli mintavétel",
+      "description": "Számítsd ki az ászok, flöss-húzók vagy outok pontos esélyét egy 52 lapos pakliban, ahol minden kiosztott lap módosítja a maradék esélyeket."
+    },
+    {
+      "title": "Minőségellenőrzés és kumulatív valószínűség tételeknél",
+      "description": "Értékeld véges gyártási tételek mintavételét, például 200 darabos, 10 hibás terméket tartalmazó tételből 20 vizsgálatánál legalább 2 hiba esélye 26,28%."
+    },
+    {
+      "title": "Tombola ellenőrzés és hipergeometrikus eloszlás oktatás",
+      "description": "Ellenőrizd több szelvényes sorsolások valódi nyerési esélyeit és statisztika feladatokat a pontos képlet és 1 000 kriptografikus húzás összevetésével."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan számol pontos valószínűséget a hipergeometrikus kalkulátor?",
+      "answer": "A hipergeometrikus valószínűség képlete C(K, k) szorozva C(N − K, n − k) osztva C(N, n). A Lanczos log-gamma kiértékelés kizárja a faktoriális túlcsordulást N = 1 000 000-ig, miközben megőrzi az IEEE-754 kettős pontosságot."
+    },
+    {
+      "question": "Mikor kötelező a hipergeometrikus eloszlás a binomiális helyett?",
+      "answer": "A hipergeometrikus eloszlás mindig szükséges, ha a visszatevés nélküli mintavétel meghaladja a véges sokaság 5%-át (n / N > 0,05). Efölött a binomiális közelítés figyelmen kívül hagyja az (N − n)/(N − 1) korrekciós tényezőt."
+    },
+    {
+      "question": "Melyek N, K, n és k érvényes korlátai?",
+      "answer": "A sokaság N 1 és 1 000 000 közötti egész szám lehet, ahol 0 ≤ K ≤ N és 0 ≤ n ≤ N teljesül. Pozitív valószínűség csak a max(0, n − (N − K)) ≤ k ≤ min(n, K) tartományban adódik."
+    },
+    {
+      "question": "Hogyan számítódik a kumulatív valószínűség P(X ≤ k) és P(X ≥ k)?",
+      "answer": "A kumulatív értékek az érvényes egész tartomány minden pontos hipergeometrikus PMF tagját összegzik. P(X ≤ k) kMin-től k-ig, míg P(X ≥ k) k-tól kMax-ig összegzi a valószínűségeket."
+    },
+    {
+      "question": "Hogyan igazolja a kártyahúzás valószínűsége értékeit az 1 000-es CSPRNG szimuláció?",
+      "answer": "Minden kísérlet torzításmentes, visszatevés nélküli húzásokat végez a window.crypto.getRandomValues() függvénnyel elutasításos mintavétellel, majd a megfigyelt gyakoriságokat és átlagot veti össze az elmélettel."
+    },
+    {
+      "question": "Feltölti a hipergeometrikus kalkulátor a paramétereimet vagy CSV fájljamat szerverre?",
+      "answer": "Minden kombinatorikai számítás, PMF diagram, Web Crypto szimuláció, localStorage mentés és CSV export 100%-ban helyben fut a böngésződben. Egyetlen adat vagy eredmény sem kerül külső szerverre."
+    }
+  ],
+  "guide": {
+    "title": "Referencia: Hipergeometrikus vs. Binomiális Eloszlás",
+    "intro": "A hipergeometrikus kalkulátor hátterében Lanczos log-gamma aritmetika és torzításmentes Web Crypto mintavétel dolgozik. Az alábbi táblázat bemutatja a visszatevés nélküli és visszatevéses képletek különbségét.",
+    "compareTableTitle": "Hipergeometrikus (visszatevés nélküli) vs. Binomiális (visszatevéses)",
+    "colDistribution": "Eloszlás",
+    "colSampling": "Mintavétel Módja",
+    "colFormula": "PMF Képlet",
+    "colMoments": "Várható Érték & Variancia",
+    "colApproximation": "Közelítési Küszöb",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hipergeometrikus (Itt használt)",
+        "sampling": "Visszatevés nélkül véges N sokaságból",
+        "approx": "Minden véges N-re pontos; nélkülözhetetlen n / N > 5% esetén"
+      },
+      "binomial": {
+        "name": "Binomiális",
+        "sampling": "Visszatevéssel vagy gyakorlatilag végtelen sokaságból",
+        "approx": "Csak akkor közeli közelítés, ha n / N ≤ 5%"
+      }
+    },
+    "benchmarkTitle": "Klasszikus Kártya- és Minőségellenőrzési Referenciaértékek",
+    "benchColScenario": "Forgatókönyv",
+    "benchColParams": "Paraméterek",
+    "benchColRatio": "n / N",
+    "benchColExact": "Pontos Hipergeom.",
+    "benchColBinomial": "Binomiális Köz. (Eltérés)",
+    "bench": {
+      "mtg": "MTG 60 lapos pakli, 4 másolat, 7 lapos kéz",
+      "yugioh": "Yu-Gi-Oh! 40 lapos pakli, 3 másolat, 5 lapos kéz",
+      "poker": "52 lapos pókerpakli, 4 ász, 5 lapos kéz",
+      "qa": "200 db-os tétel, 10 hiba, 20 ellenőrzött"
+    },
+    "exampleTitle": "Kidolgozott Példa: 60 Lapos Pakli (n / N = 11,67%)",
+    "exampleBody": "Ha 60 lapos pakliból 4 kulcslap mellett 7 lapot húzol visszatevés nélkül, P(X = 0) = 60,05%, P(X = 1) = 33,63% és P(X ≥ 1) = 39,95% (átlag 0,4667). Mivel n / N meghaladja az 5%-ot, a binomiális közelítés 38,30%-kal 1,65 százalékponttal alábecsül.",
+    "privacyTitle": "Log-Gamma Stabilitás és Helyi Feltöltésmentes Adatvédelem",
+    "privacyBody": "A binomiális együtthatók logaritmusának Lanczos log-gamma számítása még N = 1 000 000 mellett is kizárja a túlcsordulást. A pontos képletek és a window.crypto.getRandomValues() szimulációk teljes egészében a böngésző memóriájában futnak.",
+    "relatedToolsPrompt": "Visszatevéses binomiális számítás, kártyahúzás vagy sorsolás kell?",
+    "linkBinomial": "Binomiális Kalkulátor",
+    "linkCardGenerator": "Véletlen Kártya Generátor",
+    "linkPokerHand": "Pókerkéz Generátor",
+    "linkRafflePicker": "Tombola Sorsoló"
+  },
+  "ui": {
+    "presetsHeading": "Gyors sablonok",
+    "resetButton": "Alaphelyzet",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Póker (52 / 4 / 5)",
+    "preset_qa": "QA tétel (200 / 10 / 20)",
+    "preset_raffle": "Tombola (100 / 5 / 10)",
+    "labelN": "Sokaság mérete",
+    "hintN": "Összes elem a pakliban, tételben vagy urnában (1–1 000 000).",
+    "labelK": "Sikerek a sokaságban",
+    "hintK": "Összes célzott elem a sokaságban (0 ≤ K ≤ N).",
+    "labelSampleN": "Minta mérete (húzások)",
+    "hintSampleN": "Visszatevés nélkül kihúzott elemek száma (0 ≤ n ≤ N).",
+    "labelTargetK": "Célzott sikerek",
+    "hintTargetK": "Kívánt találatok a mintában (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Nem nulla tartomány a jelenlegi N, K, n értékekre: {min} – {max}.",
+    "errorInvalidInt": "Adj meg nemnegatív egész számokat N, K, n és k mezőkben.",
+    "errorPopulationRange": "Az N sokaság mérete 1 és 1 000 000 között kell legyen.",
+    "errorSuccessPopRange": "A K sikerek száma teljesítse a 0 ≤ K ≤ N feltételt.",
+    "errorSampleRange": "Az n mintaméret teljesítse a 0 ≤ n ≤ N feltételt.",
+    "errorTargetRange": "A k célérték teljesítse a 0 ≤ k ≤ n feltételt.",
+    "simHeading": "CSPRNG urnaszimuláció",
+    "simDescription": "Ellenőrizd a pontos elméletet torzításmentes visszatevés nélküli húzásokkal (window.crypto.getRandomValues()).",
+    "simRunButton": "{trials} Szimuláció Futtatása",
+    "resultsTitle": "Pontos valószínűségek és eloszlás",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "emptyState": "Adj meg érvényes N, K, n és k paramétereket bal oldalon a hipergeometrikus valószínűség kiszámításához.",
+    "outOfSupportNotice": "A k = {k} célérték a lehetséges [{min}, {max}] tartományon kívül esik, így P(X = {k}) pontosan 0%.",
+    "probExactLabel": "Pontosan k siker",
+    "probAtLeastLabel": "Legalább k siker",
+    "probAtMostLabel": "Legfeljebb k siker",
+    "probLessThanLabel": "Kevesebb mint k",
+    "probGreaterThanLabel": "Több mint k",
+    "binomialCompareLabel": "Binomiális köz. P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · Eltérés {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · Jó közelítés",
+    "statMean": "Várható érték (μ)",
+    "statVariance": "Variancia (σ²)",
+    "statStdDev": "Szórás (σ)",
+    "statMode": "Módusz",
+    "chartHeading": "Valószínűségi tömegeloszlás (PMF)",
+    "chartClickHint": "Kattints bármely oszlopra k váltásához",
+    "legendTheory": "Elméleti PMF",
+    "legendSimulated": "CSPRNG szimulált",
+    "simResultTitle": "Empirikus eredmények ({trials} CSPRNG kísérlet)",
+    "simColMetric": "Mutató",
+    "simColTheory": "Elmélet",
+    "simColObserved": "Szimulált",
+    "simColDiff": "Eltérés",
+    "tableHeading": "Teljes PMF és CDF táblázat",
+    "tableCollapse": "Első 12 sor mutatása",
+    "tableExpandAll": "Összes ({count}) sor mutatása",
+    "tableColSim": "Szimulált",
+    "txtHeader": "Hipergeometrikus Eloszlás (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG szimuláció ({trials} próba): P(X=k)={exact}, P(X>=k)={atLeast}, Átlag={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Szimulált Találatok",
+    "csvSimProb": "Szimulált Valószínűség"
+  }
+}

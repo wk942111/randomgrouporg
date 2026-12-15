@@ -1,0 +1,219 @@
+{
+  "name": "Kalkulator Hipergeometryczny",
+  "summary": "Oblicz dokładne prawdopodobieństwa bez zwracania P(X=k), skumulowane, średnią, wariancję i symulacje Web Crypto z 1 000 prób lokalnie.",
+  "seoKeywords": {
+    "primary": "kalkulator hipergeometryczny",
+    "secondary": [
+      "rozkład hipergeometryczny",
+      "losowanie bez zwracania",
+      "szanse dobrania kart",
+      "prawdopodobieństwo skumulowane"
+    ]
+  },
+  "meta": {
+    "title": "Kalkulator Hipergeometryczny — Losowanie bez Zwracania",
+    "description": "Darmowy kalkulator hipergeometryczny do losowania bez zwracania. Oblicz PMF, prawdopodobieństwo skumulowane, wariancję i tabele CSV w przeglądarce."
+  },
+  "title": "Kalkulator Hipergeometryczny",
+  "subtitle": "Oblicz dokładną funkcję masy prawdopodobieństwa, prawdopodobieństwa skumulowane, wartość oczekiwaną i wariancję w losowaniu bez zwracania z lokalną symulacją Web Crypto.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Kalkulatora Hipergeometrycznego",
+    "howTo": "Jak Obliczyć Prawdopodobieństwo Skumulowane i PMF",
+    "useCases": "Szanse Dobrania Kart i Losowanie bez Zwracania",
+    "faq": "Pytania o Rozkład Hipergeometryczny i Obliczenia"
+  },
+  "directAnswer": "Kalkulator hipergeometryczny wyznacza dokładne prawdopodobieństwa przy losowaniu n elementów bez zwracania ze skończonej populacji N zawierającej K sukcesów. Podaj N do 1 000 000, K, n i k, aby uzyskać P(X=k), prawdopodobieństwo skumulowane, średnią, wariancję, 1 000 prób Web Crypto oraz lokalny eksport CSV.",
+  "features": [
+    "Silnik kombinatoryczny Lanczos log-gamma liczący dokładną PMF i cztery ogony skumulowane bez przepełnienia silni aż do N = 1 000 000",
+    "Gotowe ustawienia dla talii MTG 60 kart, Yu-Gi-Oh! 40 kart, pokera 52 karty, kontroli jakości partii oraz loterii",
+    "Interaktywny wykres słupkowy PMF, w którym kliknięcie dowolnego słupka przełącza k i natychmiast aktualizuje wyniki",
+    "Empiryczna symulacja CSPRNG 1 000 lub 10 000 losowań bez zwracania oparta na window.crypto.getRandomValues() obok teorii",
+    "Natychmiastowa weryfikacja frakcji n/N względem progu 5% rozkładu dwumianowego oraz kopiowanie, eksport TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limit Populacji (N)",
+      "value": "1 do 1 000 000 elementów"
+    },
+    {
+      "label": "Obliczane Wyniki",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Silnik Obliczeniowy",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz N, K, n i k lub wybierz preset",
+      "description": "Określ liczebność populacji N, liczbę sukcesów K, wielkość próby n i cel k, albo wczytaj jednym kliknięciem preset dla MTG, Yu-Gi-Oh!, pokera, kontroli jakości lub loterii."
+    },
+    {
+      "title": "Sprawdź dokładną PMF, skumulowane szanse i momenty",
+      "description": "Odczytaj natychmiast P(X=k) i cztery karty prawdopodobieństwa skumulowanego wraz z wartością oczekiwaną, wariancją, odchyleniem standardowym, modą i porównaniem dwumianowym."
+    },
+    {
+      "title": "Zweryfikuj symulacją CSPRNG i wyeksportuj CSV",
+      "description": "Kliknij dowolny słupek wykresu PMF, aby sprawdzić inne k, uruchom 1 000 lub 10 000 losowań Web Crypto bez zwracania i pobierz pełną tabelę jako CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Szanse dobrania kart w taliach MTG i Yu-Gi-Oh!",
+      "description": "Zmierz stabilność ręki startowej, np. dobranie co najmniej 1 z 4 kopii w 7 kartach z talii 60-kartowej (39,95%) lub 1 z 3 w 5 kartach z talii 40-kartowej (33,76%)."
+    },
+    {
+      "title": "Układy pokerowe i losowanie bez zwracania",
+      "description": "Wyznacz dokładne szanse trafienia asów, kolorów lub outów w 52-kartowej talii, gdzie każda rozdana karta zmienia skład pozostałych."
+    },
+    {
+      "title": "Kontrola jakości i prawdopodobieństwo skumulowane partii",
+      "description": "Oceniaj odbiór skończonych partii produkcyjnych, np. wykrycie 2 lub więcej wadliwych sztuk przy kontroli 20 elementów z partii 200 z 10 wadami (26,28%)."
+    },
+    {
+      "title": "Audyty loterii i rozkład hipergeometryczny na zajęciach",
+      "description": "Sprawdzaj realne szanse wygranej z wieloma losami oraz zadania ze statystyki, zestawiając wzór dokładny z 1 000 kryptograficznych losowań."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak kalkulator hipergeometryczny oblicza dokładne prawdopodobieństwa?",
+      "answer": "Prawdopodobieństwo hipergeometryczne równa się C(K, k) pomnożonemu przez C(N − K, n − k) i podzielonemu przez C(N, n). Użycie funkcji Lanczos log-gamma eliminuje przepełnienie silni aż do N = 1 000 000 przy zachowaniu podwójnej precyzji IEEE-754."
+    },
+    {
+      "question": "Kiedy stosować rozkład hipergeometryczny zamiast dwumianowego?",
+      "answer": "Rozkład hipergeometryczny jest konieczny zawsze, gdy losowanie bez zwracania przekracza 5% skończonej populacji (n / N > 0,05). Powyżej 5% przybliżenie dwumianowe pomija poprawkę skończonej populacji (N − n)/(N − 1)."
+    },
+    {
+      "question": "Jakie są dopuszczalne granice parametrów N, K, n oraz k?",
+      "answer": "Liczebność populacji N musi być liczbą całkowitą od 1 do 1 000 000 przy warunkach 0 ≤ K ≤ N oraz 0 ≤ n ≤ N. Niezerowe prawdopodobieństwo występuje wyłącznie na nośniku max(0, n − (N − K)) ≤ k ≤ min(n, K)."
+    },
+    {
+      "question": "Jak obliczane jest prawdopodobieństwo skumulowane P(X ≤ k) i P(X ≥ k)?",
+      "answer": "Prawdopodobieństwa skumulowane sumują dokładne wyrazy hipergeometrycznej PMF po wszystkich dopuszczalnych wynikach całkowitych. P(X ≤ k) sumuje od kMin do k, natomiast P(X ≥ k) od k do kMax."
+    },
+    {
+      "question": "Jak symulacja CSPRNG z 1 000 prób weryfikuje szanse dobrania kart?",
+      "answer": "Każda próba wykonuje bezstronne kolejne losowania bez zwracania napędzane przez window.crypto.getRandomValues() metodą odrzucania, a następnie zestawia częstości empiryczne i średnią z teorią."
+    },
+    {
+      "question": "Czy kalkulator hipergeometryczny wysyła moje parametry lub pliki CSV na serwer?",
+      "answer": "Wszystkie obliczenia kombinatoryczne, wykresy PMF, symulacje Web Crypto, kopie w localStorage oraz eksporty CSV działają w 100% lokalnie w przeglądarce. Żadne dane nie są przesyłane na zewnętrzne serwery."
+    }
+  ],
+  "guide": {
+    "title": "Porównanie: Rozkład Hipergeometryczny vs. Dwumianowy",
+    "intro": "Za tym kalkulatorem hipergeometrycznym stoją arytmetyka Lanczos log-gamma i bezstronne losowanie Web Crypto. Poniżej zestawiono różnice między losowaniem bez zwracania i ze zwracaniem.",
+    "compareTableTitle": "Hipergeometryczny (bez Zwracania) vs. Dwumianowy (ze Zwracaniem)",
+    "colDistribution": "Rozkład",
+    "colSampling": "Metoda Losowania",
+    "colFormula": "Wzór PMF",
+    "colMoments": "Średnia i Wariancja",
+    "colApproximation": "Próg Przybliżenia",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hipergeometryczny (Użyty Tutaj)",
+        "sampling": "Bez zwracania ze skończonej populacji N",
+        "approx": "Dokładny dla każdego skończonego N; wymagany przy n / N > 5%"
+      },
+      "binomial": {
+        "name": "Dwumianowy",
+        "sampling": "Ze zwracaniem lub praktycznie nieskończona populacja",
+        "approx": "Zbliżony do hipergeometrycznego tylko gdy n / N ≤ 5%"
+      }
+    },
+    "benchmarkTitle": "Klasyczne Przykłady Kart i Kontroli Jakości",
+    "benchColScenario": "Scenariusz",
+    "benchColParams": "Parametry",
+    "benchColRatio": "n / N",
+    "benchColExact": "Dokładny Hipergeom.",
+    "benchColBinomial": "Przybl. Dwumian. (Różn.)",
+    "bench": {
+      "mtg": "Talia MTG 60 kart, 4 kopie, ręka 7 kart",
+      "yugioh": "Talia Yu-Gi-Oh! 40 kart, 3 kopie, ręka 5 kart",
+      "poker": "Talia 52 kart, 4 asy, ręka 5 kart",
+      "qa": "Partia 200 sztuk, 10 wad, 20 sprawdzonych"
+    },
+    "exampleTitle": "Przykład Liczbowy: Talia 60 Kart (n / N = 11,67%)",
+    "exampleBody": "Dobranie 7 kart bez zwracania z talii 60 kart zawierającej 4 kluczowe kopie daje P(X = 0) = 60,05%, P(X = 1) = 33,63% oraz P(X ≥ 1) = 39,95% (średnia 0,4667). Ponieważ n / N przekracza 5%, model dwumianowy zaniża P(X ≥ 1) do 38,30%—błąd wynosi 1,65 punktu procentowego.",
+    "privacyTitle": "Stabilność Log-Gamma i Lokalna Prywatność bez Wysyłania",
+    "privacyBody": "Obliczanie logarytmów symboli Newtona przez Lanczos log-gamma zapobiega przepełnieniom nawet przy N = 1 000 000. Zarówno wzory dokładne, jak i symulacje window.crypto.getRandomValues() działają wyłącznie w pamięci przeglądarki bez wysyłania danych.",
+    "relatedToolsPrompt": "Potrzebujesz rozkładu dwumianowego ze zwracaniem, losowania kart lub loterii?",
+    "linkBinomial": "Kalkulator Dwumianowy",
+    "linkCardGenerator": "Generator Kart",
+    "linkPokerHand": "Generator Rąk Pokerowych",
+    "linkRafflePicker": "Losowanie Loterii"
+  },
+  "ui": {
+    "presetsHeading": "Szybkie presety",
+    "resetButton": "Resetuj",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "Partia QA (200 / 10 / 20)",
+    "preset_raffle": "Loteria (100 / 5 / 10)",
+    "labelN": "Liczebność populacji",
+    "hintN": "Łączna liczba elementów w talii, partii lub urnie (1–1 000 000).",
+    "labelK": "Sukcesy w populacji",
+    "hintK": "Łączna liczba poszukiwanych elementów (0 ≤ K ≤ N).",
+    "labelSampleN": "Wielkość próby",
+    "hintSampleN": "Liczba losowań bez zwracania (0 ≤ n ≤ N).",
+    "labelTargetK": "Docelowe sukcesy",
+    "hintTargetK": "Oczekiwana liczba trafień w próbie (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Niezerowy zakres dla obecnych N, K, n: od {min} do {max}.",
+    "errorInvalidInt": "Wprowadź nieujemne liczby całkowite dla N, K, n oraz k.",
+    "errorPopulationRange": "Populacja N musi zawierać się między 1 a 1 000 000.",
+    "errorSuccessPopRange": "Liczba sukcesów K musi spełniać 0 ≤ K ≤ N.",
+    "errorSampleRange": "Wielkość próby n musi spełniać 0 ≤ n ≤ N.",
+    "errorTargetRange": "Cel k musi spełniać 0 ≤ k ≤ n.",
+    "simHeading": "Symulacja urnowa CSPRNG",
+    "simDescription": "Sprawdź dokładną teorię za pomocą bezstronnych losowań bez zwracania przez window.crypto.getRandomValues().",
+    "simRunButton": "Uruchom {trials} Symulacji",
+    "resultsTitle": "Dokładne prawdopodobieństwa i rozkład",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "emptyState": "Wpisz poprawne parametry N, K, n i k po lewej stronie, aby obliczyć prawdopodobieństwo hipergeometryczne.",
+    "outOfSupportNotice": "Cel k = {k} leży poza możliwym zakresem [{min}, {max}], więc P(X = {k}) wynosi dokładnie 0%.",
+    "probExactLabel": "Dokładnie k sukcesów",
+    "probAtLeastLabel": "Co najmniej k sukcesów",
+    "probAtMostLabel": "Co najwyżej k sukcesów",
+    "probLessThanLabel": "Mniej niż k",
+    "probGreaterThanLabel": "Więcej niż k",
+    "binomialCompareLabel": "Przybl. dwumian. P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · Różn. {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · Bliskie przybl.",
+    "statMean": "Wartość oczekiwana (μ)",
+    "statVariance": "Wariancja (σ²)",
+    "statStdDev": "Odch. stand. (σ)",
+    "statMode": "Moda",
+    "chartHeading": "Rozkład masy prawdopodobieństwa (PMF)",
+    "chartClickHint": "Kliknij dowolny słupek, aby zmienić k",
+    "legendTheory": "Teoretyczna PMF",
+    "legendSimulated": "Symulacja CSPRNG",
+    "simResultTitle": "Wyniki empiryczne ({trials} prób CSPRNG)",
+    "simColMetric": "Miara",
+    "simColTheory": "Teoria",
+    "simColObserved": "Symulacja",
+    "simColDiff": "Różnica",
+    "tableHeading": "Pełna tabela PMF i CDF",
+    "tableCollapse": "Pokaż pierwsze 12 wierszy",
+    "tableExpandAll": "Pokaż wszystkie {count} wierszy",
+    "tableColSim": "Symulacja",
+    "txtHeader": "Rozkład Hipergeometryczny (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "Symulacja CSPRNG ({trials} prób): P(X=k)={exact}, P(X>=k)={atLeast}, Średnia={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Trafienia Symulacji",
+    "csvSimProb": "Prawdopodobieństwo Symulacji"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "name": "Hypergeometrischer Rechner",
+  "summary": "Exakte Wahrscheinlichkeiten ohne Zurücklegen P(X=k), kumulierte Werte, Erwartungswert, Varianz und 1.000 Web-Crypto-Simulationen lokal berechnen.",
+  "seoKeywords": {
+    "primary": "hypergeometrischer rechner",
+    "secondary": [
+      "hypergeometrische verteilung",
+      "ziehen ohne zurücklegen",
+      "kartenwahrscheinlichkeit",
+      "kumulierte wahrscheinlichkeit"
+    ]
+  },
+  "meta": {
+    "title": "Hypergeometrischer Rechner — Ziehen ohne Zurücklegen",
+    "description": "Kostenloser hypergeometrischer Rechner für Ziehen ohne Zurücklegen. Exakte PMF, kumulierte Wahrscheinlichkeit, Varianz und CSV-Export lokal im Browser."
+  },
+  "title": "Hypergeometrischer Rechner",
+  "subtitle": "Berechne exakte Einzelwahrscheinlichkeiten, kumulierte Werte, Erwartungswert und Varianz beim Ziehen ohne Zurücklegen inklusive lokaler Web-Crypto-Simulation.",
+  "sectionTitles": {
+    "quickFacts": "Hypergeometrischer Rechner im Überblick",
+    "howTo": "Kumulierte Wahrscheinlichkeit und PMF berechnen",
+    "useCases": "Kartenwahrscheinlichkeit und Ziehen ohne Zurücklegen",
+    "faq": "Häufige Fragen zur Hypergeometrischen Verteilung"
+  },
+  "directAnswer": "Ein hypergeometrischer Rechner bestimmt exakte Trefferwahrscheinlichkeiten beim Ziehen von n Elementen ohne Zurücklegen aus einer Grundgesamtheit N mit K Treffern. Gib N bis 1.000.000, K, n und k ein und erhalte P(X=k), kumulierte Werte, Mittelwert, Varianz, 1.000 Web-Crypto-Versuche und lokalen CSV-Export.",
+  "features": [
+    "Lanczos-Log-Gamma-Kombinatorik berechnet exakte PMF und vier kumulierte Werte ohne Fakultätsüberlauf bis N = 1.000.000",
+    "Direkte Vorlagen für MTG-60-Karten-Decks, Yu-Gi-Oh!-40-Karten-Decks, 52-Karten-Poker, Qualitätskontrolle und Verlosungen",
+    "Interaktives PMF-Balkendiagramm: Ein Klick auf jeden Balken wechselt k und aktualisiert sofort alle kumulierten Werte",
+    "Empirische CSPRNG-Urnensimulation mit 1.000 oder 10.000 Ziehungen via window.crypto.getRandomValues() neben der Theorie",
+    "Sofortige Prüfung des Auswahlsatzes n/N gegenüber der 5-%-Binomialgrenze plus Kopieren, TXT- und vollständigem CSV-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Grundgesamtheit (N)",
+      "value": "1 bis 1.000.000 Elemente"
+    },
+    {
+      "label": "Berechnete Kennzahlen",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Rechenkern",
+      "value": "Lanczos Log-Gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100 % lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "N, K, n und k eingeben oder Vorlage wählen",
+      "description": "Trage Grundgesamtheit N, Trefferzahl K, Stichprobe n und Zielwert k ein oder lade mit einem Klick Presets für MTG, Yu-Gi-Oh!, Poker, Stichprobenprüfung oder Verlosung."
+    },
+    {
+      "title": "Exakte PMF, kumulierte Chancen und Momente ablesen",
+      "description": "Prüfe sofort P(X=k) sowie alle vier kumulierten Wahrscheinlichkeiten neben Erwartungswert, Varianz, Standardabweichung, Modus und Binomialvergleich."
+    },
+    {
+      "title": "Mit CSPRNG-Simulation prüfen und CSV exportieren",
+      "description": "Klicke im PMF-Diagramm auf beliebige Balken für andere k-Werte, starte 1.000 oder 10.000 Web-Crypto-Ziehungen ohne Zurücklegen und exportiere die Tabelle als CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kartenwahrscheinlichkeit in MTG- und Yu-Gi-Oh!-Decks",
+      "description": "Berechne exakte Starthand-Chancen, etwa mindestens 1 von 4 Schlüsselkarten auf 7 Handkarten im 60-Karten-MTG-Deck (39,95 %) oder 1 von 3 Kopien im 40-Karten-Deck (33,76 %)."
+    },
+    {
+      "title": "Pokerhände und Ziehen ohne Zurücklegen",
+      "description": "Ermittle exakte Trefferchancen für Asse, Flush-Draws oder Outs aus einem 52-Karten-Blatt, bei dem jede gegebene Karte die Restwahrscheinlichkeit verändert."
+    },
+    {
+      "title": "Qualitätskontrolle und kumulierte Wahrscheinlichkeit",
+      "description": "Bewerte endliche Losprüfungen, etwa mindestens 2 defekte Teile bei 20 geprüften Stücken aus einer Charge von 200 mit 10 Fehlteilen (26,28 %)."
+    },
+    {
+      "title": "Verlosungen und hypergeometrische Verteilung im Unterricht",
+      "description": "Prüfe Mehrfachlos-Gewinnchancen und Statistikhausaufgaben im direkten Vergleich zwischen exakter Formel und 1.000 kryptografischen Urnenziehungen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet ein hypergeometrischer Rechner exakte Wahrscheinlichkeiten?",
+      "answer": "Die hypergeometrische Wahrscheinlichkeit ergibt sich aus C(K, k) mal C(N − K, n − k) geteilt durch C(N, n). Mit der Lanczos-Log-Gamma-Funktion gelingt die Auswertung bis N = 1.000.000 ohne Fakultätsüberlauf in IEEE-754-Genauigkeit."
+    },
+    {
+      "question": "Wann ist die hypergeometrische Verteilung genauer als die Binomialverteilung?",
+      "answer": "Eine hypergeometrische Modellierung ist nötig, sobald beim Ziehen ohne Zurücklegen mehr als 5 % einer endlichen Gesamtheit gezogen werden (n / N > 0,05). Darüber hinaus unterschlägt die Binomialverteilung den Endlichkeitsfaktor (N − n)/(N − 1)."
+    },
+    {
+      "question": "Welche Wertebereiche gelten für N, K, n und k?",
+      "answer": "Die Grundgesamtheit N muss eine ganze Zahl von 1 bis 1.000.000 sein mit 0 ≤ K ≤ N und 0 ≤ n ≤ N. Positive Wahrscheinlichkeiten treten ausschließlich im Träger max(0, n − (N − K)) ≤ k ≤ min(n, K) auf."
+    },
+    {
+      "question": "Wie werden kumulierte Wahrscheinlichkeiten P(X ≤ k) und P(X ≥ k) berechnet?",
+      "answer": "Kumulierte Werte summieren exakte hypergeometrische Einzelwahrscheinlichkeiten über alle gültigen Ganzzahlen im Träger. P(X ≤ k) addiert von kMin bis k, während P(X ≥ k) von k bis kMax summiert."
+    },
+    {
+      "question": "Wie überprüft die 1.000-fache CSPRNG-Simulation die Kartenwahrscheinlichkeit?",
+      "answer": "Jeder Versuch führt unverzerrte Ziehungen ohne Zurücklegen per window.crypto.getRandomValues() und Verwerfungsmethode durch und stellt empirische Trefferquoten sowie Mittelwert direkt neben die Theorie."
+    },
+    {
+      "question": "Überträgt der hypergeometrische Rechner meine Parameter oder CSV-Dateien an Server?",
+      "answer": "Sämtliche Kombinatorik-Berechnungen, Diagramme, Web-Crypto-Simulationen, localStorage-Entwürfe und CSV-Exporte laufen zu 100 % lokal im Browser. Keine Eingaben oder Ergebnisse werden jemals hochgeladen."
+    }
+  ],
+  "guide": {
+    "title": "Vergleich: Hypergeometrische vs. Binomialverteilung",
+    "intro": "Hinter diesem hypergeometrischen Rechner arbeiten Lanczos-Log-Gamma-Arithmetik und unverzerrtes Web-Crypto-Sampling. Die Übersicht zeigt die Formelunterschiede und die 5-%-Näherungsgrenze.",
+    "compareTableTitle": "Hypergeometrische Verteilung (ohne Zurücklegen) vs. Binomialverteilung",
+    "colDistribution": "Verteilung",
+    "colSampling": "Stichprobenart",
+    "colFormula": "PMF-Formel",
+    "colMoments": "Mittelwert & Varianz",
+    "colApproximation": "Näherungskriterium",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hypergeometrisch (hier genutzt)",
+        "sampling": "Ohne Zurücklegen aus endlicher Menge N",
+        "approx": "Exakt für jedes endliche N; unverzichtbar bei n / N > 5 %"
+      },
+      "binomial": {
+        "name": "Binomialverteilung",
+        "sampling": "Mit Zurücklegen oder praktisch unendliche Menge",
+        "approx": "Gute Näherung nur bei Auswahlsatz n / N ≤ 5 %"
+      }
+    },
+    "benchmarkTitle": "Klassische Benchmarks für Karten und Stichproben",
+    "benchColScenario": "Szenario",
+    "benchColParams": "Parameter",
+    "benchColRatio": "n / N",
+    "benchColExact": "Exakt hypergeometrisch",
+    "benchColBinomial": "Binomialnäherung (Diff.)",
+    "bench": {
+      "mtg": "MTG 60-Karten-Deck, 4 Kopien, 7 Handkarten",
+      "yugioh": "Yu-Gi-Oh! 40-Karten-Deck, 3 Kopien, 5 Handkarten",
+      "poker": "52-Karten-Pokerblatt, 4 Asse, 5 Karten",
+      "qa": "Charge von 200, 10 Defekte, 20 geprüft"
+    },
+    "exampleTitle": "Rechenbeispiel: 60-Karten-Deck (n / N = 11,67 %)",
+    "exampleBody": "Sieben Karten ohne Zurücklegen aus einem 60-Karten-Deck mit 4 Schlüsselkarten ergeben P(X = 0) = 60,05 %, P(X = 1) = 33,63 % und P(X ≥ 1) = 39,95 % (Mittelwert 0,4667). Da n / N über 5 % liegt, unterschätzt die Binomialnäherung P(X ≥ 1) mit 38,30 % um 1,65 Prozentpunkte.",
+    "privacyTitle": "Log-Gamma-Stabilität & lokaler Datenschutz ohne Upload",
+    "privacyBody": "Logarithmische Binomialkoeffizienten via Lanczos-Log-Gamma verhindern Überläufe selbst bei N = 1.000.000. Sowohl exakte Formeln als auch window.crypto.getRandomValues()-Simulationen bleiben vollständig lokal im Browser ohne Datenübertragung.",
+    "relatedToolsPrompt": "Binomialverteilung mit Zurücklegen, Kartenziehen oder Verlosung gesucht?",
+    "linkBinomial": "Binomialverteilungs-Rechner",
+    "linkCardGenerator": "Zufallskarten-Generator",
+    "linkPokerHand": "Pokerhand-Generator",
+    "linkRafflePicker": "Gewinnspiel-Ausloser"
+  },
+  "ui": {
+    "presetsHeading": "Schnellvorlagen",
+    "resetButton": "Zurücksetzen",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "QA-Los (200 / 10 / 20)",
+    "preset_raffle": "Verlosung (100 / 5 / 10)",
+    "labelN": "Grundgesamtheit",
+    "hintN": "Gesamtzahl im Deck, Los oder Topf (1–1.000.000).",
+    "labelK": "Treffer in Grundgesamtheit",
+    "hintK": "Anzahl gesuchter Elemente insgesamt (0 ≤ K ≤ N).",
+    "labelSampleN": "Stichprobenumfang",
+    "hintSampleN": "Ziehungen ohne Zurücklegen (0 ≤ n ≤ N).",
+    "labelTargetK": "Ziel-Treffer",
+    "hintTargetK": "Gewünschte Treffer in der Stichprobe (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Gültiger Träger für aktuelle N, K, n: {min} bis {max}.",
+    "errorInvalidInt": "Bitte gib nicht-negative ganze Zahlen für N, K, n und k ein.",
+    "errorPopulationRange": "Die Grundgesamtheit N muss zwischen 1 und 1.000.000 liegen.",
+    "errorSuccessPopRange": "Treffer K müssen 0 ≤ K ≤ N erfüllen.",
+    "errorSampleRange": "Stichprobe n muss 0 ≤ n ≤ N erfüllen.",
+    "errorTargetRange": "Zielwert k muss 0 ≤ k ≤ n erfüllen.",
+    "simHeading": "CSPRNG-Urnensimulation",
+    "simDescription": "Überprüfe die exakte Theorie mit unverzerrten Ziehungen ohne Zurücklegen über window.crypto.getRandomValues().",
+    "simRunButton": "{trials} Simulationen starten",
+    "resultsTitle": "Exakte Wahrscheinlichkeiten & Verteilung",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "emptyState": "Gib links gültige Werte für N, K, n und k ein, um exakte hypergeometrische Wahrscheinlichkeiten zu berechnen.",
+    "outOfSupportNotice": "Der Zielwert k = {k} liegt außerhalb des möglichen Bereichs [{min}, {max}], daher gilt P(X = {k}) = 0 %.",
+    "probExactLabel": "Genau k Treffer",
+    "probAtLeastLabel": "Mindestens k Treffer",
+    "probAtMostLabel": "Höchstens k Treffer",
+    "probLessThanLabel": "Weniger als k",
+    "probGreaterThanLabel": "Mehr als k",
+    "binomialCompareLabel": "Binomialnäherung P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5 % · Diff {diff}",
+    "samplingRatioLow": "n/N ≤ 5 % · Gute Näherung",
+    "statMean": "Erwartungswert (μ)",
+    "statVariance": "Varianz (σ²)",
+    "statStdDev": "Standardabw. (σ)",
+    "statMode": "Modus",
+    "chartHeading": "Wahrscheinlichkeitsverteilung (PMF)",
+    "chartClickHint": "Balken anklicken, um k zu wechseln",
+    "legendTheory": "Theoretische PMF",
+    "legendSimulated": "CSPRNG-Simulation",
+    "simResultTitle": "Empirische Ergebnisse ({trials} CSPRNG-Versuche)",
+    "simColMetric": "Kennzahl",
+    "simColTheory": "Theorie",
+    "simColObserved": "Simuliert",
+    "simColDiff": "Abweichung",
+    "tableHeading": "Vollständige PMF- & CDF-Tabelle",
+    "tableCollapse": "Erste 12 Zeilen anzeigen",
+    "tableExpandAll": "Alle {count} Zeilen anzeigen",
+    "tableColSim": "Simuliert",
+    "txtHeader": "Hypergeometrische Verteilung (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG-Simulation ({trials} Versuche): P(X=k)={exact}, P(X>=k)={atLeast}, Mittel={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Simulierte Treffer",
+    "csvSimProb": "Simulierte Wahrscheinlichkeit"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "name": "超幾何分布計算機",
+  "summary": "線上計算不放回抽樣精確機率 P(X=k)、累積機率、期望值與變異數，支援卡牌起手預設、1,000 次加密隨機模擬與 CSV 匯出。",
+  "seoKeywords": {
+    "primary": "超幾何分布計算機",
+    "secondary": [
+      "不放回抽樣機率",
+      "卡牌起手機率",
+      "累積機率計算",
+      "超幾何分布公式"
+    ]
+  },
+  "meta": {
+    "title": "超幾何分布計算機 — 不放回抽樣機率與卡牌起手",
+    "description": "免費線上超幾何分布計算機，支援不放回抽樣機率、累積機率計算、期望值與變異數及 1,000 次本機加密隨機模擬，內建卡牌起手與抽檢預設並可匯出 CSV。"
+  },
+  "title": "超幾何分布計算機",
+  "subtitle": "精確計算有限母體不放回抽樣的機率質量、全部累積機率、期望值與變異數，並在瀏覽器本機執行加密隨機摸球實證模擬。",
+  "sectionTitles": {
+    "quickFacts": "超幾何分布計算機核心規格",
+    "howTo": "如何進行累積機率計算與分布驗算",
+    "useCases": "卡牌起手機率與不放回抽樣常見應用",
+    "faq": "超幾何分布公式與使用常見問題"
+  },
+  "directAnswer": "超幾何分布計算機用於精確計算從容量為 N（最高支援 1,000,000）且含 K 個成功項目的有限母體中，不放回抽取 n 次恰好命中 k 次的機率。輸入 N、K、n、k 即可在瀏覽器本機即時取得 P(X=k)、全部四項累積機率、期望值與變異數，並透過 1,000 次 Web Crypto 實證模擬驗證及匯出 CSV。",
+  "features": [
+    "採用 Lanczos 對數伽瑪函數（log-gamma）計算組合數比值，N 高達 1,000,000 也不會發生階乘溢位",
+    "內建魔法風雲會 60 張牌組、遊戲王 40 張牌組、52 張撲克、品管抽檢與抽獎中籤 5 大一鍵預設",
+    "互動式機率質量（PMF）長條圖，點擊任意長條即可切換目標 k 並同步更新所有累積機率",
+    "提供由 window.crypto.getRandomValues() 驅動的 1,000 次或 10,000 次不放回摸球模擬對照理論公式",
+    "即時檢驗抽樣比 n/N 是否超過 5% 有限母體臨界值，支援一鍵複製、TXT 與完整 CSV 分布表匯出"
+  ],
+  "quickFacts": [
+    {
+      "label": "母體容量上限 (N)",
+      "value": "1 至 1,000,000 個項目"
+    },
+    {
+      "label": "精確輸出指標",
+      "value": "P(X=k)、P(X<k)、P(X≤k)、P(X>k)、P(X≥k)、μ、σ²"
+    },
+    {
+      "label": "底層運算引擎",
+      "value": "Lanczos 對數伽瑪 + Web Crypto 無偏隨機"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 瀏覽器本機運算 · 支援 TXT 與 CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "輸入參數 N、K、n、k 或選用預設",
+      "description": "輸入母體容量 N、母體成功數 K、不放回抽取數 n 與目標命中數 k，或直接點擊魔法風雲會、遊戲王、撲克、品管抽檢、抽獎預設快速載入經典參數。"
+    },
+    {
+      "title": "判讀精確機率、累積機率與分布特徵",
+      "description": "右側即時呈現 P(X=k) 與全部四項累積機率卡片，同時顯示期望值、變異數、標準差、眾數，以及同參數二項分布近似誤差對照。"
+    },
+    {
+      "title": "執行本機隨機模擬並匯出完整 CSV",
+      "description": "點擊分布長條圖任意長條可切換目標 k，按下模擬按鈕執行 1,000 或 10,000 次不放回摸球實驗對照理論值，並可一鍵匯出完整分布表 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "魔法風雲會與遊戲王卡牌起手機率測算",
+      "description": "精確評估構築穩定度，例如 60 張魔法風雲會放 4 張關鍵牌起手抽 7 張至少抽到 1 張的機率為 39.95%，40 張遊戲王放 3 張起手抽 5 張至少抽到 1 張為 33.76%。"
+    },
+    {
+      "title": "撲克發牌與不放回抽樣機率分析",
+      "description": "計算標準 52 張撲克牌發牌時抽中 A、同花聽牌或特定補牌的精確機率，因為每次發出的牌都不會放回牌庫，後續機率會隨之即時變動。"
+    },
+    {
+      "title": "工業品管批次驗收與累積機率計算",
+      "description": "評估有限批次抽檢風險，例如從含 10 件不良品的 200 件產品中不放回抽檢 20 件，至少檢出 2 件不良品的精確累積機率為 26.28%。"
+    },
+    {
+      "title": "抽獎中籤核對與統計學課堂實驗",
+      "description": "對照超幾何分布公式與 1,000 次加密隨機摸球實證結果，用於活動多票抽獎公平性複核、機率論作業驗證與課堂視覺化示範。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "超幾何分布公式如何計算精確的不放回抽樣機率？",
+      "answer": "超幾何分布的機率質量公式為 C(K, k) 乘以 C(N − K, n − k) 再除以 C(N, n)。透過 Lanczos 對數伽瑪函數在對數空間運算組合數比值，即使 N 達 1,000,000 仍保持 IEEE-754 雙精度且徹底杜絕階乘溢位。"
+    },
+    {
+      "question": "什麼情況下必須使用超幾何分布而非二項分布？",
+      "answer": "當有限母體不放回抽樣的抽樣比 n/N 超過 5% 時，必須使用超幾何分布而非二項分布。二項分布假設每次抽樣彼此獨立（放回抽樣），在 n/N > 5% 時會忽略有限母體校正因子 (N − n)/(N − 1)，導致明顯誤差。"
+    },
+    {
+      "question": "參數 N、K、n、k 的合法範圍與非零機率區間為何？",
+      "answer": "母體容量 N 必須為 1 至 1,000,000 的整數，並滿足 0 ≤ K ≤ N、0 ≤ n ≤ N 與 0 ≤ k ≤ n。非零機率僅落在合法支撐區間 max(0, n − (N − K)) ≤ k ≤ min(n, K) 內，超出區間時單點機率嚴格為 0%。"
+    },
+    {
+      "question": "超幾何分布計算機如何求得 P(X ≤ k) 與 P(X ≥ k) 等累積機率？",
+      "answer": "累積機率透過對合法支撐區間內所有符合條件的整數結果加總精確 PMF 求得。P(X ≤ k) 加總下界 kMin 到 k 的機率，P(X ≥ k) 加總 k 到上界 kMax 的機率，並自動完成歸一化檢核。"
+    },
+    {
+      "question": "1,000 次不放回摸球模擬如何驗證卡牌起手機率？",
+      "answer": "實證模擬由瀏覽器原生 window.crypto.getRandomValues() 搭配拒絕採樣驅動，每次試驗依照不放回規則獨立抽樣並累計命中次數，將實測機率與樣本均值直接對照理論公式。"
+    },
+    {
+      "question": "超幾何分布計算機會將我的參數或 CSV 檔案上傳至伺服器嗎？",
+      "answer": "所有對數伽瑪組合運算、長條圖繪製、加密隨機模擬、localStorage 本機暫存及 CSV 匯出皆 100% 在瀏覽器本機記憶體中執行，任何輸入參數或計算結果絕不上傳至外部伺服器。"
+    }
+  ],
+  "guide": {
+    "title": "超幾何分布與二項分布選型及演算法參考",
+    "intro": "這套超幾何分布計算機底層採用 Lanczos 對數伽瑪組合運算與 Web Crypto 無偏抽樣。下方對照表詳列不放回與放回分布的核心公式差異及近似臨界條件。",
+    "compareTableTitle": "超幾何分布（不放回）與二項分布（放回）核心公式及適用臨界條件對照表",
+    "colDistribution": "分布類型",
+    "colSampling": "抽樣方式",
+    "colFormula": "機率質量公式",
+    "colMoments": "期望值與變異數",
+    "colApproximation": "何時可互相近似",
+    "dist": {
+      "hypergeometric": {
+        "name": "超幾何分布（目前採用）",
+        "sampling": "有限母體 N 內不放回抽樣，每次抽取皆改變剩餘比例",
+        "approx": "對任意有限 N 皆精確；當 n/N > 5% 時必須採用"
+      },
+      "binomial": {
+        "name": "二項分布",
+        "sampling": "放回抽樣或近似無限母體，單次成功機率 p 維持不變",
+        "approx": "僅當抽樣比 n/N ≤ 5% 時可近似超幾何分布"
+      }
+    },
+    "benchmarkTitle": "經典卡牌起手與抽檢精確機率速查表",
+    "benchColScenario": "典型情境",
+    "benchColParams": "參數設定",
+    "benchColRatio": "抽樣比 n/N",
+    "benchColExact": "超幾何精確值",
+    "benchColBinomial": "二項近似（差值）",
+    "bench": {
+      "mtg": "魔法風雲會 60 張牌組、4 張關鍵牌、起手 7 張",
+      "yugioh": "遊戲王 40 張牌組、3 張關鍵牌、起手 5 張",
+      "poker": "52 張標準撲克、4 張 A、發牌 5 張",
+      "qa": "品管批次 200 件、10 件不良品、抽檢 20 件"
+    },
+    "exampleTitle": "60 張牌組起手 7 張數值算例（n/N = 11.67%）",
+    "exampleBody": "從 60 張牌庫中放 4 張同名關鍵牌並以不放回方式抽取 7 張起手牌，精確計算得 P(X=0)=60.05%、P(X=1)=33.63%、至少抽到 1 張 P(X≥1)=39.95%（期望值 0.4667 張）。由於抽樣比 11.67% 遠高於 5%，若誤用二項近似會得到 38.30%，低估 1.65 個百分點。",
+    "privacyTitle": "對數伽瑪防溢位機制與瀏覽器零上傳邊界",
+    "privacyBody": "透過 Lanczos 對數伽瑪函數先於對數空間加減再還原指數，即使母體 N 高達 1,000,000 也完全避免 171! 以上的浮點溢位。公式運算與 window.crypto.getRandomValues() 模擬均在瀏覽器本機完成，零資料上傳。",
+    "relatedToolsPrompt": "需要放回二項分布計算、隨機抽牌或公平抽獎？",
+    "linkBinomial": "二項分布計算機",
+    "linkCardGenerator": "隨機抽牌器",
+    "linkPokerHand": "撲克手牌產生器",
+    "linkRafflePicker": "抽獎抽籤器"
+  },
+  "ui": {
+    "presetsHeading": "情境快捷預設",
+    "resetButton": "重設",
+    "preset_mtg": "魔法風雲會 (60/4/7)",
+    "preset_yugioh": "遊戲王 (40/3/5)",
+    "preset_poker": "撲克 (52/4/5)",
+    "preset_qa": "品管抽檢 (200/10/20)",
+    "preset_raffle": "抽獎中籤 (100/5/10)",
+    "labelN": "母體容量",
+    "hintN": "牌庫、批次或獎池中的總數量（1–1,000,000）。",
+    "labelK": "母體成功數",
+    "hintK": "母體中符合目標條件的數量（0 ≤ K ≤ N）。",
+    "labelSampleN": "不放回抽取數",
+    "hintSampleN": "單次不放回抽取的樣本數量（0 ≤ n ≤ N）。",
+    "labelTargetK": "目標命中數",
+    "hintTargetK": "期望在樣本中命中的數量（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "目前參數下非零機率支撐區間：{min} 至 {max}。",
+    "errorInvalidInt": "請為 N、K、n、k 輸入有效的非負整數。",
+    "errorPopulationRange": "母體容量 N 必須介於 1 至 1,000,000 之間。",
+    "errorSuccessPopRange": "母體成功數 K 必須滿足 0 ≤ K ≤ N。",
+    "errorSampleRange": "抽取數量 n 必須滿足 0 ≤ n ≤ N。",
+    "errorTargetRange": "目標命中數 k 必須滿足 0 ≤ k ≤ n。",
+    "simHeading": "CSPRNG 不放回摸球模擬",
+    "simDescription": "使用瀏覽器原生 window.crypto.getRandomValues() 執行無偏不放回抽樣對照理論值。",
+    "simRunButton": "執行 {trials} 次實證模擬",
+    "resultsTitle": "精確機率與分布結果",
+    "copyButton": "複製",
+    "copied": "已複製！",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "emptyState": "請在左側輸入合法的 N、K、n、k 參數以計算精確超幾何機率。",
+    "outOfSupportNotice": "目標命中數 k = {k} 超出可能取值範圍 [{min}, {max}]，因此 P(X = {k}) 嚴格等於 0%。",
+    "probExactLabel": "恰好命中 k 次",
+    "probAtLeastLabel": "至少命中 k 次",
+    "probAtMostLabel": "至多命中 k 次",
+    "probLessThanLabel": "少於 k 次",
+    "probGreaterThanLabel": "多於 k 次",
+    "binomialCompareLabel": "二項近似 P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · 差值 {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · 近似接近",
+    "statMean": "期望值 (μ)",
+    "statVariance": "變異數 (σ²)",
+    "statStdDev": "標準差 (σ)",
+    "statMode": "眾數",
+    "chartHeading": "機率質量分布長條圖 (PMF)",
+    "chartClickHint": "點擊任意長條可切換 k",
+    "legendTheory": "理論機率 PMF",
+    "legendSimulated": "CSPRNG 模擬值",
+    "simResultTitle": "實證模擬對照（{trials} 次 CSPRNG 試驗）",
+    "simColMetric": "統計指標",
+    "simColTheory": "理論值",
+    "simColObserved": "模擬觀測值",
+    "simColDiff": "偏差",
+    "tableHeading": "完整 PMF / CDF 機率明細表",
+    "tableCollapse": "收合至前 12 列",
+    "tableExpandAll": "展開全部 {count} 列",
+    "tableColSim": "模擬結果",
+    "txtHeader": "超幾何分布計算結果 (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG 實證模擬（{trials} 次）：P(X=k)={exact}, P(X>=k)={atLeast}, 觀測均值={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "模擬命中次數",
+    "csvSimProb": "模擬機率"
+  }
+}

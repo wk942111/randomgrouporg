@@ -1,0 +1,219 @@
+{
+  "name": "超几何分布计算器",
+  "summary": "在线计算无放回抽样精确概率 P(X=k)、累计概率、期望均值与方差，支持卡牌起手预设、1,000 次加密随机模拟与 CSV 导出。",
+  "seoKeywords": {
+    "primary": "超几何分布计算器",
+    "secondary": [
+      "无放回抽样概率",
+      "卡牌起手概率",
+      "累计概率计算",
+      "超几何分布公式"
+    ]
+  },
+  "meta": {
+    "title": "超几何分布计算器 — 无放回抽样概率与卡牌起手",
+    "description": "免费在线超几何分布计算器，支持无放回抽样概率、累计概率计算、均值方差与 1,000 次本地加密随机模拟，内置卡牌起手与质检预设并可导出 CSV。"
+  },
+  "title": "超几何分布计算器",
+  "subtitle": "精确计算有限总体无放回抽样的单点概率质量、全部累计概率、期望均值与方差，并可在浏览器本地运行加密随机摸球实证模拟。",
+  "sectionTitles": {
+    "quickFacts": "超几何分布计算器核心规格",
+    "howTo": "如何进行累计概率计算与分布验算",
+    "useCases": "卡牌起手概率与无放回抽样典型场景",
+    "faq": "超几何分布公式与使用常见问题"
+  },
+  "directAnswer": "超几何分布计算器用于精确计算从容量为 N（最高支持 1,000,000）且含 K 个成功样本的有限总体中，无放回抽取 n 次恰好命中 k 次的概率。输入 N、K、n、k 即可在浏览器本地即时获得 P(X=k)、全部四项累计概率、均值与方差，并通过 1,000 次 Web Crypto 实证模拟验算与导出 CSV。",
+  "features": [
+    "基于 Lanczos 对数伽马函数（log-gamma）计算组合数比值，N 高达 1,000,000 也不发生阶乘溢出",
+    "内置万智牌 60 张卡组、游戏王 40 张卡组、52 张扑克、质量抽检与抽奖中签 5 大一键预设",
+    "交互式概率质量（PMF）柱状图，点击任意柱子即可切换目标 k 并联动刷新所有累计概率",
+    "提供由 window.crypto.getRandomValues() 驱动的 1,000 次或 10,000 次无放回摸球模拟对照理论公式",
+    "实时检验抽样比 n/N 是否超过 5% 有限总体临界值，支持一键复制、TXT 与完整 CSV 分布表导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "总体容量上限 (N)",
+      "value": "1 至 1,000,000 个元素"
+    },
+    {
+      "label": "精确输出指标",
+      "value": "P(X=k)、P(X<k)、P(X≤k)、P(X>k)、P(X≥k)、μ、σ²"
+    },
+    {
+      "label": "底层计算引擎",
+      "value": "Lanczos 对数伽马 + Web Crypto 无偏随机"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地运算 · 支持 TXT 与 CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "输入参数 N、K、n、k 或选择预设",
+      "description": "填写总体容量 N、总体成功数 K、无放回抽取次数 n 与目标命中数 k，或直接点击万智牌、游戏王、扑克、质检抽样、抽奖预设快速载入经典参数。"
+    },
+    {
+      "title": "查看精确概率、累计概率与分布特征",
+      "description": "右侧即时展示 P(X=k) 与全部四项累计概率卡片，同时输出期望值、方差、标准差、众数，以及同参数二项分布近似偏差对照。"
+    },
+    {
+      "title": "运行本地随机模拟并导出完整 CSV",
+      "description": "点击分布柱状图任意柱子即可切换目标 k，点击模拟按钮运行 1,000 或 10,000 次无放回摸球实验对照理论值，并可一键导出完整分布表 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "万智牌与游戏王卡牌起手概率测算",
+      "description": "精确评估构筑稳定性，例如 60 张万智牌放 4 张关键牌起手抽 7 张至少抓到 1 张的概率为 39.95%，40 张游戏王放 3 张起手抽 5 张至少抓到 1 张为 33.76%。"
+    },
+    {
+      "title": "扑克发牌与无放回抽样概率分析",
+      "description": "计算标准 52 张扑克牌发牌时抽中 A、同花听牌或特定补牌的精确几率，因为每次发出的牌都不会放回牌堆，后续概率随之动态变化。"
+    },
+    {
+      "title": "工业质检批次验收与累计概率计算",
+      "description": "评估有限批次抽检风险，例如从含 10 件次品的 200 件产品中无放回抽检 20 件，至少检出 2 件次品的精确累计概率为 26.28%。"
+    },
+    {
+      "title": "抽奖中签核验与统计学课堂实验",
+      "description": "对照超几何分布公式与 1,000 次加密随机摸球实证结果，用于活动多票抽奖公平性复核、概率论作业校验与课堂可视化演示。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "超几何分布公式如何计算精确的无放回抽样概率？",
+      "answer": "超几何分布的概率质量公式为 C(K, k) 乘以 C(N − K, n − k) 再除以 C(N, n)。采用 Lanczos 对数伽马函数在对数空间计算组合数比值，即使 N 达到 1,000,000 也能保持 IEEE-754 双精度且彻底杜绝阶乘溢出。"
+    },
+    {
+      "question": "什么时候必须使用超几何分布而不是二项分布？",
+      "answer": "当有限总体无放回抽样的抽样比 n/N 大于 5% 时，必须使用超几何分布而非二项分布。二项分布假设每次抽样相互独立（有放回），在 n/N > 5% 时会忽略有限总体校正因子 (N − n)/(N − 1)，从而产生明显方差与概率误差。"
+    },
+    {
+      "question": "参数 N、K、n、k 的合法取值与非零概率区间是什么？",
+      "answer": "总体大小 N 须为 1 至 1,000,000 的整数，且满足 0 ≤ K ≤ N、0 ≤ n ≤ N 与 0 ≤ k ≤ n。非零概率仅出现在合法支撑区间 max(0, n − (N − K)) ≤ k ≤ min(n, K) 之内，超出区间时单点概率严格为 0%。"
+    },
+    {
+      "question": "超几何分布计算器如何得到 P(X ≤ k) 与 P(X ≥ k) 等累计概率？",
+      "answer": "累计概率通过对合法支撑区间内所有满足条件的整数结果累加精确 PMF 得出。P(X ≤ k) 汇总从下界 kMin 到 k 的概率之和，P(X ≥ k) 汇总从 k 到上界 kMax 的概率之和，并自动校验归一化精度。"
+    },
+    {
+      "question": "1,000 次无放回摸球模拟如何验证卡牌起手概率？",
+      "answer": "实证模拟由浏览器原生 window.crypto.getRandomValues() 经拒绝采样驱动，每次实验按无放回规则独立抽样并统计命中频次，将观测概率、观测均值与理论公式并排呈现供直观核验。"
+    },
+    {
+      "question": "超几何分布计算器会将我的参数或 CSV 数据上传到服务器吗？",
+      "answer": "所有对数伽马组合计算、柱状图渲染、加密随机模拟、localStorage 本地暂存以及 CSV 导出均 100% 在用户浏览器本地内存中完成，任何输入参数或计算结果都不会上传至外部服务器。"
+    }
+  ],
+  "guide": {
+    "title": "超几何分布与二项分布选型及算法参考",
+    "intro": "这套超几何分布计算器底层采用 Lanczos 对数伽马组合运算与 Web Crypto 无偏抽样。下方对比表清晰列出无放回与有放回分布的核心公式差异及近似临界条件。",
+    "compareTableTitle": "超几何分布（无放回）与二项分布（有放回）核心公式及适用临界条件对比表",
+    "colDistribution": "分布类型",
+    "colSampling": "抽样方式",
+    "colFormula": "概率质量公式",
+    "colMoments": "均值与方差",
+    "colApproximation": "何时可互相近似",
+    "dist": {
+      "hypergeometric": {
+        "name": "超几何分布（当前采用）",
+        "sampling": "有限总体 N 内无放回抽样，每次抽取改变剩余比例",
+        "approx": "对任意有限 N 均精确；当 n/N > 5% 时必须使用"
+      },
+      "binomial": {
+        "name": "二项分布",
+        "sampling": "有放回抽样或近似无限总体，单次成功概率 p 恒定",
+        "approx": "仅当抽样比 n/N ≤ 5% 时可较好近似超几何分布"
+      }
+    },
+    "benchmarkTitle": "经典卡牌起手与质检抽样精确概率速查表",
+    "benchColScenario": "典型场景",
+    "benchColParams": "参数设置",
+    "benchColRatio": "抽样比 n/N",
+    "benchColExact": "超几何精确值",
+    "benchColBinomial": "二项近似（差值）",
+    "bench": {
+      "mtg": "万智牌 60 张卡组、4 张关键牌、起手 7 张",
+      "yugioh": "游戏王 40 张卡组、3 张关键牌、起手 5 张",
+      "poker": "52 张标准扑克、4 张 A、发牌 5 张",
+      "qa": "质检批次 200 件、10 件次品、抽检 20 件"
+    },
+    "exampleTitle": "60 张卡组起手 7 张数值算例（n/N = 11.67%）",
+    "exampleBody": "从 60 张牌库中放 4 张同名关键牌并无放回抽取 7 张起手牌，精确计算得 P(X=0)=60.05%、P(X=1)=33.63%、至少抓到 1 张 P(X≥1)=39.95%（期望 0.4667 张）。由于抽样比 11.67% 远超 5%，若误用二项分布近似会得出 38.30%，低估 1.65 个百分点。",
+    "privacyTitle": "对数伽马防溢出机制与浏览器零上传边界",
+    "privacyBody": "通过 Lanczos 对数伽马函数先取对数再做指数还原，即使总体 N 达 1,000,000 也完全规避 171! 以上的浮点溢出。公式计算与 window.crypto.getRandomValues() 模拟均在本地完成，零数据上传。",
+    "relatedToolsPrompt": "需要有放回二项分布计算、随机抽牌或公平抽奖？",
+    "linkBinomial": "二项分布计算器",
+    "linkCardGenerator": "随机抽牌器",
+    "linkPokerHand": "扑克手牌生成器",
+    "linkRafflePicker": "抽奖抽签器"
+  },
+  "ui": {
+    "presetsHeading": "场景快捷预设",
+    "resetButton": "重置",
+    "preset_mtg": "万智牌 (60/4/7)",
+    "preset_yugioh": "游戏王 (40/3/5)",
+    "preset_poker": "扑克 (52/4/5)",
+    "preset_qa": "质检抽样 (200/10/20)",
+    "preset_raffle": "抽奖中签 (100/5/10)",
+    "labelN": "总体容量",
+    "hintN": "牌库、批次或奖池中的总数量（1–1,000,000）。",
+    "labelK": "总体成功数",
+    "hintK": "总体中符合目标条件的数量（0 ≤ K ≤ N）。",
+    "labelSampleN": "无放回抽取数",
+    "hintSampleN": "单次无放回抽取的样本数量（0 ≤ n ≤ N）。",
+    "labelTargetK": "目标命中数",
+    "hintTargetK": "期望在样本中命中的数量（0 ≤ k ≤ n）。",
+    "hintTargetKRange": "当前参数下非零概率支撑区间：{min} 至 {max}。",
+    "errorInvalidInt": "请为 N、K、n、k 输入有效的非负整数。",
+    "errorPopulationRange": "总体容量 N 必须介于 1 至 1,000,000 之间。",
+    "errorSuccessPopRange": "总体成功数 K 必须满足 0 ≤ K ≤ N。",
+    "errorSampleRange": "抽取数量 n 必须满足 0 ≤ n ≤ N。",
+    "errorTargetRange": "目标命中数 k 必须满足 0 ≤ k ≤ n。",
+    "simHeading": "CSPRNG 无放回摸球模拟",
+    "simDescription": "使用浏览器原生 window.crypto.getRandomValues() 执行无偏无放回抽样对照理论值。",
+    "simRunButton": "运行 {trials} 次实证模拟",
+    "resultsTitle": "精确概率与分布结果",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "emptyState": "请在左侧输入合法的 N、K、n、k 参数以计算精确超几何概率。",
+    "outOfSupportNotice": "目标命中数 k = {k} 超出可能取值范围 [{min}, {max}]，因此 P(X = {k}) 严格等于 0%。",
+    "probExactLabel": "恰好命中 k 次",
+    "probAtLeastLabel": "至少命中 k 次",
+    "probAtMostLabel": "至多命中 k 次",
+    "probLessThanLabel": "少于 k 次",
+    "probGreaterThanLabel": "多于 k 次",
+    "binomialCompareLabel": "二项近似 P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · 差值 {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · 近似接近",
+    "statMean": "期望均值 (μ)",
+    "statVariance": "方差 (σ²)",
+    "statStdDev": "标准差 (σ)",
+    "statMode": "众数",
+    "chartHeading": "概率质量分布柱状图 (PMF)",
+    "chartClickHint": "点击任意柱子可切换 k",
+    "legendTheory": "理论概率 PMF",
+    "legendSimulated": "CSPRNG 模拟值",
+    "simResultTitle": "实证模拟对照（{trials} 次 CSPRNG 试验）",
+    "simColMetric": "统计指标",
+    "simColTheory": "理论值",
+    "simColObserved": "模拟观测值",
+    "simColDiff": "偏差",
+    "tableHeading": "完整 PMF / CDF 概率明细表",
+    "tableCollapse": "收起至前 12 行",
+    "tableExpandAll": "展开全部 {count} 行",
+    "tableColSim": "模拟结果",
+    "txtHeader": "超几何分布计算结果 (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG 实证模拟（{trials} 次）：P(X=k)={exact}, P(X>=k)={atLeast}, 观测均值={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "模拟命中次数",
+    "csvSimProb": "模拟概率"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "name": "Hypergeometrische Calculator",
+  "summary": "Bereken exacte kansen zonder teruglegging P(X=k), cumulatieve kansen, gemiddelde, variantie en 1.000 Web Crypto-simulaties lokaal.",
+  "seoKeywords": {
+    "primary": "hypergeometrische calculator",
+    "secondary": [
+      "hypergeometrische verdeling",
+      "trekken zonder teruglegging",
+      "kaartkans berekenen",
+      "cumulatieve kans"
+    ]
+  },
+  "meta": {
+    "title": "Hypergeometrische Calculator — Trekken zonder Teruglegging",
+    "description": "Gratis hypergeometrische calculator voor trekken zonder teruglegging. Bereken exacte PMF, cumulatieve kans, variantie en CSV-tabel lokaal in je browser."
+  },
+  "title": "Hypergeometrische Calculator",
+  "subtitle": "Bereken exacte kansmassa, cumulatieve kansen, verwachtingswaarde en variantie bij eindige steekproeven zonder teruglegging met lokale Web Crypto-simulatie.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de Hypergeometrische Calculator",
+    "howTo": "Cumulatieve Kans en Exacte PMF Berekenen",
+    "useCases": "Kaartkans Berekenen en Trekken zonder Teruglegging",
+    "faq": "Veelgestelde Vragen over Hypergeometrische Verdeling"
+  },
+  "directAnswer": "Een hypergeometrische calculator berekent exacte kansen bij het trekken van n items zonder teruglegging uit een eindige populatie van grootte N met K successen. Vul N tot 1.000.000, K, n en k in voor P(X=k), cumulatieve kans, gemiddelde, variantie, 1.000 Web Crypto-proeven en lokale CSV-export.",
+  "features": [
+    "Lanczos log-gamma combinatorische engine voor exacte PMF en vier cumulatieve staarten zonder faculteit-overflow tot N = 1.000.000",
+    "Snelle presets voor MTG-decks van 60 kaarten, Yu-Gi-Oh!-decks van 40 kaarten, 52-kaartenpoker, kwaliteitscontrole en loterijen",
+    "Interactief PMF-staafdiagram waarbij klikken op elke staaf direct doelwaarde k wisselt en alle kansen bijwerkt",
+    "Empirische CSPRNG-urnsimulatie met 1.000 of 10.000 trekkingen zonder teruglegging via window.crypto.getRandomValues() naast theorie",
+    "Directe controle van steekproeffractie n/N tegen de 5%-binomiale grens plus kopiëren, TXT- en volledige CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Populatielimiet (N)",
+      "value": "1 tot 1.000.000 items"
+    },
+    {
+      "label": "Berekende Waarden",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Rekenengine",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% lokaal in de browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Vul N, K, n en k in of kies een preset",
+      "description": "Voer populatiegrootte N, aantal successen K, trekkingen zonder teruglegging n en doel k in, of laad met één klik een preset voor MTG, Yu-Gi-Oh!, poker, QA-lot of loterij."
+    },
+    {
+      "title": "Lees exacte PMF, cumulatieve kans en momenten af",
+      "description": "Bekijk direct P(X=k) en alle vier cumulatieve kanskaarten samen met verwachtingswaarde, variantie, standaardafwijking, modus en binomiale vergelijking."
+    },
+    {
+      "title": "Verifieer met CSPRNG-simulatie en exporteer CSV",
+      "description": "Klik op een staaf in het PMF-diagram om een andere k te onderzoeken, draai 1.000 of 10.000 Web Crypto-trekkingen en sla de volledige tabel op als CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kaartkans berekenen voor MTG- en Yu-Gi-Oh!-decks",
+      "description": "Meet de betrouwbaarheid van je openingshand, zoals minstens 1 van 4 sleutelkaarten in 7 kaarten uit een 60-kaarten-deck (39,95%) of 1 van 3 in 5 uit 40 (33,76%)."
+    },
+    {
+      "title": "Pokerhanden en trekken zonder teruglegging",
+      "description": "Bepaal de exacte kans op azen, flush-draws of outs uit een kaartspel van 52 kaarten waarbij elke gedeelde kaart de resterende kansen verandert."
+    },
+    {
+      "title": "Kwaliteitscontrole en cumulatieve kans op partijen",
+      "description": "Beoordeel steekproeven in eindige partijen, zoals minstens 2 defecten vinden bij 20 gecontroleerde stuks uit een batch van 200 met 10 defecten (26,28%)."
+    },
+    {
+      "title": "Loterijcontrole en hypergeometrische verdeling in lessen",
+      "description": "Controleer winkansen bij meerdere loten en verifieer statistiekopgaven door de exacte formule te vergelijken met 1.000 cryptografische trekkingen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe berekent een hypergeometrische calculator exacte kansen?",
+      "answer": "Hypergeometrische kans is gelijk aan C(K, k) maal C(N − K, n − k) gedeeld door C(N, n). Evaluatie via Lanczos log-gamma voorkomt faculteit-overflow tot N = 1.000.000 met behoud van IEEE-754 dubbele precisie."
+    },
+    {
+      "question": "Wanneer gebruik je de hypergeometrische verdeling in plaats van binomiaal?",
+      "answer": "De hypergeometrische verdeling is vereist zodra trekken zonder teruglegging meer dan 5% van een eindige populatie beslaat (n / N > 0,05). Boven 5% negeert de binomiale benadering de eindige correctiefactor (N − n)/(N − 1)."
+    },
+    {
+      "question": "Wat zijn de geldige grenzen voor N, K, n en k?",
+      "answer": "Populatie N moet een geheel getal zijn van 1 tot 1.000.000 met 0 ≤ K ≤ N en 0 ≤ n ≤ N. Positieve kansen komen uitsluitend voor binnen het bereik max(0, n − (N − K)) ≤ k ≤ min(n, K)."
+    },
+    {
+      "question": "Hoe worden cumulatieve kans P(X ≤ k) en P(X ≥ k) berekend?",
+      "answer": "Cumulatieve kansen tellen alle exacte hypergeometrische PMF-termen binnen het geldige gehele bereik op. P(X ≤ k) sommeert van kMin tot k, terwijl P(X ≥ k) sommeert van k tot kMax."
+    },
+    {
+      "question": "Hoe verifieert de CSPRNG-simulatie van 1.000 proeven het kaartkans berekenen?",
+      "answer": "Elke proef voert onvertekende opeenvolgende trekkingen zonder teruglegging uit via window.crypto.getRandomValues() met afwijzingssteekproef en vergelijkt waargenomen frequenties met de theorie."
+    },
+    {
+      "question": "Uploadt de hypergeometrische calculator mijn parameters of CSV naar een server?",
+      "answer": "Alle combinatorische berekeningen, PMF-grafieken, Web Crypto-simulaties, localStorage-concepten en CSV-exports draaien 100% lokaal in je browser. Er worden nooit invoerwaarden of resultaten naar een server verstuurd."
+    }
+  ],
+  "guide": {
+    "title": "Naslag: Hypergeometrische vs. Binomiale Verdeling",
+    "intro": "Achter deze hypergeometrische calculator werken Lanczos log-gamma rekenkunde en onvertekende Web Crypto-steekproeven. Vergelijk hieronder modellen zonder en met teruglegging.",
+    "compareTableTitle": "Hypergeometrisch (zonder Teruglegging) vs. Binomiaal (met Teruglegging)",
+    "colDistribution": "Verdeling",
+    "colSampling": "Steekproefmethode",
+    "colFormula": "PMF-formule",
+    "colMoments": "Gemiddelde & Variantie",
+    "colApproximation": "Benaderingsgrens",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hypergeometrisch (Hier Gebruikt)",
+        "sampling": "Zonder teruglegging uit eindige populatie N",
+        "approx": "Exact voor elke eindige N; noodzakelijk bij n / N > 5%"
+      },
+      "binomial": {
+        "name": "Binomiaal",
+        "sampling": "Met teruglegging of praktisch oneindige populatie",
+        "approx": "Alleen dichtbij hypergeometrisch wanneer n / N ≤ 5%"
+      }
+    },
+    "benchmarkTitle": "Klassieke Benchmarks voor Kaarten en Inspecties",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parameters",
+    "benchColRatio": "n / N",
+    "benchColExact": "Exact Hypergeometrisch",
+    "benchColBinomial": "Binomiale Benad. (Verschil)",
+    "bench": {
+      "mtg": "MTG 60-kaarten-deck, 4 kopieën, 7-kaartenhand",
+      "yugioh": "Yu-Gi-Oh! 40-kaarten-deck, 3 kopieën, 5-kaartenhand",
+      "poker": "52-kaarten pokerdeck, 4 azen, 5-kaartenhand",
+      "qa": "QA-batch van 200, 10 defecten, 20 geïnspecteerd"
+    },
+    "exampleTitle": "Uitgewerkt Voorbeeld: 60-Kaarten-Deck (n / N = 11,67%)",
+    "exampleBody": "Zeven kaarten trekken zonder teruglegging uit een deck van 60 met 4 sleutelkaarten geeft P(X = 0) = 60,05%, P(X = 1) = 33,63% en P(X ≥ 1) = 39,95% (gemiddelde 0,4667). Omdat n / N boven 5% ligt, onderschat de binomiale benadering P(X ≥ 1) op 38,30%—een fout van 1,65 procentpunt.",
+    "privacyTitle": "Log-Gamma Stabiliteit & Lokale Privacy zonder Upload",
+    "privacyBody": "Logaritmische binomiaalcoëfficiënten via Lanczos log-gamma voorkomen overflow zelfs bij N = 1.000.000. Exacte formules en window.crypto.getRandomValues()-simulaties draaien volledig lokaal in het browsergeheugen zonder serveruploads.",
+    "relatedToolsPrompt": "Binomiale kans met teruglegging, kaarttrekker of loterij nodig?",
+    "linkBinomial": "Binomiale Calculator",
+    "linkCardGenerator": "Willekeurige Kaart Generator",
+    "linkPokerHand": "Pokerhand Generator",
+    "linkRafflePicker": "Loterij Winnaar Kiezer"
+  },
+  "ui": {
+    "presetsHeading": "Snelle presets",
+    "resetButton": "Resetten",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "QA-partij (200 / 10 / 20)",
+    "preset_raffle": "Loterij (100 / 5 / 10)",
+    "labelN": "Populatiegrootte",
+    "hintN": "Totaal aantal items in deck, partij of urn (1–1.000.000).",
+    "labelK": "Successen in populatie",
+    "hintK": "Totaal aantal doelitems in de populatie (0 ≤ K ≤ N).",
+    "labelSampleN": "Steekproefgrootte",
+    "hintSampleN": "Aantal trekkingen zonder teruglegging (0 ≤ n ≤ N).",
+    "labelTargetK": "Doelsuccessen",
+    "hintTargetK": "Gewenste treffers in de steekproef (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Geldig bereik voor huidige N, K, n: {min} t/m {max}.",
+    "errorInvalidInt": "Vul niet-negatieve gehele getallen in voor N, K, n en k.",
+    "errorPopulationRange": "Populatiegrootte N moet tussen 1 en 1.000.000 liggen.",
+    "errorSuccessPopRange": "Successen K moeten voldoen aan 0 ≤ K ≤ N.",
+    "errorSampleRange": "Steekproef n moet voldoen aan 0 ≤ n ≤ N.",
+    "errorTargetRange": "Doel k moet voldoen aan 0 ≤ k ≤ n.",
+    "simHeading": "CSPRNG-urnsimulatie",
+    "simDescription": "Controleer de exacte theorie met onvertekende trekkingen zonder teruglegging via window.crypto.getRandomValues().",
+    "simRunButton": "Start {trials} Simulaties",
+    "resultsTitle": "Exacte kansen & verdeling",
+    "copyButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportTxt": "Exporteer TXT",
+    "exportCsv": "Exporteer CSV",
+    "emptyState": "Vul links geldige waarden voor N, K, n en k in om exacte hypergeometrische kansen te berekenen.",
+    "outOfSupportNotice": "Doel k = {k} valt buiten het mogelijke bereik [{min}, {max}], dus P(X = {k}) is exact 0%.",
+    "probExactLabel": "Exact k successen",
+    "probAtLeastLabel": "Minstens k successen",
+    "probAtMostLabel": "Hoogstens k successen",
+    "probLessThanLabel": "Minder dan k",
+    "probGreaterThanLabel": "Meer dan k",
+    "binomialCompareLabel": "Binomiale benad. P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · Verschil {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · Goede benadering",
+    "statMean": "Verwachting (μ)",
+    "statVariance": "Variantie (σ²)",
+    "statStdDev": "Standaardafw. (σ)",
+    "statMode": "Modus",
+    "chartHeading": "Kansmassaverdeling (PMF)",
+    "chartClickHint": "Klik op een staaf om k te kiezen",
+    "legendTheory": "Theoretische PMF",
+    "legendSimulated": "CSPRNG-simulatie",
+    "simResultTitle": "Empirische resultaten ({trials} CSPRNG-proeven)",
+    "simColMetric": "Maatstaf",
+    "simColTheory": "Theorie",
+    "simColObserved": "Gesimuleerd",
+    "simColDiff": "Verschil",
+    "tableHeading": "Volledige PMF- & CDF-tabel",
+    "tableCollapse": "Toon eerste 12 rijen",
+    "tableExpandAll": "Toon alle {count} rijen",
+    "tableColSim": "Gesimuleerd",
+    "txtHeader": "Hypergeometrische Verdeling (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "CSPRNG-simulatie ({trials} proeven): P(X=k)={exact}, P(X>=k)={atLeast}, Gemiddelde={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Gesimuleerde Treffers",
+    "csvSimProb": "Gesimuleerde Kans"
+  }
+}

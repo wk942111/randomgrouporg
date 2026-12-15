@@ -1,0 +1,219 @@
+{
+  "name": "Calculatrice Hypergéométrique",
+  "summary": "Calculez les probabilités exactes sans remise P(X=k), cumulées, espérance, variance et simulations Web Crypto de 1 000 tirages en local.",
+  "seoKeywords": {
+    "primary": "calculatrice hypergéométrique",
+    "secondary": [
+      "loi hypergéométrique",
+      "tirage sans remise",
+      "probabilité de cartes",
+      "probabilité cumulée"
+    ]
+  },
+  "meta": {
+    "title": "Calculatrice Hypergéométrique — Tirage sans Remise",
+    "description": "Calculatrice hypergéométrique gratuite pour tirage sans remise. Calculez PMF exacte, probabilité cumulée, espérance, variance et CSV dans votre navigateur."
+  },
+  "title": "Calculatrice Hypergéométrique",
+  "subtitle": "Calculez la loi de probabilité exacte, les probabilités cumulées, l'espérance et la variance d'un tirage fini sans remise avec simulation Web Crypto locale.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications de la Calculatrice Hypergéométrique",
+    "howTo": "Calculer une Probabilité Cumulée et Exacte",
+    "useCases": "Usages en Probabilité de Cartes et Tirage sans Remise",
+    "faq": "Questions Fréquentes sur la Loi Hypergéométrique"
+  },
+  "directAnswer": "Une calculatrice hypergéométrique détermine la probabilité exacte d'obtenir k succès en tirant n éléments sans remise d'une population finie N contenant K succès. Saisissez N jusqu'à 1 000 000, K, n et k pour obtenir P(X=k), probabilité cumulée, moyenne, variance, 1 000 tirages Web Crypto et export CSV local.",
+  "features": [
+    "Moteur combinatoire Lanczos log-gamma calculant PMF exacte et quatre queues cumulées sans dépassement factoriel jusqu'à N = 1 000 000",
+    "Préréglages instantanés pour decks MTG de 60 cartes, Yu-Gi-Oh! de 40 cartes, poker 52 cartes, contrôle qualité et tombola",
+    "Histogramme PMF interactif où chaque barre cliquée met à jour k et recalcule toutes les probabilités cumulées",
+    "Simulation empirique CSPRNG de 1 000 ou 10 000 tirages sans remise via window.crypto.getRandomValues() face à la théorie",
+    "Contrôle immédiat du taux n/N par rapport au seuil de 5 % de l'approximation binomiale avec copie, TXT et export CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limite de Population (N)",
+      "value": "1 à 1 000 000 éléments"
+    },
+    {
+      "label": "Sorties Calculées",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Moteur de Précision",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100 % local dans le navigateur · TXT et CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez N, K, n et k ou choisissez un préréglage",
+      "description": "Indiquez la population N, le nombre de succès K, le tirage sans remise n et la cible k, ou chargez en un clic un préréglage MTG, Yu-Gi-Oh!, poker, lot qualité ou tombola."
+    },
+    {
+      "title": "Lisez PMF exacte, cumulées et moments",
+      "description": "Consultez immédiatement P(X=k) et les quatre cartes de probabilité cumulée avec espérance, variance, écart-type, mode et écart face à la loi binomiale."
+    },
+    {
+      "title": "Vérifiez par simulation CSPRNG et exportez en CSV",
+      "description": "Cliquez sur une barre du graphique PMF pour tester un autre k, lancez 1 000 ou 10 000 tirages Web Crypto sans remise et téléchargez le tableau CSV complet."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Probabilité de cartes pour decks MTG et Yu-Gi-Oh!",
+      "description": "Mesurez la stabilité de votre main de départ, comme piocher au moins 1 copie sur 4 dans 7 cartes d'un deck de 60 (39,95 %) ou 1 sur 3 dans 5 cartes d'un deck de 40 (33,76 %)."
+    },
+    {
+      "title": "Mains de poker et tirage sans remise",
+      "description": "Calculez les cotes exactes de toucher des as, un tirage couleur ou des outs dans un jeu de 52 cartes où chaque carte distribuée modifie le paquet restant."
+    },
+    {
+      "title": "Contrôle qualité et probabilité cumulée d'acceptation",
+      "description": "Évaluez un contrôle sur lot fini, par exemple trouver 2 pièces défectueuses ou plus en inspectant 20 unités parmi 200 contenant 10 défauts (26,28 %)."
+    },
+    {
+      "title": "Audits de tombola et loi hypergéométrique en cours",
+      "description": "Vérifiez les chances réelles de gain avec plusieurs tickets et validez des exercices de statistiques face à 1 000 tirages cryptographiques locaux."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment la calculatrice hypergéométrique obtient-elle des probabilités exactes ?",
+      "answer": "La probabilité hypergéométrique vaut C(K, k) multiplié par C(N − K, n − k) divisé par C(N, n). L'évaluation par fonction log-gamma de Lanczos supprime tout dépassement factoriel jusqu'à N = 1 000 000 en double précision IEEE-754."
+    },
+    {
+      "question": "Quand préférer la loi hypergéométrique à la loi binomiale ?",
+      "answer": "La loi hypergéométrique s'impose dès que le tirage sans remise dépasse 5 % d'une population finie (n / N > 0,05). Au-delà de 5 %, la loi binomiale néglige le facteur d'exhaustivité (N − n)/(N − 1) et fausse la variance."
+    },
+    {
+      "question": "Quelles sont les bornes valides pour N, K, n et k ?",
+      "answer": "La population N doit être un entier entre 1 et 1 000 000, avec 0 ≤ K ≤ N et 0 ≤ n ≤ N. Une probabilité non nulle existe uniquement dans le support max(0, n − (N − K)) ≤ k ≤ min(n, K)."
+    },
+    {
+      "question": "Comment calculer la probabilité cumulée P(X ≤ k) et P(X ≥ k) ?",
+      "answer": "Les probabilités cumulées additionnent les termes exacts de la PMF hypergéométrique sur chaque entier du support valide. P(X ≤ k) somme de kMin à k et P(X ≥ k) somme de k à kMax."
+    },
+    {
+      "question": "Comment la simulation CSPRNG de 1 000 essais vérifie-t-elle la probabilité de cartes ?",
+      "answer": "Chaque essai effectue un tirage séquentiel sans remise sans biais via window.crypto.getRandomValues() par méthode de rejet, puis confronte fréquences observées et moyenne empirique aux valeurs théoriques."
+    },
+    {
+      "question": "La calculatrice hypergéométrique envoie-t-elle mes paramètres ou CSV vers un serveur ?",
+      "answer": "Tous les calculs combinatoires, graphiques PMF, simulations Web Crypto, brouillons localStorage et exports CSV tournent à 100 % localement dans votre navigateur. Aucune donnée n'est transmise à un serveur externe."
+    }
+  ],
+  "guide": {
+    "title": "Référence : Loi Hypergéométrique vs. Loi Binomiale",
+    "intro": "Derrière cette calculatrice hypergéométrique se combinent l'arithmétique log-gamma de Lanczos et l'échantillonnage Web Crypto sans biais. Comparez ci-dessous tirage sans remise et modèle binomial.",
+    "compareTableTitle": "Loi Hypergéométrique (sans Remise) vs. Binomiale (avec Remise)",
+    "colDistribution": "Distribution",
+    "colSampling": "Mode de Tirage",
+    "colFormula": "Formule PMF",
+    "colMoments": "Espérance & Variance",
+    "colApproximation": "Seuil d'Approximation",
+    "dist": {
+      "hypergeometric": {
+        "name": "Hypergéométrique (Utilisée Ici)",
+        "sampling": "Sans remise dans une population finie N",
+        "approx": "Exacte pour tout N fini ; indispensable dès n / N > 5 %"
+      },
+      "binomial": {
+        "name": "Binomiale",
+        "sampling": "Avec remise ou population pratiquement infinie",
+        "approx": "Proche de l'hypergéométrique uniquement si n / N ≤ 5 %"
+      }
+    },
+    "benchmarkTitle": "Repères Classiques : Cartes et Contrôle Qualité",
+    "benchColScenario": "Scénario",
+    "benchColParams": "Paramètres",
+    "benchColRatio": "n / N",
+    "benchColExact": "Hypergéométrique Exacte",
+    "benchColBinomial": "Approx. Binomiale (Écart)",
+    "bench": {
+      "mtg": "Deck MTG 60 cartes, 4 exemplaires, main de 7",
+      "yugioh": "Deck Yu-Gi-Oh! 40 cartes, 3 exemplaires, main de 5",
+      "poker": "Jeu de 52 cartes, 4 as, main de 5",
+      "qa": "Lot de 200 pièces, 10 défauts, 20 contrôlées"
+    },
+    "exampleTitle": "Exemple Détaillé : Deck de 60 Cartes (n / N = 11,67 %)",
+    "exampleBody": "Piocher 7 cartes sans remise dans un deck de 60 contenant 4 cartes clés donne P(X = 0) = 60,05 %, P(X = 1) = 33,63 % et P(X ≥ 1) = 39,95 % (espérance 0,4667). Comme n / N dépasse 5 %, la loi binomiale sous-estime P(X ≥ 1) à 38,30 %, soit un écart de 1,65 point.",
+    "privacyTitle": "Stabilité Log-Gamma et Confidentialité Locale Zéro Envoi",
+    "privacyBody": "Le calcul logarithmique des combinaisons par Lanczos log-gamma élimine tout débordement jusqu'à N = 1 000 000. Formules exactes et simulations window.crypto.getRandomValues() s'exécutent entièrement en mémoire locale sans aucun envoi réseau.",
+    "relatedToolsPrompt": "Besoin d'une loi binomiale avec remise, de tirage de cartes ou de tombola ?",
+    "linkBinomial": "Calculatrice Binomiale",
+    "linkCardGenerator": "Générateur de Cartes",
+    "linkPokerHand": "Générateur de Main de Poker",
+    "linkRafflePicker": "Tirage au Sort de Tombola"
+  },
+  "ui": {
+    "presetsHeading": "Préréglages rapides",
+    "resetButton": "Réinitialiser",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "Lot QA (200 / 10 / 20)",
+    "preset_raffle": "Tombola (100 / 5 / 10)",
+    "labelN": "Taille de population",
+    "hintN": "Nombre total d'éléments du deck, lot ou urne (1–1 000 000).",
+    "labelK": "Succès dans la population",
+    "hintK": "Nombre d'éléments cibles au total (0 ≤ K ≤ N).",
+    "labelSampleN": "Taille de l'échantillon",
+    "hintSampleN": "Éléments tirés sans remise (0 ≤ n ≤ N).",
+    "labelTargetK": "Succès souhaités",
+    "hintTargetK": "Succès visés dans le tirage (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Support non nul pour N, K, n actuels : {min} à {max}.",
+    "errorInvalidInt": "Saisissez des entiers positifs ou nuls pour N, K, n et k.",
+    "errorPopulationRange": "La population N doit être comprise entre 1 et 1 000 000.",
+    "errorSuccessPopRange": "Les succès K doivent vérifier 0 ≤ K ≤ N.",
+    "errorSampleRange": "Le tirage n doit vérifier 0 ≤ n ≤ N.",
+    "errorTargetRange": "La cible k doit vérifier 0 ≤ k ≤ n.",
+    "simHeading": "Simulation CSPRNG d'urne",
+    "simDescription": "Vérifiez la théorie exacte avec des tirages sans remise via window.crypto.getRandomValues().",
+    "simRunButton": "Lancer {trials} Simulations",
+    "resultsTitle": "Probabilités exactes et distribution",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "emptyState": "Saisissez des valeurs valides de N, K, n et k à gauche pour calculer la loi hypergéométrique.",
+    "outOfSupportNotice": "La cible k = {k} est hors de l'intervalle possible [{min}, {max}], donc P(X = {k}) vaut exactement 0 %.",
+    "probExactLabel": "Exactement k succès",
+    "probAtLeastLabel": "Au moins k succès",
+    "probAtMostLabel": "Au plus k succès",
+    "probLessThanLabel": "Moins de k",
+    "probGreaterThanLabel": "Plus de k",
+    "binomialCompareLabel": "Approx. binomiale P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5 % · Écart {diff}",
+    "samplingRatioLow": "n/N ≤ 5 % · Proche",
+    "statMean": "Espérance (μ)",
+    "statVariance": "Variance (σ²)",
+    "statStdDev": "Écart-type (σ)",
+    "statMode": "Mode",
+    "chartHeading": "Distribution de masse (PMF)",
+    "chartClickHint": "Cliquez sur une barre pour changer k",
+    "legendTheory": "PMF théorique",
+    "legendSimulated": "Simulé CSPRNG",
+    "simResultTitle": "Résultats empiriques ({trials} essais CSPRNG)",
+    "simColMetric": "Indicateur",
+    "simColTheory": "Théorie",
+    "simColObserved": "Simulé",
+    "simColDiff": "Écart",
+    "tableHeading": "Tableau complet PMF et CDF",
+    "tableCollapse": "Afficher les 12 premières lignes",
+    "tableExpandAll": "Afficher les {count} lignes",
+    "tableColSim": "Simulé",
+    "txtHeader": "Loi Hypergéométrique (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "Simulation CSPRNG ({trials} essais) : P(X=k)={exact}, P(X>=k)={atLeast}, Moyenne={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Succès Simulés",
+    "csvSimProb": "Probabilité Simulée"
+  }
+}

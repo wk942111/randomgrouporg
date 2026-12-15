@@ -1,0 +1,219 @@
+{
+  "name": "Calcolatrice Ipergeometrica",
+  "summary": "Calcola probabilità esatte senza reinserimento P(X=k), cumulate, media, varianza e simulazioni Web Crypto da 1.000 prove in locale.",
+  "seoKeywords": {
+    "primary": "calcolatrice ipergeometrica",
+    "secondary": [
+      "distribuzione ipergeometrica",
+      "campionamento senza reinserimento",
+      "probabilità carte",
+      "probabilità cumulata"
+    ]
+  },
+  "meta": {
+    "title": "Calcolatrice Ipergeometrica — Probabilità Carte e PMF",
+    "description": "Calcolatrice ipergeometrica gratuita per campionamento senza reinserimento. Ottieni PMF esatta, probabilità cumulata, media, varianza e CSV nel browser."
+  },
+  "title": "Calcolatrice Ipergeometrica",
+  "subtitle": "Calcola massa di probabilità esatta, probabilità cumulate, valore atteso e varianza per estrazioni finite senza reinserimento con simulazione Web Crypto locale.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche della Calcolatrice Ipergeometrica",
+    "howTo": "Come Calcolare Probabilità Cumulata ed Esatta",
+    "useCases": "Usi per Probabilità Carte e Campionamento senza Reinserimento",
+    "faq": "Domande Frequenti sulla Distribuzione Ipergeometrica"
+  },
+  "directAnswer": "Una calcolatrice ipergeometrica determina la probabilità esatta di ottenere k successi estraendo n elementi senza reinserimento da una popolazione finita N con K successi. Inserisci N fino a 1.000.000, K, n e k per ottenere P(X=k), probabilità cumulata, media, varianza, 1.000 prove Web Crypto ed export CSV locale.",
+  "features": [
+    "Motore combinatorio Lanczos log-gamma che calcola PMF esatta e quattro code cumulate senza overflow fattoriale fino a N = 1.000.000",
+    "Preset immediati per mazzi MTG da 60 carte, Yu-Gi-Oh! da 40 carte, poker da 52 carte, controllo qualità e lotterie",
+    "Grafico a barre PMF interattivo in cui cliccare una barra cambia k e aggiorna all'istante tutte le probabilità cumulate",
+    "Simulazione empirica CSPRNG da 1.000 o 10.000 estrazioni senza reinserimento tramite window.crypto.getRandomValues() accanto alla teoria",
+    "Verifica immediata del rapporto n/N rispetto alla soglia del 5% dell'approssimazione binomiale con copia, TXT ed export CSV completo"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limite Popolazione (N)",
+      "value": "1 a 1.000.000 elementi"
+    },
+    {
+      "label": "Risultati Calcolati",
+      "value": "P(X=k), P(X<k), P(X≤k), P(X>k), P(X≥k), μ, σ²"
+    },
+    {
+      "label": "Motore di Precisione",
+      "value": "Lanczos log-gamma + Web Crypto CSPRNG"
+    },
+    {
+      "label": "Privacy ed Export",
+      "value": "100% locale nel browser · TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Inserisci N, K, n e k oppure scegli un preset",
+      "description": "Imposta popolazione totale N, successi K, estrazioni senza reinserimento n e obiettivo k, oppure carica con un clic un preset per MTG, Yu-Gi-Oh!, poker, lotto qualità o lotteria."
+    },
+    {
+      "title": "Leggi PMF esatta, cumulate e momenti",
+      "description": "Consulta subito P(X=k) e le quattro schede di probabilità cumulata insieme a media, varianza, deviazione standard, moda e confronto binomiale."
+    },
+    {
+      "title": "Verifica con simulazione CSPRNG ed esporta CSV",
+      "description": "Clicca qualsiasi barra del grafico PMF per ispezionare un altro k, esegui 1.000 o 10.000 prove Web Crypto senza reinserimento e scarica la tabella CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Probabilità carte in mazzi MTG e Yu-Gi-Oh!",
+      "description": "Misura la stabilità della mano iniziale, come pescare almeno 1 copia su 4 in 7 carte di un mazzo da 60 (39,95%) o 1 su 3 in 5 carte di un mazzo da 40 (33,76%)."
+    },
+    {
+      "title": "Mani di poker e campionamento senza reinserimento",
+      "description": "Calcola le probabilità esatte di pescare assi, progetti di colore o out in un mazzo da 52 carte dove ogni carta distribuita modifica il mazzo residuo."
+    },
+    {
+      "title": "Controllo qualità e probabilità cumulata sui lotti",
+      "description": "Valuta piani di collaudo su lotti finiti, ad esempio rilevare 2 o più pezzi difettosi esaminando 20 unità in un lotto di 200 con 10 difetti (26,28%)."
+    },
+    {
+      "title": "Verifiche lotterie e distribuzione ipergeometrica",
+      "description": "Controlla le chance reali con più biglietti e verifica esercizi universitari confrontando la formula esatta con 1.000 simulazioni crittografiche."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come calcola probabilità esatte la calcolatrice ipergeometrica?",
+      "answer": "La probabilità ipergeometrica equivale a C(K, k) moltiplicato per C(N − K, n − k) diviso C(N, n). Valutare le combinazioni con Lanczos log-gamma evita overflow fattoriali fino a N = 1.000.000 mantenendo doppia precisione IEEE-754."
+    },
+    {
+      "question": "Quando usare la distribuzione ipergeometrica invece della binomiale?",
+      "answer": "La distribuzione ipergeometrica è necessaria ogni volta che il campionamento senza reinserimento supera il 5% di una popolazione finita (n / N > 0,05). Oltre il 5% la binomiale trascura il fattore di correzione finito (N − n)/(N − 1)."
+    },
+    {
+      "question": "Quali sono i limiti validi per N, K, n e k?",
+      "answer": "La popolazione N deve essere un intero da 1 a 1.000.000, con 0 ≤ K ≤ N e 0 ≤ n ≤ N. Probabilità diverse da zero esistono solo nel supporto max(0, n − (N − K)) ≤ k ≤ min(n, K)."
+    },
+    {
+      "question": "Come si calcola la probabilità cumulata P(X ≤ k) e P(X ≥ k)?",
+      "answer": "Le probabilità cumulate sommano tutti i termini esatti della PMF ipergeometrica sugli interi validi del supporto. P(X ≤ k) somma da kMin a k, mentre P(X ≥ k) somma da k a kMax."
+    },
+    {
+      "question": "In che modo la simulazione CSPRNG da 1.000 prove verifica le probabilità carte?",
+      "answer": "Ogni prova esegue estrazioni sequenziali senza reinserimento guidate da window.crypto.getRandomValues() con campionamento a rigetto, confrontando frequenze osservate e media campionaria con la teoria."
+    },
+    {
+      "question": "La calcolatrice ipergeometrica invia parametri o file CSV a un server?",
+      "answer": "Tutti i calcoli combinatori, grafici PMF, simulazioni Web Crypto, bozze localStorage ed export CSV vengono eseguiti al 100% localmente nel browser. Nessun dato viene caricato o inviato a server esterni."
+    }
+  ],
+  "guide": {
+    "title": "Guida: Distribuzione Ipergeometrica vs. Binomiale",
+    "intro": "Dietro questa calcolatrice ipergeometrica lavorano l'aritmetica Lanczos log-gamma e il campionamento Web Crypto imparziale. Esamina sotto le differenze tra estrazioni senza e con reinserimento.",
+    "compareTableTitle": "Ipergeometrica (senza Reinserimento) vs. Binomiale (con Reinserimento)",
+    "colDistribution": "Distribuzione",
+    "colSampling": "Metodo di Campionamento",
+    "colFormula": "Formula PMF",
+    "colMoments": "Media e Varianza",
+    "colApproximation": "Soglia di Approssimazione",
+    "dist": {
+      "hypergeometric": {
+        "name": "Ipergeometrica (Usata Qui)",
+        "sampling": "Senza reinserimento da popolazione finita N",
+        "approx": "Esatta per ogni N finito; essenziale se n / N > 5%"
+      },
+      "binomial": {
+        "name": "Binomiale",
+        "sampling": "Con reinserimento o popolazione di fatto infinita",
+        "approx": "Vicina all'ipergeometrica solo quando n / N ≤ 5%"
+      }
+    },
+    "benchmarkTitle": "Riferimenti Classici per Carte e Controllo Qualità",
+    "benchColScenario": "Scenario",
+    "benchColParams": "Parametri",
+    "benchColRatio": "n / N",
+    "benchColExact": "Ipergeometrica Esatta",
+    "benchColBinomial": "Appross. Binomiale (Diff.)",
+    "bench": {
+      "mtg": "Mazzo MTG 60 carte, 4 copie, mano da 7",
+      "yugioh": "Mazzo Yu-Gi-Oh! 40 carte, 3 copie, mano da 5",
+      "poker": "Mazzo da 52 carte, 4 assi, mano da 5",
+      "qa": "Lotto da 200 pezzi, 10 difetti, 20 ispezionati"
+    },
+    "exampleTitle": "Esempio Svolto: Mazzo da 60 Carte (n / N = 11,67%)",
+    "exampleBody": "Pescare 7 carte senza reinserimento da un mazzo di 60 con 4 copie chiave produce P(X = 0) = 60,05%, P(X = 1) = 33,63% e P(X ≥ 1) = 39,95% (media 0,4667). Poiché n / N supera il 5%, la binomiale sottostima P(X ≥ 1) al 38,30%, uno scarto di 1,65 punti.",
+    "privacyTitle": "Stabilità Log-Gamma e Privacy Locale Zero-Upload",
+    "privacyBody": "Calcolare i logaritmi dei coefficienti binomiali tramite Lanczos log-gamma elimina l'overflow anche con N = 1.000.000. Formule esatte e simulazioni window.crypto.getRandomValues() girano interamente nel browser senza invii di rete.",
+    "relatedToolsPrompt": "Cerchi calcolo binomiale con reinserimento, pesca carte o estrazioni a premi?",
+    "linkBinomial": "Calcolatrice Binomiale",
+    "linkCardGenerator": "Generatore di Carte",
+    "linkPokerHand": "Generatore Mani Poker",
+    "linkRafflePicker": "Estrattore Lotteria"
+  },
+  "ui": {
+    "presetsHeading": "Preset rapidi",
+    "resetButton": "Ripristina",
+    "preset_mtg": "MTG (60 / 4 / 7)",
+    "preset_yugioh": "Yu-Gi-Oh! (40 / 3 / 5)",
+    "preset_poker": "Poker (52 / 4 / 5)",
+    "preset_qa": "Lotto QA (200 / 10 / 20)",
+    "preset_raffle": "Lotteria (100 / 5 / 10)",
+    "labelN": "Dimensione popolazione",
+    "hintN": "Totale elementi nel mazzo, lotto o urna (1–1.000.000).",
+    "labelK": "Successi nella popolazione",
+    "hintK": "Totale elementi obiettivo nella popolazione (0 ≤ K ≤ N).",
+    "labelSampleN": "Dimensione campione",
+    "hintSampleN": "Elementi estratti senza reinserimento (0 ≤ n ≤ N).",
+    "labelTargetK": "Successi desiderati",
+    "hintTargetK": "Esiti positivi cercati nel campione (0 ≤ k ≤ n).",
+    "hintTargetKRange": "Supporto non nullo per N, K, n attuali: da {min} a {max}.",
+    "errorInvalidInt": "Inserisci numeri interi non negativi per N, K, n e k.",
+    "errorPopulationRange": "La popolazione N deve essere compresa tra 1 e 1.000.000.",
+    "errorSuccessPopRange": "I successi K devono soddisfare 0 ≤ K ≤ N.",
+    "errorSampleRange": "Il campione n deve soddisfare 0 ≤ n ≤ N.",
+    "errorTargetRange": "L'obiettivo k deve soddisfare 0 ≤ k ≤ n.",
+    "simHeading": "Simulazione CSPRNG d'urna",
+    "simDescription": "Verifica la teoria esatta con estrazioni senza reinserimento tramite window.crypto.getRandomValues().",
+    "simRunButton": "Avvia {trials} Simulazioni",
+    "resultsTitle": "Probabilità esatte e distribuzione",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "emptyState": "Inserisci valori validi di N, K, n e k a sinistra per calcolare la probabilità ipergeometrica.",
+    "outOfSupportNotice": "L'obiettivo k = {k} è fuori dall'intervallo possibile [{min}, {max}], quindi P(X = {k}) è esattamente 0%.",
+    "probExactLabel": "Esattamente k successi",
+    "probAtLeastLabel": "Almeno k successi",
+    "probAtMostLabel": "Al massimo k successi",
+    "probLessThanLabel": "Meno di k",
+    "probGreaterThanLabel": "Più di k",
+    "binomialCompareLabel": "Appross. binomiale P(X ≥ k)",
+    "samplingRatioHigh": "n/N > 5% · Diff {diff}",
+    "samplingRatioLow": "n/N ≤ 5% · Appross. vicina",
+    "statMean": "Valore atteso (μ)",
+    "statVariance": "Varianza (σ²)",
+    "statStdDev": "Dev. standard (σ)",
+    "statMode": "Moda",
+    "chartHeading": "Distribuzione di massa (PMF)",
+    "chartClickHint": "Clicca una barra per cambiare k",
+    "legendTheory": "PMF teorica",
+    "legendSimulated": "Simulato CSPRNG",
+    "simResultTitle": "Risultati empirici ({trials} prove CSPRNG)",
+    "simColMetric": "Metrica",
+    "simColTheory": "Teoria",
+    "simColObserved": "Simulato",
+    "simColDiff": "Scarto",
+    "tableHeading": "Tabella completa PMF e CDF",
+    "tableCollapse": "Mostra prime 12 righe",
+    "tableExpandAll": "Mostra tutte le {count} righe",
+    "tableColSim": "Simulato",
+    "txtHeader": "Distribuzione Ipergeometrica (N={N}, K={K}, n={n}, k={k})",
+    "txtSimSummary": "Simulazione CSPRNG ({trials} prove): P(X=k)={exact}, P(X>=k)={atLeast}, Media={mean}",
+    "csvK": "k",
+    "csvPmf": "P(X=k)",
+    "csvPmfPct": "P(X=k) (%)",
+    "csvCdfLe": "P(X<=k)",
+    "csvCdfGe": "P(X>=k)",
+    "csvSimFreq": "Successi Simulati",
+    "csvSimProb": "Probabilità Simulata"
+  }
+}
