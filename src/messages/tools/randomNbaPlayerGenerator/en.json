@@ -1,0 +1,274 @@
+{
+  "name": "Random NBA Player Generator",
+  "summary": "Generate random NBA players, build balanced PG–C starting fives, or play mystery player trivia offline from a 120-player active and legend pool.",
+  "seoKeywords": {
+    "primary": "random nba player generator",
+    "secondary": [
+      "random nba starting 5",
+      "nba 2k player picker",
+      "nba mystery player quiz",
+      "fantasy basketball player picker"
+    ]
+  },
+  "meta": {
+    "title": "Random NBA Player Generator — Starting 5 & 2K Picker",
+    "description": "Free random NBA player generator with 120 active stars and legends. Build a random NBA starting 5 or filter by position, era, and honors offline locally."
+  },
+  "title": "Random NBA Player Generator",
+  "subtitle": "Draw active stars and basketball legends by position, era, conference, franchise, or honor tier, assemble balanced five-man starting lineups, or run mystery player trivia.",
+  "sectionTitles": {
+    "quickFacts": "Random NBA Player Generator Specifications",
+    "howTo": "How to Draw Players and Build a Random NBA Starting 5",
+    "useCases": "Popular NBA 2K, Fantasy, and Watch-Party Uses",
+    "faq": "NBA Player Randomizer Frequently Asked Questions"
+  },
+  "directAnswer": "A random NBA player generator selects basketball players from a curated 120-player offline library spanning 24 players at each position (PG, SG, SF, PF, C) from the 1980s through the 2020s. Filter by active status, conference, franchise, or honor tier to draw 1–15 players, lock balanced starting fives, or play clue-based trivia locally.",
+  "features": [
+    "Curated 120-player offline NBA roster with 24 players per position across five decades (1980s–2020s) and both conferences",
+    "Multi-dimensional filters for position (PG/SG/SF/PF/C), active vs. legend pool, era, conference, franchise, and honor tags",
+    "Three interactive modes: 1–15 player draw, position-locked PG–C starting five builder, and progressive-clue mystery quiz",
+    "Session without-replacement pool tracking with draw history plus one-click copy, TXT, and CSV export",
+    "Unbiased browser-local Fisher-Yates shuffling powered by Web Crypto with zero external API requests"
+  ],
+  "quickFacts": [
+    {
+      "label": "Offline Roster Size",
+      "value": "120 curated players (24 per position)"
+    },
+    {
+      "label": "Era & Pool Coverage",
+      "value": "5 decades (1980s–2020s) · Active & Legends"
+    },
+    {
+      "label": "Sampling Engine",
+      "value": "Web Crypto Fisher-Yates & stratified PG–C"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · Copy, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick a mode and configure filters",
+      "description": "Select Player Draw (1–15 picks), Starting 5 (one player per PG–C slot), or Mystery Quiz. Filter by position, status, decade, conference, franchise, or honor badge."
+    },
+    {
+      "title": "Choose session repeat handling and draw",
+      "description": "Keep without-replacement enabled to avoid pulling the same player twice across rounds, then click Generate. Every pick uses browser-local Web Crypto randomness."
+    },
+    {
+      "title": "Reveal clues, review history, or export",
+      "description": "In Mystery Quiz mode, unlock up to 6 clues before revealing the player's name. Copy formatted rosters for Discord or NBA 2K, or download TXT and CSV files."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "NBA 2K player picker & MyLeague challenges",
+      "description": "Roll random legends or active stars to anchor MyNBA rebuilds, Blacktop matchups, or spin-the-wheel roster rules without manually scrolling through full league databases."
+    },
+    {
+      "title": "Random NBA starting 5 draft battles",
+      "description": "Lock one player at PG, SG, SF, PF, and C to pit all-time fives against friends, compare era-specific squads such as 1990s versus 2020s, and export every lineup cleanly."
+    },
+    {
+      "title": "NBA mystery player quiz & watch-party trivia",
+      "description": "Hide the player's identity and reveal progressive hints—position, era, conference, classic team, listed height, debut year, and honor tags—to challenge friends during game nights."
+    },
+    {
+      "title": "Fantasy basketball player picker & mock drafts",
+      "description": "Run without-replacement draws filtered to active players or All-Stars to create blind fantasy draft challenges, auction nominations, or podcast debate prompts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random NBA player generator ensure unbiased picks?",
+      "answer": "Every player draw uses a Fisher-Yates shuffle backed by window.crypto.getRandomValues() with modulo rejection sampling, giving each eligible player in your filtered pool an exact 1/n probability of selection."
+    },
+    {
+      "question": "How is a random NBA starting 5 built without duplicate positions?",
+      "answer": "Starting 5 mode applies stratified sampling across five separate position buckets—PG, SG, SF, PF, and C—drawing exactly one eligible player per bucket so every generated lineup forms a balanced court unit."
+    },
+    {
+      "question": "Which eras and honors are included in the NBA 2K player picker database?",
+      "answer": "The offline roster contains 120 iconic NBA players evenly split across 24 per position from the 1980s, 1990s, 2000s, 2010s, and 2020s, tagged with objective attributes including All-Star, Champion, MVP, Finals MVP, DPOY, and Hall of Fame."
+    },
+    {
+      "question": "How do progressive hints work in the NBA mystery player quiz?",
+      "answer": "Mystery Quiz starts with 3 clues (position, era, conference) while hiding the player's name, letting groups unlock up to 6 clues—franchise, height, debut year, jersey, and honors—before revealing the answer."
+    },
+    {
+      "question": "Can a fantasy basketball player picker session prevent duplicate players across rolls?",
+      "answer": "Enabling the without-replacement option tracks every drawn player ID in your browser session so consecutive draws never repeat a player until you click Reset pool or change filters."
+    },
+    {
+      "question": "Are filter settings, draw histories, or exported rosters uploaded to any server?",
+      "answer": "All 120 player records, filter operations, cryptographic shuffles, and TXT or CSV exports execute 100% locally inside your browser with zero external server uploads or account tracking."
+    }
+  ],
+  "guide": {
+    "title": "NBA Five-Position Roster & Sampling Reference",
+    "intro": "Behind this random NBA player generator is a structured 120-player offline library organized by five canonical basketball positions, five decades, and verifiable career tags. Review position responsibilities and mode trade-offs below.",
+    "positionTableTitle": "NBA Five-Position Roles & Random Roster Configuration Reference",
+    "colPosCode": "Code",
+    "colPosName": "Position",
+    "colTacticalRole": "Core Tactical Role",
+    "colHeightRange": "Typical Height",
+    "colChallengeUse": "Random Challenge Uses",
+    "positions": {
+      "PG": {
+        "name": "Point Guard",
+        "role": "Primary ball-handler, half-court playmaker, and perimeter tempo setter",
+        "challenge": "Floor-general 1v1 brackets & pick-and-roll captain draws"
+      },
+      "SG": {
+        "name": "Shooting Guard",
+        "role": "Perimeter scorer, off-ball shooter, and secondary wing creator",
+        "challenge": "Three-point shootout rosters & clutch scorer matchups"
+      },
+      "SF": {
+        "name": "Small Forward",
+        "role": "Versatile two-way wing bridging perimeter spacing and slasher defense",
+        "challenge": "Wing-heavy small-ball fives & two-way star debates"
+      },
+      "PF": {
+        "name": "Power Forward",
+        "role": "Stretch or interior frontcourt scorer, help defender, and rebounder",
+        "challenge": "Frontcourt twin-tower pairings & modern stretch-four challenges"
+      },
+      "C": {
+        "name": "Center",
+        "role": "Rim protector, paint anchor, screen setter, and rebounding hub",
+        "challenge": "All-time big-man duels & era-versus-era paint battles"
+      }
+    },
+    "compareTitle": "Free Draw vs. Position-Locked Starting 5 vs. Mystery Quiz",
+    "compareIntro": "Select Open-Position Free Draw for flexible multi-player drafts, Starting 5 when court balance matters in NBA 2K or fantasy games, or Mystery Quiz for group trivia.",
+    "compareColFactor": "Comparison Factor",
+    "compareColFreeDraw": "Open-Position Free Draw",
+    "compareColStarting5": "Position-Locked Starting 5",
+    "compareColQuiz": "Mystery Player Quiz",
+    "compareRows": {
+      "sampling": {
+        "label": "Sampling Method",
+        "freeDraw": "Uniform Fisher-Yates draw of 1–15 players from one filtered pool",
+        "starting5": "Stratified uniform pick: 1 player each from PG, SG, SF, PF, and C",
+        "quiz": "Single hidden uniform pick with progressive 3-to-6 clue reveal"
+      },
+      "balance": {
+        "label": "Lineup Balance",
+        "freeDraw": "May produce multiple guards or centers unless position filters are set",
+        "starting5": "Guaranteed 1 PG, 1 SG, 1 SF, 1 PF, and 1 C with zero slot clashes",
+        "quiz": "Single-player spotlight focused on career deduction"
+      },
+      "bestFor": {
+        "label": "Best Scenarios",
+        "freeDraw": "Fantasy auction pools, debate topics, and 1v1 or 3v3 Blacktop games",
+        "starting5": "NBA 2K MyNBA builds, all-time five-man duels, and era showdowns",
+        "quiz": "Game-night watch parties, basketball podcasts, and trivia streams"
+      }
+    },
+    "poolTitle": "Curated 120-Player Stratified Offline Library",
+    "poolBody": "Each position holds 24 iconic players across the 1980s through the 2020s, covering Eastern and Western franchises with objective tags: All-Star, Champion, MVP, Finals MVP, DPOY, and Hall of Fame.",
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Boundary",
+    "privacyBody": "Every draw uses window.crypto.getRandomValues() rejection sampling and Fisher-Yates shuffling rather than Math.random(). All rosters, filters, and TXT/CSV exports stay locally in your browser with zero server uploads.",
+    "relatedToolsPrompt": "Build full basketball tournaments and draft nights with related tools:",
+    "linkNbaTeam": "Random NBA Team Generator",
+    "linkLineup": "Random Lineup Generator",
+    "linkDraftOrder": "Draft Order Generator"
+  },
+  "ui": {
+    "modeLabel": "Mode",
+    "modeSingle": "Player Draw",
+    "modeLineup": "Starting 5",
+    "modeQuiz": "Mystery Quiz",
+    "modeSingleHint": "Draw 1 to 15 unique NBA players from your active filters.",
+    "modeLineupHint": "Draws one player per slot (PG, SG, SF, PF, C) for a balanced five-man lineup.",
+    "modeQuizHint": "Masks the drawn player's name and unlocks progressive career clues for trivia.",
+    "countLabel": "Number of players",
+    "countHint": "Draw 1 to 15 unique players per roll.",
+    "filtersHeading": "Player filters",
+    "poolSummary": "{matching} of {total} players",
+    "resetFiltersButton": "Reset filters",
+    "positionsLabel": "Positions",
+    "allPositions": "All",
+    "positionsLockedHint": "All 5 positions (PG, SG, SF, PF, C) are locked in Starting 5 mode.",
+    "statusLabel": "Player pool",
+    "statusAll": "Active & Legends",
+    "statusActive": "Active Stars",
+    "statusLegend": "Retired Legends",
+    "statusActiveBadge": "Active",
+    "statusLegendBadge": "Legend",
+    "eraLabel": "Era",
+    "eraAll": "All eras (1980s–2020s)",
+    "conferenceLabel": "Conference",
+    "conferenceAll": "Both conferences",
+    "conferenceEast": "Eastern Conference",
+    "conferenceWest": "Western Conference",
+    "teamLabel": "Classic franchise",
+    "teamAll": "All franchises",
+    "honorLabel": "Honor tier",
+    "honorAll": "All honors",
+    "honor_allStar": "All-Star",
+    "honor_champion": "NBA Champion",
+    "honor_mvp": "League MVP",
+    "honor_finalsMvp": "Finals MVP",
+    "honor_dpoy": "DPOY",
+    "honor_hallOfFame": "Hall of Fame",
+    "noMajorHonorTag": "Rising Star / Starter",
+    "pos_PG": "Point Guard",
+    "pos_SG": "Shooting Guard",
+    "pos_SF": "Small Forward",
+    "pos_PF": "Power Forward",
+    "pos_C": "Center",
+    "noRepeatLabel": "Avoid repeats across draws (without replacement)",
+    "drawnRemaining": "{remaining} left in session pool",
+    "resetPoolButton": "Reset pool",
+    "generateSingleButton": "Generate Random NBA Player",
+    "generateManyButton": "Draw {count} NBA Players",
+    "generateLineupButton": "Build Random Starting 5",
+    "generateQuizButton": "Draw Mystery Player",
+    "clearButton": "Clear",
+    "resultsTitle": "Generated results",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "emptyState": "Select a mode and adjust your filters on the left, then click Generate to draw NBA players offline.",
+    "errorNoMatch": "No players in the 120-player pool match these filters. Relax one or more filters and try again.",
+    "errorPoolExhausted": "Every matching player has already been drawn in this session. Reset the pool or widen your filters.",
+    "lineupIncompleteWarning": "No eligible players remaining for: {positions}. Relax filters or reset the session pool to fill all 5 slots.",
+    "slotEmpty": "No eligible {position}",
+    "teamLabelShort": "Franchise",
+    "eraLabelShort": "Era",
+    "heightLabel": "Height",
+    "debutLabel": "Pro Debut",
+    "jerseyLabel": "Jersey",
+    "honorsLabel": "Honors",
+    "quizTitle": "Who is this NBA player?",
+    "quizCluesHeading": "Career clues",
+    "quizHiddenName": "Mystery NBA Player",
+    "quizHintProgress": "Clues: {shown} / {total}",
+    "moreClueButton": "Show next clue",
+    "revealButton": "Reveal Player",
+    "hideButton": "Hide Name",
+    "nextMysteryButton": "Next Mystery",
+    "historyHeading": "Recent draws ({count})",
+    "clearHistoryButton": "Clear history",
+    "historyLineupLabel": "Starting 5 ({filled}/5)",
+    "historyQuizHidden": "Mystery Player",
+    "txtHeaderSingle": "Random NBA Player Draw ({count})",
+    "txtHeaderLineup": "Random NBA Starting 5 Lineup",
+    "txtHeaderQuiz": "NBA Mystery Player Quiz",
+    "csvSlot": "Slot",
+    "csvPlayer": "Player",
+    "csvPosition": "Position",
+    "csvTeam": "Franchise",
+    "csvConference": "Conference",
+    "csvEra": "Era",
+    "csvStatus": "Pool",
+    "csvDebut": "Pro Debut",
+    "csvHeight": "Height",
+    "csvHonors": "Honors"
+  }
+}
