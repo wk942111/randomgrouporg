@@ -4,6 +4,7 @@ const withNextIntl = require('next-intl/plugin')('./src/i18n.ts');
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: true,
+  skipTrailingSlashRedirect: true,
 
   // 图片优化配置
   images: {

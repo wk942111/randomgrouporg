@@ -1280,18 +1280,6 @@ export const SIX_DIGIT_PATH = '/random-number-generator/6-digit';
 /** 随机数工具的 8 位数子页面（含前导零），从随机数页进入，不进导航 */
 export const EIGHT_DIGIT_PATH = '/random-number-generator/8-digit';
 
-/** 骰子工具的 d4（4 面骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
-export const D4_PATH = '/dice-roller/d4';
-
-/** 骰子工具的 d6（6 面骰）子页面，从骰子页进入，不进导航 */
-export const D6_PATH = '/dice-roller/d6';
-
-/** 骰子工具的 2d10（2 颗十面骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
-export const TWO_D10_PATH = '/dice-roller/2d10';
-
-/** 骰子工具的 4d10（4 颗十面骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
-export const FOUR_D10_PATH = '/dice-roller/4d10';
-
 /** 骰子工具的 d12（12 面骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
 export const D12_PATH = '/dice-roller/d12';
 
@@ -1332,10 +1320,6 @@ export const EXTRA_TOOL_PATHS: string[] = [
   FIVE_DIGIT_PATH,
   SIX_DIGIT_PATH,
   EIGHT_DIGIT_PATH,
-  D4_PATH,
-  D6_PATH,
-  TWO_D10_PATH,
-  FOUR_D10_PATH,
   D12_PATH,
   D20_PATH,
   D100_PATH,

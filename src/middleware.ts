@@ -1,5 +1,30 @@
+import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { locales } from './i18n/locales';
+
+const SUNSET_DICE_PRESET_EN_RE = /^\/(?:en\/)?dice-roller\/(?:4d10|2d10|d4|d6)\/?$/;
+const SUNSET_DICE_PRESET_LOCALE_RE =
+  /^\/(zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/dice-roller\/(?:4d10|2d10|d4|d6)\/?$/;
+
+function getExternalOrigin(request: NextRequest): string {
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const hostHeader = request.headers.get('host')?.trim();
+  const effectiveHost = forwardedHost || hostHeader;
+  const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const fallbackUrl = new URL(request.url);
+  const isLocalHost =
+    !effectiveHost ||
+    effectiveHost.startsWith('localhost') ||
+    effectiveHost.startsWith('127.0.0.1') ||
+    effectiveHost.startsWith('0.0.0.0');
+  const proto =
+    forwardedProto === 'https'
+      ? 'https'
+      : !isLocalHost
+        ? 'https'
+        : forwardedProto || fallbackUrl.protocol.replace(':', '');
+  return effectiveHost ? `${proto}://${effectiveHost}` : fallbackUrl.origin;
+}
 
 // 创建中间件配置
 const intlMiddleware = createMiddleware({
@@ -10,7 +35,32 @@ const intlMiddleware = createMiddleware({
   localeDetection: false
 });
 
-export default intlMiddleware;
+export default function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+
+  if (SUNSET_DICE_PRESET_EN_RE.test(pathname)) {
+    return NextResponse.redirect(new URL('/dice-roller', getExternalOrigin(request)), 301);
+  }
+
+  const localeMatch = pathname.match(SUNSET_DICE_PRESET_LOCALE_RE);
+  if (localeMatch) {
+    const locale = localeMatch[1];
+    return NextResponse.redirect(
+      new URL(`/${locale}/dice-roller`, getExternalOrigin(request)),
+      301
+    );
+  }
+
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+    return NextResponse.redirect(
+      new URL(`${normalizedPath}${search}`, getExternalOrigin(request)),
+      308
+    );
+  }
+
+  return intlMiddleware(request);
+}
 
 // 匹配所有路由
 export const config = {
@@ -20,4 +70,4 @@ export const config = {
     // 匹配带有语言前缀的路由
     '/(zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)/:path*'
   ]
-}; 
+};
