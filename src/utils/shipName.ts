@@ -291,7 +291,7 @@ function generateSplicePair(a: string, b: string): string[] {
   return out;
 }
 
-function generateVowelBridgePair(a: string, b: string): string[] {
+function generateVowelBridgePair(a: string, b: string, deterministic = false): string[] {
   const cleanA = stripSpacesForBlend(a);
   const cleanB = stripSpacesForBlend(b);
   const sylA = splitSyllables(cleanA);
@@ -313,7 +313,9 @@ function generateVowelBridgePair(a: string, b: string): string[] {
         ? tailChars.slice(1).join('')
         : tailB;
 
-    const pickedBridges = shuffle(VOWEL_BRIDGES).slice(0, 4);
+    const pickedBridges = deterministic
+      ? VOWEL_BRIDGES.slice(0, 4)
+      : shuffle(VOWEL_BRIDGES).slice(0, 4);
     for (const bridge of pickedBridges) {
       out.push(capitalizeSmart(dedupeSeam(trimmedHead + bridge, trimmedTail)));
     }
@@ -324,7 +326,7 @@ function generateVowelBridgePair(a: string, b: string): string[] {
     const lastH = getChars(rawHead).slice(-1)[0] ?? '';
     const firstT = getChars(rawTail)[0] ?? '';
     if (!isVowelChar(lastH) && !isVowelChar(firstT)) {
-      const glue = VOWEL_BRIDGES[randomInt(4)];
+      const glue = VOWEL_BRIDGES[deterministic ? 0 : randomInt(4)];
       out.push(capitalizeSmart(rawHead + glue + rawTail));
     } else if (isVowelChar(lastH) && isVowelChar(firstT)) {
       out.push(capitalizeSmart(rawHead + getChars(rawTail).slice(1).join('')));
@@ -373,7 +375,7 @@ function generateReversePair(a: string, b: string): string[] {
   return out;
 }
 
-function generateRomanticPair(a: string, b: string): string[] {
+function generateRomanticPair(a: string, b: string, deterministic = false): string[] {
   const cleanA = stripSpacesForBlend(a);
   const cleanB = stripSpacesForBlend(b);
   const sylA = splitSyllables(cleanA);
@@ -392,11 +394,13 @@ function generateRomanticPair(a: string, b: string): string[] {
         ? stemChars.slice(0, -1).join('')
         : base;
 
-    const pickedSuffixes = shuffle(ROMANTIC_SUFFIXES).slice(0, 3);
+    const pickedSuffixes = deterministic
+      ? ROMANTIC_SUFFIXES.slice(0, 3)
+      : shuffle(ROMANTIC_SUFFIXES).slice(0, 3);
     for (const suf of pickedSuffixes) {
       out.push(capitalizeSmart(dedupeSeam(trimmedStem, suf)));
     }
-    const conn = ROMANTIC_CONNECTORS[randomInt(ROMANTIC_CONNECTORS.length)];
+    const conn = ROMANTIC_CONNECTORS[deterministic ? 0 : randomInt(ROMANTIC_CONNECTORS.length)];
     if (conn) {
       out.push(`${capitalizeSmart(aCore)}${conn}${capitalizeSmart(bCore)}`);
     } else {
@@ -409,9 +413,11 @@ function generateRomanticPair(a: string, b: string): string[] {
     out.push(`${aChars[0]}♡${bChars[0]}`);
     out.push(`${aChars[0]}×${bChars[bChars.length - 1]}`);
     if (isCjkWord(cleanA) || isCjkWord(cleanB)) {
-      const tail = CJK_ROMANTIC_TAILS[randomInt(CJK_ROMANTIC_TAILS.length)];
+      const tail = CJK_ROMANTIC_TAILS[deterministic ? 0 : randomInt(CJK_ROMANTIC_TAILS.length)];
       out.push(`${core}${tail}`);
-      out.push(`${bChars[0]}${aChars[aChars.length - 1]}${CJK_ROMANTIC_TAILS[(randomInt(CJK_ROMANTIC_TAILS.length))]}`);
+      const altTail =
+        CJK_ROMANTIC_TAILS[deterministic ? 1 : randomInt(CJK_ROMANTIC_TAILS.length)];
+      out.push(`${bChars[0]}${aChars[aChars.length - 1]}${altTail}`);
     } else {
       out.push(`${capitalizeSmart(aCore)}·${capitalizeSmart(bTail)}`);
     }
@@ -420,7 +426,11 @@ function generateRomanticPair(a: string, b: string): string[] {
   return out;
 }
 
-function generateMultiNameCandidates(names: string[], mode: ShipMode): string[] {
+function generateMultiNameCandidates(
+  names: string[],
+  mode: ShipMode,
+  deterministic = false
+): string[] {
   const cleaned = names.map(stripSpacesForBlend).filter(Boolean);
   if (cleaned.length < 3) return [];
 
@@ -447,7 +457,7 @@ function generateMultiNameCandidates(names: string[], mode: ShipMode): string[] 
     const compactParts = cleaned.map((name) => getChars(name).slice(0, 2).join(''));
     out.push(capitalizeSmart(compactParts.join('')));
   } else if (mode === 'vowelBridge') {
-    const bridge = VOWEL_BRIDGES[randomInt(4)];
+    const bridge = VOWEL_BRIDGES[deterministic ? 0 : randomInt(4)];
     const parts = syls.map((s, idx) => {
       const raw = idx === syls.length - 1 ? s[s.length - 1] : s[0];
       return getChars(raw || '').slice(0, 2).join('');
@@ -479,7 +489,7 @@ function generateMultiNameCandidates(names: string[], mode: ShipMode): string[] 
   } else {
     // bilingualRomantic
     const cores = cleaned.map((name) => getChars(name).slice(0, 2).join(''));
-    const suffix = ROMANTIC_SUFFIXES[randomInt(ROMANTIC_SUFFIXES.length)];
+    const suffix = ROMANTIC_SUFFIXES[deterministic ? 0 : randomInt(ROMANTIC_SUFFIXES.length)];
     if (cleaned.every(isLatinWord)) {
       out.push(capitalizeSmart(dedupeSeam(cores.join(''), suffix)));
       out.push(cores.map(capitalizeSmart).join('♡'));
@@ -648,7 +658,8 @@ const ALL_MODES: readonly ShipMode[] = [
 export function generateShipNames(
   rawNames: readonly string[],
   modeFilter: ShipModeFilter,
-  vibeCount: number
+  vibeCount: number,
+  deterministic = false
 ): ShipCandidate[] {
   const names = rawNames.map(cleanNameInput).filter((n) => n.length > 0).slice(0, MAX_NAMES);
   if (names.length < MIN_NAMES) return [];
@@ -673,20 +684,21 @@ export function generateShipNames(
       grade,
       length: getChars(trimmed).length,
       sourceOrder: order,
-      vibeIndex: vibeCount > 0 ? randomInt(vibeCount) : 0,
+      vibeIndex:
+        vibeCount > 0 ? (deterministic ? seen.size % vibeCount : randomInt(vibeCount)) : 0,
     });
   };
 
   for (const mode of modesToRun) {
     // 1. Multi-name direct blends when 3 or 4 names are provided
     if (names.length >= 3) {
-      const multiRaw = generateMultiNameCandidates(names, mode);
+      const multiRaw = generateMultiNameCandidates(names, mode, deterministic);
       for (const cand of multiRaw) {
         addCandidate(cand, mode, names);
       }
       // Also generate a shuffled permutation for 3-4 names
-      const perm = shuffle(names);
-      for (const cand of generateMultiNameCandidates(perm, mode)) {
+      const perm = deterministic ? [...names].reverse() : shuffle(names);
+      for (const cand of generateMultiNameCandidates(perm, mode, deterministic)) {
         addCandidate(cand, mode, perm);
       }
     }
@@ -709,11 +721,11 @@ export function generateShipNames(
       } else if (mode === 'splice') {
         generated = generateSplicePair(first, second);
       } else if (mode === 'vowelBridge') {
-        generated = generateVowelBridgePair(first, second);
+        generated = generateVowelBridgePair(first, second, deterministic);
       } else if (mode === 'reverse') {
         generated = generateReversePair(first, second);
       } else {
-        generated = generateRomanticPair(first, second);
+        generated = generateRomanticPair(first, second, deterministic);
       }
       for (const cand of generated) {
         addCandidate(cand, mode, [first, second]);
@@ -721,12 +733,16 @@ export function generateShipNames(
     }
   }
 
-  // Unbiased jitter within equal score buckets via Web Crypto shuffle
-  const shuffled = shuffle(Array.from(seen.values()));
-  shuffled.sort((a, b) => b.score - a.score);
+  // Unbiased jitter within equal score buckets via Web Crypto shuffle (or deterministic tie-break for SSR hydration)
+  const ordered = deterministic ? Array.from(seen.values()) : shuffle(Array.from(seen.values()));
+  ordered.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (!deterministic) return 0;
+    return a.baseName < b.baseName ? -1 : a.baseName > b.baseName ? 1 : 0;
+  });
 
   const limit = modeFilter === 'all' ? 30 : 18;
-  return shuffled.slice(0, limit);
+  return ordered.slice(0, limit);
 }
 
 export function encodeShipShareToken(config: ShipShareConfig): string | null {

@@ -34,6 +34,7 @@ const DEFAULT_PARAMS: BinomialParams = { n: 10, p: 0.5, k: 5 };
 const STORAGE_KEY = 'binomialDistributionCalculator.params.v1';
 
 function formatPercent(prob: number): string {
+  if (prob >= 1 - 1e-12) return '100.00%';
   const pct = prob * 100;
   if (pct === 0) return '0.00%';
   if (pct < 0.01) return '<0.01%';

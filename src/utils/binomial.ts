@@ -206,8 +206,8 @@ export function calculateBinomial(params: BinomialParams): BinomialResult {
   for (let x = k + 1; x <= n; x++) {
     pGreaterThan += rawPmfs[x] * norm;
   }
-  const pLessOrEqual = clampProb(pLessThan + pmf);
-  const pGreaterOrEqual = clampProb(pGreaterThan + pmf);
+  const pLessOrEqual = k === n ? 1 : clampProb(pLessThan + pmf);
+  const pGreaterOrEqual = k === 0 ? 1 : clampProb(pGreaterThan + pmf);
 
   // Build rows for display & export (cap to centered 161-row window when n > 160 so DOM stays smooth)
   let winStart = 0;
@@ -231,8 +231,8 @@ export function calculateBinomial(params: BinomialParams): BinomialResult {
   const rows: BinomialRow[] = [];
   for (let x = winStart; x <= winEnd; x++) {
     const prob = clampProb(rawPmfs[x] * norm);
-    const cdfGe = clampProb(1 - runningCumLe);
-    runningCumLe = clampProb(runningCumLe + prob);
+    const cdfGe = x === 0 ? 1 : clampProb(1 - runningCumLe);
+    runningCumLe = x === n ? 1 : clampProb(runningCumLe + prob);
     rows.push({
       x,
       pmf: prob,

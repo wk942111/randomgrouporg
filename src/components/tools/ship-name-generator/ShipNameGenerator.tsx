@@ -74,7 +74,7 @@ export function ShipNameGenerator() {
   const [prefix, setPrefix] = useState('#');
   const [suffix, setSuffix] = useState('');
   const [candidates, setCandidates] = useState<ShipCandidate[]>(() =>
-    generateShipNames([t('sampleName1'), t('sampleName2')], 'all', VIBE_KEYS.length)
+    generateShipNames([t('sampleName1'), t('sampleName2')], 'all', VIBE_KEYS.length, true)
   );
   const [favorites, setFavorites] = useState<ShipCandidate[]>([]);
   const [featuredId, setFeaturedId] = useState<string | null>(null);
