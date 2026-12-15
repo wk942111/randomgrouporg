@@ -1171,5 +1171,190 @@
       "copyRolls": "各骰点数：{rolls}",
       "historyHits": "{hits} 成功"
     }
+  },
+  "2d10": {
+    "name": "2d10 骰子模拟器",
+    "title": "在线掷2d10骰子 — 双十面骰求和与 d100 百分骰",
+    "subtitle": "投掷两颗公平 10 面骰，一键切换求和（2–20，期望 11.00）与 d100 百分骰（1–100），支持修正值、连掷 10 次与直方图。",
+    "metaTitle": "在线掷2d10骰子｜2d10概率分布与 d100 百分骰",
+    "metaDescription": "免费在线掷2d10骰子：支持双十面骰求和（2–20）与 d100 百分骰一键切换，附精确 2d10概率分布表、期望 11 偏差、加修正值与连掷 10 次。",
+    "seoKeywords": {
+      "primary": "掷2d10骰子",
+      "secondary": [
+        "2d10概率分布",
+        "2d10对比1d20",
+        "2d10百分骰d100",
+        "2d10数学期望"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "2d10 概率参数与核心规格",
+      "howTo": "如何在线掷2d10骰子",
+      "useCases": "2d10 双十面骰常见桌游用途",
+      "faq": "2d10 概率分布、1d20 对比与百分骰常见问题"
+    },
+    "directAnswer": "掷2d10骰子指同时投掷两颗公平的十面骰，共产生 100 种等可能点数组合：求和模式下总和范围为 2–20，理论数学期望为 11.00、标准差 4.06、峰值 11 占 10%；切换百分骰模式可将十位骰与个位骰组合为 1–100 均匀分布（00+0 计为 100）。",
+    "features": [
+      "基于浏览器 Web Crypto 拒绝采样独立生成两颗 1–10 整数，杜绝取模偏差",
+      "一键切换「常规求和（2–20 + 修正值）」与「d100 百分骰（00–90 + 0–9）」双模式",
+      "实时显示两颗单骰点数、与理论期望 11 的偏差、精确概率徽章与会话频次直方图",
+      "内置一键连掷 10 次、-50 至 +50 修正值步进调节以及本地音效与动画开关",
+      "提供 100 种组合精确概率表及 2d10 对比 1d20 选型表，全流程浏览器本地零上传"
+    ],
+    "quickFacts": [
+      {
+        "label": "求和范围与组合数",
+        "value": "2 至 20（共 100 种等可能有序组合）"
+      },
+      {
+        "label": "数学期望与唯一峰值",
+        "value": "均值 11.00 · 11 点峰值概率 10.00%"
+      },
+      {
+        "label": "标准差与极值概率",
+        "value": "σ = 4.06 · 2 点或 20 点各仅 1.00%"
+      },
+      {
+        "label": "百分骰模式（d100）",
+        "value": "1 至 100（00 + 0 = 100，每值精确 1%）"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "点击“掷 2d10”或选择快捷预设",
+        "description": "打开即可掷2d10骰子，支持单次投掷、“连掷 10 次”批量抽样，以及 2d10+3、2d10+5 与 d100 快捷预设。"
+      },
+      {
+        "title": "切换求和（2–20）或百分骰（d100）",
+        "description": "求和模式可设 -50 至 +50 修正值；百分骰模式分别展示十位骰（00–90）与个位骰（0–9）。"
+      },
+      {
+        "title": "查看期望偏差、直方图并复制结果",
+        "description": "即时查看与期望 11.00 的偏差及频次直方图，自由开关音效动效，一键复制粘贴到跑团聊天室。"
+      }
+    ],
+    "faq": [
+      {
+        "question": "2d10概率分布从 2 到 20 是如何计算的？",
+        "answer": "两颗十面骰共有 100 种等可能有序组合，总和呈对称三角分布。任意总和 s 的组合数为 10 − |s − 11|，从 2 点 1% 升至 11 点 10%，再降至 20 点 1%。"
+      },
+      {
+        "question": "2d10数学期望和标准差分别是多少？",
+        "answer": "2d10 常规求和模式的精确数学期望为 11.00（每颗 10 面骰均值为 5.50，两颗相加为 11.00），方差为 16.50，标准差为 4.06。有 58% 的投掷结果会稳定落在 8 至 14 的中段区间内。"
+      },
+      {
+        "question": "2d10对比1d20 在检定稳定性与暴击率上有什么核心差异？",
+        "answer": "2d10 对比 1d20 的核心在于稳定性：1d20 每点均占 5%（均值 10.50，σ = 5.77），而 2d10 集中在 11.00（σ = 4.06），极值 2 或 20 仅占 1%，低五倍。"
+      },
+      {
+        "question": "2d10百分骰d100 遇到 00 和 0 时应该怎么读数？",
+        "answer": "在 2d10 百分骰 d100 标准读法中，十位骰显示 00、10 至 90，个位骰显示 0 至 9。01 至 99 直接将两颗骰子相加读出，而双零组合（00 + 0）按桌游通用规则计为 100，从而让 1 至 100 每个整数严格保持 1.00% 等概率。"
+      },
+      {
+        "question": "哪些桌面 RPG 规则和法术会用到掷2d10骰子？",
+        "answer": "D&D 5e 中 5 级火焰箭戏法、部分强力法术与怪物重击都会投掷 2d10 计算伤害；克苏鲁的呼唤（CoC 7e）和战锤奇幻角色扮演（WFRP）则普遍用两颗十面骰作为 d100 百分骰进行技能检定与随机事件查表。"
+      },
+      {
+        "question": "在线掷2d10骰子如何保证随机公平与本地隐私？",
+        "answer": "每次投掷调用 window.crypto.getRandomValues() 配合拒绝采样消除取模偏差。所有随机计算、音效与直方图均在浏览器本地执行，零上传至服务器。"
+      }
+    ],
+    "guide": {
+      "title": "2d10 概率分布表、百分骰规则与 2d10 对比 1d20",
+      "intro": "两颗独立十面骰共 100 种等可能组合：求和呈 11.00 峰值三角分布，百分骰映射为 1–100 均匀整数。",
+      "statRangeLabel": "求和范围",
+      "statRangeDetail": "共 100 种等可能组合",
+      "statMeanLabel": "理论期望与峰值",
+      "statMeanDetail": "σ = 4.06 · 11 点占 10.00%",
+      "statExtremeLabel": "极值率（2 或 20）",
+      "statExtremeDetail": "仅为 1d20（5%）的五分之一",
+      "statPercentileLabel": "百分骰模式（d100）",
+      "statPercentileDetail": "00 + 0 = 100 · 每值 1%",
+      "tableTitle": "2d10 求和（2–20）精确概率分布与百分骰（d100）对照表",
+      "colRange": "目标总和区间",
+      "colCombinations": "组合数（共 100 种）",
+      "colExactProb": "精确概率",
+      "colCumProb": "累计概率（≥该值）",
+      "colUsage": "常见桌面 RPG 用途",
+      "tiers": {
+        "low": "极低尾部 / 失手区（底部 6%；总和 2 仅占 1%）",
+        "belowAvg": "低于期望的轻度伤害或偏弱检定",
+        "nearBelow": "略低于期望 11 的常见中段输出",
+        "peak": "唯一单点峰值与精确数学期望（11.00 · 占 10%）",
+        "nearAbove": "略高于期望的稳健中段命中区间",
+        "strong": "强力法术伤害或稳健成功区（前 21%）",
+        "spike": "高爆发极值区（前 6%；满值 20 仅占 1%）"
+      },
+      "percentileNote": "百分骰 d100 规则：十位（00–90）加个位（0–9）一一对应 1–100（00 + 0 = 100，每值 1%），适用于 CoC、战锤与随机表。",
+      "compareTitle": "2d10 三角分布 vs 1d20 均匀分布 vs 百分骰 d100 对比",
+      "colMode": "骰池 / 模式",
+      "colOutcomes": "范围（组合数）",
+      "colMeanSd": "均值（±标准差）",
+      "colExtremeRate": "极值概率",
+      "colBestFor": "最适用场景",
+      "compare2d10Use": "D&D 5e 5 级火焰箭等稳健中段伤害、低极值波动的钟形/三角检定",
+      "compare1d20Use": "D&D 攻击与豁免检定，大成功（20）与大失败（1）各占 5%，戏剧张力更强",
+      "compareD100Use": "克苏鲁的呼唤（CoC）、战锤技能检定及 1–100 战利品/狂野魔法随机表",
+      "privacyTitle": "Web Crypto 拒绝采样算法与本地零上传隐私边界",
+      "privacyBody": "双模式均用 window.crypto.getRandomValues() 结合拒绝采样无偏生成两颗 10 面骰；所有计算、音效与直方图 100% 浏览器本地运行，零数据上传。",
+      "relatedLinksLabel": "相关骰子与跑团工具",
+      "linkDiceRoller": "全能在线骰子",
+      "linkDndDice": "D&D 专用骰子",
+      "linkDndStat": "D&D 属性掷骰器",
+      "linkFourD10": "4d10 骰子模拟器",
+      "linkD20": "d20 二十面骰",
+      "linkD100": "d100 百分骰"
+    },
+    "ui": {
+      "rollButton": "掷 2d10",
+      "rollAgainButton": "再掷一次",
+      "rollTenButton": "连掷 10 次",
+      "rolling": "掷骰中...",
+      "resetButton": "重置",
+      "presetsLabel": "快捷预设",
+      "presetSum": "2d10 求和",
+      "presetPlus3": "2d10+3",
+      "presetPlus5": "2d10+5",
+      "presetPercentile": "d100 百分骰",
+      "modeLabel": "读数模式",
+      "modes": {
+        "sum": "求和（2–20）",
+        "percentile": "百分骰（d100）"
+      },
+      "modifierLabel": "修正值",
+      "modifierHint": "加减固定修正值（-50 至 +50）",
+      "percentileRuleHint": "百分骰模式由十位骰（00–90）加个位骰（0–9）构成，00 + 0 按规则计为 100。",
+      "soundOn": "音效：开",
+      "soundOff": "音效：关",
+      "motionOn": "动效：开",
+      "motionOff": "动效：关",
+      "resultsTitle": "2d10 投掷结果",
+      "copyButton": "复制结果",
+      "copied": "已复制",
+      "empty": "点击“掷 2d10”投掷两颗公平十面骰，支持常规求和（2–20）或百分骰（d100）。",
+      "tensDieLabel": "十位骰（00–90）",
+      "onesDieLabel": "个位骰（0–9）",
+      "totalLabel": "最终总计",
+      "percentileLabel": "百分骰点数（d100）",
+      "deviationBadge": "与期望 11 偏差：{delta}",
+      "sumOddsBadge": "{sum} 点精确 {exact}% · ≥{sum} 占 {cum}%",
+      "percentileOddsBadge": "单点精确 1% · 与均值 50.5 偏差 {delta}",
+      "diceSum": "两颗点数：{d1} + {d2} = {sum}",
+      "modifierLine": "修正值：{modifier}",
+      "percentileDoubleZero": "00 + 0 = 100（标准百分骰规则）",
+      "percentileBreakdown": "十位 {tens} + 个位 {ones} = {total}",
+      "batchSummary": "连掷 {count} 次：均值 {mean} · 区间 {min}–{max}",
+      "histogramSumTitle": "会话总和频次直方图（2–20）",
+      "histogramPctTitle": "会话 d100 十分位频次直方图",
+      "sessionSumStats": "累计 {count} 次 · 均值 {mean}（较 11.00 偏 {delta}）",
+      "sessionEmptySum": "灰底为理论三角轮廓，峰值在 11（10%）",
+      "sessionPctStats": "累计 {count} 次 · 均值 {mean}（较 50.50 偏 {delta}）",
+      "sessionEmptyPct": "1–100 均匀分布（每十位段理论占 10%）",
+      "historyTitle": "最近投掷记录",
+      "clearHistory": "清空",
+      "historyEmpty": "最近 {max} 次 2d10 投掷记录会显示在这里。",
+      "copySum": "两颗点数：{d1} + {d2} = {sum}（与期望 11 偏差 {delta}）",
+      "copyPercentile": "百分骰 d100：{tens} + {ones} = {total}"
+    }
   }
 }
