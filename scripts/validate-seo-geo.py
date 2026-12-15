@@ -73,7 +73,10 @@ COMPACT_SCRIPT_LOCALES = CJK_NO_SPACE_LOCALES | THAI_LOCALES
 ALLOWED_PROPER_TOKENS = {
     'uuid', 'uuidv4', 'uuidv7', 'ipv4', 'ipv6', 'mac', 'chess960', 'dnd', 'd&d',
     'rpg', 'ttrpg', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100', '2d6', '3d6',
-    '4d6', '5d6', '6d6', 'otp', 'pin', 'rgb', 'rgba', 'hex', 'hsl', 'hsla', 'cmyk', 'wcag',
+    '4d6', '5d6', '6d6', '2d10', '4d10', '5e', 'cr', 'xp', 'dm', 'npc',
+    'otp', 'pin', 'rgb', 'rgba', 'hex', 'hsl', 'hsla', 'cmyk', 'wcag',
+    'imei', 'tac', 'gsma', 'luhn', 'gamertag', 'xbox', 'psn', 'steam',
+    'haiku', 'pmf', 'cdf', 'akc', 'fci', 'tcg', 'mtg',
     'csv', 'txt', 'svg', 'json', 'html', 'css', 'markdown', 'qr', 'api', 'rng',
     'prng', 'csprng', 'url', 'nfl', 'nba', 'mlb', 'nhl', 'eco', 'e164', 'pg', '13', 'ai', 'gpa', 'id',
     'utm', 'cidr', 'ascii', 'utf', 'utf8', 'sha', 'md5', 'hmac', 'crc32',
