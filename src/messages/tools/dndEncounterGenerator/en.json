@@ -1,0 +1,419 @@
+{
+  "name": "DnD Encounter Generator",
+  "summary": "Build balanced D&D 5e SRD encounters for 1–8 players (levels 1–20) with exact XP multipliers, 9 biomes, tactical hooks, and DM prep export.",
+  "seoKeywords": {
+    "primary": "dnd encounter generator",
+    "secondary": [
+      "5e encounter builder",
+      "encounter difficulty calculator",
+      "random dnd combat encounter",
+      "5e xp threshold calculator"
+    ]
+  },
+  "meta": {
+    "title": "DnD Encounter Generator — 5e Encounter Builder & XP Tool",
+    "description": "Free DnD encounter generator and 5e encounter builder with SRD monsters, biome filters, encounter difficulty calculator, and local Web Crypto rolls for DMs."
+  },
+  "title": "DnD Encounter Generator",
+  "subtitle": "Configure party size and character levels, filter D&D 5e SRD monsters across nine environments, and balance Easy to Deadly combat encounters locally in your browser.",
+  "sectionTitles": {
+    "quickFacts": "DnD Encounter Generator Specifications",
+    "howTo": "How to Build Balanced 5e Encounters",
+    "useCases": "Tabletop 5e Encounter Builder & Prep Uses",
+    "faq": "5e Encounter Difficulty Frequently Asked Questions"
+  },
+  "directAnswer": "A DnD encounter generator builds balanced D&D 5e combat rosters for 1 to 8 adventurers across levels 1 to 20 using official SRD XP thresholds and monster count multipliers (0.5x to 5x). Filter creatures across 9 biomes, lock or rebalance individual slots, and export complete DM prep sheets locally with Web Crypto randomness.",
+  "features": [
+    "Party builder for 1–8 characters across levels 1–20 with optional mixed-level editing and live Easy, Medium, Hard, and Deadly XP thresholds",
+    "Curated D&D 5e SRD monster catalog spanning CR 1/8 through CR 24 across 9 environments (Dungeon, Forest, Swamp, Mountain, Arctic, Urban, Desert, Underdark, Coastal)",
+    "Official 5e monster count multiplier engine (0.5x to 5x) with small-party (<3) and large-party (6+) step adjustments plus daily XP budget tracking",
+    "Four encounter compositions (Mixed Group, Solo Boss, Boss + Minions, Horde) with slot locking, single-monster rebalancing, and manual count controls",
+    "Synchronized DM prep cards covering opening situations, biome hazards, tactical hooks, non-combat resolutions, loot estimates, and TXT/CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Party Coverage",
+      "value": "1–8 players · Levels 1–20 (uniform or mixed)"
+    },
+    {
+      "label": "SRD Monster Pool",
+      "value": "CR 1/8 to CR 24 · 9 biomes + All"
+    },
+    {
+      "label": "XP Engine",
+      "value": "Official 5e thresholds · 0.5x–5x multipliers"
+    },
+    {
+      "label": "Randomness & Privacy",
+      "value": "Web Crypto API · 100% browser-local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Set party size, levels, and target tier",
+      "description": "Choose 1 to 8 players and levels 1 to 20, or enable mixed-level editing. The threshold bar updates Easy, Medium, Hard, Deadly, and daily XP budgets live."
+    },
+    {
+      "title": "Pick biome and combat composition",
+      "description": "Filter by Dungeon, Forest, Swamp, Mountain, Arctic, Urban, Desert, Underdark, or Coastal monsters, then pick Mixed Group, Solo Boss, Boss + Minions, or Horde."
+    },
+    {
+      "title": "Lock keepers, swap threats, and export",
+      "description": "Click Generate Encounter for Web Crypto SRD rolls. Lock favorite monsters, click Swap to rebalance any row, and copy or export TXT and CSV DM notes."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Fast session prep with a 5e encounter builder",
+      "description": "Build a dungeon wing or travel sequence in minutes by cycling biomes and tiers while tracking daily XP pacing."
+    },
+    {
+      "title": "Mid-session random DnD combat encounter",
+      "description": "Roll an instant biome-matched ambush with terrain hazards and parley hooks whenever players leave your prepared path."
+    },
+    {
+      "title": "Boss tuning via encounter difficulty calculator",
+      "description": "Lock a dragon, lich, or giant and adjust minions live to inspect Base XP, Adjusted XP, and multiplier shifts."
+    },
+    {
+      "title": "Mixed-party balance with 5e XP threshold calculator",
+      "description": "Enable per-player levels when guests or sidekicks join so combined thresholds reflect exact party strength."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the DnD encounter generator compute 5e encounter difficulty?",
+      "answer": "D&D 5e SRD rules sum each hero's Easy, Medium, Hard, and Deadly thresholds, total all monster XP, and apply a 0.5x to 5x creature-count multiplier to get Adjusted XP."
+    },
+    {
+      "question": "What separates Base XP from Adjusted XP in a 5e XP threshold calculator?",
+      "answer": "Base XP is the unmultiplied sum of monster XP awarded to players after combat. Adjusted XP applies the count multiplier solely to rate fight lethality and action economy."
+    },
+    {
+      "question": "How does party size change the encounter difficulty calculator multiplier?",
+      "answer": "Standard multipliers (1x for 1 foe to 4x for 15+ foes) apply to 3–5 players. Parties of 1–2 shift one step higher (1.5x–5x), while 6–8 players shift one step lower (0.5x–3x)."
+    },
+    {
+      "question": "Can I lock one boss and reroll the rest of a random DnD combat encounter?",
+      "answer": "Locking any row keeps that creature and quantity while Generate Encounter refills the remaining XP budget. Clicking Swap replaces one slot with a comparable biome threat."
+    },
+    {
+      "question": "Which monsters and rules power this 5e encounter builder?",
+      "answer": "All creatures (CR 1/8 to CR 24), AC, HP, and XP tables come strictly from the open D&D 5e SRD 5.1 ruleset, sampled unbiasedly with window.crypto.getRandomValues()."
+    },
+    {
+      "question": "Are party levels or exported DM notes uploaded to a server?",
+      "answer": "All XP math, monster sampling, localStorage saves, and TXT or CSV exports execute 100% locally in your browser. Zero party data or notes ever leave your device."
+    }
+  ],
+  "guide": {
+    "title": "D&D 5e XP Thresholds, Multipliers & Action Economy Reference",
+    "intro": "Behind this DnD encounter generator is the 5e SRD XP budget model paired with Web Crypto rejection sampling. Verify character thresholds, multipliers, and pacing below.",
+    "thresholdTableTitle": "D&D 5e Character Level XP Thresholds (Per Adventurer)",
+    "colParam": "Level / Tier",
+    "colEasy": "Easy",
+    "colMedium": "Medium",
+    "colHard": "Hard",
+    "colDeadly": "Deadly",
+    "levels": {
+      "lv1": "Level 1 (Tier 1)",
+      "lv3": "Level 3 (Tier 1)",
+      "lv5": "Level 5 (Tier 2)",
+      "lv8": "Level 8 (Tier 2)",
+      "lv11": "Level 11 (Tier 3)",
+      "lv15": "Level 15 (Tier 3)",
+      "lv20": "Level 20 (Tier 4)"
+    },
+    "multiplierTableTitle": "Monster Count Multipliers by Party Size",
+    "multColMonsters": "Monsters",
+    "multColSmall": "1–2 Players",
+    "multColStandard": "3–5 Players",
+    "multColLarge": "6–8 Players",
+    "multipliers": {
+      "m1": "1 monster",
+      "m2": "2 monsters",
+      "m3to6": "3–6 monsters",
+      "m7to10": "7–10 monsters",
+      "m11to14": "11–14 monsters",
+      "m15plus": "15+ monsters"
+    },
+    "compareTitle": "Solo Boss vs. Mixed Mob vs. Reinforcement Waves",
+    "compareIntro": "Matching XP budgets is half of 5e balance—action distribution shapes lethality and table tempo.",
+    "compareColFactor": "Factor",
+    "compareColSolo": "Solo Boss",
+    "compareColMixed": "Mixed Mob",
+    "compareColWaves": "Staggered Waves",
+    "compareRows": {
+      "actionEconomy": {
+        "label": "Action Economy",
+        "solo": "Low enemy actions unless Legendary or Lair Actions apply",
+        "mixed": "Balanced turns across brutes, archers, and controllers",
+        "waves": "Starts manageable and scales smoothly past round 1"
+      },
+      "burstRisk": {
+        "label": "Spike Risk",
+        "solo": "High—one big breath or failed save can drop a hero",
+        "mixed": "Moderate—damage spreads across multiple targets",
+        "waves": "Low—DM can delay or soften wave 2 if rolls go cold"
+      },
+      "resourceDrain": {
+        "label": "Resource Drain",
+        "solo": "Invites nova spending of top spell slots and smites",
+        "mixed": "Rewards AoE spells, positioning, and focus fire",
+        "waves": "Sustains 4–6 rounds and taxes concentration"
+      },
+      "bestFor": {
+        "label": "Best Use",
+        "solo": "Climax set-pieces with lair terrain",
+        "mixed": "Dungeon rooms, ambushes, and tactical skirmishes",
+        "waves": "Alarms, ritual defenses, and dynamic pacing"
+      }
+    },
+    "exampleTitle": "Worked 4 × Level 5 Hard Example",
+    "exampleBody": "Four Level 5 heroes have a 3,000 XP Hard threshold (4 × 750). Pairing 1 CR 4 foe (1,100 XP) with 2 CR 1 allies (400 XP) gives 1,500 Base XP. Three foes against four heroes apply a 2.0× multiplier for 3,000 Adjusted XP—a Hard fight still awarding 1,500 Base XP (375 XP each).",
+    "exampleBaseLabel": "Base XP",
+    "exampleMultLabel": "Multiplier",
+    "exampleAdjustedLabel": "Adjusted XP",
+    "privacyTitle": "Web Crypto Sampling & Local-Only Privacy",
+    "privacyBody": "Rosters are sampled locally via window.crypto.getRandomValues() rejection sampling over the SRD catalog without Math.random(). Party levels and DM notes stay on your device.",
+    "relatedToolsPrompt": "Pair your prep with matching tabletop tools:",
+    "linkDndDiceRoller": "D&D Dice Roller",
+    "linkDndStatRoller": "D&D Stat Roller",
+    "linkDiceRoller": "Dice Roller",
+    "linkDndShopGenerator": "D&D Shop Generator"
+  },
+  "ui": {
+    "partySectionTitle": "Adventuring Party",
+    "useUniformLevel": "Use uniform level",
+    "customizeMixedLevels": "Mixed levels",
+    "partySizeLabel": "Players (1–8)",
+    "partyLevelLabel": "Level (1–20)",
+    "mixedLevelsHint": "Set each adventurer's individual level to compute exact combined thresholds.",
+    "playerShort": "PC {index}",
+    "partyThresholdsHeading": "Party XP thresholds",
+    "dailyBudgetShort": "Daily {xp} XP",
+    "difficultyLabel": "Target difficulty",
+    "biomeLabel": "Environment / Biome",
+    "styleLabel": "Encounter composition",
+    "difficulties": {
+      "trivial": "Trivial",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "deadly": "Deadly"
+    },
+    "biomes": {
+      "any": "Any Biome",
+      "dungeon": "Dungeon",
+      "forest": "Forest",
+      "swamp": "Swamp",
+      "mountain": "Mountain",
+      "arctic": "Arctic",
+      "urban": "Urban",
+      "desert": "Desert",
+      "underdark": "Underdark",
+      "coastal": "Coastal"
+    },
+    "styles": {
+      "balanced": "Mixed Group",
+      "boss": "Solo Boss",
+      "bossMinions": "Boss + Minions",
+      "horde": "Horde / Swarm"
+    },
+    "monsterTypes": {
+      "aberration": "Aberration",
+      "beast": "Beast",
+      "celestial": "Celestial",
+      "construct": "Construct",
+      "dragon": "Dragon",
+      "elemental": "Elemental",
+      "fey": "Fey",
+      "fiend": "Fiend",
+      "giant": "Giant",
+      "humanoid": "Humanoid",
+      "monstrosity": "Monstrosity",
+      "ooze": "Ooze",
+      "plant": "Plant",
+      "undead": "Undead"
+    },
+    "monsterRoles": {
+      "brute": "Brute",
+      "skirmisher": "Skirmisher",
+      "artillery": "Artillery",
+      "controller": "Controller",
+      "leader": "Leader",
+      "solo": "Boss"
+    },
+    "generateButton": "Generate Encounter",
+    "rerollUnlockedButton": "Reroll Unlocked",
+    "rerollHooksButton": "Reroll Hooks",
+    "rerollHooksShort": "New hooks",
+    "unlockAllButton": "Unlock All",
+    "resultsTitle": "DM Encounter Sheet",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "noticeGenerated": "Generated a fresh SRD encounter matching your party budget.",
+    "noticeRerolledUnlocked": "Kept locked creatures and resampled remaining XP budget.",
+    "noticeHooksRerolled": "Refreshed opening scene, terrain hazard, tactics, and loot prompt.",
+    "noticeUnlockedAll": "Unlocked all monster slots.",
+    "noticeSlotRebalanced": "Swapped monster slot with a comparable SRD threat.",
+    "fallbackBiomeNotice": "Few native SRD creatures exist in this biome at this level tier, so nearby SRD creatures were blended to hit your exact XP budget.",
+    "loadingLabel": "Preparing encounter sheet…",
+    "metricBaseXp": "Base XP (Award)",
+    "perPlayerXp": "{xp} XP / PC",
+    "metricMultiplier": "Count Multiplier",
+    "totalMonstersLabel": "{count} foes total",
+    "metricAdjustedXp": "Adjusted XP",
+    "adjustedXpHint": "Used for difficulty",
+    "metricDailyBudget": "Daily Budget",
+    "dailyBudgetHint": "Of adventuring day",
+    "monstersHeading": "Monster Roster",
+    "rosterControlHint": "Lock keepers or swap any row",
+    "decreaseCountAria": "Decrease count of {monster}",
+    "increaseCountAria": "Increase count of {monster}",
+    "lockButton": "Lock",
+    "lockedLabel": "Locked",
+    "rebalanceButton": "Swap",
+    "removeSlotAria": "Remove {monster} from encounter",
+    "dmNotesHeading": "Tactical & Narrative Hooks",
+    "situationLabel": "Opening Situation",
+    "hazardLabel": "Environmental Hazard",
+    "tacticLabel": "Tactical Hook",
+    "nonCombatLabel": "Non-Combat Resolution",
+    "lootLabel": "Loot & Clue Prompt",
+    "reportHeader": "D&D 5e Encounter Prep Sheet",
+    "reportParty": "Party",
+    "reportBiome": "Environment",
+    "reportStyle": "Composition",
+    "reportDifficulty": "Actual Difficulty",
+    "reportTarget": "Target",
+    "csvMonster": "Monster",
+    "csvCount": "Count",
+    "csvCr": "CR",
+    "csvType": "Type",
+    "csvAc": "AC",
+    "csvHp": "HP",
+    "csvEachXp": "XP Each",
+    "csvSubtotalXp": "Subtotal XP",
+    "situations": [
+      "The creatures are dividing spoils around a flickering camp; one lookout notices the party from partial cover.",
+      "An ambush springs from elevated terrain just as the party reaches a narrow chokepoint.",
+      "The monsters are mid-argument over a prisoner or relic and turn toward the party when startled.",
+      "Fresh tracks lead into a quiet clearing where the foes wait motionless in concealment.",
+      "A patrol intersects the party's route at dusk, carrying a warning horn they will sound on round 2.",
+      "The enemies are performing a noisy ritual or scavenging a wrecked wagon, granting the party a brief surprise window.",
+      "One wounded scout flees straight toward the party with the rest of the pack in hot pursuit.",
+      "The creatures guard a bridge, toll gate, or doorway and demand tribute before drawing weapons."
+    ],
+    "tactics": [
+      "Frontline brutes pin melee heroes at the choke while ranged foes focus any concentrated spellcaster.",
+      "After losing half their numbers or HP, survivors attempt to disengage toward deeper cover or call reinforcements.",
+      "Creatures use shove and grapple maneuvers to push adventurers toward the active terrain hazard.",
+      "A mobile skirmisher circles behind the party on round 2 to pressure healers and archers.",
+      "Foes prioritize extinguishing torches or retreating into dim light to gain concealment advantage.",
+      "The strongest creature opens with its signature burst attack, then repositions behind cover while allies screen it.",
+      "Enemies spread out immediately after seeing an area-of-effect spell so no two stand within 15 feet.",
+      "One foe holds an action to interrupt anyone trying to revive a downed adventurer or grab the objective."
+    ],
+    "nonCombatHooks": [
+      "Offer safe passage, rations, or a modest bribe in exchange for local maps and truce.",
+      "Intimidate or outmaneuver the leader directly—if the boss yields or flees, lesser followers scatter.",
+      "Appeal to a shared rival faction; the creatures would rather trade intel than bleed for nothing.",
+      "Use Stealth or illusions to distract sentries with a false alarm and slip past unharmed.",
+      "Heal an injured creature or free a trapped ally in the group to flip hostility into guarded neutrality.",
+      "Challenge the pack champion to a single ritual duel or wager to settle control of the passage."
+    ],
+    "lootHints": [
+      "Coin pouches plus a sealed brass tube holding a partial dungeon map with one secret door marked.",
+      "A silvered dagger, two flasks of alchemist's fire, and a wax-stamped bounty warrant naming a nearby town.",
+      "Gemstones sewn into a cloak lining alongside an encrypted faction ledger worth extra gold to a guild.",
+      "One consumable healing potion, finely worked trade bars, and an heirloom signet ring seeking its owner.",
+      "A weatherproof scroll case containing a useful spell scroll and notes on the local boss's weakness.",
+      "Salvageable monster trophies sought by local alchemists plus a locked iron strongbox (DC 14 Thieves' Tools)."
+    ],
+    "biomeHazards": {
+      "any": [
+        "Cracked masonry and loose rubble create difficult terrain across the center of the battlefield.",
+        "Sudden thick mist or smoke reduces visibility beyond 30 feet (lightly obscured).",
+        "A 15-foot elevation drop splits the map, giving high-ground defenders half cover.",
+        "Unstable braziers or oil barrels can be toppled to ignite a 10-foot burning zone.",
+        "Narrow pillars and broken walls break line of sight and provide three-quarters cover.",
+        "Loud ambient noise imposes disadvantage on Perception checks relying solely on hearing."
+      ],
+      "dungeon": [
+        "Pressure plates along the central tiles trigger dart slits (DC 13 Dexterity save) when stepped on.",
+        "Rusted portcullis winch can drop an iron grate mid-fight, splitting the party in two.",
+        "Oil-slicked flagstones near the altar force a DC 12 Dexterity check when dashing or taking fire damage.",
+        "Crumbling ceiling timbers rain debris whenever thunder damage or heavy impacts shake the chamber.",
+        "Deep drainage channels cut across the floor, requiring a 10-foot jump or half-speed wading.",
+        "Dim sconce torches leave corners in darkness; knocking one down plunges half the room into shadow."
+      ],
+      "forest": [
+        "Dense thorny briars form difficult terrain and deal minor piercing damage when creatures are shoved through.",
+        "Fallen moss-covered trunks grant half cover and create natural vaulted lanes for ambushers.",
+        "Canopy branches 20 feet overhead let agile foes fire down with three-quarters cover.",
+        "A swollen woodland creek splits the clearing, pushing prone creatures 10 feet downstream each round.",
+        "Hanging wasp nests or loose deadwood branches can be shot down onto clustered enemies.",
+        "Swirling twilight fog limits clear sightlines past 40 feet across the treeline."
+      ],
+      "swamp": [
+        "Waist-deep bog water counts as difficult terrain and conceals sunken roots that can trip runners.",
+        "Pockets of marsh gas flare violently if exposed to open flame or fire spells.",
+        "Slippery cypress knees and rotting boardwalks demand a DC 12 Acrobatics check when sprinting.",
+        "Swarms of biting insects distract unshielded spellcasters lingering near stagnant pools.",
+        "Thick hanging peat moss and fog reduce ranged visibility past 30 feet.",
+        "Sinking quicksand patches restrain creatures that end two consecutive turns on the same soft tile."
+      ],
+      "mountain": [
+        "Gale-force ridge winds impose disadvantage on normal ranged weapon attacks across the chasm.",
+        "Loose scree slopes slide downward, turning uphill movement into difficult terrain.",
+        "Sheer 30-foot ledges make shove attacks and thunder spells acutely dangerous.",
+        "Thin icy rock bridges accommodate only single-file crossing over a rocky gorge.",
+        "Overhanging boulders can be pried loose for a one-time rockslide across the lower trail.",
+        "Sudden swirling cloudbanks obscure peaks and drop visibility to 25 feet for 1d4 rounds."
+      ],
+      "arctic": [
+        "Sheets of slick black ice force a DC 12 Acrobatics check when moving more than half speed.",
+        "Cracking frozen lake ice groans under Heavy or Large creatures and fractures on fire or thunder hits.",
+        "Biting snow squalls heavily obscure vision beyond 30 feet and snuff uncovered flames.",
+        "Chest-high snowdrifts provide half cover while halving movement speed through drifts.",
+        "Jagged icicles hanging overhead shatter into piercing shards if struck by loud impacts.",
+        "Frigid meltwater fissures threaten exhaustion if a creature is plunged fully beneath the surface."
+      ],
+      "urban": [
+        "Crowded market stalls and overturned carts create tight alleys with abundant half cover.",
+        "Tiled rooftops 15 feet up give archers elevated vantage points with fragile footing.",
+        "Open sewer grates and cellar doors allow swift flanking routes beneath the cobblestones.",
+        "Spilled lamp oil outside a workshop turns a narrow street corner into an instant fire trap.",
+        "City watch bells ring in the distance—fighting past round 4 draws armed patrols.",
+        "Hanging laundry lines and scaffolding obstruct flying movement across the courtyard."
+      ],
+      "desert": [
+        "Shifting dune crests count as difficult terrain uphill but allow swift sliding descents.",
+        "Blinding sandstorms cut visibility to 20 feet and impose disadvantage on sight-based Perception.",
+        "Sun-baked obsidian ridges radiate shimmering heat that penalizes heavy armor during long pursuits.",
+        "Hidden sinkholes beneath dry crust collapse under weight into 15-foot sandy pits.",
+        "Crumbling sandstone obelisks offer rare shade and cover but can topple if pushed.",
+        "Dry brush around a desert oasis ignites effortlessly into a fast-spreading smoke screen."
+      ],
+      "underdark": [
+        "Total darkness beyond light sources rewards darkvision ambushers lurking on cavern ledges.",
+        "Glowing bioluminescent fungi emit spore clouds (DC 12 Constitution save or poisoned briefly) when ruptured.",
+        "Bottomless subterranean chasms span the cavern, crossed only by narrow stone arches.",
+        "Echoing stalactite chambers carry loud combat noises down side tunnels, risking extra patrols.",
+        "Subterranean thermal vents hiss scalding steam along a predictable corridor every second round.",
+        "Slick damp limestone terraces force careful footing near steep drops into underground rivers."
+      ],
+      "coastal": [
+        "Surging tide waves sweep across low tidepools every other round, threatening to knock foes prone.",
+        "Barnacle-crusted rocks and wet kelp beds create slippery difficult terrain near the surf.",
+        "Sea spray and dense harbor fog lightly obscure targets more than 35 feet away.",
+        "Rotting pier planks creak and can break beneath Large creatures or explosive blasts.",
+        "Deep rip currents pull swimming combatants 15 feet seaward at the start of their turn.",
+        "Tethered cargo nets and dock cranes can be released to entangle creatures below."
+      ]
+    }
+  }
+}
