@@ -1,0 +1,2208 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "scoringModel": {
+    "name": "Semrush Blue-Ocean Opportunity Score",
+    "formula": "opportunityScore = round(us_volume / ((kd + 5) ** 2), 4)",
+    "hardThresholds": {
+      "maxKd": 40,
+      "minToolUsVolume": 500,
+      "minPresetUsVolume": 300
+    },
+    "sortOrder": "opportunityScore DESC, monthlyVolume DESC, kd ASC",
+    "dataSources": [
+      "Similarweb PRO (Global/US, Nov 2026 via 3ue)",
+      "Semrush GURU (US Database, Dec 2026 via 3ue)"
+    ],
+    "abandonedGoogleAllintitleReason": "放弃通过 Google allintitle: 实测 KGR，原因是 Google 针对高频 allintitle: 检索触发反爬人机校验（CAPTCHA），且不绕过安全验证是强制合规底线；改用 Semrush GURU 实测美国月搜索量与关键词难度（KD）构造加平滑常数（+5）的蓝海机会分，既消除 KD=0 除零异常，又兼顾搜索量体量与低竞争突围效率。"
+  },
+  "batchSize": {
+    "tools": 12,
+    "presets": 4
+  },
+  "stats": {
+    "totalItems": 51,
+    "toolsCount": 32,
+    "presetsCount": 19,
+    "pendingCount": 51,
+    "publishedCount": 0,
+    "toolsByCategory": {
+      "random": 14,
+      "games": 15,
+      "classroom": 2,
+      "grouping": 1
+    },
+    "presetsByParent": {
+      "diceRoller": 11,
+      "numberGenerator": 7,
+      "coinFlip": 1
+    },
+    "estimatedBatches": {
+      "toolsBatches": 2.67,
+      "presetsBatches": 4.75,
+      "fullMixedBatches": 2,
+      "totalCoveredBatchesForTools": 3,
+      "batch3Remainder": {
+        "tools": 8,
+        "presets": 4
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "tool:ship-name-generator",
+      "type": "tool",
+      "slug": "/ship-name-generator",
+      "toolId": "shipNameGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "ship name generator",
+      "monthlyVolume": 9900,
+      "kd": 9,
+      "cpc": 0.0,
+      "opportunityScore": 50.5102,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "支持输入 2–4 个名字或角色名，提供音节融合（Portmanteau）、首尾拼接、元音桥接、谐音反转与双语浪漫风格 5 种算法模式",
+          "按可读性/发音顺滑度（元辅音交替评分）对结果自动分级，支持按长度筛选、一键收藏对比与 TXT/CSV 导出",
+          "提供自定义前/后缀开关及 CP 默契标签卡片预览，支持隐私 Hash 链接分享而不上传输入姓名"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "5 种 CP/组合名融合算法与适用场景对比表",
+          "columns": [
+            "融合算法",
+            "切分规则",
+            "示例输入与输出",
+            "可读性特点",
+            "最佳适用场景"
+          ],
+          "comparisonAngle": "对比音节切分融合（Portmanteau）与机械截取拼接在发音顺滑度、名字识别度及多角色（3–4 人）组合中的优劣选型"
+        },
+        "algorithmOrData": "基于英语/多语言音节核（Vowel-Nucleus）启发式切分器与 bigram 音素顺滑度评分模型，结合 window.crypto.getRandomValues() 实现无偏采样与随机微调；100% 浏览器本地计算，用户输入姓名零上传。",
+        "relatedToolIds": [
+          "nameGenerator",
+          "fantasyNameGenerator",
+          "pairGenerator",
+          "usernameGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:gamertag-generator",
+      "type": "tool",
+      "slug": "/gamertag-generator",
+      "toolId": "gamertagGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "gamertag generator",
+      "monthlyVolume": 9900,
+      "kd": 13,
+      "cpc": 5.58,
+      "opportunityScore": 30.5556,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "内置 Xbox（12 字符）、PlayStation PSN（3–16 字符）、Steam/PC、Nintendo Switch 4 大平台字符规则实时校验器",
+          "支持按电竞硬核、赛博朋克、极简干净、搞笑整活、暗黑奇幻等 8 种风格筛选，并支持嵌入自定义关键词、控制是否加数字/下划线/Leet 变体",
+          "一次批量生成 12–24 个候选 ID，支持单项锁定词根重摇、长度滑块、收藏夹暂存及一键复制/导出 TXT"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "主流游戏平台 Gamertag 字符长度与符号规范对照表",
+          "columns": [
+            "游戏平台",
+            "长度限制",
+            "允许字符与空格规则",
+            "是否区分大小写",
+            "后缀/唯一性机制"
+          ],
+          "comparisonAngle": "对比 Gamertag（跨平台合规竞技昵称）与通用社交媒体 Username 在字符限制、可读性与辨识度上的选型差异"
+        },
+        "algorithmOrData": "离线精选 1,200+ 风格化词根/形容词/名词/动作词多维词库，通过 window.crypto.getRandomValues() 执行无偏拒绝对齐采样并逐条校验目标平台正则规则；100% 本地运行零上传。",
+        "relatedToolIds": [
+          "usernameGenerator",
+          "teamNameGenerator",
+          "fantasyNameGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:kingdom-name-generator",
+      "type": "tool",
+      "slug": "/kingdom-name-generator",
+      "toolId": "kingdomNameGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "kingdom name generator",
+      "monthlyVolume": 3600,
+      "kd": 6,
+      "cpc": 0.0,
+      "opportunityScore": 29.7521,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按地形与文化原型（高地北欧、沙漠帝国、海岛群邦、森林精灵、蒸汽工业、东方王朝）生成王国全称与短称",
+          "同步生成完整世界观档案卡片：政体类型（君主/议会/神权）、地理特征、首都名、纹章主色与治国格言，支持单项锁定重随",
+          "支持一次生成 6–12 个邻国列表构成大陆势力图谱，支持 Markdown/JSON/TXT 导出供跑团与小说使用"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "奇幻世界观 6 大文化/地形原型词根与政体命名参考表",
+          "columns": [
+            "文化/地形原型",
+            "常用前缀词根",
+            "常用后缀形态",
+            "典型政体头衔",
+            "适用作品风格"
+          ],
+          "comparisonAngle": "对比地貌命名法、王朝姓氏命名法与音素拼缀法在小说/D&D 世界观一致性构建中的选型建议"
+        },
+        "algorithmOrData": "基于多语系音素构词表（日耳曼/拉丁/凯尔特/阿拉伯/东亚风格音节库）与政体-地貌约束规则，使用 window.crypto.getRandomValues() 无偏组合生成；全部运算在浏览器本地完成。",
+        "relatedToolIds": [
+          "fantasyNameGenerator",
+          "planetGenerator",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/2d10",
+      "type": "preset",
+      "slug": "/dice-roller/2d10",
+      "toolId": "diceRoller",
+      "presetKey": "2d10",
+      "category": "games",
+      "primaryKeyword": "roll 2d10",
+      "monthlyVolume": 1900,
+      "kd": 4,
+      "cpc": 0.0,
+      "opportunityScore": 23.4568,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "开箱即掷 2 颗 10 面骰（2d10），同时提供「常规求和模式（2–20）」与「百分骰十位+个位模式（d100：1–100）」一键切换",
+          "实时展示单颗点数组合、总和、与理论期望 11 的偏差以及会话历史频次分布直方图",
+          "支持一键加修正值（+Modifier）、连掷 10 次与声音/震动开关"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "2d10 求和（2–20）精确概率分布与百分骰（d100）对照表",
+          "columns": [
+            "目标总和区间",
+            "组合数（共 100 种）",
+            "精确概率",
+            "累计概率（≥该值）",
+            "常见桌面 RPG 用途"
+          ],
+          "comparisonAngle": "对比 2d10 钟形/三角形分布（均值 11，极值仅 1%）与 1d20 均匀分布（每点 5%）在检定稳定性与暴击率上的核心差异"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 拒绝对齐独立生成两颗 1–10 均匀整数，支持求和与十位×10+个位百分骰映射；全部在浏览器本地执行零上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:band-name-generator",
+      "type": "tool",
+      "slug": "/band-name-generator",
+      "toolId": "bandNameGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "band name generator",
+      "monthlyVolume": 8100,
+      "kd": 14,
+      "cpc": 1.04,
+      "opportunityScore": 22.4377,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "覆盖 10 大音乐流派（独立摇滚、重金属、朋克、爵士、合成波/电音、民谣、说唱、流行、后摇、蓝调）的专属意象词库",
+          "支持按词数（单词/双词/The + 复数/短语式）与头韵/押韵偏好筛选，并可嵌入用户自定义主题词",
+          "每条乐队名附带随机生成的首张专辑概念名与风格标签，支持收藏对比、批量导出 TXT/CSV"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "主流音乐流派乐队命名语法结构与代表特征表",
+          "columns": [
+            "音乐流派",
+            "高频命名句式",
+            "核心意象词域",
+            "推荐词数",
+            "视觉与记忆点特征"
+          ],
+          "comparisonAngle": "对比抽象隐喻型、The+复数经典型与单字自造词型乐队名在流媒体检索重名率与品牌延展性上的选型"
+        },
+        "algorithmOrData": "内置按 10 大曲风标注的 1,500+ 意象词与 8 种语法模板引擎，配合首字母头韵匹配器及 window.crypto.getRandomValues() 均匀抽样；纯前端离线运行，零数据上传。",
+        "relatedToolIds": [
+          "songGenerator",
+          "chordProgressionGenerator",
+          "teamNameGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:dnd-shop-generator",
+      "type": "tool",
+      "slug": "/dnd-shop-generator",
+      "toolId": "dndShopGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "dnd shop generator",
+      "monthlyVolume": 590,
+      "kd": 1,
+      "cpc": 1.55,
+      "opportunityScore": 16.3889,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "支持选择 8 类跑团商店（铁匠铺、炼金药房、魔法杂货店、旅馆酒馆、黑市走私、制革裁缝、书卷法术店、冒险补给站）与聚落规模（村落/城镇/主城/黑市）",
+          "自动生成店名、店主种族与性格怪癖、店内传闻钩子以及 8–20 件带稀有度、重量与金币（GP/SP/CP）实时定价的货架库存表",
+          "支持价格浮动系数（0.7x 折扣到 1.5x 战时溢价）一键重算、单个商品刷新以及 Markdown/TXT 跑团笔记导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "D&D 5e 聚落规模与商店库存上限及定价系数对照表",
+          "columns": [
+            "聚落规模",
+            "推荐商店库存数",
+            "最高魔法物品稀有度",
+            "物价浮动区间",
+            "店主资金上限（GP）"
+          ],
+          "comparisonAngle": "对比固定官方价目表、随机浮动黑市定价与聚落稀缺度加权库存 3 种跑团经济管理模式的适用场景"
+        },
+        "algorithmOrData": "基于 D&D 5e SRD 开放规则物品稀有度分级表与聚落权重分布，采用 window.crypto.getRandomValues() 驱动加权抽样与价格扰动；全部数据离线内置，100% 本地零上传。",
+        "relatedToolIds": [
+          "dndDiceRoller",
+          "dndStatRoller",
+          "fantasyNameGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-nba-player-generator",
+      "type": "tool",
+      "slug": "/random-nba-player-generator",
+      "toolId": "randomNbaPlayerGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "random nba player generator",
+      "monthlyVolume": 3600,
+      "kd": 10,
+      "cpc": 0.0,
+      "opportunityScore": 16.0,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "内置精选历史名宿与现役球星离线数据库，支持按位置（PG/SG/SF/PF/C）、年代（1980s–2020s）、东西部联盟、全明星/冠军荣誉多维筛选",
+          "提供「单人随机抽取」「随机组建 5 人标准首发阵容（无重复位置）」「球星猜谜（隐藏姓名仅展示生涯提示）」3 种玩法模式",
+          "支持去重抽签、结果历史记录与一键复制阵容文本用于 2K 挑战、梦幻篮球或球迷聚会"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "NBA 五大场上位置职责与随机建队配置参考表",
+          "columns": [
+            "位置代码",
+            "位置名称",
+            "核心战术职责",
+            "典型身高区间",
+            "常见随机挑战玩法"
+          ],
+          "comparisonAngle": "对比「全位置自由抽签」与「按 PG/SG/SF/PF/C 锁定位置组建五人首发」在 NBA 2K 挑战和梦幻选秀中的平衡性差异"
+        },
+        "algorithmOrData": "内置结构化 NBA 球员元数据离线库（位置、效力时代、分区与荣誉标签），基于 window.crypto.getRandomValues() 实现 Fisher-Yates 无偏洗牌与按位置分层抽样；纯浏览器本地运行。",
+        "relatedToolIds": [
+          "nbaTeamGenerator",
+          "randomLineupGenerator",
+          "draftOrderGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d4",
+      "type": "preset",
+      "slug": "/dice-roller/d4",
+      "toolId": "diceRoller",
+      "presetKey": "d4",
+      "category": "games",
+      "primaryKeyword": "roll d4",
+      "monthlyVolume": 8100,
+      "kd": 21,
+      "cpc": 0.0,
+      "opportunityScore": 11.9822,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为四面体（d4，1–4 点）优化的即点即掷工具，提供经典三角锥视觉动效与快捷键（Space）连掷",
+          "支持快速切换 1d4 / 2d4 / 3d4 / 4d4（适配 D&D 匕首伤害、魔法飞弹、治疗药水与祝福术加值），支持附加固定修正值",
+          "实时统计历史总和、均值与各点数出现频次，支持一键复制战报"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1d4 至 4d4 伤害/治疗掷骰期望值、极值与 D&D 5e 常见技能对照表",
+          "columns": [
+            "骰子表达式",
+            "最小值–最大值",
+            "数学期望值",
+            "极值出现概率",
+            "D&D 5e 典型应用场景"
+          ],
+          "comparisonAngle": "对比 1d4 均匀分布（期望 2.5）与叠加多颗 d4（如 2d4+2 治疗药水）在最低保底伤害与方差收敛上的差异"
+        },
+        "algorithmOrData": "调用 window.crypto.getRandomValues() 配合拒绝对齐采样生成严格无偏的 1–4 整数（每面精确 25% 概率）；纯前端本地运算零上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "numberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:dnd-encounter-generator",
+      "type": "tool",
+      "slug": "/dnd-encounter-generator",
+      "toolId": "dndEncounterGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "dnd encounter generator",
+      "monthlyVolume": 720,
+      "kd": 3,
+      "cpc": 1.38,
+      "opportunityScore": 11.25,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "输入冒险小队人数（1–8 人）与角色等级（1–20 级），按 D&D 5e SRD 规则自动计算 Easy / Medium / Hard / Deadly 四档 XP 阈值",
+          "支持按地形生态（地牢、森林、沼泽、山脉、城市、荒漠、幽暗地域）与目标难度筛选，自动组合多怪物遭遇并应用怪物数量乘数（1x–4x）",
+          "同步生成地形环境危机、开场态势与非战斗解决思路，支持重新平衡单个怪物并导出完整 DM 战斗速查卡"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "D&D 5e 角色等级 XP 难度阈值与怪物数量乘数速查表",
+          "columns": [
+            "小队/怪物参数",
+            "Easy（轻松）",
+            "Medium（中等）",
+            "Hard（困难）",
+            "Deadly（致命）"
+          ],
+          "comparisonAngle": "对比单只高 CR Boss 战、混合小怪群战与分波增援战在行动经济（Action Economy）和队伍消耗上的设计差异"
+        },
+        "algorithmOrData": "严格实现 D&D 5e SRD 遭遇 XP 预算与怪物数量乘数算法，在本地 SRD 怪物池中通过 window.crypto.getRandomValues() 进行满足预算约束的组合采样；100% 浏览器本地计算零上传。",
+        "relatedToolIds": [
+          "dndDiceRoller",
+          "dndStatRoller",
+          "diceRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:imei-generator",
+      "type": "tool",
+      "slug": "/imei-generator",
+      "toolId": "imeiGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "imei generator",
+      "monthlyVolume": 8100,
+      "kd": 23,
+      "cpc": 0.0,
+      "opportunityScore": 10.3316,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按真实标准 15 位 IMEI 结构（8 位 TAC 机型前缀 + 6 位 SNR 序列号 + 1 位 Luhn 校验位）批量生成 1–100 个合规测试号",
+          "支持按虚拟测试品牌/TAC 预设筛选或自定义 8 位 TAC 前缀，并内置「IMEI 结构拆解与 Luhn 校验器」即时验证任意号码合法性",
+          "醒目标注 QA/数据库/表单校验专用合规声明，支持 TXT / CSV / JSON 一键导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "15 位 IMEI 与 16 位 IMEISV 字段结构及 Luhn 校验步骤表",
+          "columns": [
+            "字段名称",
+            "位次范围",
+            "长度",
+            "含义说明",
+            "生成/校验规则"
+          ],
+          "comparisonAngle": "对比标准 15 位 IMEI（含 Luhn 校验位）、16 位 IMEISV（含软件版本号）与 MEID（CDMA 标识）在移动端 QA 测试中的应用差异"
+        },
+        "algorithmOrData": "使用 window.crypto.getRandomValues() 生成 6 位随机序列号，结合标准 ISO/IEC 7812 Luhn（Mod-10）校验位算法计算第 15 位校验码；全过程浏览器本地离线执行，严禁且不会查询或上传真实设备数据。",
+        "relatedToolIds": [
+          "macAddressGenerator",
+          "uuidGenerator",
+          "randomPhoneNumberGenerator",
+          "stringGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-meal-generator",
+      "type": "tool",
+      "slug": "/random-meal-generator",
+      "toolId": "randomMealGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random meal generator",
+      "monthlyVolume": 590,
+      "kd": 3,
+      "cpc": 1.3,
+      "opportunityScore": 9.2188,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按餐次（早餐/午餐/晚餐/加餐）、饮食偏好（常规/素食/纯素/低碳高蛋白/无麸质/地中海）与烹饪时长（15/30/60 分钟）精准筛选完整餐食",
+          "提供「单餐完整搭配（主食+蛋白质+蔬菜+饮品）」与「一周 7 天膳食计划表」双模式，支持单天/单道锁定重摇",
+          "支持生成配套简易采购食材清单，一键复制或导出 Markdown/TXT 菜单"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "6 种常见饮食模式宏量结构与备餐时长对比表",
+          "columns": [
+            "饮食模式",
+            "主食/碳水特征",
+            "核心蛋白来源",
+            "典型备餐耗时",
+            "适合人群与场景"
+          ],
+          "comparisonAngle": "对比「单品随机食物抽签」与「结构化完整餐食/周计划生成」在营养均衡性、去重控制和日常备餐执行率上的差异"
+        },
+        "algorithmOrData": "内置结构化膳食组合库（200+ 完整菜式并标注饮食禁忌、餐次、耗时与核心食材），通过 window.crypto.getRandomValues() 实现无重复周计划洗牌与约束抽样；100% 本地运行零上传。",
+        "relatedToolIds": [
+          "foodGenerator",
+          "workoutGenerator",
+          "choreWheel"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:twister-spinner",
+      "type": "tool",
+      "slug": "/twister-spinner",
+      "toolId": "twisterSpinner",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "twister spinner",
+      "monthlyVolume": 4400,
+      "kd": 17,
+      "cpc": 0.24,
+      "opportunityScore": 9.0909,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "1:1 视觉转盘交互：精准随机指向「左手 / 右手 / 左脚 / 右脚」×「红 / 蓝 / 黄 / 绿」16 格经典盘面，附带高辨识度肢体图标与色块",
+          "支持 Web Speech API 多语言语音自动播报与自动轮转计时器（5s / 8s / 12s / 15s 间隔），无需裁判也能解放双手全员参与",
+          "支持开启「悬空 / 自选颜色」进阶规则变体、全屏投影模式与最近 10 轮历史动作日志"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "经典扭扭乐 16 格动作概率分布与进阶变体规则对照表",
+          "columns": [
+            "规则模式",
+            "有效盘面格数",
+            "单格理论概率",
+            "特殊动作格",
+            "推荐游玩人数与场景"
+          ],
+          "comparisonAngle": "对比实体硬纸板转盘（易受力不均产生偏差）、人工裁判口令与密码学随机自动语音转盘在公平性与聚会体验上的差异"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 拒绝对齐采样实现 16 格（或含进阶特殊格的 20/24 格）严格均匀分布，配合浏览器原生 Web Speech API 本地语音合成；零网络依赖与零隐私上传。",
+        "relatedToolIds": [
+          "spinWheel",
+          "classroomTimer",
+          "truthOrDareWheel"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:paranoia-questions",
+      "type": "tool",
+      "slug": "/paranoia-questions",
+      "toolId": "paranoiaQuestions",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "paranoia questions",
+      "monthlyVolume": 5400,
+      "kd": 20,
+      "cpc": 0.0,
+      "opportunityScore": 8.64,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "内置完整 Paranoia 耳语派对游戏流程：抽取问题→耳语回答→内置 50/50 虚拟抛硬币（或自定义揭秘概率）决定是否公开原问题",
+          "提供 4 档氛围分级（破冰温和 / 朋友爆笑 / 深度真心 / 派对进阶），支持玩家名单录入自动轮转提问者与被提问者",
+          "支持防重复发牌队列、自定义题库追加（隐私 Hash 分享）与全屏聚会卡片模式"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "Paranoia 派对玩法 4 档尺度分级与抛硬币揭秘机制对比表",
+          "columns": [
+            "氛围分级",
+            "问题风格特点",
+            "适用聚会关系",
+            "推荐揭秘概率",
+            "破冰/升温建议"
+          ],
+          "comparisonAngle": "对比 Paranoia、Most Likely To 与 Truth or Dare 三种经典派对游戏在悬念机制、社交压力与人数适配上的选型差异"
+        },
+        "algorithmOrData": "离线内置 200+ 分级原创派对问题库，使用 window.crypto.getRandomValues() 进行 Fisher-Yates 无重复发牌与 50/50 独立抛硬币判定；支持 privateHash 本地保存自定义问题，零服务端上传。",
+        "relatedToolIds": [
+          "mostLikelyTo",
+          "neverHaveIEver",
+          "truthOrDare",
+          "coinFlip"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d6",
+      "type": "preset",
+      "slug": "/dice-roller/d6",
+      "toolId": "diceRoller",
+      "presetKey": "d6",
+      "category": "games",
+      "primaryKeyword": "roll d6",
+      "monthlyVolume": 9900,
+      "kd": 31,
+      "cpc": 0.0,
+      "opportunityScore": 7.6389,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "开箱即掷标准六面骰（1d6，1–6 点），提供逼真点阵骰面动效、防误触一键重掷与快捷键支持",
+          "支持即时切换 1 颗至 6 颗 d6 联动对比、记录连掷历史走势与单点出现占比统计",
+          "适合棋盘游戏（大富翁/卡坦岛/飞行棋）、课堂概率实验与桌面 RPG 武器伤害检定"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "标准单颗六面骰（1d6）基础概率及与多颗 d6 期望对比表",
+          "columns": [
+            "投掷规格",
+            "结果空间数",
+            "最小/均值/最大",
+            "单点/中位概率",
+            "代表桌游与教学场景"
+          ],
+          "comparisonAngle": "对比 1d6 离散均匀分布（每面 16.67%）与 2d6/3d6 中心聚集分布在棋盘移动步数与属性检定中的体验差异"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 消除模偏差（Rejection Sampling）生成严格等概率 1–6 点数；100% 浏览器本地离线运行。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "coinFlip"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:morse-code-generator",
+      "type": "tool",
+      "slug": "/morse-code-generator",
+      "toolId": "morseCodeGenerator",
+      "presetKey": null,
+      "category": "classroom",
+      "primaryKeyword": "morse code generator",
+      "monthlyVolume": 12100,
+      "kd": 35,
+      "cpc": 0.0,
+      "opportunityScore": 7.5625,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "支持文本 ↔ 国际摩斯电码（ITU-R M.1677）实时双向转换，并内置「随机呼号/练习句生成」与「听写解码测验」模式",
+          "集成 Web Audio API 正弦波蜂鸣发声（可调 WPM 语速 5–30、Farnsworth 间隔、音调频率 400–900 Hz）及同步视觉闪光灯信号",
+          "支持生成并下载标准 WAV 音频文件、一键复制点划符号（支持自定义 `.`/`-` 或 `·`/`—` 样式）"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "国际摩斯电码（ITU-R）A–Z、0–9 及常用标点与时序单位速查表",
+          "columns": [
+            "字符类别",
+            "字符",
+            "摩斯编码",
+            "时序单位长度（Dit）",
+            "助记/呼号示例"
+          ],
+          "comparisonAngle": "对比标准 PARIS 计速法与 Farnsworth 字符高速+长间隔训练法在初学者记忆效率与业余无线电听抄中的选型差异"
+        },
+        "algorithmOrData": "严格遵循 ITU-R M.1677 国际摩斯电码表与 1:3:7（点:划:词间隔）标准时序，利用 Web Audio API 本地合成 PCM/WAV 音频并结合 window.crypto.getRandomValues() 抽取练习词句；100% 浏览器本地运行。",
+        "relatedToolIds": [
+          "letterGenerator",
+          "stringGenerator",
+          "randomRomanNumeralGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-flag-generator",
+      "type": "tool",
+      "slug": "/random-flag-generator",
+      "toolId": "randomFlagGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random flag generator",
+      "monthlyVolume": 1900,
+      "kd": 13,
+      "cpc": 0.0,
+      "opportunityScore": 5.8642,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "内置全部 195 个主权国家高清矢量 SVG 国旗，支持按大洲（6 大洲）、国旗主色（红/蓝/绿/黄/白/黑）与构图类型（三色/十字/星月/条纹）多维筛选",
+          "提供「随机探索卡片（含国家/首都/大洲/设计比例与色彩含义）」和「国旗竞猜测验模式（看旗猜国名、计时连胜计分）」双模式",
+          "支持一次抽取 1–20 面不重复国旗用于地理课堂测验或设计配色灵感"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "世界各国国旗常见构图类型、比例规范与典型代表对照表",
+          "columns": [
+            "构图/比例类别",
+            "典型纵横比",
+            "视觉特征",
+            "代表国家示例",
+            "地理记忆要点"
+          ],
+          "comparisonAngle": "对比「按大洲探索」与「按色彩/构图相似性对比辨识」两种地理课堂国旗记忆方法的准确率提升效果"
+        },
+        "algorithmOrData": "离线内置 195 国标准化矢量旗帜数据与色彩/构图标签，采用 window.crypto.getRandomValues() 执行 Fisher-Yates 无重复抽取与测验干扰项生成；全量资源本地渲染零上传。",
+        "relatedToolIds": [
+          "countryGenerator",
+          "cityGenerator",
+          "stateGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d3",
+      "type": "preset",
+      "slug": "/dice-roller/d3",
+      "toolId": "diceRoller",
+      "presetKey": "d3",
+      "category": "games",
+      "primaryKeyword": "roll d3",
+      "monthlyVolume": 1300,
+      "kd": 10,
+      "cpc": 0.0,
+      "opportunityScore": 5.7778,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为三面虚拟骰（d3，1–3 点）设计，支持即时单掷或批量投掷（1d3–6d3），省去实体 d6 除以 2 向上取整的心算换算",
+          "同步展示 d6 映射对照提示（1–2→1，3–4→2，5–6→3）与历史三面占比均衡条",
+          "广泛用于战锤（Warhammer 40K）多伤武器、克苏鲁（CoC）理智检定与三选一快速决策"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "d3 虚拟三面骰与实体 d6 换算规则及多颗 d3 概率分布表",
+          "columns": [
+            "掷骰规格",
+            "可能点数范围",
+            "数学期望值",
+            "对应实体 d6 换算法",
+            "典型战棋/TRPG 场景"
+          ],
+          "comparisonAngle": "对比直接由加密随机算法生成 d3（精确 33.33% 每面）与实体 d6 取半换算在战棋多伤判定中的速度与无偏性"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 执行拒绝对齐采样生成严格均匀的 1、2、3 整数（各占 1/3 概率）；100% 本地离线运行。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "numberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-15",
+      "type": "preset",
+      "slug": "/random-number-generator/1-15",
+      "toolId": "numberGenerator",
+      "presetKey": "1-15",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-15",
+      "monthlyVolume": 1300,
+      "kd": 10,
+      "cpc": 0.0,
+      "opportunityScore": 5.7778,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–15 范围开箱即抽，支持单抽、批量抽取（2–15 个不重复）以及「打乱 1–15 完整顺序」模式",
+          "内置小班分组/抽奖常用防重复排除池（已抽数字自动高亮划掉），支持历史记录与一键重置",
+          "支持点击数字大屏展示与 TXT/CSV 结果复制"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–15 范围单抽概率、无放回连续抽签概率与典型应用场景表",
+          "columns": [
+            "抽取模式",
+            "样本空间大小",
+            "单次命中概率",
+            "数学期望值",
+            "常见应用（桌球/小班/抽奖）"
+          ],
+          "comparisonAngle": "对比「有放回独立抽签（允许重复）」与「无放回洗牌抽签（1–15 逐一不重复）」在 15 球台球排序与小班点名中的公平性差异"
+        },
+        "algorithmOrData": "使用 window.crypto.getRandomValues() 拒绝对齐采样（单抽精确 1/15 ≈ 6.67%）及 Fisher-Yates 无偏洗牌（无重复批量抽签）；纯本地计算零上传。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "numberWheel",
+          "bingoNumberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:would-you-rather-questions-for-work",
+      "type": "tool",
+      "slug": "/would-you-rather-questions-for-work",
+      "toolId": "wouldYouRatherWork",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "would you rather questions for work",
+      "monthlyVolume": 2900,
+      "kd": 18,
+      "cpc": 0.04,
+      "opportunityScore": 5.482,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为职场安全（100% SFW）设计的 180+ 两难破冰题库，按场景细分为远程办公、敏捷站会、全员团建、高管/跨部门沟通、职场幽默 5 大类",
+          "支持一键开启「会议投票计数器（选项 A vs 选项 B 实时比例条）」「随机点名回答」与「1–5 分钟快速破冰倒计时」",
+          "支持全屏投屏（适配 Zoom/Teams/Slack 屏幕共享）、批量导出 5/10 题会议议程包与零重复队列"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "5 类职场会议场景破冰问题时长与安全边界参考表",
+          "columns": [
+            "职场场景",
+            "推荐题数",
+            "预计耗时",
+            "话题安全边界",
+            "互动形式建议"
+          ],
+          "comparisonAngle": "对比职场两难选择题（低表达门槛、天然分阵营）与开放式破冰问答题在跨文化/内向型团队中的参与率差异"
+        },
+        "algorithmOrData": "离线维护 180+ 经职场礼仪筛选的 SFW 题目，利用 window.crypto.getRandomValues() 实现无重复发题与随机点名；投票统计与自定义名单仅存浏览器内存，绝不上传企业信息。",
+        "relatedToolIds": [
+          "wouldYouRather",
+          "icebreakerQuestions",
+          "questionGenerator",
+          "namePicker"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:vin-generator",
+      "type": "tool",
+      "slug": "/vin-generator",
+      "toolId": "vinGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "vin generator",
+      "monthlyVolume": 1300,
+      "kd": 11,
+      "cpc": 0.0,
+      "opportunityScore": 5.0781,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "严格按 ISO 3779 / SAE J853 标准生成 17 位合法测试 VIN（自动排除易混淆字母 I、O、Q），实时计算并高亮第 9 位加权模 11 校验位",
+          "支持选择区域/WMI 前缀预设、车型年份码（第 10 位）与批量生成 1–100 条，同时内置「VIN 校验与字段解析器」逐段拆解 WMI/VDS/VIS",
+          "明确标注仅限软件开发、保险/汽配表单校验与数据库脱敏测试，支持 CSV / JSON / TXT 导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "ISO 3779 17 位 VIN 结构分段、字符权重与年份码对照表",
+          "columns": [
+            "位次区间",
+            "分段名称",
+            "位数",
+            "编码规则",
+            "禁用字符/校验逻辑"
+          ],
+          "comparisonAngle": "对比 ISO 3779 北美强制第 9 位校验位规范与欧洲部分非强制校验位格式在表单正则验证中的差异"
+        },
+        "algorithmOrData": "基于 ISO 3779 字符转译映射表与固定位置权重数组 [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] 模 11 计算第 9 位校验码（余 10 记为 X），随机位由 window.crypto.getRandomValues() 生成；100% 本地离线零上传。",
+        "relatedToolIds": [
+          "macAddressGenerator",
+          "randomJsonGenerator",
+          "stringGenerator",
+          "uuidGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/2d4",
+      "type": "preset",
+      "slug": "/dice-roller/2d4",
+      "toolId": "diceRoller",
+      "presetKey": "2d4",
+      "category": "games",
+      "primaryKeyword": "roll 2d4",
+      "monthlyVolume": 720,
+      "kd": 7,
+      "cpc": 0.0,
+      "opportunityScore": 5.0,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 2 颗四面骰（2d4，总和 2–8）一键投掷，默认提供快速 `+2` 修正开关（直达 D&D 5e 标准治疗药水 2d4+2 规则）",
+          "实时拆分显示两颗 d4 独立点数、求和结果、修正后总值及历史分布统计",
+          "支持连掷记录与一键切换至 1d4 / 3d4 / 4d4"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "2d4（总和 2–8）完整 16 种组合精确概率与 1d8 分布对比表",
+          "columns": [
+            "总和点数",
+            "组合方式数",
+            "精确概率",
+            "带 +2 治疗药水结果",
+            "累计 ≥ 该点数概率"
+          ],
+          "comparisonAngle": "对比 2d4（范围 2–8、均值 5.0、极值各 6.25%）与 1d8（范围 1–8、均值 4.5、每点 12.5%）在 RPG 稳定输出中的数学差异"
+        },
+        "algorithmOrData": "调用 window.crypto.getRandomValues() 独立无偏生成两颗 1–4 整数并实时求和与叠加固定修正值；全部本地计算零上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:oc-generator",
+      "type": "tool",
+      "slug": "/oc-generator",
+      "toolId": "ocGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "oc generator",
+      "monthlyVolume": 4400,
+      "kd": 25,
+      "cpc": 2.76,
+      "opportunityScore": 4.8889,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "面向同人、插画与小说创作者的一站式原创角色（OC）设定生成器：涵盖画风/世界观、性别与体型、发色/瞳色/服装主色 5 色 HEX 色板、标志配饰、性格反差与背景钩子",
+          "支持按模块独立锁定（如锁定外貌色板仅重随性格与技能），并自动生成可视化的角色色卡与人物关系标签",
+          "支持一键导出完整 Markdown / JSON 角色卡或保存至本地收藏夹，方便绘画约稿与世界观归档"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "OC 原创角色设计 6 大核心维度与视觉色板配色规范表",
+          "columns": [
+            "设定维度",
+            "核心子属性",
+            "常见题材变体",
+            "绘画/写作作用",
+            "冲突设计技巧"
+          ],
+          "comparisonAngle": "对比「视觉导向 OC 设定卡（含色板与服装剪影）」与「纯文本随机角色简介」在插画约稿、人设辨识度与二次创作中的效率差异"
+        },
+        "algorithmOrData": "基于多维度人设特征矩阵与 HSL 色彩和谐算法（互补/邻近/分裂互补色板生成），使用 window.crypto.getRandomValues() 无偏组合各模块并支持字段级锁定重随；100% 浏览器本地处理。",
+        "relatedToolIds": [
+          "characterGenerator",
+          "colorPaletteGenerator",
+          "drawingGenerator",
+          "powerGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-anime-generator",
+      "type": "tool",
+      "slug": "/random-anime-generator",
+      "toolId": "randomAnimeGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "random anime generator",
+      "monthlyVolume": 1900,
+      "kd": 16,
+      "cpc": 0.0,
+      "opportunityScore": 4.3084,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "内置精选高口碑经典与热门番剧离线片单，支持按题材（热血/奇幻/悬疑/治愈/科幻/恋爱/运动）、年代（1990s–2020s）、集数规模（季番 12 集 / 半年番 24 集 / 长篇 / 剧场版）与完结状态筛选",
+          "提供「今晚看什么一键抽番」「3/5 部补番清单批量生成」与「看过/跳过防重复排除列表」",
+          "每张番剧卡片展示题材标签、年代、集数与一句话无剧透亮点，支持导出个人待看清单"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "番剧篇幅分类、受众人口标签与补番耗时参考表",
+          "columns": [
+            "番剧分类/篇幅",
+            "常见集数区间",
+            "单部总耗时估算",
+            "典型叙事节奏",
+            "适合观看场景"
+          ],
+          "comparisonAngle": "对比按「人口受众分类（少年/青年/少女/女性）」与按「题材+集数预算」筛选番剧在降低选片疲劳度上的差异"
+        },
+        "algorithmOrData": "离线维护 180+ 精选番剧结构化索引（题材、年代、集数、完结状态与无剧透简介），通过 window.crypto.getRandomValues() 执行无偏条件过滤抽样；用户待看记录仅存本地 localStorage，零上传。",
+        "relatedToolIds": [
+          "movieGenerator",
+          "songGenerator",
+          "bookGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-18",
+      "type": "preset",
+      "slug": "/random-number-generator/1-18",
+      "toolId": "numberGenerator",
+      "presetKey": "1-18",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-18",
+      "monthlyVolume": 720,
+      "kd": 8,
+      "cpc": 0.0,
+      "opportunityScore": 4.2604,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–18 整数范围开箱即用，天然契合 18 洞高尔夫抽洞、18 人小组抽签与桌面战棋/卡牌编号抽取",
+          "支持「单次抽取」「批量无重复抽取（如随机排布 18 洞顺序）」与「已抽排除池」模式",
+          "实时显示历史记录、已抽计数与剩余池数量，支持一键复制排序结果"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–18 随机整数概率特征与高频 18 单元场景对照表",
+          "columns": [
+            "使用场景",
+            "推荐抽取模式",
+            "单号概率 / 排列数",
+            "常见分组或抽签需求",
+            "防重复建议"
+          ],
+          "comparisonAngle": "对比 1–18 范围均匀单抽（5.56% 每号）与 3d6（范围 3–18 的钟形分布）在概率形态与适用场景上的本质区别"
+        },
+        "algorithmOrData": "基于 window.crypto.getRandomValues() 拒绝对齐采样实现 1–18 严格均匀分布（每数精确 1/18），批量无重复采用 Fisher-Yates 洗牌；纯本地离线运行。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "numberWheel",
+          "listRandomizer"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d8",
+      "type": "preset",
+      "slug": "/dice-roller/d8",
+      "toolId": "diceRoller",
+      "presetKey": "d8",
+      "category": "games",
+      "primaryKeyword": "roll d8",
+      "monthlyVolume": 4400,
+      "kd": 28,
+      "cpc": 0.0,
+      "opportunityScore": 4.0404,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "开箱即掷八面体（1d8，1–8 点），提供清晰八面骰视觉呈现与空格快捷键连掷",
+          "支持一键切换 1d8–6d8、附加攻击/伤害修正值（适配 D&D 长剑/长弓/轻弩/牧师治疗术）以及暴击翻倍掷骰快捷按钮",
+          "实时记录会话历史点数、平均值与 1–8 频次分布"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1d8 至 4d8 期望值、极值概率与 D&D 5e 武器/法术对照表",
+          "columns": [
+            "表达式",
+            "点数区间",
+            "数学期望值",
+            "满伤概率",
+            "典型武器/法术/生命骰"
+          ],
+          "comparisonAngle": "对比 1d8（均值 4.5，单手长剑/长弓）与 2d4（均值 5.0）在单次上限相同情况下均值与下限的战术权衡"
+        },
+        "algorithmOrData": "采用 window.crypto.getRandomValues() 无偏采样 1–8 整数（每面精确 12.5% 概率，无模运算偏差）；全部在浏览器本地完成。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d10",
+      "type": "preset",
+      "slug": "/dice-roller/d10",
+      "toolId": "diceRoller",
+      "presetKey": "d10",
+      "category": "games",
+      "primaryKeyword": "roll d10",
+      "monthlyVolume": 4400,
+      "kd": 29,
+      "cpc": 0.0,
+      "opportunityScore": 3.8062,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "开箱即掷十面骰（1d10），支持在「标准 1–10 编号」与「0–9 / 00–90 十位百分骰编号」显示模式间一键切换",
+          "支持快速连掷 1d10–10d10（兼容黑暗世界 World of Darkness d10 骰池成功数统计模式，可设目标难度阈值）",
+          "展示历史总和、均值及骰池成功次数计数"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "d10 三种桌面规则读法（1–10 / 0–9 / 00–90）与成功池概率表",
+          "columns": [
+            "读法模式",
+            "面值标注",
+            "单面概率",
+            "主要适配规则系统",
+            "常见注意事项"
+          ],
+          "comparisonAngle": "对比单颗 1d10 求和检定（如 D&D 重型武器伤害）与多颗 d10 成功阈值骰池（如吸血鬼/WoD）的概率曲线差异"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 拒绝对齐采样实现 10 面精确等概率（10% 每面），骰池成功计数在前端毫秒级实时统计；零数据上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "numberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:book-title-generator",
+      "type": "tool",
+      "slug": "/book-title-generator",
+      "toolId": "bookTitleGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "book title generator",
+      "monthlyVolume": 5400,
+      "kd": 34,
+      "cpc": 1.63,
+      "opportunityScore": 3.5503,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "支持 10 大图书品类（奇幻、科幻、悬疑惊悚、言情、历史、非虚构/商业、自我成长、恐怖、青少年 YA、诗歌散文）的专属书名句式引擎",
+          "支持输入 1–2 个主角/核心意象关键词自动嵌入句式，并提供主标题 + 副标题（特别适合非虚构类图书）成对生成",
+          "支持按字数长度（极简 1–2 词 / 经典短语 / 完整句式）过滤、批量生成 10 个方案、收藏星标与一键导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "10 大图书流派高频畅销书名结构与副标题策略对照表",
+          "columns": [
+            "图书流派",
+            "高频主标题模板",
+            "是否需要副标题",
+            "推荐词数范围",
+            "读者心理钩子"
+          ],
+          "comparisonAngle": "对比「意象隐喻式（小说/奇幻）」「悬念问题式（悬疑）」与「价值承诺+副标题式（非虚构）」3 类书名的点击转化特点"
+        },
+        "algorithmOrData": "内置按 10 大出版流派分类的语法模板库与 2,000+ 文学意象词库，利用 window.crypto.getRandomValues() 无偏匹配词性与韵律并动态拼接用户关键词；纯前端本地生成，保护作者未公开书稿创意零上传。",
+        "relatedToolIds": [
+          "writingPromptGenerator",
+          "bookGenerator",
+          "wordGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-zip-code-generator",
+      "type": "tool",
+      "slug": "/random-zip-code-generator",
+      "toolId": "randomZipCodeGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random zip code generator",
+      "monthlyVolume": 880,
+      "kd": 12,
+      "cpc": 0.0,
+      "opportunityScore": 3.045,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "覆盖美国 50 州 + 华盛顿特区真实有效 5 位 ZIP 区间与大都市区样例，支持按州、区域（东北/中西部/南部/西部）与时区精准筛选",
+          "支持一键切换标准 5 位 ZIP 或 9 位 ZIP+4 格式，每条结果同步展示对应州缩写、代表城市、邮编首数字大区与时区",
+          "支持一次生成 1–50 条不重复测试邮编，提供 CSV / JSON / TXT 导出用于电商运费计算、表单校验与地理分区测试"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "美国 USPS 邮编首数字（0–9）地理大区与典型州对照表",
+          "columns": [
+            "首数字前缀",
+            "覆盖地理大区",
+            "代表州缩写",
+            "主要时区",
+            "邮编区间示例"
+          ],
+          "comparisonAngle": "对比标准 5 位 ZIP（投递邮局级）与 ZIP+4（街区/楼栋级）在电商地址表单校验与物流计费测试中的使用差异"
+        },
+        "algorithmOrData": "基于 USPS 公开 5 位邮编有效段与州/城市映射表，使用 window.crypto.getRandomValues() 在有效区间内执行无偏抽样，ZIP+4 后 4 位按规则生成测试扩展码；全部本地离线运行零上传。",
+        "relatedToolIds": [
+          "stateGenerator",
+          "coordinateGenerator",
+          "randomPhoneNumberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:dnd-character-generator",
+      "type": "tool",
+      "slug": "/dnd-character-generator",
+      "toolId": "dndCharacterGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "dnd character generator",
+      "monthlyVolume": 3600,
+      "kd": 31,
+      "cpc": 0.98,
+      "opportunityScore": 2.7778,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "一键生成可直接上桌的 D&D 5e SRD 完整角色卡：种族、职业、背景、阵营、6 维属性（支持 4d6 drop lowest / Standard Array / Point Buy 三种分配法）",
+          "自动叠加种族属性加值并实时计算属性调整值、护甲等级（AC）、先攻、生命值（HP）、熟练加值与起始豁免/技能熟练项",
+          "支持任意单项锁定重随（如保留职业重随种族和属性）、1–20 级快速预览以及标准 Markdown / JSON 角色表导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "D&D 5e 三种属性生成规则期望值与 12 大职业主属性对照表",
+          "columns": [
+            "职业/规则类别",
+            "核心主属性",
+            "次要推荐属性",
+            "生命骰（Hit Die）",
+            "熟练豁免项"
+          ],
+          "comparisonAngle": "对比 4d6 弃最低（期望均值 12.24、方差大）、Standard Array（15/14/13/12/10/8 稳定均衡）与 27 点购（高度定制）的建卡选型"
+        },
+        "algorithmOrData": "基于 D&D 5e SRD 开放规则表，利用 window.crypto.getRandomValues() 模拟真实多面骰（4d6 drop lowest）并按职业主属性优先级自动分配数值；全量计算在浏览器本地完成，角色卡零上传。",
+        "relatedToolIds": [
+          "dndStatRoller",
+          "dndDiceRoller",
+          "fantasyNameGenerator",
+          "characterGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/2d20",
+      "type": "preset",
+      "slug": "/dice-roller/2d20",
+      "toolId": "diceRoller",
+      "presetKey": "2d20",
+      "category": "games",
+      "primaryKeyword": "roll 2d20",
+      "monthlyVolume": 1900,
+      "kd": 22,
+      "cpc": 0.0,
+      "opportunityScore": 2.6063,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为 D&D 5e「优势（Advantage，取高值）」与「劣势（Disadvantage，取低值）」及 2d20 系统（Modiphius 2d20 求成功数/求和）打造的专用双二十面骰",
+          "一次投掷同步高亮显示两颗 d20 点数、较高值、较低值与两者总和，自动标记大成功（Nat 20）与大失败（Nat 1）",
+          "支持设置目标 DC / 属性值实时判定通过结果，并统计会话中优势/劣势的实际均值提升"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "D&D 5e 优势/劣势（2d20 取高低）vs 普通 1d20 期望与命中概率对比表",
+          "columns": [
+            "掷骰模式",
+            "数学期望值",
+            "Nat 20 暴击概率",
+            "Nat 1 大失败概率",
+            "过 DC 15 成功率"
+          ],
+          "comparisonAngle": "定量对比优势（均值 13.825，等价约 +3.32 加值）、劣势（均值 7.175）与直接固定 +5 修正值在不同目标 DC 下的收益曲线"
+        },
+        "algorithmOrData": "由 window.crypto.getRandomValues() 独立生成两颗严格无偏的 1–20 整数（400 种等概率组合），实时计算 max/min/sum 与精确成功判定；100% 本地离线执行。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-plot-generator",
+      "type": "tool",
+      "slug": "/random-plot-generator",
+      "toolId": "randomPlotGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "random plot generator",
+      "monthlyVolume": 1900,
+      "kd": 25,
+      "cpc": 1.74,
+      "opportunityScore": 2.1111,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按三幕剧结构自动生成完整故事骨架：主角原型与核心渴望、激励事件、核心冲突/反派阻碍、中点反转（Plot Twist）与结局基调",
+          "支持按 8 大类型（奇幻、科幻、推理悬疑、都市言情、惊悚、历史冒险、喜剧、反乌托邦）筛选，并可锁定任意剧情节点单独重随",
+          "支持生成 3 幕分节大纲视图与一键导出 Markdown 写作提纲，无缝衔接长短篇创作"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "经典故事三幕剧节点与 7 大核心冲突类型写作参考表",
+          "columns": [
+            "冲突/结构类型",
+            "核心对立双方",
+            "典型激励事件",
+            "常见中点反转手法",
+            "代表适用流派"
+          ],
+          "comparisonAngle": "对比「单句灵感提示（Writing Prompt）」与「结构化三幕剧因果大纲（Plot Generator）」在解决中段卡文问题上的差异"
+        },
+        "algorithmOrData": "构建包含角色目标、阻碍因子、反转机关与类型基调的多层因果约束矩阵，使用 window.crypto.getRandomValues() 无偏组合生成并过滤逻辑冲突搭配；纯浏览器本地运行，保障作者构思隐私。",
+        "relatedToolIds": [
+          "writingPromptGenerator",
+          "characterGenerator",
+          "topicGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-shape-generator",
+      "type": "tool",
+      "slug": "/random-shape-generator",
+      "toolId": "randomShapeGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random shape generator",
+      "monthlyVolume": 880,
+      "kd": 16,
+      "cpc": 0.0,
+      "opportunityScore": 1.9955,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "实时程序化渲染高精度矢量 SVG 几何图形：覆盖基础 2D 多边形（3–12 边形）、星形/星芒、圆/椭圆/扇形、不规则有机轮廓及 3D 线框等轴投影图形",
+          "支持按维度（2D/3D/抽象）、对称性、填充/描边样式筛选，并可切换「几何教学模式（显示边数、内角和、对称轴与面积公式）」与「美术速写构图模式（叠加 3–5 个随机图形挑战）」",
+          "支持一键下载 SVG/PNG 图形或批量生成几何闪卡供课堂与设计练习"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "常见正多边形与几何体边数、内角和及对称轴数量参考表",
+          "columns": [
+            "图形名称",
+            "边数/面数",
+            "内角和与单内角",
+            "对称轴数量",
+            "典型教学/设计用途"
+          ],
+          "comparisonAngle": "对比「标准几何多边形（数学课堂识别与公式记忆）」与「多图形组合剪影（插画/Logo 创意构图训练）」两种模式的应用场景"
+        },
+        "algorithmOrData": "基于极坐标三角函数与正交/等轴投影算法实时生成 SVG 路径，由 window.crypto.getRandomValues() 控制形状类别、旋转角度、顶点数与色板抽样；全部本地计算渲染，零外部图片请求。",
+        "relatedToolIds": [
+          "drawingGenerator",
+          "colorGenerator",
+          "mathProblemGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:dnd-npc-generator",
+      "type": "tool",
+      "slug": "/dnd-npc-generator",
+      "toolId": "dndNpcGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "dnd npc generator",
+      "monthlyVolume": 1300,
+      "kd": 21,
+      "cpc": 1.37,
+      "opportunityScore": 1.9231,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为 DM 跑团临场救场设计：一键生成即用型 NPC 卡片，包含姓名、种族、年龄、职业/社会阶层、外貌记忆点、说话口癖/声音表演提示、表面目标与隐藏秘密",
+          "内置「声望态度标尺（敌对/冷淡/中立/友善/忠诚）」与「酒馆/城镇/荒野/宫廷/公会」5 大偶遇场景预设",
+          "支持批量生成 5 名酒馆宾客名单、单项锁定重随、备注编辑及 Markdown/TXT 导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "跑团 NPC 扮演 5 大立体要素与态度反应速查表",
+          "columns": [
+            "NPC 要素/态度层级",
+            "扮演核心提示",
+            "检定基础难度（DC）",
+            "典型对话钩子",
+            "DM 临场运用建议"
+          ],
+          "comparisonAngle": "对比「完整战斗角色卡（PC）」与「轻量化 3 要素叙事 NPC 卡（外貌+声音+秘密）」在跑团节奏控制与 DM 备团成本上的差异"
+        },
+        "algorithmOrData": "离线组合种族、职业、外貌特征、语音节奏、动机与秘密 6 组互斥不重复特征表，采用 window.crypto.getRandomValues() 无偏抽取并支持场景权重偏置；100% 本地运行零上传。",
+        "relatedToolIds": [
+          "fantasyNameGenerator",
+          "dndStatRoller",
+          "characterGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-aesthetic-generator",
+      "type": "tool",
+      "slug": "/random-aesthetic-generator",
+      "toolId": "randomAestheticGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random aesthetic generator",
+      "monthlyVolume": 880,
+      "kd": 18,
+      "cpc": 0.0,
+      "opportunityScore": 1.6635,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "收录 60+ 流行视觉与文化美学流派（Dark Academia、Cottagecore、Cyberpunk、Y2K、Vaporwave、Solarpunk、Goblincore、Minimalist Japandi 等）",
+          "每张美学灵感卡同步展示配套 5 色 HEX/RGB 调色板（点击单色复制）、核心材质纹理、代表服饰/建筑元素、氛围关键词与配色情绪标签",
+          "支持按色温氛围（温暖/冷峻/霓虹/复古/自然）筛选，支持「双美学混搭挑战（Fusion Mode）」与 CSS 变量/PNG 色卡导出"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "代表性 12 大视觉美学流派核心色域、材质与典型意象对照表",
+          "columns": [
+            "美学流派",
+            "核心色板基调",
+            "代表材质与光线",
+            "核心意象关键词",
+            "适用设计/创作场景"
+          ],
+          "comparisonAngle": "对比「单一纯粹美学风格」与「双美学跨界混搭（如 Solarpunk × Art Deco）」在角色设计、手账拼贴和品牌情绪板中的创意差异"
+        },
+        "algorithmOrData": "离线结构化 60+ 美学流派百科与色板库，结合 window.crypto.getRandomValues() 进行无重复抽签与跨流派色板融合算法；全部计算在浏览器本地执行零上传。",
+        "relatedToolIds": [
+          "colorPaletteGenerator",
+          "randomGradientGenerator",
+          "drawingGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:scattergories-list-generator",
+      "type": "tool",
+      "slug": "/scattergories-list-generator",
+      "toolId": "scattergoriesListGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "scattergories list generator",
+      "monthlyVolume": 590,
+      "kd": 14,
+      "cpc": 0.0,
+      "opportunityScore": 1.6343,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "完整复刻经典词汇联想派对游戏体验：20 面官方标准字母骰（自动排除难词字母 Q、U、V、X、Y、Z）+ 12 项不重复分类题卡",
+          "支持按主题包（经典通用 / 校园课堂 / 节日派对 / 极客流行文化）切换或自定义替换单个分类，内置 60s / 90s / 120s / 180s 可视化倒计时与提示音",
+          "内置多人计分板与重复答案划销标记，支持大屏投影与多轮历史记录保存"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "Scattergories 经典 20 面字母骰排除字母及轮次计分规则表",
+          "columns": [
+            "规则维度",
+            "标准设定",
+            "原因/设计逻辑",
+            "加分变体（头韵双分）",
+            "课堂/聚会调整建议"
+          ],
+          "comparisonAngle": "对比 20 面标准字母骰（剔除 6 个低频首字母）与普通 26 字母随机抽签在出题可玩性与冷场率上的显著差异"
+        },
+        "algorithmOrData": "采用标准 20 字母池（A–W 剔除 Q/U/V/X/Y/Z）与 240+ 分类题库，通过 window.crypto.getRandomValues() 实现 Fisher-Yates 12 题无重复抽取与等概率掷骰；全部本地离线执行。",
+        "relatedToolIds": [
+          "letterGenerator",
+          "pictionaryWords",
+          "charadesGenerator",
+          "classroomTimer"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-24",
+      "type": "preset",
+      "slug": "/random-number-generator/1-24",
+      "toolId": "numberGenerator",
+      "presetKey": "1-24",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-24",
+      "monthlyVolume": 320,
+      "kd": 9,
+      "cpc": 0.0,
+      "opportunityScore": 1.6327,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–24 范围开箱即抽，天然适配 24 小时随机时段、圣诞降临日历（Advent Calendar）24 格盲盒与 24 人班组抽签",
+          "支持无重复逐个抽完 24 格（已开格高亮计数）与一键生成 1–24 随机排序表",
+          "支持大屏翻牌展示、历史日志回看与一键复制结果"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–24 随机整数概率指标与 24 单元高频场景对照表",
+          "columns": [
+            "典型场景",
+            "抽取方式",
+            "单次概率",
+            "均值与中位数",
+            "防重复与导出建议"
+          ],
+          "comparisonAngle": "对比 1–24 均匀整数抽签与带分钟精度的随机时间生成器在排班抽查与降临日历活动中的选型差异"
+        },
+        "algorithmOrData": "采用 window.crypto.getRandomValues() 拒绝对齐采样生成 1–24 精确均匀整数（每数 1/24 ≈ 4.17%），全序排布使用 Fisher-Yates 洗牌；纯前端本地运行。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "timeGenerator",
+          "namePicker"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:fake-identity-generator",
+      "type": "tool",
+      "slug": "/fake-identity-generator",
+      "toolId": "fakeIdentityGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "fake identity generator",
+      "monthlyVolume": 2900,
+      "kd": 38,
+      "cpc": 0.0,
+      "opportunityScore": 1.5684,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为软件测试、UI 原型与数据库填充生成结构化合成测试档案：姓名、性别、出生日期与年龄、合规测试邮箱（`@example.com`）、RFC 555 测试电话、美国州/邮编、测试用户名与 UUID",
+          "支持按地区风格、年龄段与字段勾选自定义输出列，支持一次批量生成 1–50 条合成记录并导出 JSON / CSV / SQL Insert",
+          "醒目标注「Synthetic QA Test Data Only」合规标识，杜绝生成真实敏感证件号或金融卡号"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "软件测试合成档案各字段 RFC/ISO 保留测试规范对照表",
+          "columns": [
+            "档案字段",
+            "采用的测试标准/保留段",
+            "示例格式",
+            "为何安全合规",
+            "常见 QA 验证点"
+          ],
+          "comparisonAngle": "对比「合规合成测试数据（RFC 2606/555 保留域）」与「生产数据脱敏」在 GDPR/CCPA 隐私合规与开发联调效率上的差异"
+        },
+        "algorithmOrData": "全部采用 RFC 2606 保留测试域名（example.com/org/net）与北美 555 保留测试号段，结合多文化离线姓名词库由 window.crypto.getRandomValues() 独立随机组合；100% 浏览器本地合成，绝不接触或上传任何真实个人 PII。",
+        "relatedToolIds": [
+          "nameGenerator",
+          "birthdayGenerator",
+          "randomPhoneNumberGenerator",
+          "randomJsonGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:dnd-loot-generator",
+      "type": "tool",
+      "slug": "/dnd-loot-generator",
+      "toolId": "dndLootGenerator",
+      "presetKey": null,
+      "category": "games",
+      "primaryKeyword": "dnd loot generator",
+      "monthlyVolume": 880,
+      "kd": 19,
+      "cpc": 0.0,
+      "opportunityScore": 1.5278,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "严格按 D&D 5e SRD 挑战等级分档（CR 0–4 / CR 5–10 / CR 11–16 / CR 17+）支持「单个怪物掉落（Individual Treasure）」与「Boss 宝库（Treasure Hoard）」双模式",
+          "自动结算铜/银/琥珀/金/铂金币（CP/SP/EP/GP/PP）换算总金币价值，并按概率表联动抽取宝石、艺术品及带稀有度标签的 SRD 魔法物品",
+          "支持按冒险小队人数自动均分战利品金币并输出 Markdown / 文本跑团战报"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "D&D 5e 四个 CR 档位单怪掉落与宝库战利品价值预期对照表",
+          "columns": [
+            "挑战等级档位",
+            "单怪掉落币种区间",
+            "宝库金币期望区间",
+            "宝石/艺术品档位",
+            "魔法物品表触发概率"
+          ],
+          "comparisonAngle": "对比「单怪零散掉落」「阶段性 Boss 宝库」与「按小队人数平均分配」3 种跑团发宝机制对游戏经济平衡的影响"
+        },
+        "algorithmOrData": "完整内置 D&D 5e SRD 百分骰（d100）宝藏概率表与币种换算公式，使用 window.crypto.getRandomValues() 模拟多维度 d100 与多面骰投掷；全部本地计算零上传。",
+        "relatedToolIds": [
+          "dndDiceRoller",
+          "dndStatRoller",
+          "diceRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:fantasy-football-schedule-generator",
+      "type": "tool",
+      "slug": "/fantasy-football-schedule-generator",
+      "toolId": "fantasyFootballScheduleGenerator",
+      "presetKey": null,
+      "category": "grouping",
+      "primaryKeyword": "fantasy football schedule generator",
+      "monthlyVolume": 590,
+      "kd": 15,
+      "cpc": 1.91,
+      "opportunityScore": 1.475,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为梦幻橄榄球联赛（Fantasy Football）打造：支持 8 / 10 / 12 / 14 / 16 支球队、自定义球队名称与分区结构（无分区 / 2 分区 / 3 分区 / 4 分区）",
+          "自动生成 13–14 周常规赛对阵表（含同分区双循环优先与跨分区均衡轮换）+ 第 15–17 周季后赛顺位框架，并实时校验每队主客场与交手次数均衡度",
+          "支持一键导入选秀顺位、检测连战冲突以及导出 CSV / 打印友好赛程表粘贴至 ESPN / Sleeper / Yahoo 联赛设置"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "8–16 队梦幻橄榄球联赛常规赛周次、分区与季后赛标准配置表",
+          "columns": [
+            "联赛规模",
+            "推荐分区数",
+            "常规赛周次",
+            "季后赛名额与周次",
+            "常规赛单/双循环覆盖率"
+          ],
+          "comparisonAngle": "对比「无分区纯循环赛程」「双分区双杀+跨区轮换」与「三分区均衡赛程」在 14 周常规赛中的赛程强度（SOS）公平性差异"
+        },
+        "algorithmOrData": "基于 Berger 圆桌单/双循环排程算法与分区优先配对约束求解器，初始种子队列通过 window.crypto.getRandomValues() 执行 Fisher-Yates 无偏打乱；100% 本地运行，联赛名单零上传。",
+        "relatedToolIds": [
+          "roundRobinGenerator",
+          "fantasyTeamName",
+          "draftOrderGenerator",
+          "bracketGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:flip-a-coin/yes-or-no",
+      "type": "preset",
+      "slug": "/flip-a-coin/yes-or-no",
+      "toolId": "coinFlip",
+      "presetKey": "yes-or-no",
+      "category": "games",
+      "primaryKeyword": "yes or no coin flip",
+      "monthlyVolume": 1300,
+      "kd": 26,
+      "cpc": 0.0,
+      "opportunityScore": 1.3528,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "将经典抛硬币直接映射为高辨识度「YES（正面）/ NO（反面）」双面决策硬币，提供翻转 3D 动效与清晰结论播报",
+          "支持切换「单次一锤定音」与「三局两胜（Best of 3）/ 五局三胜（Best of 5）」决策模式，实时显示当前比分与胜负进度",
+          "支持输入可选决策问题标题（仅本地显示零上传）及历史 Yes/No 比例统计"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "Yes/No 硬币单次、三局两胜与五局三胜概率及心理偏差参考表",
+          "columns": [
+            "决策赛制",
+            "最多抛掷次数",
+            "Yes/No 理论胜率",
+            "横扫（全胜）概率",
+            "最佳使用场景"
+          ],
+          "comparisonAngle": "对比 Yes/No 硬币（严格 50/50 二选一）、Yes/No 转盘（可加 Maybe 第三项）与 Magic 8 Ball（20 种趣味模糊答复）的决策适用边界"
+        },
+        "algorithmOrData": "使用 window.crypto.getRandomValues() 单比特无偏判定实现精确 50.00% Yes / 50.00% No 独立伯努利试验，连胜统计全部在浏览器本地完成，用户输入的问题文本绝不上传。",
+        "relatedToolIds": [
+          "coinFlip",
+          "yesNoWheel",
+          "yesNoButton",
+          "magic8Ball"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-7",
+      "type": "preset",
+      "slug": "/random-number-generator/1-7",
+      "toolId": "numberGenerator",
+      "presetKey": "1-7",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-7",
+      "monthlyVolume": 1300,
+      "kd": 26,
+      "cpc": 0.0,
+      "opportunityScore": 1.3528,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–7 整数范围开箱即抽，支持可选同步映射星期一至星期日标签（随机选一周某天）",
+          "支持单抽、批量不重复抽签（例如随机安排一周 7 天轮值顺序）与历史频次统计",
+          "一键重置排除池，极速响应移动端单手点击"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–7 整数与星期/音阶映射及常见概率指标参考表",
+          "columns": [
+            "数字值",
+            "星期映射示例",
+            "自然大调音级",
+            "单次精确概率",
+            "无放回抽 3 天组合数"
+          ],
+          "comparisonAngle": "对比 1–7 均匀抽签（精确 14.29% 每项）与实体 6 面骰子难以均分 7 项的缺陷，说明密码学拒绝对齐算法的优势"
+        },
+        "algorithmOrData": "利用 window.crypto.getRandomValues() 执行拒绝对齐采样，彻底避免 2^32 mod 7 的微小偏差，确保 1–7 每项精确 1/7 概率；100% 浏览器本地运行。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "dateGenerator",
+          "choreWheel"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:random-outfit-generator",
+      "type": "tool",
+      "slug": "/random-outfit-generator",
+      "toolId": "randomOutfitGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "random outfit generator",
+      "monthlyVolume": 1000,
+      "kd": 23,
+      "cpc": 1.23,
+      "opportunityScore": 1.2755,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按上装、下装/连衣裙、外套、鞋履、配饰 5 层结构生成完整穿搭方案，每件单品自带视觉色块与风格标签",
+          "支持按季节（春夏秋冬）、场合（通勤/休闲/运动/正式/约会）、风格（极简/街头/复古/学院/机能）筛选，并支持锁定任意单品（如锁定白衬衫）重随其余搭配",
+          "内置色彩协调校验提示（中性色打底 + 1 主色 + 1 点缀色规则），支持保存一周穿搭胶囊衣橱列表"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "5 大常见穿搭场合色彩比例与核心单品结构参考表",
+          "columns": [
+            "穿搭场合",
+            "推荐主色与点缀比例",
+            "核心上/下装组合",
+            "鞋履与配饰建议",
+            "季节叠穿要点"
+          ],
+          "comparisonAngle": "对比「同色系渐变（Monochrome）」「中性色+跳色」与「互补撞色」3 种配色法则在日常通勤与创意造型中的适配度"
+        },
+        "algorithmOrData": "离线维护按季节/场合/风格标注的服装单品库与色彩和谐权重规则，使用 window.crypto.getRandomValues() 执行条件约束抽样并支持单槽位锁定；纯本地计算零上传。",
+        "relatedToolIds": [
+          "colorPaletteGenerator",
+          "colorGenerator",
+          "drawingGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:cron-expression-generator",
+      "type": "tool",
+      "slug": "/cron-expression-generator",
+      "toolId": "cronExpressionGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "cron expression generator",
+      "monthlyVolume": 1300,
+      "kd": 31,
+      "cpc": 4.53,
+      "opportunityScore": 1.0031,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "支持标准 5 位 Unix/Linux Cron（分/时/日/月/周）与可选 6 位秒级模式的可视化表单构建器，实时同步双向编辑原始表达式",
+          "内置自然语言中文/多语即时释义、常见运维预设模板（每 5 分钟、工作日早 9 点、每月末等）、语法错误高亮诊断以及未来 10 次精确触发时间（含本地/UTC 时区切换）实时推演",
+          "提供「随机错峰 Cron 生成」功能（避免多定时任务整点雪崩），支持一键复制表达式与 Crontab 命令行片段"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "标准 5 位 Cron 字段取值范围、特殊通配符与高频运维示例表",
+          "columns": [
+            "字段位置",
+            "字段含义",
+            "合法取值范围",
+            "支持的特殊符号",
+            "典型配置示例"
+          ],
+          "comparisonAngle": "对比标准 POSIX 5 位 Crontab、Quartz/Spring 6–7 位 Cron 与 GitHub Actions/Cloudflare Cron 语法差异及避坑指南"
+        },
+        "algorithmOrData": "纯 TypeScript 实现标准 5/6 位 Cron 词法解析器、自然语言描述引擎与未来触发时间迭代器；错峰随机分钟/秒偏移通过 window.crypto.getRandomValues() 无偏生成；100% 浏览器本地执行，绝不上传运维配置。",
+        "relatedToolIds": [
+          "timeGenerator",
+          "dateGenerator",
+          "stringGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-16",
+      "type": "preset",
+      "slug": "/random-number-generator/1-16",
+      "toolId": "numberGenerator",
+      "presetKey": "1-16",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-16",
+      "monthlyVolume": 480,
+      "kd": 17,
+      "cpc": 0.0,
+      "opportunityScore": 0.9917,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–16 整数范围开箱即抽，精准服务 16 强锦标赛抽签、16 人分桌、MBTI 16 型随机抽取与十六进制 16 态测试",
+          "支持一键生成 1–16 全序无重复签位（可直接对接 16 队单败淘汰赛对阵）及逐个揭晓防重复模式",
+          "支持复制 CSV/纯文本签位列表与会话频次统计"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–16 随机范围概率特性与 16 强赛抽签/十六进制映射对照表",
+          "columns": [
+            "应用领域",
+            "样本区间",
+            "单号概率（2^-4）",
+            "常见抽取模式",
+            "延伸工具衔接"
+          ],
+          "comparisonAngle": "对比 1–16 纯随机签位排布与带种子保护的 16 队淘汰赛对阵在体育/电竞赛事公平性上的选型差异"
+        },
+        "algorithmOrData": "因为 16 = 2^4 为 2 的整数次幂，window.crypto.getRandomValues() 低 4 位掩码采样零拒绝开销即可获得严格 1/16（6.25%）等概率分布，全序采用 Fisher-Yates 洗牌；纯本地离线运行。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "bracketGenerator",
+          "hexGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/2d8",
+      "type": "preset",
+      "slug": "/dice-roller/2d8",
+      "toolId": "diceRoller",
+      "presetKey": "2d8",
+      "category": "games",
+      "primaryKeyword": "roll 2d8",
+      "monthlyVolume": 1000,
+      "kd": 27,
+      "cpc": 0.0,
+      "opportunityScore": 0.9766,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 2 颗八面骰（2d8，总和 2–16）一键投掷，实时展示双骰明细、总和、与均值 9 的偏差及历史分布直方图",
+          "支持附加固定伤害/治疗修正值与快速暴击翻倍（4d8）切换，精准契合 D&D 5e 圣武士至圣斩（Divine Smite）与二环治疗术",
+          "支持一键复制掷骰日志与切换至 1d8 / 3d8"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "2d8（总和 2–16）完整 64 种组合精确概率分布表",
+          "columns": [
+            "总和点数",
+            "组合数（共 64 种）",
+            "精确概率",
+            "累计 ≥ 该点数概率",
+            "D&D 5e 典型法术/能力"
+          ],
+          "comparisonAngle": "对比 2d8（范围 2–16，均值 9.0，中段集中）与 1d16 或 1d12+2 在伤害稳定性与爆发上限上的差异"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 独立无偏抽取两颗 1–8 整数（每组合 1/64 概率）并计算总和及修正值；全部本地运行零上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/d5",
+      "type": "preset",
+      "slug": "/dice-roller/d5",
+      "toolId": "diceRoller",
+      "presetKey": "d5",
+      "category": "games",
+      "primaryKeyword": "roll d5",
+      "monthlyVolume": 480,
+      "kd": 18,
+      "cpc": 0.0,
+      "opportunityScore": 0.9074,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "专为罕见五面骰（d5，1–5 点）设计，无需用实体 d10 除以 2 换算即可一键投掷 1d5 至 6d5",
+          "同步提供 d10 映射参考（1–2→1，…，9–10→5）与 5 项均等分配统计条（如 5 选 1 餐馆/任务/阵营）",
+          "支持快捷键连掷与历史点数分布回看"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "d5 虚拟五面骰精确概率及与 d10 换算对照表",
+          "columns": [
+            "d5 点数",
+            "对应实体 d10 点数",
+            "单次精确概率",
+            "连续 2 次同点概率",
+            "常见桌游/5 选 1 场景"
+          ],
+          "comparisonAngle": "对比虚拟 d5 加密无偏抽样（精确 20%）与实体非规则五面棱柱骰子（重心与着陆面不均导致严重偏差）的公平性差异"
+        },
+        "algorithmOrData": "使用 window.crypto.getRandomValues() 拒绝对齐采样确保 1–5 每面严格 20.00% 均匀概率；纯浏览器本地离线运行。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "numberGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:personality-trait-generator",
+      "type": "tool",
+      "slug": "/personality-trait-generator",
+      "toolId": "personalityTraitGenerator",
+      "presetKey": null,
+      "category": "random",
+      "primaryKeyword": "personality trait generator",
+      "monthlyVolume": 720,
+      "kd": 28,
+      "cpc": 2.04,
+      "opportunityScore": 0.6612,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "按「正面优点 / 中性特质 / 性格缺陷（Flaws）」三栏均衡配比生成角色性格组合，避免扁平化的完美人设",
+          "支持按心理学大五人格（OCEAN：开放性/尽责性/外倾性/宜人性/神经质）倾向滑块调节，或按角色定位（主角/反派/导师/喜剧担当）定向抽取",
+          "同步生成「核心反差冲突提示」与对话行为示例，支持单项锁定重摇及一键导出写作设定笔记"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "大五人格（OCEAN）高低分对应角色特质与戏剧冲突参考表",
+          "columns": [
+            "大五人格维度",
+            "高分正面特质",
+            "高分潜在缺陷",
+            "低分典型表现",
+            "叙事冲突切入点"
+          ],
+          "comparisonAngle": "对比「随机单特质标签」与「正/中/负三元平衡 + 大五人格映射」在塑造立体小说/RPG 角色上的可信度差异"
+        },
+        "algorithmOrData": "离线精选 300+ 按正/中/负情感极性与大五人格维度标注的性格词库，内置互斥词冲突过滤（避免同时抽到完全矛盾词除非开启反差模式），由 window.crypto.getRandomValues() 无偏抽样；纯本地运行。",
+        "relatedToolIds": [
+          "characterGenerator",
+          "adjectiveGenerator",
+          "writingPromptGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/1-25",
+      "type": "preset",
+      "slug": "/random-number-generator/1-25",
+      "toolId": "numberGenerator",
+      "presetKey": "1-25",
+      "category": "random",
+      "primaryKeyword": "random number generator 1-25",
+      "monthlyVolume": 720,
+      "kd": 28,
+      "cpc": 0.0,
+      "opportunityScore": 0.6612,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 1–25 整数范围开箱即抽，完美匹配 5×5 宾果（Bingo）网格、25 人标准班级点名与 25 格刮刮乐/抽奖网格",
+          "支持「单抽」「无重复 5×5 网格随机编号生成」与「已抽号码划销面板」三种交互视图",
+          "实时显示剩余号码数量，支持一键复制或导出已抽序列"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "1–25 范围概率指标与 5×5 网格/班级抽签应用对照表",
+          "columns": [
+            "抽取模式",
+            "样本总数",
+            "单次命中概率",
+            "典型使用场景",
+            "排重/排序建议"
+          ],
+          "comparisonAngle": "对比 1–25 独立抽号与 5×5 网格全排列洗牌在课堂随机分组与宾果游戏中的不同应用方式"
+        },
+        "algorithmOrData": "基于 window.crypto.getRandomValues() 拒绝对齐采样实现 1–25 严格等概率（每号精确 4.00%），网格打乱采用 Fisher-Yates 洗牌；100% 本地计算零上传。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "bingoCardGenerator",
+          "bingoNumberGenerator",
+          "seatingChart"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:dice-roller/3d8",
+      "type": "preset",
+      "slug": "/dice-roller/3d8",
+      "toolId": "diceRoller",
+      "presetKey": "3d8",
+      "category": "games",
+      "primaryKeyword": "roll 3d8",
+      "monthlyVolume": 720,
+      "kd": 29,
+      "cpc": 0.0,
+      "opportunityScore": 0.6228,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 3 颗八面骰（3d8，总和 3–24）开箱即掷，精准适配 D&D 5e 雷鸣波（Shatter）、三环至圣斩、召唤法术与重型怪物伤害投掷",
+          "实时展示三颗独立 d8 点数、总和、与数学期望 13.5 的差值以及可选固定修正值叠加",
+          "支持历史总和均值追踪、高伤/低伤极值高亮与一键导出战报"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "3d8（总和 3–24，共 512 种组合）分段精确概率分布表",
+          "columns": [
+            "总和区间",
+            "组合数（共 512 种）",
+            "精确区间概率",
+            "累计 ≥ 下限概率",
+            "伤害评价/RPG 意义"
+          ],
+          "comparisonAngle": "对比 3d8（均值 13.5，标准差 3.97）与 4d6（均值 14.0，标准差 3.42）在总上限同为 24 时的期望值与波动率对比"
+        },
+        "algorithmOrData": "通过 window.crypto.getRandomValues() 独立无偏抽取 3 颗 1–8 整数（512 种等概率状态）并实时汇总；全部计算在浏览器本地完成零上传。",
+        "relatedToolIds": [
+          "diceRoller",
+          "dndDiceRoller",
+          "dndStatRoller"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "tool:permutations-and-combinations-calculator",
+      "type": "tool",
+      "slug": "/permutations-and-combinations-calculator",
+      "toolId": "permutationsCombinationsCalculator",
+      "presetKey": null,
+      "category": "classroom",
+      "primaryKeyword": "permutations and combinations calculator",
+      "monthlyVolume": 590,
+      "kd": 28,
+      "cpc": 0.0,
+      "opportunityScore": 0.5418,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "输入总数 n 与选取数 r，实时精确计算 4 种组合数学核心结果：无重复排列 P(n,r)、无重复组合 C(n,r)、可重复排列 n^r、可重复组合 C(n+r-1,r)，原生 BigInt 支持大整数零精度丢失",
+          "展示完整的分步阶乘约分公式推导过程，并针对小规模样本（结果数 ≤ 200）提供完整样本列表展开预览与一键随机抽样演示",
+          "提供「顺序是否重要 × 是否允许重复」2×2 交互式决策向导，帮助学生和工程师快速选对公式"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "排列与组合 4 大核心公式（顺序 × 重复 2×2 矩阵）速查表",
+          "columns": [
+            "计数类型",
+            "顺序是否重要",
+            "是否允许重复",
+            "标准数学公式",
+            "典型应用实例（密码/抽奖/分组）"
+          ],
+          "comparisonAngle": "系统对比排列（Permutation）与组合（Combination）在密码熵估算、彩票中奖概率和团队抽签场景中的选用判定规则"
+        },
+        "algorithmOrData": "使用 JavaScript 原生 BigInt 实现防溢出分子分母约分乘法算法计算精确阶乘与二项式系数，随机样本演示采用 window.crypto.getRandomValues() 执行 Fisher-Yates 无偏抽样；100% 本地计算零上传。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "lotteryNumberGenerator",
+          "mathProblemGenerator",
+          "weightedPicker"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    },
+    {
+      "id": "preset:random-number-generator/0-9",
+      "type": "preset",
+      "slug": "/random-number-generator/0-9",
+      "toolId": "numberGenerator",
+      "presetKey": "0-9",
+      "category": "random",
+      "primaryKeyword": "random number generator 0-9",
+      "monthlyVolume": 320,
+      "kd": 26,
+      "cpc": 0.0,
+      "opportunityScore": 0.333,
+      "childDirected": false,
+      "source": "semrush_us_bulk_overview_dec2026",
+      "spec": {
+        "interactionFeatures": [
+          "预设 0–9 十进制单数字范围开箱即抽，支持「单数字抽取」与「连续拼接生成 N 位数字串/校验码（保留前导 0）」",
+          "提供「允许重复（独立十进制位，适配密码/PIN/随机表）」与「0–9 不重复全排列（10 个数字洗牌）」一键切换",
+          "实时统计 0–9 各数字频次分布条，便于课堂验证大数定律与测试随机均匀性"
+        ],
+        "referenceTableDimensions": {
+          "tableTitle": "0–9 十进制单数字（含 0）与 1–10 范围在编码及概率上的核心差异表",
+          "columns": [
+            "对比维度",
+            "0–9 范围（含 0）",
+            "1–10 范围（不含 0）",
+            "概率与均值差异",
+            "典型适用场景"
+          ],
+          "comparisonAngle": "明确区分 0–9（均值 4.5，天然适配 PIN/位级数字串/模 10 校验）与 1–10（均值 5.5，适配排名/打分/自然计数）的选型边界"
+        },
+        "algorithmOrData": "采用 window.crypto.getRandomValues() 拒绝对齐采样确保 0–9 每个数字精确 10.00% 概率，并保留字符串形式以防前导 0 丢失；100% 浏览器本地离线运行。",
+        "relatedToolIds": [
+          "numberGenerator",
+          "randomPinGenerator",
+          "decimalGenerator"
+        ]
+      },
+      "status": "pending",
+      "discoveredAt": "2026-12-15",
+      "publishedAt": null
+    }
+  ]
+}
