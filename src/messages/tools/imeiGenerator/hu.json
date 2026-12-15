@@ -1,0 +1,249 @@
+{
+  "name": "IMEI generátor",
+  "summary": "Generáljon érvényes 15 jegyű IMEI és 16 jegyű IMEISV tesztszámokat Luhn ellenőrző számjeggyel, TAC sablonokkal, elemzővel és TXT/CSV/JSON/SQL exporttal.",
+  "seoKeywords": {
+    "primary": "imei generátor",
+    "secondary": [
+      "imei luhn ellenőrző",
+      "tömeges imei tesztadatok",
+      "16 jegyű imeisv",
+      "egyedi tac előtag"
+    ]
+  },
+  "meta": {
+    "title": "IMEI generátor — Ingyenes IMEI Luhn ellenőrző és tesztelő",
+    "description": "Ingyenes IMEI generátor QA és szoftverfejlesztéshez. Készítsen 1–100 érvényes 15 jegyű IMEI számot a böngészőben egyedi TAC előtaggal és CSV/JSON exporttal."
+  },
+  "title": "IMEI generátor",
+  "subtitle": "Készítsen szintaktikailag érvényes 15 jegyű IMEI és 16 jegyű IMEISV tesztszámokat Luhn Mod-10 ellenőrzéssel, elemezze a TAC/SNR részeket és exportáljon helyben.",
+  "sectionTitles": {
+    "quickFacts": "Az IMEI generátor fő paraméterei",
+    "howTo": "Teszt IMEI számok generálása és ellenőrzése",
+    "useCases": "QA tesztelés és tömeges IMEI tesztadatok",
+    "faq": "Gyakori kérdések az IMEI és Luhn formátumról"
+  },
+  "directAnswer": "Az IMEI generátor szintaktikailag érvényes 15 jegyű IMEI és 16 jegyű IMEISV tesztszámokat hoz létre helyben a böngészőben Web Crypto véletlenszámokkal és az ISO/IEC 7812 Luhn Mod-10 algoritmussal. Minden 15 jegyű szám 8 TAC, 6 SNR és 1 ellenőrző jegyből áll, 1–100 tételig feltöltés nélkül.",
+  "features": [
+    "GSMA 15 jegyű IMEI szerkezet (8 TAC + 6 SNR + 1 Luhn jegy) és 16 jegyű IMEISV mód 2 jegyű SVN-nel (00–98)",
+    "Szintetikus teszt TAC sablonok (RBI 00, 35, 86, 99) és ellenőrzött 8 számjegyű egyedi TAC előtag mező",
+    "1–100 egyedi tesztszám kötegelt generálása window.crypto.getRandomValues() segítségével, opcionális kötőjelekkel",
+    "Beépített IMEI Luhn ellenőrző és szerkezetelemző 14, 15 vagy 16 jegyű számokhoz minden Mod-10 lépéssel",
+    "Egykattintásos másolás és 100%-ban böngészőben futó TXT, CSV, JSON és SQL INSERT export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Formátumok",
+      "value": "15 jegyű IMEI (Luhn) és 16 jegyű IMEISV (SVN 00–98)"
+    },
+    {
+      "label": "Kötegméret",
+      "value": "1–100 egyedi tesztszám futtatásonként"
+    },
+    {
+      "label": "Algoritmus",
+      "value": "Web Crypto RNG + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "Adatvédelem és Export",
+      "value": "100% helyi böngészőben · TXT, CSV, JSON és SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Formátum és TAC előtag kiválasztása",
+      "description": "Válassza a 15 jegyű IMEI (Luhn) vagy 16 jegyű IMEISV (SVN) módot, majd egy teszt TAC sablont vagy 8 saját számjegyet."
+    },
+    {
+      "title": "Darabszám beállítása és generálás",
+      "description": "Állítson be 1–100 darabot, igény szerint kapcsolja be a TAC-SNR-CD kötőjeleket, majd kattintson a Generálás gombra."
+    },
+    {
+      "title": "Ellenőrzés vagy exportálás",
+      "description": "Kattintson az Elemzés gombra vagy illesszen be 14–16 jegyű számot a Luhn lépésekhez, majd mentse TXT, CSV, JSON vagy SQL formátumban."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Adatbázis-feltöltés tömeges IMEI tesztadatok segítségével",
+      "description": "Töltse fel a staging táblákat, MDM tesztkörnyezeteket és API mockokat akár 100 Luhn-érvényes sorral CSV, JSON vagy SQL formában."
+    },
+    {
+      "title": "Űrlapellenőrzés az IMEI Luhn ellenőrző használatával",
+      "description": "Tesztelje a beviteli maszkokat, beszámítási és garanciaűrlapokat érvényes 15 jegyű IMEI-kkel és szándékosan hibás végjegyekkel."
+    },
+    {
+      "title": "Firmware telemetria 16 jegyű IMEISV kódokkal",
+      "description": "Szimuláljon 3GPP hálózati naplókat és OTA folyamatokat, amelyek Luhn jegy helyett 2 jegyű szoftververziót (00–98) várnak."
+    },
+    {
+      "title": "Készüléktípus QA egyedi TAC előtag rögzítésével",
+      "description": "Rögzítsen egy 8 jegyű teszt TAC-ot, például a GSMA 00440110 tartományt, valós ügyfélkészülékek érintése nélkül."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan számítja ki az IMEI generátor a 15. Luhn ellenőrző számjegyet?",
+      "answer": "Minden 15 jegyű IMEI az első 14 számjegyből (8 TAC és 6 SNR) képzi az ISO/IEC 7812 Luhn Mod-10 ellenőrző jegyet. A páros pozíciókat megduplázza, a 9 fölötti értékekből kivon 9-et, végül a (10 − (összeg mod 10)) mod 10 képletet alkalmazza."
+    },
+    {
+      "question": "Valódi telefonokhoz vagy szolgáltatókhoz tartoznak a generált számok?",
+      "answer": "Minden generált szám offline előállított szintetikus tesztadat szoftverfejlesztéshez, QA automatizáláshoz és űrlapvalidáláshoz. Nem történik GSMA vagy szolgáltatói lekérdezés, és a számok soha nem használhatók valódi eszközökön."
+    },
+    {
+      "question": "Hogyan kezeli az IMEI Luhn ellenőrző a 14, 15 és 16 jegyű bemeneteket?",
+      "answer": "A 15 jegyű bemenetet Luhn Mod-10 alapján ellenőrzi, és eltérésnél megmutatja a helyes ellenőrző jegyet. A 14 jegyű alapnál kiszámítja a hiányzó 15. számjegyet, a 16 jegyű értéket pedig IMEISV-ként bontja fel."
+    },
+    {
+      "question": "Mi a különbség a 15 jegyű IMEI és a 16 jegyű IMEISV között?",
+      "answer": "A 15 jegyű IMEI végén 1 jegyű Luhn ellenőrző számjegy áll a gépelési hibák szűrésére. A 16 jegyű IMEISV ezt a 3GPP TS 23.003 szabvány szerint 2 jegyű szoftververzióra (00–98) cseréli."
+    },
+    {
+      "question": "Generálhatók tömeges IMEI tesztadatok egyedi TAC előtag használatával?",
+      "answer": "Az Egyedi 8 jegyű TAC opcióval bármely 8 számjegy rögzíthető, miközben a Web Crypto véletlenszerűen állítja elő a 6 jegyű SNR-t 1–100 sorhoz. A GSMA teszt RBI 00 (00440110) alapból elérhető."
+    },
+    {
+      "question": "Feltöltődnek a TAC előtagok vagy ellenőrzött IMEI számok bármely szerverre?",
+      "answer": "A Web Crypto mintavétel, a Luhn Mod-10 számítások, a localStorage beállítások és a TXT/CSV/JSON/SQL export 100%-ban helyben fut a böngészőben. Egyetlen adat sem hagyja el az eszközét."
+    }
+  ],
+  "guide": {
+    "title": "GSMA IMEI felépítés és Luhn Mod-10 műszaki útmutató",
+    "intro": "E mögött az IMEI generátor mögött a 3GPP TS 23.003 azonosítóséma és az ISO/IEC 7812 Luhn Mod-10 ellenőrző összeg áll. Tekintse át a mezőket és a mobil QA azonosítók összevetését alább.",
+    "structureTableTitle": "15 jegyű IMEI és 16 jegyű IMEISV mezőszerkezet",
+    "colField": "Mező",
+    "colPositions": "Pozíció",
+    "colLength": "Hossz",
+    "colMeaning": "Jelentés",
+    "colRule": "Generálási / ellenőrzési szabály",
+    "fields": {
+      "tac": {
+        "name": "TAC (Típuskiosztási kód)",
+        "meaning": "2 jegyű RBI + 6 jegyű modellkód",
+        "rule": "Szintetikus QA sablon (RBI 00) vagy 8 egyedi számjegy"
+      },
+      "snr": {
+        "name": "SNR (Sorozatszám)",
+        "meaning": "6 jegyű egyedi sorszám a TAC blokkon belül",
+        "rule": "Egyenletes 000000–999999 mintavétel crypto.getRandomValues()-zal"
+      },
+      "checkDigit": {
+        "name": "CD (Luhn ellenőrző jegy)",
+        "meaning": "1 jegyű Mod-10 hibadetektáló a 15 jegyű IMEI végén",
+        "rule": "ISO/IEC 7812 Luhn az 1–14. jegyre: összeg ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN (Szoftververzió)",
+        "meaning": "2 jegyű firmware kód a 16 jegyű IMEISV végén",
+        "rule": "00–98 (99 fenntartott); kiváltja a Luhn jegyet"
+      }
+    },
+    "compareTitle": "15 jegyű IMEI vs. 16 jegyű IMEISV vs. MEID / MAC",
+    "compareIntro": "Válassza a tesztelt hálózati réteghez és adatbázis-sémához illő azonosítót.",
+    "cmpColFactor": "Szempont",
+    "cmpColImei15": "15 jegyű IMEI",
+    "cmpColImeisv16": "16 jegyű IMEISV",
+    "cmpColMeidMac": "MEID / MAC cím",
+    "compareRows": {
+      "format": {
+        "label": "Hossz és karakterkészlet",
+        "imei15": "15 decimális jegy (8 TAC + 6 SNR + 1 CD)",
+        "imeisv16": "16 decimális jegy (8 TAC + 6 SNR + 2 SVN)",
+        "meidMac": "MEID: 14 hex jegy · MAC: 12 hex jegy"
+      },
+      "checksum": {
+        "label": "Ellenőrző / Verzió",
+        "imei15": "Kötelező Luhn Mod-10 ellenőrző számjegy",
+        "imeisv16": "Nincs Luhn jegy; 2 jegyű SVN (00–98)",
+        "meidMac": "Hex MEID Luhn nélkül; MAC = OUI + NIC"
+      },
+      "useCase": {
+        "label": "Legjobb QA felhasználás",
+        "imei15": "Űrlapvalidálás, beszámítási API, LTE/5G sémák",
+        "imeisv16": "3GPP telemetria, firmware routing, OTA naplók",
+        "meidMac": "Régi CDMA táblák (MEID) vagy Wi-Fi/NIC teszt (MAC)"
+      }
+    },
+    "exampleTitle": "Luhn Mod-10 számítási példa",
+    "exampleBody": "A 00440110123456 GSMA tesztalap páros pozícióinak duplázása 0, 8, 2, 0, 4, 8 és 12 (3-ra csökkentve) értékeket ad. A 14 tag összege 39, így CD = (10 − 9) mod 10 = 1, a teljes szám 004401101234561.",
+    "privacyTitle": "Web Crypto helyi futás és etikus QA határ",
+    "privacyBody": "Minden SNR window.crypto.getRandomValues() elutasításos mintavétellel és offline Luhn számítással készül. Ez az IMEI generátor sosem csatlakozik GSMA vagy szolgáltatói szerverhez, kizárólag QA tesztelésre való.",
+    "relatedToolsPrompt": "További szintetikus QA tesztadatokra van szüksége? Párosítsa:",
+    "linkMacAddress": "Véletlen MAC cím generátor",
+    "linkUuidGenerator": "Véletlen UUID generátor",
+    "linkPhoneNumber": "Véletlen telefonszám generátor",
+    "linkStringGenerator": "Véletlen karakterlánc generátor"
+  },
+  "ui": {
+    "complianceTitle": "Kizárólag QA és szoftvertesztelésre",
+    "complianceBody": "Minden generált szám a böngészőben helyben számított szintetikus tesztadat szoftverfejlesztéshez, QA automatizáláshoz és űrlapvalidáláshoz. Nem felelnek meg valódi telefonoknak vagy szolgáltatói regisztrációknak.",
+    "formatLabel": "Azonosító formátum",
+    "formatImei15": "15 jegyű IMEI (Luhn)",
+    "formatImeisv16": "16 jegyű IMEISV (SVN)",
+    "formatImei15Hint": "8 jegyű TAC + 6 jegyű SNR + 1 jegyű ISO/IEC 7812 Luhn ellenőrző számjegy.",
+    "formatImeisv16Hint": "8 jegyű TAC + 6 jegyű SNR + 2 jegyű SVN szoftververzió (00–98, Luhn nélkül).",
+    "tacPresetLabel": "TAC előtag sablon",
+    "preset_gsmaTest": "GSMA teszt sandbox (RBI 00)",
+    "preset_iosSim": "Okostelefon profil A (RBI 35)",
+    "preset_androidSim": "Okostelefon profil B (RBI 35)",
+    "preset_euIot": "Mobil IoT modul (RBI 35)",
+    "preset_apacDevice": "5G készülék profil (RBI 86)",
+    "preset_dualMode": "Többmódú profil (RBI 99)",
+    "preset_randomAny": "Véletlen 8 jegyű teszt TAC",
+    "preset_custom": "Egyedi 8 jegyű TAC előtag…",
+    "customTacLabel": "Egyedi 8 jegyű numerikus TAC",
+    "customTacHint": "Adjon meg pontosan 8 számjegyet (0–9) a TAC rögzítéséhez.",
+    "errorCustomTac": "Adjon meg érvényes, 8 számjegyből álló TAC előtagot (csak 0–9).",
+    "countLabel": "Kötegméret",
+    "countHint": "1–100 egyedi tesztazonosító generálása egyszerre.",
+    "hyphenToggleLabel": "Formázás kötőjelekkel (TAC-SNR-CD / TAC-SNR-SVN)",
+    "generateButton": "Teszt IMEI generálása",
+    "generateManyButton": "{count} teszt IMEI generálása",
+    "clearButton": "Törlés",
+    "resultsTitle": "Generált tesztszámok",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8)",
+    "legendSnr": "SNR (6)",
+    "legendCheckDigit": "Luhn CD (1)",
+    "legendSvn": "SVN (2)",
+    "inspectButton": "Elemzés",
+    "emptyState": "Állítsa be bal oldalon a formátumot, a TAC előtagot és a mennyiséget, majd kattintson a Generálás gombra.",
+    "validatorTitle": "IMEI Luhn ellenőrző és szerkezetelemző",
+    "validatorSubtitle": "Illesszen be bármely 14, 15 vagy 16 jegyű IMEI/IMEISV számot (kötőjelek és szóközök figyelmen kívül hagyva) a TAC/SNR bontáshoz és a Luhn Mod-10 lépésekhez.",
+    "validatorInputLabel": "Ellenőrizendő IMEI vagy IMEISV",
+    "validatorPlaceholder": "pl. 004401101234561 vagy 00440110-123456-1",
+    "sampleValidButton": "Érvényes 15 jegyű",
+    "sampleInvalidButton": "Hibás CD",
+    "sampleImeisvButton": "16 jegyű IMEISV",
+    "validatorEmptyHint": "Írjon be fent egy 14 jegyű alapot, 15 jegyű IMEI-t vagy 16 jegyű IMEISV-t az elemzéshez.",
+    "validatorErrorNonDigits": "Csak számjegyek (0–9) és opcionális kötőjelek vagy szóközök engedélyezettek.",
+    "validatorErrorLength": "Az elválasztók eltávolítása után 14, 15 vagy 16 számjegy szükséges ({length} érkezett).",
+    "statusValidImei15": "Érvényes 15 jegyű IMEI — Luhn Mod-10 ellenőrző jegy ({checkDigit}) rendben (összeg {total} ≡ 0 mod 10).",
+    "statusInvalidImei15": "Érvénytelen Luhn ellenőrző jegy — kapott {provided}, várt {expected}. Helyes 15 jegyű alak: {corrected}.",
+    "statusImei14Completed": "14 jegyű alap feldolgozva — számított Luhn jegy: {expected} (teljes 15 jegyű IMEI: {completed}).",
+    "statusImeisv16": "16 jegyű IMEISV feldolgozva — szoftververzió SVN: {svn} (nincs Luhn jegy; megfelelő 15 jegyű IMEI: {completed}).",
+    "partTacLabel": "TAC · 1–8. jegy",
+    "partSnrLabel": "SNR · 9–14. jegy",
+    "partCheckDigitLabel": "Ellenőrző jegy · 15. jegy",
+    "partSvnLabel": "SVN · 15–16. jegy",
+    "luhnStepsHeading": "Luhn Mod-10 lépésenkénti bontás (1–14. jegy)",
+    "showLuhnSteps": "Lépések megjelenítése",
+    "hideLuhnSteps": "Lépések elrejtése",
+    "luhnColPos": "Poz",
+    "luhnColDigit": "Jegy",
+    "luhnColWeight": "Szorzó",
+    "luhnColContribution": "Luhn tag",
+    "luhnColRunningSum": "Részösszeg",
+    "csvIndex": "Sorszam",
+    "csvFormat": "Formatum",
+    "csvValue": "Ertek",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "EllenorzoJegy",
+    "csvSvn": "SVN"
+  }
+}

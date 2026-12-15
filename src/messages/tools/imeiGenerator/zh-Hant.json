@@ -1,0 +1,249 @@
+{
+  "name": "IMEI 產生器",
+  "summary": "線上產生符合 GSMA 規範的 15 位 IMEI 與 16 位 IMEISV 測試號，內建 Luhn 檢核解析器與 TXT/CSV/JSON/SQL 匯出。",
+  "seoKeywords": {
+    "primary": "IMEI產生器",
+    "secondary": [
+      "IMEI驗證工具",
+      "批次產生測試IMEI",
+      "16位IMEISV產生",
+      "自訂TAC前綴"
+    ]
+  },
+  "meta": {
+    "title": "IMEI產生器 — 免費線上 Luhn IMEI驗證工具與測試資料工具",
+    "description": "免費線上IMEI產生器，專為軟體開發與表單驗證打造。支援自訂TAC前綴、Luhn Mod-10檢核解析，1–100筆本機批次產生並匯出TXT/CSV/JSON/SQL。"
+  },
+  "title": "IMEI產生器",
+  "subtitle": "本機產生 GSMA 標準 15 位 IMEI 與 16 位 IMEISV 測試號，拆解 TAC/SNR 與 Luhn Mod-10 步驟並匯出 QA 夾具。",
+  "sectionTitles": {
+    "quickFacts": "IMEI產生器核心規格",
+    "howTo": "如何產生並驗證測試 IMEI",
+    "useCases": "QA 測試與批次產生測試IMEI情境",
+    "faq": "IMEI 格式與 Luhn 檢核常見問題"
+  },
+  "directAnswer": "IMEI產生器在瀏覽器本機結合 Web Crypto 亂數與 ISO/IEC 7812 Luhn Mod-10 演算法，產生結構合規的 15 位 IMEI（8 位 TAC + 6 位 SNR + 1 位檢核碼）與 16 位 IMEISV 測試資料，單次支援 1–100 筆且全程零上傳。",
+  "features": [
+    "遵循 GSMA 15 位 IMEI（8 位 TAC + 6 位 SNR + 1 位 Luhn 檢核碼）與 16 位 IMEISV（SVN 00–98）格式",
+    "內建 RBI 00/35/86/99 測試 TAC 範本並支援自訂 8 位數字 TAC 前綴",
+    "採用 window.crypto.getRandomValues() 批次產生 1–100 筆不重複測試號，可選連字號分段",
+    "內建 IMEI Luhn 檢核與結構解析器，拆解 14/15/16 位輸入並呈現每步 Mod-10 計算",
+    "一鍵複製並本機匯出 TXT、CSV、JSON 與 SQL INSERT 檔案"
+  ],
+  "quickFacts": [
+    {
+      "label": "支援格式",
+      "value": "15 位 IMEI（Luhn）與 16 位 IMEISV（SVN 00–98）"
+    },
+    {
+      "label": "單次批次",
+      "value": "1–100 筆不重複測試號"
+    },
+    {
+      "label": "核心演算法",
+      "value": "Web Crypto + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "隱私與匯出",
+      "value": "100% 本機離線 · TXT / CSV / JSON / SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇格式與 TAC 前綴",
+      "description": "切換 15 位 IMEI（Luhn）或 16 位 IMEISV（SVN），選擇測試 TAC 範本或輸入 8 位自訂前綴。"
+    },
+    {
+      "title": "設定數量並本機產生",
+      "description": "選定 1–100 筆數量並依需求開啟連字號分段，點擊產生即可在瀏覽器內隨機產生 6 位 SNR。"
+    },
+    {
+      "title": "解析驗證或一鍵匯出",
+      "description": "點擊「解析驗證」或貼上 14/15/16 位號碼檢視每步 Luhn 算式，再匯出 TXT、CSV、JSON 或 SQL。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "資料庫填充與批次產生測試IMEI",
+      "description": "為測試庫、MDM 沙箱與 API Mock 快速產生最多 100 筆合規測試號，匯出為 CSV、JSON 或 SQL INSERT。"
+    },
+    {
+      "title": "表單驗證與 IMEI驗證工具聯測",
+      "description": "使用合法 15 位號與錯誤檢核碼樣本，測試舊換新、保固登錄與輸入遮罩的 Luhn 驗證邏輯。"
+    },
+    {
+      "title": "韌體遙測與 16位IMEISV產生",
+      "description": "模擬 3GPP 日誌與 OTA 上報介面，產生含 00–98 兩位軟體版本號（SVN）的 16 位裝置識別碼。"
+    },
+    {
+      "title": "機型路由與自訂TAC前綴測試",
+      "description": "固定 GSMA 測試段 00440110 等 8 位前綴，在不接觸真實裝置的前提下驗證機型路由與目錄解析。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "IMEI產生器如何計算第 15 位 Luhn 檢核碼？",
+      "answer": "標準 15 位 IMEI 根據前 14 位（8 位 TAC 與 6 位 SNR）計算 Luhn Mod-10 檢核碼：偶數位乘 2、超 9 減 9 後加總，再取 (10 − (總和 mod 10)) mod 10。"
+    },
+    {
+      "question": "產生的號碼會對應真實手機或電信商嗎？",
+      "answer": "產生號碼皆為離線合成的數學測試夾具，僅供軟體開發、QA 自動化與表單驗證，絕不查詢 GSMA 或電信資料庫，禁止用於真實裝置。"
+    },
+    {
+      "question": "IMEI驗證工具如何解析 14/15/16 位輸入？",
+      "answer": "15 位輸入執行 Luhn Mod-10 核驗並提示正確檢核碼；14 位主體自動補算第 15 位檢核碼；16 位輸入按 IMEISV 拆出 2 位 SVN。"
+    },
+    {
+      "question": "15 位 IMEI 與 16位IMEISV產生有何差異？",
+      "answer": "15 位 IMEI 結尾為 1 位 Luhn 檢核碼用於檢錯；16 位 IMEISV 依 3GPP TS 23.003 改為 2 位軟體版本號（00–98），不含檢核碼。"
+    },
+    {
+      "question": "如何用自訂TAC前綴批次匯出測試資料？",
+      "answer": "選擇自訂 8 位 TAC 並輸入 8 位數字即可鎖定前綴，同時由 Web Crypto 產生 1–100 筆隨機 SNR；預設內建 GSMA 測試段 00440110。"
+    },
+    {
+      "question": "輸入的 TAC 或驗證號碼會上傳伺服器嗎？",
+      "answer": "隨機取樣、Luhn 演算、本機偏好儲存與 TXT/CSV/JSON/SQL 匯出均在瀏覽器內 100% 本機完成，零資料上傳至外部伺服器。"
+    }
+  ],
+  "guide": {
+    "title": "GSMA IMEI 位段結構與 Luhn Mod-10 技術參考",
+    "intro": "本 IMEI產生器遵循 3GPP TS 23.003 編碼規範與 ISO/IEC 7812 Luhn Mod-10 演算法。以下表格整理欄位位次與測試識別碼選型差異。",
+    "structureTableTitle": "15 位 IMEI 與 16 位 IMEISV 欄位結構表",
+    "colField": "欄位",
+    "colPositions": "位次",
+    "colLength": "長度",
+    "colMeaning": "意義說明",
+    "colRule": "產生/檢核規則",
+    "fields": {
+      "tac": {
+        "name": "TAC（型號核准碼）",
+        "meaning": "2 位報告機構代碼（RBI）+ 6 位機型碼",
+        "rule": "選用 QA 測試範本（如 RBI 00）或自訂 8 位前綴"
+      },
+      "snr": {
+        "name": "SNR（序號）",
+        "meaning": "同一 TAC 段內 6 位裝置流水號",
+        "rule": "經 window.crypto.getRandomValues() 於 000000–999999 取樣"
+      },
+      "checkDigit": {
+        "name": "CD（Luhn 檢核碼）",
+        "meaning": "15 位 IMEI 結尾 1 位 Mod-10 檢錯碼",
+        "rule": "對 1–14 位套用 Luhn 演算法使總和 ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN（軟體版本）",
+        "meaning": "16 位 IMEISV 結尾 2 位韌體版本",
+        "rule": "00–98（99 保留），取代檢核碼且無 Luhn 驗證"
+      }
+    },
+    "compareTitle": "15 位 IMEI vs 16 位 IMEISV vs MEID / MAC",
+    "compareIntro": "依待測協定層與資料結構挑選最合適的測試識別碼標準。",
+    "cmpColFactor": "維度",
+    "cmpColImei15": "15 位 IMEI",
+    "cmpColImeisv16": "16 位 IMEISV",
+    "cmpColMeidMac": "MEID / MAC 位址",
+    "compareRows": {
+      "format": {
+        "label": "長度與字元",
+        "imei15": "15 位十進位（8 TAC + 6 SNR + 1 CD）",
+        "imeisv16": "16 位十進位（8 TAC + 6 SNR + 2 SVN）",
+        "meidMac": "MEID：14 位十六進位 · MAC：12 位十六進位"
+      },
+      "checksum": {
+        "label": "檢核 / 版本",
+        "imei15": "強制 ISO/IEC 7812 Luhn Mod-10",
+        "imeisv16": "無 Luhn，攜帶 2 位 SVN（00–98）",
+        "meidMac": "MEID 無 Luhn；MAC 為 24 位 OUI + NIC"
+      },
+      "useCase": {
+        "label": "QA 適用範圍",
+        "imei15": "表單驗證、舊換新 API、LTE/5G 表",
+        "imeisv16": "3GPP 遙測、韌體路由與 OTA 日誌",
+        "meidMac": "舊 CDMA 表（MEID）或網卡測試（MAC）"
+      }
+    },
+    "exampleTitle": "Luhn Mod-10 演算範例",
+    "exampleBody": "對 14 位 GSMA 測試主體 00440110123456 的偶數位乘 2 得 0、8、2、0、4、8、12（縮為 3），14 項總和 39，檢核碼為 (10 − 9) mod 10 = 1，完整 15 位為 004401101234561。",
+    "privacyTitle": "Web Crypto 本機離線與合規邊界",
+    "privacyBody": "所有 SNR 均由 window.crypto.getRandomValues() 拒絕採樣並離線計算 Luhn 檢核碼。IMEI產生器不連線 GSMA 或電信伺服器，僅供軟體測試與表單驗證。",
+    "relatedToolsPrompt": "需要更多合成 QA 測試資料？可搭配：",
+    "linkMacAddress": "隨機 MAC 位址產生器",
+    "linkUuidGenerator": "隨機 UUID 產生器",
+    "linkPhoneNumber": "隨機手機號碼產生器",
+    "linkStringGenerator": "隨機字串產生器"
+  },
+  "ui": {
+    "complianceTitle": "僅供軟體開發與 QA 測試",
+    "complianceBody": "所有產生號碼皆為瀏覽器本機合成的數學測試夾具，專供軟體開發、QA 自動化測試與表單驗證使用，不對應任何真實手機或電信註冊裝置。",
+    "formatLabel": "號碼格式",
+    "formatImei15": "15 位 IMEI（Luhn 檢核）",
+    "formatImeisv16": "16 位 IMEISV（含 SVN）",
+    "formatImei15Hint": "8 位 TAC + 6 位 SNR + 1 位 ISO/IEC 7812 Luhn 檢核碼。",
+    "formatImeisv16Hint": "8 位 TAC + 6 位 SNR + 2 位軟體版本號 SVN（00–98，無 Luhn 檢核碼）。",
+    "tacPresetLabel": "TAC 測試前綴範本",
+    "preset_gsmaTest": "GSMA 測試沙箱（RBI 00）",
+    "preset_iosSim": "智慧手機測試檔 A（RBI 35）",
+    "preset_androidSim": "智慧手機測試檔 B（RBI 35）",
+    "preset_euIot": "蜂巢物聯網模組（RBI 35）",
+    "preset_apacDevice": "5G 終端測試檔（RBI 86）",
+    "preset_dualMode": "多模全球測試檔（RBI 99）",
+    "preset_randomAny": "隨機產生合法 8 位測試 TAC",
+    "preset_custom": "自訂 8 位 TAC 前綴…",
+    "customTacLabel": "自訂 8 位數字 TAC",
+    "customTacHint": "請輸入剛好 8 位純數字（0–9）以鎖定型號核准碼前綴。",
+    "errorCustomTac": "請輸入有效的 8 位純數字 TAC 前綴（僅限 0–9）。",
+    "countLabel": "批次產生數量",
+    "countHint": "單次可產生 1 至 100 筆不重複測試號碼。",
+    "hyphenToggleLabel": "使用連字號分段顯示（TAC-SNR-CD / TAC-SNR-SVN）",
+    "generateButton": "產生測試 IMEI",
+    "generateManyButton": "批次產生 {count} 筆測試碼",
+    "clearButton": "清除",
+    "resultsTitle": "產生結果",
+    "copyButton": "複製",
+    "copied": "已複製！",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8位)",
+    "legendSnr": "SNR (6位)",
+    "legendCheckDigit": "Luhn 檢核碼 (1位)",
+    "legendSvn": "SVN 版本碼 (2位)",
+    "inspectButton": "解析驗證",
+    "emptyState": "請在左側設定格式、TAC 前綴與數量，然後點擊產生按鈕建立本機合成測試號碼。",
+    "validatorTitle": "IMEI Luhn 檢核與結構解析器",
+    "validatorSubtitle": "貼上任意 14 位、15 位或 16 位 IMEI/IMEISV（自動忽略連字號與空格），即時拆解 TAC/SNR 並檢視每步 Luhn Mod-10 演算過程。",
+    "validatorInputLabel": "待驗證的 IMEI 或 IMEISV 號碼",
+    "validatorPlaceholder": "例如 004401101234561 或 00440110-123456-1",
+    "sampleValidButton": "合法 15 位範例",
+    "sampleInvalidButton": "錯誤檢核碼範例",
+    "sampleImeisvButton": "16 位 IMEISV 範例",
+    "validatorEmptyHint": "於上方輸入 14 位主體、15 位 IMEI 或 16 位 IMEISV，即可即時解析位段並驗證 Luhn 檢核碼。",
+    "validatorErrorNonDigits": "僅允許輸入數字（0–9）以及可選的連字號或空格。",
+    "validatorErrorLength": "移除分隔字元後需為 14、15 或 16 位數字，目前為 {length} 位。",
+    "statusValidImei15": "15 位 IMEI 驗證通過 — Luhn Mod-10 檢核碼 {checkDigit} 正確（加權總和 {total} ≡ 0 mod 10）。",
+    "statusInvalidImei15": "Luhn 驗證失敗 — 目前結尾為 {provided}，正確檢核碼應為 {expected}（修正後：{corrected}）。",
+    "statusImei14Completed": "已解析 14 位主體 — 計算出第 15 位 Luhn 檢核碼為 {expected}（完整 15 位 IMEI：{completed}）。",
+    "statusImeisv16": "已解析 16 位 IMEISV — 兩位軟體版本號 SVN 為 {svn}（無檢核碼；對應 15 位 IMEI：{completed}）。",
+    "partTacLabel": "TAC · 第 1–8 位",
+    "partSnrLabel": "SNR · 第 9–14 位",
+    "partCheckDigitLabel": "檢核碼 CD · 第 15 位",
+    "partSvnLabel": "軟體版本 SVN · 第 15–16 位",
+    "luhnStepsHeading": "Luhn Mod-10 逐步演算表（第 1–14 位）",
+    "showLuhnSteps": "展開步驟",
+    "hideLuhnSteps": "收合步驟",
+    "luhnColPos": "位次",
+    "luhnColDigit": "數字",
+    "luhnColWeight": "倍率",
+    "luhnColContribution": "Luhn 貢獻值",
+    "luhnColRunningSum": "累計和",
+    "csvIndex": "序號",
+    "csvFormat": "格式",
+    "csvValue": "號碼",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "檢核碼",
+    "csvSvn": "SVN"
+  }
+}

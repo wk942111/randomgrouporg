@@ -1,0 +1,249 @@
+{
+  "name": "IMEI 생성기",
+  "summary": "GSMA 규격 15자리 IMEI와 16자리 IMEISV 테스트 번호를 브라우저 로컬에서 생성하고, Luhn 검증·구조 파싱 및 TXT/CSV/JSON/SQL 내보내기를 지원합니다.",
+  "seoKeywords": {
+    "primary": "IMEI 생성기",
+    "secondary": [
+      "IMEI Luhn 검증기",
+      "테스트 IMEI 대량 생성",
+      "16자리 IMEISV 생성",
+      "사용자 지정 TAC 접두사"
+    ]
+  },
+  "meta": {
+    "title": "IMEI 생성기 — 무료 IMEI Luhn 검증기 및 QA 테스트 데이터",
+    "description": "개발 및 QA 테스트용 무료 IMEI 생성기. 사용자 지정 TAC 접두사, Luhn Mod-10 검증과 함께 유효한 15자리 테스트 번호를 브라우저에서 1~100개 로컬 생성하고 CSV·JSON·SQL로 내보내세요."
+  },
+  "title": "IMEI 생성기",
+  "subtitle": "ISO/IEC 7812 Luhn Mod-10 체크 디지트가 적용된 15자리 IMEI와 16자리 IMEISV 테스트 번호를 브라우저에서 로컬 생성하고 TAC/SNR 구조를 실시간으로 검증하세요.",
+  "sectionTitles": {
+    "quickFacts": "IMEI 생성기 핵심 사양",
+    "howTo": "테스트용 IMEI 번호 생성 및 검증 방법",
+    "useCases": "QA 자동화, 폼 검증 및 테스트 IMEI 대량 생성 활용",
+    "faq": "IMEI 구조 및 Luhn 체크섬 자주 묻는 질문"
+  },
+  "directAnswer": "IMEI 생성기는 브라우저 Web Crypto 난수와 ISO/IEC 7812 Luhn Mod-10 알고리즘으로 구문상 유효한 15자리 IMEI(8자리 TAC + 6자리 SNR + 1자리 체크 디지트)와 16자리 IMEISV 테스트 번호를 생성합니다. 서버 전송 없이 로컬에서 1~100개를 일괄 생성하고 CSV·JSON·SQL로 바로 내보낼 수 있습니다.",
+  "features": [
+    "GSMA 표준 15자리 IMEI(8자리 TAC + 6자리 SNR + 1자리 Luhn 체크 디지트)와 16자리 IMEISV(2자리 SVN 00~98) 전환 지원",
+    "RBI 00/35/86/99 합성 테스트 TAC 프리셋 및 검증된 8자리 숫자 사용자 지정 TAC 접두사 입력",
+    "window.crypto.getRandomValues() 기반 1~100개 중복 없는 일괄 생성과 TAC-SNR-CD 하이픈 구분 표시",
+    "14·15·16자리 입력을 즉시 분해해 모든 Luhn Mod-10 가중 계산 단계를 표로 보여주는 내장 검증·파서",
+    "원클릭 복사 및 TXT·CSV·JSON·SQL INSERT 내보내기를 100% 브라우저 로컬 오프라인으로 처리"
+  ],
+  "quickFacts": [
+    {
+      "label": "지원 형식",
+      "value": "15자리 IMEI(Luhn) 및 16자리 IMEISV(SVN 00~98)"
+    },
+    {
+      "label": "일괄 생성 수량",
+      "value": "1회 최대 1~100개 고유 테스트 번호"
+    },
+    {
+      "label": "적용 알고리즘",
+      "value": "Web Crypto RNG + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "개인정보 및 내보내기",
+      "value": "100% 브라우저 로컬 · TXT, CSV, JSON, SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "형식과 TAC 접두사 선택",
+      "description": "Luhn 검증이 포함된 15자리 IMEI 또는 2자리 SVN을 포함한 16자리 IMEISV를 선택한 뒤, 테스트 TAC 프리셋이나 8자리 직접 입력을 설정합니다."
+    },
+    {
+      "title": "수량 지정 및 로컬 생성",
+      "description": "1~100개 수량을 선택하고 필요 시 하이픈 구분을 켠 뒤 생성 버튼을 누르면 Web Crypto 난수로 6자리 SNR과 검증 자리가 즉시 계산됩니다."
+    },
+    {
+      "title": "구조 검증 또는 파일 내보내기",
+      "description": "결과 행의 분석 버튼을 누르거나 14·15·16자리 번호를 붙여 넣어 Luhn Mod-10 단계를 확인하고 TXT, CSV, JSON, SQL 파일로 저장합니다."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "스테이징 DB 시딩용 테스트 IMEI 대량 생성",
+      "description": "개발 데이터베이스, MDM 샌드박스, API 목업에 최대 100개의 Luhn 통과 테스트 식별자를 CSV, JSON 또는 SQL INSERT 구문으로 바로 채울 수 있습니다."
+    },
+    {
+      "title": "프런트엔드 폼 검증과 IMEI Luhn 검증기 점검",
+      "description": "중고 보상 신청, 기기 보증 등록, 입력 마스크에서 정상 15자리 IMEI와 의도적으로 체크 디지트를 바꾼 오류 사례를 함께 테스트합니다."
+    },
+    {
+      "title": "펌웨어 텔레메트리용 16자리 IMEISV 생성",
+      "description": "Luhn 체크 디지트 대신 2자리 소프트웨어 버전 번호(00~98)가 필요한 3GPP 네트워크 로그와 OTA 분석 파이프라인을 정확히 시뮬레이션합니다."
+    },
+    {
+      "title": "단말 분류 QA를 위한 사용자 지정 TAC 접두사",
+      "description": "GSMA 테스트 대역인 00440110 등 8자리 테스트 TAC를 고정해 실제 고객 기기 데이터 없이 모델 라우팅과 재고 필터 규칙을 검증합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "IMEI 생성기는 15번째 Luhn 체크 디지트를 어떻게 계산하나요?",
+      "answer": "15자리 IMEI는 앞선 14자리(8자리 TAC와 6자리 SNR)를 기반으로 ISO/IEC 7812 Luhn Mod-10 체크 디지트를 계산합니다. 짝수 번째 자리(2, 4, 6, 8, 10, 12, 14)를 2배하고 9를 초과하면 9를 뺀 뒤, 14개 항의 합에 대해 (10 − (합 mod 10)) mod 10을 적용합니다."
+    },
+    {
+      "question": "생성된 번호가 실제 휴대폰이나 통신사 단말기와 연결되나요?",
+      "answer": "생성된 번호는 소프트웨어 개발, QA 자동화 테스트, 폼 유효성 검증 전용으로 오프라인에서 수학적으로 합성한 테스트 픽스처입니다. GSMA나 통신사 데이터베이스를 조회하지 않으며 실제 단말기 복제나 등록에 절대 사용하면 안 됩니다."
+    },
+    {
+      "question": "내장 IMEI Luhn 검증기는 14·15·16자리 입력을 어떻게 파싱하나요?",
+      "answer": "15자리 입력은 Luhn Mod-10 일치 여부를 판정하고 불일치 시 올바른 체크 디지트를 안내합니다. 14자리 입력은 누락된 15번째 체크 디지트를 자동 계산하며, 16자리 입력은 2자리 SVN을 포함한 IMEISV로 분해합니다."
+    },
+    {
+      "question": "15자리 IMEI와 16자리 IMEISV 생성 결과의 차이는 무엇인가요?",
+      "answer": "15자리 IMEI는 수동 입력 오타를 탐지하는 1자리 Luhn 체크 디지트로 끝납니다. 16자리 IMEISV는 3GPP TS 23.003 표준에 따라 체크 디지트 대신 2자리 소프트웨어 버전 번호(00~98)를 포함합니다."
+    },
+    {
+      "question": "사용자 지정 TAC 접두사로 테스트 IMEI 대량 생성을 할 수 있나요?",
+      "answer": "TAC 프리셋 목록에서 사용자 지정 8자리 TAC를 선택하고 숫자 8자리를 입력하면 해당 접두사를 고정한 채 Web Crypto로 6자리 SNR을 무작위화해 1~100개를 일괄 생성합니다. GSMA 테스트 RBI 00(00440110)도 기본 제공합니다."
+    },
+    {
+      "question": "입력한 TAC 접두사나 검증한 IMEI가 서버로 전송되나요?",
+      "answer": "모든 Web Crypto 난수 추출, Luhn Mod-10 단계별 연산, localStorage 설정 저장, TXT·CSV·JSON·SQL 내보내기는 100% 브라우저 내부에서 로컬로 실행됩니다. 어떠한 입력값이나 결과도 외부 서버로 업로드되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "GSMA IMEI 자리 구조 및 Luhn Mod-10 기술 레퍼런스",
+    "intro": "이 IMEI 생성기는 3GPP TS 23.003 식별자 구조와 ISO/IEC 7812 Luhn Mod-10 체크섬 표준을 따릅니다. 아래 표에서 각 필드 규칙과 모바일 테스트 식별자 비교를 확인하세요.",
+    "structureTableTitle": "15자리 IMEI 및 16자리 IMEISV 필드 구조와 검증 규칙",
+    "colField": "필드명",
+    "colPositions": "자리 위치",
+    "colLength": "길이",
+    "colMeaning": "의미",
+    "colRule": "생성 / 검증 규칙",
+    "fields": {
+      "tac": {
+        "name": "TAC (형식 승인 코드)",
+        "meaning": "앞 2자리 보고 기관 코드(RBI)와 6자리 기기 모델 코드",
+        "rule": "합성 QA 테스트 프리셋(RBI 00 등) 또는 사용자 지정 8자리 숫자"
+      },
+      "snr": {
+        "name": "SNR (일련번호)",
+        "meaning": "동일 TAC 블록 내 6자리 개별 단말 일련번호",
+        "rule": "브라우저 window.crypto.getRandomValues()로 000000~999999 균등 샘플링"
+      },
+      "checkDigit": {
+        "name": "CD (Luhn 체크 디지트)",
+        "meaning": "표준 15자리 IMEI 마지막 1자리 Mod-10 오류 검출 코드",
+        "rule": "1~14자리에 ISO/IEC 7812 Luhn 적용하여 가중 합 ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN (소프트웨어 버전)",
+        "meaning": "16자리 IMEISV 끝 2자리 펌웨어 버전 태그",
+        "rule": "00~98(99는 GSMA 예약값), 체크 디지트를 대체하며 Luhn 미적용"
+      }
+    },
+    "compareTitle": "15자리 IMEI vs 16자리 IMEISV vs MEID / MAC 주소",
+    "compareIntro": "테스트 대상 네트워크 계층과 데이터베이스 스키마에 맞는 식별자 표준을 선택하세요.",
+    "cmpColFactor": "비교 항목",
+    "cmpColImei15": "15자리 IMEI",
+    "cmpColImeisv16": "16자리 IMEISV",
+    "cmpColMeidMac": "MEID / MAC 주소",
+    "compareRows": {
+      "format": {
+        "label": "길이 및 문자셋",
+        "imei15": "10진수 15자리 (8 TAC + 6 SNR + 1 CD)",
+        "imeisv16": "10진수 16자리 (8 TAC + 6 SNR + 2 SVN)",
+        "meidMac": "MEID: 16진수 14자리 · MAC: 16진수 12자리"
+      },
+      "checksum": {
+        "label": "체크섬 / 버전",
+        "imei15": "ISO/IEC 7812 Luhn Mod-10 체크 디지트 필수",
+        "imeisv16": "Luhn 자리 없음, 2자리 SVN(00~98) 포함",
+        "meidMac": "16진 MEID는 Luhn 없음, MAC은 24비트 OUI + NIC"
+      },
+      "useCase": {
+        "label": "적합한 QA 범위",
+        "imei15": "폼 유효성 검증, 보상 판매 API, LTE/5G 기기 스키마",
+        "imeisv16": "3GPP 코어 텔레메트리, 펌웨어 라우팅, OTA 로그",
+        "meidMac": "레거시 CDMA 테이블(MEID) 또는 Wi-Fi/NIC 테스트(MAC)"
+      }
+    },
+    "exampleTitle": "Luhn Mod-10 체크 디지트 계산 예시",
+    "exampleBody": "14자리 GSMA 테스트 본문 00440110123456의 짝수 위치를 2배하면 0, 8, 2, 0, 4, 8, 12(1+2=3으로 축약)가 됩니다. 14개 항의 합은 39이므로 체크 디지트는 (10 − 9) mod 10 = 1이며 완성된 15자리는 004401101234561입니다.",
+    "privacyTitle": "Web Crypto 로컬 처리 및 QA 준수 경계",
+    "privacyBody": "모든 SNR은 window.crypto.getRandomValues() 기각 샘플링으로 생성되며 Luhn Mod-10 계산도 오프라인에서 실행됩니다. 이 IMEI 생성기는 외부 통신사나 GSMA 서버에 접속하지 않으며 오직 소프트웨어 테스트와 폼 검증 용도로만 제공됩니다.",
+    "relatedToolsPrompt": "다른 합성 QA 테스트 데이터가 필요하신가요?",
+    "linkMacAddress": "랜덤 MAC 주소 생성기",
+    "linkUuidGenerator": "랜덤 UUID 생성기",
+    "linkPhoneNumber": "랜덤 전화번호 생성기",
+    "linkStringGenerator": "랜덤 문자열 생성기"
+  },
+  "ui": {
+    "complianceTitle": "소프트웨어 개발 및 QA 테스트 전용",
+    "complianceBody": "생성되는 모든 번호는 소프트웨어 개발, QA 자동화 테스트 및 폼 검증을 위해 브라우저 로컬에서 수학적으로 합성된 테스트 데이터입니다. 실제 휴대폰이나 통신사 등록 단말기와 무관합니다.",
+    "formatLabel": "식별자 형식",
+    "formatImei15": "15자리 IMEI (Luhn)",
+    "formatImeisv16": "16자리 IMEISV (SVN)",
+    "formatImei15Hint": "8자리 TAC + 6자리 SNR + 1자리 ISO/IEC 7812 Luhn 체크 디지트.",
+    "formatImeisv16Hint": "8자리 TAC + 6자리 SNR + 2자리 소프트웨어 버전 SVN(00~98, Luhn 자리 없음).",
+    "tacPresetLabel": "TAC 접두사 템플릿",
+    "preset_gsmaTest": "GSMA 테스트 샌드박스 (RBI 00)",
+    "preset_iosSim": "스마트폰 테스트 프로필 A (RBI 35)",
+    "preset_androidSim": "스마트폰 테스트 프로필 B (RBI 35)",
+    "preset_euIot": "셀룰러 IoT 모듈 (RBI 35)",
+    "preset_apacDevice": "5G 단말기 프로필 (RBI 86)",
+    "preset_dualMode": "멀티모드 프로필 (RBI 99)",
+    "preset_randomAny": "유효한 8자리 테스트 TAC 무작위 생성",
+    "preset_custom": "사용자 지정 8자리 TAC 접두사…",
+    "customTacLabel": "사용자 지정 8자리 숫자 TAC",
+    "customTacHint": "형식 승인 코드를 고정할 숫자 8자리(0~9)를 입력하세요.",
+    "errorCustomTac": "숫자(0~9)로만 구성된 8자리 TAC 접두사를 입력하세요.",
+    "countLabel": "일괄 생성 수량",
+    "countHint": "한 번에 1~100개의 중복 없는 테스트 식별자를 생성합니다.",
+    "hyphenToggleLabel": "하이픈으로 구분 표시 (TAC-SNR-CD / TAC-SNR-SVN)",
+    "generateButton": "테스트 IMEI 생성",
+    "generateManyButton": "테스트 번호 {count}개 생성",
+    "clearButton": "지우기",
+    "resultsTitle": "생성된 테스트 번호",
+    "copyButton": "복사",
+    "copied": "복사됨!",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8)",
+    "legendSnr": "SNR (6)",
+    "legendCheckDigit": "Luhn CD (1)",
+    "legendSvn": "SVN (2)",
+    "inspectButton": "분석",
+    "emptyState": "왼쪽에서 형식, TAC 접두사, 수량을 설정한 뒤 생성 버튼을 눌러 합성 테스트 번호를 만드세요.",
+    "validatorTitle": "IMEI Luhn 검증기 및 구조 파서",
+    "validatorSubtitle": "14·15·16자리 IMEI/IMEISV(하이픈·공백 자동 무시)를 붙여 넣으면 TAC/SNR 분해와 Luhn Mod-10 계산 단계를 즉시 확인합니다.",
+    "validatorInputLabel": "검증할 IMEI 또는 IMEISV",
+    "validatorPlaceholder": "예: 004401101234561 또는 00440110-123456-1",
+    "sampleValidButton": "유효 15자리",
+    "sampleInvalidButton": "오류 CD",
+    "sampleImeisvButton": "16자리 IMEISV",
+    "validatorEmptyHint": "위에 14자리 본문, 15자리 IMEI 또는 16자리 IMEISV를 입력해 구조와 Luhn 체크 디지트를 확인하세요.",
+    "validatorErrorNonDigits": "숫자(0~9)와 선택적 하이픈 또는 공백만 입력할 수 있습니다.",
+    "validatorErrorLength": "구분자를 제외한 자릿수는 14, 15, 16자리여야 합니다(현재 {length}자리).",
+    "statusValidImei15": "유효한 15자리 IMEI — Luhn Mod-10 체크 디지트 {checkDigit} 확인됨 (가중 합 {total} ≡ 0 mod 10).",
+    "statusInvalidImei15": "유효하지 않은 Luhn 체크 디지트 — 입력값 {provided}, 기대값 {expected} (유효 15자리: {corrected}).",
+    "statusImei14Completed": "14자리 IMEI 본문 파싱 완료 — 계산된 15번째 Luhn 체크 디지트는 {expected}입니다 (완성 15자리: {completed}).",
+    "statusImeisv16": "16자리 IMEISV 파싱 완료 — 소프트웨어 버전 SVN은 {svn}입니다 (Luhn 자리 없음 · 대응 15자리 IMEI: {completed}).",
+    "partTacLabel": "TAC · 1~8자리",
+    "partSnrLabel": "SNR · 9~14자리",
+    "partCheckDigitLabel": "체크 디지트 · 15자리",
+    "partSvnLabel": "SVN · 15~16자리",
+    "luhnStepsHeading": "Luhn Mod-10 단계별 계산표 (1~14자리)",
+    "showLuhnSteps": "단계 보기",
+    "hideLuhnSteps": "단계 숨기기",
+    "luhnColPos": "위치",
+    "luhnColDigit": "숫자",
+    "luhnColWeight": "배수",
+    "luhnColContribution": "Luhn 항",
+    "luhnColRunningSum": "누적 합",
+    "csvIndex": "번호",
+    "csvFormat": "형식",
+    "csvValue": "값",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "체크디지트",
+    "csvSvn": "SVN"
+  }
+}

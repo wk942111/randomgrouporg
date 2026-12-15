@@ -1,0 +1,249 @@
+{
+  "name": "Generator numerów IMEI",
+  "summary": "Generuj poprawne 15-cyfrowe numery IMEI i 16-cyfrowe IMEISV do testów z cyfrą Luhn, szablonami TAC, walidatorem i eksportem TXT/CSV/JSON/SQL.",
+  "seoKeywords": {
+    "primary": "generator numerów imei",
+    "secondary": [
+      "walidator imei luhn",
+      "zbiorcze dane testowe imei",
+      "16-cyfrowy imeisv",
+      "własny prefiks tac"
+    ]
+  },
+  "meta": {
+    "title": "Generator numerów IMEI — Darmowy walidator IMEI Luhn",
+    "description": "Darmowy generator numerów IMEI do testów QA i oprogramowania. Twórz 1–100 poprawnych numerów w przeglądarce z własnym prefiksem TAC i eksportem CSV oraz JSON."
+  },
+  "title": "Generator numerów IMEI",
+  "subtitle": "Generuj składniowo poprawne 15-cyfrowe numery IMEI i 16-cyfrowe IMEISV z cyfrą kontrolną Luhn Mod-10, rozbijaj TAC/SNR i eksportuj lokalnie.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Generatora numerów IMEI",
+    "howTo": "Jak generować i sprawdzać testowe numery IMEI",
+    "useCases": "Testy QA i zbiorcze dane testowe IMEI",
+    "faq": "Najczęstsze pytania o format IMEI i Luhn"
+  },
+  "directAnswer": "Generator numerów IMEI tworzy składniowo poprawne 15-cyfrowe numery IMEI i 16-cyfrowe IMEISV lokalnie w przeglądarce za pomocą Web Crypto oraz algorytmu ISO/IEC 7812 Luhn Mod-10. Każdy 15-cyfrowy kod łączy 8 cyfr TAC, 6 cyfr SNR i 1 cyfrę kontrolną w partiach 1–100 bez wysyłania danych.",
+  "features": [
+    "Standard GSMA 15 cyfr (8 TAC + 6 SNR + 1 cyfra Luhn) oraz tryb 16-cyfrowego IMEISV z 2-cyfrowym SVN (00–98)",
+    "Syntetyczne szablony TAC (RBI 00, 35, 86, 99) oraz zweryfikowane pole na własny 8-cyfrowy prefiks TAC",
+    "Zbiorcze generowanie od 1 do 100 unikalnych numerów przez window.crypto.getRandomValues() z opcjonalnymi myślnikami",
+    "Wbudowany walidator IMEI Luhn i parser rozkładający 14-, 15- i 16-cyfrowe ciągi krok po kroku",
+    "Kopiowanie jednym kliknięciem oraz lokalny eksport TXT, CSV, JSON i SQL INSERT w przeglądarce"
+  ],
+  "quickFacts": [
+    {
+      "label": "Formaty",
+      "value": "15-cyfrowy IMEI (Luhn) i 16-cyfrowy IMEISV (SVN 00–98)"
+    },
+    {
+      "label": "Wielkość partii",
+      "value": "1 do 100 unikalnych numerów testowych"
+    },
+    {
+      "label": "Algorytm",
+      "value": "Web Crypto RNG + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "Prywatność i eksport",
+      "value": "100% lokalnie w przeglądarce · TXT, CSV, JSON i SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz format i prefiks TAC",
+      "description": "Wybierz 15-cyfrowy IMEI (Luhn) lub 16-cyfrowy IMEISV (SVN), a potem szablon TAC lub własne 8 cyfr."
+    },
+    {
+      "title": "Ustaw liczbę i wygeneruj",
+      "description": "Wskaż od 1 do 100 rekordów, w razie potrzeby włącz myślniki TAC-SNR-CD i kliknij Generuj, by lokalnie wylosować SNR."
+    },
+    {
+      "title": "Zweryfikuj lub wyeksportuj dane",
+      "description": "Kliknij Analizuj albo wklej ciąg 14–16 cyfr, aby przejrzeć kroki Luhn, i zapisz partię jako TXT, CSV, JSON lub SQL."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Zasilanie baz przez zbiorcze dane testowe IMEI",
+      "description": "Wypełniaj tabele stagingowe, środowiska MDM i mocki API nawet 100 unikalnymi rekordami Luhn w formacie CSV, JSON lub SQL."
+    },
+    {
+      "title": "Walidacja formularzy i walidator IMEI Luhn",
+      "description": "Testuj maski pól, formularze wymiany i gwarancji za pomocą poprawnych 15-cyfrowych IMEI oraz celowo błędnych cyfr kontrolnych."
+    },
+    {
+      "title": "Telemetria firmware z 16-cyfrowy IMEISV",
+      "description": "Symuluj logi sieciowe 3GPP i procesy OTA wymagające 16-cyfrowych identyfikatorów z wersją oprogramowania SVN (00–98)."
+    },
+    {
+      "title": "Testy modeli przez własny prefiks TAC",
+      "description": "Zablokuj 8-cyfrowy testowy TAC, jak zakres GSMA 00440110, aby sprawdzać reguły routingu bez używania prawdziwych telefonów."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator numerów IMEI oblicza 15. cyfrę kontrolną Luhn?",
+      "answer": "Każdy 15-cyfrowy IMEI dopisuje cyfrę kontrolną ISO/IEC 7812 Luhn Mod-10 z pierwszych 14 cyfr (8 TAC i 6 SNR). Parzyste pozycje są podwajane, wartości powyżej 9 pomniejszane o 9, a wynik to (10 − (suma mod 10)) mod 10."
+    },
+    {
+      "question": "Czy wygenerowane numery należą do prawdziwych telefonów?",
+      "answer": "Wygenerowane numery są wyłącznie syntetycznymi danymi matematycznymi tworzonymi offline na potrzeby programowania, automatyzacji QA i walidacji formularzy. Narzędzie nie odpytuje baz GSMA ani operatorów i nie służy do prawdziwych urządzeń."
+    },
+    {
+      "question": "Jak walidator IMEI Luhn obsługuje ciągi 14-, 15- i 16-cyfrowe?",
+      "answer": "Ciąg 15-cyfrowy jest sprawdzany algorytmem Luhn Mod-10 ze wskazaniem oczekiwanej cyfry przy błędzie. Ciąg 14-cyfrowy uzupełnia brakującą 15. cyfrę, a 16 cyfr rozpoznawane jest jako IMEISV z SVN."
+    },
+    {
+      "question": "Czym różni się 15-cyfrowy IMEI od 16-cyfrowy IMEISV?",
+      "answer": "15-cyfrowy IMEI kończy się 1 cyfrą kontrolną Luhn wykrywającą literówki. 16-cyfrowy IMEISV zastępuje ją zgodnie z 3GPP TS 23.003 dwucyfrowym numerem wersji oprogramowania SVN (00–98)."
+    },
+    {
+      "question": "Czy można tworzyć zbiorcze dane testowe IMEI z własny prefiks TAC?",
+      "answer": "Opcja Własny 8-cyfrowy TAC blokuje dowolne 8 cyfr, jednocześnie losując 6-cyfrowy SNR przez Web Crypto dla 1–100 unikalnych wierszy. Zakres testowy GSMA RBI 00 (00440110) jest dostępny domyślnie."
+    },
+    {
+      "question": "Czy własne prefiksy TAC lub sprawdzane IMEI trafiają na serwer?",
+      "answer": "Wszystkie losowania Web Crypto, obliczenia Luhn Mod-10, ustawienia w localStorage i eksporty TXT/CSV/JSON/SQL działają w 100% lokalnie w przeglądarce. Żadne dane nie opuszczają urządzenia."
+    }
+  ],
+  "guide": {
+    "title": "Struktura GSMA IMEI i dokumentacja Luhn Mod-10",
+    "intro": "Ten generator numerów IMEI realizuje układy 3GPP TS 23.003 oraz sumę kontrolną ISO/IEC 7812 Luhn Mod-10. Poniżej przedstawiono znaczenie pól i porównanie identyfikatorów QA.",
+    "structureTableTitle": "Struktura pól 15-cyfrowego IMEI i 16-cyfrowego IMEISV",
+    "colField": "Pole",
+    "colPositions": "Pozycje",
+    "colLength": "Długość",
+    "colMeaning": "Znaczenie",
+    "colRule": "Reguła generowania / walidacji",
+    "fields": {
+      "tac": {
+        "name": "TAC (Type Allocation Code)",
+        "meaning": "2-cyfrowy kod RBI oraz 6-cyfrowy kod modelu",
+        "rule": "Syntetyczny szablon QA (RBI 00) lub własne 8 cyfr"
+      },
+      "snr": {
+        "name": "SNR (Numer seryjny)",
+        "meaning": "6-cyfrowy numer seryjny w bloku TAC",
+        "rule": "Równomierne losowanie 000000–999999 przez crypto.getRandomValues()"
+      },
+      "checkDigit": {
+        "name": "CD (Cyfra Luhn)",
+        "meaning": "1-cyfrowa kontrola Mod-10 w 15-cyfrowym IMEI",
+        "rule": "ISO/IEC 7812 Luhn dla cyfr 1–14: suma ważona ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN (Wersja oprogramowania)",
+        "meaning": "2-cyfrowy kod firmware w 16-cyfrowym IMEISV",
+        "rule": "Zakres 00–98 (99 zarezerwowane); zastępuje cyfrę Luhn"
+      }
+    },
+    "compareTitle": "15-cyfrowy IMEI vs 16-cyfrowy IMEISV vs MEID / MAC",
+    "compareIntro": "Dobierz standard identyfikatora do testowanej warstwy sieci i schematu bazy.",
+    "cmpColFactor": "Kryterium",
+    "cmpColImei15": "15-cyfrowy IMEI",
+    "cmpColImeisv16": "16-cyfrowy IMEISV",
+    "cmpColMeidMac": "MEID / Adres MAC",
+    "compareRows": {
+      "format": {
+        "label": "Długość i znaki",
+        "imei15": "15 cyfr dziesiętnych (8 TAC + 6 SNR + 1 CD)",
+        "imeisv16": "16 cyfr dziesiętnych (8 TAC + 6 SNR + 2 SVN)",
+        "meidMac": "MEID: 14 znaków hex · MAC: 12 znaków hex"
+      },
+      "checksum": {
+        "label": "Suma kontrolna / Wersja",
+        "imei15": "Obowiązkowa cyfra kontrolna Luhn Mod-10",
+        "imeisv16": "Brak Luhn; 2-cyfrowy numer SVN (00–98)",
+        "meidMac": "Hex MEID bez Luhn; MAC to OUI + NIC"
+      },
+      "useCase": {
+        "label": "Najlepszy zakres QA",
+        "imei15": "Walidacja formularzy, API wymiany, schematy LTE/5G",
+        "imeisv16": "Telemetria 3GPP, routing firmware i logi OTA",
+        "meidMac": "Starsze tabele CDMA (MEID) lub testy Wi-Fi/NIC (MAC)"
+      }
+    },
+    "exampleTitle": "Przykład obliczenia Luhn Mod-10",
+    "exampleBody": "Dla 14-cyfrowej bazy testowej GSMA 00440110123456 podwojenie parzystych pozycji daje 0, 8, 2, 0, 4, 8 i 12 (redukcja do 3). Suma 14 wyrazów wynosi 39, więc CD = (10 − 9) mod 10 = 1, co daje 004401101234561.",
+    "privacyTitle": "Lokalne Web Crypto i etyczne granice QA",
+    "privacyBody": "Każdy SNR powstaje metodą odrzucania z window.crypto.getRandomValues() i offline'ową matematyką Luhn. Ten generator numerów IMEI nie łączy się z GSMA ani operatorami i służy wyłącznie do testów QA.",
+    "relatedToolsPrompt": "Potrzebujesz więcej syntetycznych danych QA? Połącz z:",
+    "linkMacAddress": "Generator adresów MAC",
+    "linkUuidGenerator": "Generator UUID",
+    "linkPhoneNumber": "Generator numerów telefonu",
+    "linkStringGenerator": "Generator ciągów znaków"
+  },
+  "ui": {
+    "complianceTitle": "Wyłącznie do QA i testów",
+    "complianceBody": "Wszystkie wygenerowane numery to syntetyczne dane matematyczne tworzone lokalnie w przeglądarce na potrzeby programowania, automatyzacji QA i walidacji formularzy. Nie odpowiadają prawdziwym urządzeniom.",
+    "formatLabel": "Format identyfikatora",
+    "formatImei15": "15-cyfrowy IMEI (Luhn)",
+    "formatImeisv16": "16-cyfrowy IMEISV (SVN)",
+    "formatImei15Hint": "8 cyfr TAC + 6 cyfr SNR + 1 cyfra kontrolna Luhn ISO/IEC 7812.",
+    "formatImeisv16Hint": "8 cyfr TAC + 6 cyfr SNR + 2 cyfry wersji oprogramowania SVN (00–98, bez Luhn).",
+    "tacPresetLabel": "Szablon prefiksu TAC",
+    "preset_gsmaTest": "Piaskownica testowa GSMA (RBI 00)",
+    "preset_iosSim": "Profil smartfona A (RBI 35)",
+    "preset_androidSim": "Profil smartfona B (RBI 35)",
+    "preset_euIot": "Moduł komórkowy IoT (RBI 35)",
+    "preset_apacDevice": "Profil urządzenia 5G (RBI 86)",
+    "preset_dualMode": "Profil wielotrybowy (RBI 99)",
+    "preset_randomAny": "Losowy poprawny 8-cyfrowy testowy TAC",
+    "preset_custom": "Własny 8-cyfrowy prefiks TAC…",
+    "customTacLabel": "Własny 8-cyfrowy numeryczny TAC",
+    "customTacHint": "Wpisz dokładnie 8 cyfr (0–9), aby zablokować kod TAC.",
+    "errorCustomTac": "Wpisz poprawny 8-cyfrowy prefiks TAC (wyłącznie cyfry 0–9).",
+    "countLabel": "Wielkość partii",
+    "countHint": "Generuj od 1 do 100 unikalnych numerów testowych naraz.",
+    "hyphenToggleLabel": "Formatuj z myślnikami (TAC-SNR-CD / TAC-SNR-SVN)",
+    "generateButton": "Generuj testowy IMEI",
+    "generateManyButton": "Generuj {count} testowych IMEI",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wygenerowane numery testowe",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8)",
+    "legendSnr": "SNR (6)",
+    "legendCheckDigit": "Luhn CD (1)",
+    "legendSvn": "SVN (2)",
+    "inspectButton": "Analizuj",
+    "emptyState": "Wybierz po lewej format, prefiks TAC i ilość, a następnie kliknij Generuj, aby utworzyć numery testowe.",
+    "validatorTitle": "Walidator IMEI Luhn i parser struktury",
+    "validatorSubtitle": "Wklej dowolny 14-, 15- lub 16-cyfrowy IMEI/IMEISV (myślniki i spacje są ignorowane), aby rozbić TAC/SNR i sprawdzić kroki Luhn Mod-10.",
+    "validatorInputLabel": "IMEI lub IMEISV do weryfikacji",
+    "validatorPlaceholder": "np. 004401101234561 lub 00440110-123456-1",
+    "sampleValidButton": "Poprawny 15-cyfr.",
+    "sampleInvalidButton": "Błędna CD",
+    "sampleImeisvButton": "16-cyfr. IMEISV",
+    "validatorEmptyHint": "Wpisz powyżej 14-cyfrową bazę, 15-cyfrowy IMEI lub 16-cyfrowy IMEISV, aby zbadać jego strukturę.",
+    "validatorErrorNonDigits": "Dozwolone są wyłącznie cyfry (0–9) oraz opcjonalne myślniki lub spacje.",
+    "validatorErrorLength": "Oczekiwano 14, 15 lub 16 cyfr po usunięciu separatorów (otrzymano {length}).",
+    "statusValidImei15": "Poprawny 15-cyfrowy IMEI — cyfra Luhn Mod-10 ({checkDigit}) potwierdzona (suma ważona {total} ≡ 0 mod 10).",
+    "statusInvalidImei15": "Nieprawidłowa cyfra Luhn — podano {provided}, oczekiwano {expected}. Poprawna forma 15-cyfrowa: {corrected}.",
+    "statusImei14Completed": "Rozpoznano 14-cyfrową bazę — obliczona cyfra Luhn to {expected} (pełny 15-cyfrowy IMEI: {completed}).",
+    "statusImeisv16": "Rozpoznano 16-cyfrowy IMEISV — wersja SVN to {svn} (bez cyfry Luhn; odpowiadający 15-cyfrowy IMEI: {completed}).",
+    "partTacLabel": "TAC · Cyfry 1–8",
+    "partSnrLabel": "SNR · Cyfry 9–14",
+    "partCheckDigitLabel": "Cyfra kontrolna · Cyfra 15",
+    "partSvnLabel": "SVN · Cyfry 15–16",
+    "luhnStepsHeading": "Rozpisanie krok po kroku Luhn Mod-10 (Cyfry 1–14)",
+    "showLuhnSteps": "Pokaż kroki",
+    "hideLuhnSteps": "Ukryj kroki",
+    "luhnColPos": "Poz",
+    "luhnColDigit": "Cyfra",
+    "luhnColWeight": "Waga",
+    "luhnColContribution": "Składnik Luhn",
+    "luhnColRunningSum": "Suma narast.",
+    "csvIndex": "Indeks",
+    "csvFormat": "Format",
+    "csvValue": "Wartosc",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "CyfraKontrolna",
+    "csvSvn": "SVN"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "name": "IMEI生成ツール",
+  "summary": "GSMA準拠の15桁IMEIと16桁IMEISVテスト番号をブラウザ内でローカル生成。Luhn検証・構造解析とTXT/CSV/JSON/SQL出力に対応。",
+  "seoKeywords": {
+    "primary": "IMEI生成ツール",
+    "secondary": [
+      "IMEIチェックディジット検証",
+      "テスト用IMEI一括生成",
+      "16桁IMEISV生成",
+      "カスタムTAC指定"
+    ]
+  },
+  "meta": {
+    "title": "IMEI生成ツール — 無料Luhn IMEIチェックディジット検証・テスト作成",
+    "description": "QA・開発向けの無料IMEI生成ツール。カスタムTAC指定やLuhn Mod-10検証に対応し、15桁IMEIをブラウザ内で1〜100件一括生成してCSV・JSON・SQL出力できます。"
+  },
+  "title": "IMEI生成ツール",
+  "subtitle": "GSMA規格の15桁IMEIと16桁IMEISVテスト番号をローカル生成し、TAC/SNR分解とLuhn Mod-10手順の確認・各種出力に対応します。",
+  "sectionTitles": {
+    "quickFacts": "IMEI生成ツールの仕様",
+    "howTo": "テストIMEIの生成・検証手順",
+    "useCases": "QA・フォーム検証・テスト用IMEI一括生成",
+    "faq": "IMEI構造とLuhn検証のよくある質問"
+  },
+  "directAnswer": "IMEI生成ツールは、ブラウザのWeb Crypto乱数とISO/IEC 7812 Luhn Mod-10アルゴリズムを使い、構文上有効な15桁IMEI（8桁TAC＋6桁SNR＋1桁CD）と16桁IMEISVテスト番号を1〜100件ローカル生成します。外部サーバーへの送信はゼロです。",
+  "features": [
+    "GSMA準拠の15桁IMEI（8桁TAC＋6桁SNR＋1桁Luhn CD）と16桁IMEISV（SVN 00〜98）を切替生成",
+    "RBI 00/35/86/99の合成テストTACプリセットと8桁数字のカスタムTAC指定に対応",
+    "window.crypto.getRandomValues()で1〜100件の一意なテスト番号を一括生成（ハイフン区切り対応）",
+    "14・15・16桁入力を即時分解しLuhn Mod-10計算手順を表形式で示す検証パーサー内蔵",
+    "ワンクリックコピーおよびTXT・CSV・JSON・SQL INSERT出力を100%ローカル完結"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応形式",
+      "value": "15桁IMEI（Luhn）・16桁IMEISV（SVN 00〜98）"
+    },
+    {
+      "label": "一括生成",
+      "value": "1〜100件（重複なし）"
+    },
+    {
+      "label": "アルゴリズム",
+      "value": "Web Crypto乱数 ＋ ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100%ローカル ・ TXT / CSV / JSON / SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "形式とTACプレフィックスを選択",
+      "description": "15桁IMEI（Luhn）か16桁IMEISV（SVN）を選び、テスト用TACテンプレートまたは任意の8桁TACを指定します。"
+    },
+    {
+      "title": "件数を設定してローカル生成",
+      "description": "1〜100件を設定し、必要に応じてハイフン区切りをオンにして生成ボタンを押すと6桁SNRが即時生成されます。"
+    },
+    {
+      "title": "Luhn検証またはファイル出力",
+      "description": "各行の解析ボタンまたは14〜16桁貼り付けでLuhn計算手順を確認し、TXT・CSV・JSON・SQLで保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "DBシード用のテスト用IMEI一括生成",
+      "description": "検証DB・MDMサンドボックス・APIモック用に最大100件のLuhn準拠テスト番号を作成しCSV・JSON・SQL出力できます。"
+    },
+    {
+      "title": "フォーム向けのIMEIチェックディジット検証",
+      "description": "下取り査定や保証登録フォームの入力マスクを、正常な15桁IMEIと誤CDサンプルの両方で検証できます。"
+    },
+    {
+      "title": "ファームウェア解析の16桁IMEISV生成",
+      "description": "3GPPログやOTA検証向けに、Luhn桁の代わりに2桁SVN（00〜98）を持つ16桁識別子を模擬生成します。"
+    },
+    {
+      "title": "機種分類QAのカスタムTAC指定",
+      "description": "GSMAテスト帯域00440110等の8桁TACを固定し、実機データに触れずに機種ルーティングを検証できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "IMEI生成ツールは15桁目のLuhnチェックディジットをどう算出しますか？",
+      "answer": "15桁IMEIは先頭14桁（8桁TAC＋6桁SNR）にLuhn Mod-10を適用します。偶数位置を2倍して10以上は9を引き、全14項の合計から (10 − (合計 mod 10)) mod 10 を算出します。"
+    },
+    {
+      "question": "生成番号は実在の端末や携帯キャリアに紐づきますか？",
+      "answer": "生成番号は開発・QA自動化・フォーム検証専用の合成テストデータです。GSMAやキャリアDBへ一切照会せず、実機への登録や書き換えには使用できません。"
+    },
+    {
+      "question": "IMEIチェックディジット検証は14・15・16桁をどう解析しますか？",
+      "answer": "15桁はLuhn Mod-10の正誤と期待CDを表示します。14桁は15桁目CDを自動補完し、16桁はIMEISVとして2桁SVNを抽出します。"
+    },
+    {
+      "question": "15桁IMEIと16桁IMEISV生成の違いは何ですか？",
+      "answer": "15桁IMEIは誤入力検出用の1桁Luhn CDで終わります。16桁IMEISVは3GPP TS 23.003に基づきCDの代わりに2桁SVN（00〜98）を持ちます。"
+    },
+    {
+      "question": "カスタムTAC指定で一括生成できますか？",
+      "answer": "「カスタム8桁TAC」を選んで8桁数字を入力すると、TACを固定したままWeb Cryptoで1〜100件の6桁SNRを生成できます。初期値にはGSMAテストRBI 00（00440110）を用意しています。"
+    },
+    {
+      "question": "入力したTACや検証番号はサーバーに送信されますか？",
+      "answer": "乱数生成、Luhn Mod-10計算、設定保存、TXT・CSV・JSON・SQL出力は100%ブラウザ内でローカル完結し、外部サーバーへの送信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "GSMA IMEI桁構造とLuhn Mod-10技術リファレンス",
+    "intro": "本IMEI生成ツールは3GPP TS 23.003構造とISO/IEC 7812 Luhn Mod-10に基づいています。各フィールド規則とモバイル識別子比較を下表で確認できます。",
+    "structureTableTitle": "15桁IMEI・16桁IMEISVフィールド構造表",
+    "colField": "フィールド",
+    "colPositions": "桁位置",
+    "colLength": "桁数",
+    "colMeaning": "意味",
+    "colRule": "生成・検証ルール",
+    "fields": {
+      "tac": {
+        "name": "TAC（型式割当コード）",
+        "meaning": "先頭2桁RBI＋6桁機種コード",
+        "rule": "テストプリセット（RBI 00等）またはカスタム8桁数字"
+      },
+      "snr": {
+        "name": "SNR（シリアル番号）",
+        "meaning": "TACブロック内の6桁端末連番",
+        "rule": "window.crypto.getRandomValues()で000000〜999999抽出"
+      },
+      "checkDigit": {
+        "name": "CD（Luhn検証桁）",
+        "meaning": "15桁IMEI末尾の1桁Mod-10誤り検出桁",
+        "rule": "1〜14桁にLuhn適用し合計 ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN（ソフトウェア版数）",
+        "meaning": "16桁IMEISV末尾の2桁ファームウェア版",
+        "rule": "00〜98（99予約）、CDを置換しLuhn非適用"
+      }
+    },
+    "compareTitle": "15桁IMEI vs 16桁IMEISV vs MEID / MAC",
+    "compareIntro": "テスト対象の通信層やDBスキーマに合う識別子標準を選定してください。",
+    "cmpColFactor": "項目",
+    "cmpColImei15": "15桁IMEI",
+    "cmpColImeisv16": "16桁IMEISV",
+    "cmpColMeidMac": "MEID / MACアドレス",
+    "compareRows": {
+      "format": {
+        "label": "桁数・文字",
+        "imei15": "10進15桁（8 TAC＋6 SNR＋1 CD）",
+        "imeisv16": "10進16桁（8 TAC＋6 SNR＋2 SVN）",
+        "meidMac": "MEID：16進14桁 ・ MAC：16進12桁"
+      },
+      "checksum": {
+        "label": "検証桁・版数",
+        "imei15": "ISO/IEC 7812 Luhn Mod-10必須",
+        "imeisv16": "Luhnなし、2桁SVN（00〜98）",
+        "meidMac": "16進MEIDはLuhnなし、MACはOUI＋NIC"
+      },
+      "useCase": {
+        "label": "QAテスト用途",
+        "imei15": "フォーム検証、下取りAPI、LTE/5G表",
+        "imeisv16": "3GPPログ、ファーム分岐、OTA検証",
+        "meidMac": "旧CDMA表（MEID）・Wi-Fi検証（MAC）"
+      }
+    },
+    "exampleTitle": "Luhn Mod-10計算例",
+    "exampleBody": "14桁テスト本体 00440110123456 は偶数位置2倍で 0, 8, 2, 0, 4, 8, 12（→3）となり、全14項の合計39から CD = (10 − 9) mod 10 = 1、完全15桁は 004401101234561 です。",
+    "privacyTitle": "Web Cryptoローカル処理とテスト専用境界",
+    "privacyBody": "全SNRをwindow.crypto.getRandomValues()の棄却サンプリングで生成しLuhn Mod-10をオフライン計算します。外部DBへ接続せずQA・フォーム検証のみに使用してください。",
+    "relatedToolsPrompt": "関連するQAテストデータ生成ツール：",
+    "linkMacAddress": "ランダムMACアドレス生成",
+    "linkUuidGenerator": "ランダムUUID生成",
+    "linkPhoneNumber": "ランダム電話番号生成",
+    "linkStringGenerator": "ランダム文字列生成"
+  },
+  "ui": {
+    "complianceTitle": "開発・QAテスト専用",
+    "complianceBody": "生成される番号はすべてソフトウェア開発・QA自動テスト・フォーム検証向けにブラウザ内でローカル合成されたテストデータです。実在のスマートフォンやキャリア登録端末とは無関係です。",
+    "formatLabel": "識別子フォーマット",
+    "formatImei15": "15桁 IMEI（Luhn検証）",
+    "formatImeisv16": "16桁 IMEISV（SVN付き）",
+    "formatImei15Hint": "8桁TAC ＋ 6桁SNR ＋ 1桁ISO/IEC 7812 Luhnチェックディジット。",
+    "formatImeisv16Hint": "8桁TAC ＋ 6桁SNR ＋ 2桁ソフトウェアバージョンSVN（00〜98、Luhn桁なし）。",
+    "tacPresetLabel": "TACプレフィックス選択",
+    "preset_gsmaTest": "GSMAテストサンドボックス（RBI 00）",
+    "preset_iosSim": "スマートフォン検証プロファイルA（RBI 35）",
+    "preset_androidSim": "スマートフォン検証プロファイルB（RBI 35）",
+    "preset_euIot": "セルラーIoTモジュール（RBI 35）",
+    "preset_apacDevice": "5G端末プロファイル（RBI 86）",
+    "preset_dualMode": "マルチモード検証プロファイル（RBI 99）",
+    "preset_randomAny": "有効な8桁テストTACをランダム生成",
+    "preset_custom": "カスタム8桁TACを指定…",
+    "customTacLabel": "カスタム8桁数字TAC",
+    "customTacHint": "型式割当コードとして固定する8桁の数字（0〜9）を入力してください。",
+    "errorCustomTac": "有効な8桁の半角数字TAC（0〜9のみ）を入力してください。",
+    "countLabel": "一括生成件数",
+    "countHint": "1回につき1〜100件の重複しないテスト番号を生成します。",
+    "hyphenToggleLabel": "ハイフン区切りで表示（TAC-SNR-CD / TAC-SNR-SVN）",
+    "generateButton": "テストIMEIを生成",
+    "generateManyButton": "テスト番号を {count} 件生成",
+    "clearButton": "クリア",
+    "resultsTitle": "生成結果",
+    "copyButton": "コピー",
+    "copied": "コピー完了！",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8桁)",
+    "legendSnr": "SNR (6桁)",
+    "legendCheckDigit": "Luhn CD (1桁)",
+    "legendSvn": "SVN (2桁)",
+    "inspectButton": "解析",
+    "emptyState": "左パネルで形式・TACプレフィックス・件数を設定し、生成ボタンを押してテスト番号を作成してください。",
+    "validatorTitle": "IMEI Luhn検証・構造パーサー",
+    "validatorSubtitle": "14・15・16桁のIMEI/IMEISV（ハイフン・空白は自動除去）を貼り付けると、TAC/SNR分解とLuhn Mod-10の全計算手順を即時表示します。",
+    "validatorInputLabel": "検証するIMEIまたはIMEISV",
+    "validatorPlaceholder": "例: 004401101234561 または 00440110-123456-1",
+    "sampleValidButton": "正常15桁例",
+    "sampleInvalidButton": "誤CD例",
+    "sampleImeisvButton": "16桁IMEISV例",
+    "validatorEmptyHint": "上欄に14桁本体、15桁IMEI、または16桁IMEISVを入力すると構造とLuhn検証結果が表示されます。",
+    "validatorErrorNonDigits": "入力できるのは半角数字（0〜9）と区切り用のハイフン・空白のみです。",
+    "validatorErrorLength": "区切り文字を除いた桁数は14・15・16桁が必要です（現在 {length} 桁）。",
+    "statusValidImei15": "有効な15桁IMEI — Luhn Mod-10チェックディジット {checkDigit} を確認（合計 {total} ≡ 0 mod 10）。",
+    "statusInvalidImei15": "Luhn検証エラー — 入力CDは {provided}、正しいCDは {expected} です（正しい15桁：{corrected}）。",
+    "statusImei14Completed": "14桁本体を解析 — 算出された15桁目Luhnチェックディジットは {expected} です（完全15桁：{completed}）。",
+    "statusImeisv16": "16桁IMEISVを解析 — ソフトウェアバージョンSVNは {svn} です（Luhn桁なし・対応15桁IMEI：{completed}）。",
+    "partTacLabel": "TAC ・ 1〜8桁目",
+    "partSnrLabel": "SNR ・ 9〜14桁目",
+    "partCheckDigitLabel": "チェックディジット ・ 15桁目",
+    "partSvnLabel": "SVN ・ 15〜16桁目",
+    "luhnStepsHeading": "Luhn Mod-10 ステップ別計算表（1〜14桁目）",
+    "showLuhnSteps": "手順を表示",
+    "hideLuhnSteps": "手順を隠す",
+    "luhnColPos": "位置",
+    "luhnColDigit": "数字",
+    "luhnColWeight": "係数",
+    "luhnColContribution": "加算値",
+    "luhnColRunningSum": "累積和",
+    "csvIndex": "番号",
+    "csvFormat": "形式",
+    "csvValue": "値",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "チェックディジット",
+    "csvSvn": "SVN"
+  }
+}

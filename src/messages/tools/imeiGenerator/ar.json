@@ -1,0 +1,249 @@
+{
+  "name": "مولد أرقام IMEI",
+  "summary": "أنشئ أرقام IMEI اختبارية من 15 رقمًا وIMEISV من 16 رقمًا وفق معيار GSMA مع رقم تحقق Luhn ومحلل مدمج وتصدير TXT وCSV وJSON وSQL.",
+  "seoKeywords": {
+    "primary": "مولد IMEI",
+    "secondary": [
+      "فاحص IMEI Luhn",
+      "بيانات اختبار IMEI مجمعة",
+      "IMEISV من 16 رقم",
+      "بادئة TAC مخصصة"
+    ]
+  },
+  "meta": {
+    "title": "مولد IMEI — فاحص IMEI Luhn وأداة بيانات الاختبار",
+    "description": "مولد IMEI مجاني لاختبارات البرمجيات وQA. أنشئ 1 إلى 100 رقم IMEI تجريبي محليًا في المتصفح مع بادئة TAC مخصصة، التحقق بخوارزمية Luhn وتصدير CSV وJSON."
+  },
+  "title": "مولد IMEI",
+  "subtitle": "أنشئ أرقام اختبار IMEI من 15 رقمًا وIMEISV من 16 رقمًا برقم تحقق Luhn Mod-10، وفكك مقاطع TAC وSNR وصدّر البيانات محليًا في المتصفح.",
+  "sectionTitles": {
+    "quickFacts": "مواصفات مولد IMEI",
+    "howTo": "كيفية توليد وفحص أرقام IMEI الاختبارية",
+    "useCases": "اختبارات QA وإنشاء بيانات اختبار IMEI مجمعة",
+    "faq": "الأسئلة الشائعة حول بنية IMEI وخوارزمية Luhn"
+  },
+  "directAnswer": "ينشئ مولد IMEI أرقام اختبار صالحة هيكليًا بصيغة IMEI من 15 رقمًا وIMEISV من 16 رقمًا محليًا عبر Web Crypto وخوارزمية ISO/IEC 7812 Luhn Mod-10. يجمع كل رقم من 15 خانة بين 8 أرقام TAC و6 أرقام SNR ورقم تحقق واحد لدفعات من 1 إلى 100 سجل دون رفع أي بيانات.",
+  "features": [
+    "بنية GSMA قياسية من 15 رقمًا (8 TAC + 6 SNR + رقم تحقق Luhn) ووضع IMEISV من 16 رقمًا مع SVN (00–98)",
+    "قوالب TAC اختبارية تركيبية (RBI 00 و35 و86 و99) إضافة إلى حقل بادئة TAC مخصصة من 8 أرقام",
+    "توليد دفعات من 1 إلى 100 رقم فريد عبر window.crypto.getRandomValues() مع تنسيق الشرطات الاختياري",
+    "فاحص IMEI Luhn مدمج ومحلل بنية يفكك مدخلات 14 و15 و16 رقمًا ويعرض كل خطوة حسابية",
+    "نسخ بنقرة واحدة وتصدير محلي بصيغ TXT وCSV وJSON وSQL INSERT بالكامل داخل المتصفح"
+  ],
+  "quickFacts": [
+    {
+      "label": "الصيغ المدعومة",
+      "value": "IMEI من 15 رقمًا (Luhn) وIMEISV من 16 رقمًا (SVN 00–98)"
+    },
+    {
+      "label": "حجم الدفعة",
+      "value": "1 إلى 100 رقم اختباري فريد"
+    },
+    {
+      "label": "الخوارزمية",
+      "value": "Web Crypto RNG + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "الخصوصية والتصدير",
+      "value": "100% محلي في المتصفح · TXT وCSV وJSON وSQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "اختر الصيغة وبادئة TAC",
+      "description": "حدد IMEI من 15 رقمًا (مع Luhn) أو IMEISV من 16 رقمًا (مع SVN)، ثم اختر قالب TAC تجريبي أو أدخل 8 أرقام."
+    },
+    {
+      "title": "حدد العدد وأنشئ الأرقام",
+      "description": "اختر من 1 إلى 100 سجل، وفعّل الشرطات TAC-SNR-CD عند الحاجة، ثم انقر توليد لتكوين أرقام SNR محليًا."
+    },
+    {
+      "title": "افحص البنية أو صدّر الملفات",
+      "description": "انقر تحليل لأي رقم أو الصق سلسلة من 14 إلى 16 رقمًا لمراجعة خطوات Luhn، ثم صدّر بصيغة TXT أو CSV أو JSON أو SQL."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "تغذية قواعد الاختبار عبر بيانات اختبار IMEI مجمعة",
+      "description": "املأ جداول الاختبار وبيئات MDM وواجهات المحاكاة بحتى 100 سجل صالح وفق Luhn جاهز للتصدير بصيغ CSV وJSON وSQL."
+    },
+    {
+      "title": "تحقق النماذج باستخدام فاحص IMEI Luhn",
+      "description": "اختبر أقنعة الإدخال ونماذج الاستبدال والضمان بأرقام IMEI صالحة وأرقام تحقق معدلة عمدًا لاختبار رسائل الخطأ."
+    },
+    {
+      "title": "سجلات البرمجيات الثابتة مع IMEISV من 16 رقم",
+      "description": "حاكِ سجلات شبكات 3GPP وتحديثات OTA التي تتطلب معرفات من 16 رقمًا تتضمن رقم إصدار البرنامج SVN (00–98)."
+    },
+    {
+      "title": "اختبار الطرازات عبر بادئة TAC مخصصة",
+      "description": "ثبّت بادئة TAC اختبارية مثل نطاق GSMA 00440110 لفحص قواعد توجيه الأجهزة دون لمس أي هواتف حقيقية."
+    }
+  ],
+  "faq": [
+    {
+      "question": "كيف يحسب مولد IMEI رقم التحقق الخامس عشر وفق Luhn؟",
+      "answer": "يلحق كل رقم IMEI من 15 خانة رقم تحقق ISO/IEC 7812 Luhn Mod-10 محسوبًا من أول 14 رقمًا (8 TAC و6 SNR). تُضاعف المواضع الزوجية، ويُطرح 9 من أي ناتج أكبر من 9، ثم يُحسب الرقم بالمعادلة (10 − (المجموع mod 10)) mod 10."
+    },
+    {
+      "question": "هل ترتبط الأرقام المولدة بهواتف حقيقية أو شبكات اتصالات؟",
+      "answer": "جميع الأرقام المولدة عينات رياضية تركيبية تُنشأ دون اتصال لتطوير البرمجيات وأتمتة QA والتحقق من النماذج فقط. لا يتم الاستعلام عن قواعد GSMA أو شركات الاتصالات، ولا يجوز استخدامها مع أجهزة حقيقية."
+    },
+    {
+      "question": "كيف يعالج فاحص IMEI Luhn مدخلات 14 و15 و16 رقمًا؟",
+      "answer": "يتحقق الفاحص من 15 رقمًا وفق Luhn Mod-10 ويعرض الرقم المتوقع عند الخطأ. أما 14 رقمًا فيكمل لها الخانة الخامسة عشرة تلقائيًا، بينما يحلل 16 رقمًا كصيغة IMEISV مع SVN."
+    },
+    {
+      "question": "ما الفرق بين IMEI من 15 رقمًا وIMEISV من 16 رقم؟",
+      "answer": "ينتهي IMEI من 15 رقمًا برقم تحقق Luhn واحد لاكتشاف أخطاء الإدخال اليدوي. أما IMEISV من 16 رقمًا فيستبدله برقم إصدار برمجي SVN من خانتين (00–98) وفق معيار 3GPP TS 23.003."
+    },
+    {
+      "question": "هل يمكن توليد بيانات اختبار مجمعة عبر بادئة TAC مخصصة؟",
+      "answer": "يتيح خيار بادئة TAC مخصصة تثبيت أي 8 أرقام عددية مع توليد 6 أرقام SNR عشوائيًا عبر Web Crypto لما يصل إلى 100 سجل فريد، مع توفر نطاق GSMA التجريبي RBI 00 (00440110) مسبقًا."
+    },
+    {
+      "question": "هل تُرسل بادئات TAC أو أرقام IMEI المفحوصة إلى أي خادم؟",
+      "answer": "تُنفذ جميع عمليات التوليد العشوائي عبر Web Crypto وحسابات Luhn Mod-10 وتفضيلات المتصفح وتصدير TXT وCSV وJSON وSQL محليًا بنسبة 100% دون إرسال أي بيانات لخوادم خارجية."
+    }
+  ],
+  "guide": {
+    "title": "المرجع التقني لبنية GSMA IMEI وخوارزمية Luhn Mod-10",
+    "intro": "يعتمد مولد IMEI هذا على معيار 3GPP TS 23.003 وخوارزمية ISO/IEC 7812 Luhn Mod-10. راجع تفاصيل كل حقل وقارن معرفات الأجهزة المحمولة لاختبارات QA أدناه.",
+    "structureTableTitle": "جدول بنية حقول IMEI (15) وIMEISV (16) وقواعد التحقق",
+    "colField": "الحقل",
+    "colPositions": "المواضع",
+    "colLength": "الطول",
+    "colMeaning": "المعنى",
+    "colRule": "قاعدة التوليد / التحقق",
+    "fields": {
+      "tac": {
+        "name": "TAC (رمز تخصيص الطراز)",
+        "meaning": "رقمان لجهة التقرير RBI بالإضافة إلى 6 أرقام للطراز",
+        "rule": "قالب QA تجريبي (مثل RBI 00) أو بادئة مخصصة من 8 أرقام"
+      },
+      "snr": {
+        "name": "SNR (الرقم التسلسلي)",
+        "meaning": "رقم تسلسلي من 6 خانات ضمن كتلة TAC",
+        "rule": "سحب عشوائي متساوٍ 000000–999999 عبر crypto.getRandomValues()"
+      },
+      "checkDigit": {
+        "name": "CD (رقم تحقق Luhn)",
+        "meaning": "خانة واحدة لكشف الأخطاء في IMEI من 15 رقمًا",
+        "rule": "خوارزمية ISO/IEC 7812 Luhn على الخانات 1–14 بحيث المجموع ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN (إصدار البرنامج)",
+        "meaning": "خانتان لإصدار البرنامج الثابت في IMEISV",
+        "rule": "قيم عشرية 00–98 (99 محجوز)؛ يحل محل رقم Luhn"
+      }
+    },
+    "compareTitle": "مقارنة IMEI (15) وIMEISV (16) وMEID / MAC",
+    "compareIntro": "اختر المعيار المناسب لطبقة الشبكة ومخطط قاعدة البيانات قيد الاختبار.",
+    "cmpColFactor": "معيار المقارنة",
+    "cmpColImei15": "IMEI (15 رقمًا)",
+    "cmpColImeisv16": "IMEISV (16 رقمًا)",
+    "cmpColMeidMac": "MEID / عنوان MAC",
+    "compareRows": {
+      "format": {
+        "label": "الطول ونوع الأحرف",
+        "imei15": "15 رقمًا عشريًا (8 TAC + 6 SNR + 1 CD)",
+        "imeisv16": "16 رقمًا عشريًا (8 TAC + 6 SNR + 2 SVN)",
+        "meidMac": "MEID: 14 خانة ست عشري · MAC: 12 خانة ست عشري"
+      },
+      "checksum": {
+        "label": "التحقق / الإصدار",
+        "imei15": "رقم تحقق Luhn Mod-10 إلزامي",
+        "imeisv16": "دون Luhn؛ يحمل SVN من خانتين (00–98)",
+        "meidMac": "MEID الست عشري دون Luhn؛ MAC يتكون من OUI + NIC"
+      },
+      "useCase": {
+        "label": "أفضل نطاق QA",
+        "imei15": "تحقق النماذج وواجهات الاستبدال وجداول LTE/5G",
+        "imeisv16": "سجلات 3GPP وتوجيه الإصدارات وتقارير OTA",
+        "meidMac": "جداول CDMA القديمة (MEID) أو اختبارات Wi-Fi (MAC)"
+      }
+    },
+    "exampleTitle": "مثال عملي لحساب Luhn Mod-10",
+    "exampleBody": "للأساس الاختباري 00440110123456، مضاعفة المواضع الزوجية تعطي 0 و8 و2 و0 و4 و8 و12 (تُختصر إلى 3). مجموع الحدود الـ14 يساوي 39، فيكون رقم التحقق (10 − 9) mod 10 = 1 والرقم الكامل 004401101234561.",
+    "privacyTitle": "عشوائية Web Crypto المحلية وحدود الاستخدام",
+    "privacyBody": "يُنشأ كل رقم SNR محليًا عبر window.crypto.getRandomValues() مع حساب Luhn دون اتصال. لا يتصل مولد IMEI بخوادم GSMA أو شركات الاتصالات ويُستخدم حصرًا لاختبار البرمجيات والنماذج.",
+    "relatedToolsPrompt": "تحتاج بيانات اختبار QA إضافية؟ جرّب أيضًا:",
+    "linkMacAddress": "مولد عناوين MAC العشوائي",
+    "linkUuidGenerator": "مولد UUID العشوائي",
+    "linkPhoneNumber": "مولد أرقام الهواتف",
+    "linkStringGenerator": "مولد السلاسل النصية"
+  },
+  "ui": {
+    "complianceTitle": "لتطوير البرمجيات واختبارات QA فقط",
+    "complianceBody": "جميع الأرقام المولدة عينات رياضية اختبارية تُنشأ محليًا داخل المتصفح لأغراض التطوير وأتمتة QA والتحقق من النماذج فقط، ولا ترتبط بأي هواتف حقيقية أو تسجيلات شبكات.",
+    "formatLabel": "صيغة المعرّف",
+    "formatImei15": "IMEI من 15 رقمًا (Luhn)",
+    "formatImeisv16": "IMEISV من 16 رقمًا (SVN)",
+    "formatImei15Hint": "8 أرقام TAC + 6 أرقام SNR + رقم تحقق Luhn وفق ISO/IEC 7812.",
+    "formatImeisv16Hint": "8 أرقام TAC + 6 أرقام SNR + رقمان لإصدار البرنامج SVN (00–98 دون Luhn).",
+    "tacPresetLabel": "قالب بادئة TAC",
+    "preset_gsmaTest": "بيئة اختبار GSMA (RBI 00)",
+    "preset_iosSim": "ملف هاتف ذكي A (RBI 35)",
+    "preset_androidSim": "ملف هاتف ذكي B (RBI 35)",
+    "preset_euIot": "وحدة إنترنت الأشياء الخلوية (RBI 35)",
+    "preset_apacDevice": "ملف جهاز 5G (RBI 86)",
+    "preset_dualMode": "ملف متعدد الأوضاع (RBI 99)",
+    "preset_randomAny": "بادئة TAC اختبارية عشوائية من 8 أرقام",
+    "preset_custom": "بادئة TAC مخصصة من 8 أرقام…",
+    "customTacLabel": "بادئة TAC رقمية مخصصة (8 أرقام)",
+    "customTacHint": "أدخل 8 أرقام بالضبط (0–9) لتثبيت رمز تخصيص الطراز.",
+    "errorCustomTac": "أدخل بادئة TAC صالحة مكونة من 8 أرقام فقط (0–9).",
+    "countLabel": "عدد الدفعة",
+    "countHint": "ولّد من 1 إلى 100 رقم اختباري فريد في كل دفعة.",
+    "hyphenToggleLabel": "تنسيق بشرطات (TAC-SNR-CD / TAC-SNR-SVN)",
+    "generateButton": "توليد رقم IMEI تجريبي",
+    "generateManyButton": "توليد {count} أرقام IMEI تجريبية",
+    "clearButton": "مسح",
+    "resultsTitle": "الأرقام الاختبارية المولدة",
+    "copyButton": "نسخ",
+    "copied": "تم النسخ!",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8)",
+    "legendSnr": "SNR (6)",
+    "legendCheckDigit": "Luhn CD (1)",
+    "legendSvn": "SVN (2)",
+    "inspectButton": "تحليل",
+    "emptyState": "اضبط الصيغة وبادئة TAC والعدد ثم انقر توليد لإنشاء أرقام اختبارية تركيبية.",
+    "validatorTitle": "فاحص IMEI Luhn ومحلل البنية",
+    "validatorSubtitle": "الصق أي رقم IMEI أو IMEISV من 14 أو 15 أو 16 رقمًا (مع تجاهل الشرطات والمسافات) لتفكيك TAC وSNR وعرض كل خطوة في Luhn Mod-10.",
+    "validatorInputLabel": "رقم IMEI أو IMEISV للفحص",
+    "validatorPlaceholder": "مثال: 004401101234561 أو 00440110-123456-1",
+    "sampleValidButton": "15 رقمًا صالحًا",
+    "sampleInvalidButton": "رقم تحقق خاطئ",
+    "sampleImeisvButton": "IMEISV 16 رقمًا",
+    "validatorEmptyHint": "أدخل أعلاه أساسًا من 14 رقمًا أو IMEI من 15 رقمًا أو IMEISV من 16 رقمًا لفحص بنيته.",
+    "validatorErrorNonDigits": "يُسمح فقط بالأرقام (0–9) مع الشرطات أو المسافات الاختيارية.",
+    "validatorErrorLength": "مطلوب 14 أو 15 أو 16 رقمًا بعد إزالة الفواصل (المدخل الحالي {length} أرقام).",
+    "statusValidImei15": "رقم IMEI من 15 رقمًا صالح — تم التحقق من رقم Luhn Mod-10 ({checkDigit}) بمجموع موزون {total} ≡ 0 mod 10.",
+    "statusInvalidImei15": "رقم تحقق Luhn غير صالح — المُدخل {provided} والمتوقع {expected}. الصيغة الصحيحة: {corrected}.",
+    "statusImei14Completed": "تم تحليل أساس 14 رقمًا — رقم تحقق Luhn المحسوب هو {expected} (الرقم الكامل: {completed}).",
+    "statusImeisv16": "تم تحليل IMEISV من 16 رقمًا — إصدار البرنامج SVN هو {svn} (دون Luhn؛ المكافئ ذو 15 رقمًا: {completed}).",
+    "partTacLabel": "TAC · الأرقام 1–8",
+    "partSnrLabel": "SNR · الأرقام 9–14",
+    "partCheckDigitLabel": "رقم التحقق · الرقم 15",
+    "partSvnLabel": "SVN · الأرقام 15–16",
+    "luhnStepsHeading": "تفصيل خطوات Luhn Mod-10 (الأرقام 1–14)",
+    "showLuhnSteps": "إظهار الخطوات",
+    "hideLuhnSteps": "إخفاء الخطوات",
+    "luhnColPos": "الموضع",
+    "luhnColDigit": "الرقم",
+    "luhnColWeight": "المعامل",
+    "luhnColContribution": "قيمة Luhn",
+    "luhnColRunningSum": "المجموع التراكمي",
+    "csvIndex": "الترتيب",
+    "csvFormat": "الصيغة",
+    "csvValue": "القيمة",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "رقم_التحقق",
+    "csvSvn": "SVN"
+  }
+}

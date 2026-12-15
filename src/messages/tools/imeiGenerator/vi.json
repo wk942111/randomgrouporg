@@ -1,0 +1,249 @@
+{
+  "name": "Trình tạo IMEI",
+  "summary": "Tạo số IMEI 15 chữ số và IMEISV 16 chữ số hợp lệ cho kiểm thử với chữ số Luhn, mẫu TAC, bộ kiểm tra Luhn và xuất TXT/CSV/JSON/SQL.",
+  "seoKeywords": {
+    "primary": "trình tạo imei",
+    "secondary": [
+      "kiểm tra imei luhn",
+      "dữ liệu thử imei hàng loạt",
+      "mã imeisv 16 số",
+      "tiền tố tac tùy chỉnh"
+    ]
+  },
+  "meta": {
+    "title": "Trình tạo IMEI — Công cụ kiểm tra IMEI Luhn & thử QA",
+    "description": "Trình tạo IMEI miễn phí cho QA và lập trình. Tạo 1–100 số IMEI hợp lệ ngay trên trình duyệt với tiền tố TAC tùy chỉnh, thuật toán Luhn và xuất CSV/JSON."
+  },
+  "title": "Trình tạo IMEI",
+  "subtitle": "Tạo số kiểm thử IMEI 15 số và IMEISV 16 số chuẩn GSMA với mã Luhn Mod-10, phân tách TAC/SNR và xuất dữ liệu cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông số Trình tạo IMEI",
+    "howTo": "Cách tạo và kiểm tra số IMEI thử nghiệm",
+    "useCases": "Kiểm thử QA và dữ liệu thử IMEI hàng loạt",
+    "faq": "Câu hỏi thường gặp về IMEI và Luhn"
+  },
+  "directAnswer": "Trình tạo IMEI tạo số thử nghiệm IMEI 15 số và IMEISV 16 số cục bộ bằng Web Crypto và thuật toán Luhn Mod-10 chuẩn ISO/IEC 7812. Mỗi số gồm 8 số TAC, 6 số SNR và 1 số kiểm tra, hỗ trợ lô 1–100 số không gửi lên máy chủ.",
+  "features": [
+    "Chuẩn GSMA 15 số (8 TAC + 6 SNR + 1 số Luhn) và chế độ IMEISV 16 số kèm SVN (00–98)",
+    "Mẫu TAC thử nghiệm (RBI 00, 35, 86, 99) cùng ô nhập tiền tố TAC tùy chỉnh 8 chữ số",
+    "Tạo lô 1–100 số không trùng qua window.crypto.getRandomValues() kèm tùy chọn dấu gạch ngang",
+    "Tích hợp bộ kiểm tra IMEI Luhn phân tích số 14, 15, 16 chữ số theo từng bước Mod-10",
+    "Sao chép một chạm và xuất cục bộ TXT, CSV, JSON, SQL INSERT ngay trên trình duyệt"
+  ],
+  "quickFacts": [
+    {
+      "label": "Định dạng",
+      "value": "IMEI 15 số (Luhn) & IMEISV 16 số (SVN 00–98)"
+    },
+    {
+      "label": "Cỡ lô",
+      "value": "1 đến 100 số kiểm thử duy nhất"
+    },
+    {
+      "label": "Thuật toán",
+      "value": "Web Crypto RNG + ISO/IEC 7812 Luhn Mod-10"
+    },
+    {
+      "label": "Quyền riêng tư",
+      "value": "100% cục bộ · TXT, CSV, JSON & SQL"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn định dạng và tiền tố TAC",
+      "description": "Chọn IMEI 15 số (Luhn) hoặc IMEISV 16 số (SVN), rồi chọn mẫu TAC thử nghiệm hoặc nhập 8 số TAC."
+    },
+    {
+      "title": "Đặt số lượng và tạo mã",
+      "description": "Chọn từ 1 đến 100 bản ghi, bật dấu gạch TAC-SNR-CD nếu cần và bấm Tạo để sinh SNR cục bộ."
+    },
+    {
+      "title": "Phân tích hoặc xuất tệp",
+      "description": "Bấm Phân tích hoặc dán số 14–16 chữ số để xem từng bước Luhn, rồi xuất TXT, CSV, JSON hoặc SQL."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Nạp bảng thử với dữ liệu thử IMEI hàng loạt",
+      "description": "Điền dữ liệu mẫu cho bảng staging, MDM và API mock với tối đa 100 bản ghi Luhn chuẩn dạng CSV, JSON, SQL."
+    },
+    {
+      "title": "Kiểm thử biểu mẫu bằng kiểm tra IMEI Luhn",
+      "description": "Kiểm tra biểu mẫu bảo hành, thu cũ đổi mới và regex đầu vào bằng số IMEI hợp lệ lẫn số sai chữ số cuối."
+    },
+    {
+      "title": "Nhật ký firmware với mã IMEISV 16 số",
+      "description": "Mô phỏng nhật ký 3GPP và hệ thống OTA yêu cầu mã 16 số mang 2 chữ số phiên bản phần mềm SVN (00–98)."
+    },
+    {
+      "title": "Kiểm thử thiết bị bằng tiền tố TAC tùy chỉnh",
+      "description": "Cố định mã TAC 8 số như dải thử GSMA 00440110 để kiểm tra quy tắc định tuyến mà không dùng máy thật."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo IMEI tính chữ số kiểm tra Luhn thứ 15 thế nào?",
+      "answer": "Mỗi IMEI 15 số thêm 1 chữ số Luhn Mod-10 từ 14 số đầu (8 TAC và 6 SNR). Vị trí chẵn nhân 2, lớn hơn 9 thì trừ 9, rồi lấy (10 − (tổng mod 10)) mod 10."
+    },
+    {
+      "question": "Số được tạo có gắn với điện thoại thật không?",
+      "answer": "Mọi số sinh ra đều là dữ liệu giả lập cục bộ phục vụ lập trình, QA tự động và kiểm thử biểu mẫu, không tra cứu GSMA và cấm dùng cho máy thật."
+    },
+    {
+      "question": "Bộ kiểm tra IMEI Luhn xử lý 14, 15 và 16 số ra sao?",
+      "answer": "Số 15 chữ số được kiểm tra Luhn Mod-10 và báo chữ số đúng nếu lệch. Chuỗi 14 số tự tính số thứ 15; chuỗi 16 số được tách thành IMEISV."
+    },
+    {
+      "question": "IMEI 15 số khác mã IMEISV 16 số ở điểm nào?",
+      "answer": "IMEI 15 số kết thúc bằng 1 chữ số Luhn phát hiện lỗi gõ. Mã IMEISV 16 số thay bằng 2 số phiên bản phần mềm SVN (00–98) theo 3GPP TS 23.003."
+    },
+    {
+      "question": "Có thể tạo dữ liệu thử bằng tiền tố TAC tùy chỉnh không?",
+      "answer": "Chọn Tiền tố TAC tùy chỉnh để cố định 8 chữ số và sinh ngẫu nhiên 6 số SNR qua Web Crypto cho 1–100 dòng. Dải thử GSMA RBI 00 (00440110) đã sẵn sàng."
+    },
+    {
+      "question": "Mã TAC hoặc IMEI kiểm tra có gửi lên máy chủ không?",
+      "answer": "Phép sinh Web Crypto, tính Luhn Mod-10, cài đặt cục bộ và xuất TXT/CSV/JSON/SQL chạy 100% trong trình duyệt, không gửi dữ liệu ra ngoài."
+    }
+  ],
+  "guide": {
+    "title": "Cấu trúc GSMA IMEI & Tham chiếu Luhn Mod-10",
+    "intro": "Trình tạo IMEI này theo chuẩn 3GPP TS 23.003 và ISO/IEC 7812 Luhn Mod-10. Xem bảng cấu trúc và so sánh mã thiết bị cho QA dưới đây.",
+    "structureTableTitle": "Cấu trúc trường IMEI 15 số & IMEISV 16 số",
+    "colField": "Trường",
+    "colPositions": "Vị trí",
+    "colLength": "Độ dài",
+    "colMeaning": "Ý nghĩa",
+    "colRule": "Quy tắc tạo / kiểm tra",
+    "fields": {
+      "tac": {
+        "name": "TAC (Mã cấp phát loại)",
+        "meaning": "2 số mã cơ quan RBI + 6 số mã dòng máy",
+        "rule": "Mẫu thử QA (RBI 00) hoặc 8 số tự nhập"
+      },
+      "snr": {
+        "name": "SNR (Số sê-ri)",
+        "meaning": "6 số sê-ri thiết bị trong khối TAC",
+        "rule": "Lấy mẫu đều 000000–999999 bằng crypto.getRandomValues()"
+      },
+      "checkDigit": {
+        "name": "CD (Chữ số Luhn)",
+        "meaning": "1 chữ số Mod-10 phát hiện lỗi ở IMEI 15 số",
+        "rule": "Luhn ISO/IEC 7812 trên 1–14 sao cho tổng ≡ 0 (mod 10)"
+      },
+      "svn": {
+        "name": "SVN (Phiên bản PM)",
+        "meaning": "2 chữ số firmware ở IMEISV 16 số",
+        "rule": "00–98 (99 dự trữ), thay chữ số Luhn"
+      }
+    },
+    "compareTitle": "So sánh IMEI 15 số, IMEISV 16 số và MEID / MAC",
+    "compareIntro": "Chọn chuẩn mã định danh khớp với tầng mạng và lược đồ cần kiểm thử.",
+    "cmpColFactor": "Tiêu chí",
+    "cmpColImei15": "IMEI 15 số",
+    "cmpColImeisv16": "IMEISV 16 số",
+    "cmpColMeidMac": "MEID / Địa chỉ MAC",
+    "compareRows": {
+      "format": {
+        "label": "Độ dài & Hệ số",
+        "imei15": "15 số thập phân (8 TAC + 6 SNR + 1 CD)",
+        "imeisv16": "16 số thập phân (8 TAC + 6 SNR + 2 SVN)",
+        "meidMac": "MEID: 14 hex · MAC: 12 hex"
+      },
+      "checksum": {
+        "label": "Kiểm tra / Phiên bản",
+        "imei15": "Bắt buộc chữ số kiểm tra Luhn Mod-10",
+        "imeisv16": "Không có Luhn, mang 2 số SVN (00–98)",
+        "meidMac": "MEID hex không Luhn; MAC gồm OUI + NIC"
+      },
+      "useCase": {
+        "label": "Phạm vi QA tối ưu",
+        "imei15": "Biểu mẫu, API thu cũ, bảng LTE/5G",
+        "imeisv16": "Nhật ký 3GPP, firmware và OTA",
+        "meidMac": "Bảng CDMA cũ (MEID) hoặc Wi-Fi/NIC (MAC)"
+      }
+    },
+    "exampleTitle": "Ví dụ tính Luhn Mod-10",
+    "exampleBody": "Với gốc GSMA 00440110123456, nhân đôi vị trí chẵn ra 0, 8, 2, 0, 4, 8, 12 (rút gọn 3). Tổng 14 hạng là 39 nên CD = (10 − 9) mod 10 = 1, ra 004401101234561.",
+    "privacyTitle": "Web Crypto Cục bộ & Giới hạn QA",
+    "privacyBody": "Mọi SNR sinh bằng window.crypto.getRandomValues() và tính Luhn ngoại tuyến. Trình tạo IMEI không kết nối GSMA hay nhà mạng, chỉ phục vụ QA.",
+    "relatedToolsPrompt": "Cần thêm dữ liệu QA giả lập? Kết hợp với:",
+    "linkMacAddress": "Trình tạo địa chỉ MAC",
+    "linkUuidGenerator": "Trình tạo UUID ngẫu nhiên",
+    "linkPhoneNumber": "Trình tạo số điện thoại",
+    "linkStringGenerator": "Trình tạo chuỗi ngẫu nhiên"
+  },
+  "ui": {
+    "complianceTitle": "Chỉ dùng cho QA & Kiểm thử",
+    "complianceBody": "Mọi số được tạo đều là dữ liệu kiểm thử toán học sinh cục bộ trên trình duyệt cho phát triển phần mềm, QA tự động và kiểm tra biểu mẫu. Chúng không tương ứng với điện thoại thật hay nhà mạng.",
+    "formatLabel": "Định dạng mã định danh",
+    "formatImei15": "IMEI 15 số (Luhn)",
+    "formatImeisv16": "IMEISV 16 số (SVN)",
+    "formatImei15Hint": "8 số TAC + 6 số SNR + 1 chữ số kiểm tra Luhn ISO/IEC 7812.",
+    "formatImeisv16Hint": "8 số TAC + 6 số SNR + 2 số phiên bản phần mềm SVN (00–98, không có Luhn).",
+    "tacPresetLabel": "Mẫu tiền tố TAC",
+    "preset_gsmaTest": "Sandbox thử GSMA (RBI 00)",
+    "preset_iosSim": "Hồ sơ Smartphone A (RBI 35)",
+    "preset_androidSim": "Hồ sơ Smartphone B (RBI 35)",
+    "preset_euIot": "Mô-đun IoT di động (RBI 35)",
+    "preset_apacDevice": "Hồ sơ thiết bị 5G (RBI 86)",
+    "preset_dualMode": "Hồ sơ đa chế độ (RBI 99)",
+    "preset_randomAny": "TAC thử 8 chữ số ngẫu nhiên",
+    "preset_custom": "Tiền tố TAC tùy chỉnh 8 chữ số…",
+    "customTacLabel": "TAC số tùy chỉnh (8 chữ số)",
+    "customTacHint": "Nhập đúng 8 chữ số (0–9) để cố định tiền tố TAC.",
+    "errorCustomTac": "Vui lòng nhập tiền tố TAC hợp lệ gồm đúng 8 chữ số (0–9).",
+    "countLabel": "Số lượng lô",
+    "countHint": "Tạo từ 1 đến 100 mã kiểm thử không trùng mỗi lần.",
+    "hyphenToggleLabel": "Định dạng có gạch ngang (TAC-SNR-CD / TAC-SNR-SVN)",
+    "generateButton": "Tạo IMEI thử nghiệm",
+    "generateManyButton": "Tạo {count} IMEI thử nghiệm",
+    "clearButton": "Xóa",
+    "resultsTitle": "Số kiểm thử đã tạo",
+    "copyButton": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "legendTac": "TAC (8)",
+    "legendSnr": "SNR (6)",
+    "legendCheckDigit": "Luhn CD (1)",
+    "legendSvn": "SVN (2)",
+    "inspectButton": "Phân tích",
+    "emptyState": "Chọn định dạng, tiền tố TAC và số lượng bên trái rồi bấm Tạo để sinh dữ liệu thử.",
+    "validatorTitle": "Bộ kiểm tra IMEI Luhn & Phân tích cấu trúc",
+    "validatorSubtitle": "Dán bất kỳ IMEI/IMEISV 14, 15 hoặc 16 chữ số nào (bỏ qua gạch ngang và khoảng trắng) để tách TAC/SNR và xem từng bước Luhn Mod-10.",
+    "validatorInputLabel": "IMEI hoặc IMEISV cần kiểm tra",
+    "validatorPlaceholder": "VD: 004401101234561 hoặc 00440110-123456-1",
+    "sampleValidButton": "15 số hợp lệ",
+    "sampleInvalidButton": "Sai CD",
+    "sampleImeisvButton": "IMEISV 16 số",
+    "validatorEmptyHint": "Nhập chuỗi gốc 14 số, IMEI 15 số hoặc IMEISV 16 số ở trên để phân tích cấu trúc.",
+    "validatorErrorNonDigits": "Chỉ cho phép chữ số (0–9) và gạch ngang hoặc khoảng trắng tùy chọn.",
+    "validatorErrorLength": "Cần 14, 15 hoặc 16 chữ số sau khi bỏ dấu phân cách (hiện có {length} chữ số).",
+    "statusValidImei15": "IMEI 15 số hợp lệ — chữ số Luhn Mod-10 {checkDigit} chính xác (tổng trọng số {total} ≡ 0 mod 10).",
+    "statusInvalidImei15": "Chữ số Luhn không hợp lệ — nhận {provided}, đúng phải là {expected}. Dạng 15 số đúng: {corrected}.",
+    "statusImei14Completed": "Đã tách gốc 14 số — chữ số Luhn thứ 15 là {expected} (IMEI 15 số đầy đủ: {completed}).",
+    "statusImeisv16": "Đã tách IMEISV 16 số — phiên bản SVN là {svn} (không có Luhn; IMEI 15 số tương ứng: {completed}).",
+    "partTacLabel": "TAC · Chữ số 1–8",
+    "partSnrLabel": "SNR · Chữ số 9–14",
+    "partCheckDigitLabel": "Chữ số kiểm tra · Vị trí 15",
+    "partSvnLabel": "SVN · Chữ số 15–16",
+    "luhnStepsHeading": "Chi tiết từng bước Luhn Mod-10 (Chữ số 1–14)",
+    "showLuhnSteps": "Hiện các bước",
+    "hideLuhnSteps": "Ẩn các bước",
+    "luhnColPos": "Vị trí",
+    "luhnColDigit": "Số",
+    "luhnColWeight": "Hệ số",
+    "luhnColContribution": "Giá trị Luhn",
+    "luhnColRunningSum": "Tổng cộng dồn",
+    "csvIndex": "STT",
+    "csvFormat": "DinhDang",
+    "csvValue": "GiaTri",
+    "csvTac": "TAC",
+    "csvSnr": "SNR",
+    "csvCheckDigit": "ChuSoLuhn",
+    "csvSvn": "SVN"
+  }
+}
