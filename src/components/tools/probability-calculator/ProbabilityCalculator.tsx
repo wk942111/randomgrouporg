@@ -145,13 +145,14 @@ function VennDiagramSvg({
       <p dir="auto" className="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2 break-words">
         {titleLabel}
       </p>
-      <svg
-        viewBox="0 0 360 220"
-        className="w-full max-w-[380px] mx-auto h-auto block"
-        role="img"
-        aria-label={titleLabel}
-        dir="ltr"
-      >
+      <div dir="ltr">
+        <svg
+          viewBox="0 0 360 220"
+          className="w-full max-w-[380px] mx-auto h-auto block"
+          role="img"
+          aria-label={titleLabel}
+          direction="ltr"
+        >
         <rect
           x="8"
           y="8"
@@ -223,7 +224,8 @@ function VennDiagramSvg({
         <text x="342" y="200" textAnchor="end" fontSize="10.5" fontWeight="600" fill="#475569">
           {neitherLabel}: {formatPercent(result.pNeither, 1)} ({formatDecimal(result.pNeither, 3)})
         </text>
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }
@@ -240,13 +242,14 @@ function BayesTreeSvg({
       <p dir="auto" className="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2 break-words">
         {titleLabel}
       </p>
-      <svg
-        viewBox="0 0 430 236"
-        className="w-full max-w-[440px] mx-auto h-auto block"
-        role="img"
-        aria-label={titleLabel}
-        dir="ltr"
-      >
+      <div dir="ltr">
+        <svg
+          viewBox="0 0 430 236"
+          className="w-full max-w-[440px] mx-auto h-auto block"
+          role="img"
+          aria-label={titleLabel}
+          direction="ltr"
+        >
         <rect x="4" y="4" width="422" height="228" rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
 
         {/* Root to A / not A */}
@@ -330,7 +333,8 @@ function BayesTreeSvg({
         <text x="357" y="208" textAnchor="middle" fontSize="10" fontWeight="600" fill="#334155">
           {formatPercent(result.jointNotANotB, 2)}
         </text>
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }
@@ -353,13 +357,14 @@ function RepeatedTrialsTreeSvg({
       <p dir="auto" className="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2 break-words">
         {titleLabel}
       </p>
-      <svg
-        viewBox="0 0 430 220"
-        className="w-full max-w-[440px] mx-auto h-auto block"
-        role="img"
-        aria-label={titleLabel}
-        dir="ltr"
-      >
+      <div dir="ltr">
+        <svg
+          viewBox="0 0 430 220"
+          className="w-full max-w-[440px] mx-auto h-auto block"
+          role="img"
+          aria-label={titleLabel}
+          direction="ltr"
+        >
         <rect x="4" y="4" width="422" height="212" rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
 
         {/* Stage lines */}
@@ -426,7 +431,8 @@ function RepeatedTrialsTreeSvg({
         <text x="340" y="189" textAnchor="middle" fontSize="11" fontWeight="700" fill="#be123c">
           {formatPercent(result.pAllFail, 2)}
         </text>
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }
@@ -465,7 +471,7 @@ function WeightedSpaceDonutSvg({
           className="w-full max-w-[180px] h-auto shrink-0 block"
           role="img"
           aria-label={titleLabel}
-          dir="ltr"
+          direction="ltr"
         >
           <circle cx="90" cy="90" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="24" />
           <g transform="rotate(-90 90 90)">
