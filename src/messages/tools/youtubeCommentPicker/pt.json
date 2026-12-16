@@ -1,0 +1,252 @@
+{
+  "name": "Sorteio Comentários YouTube",
+  "summary": "Sorteie 1–20 ganhadores e reservas localmente a partir de comentários do YouTube colados ou CSV/TXT sem login, com filtro de duplicados e auditoria.",
+  "seoKeywords": {
+    "primary": "sorteio comentários YouTube",
+    "secondary": [
+      "sortear comentários sem login",
+      "filtrar comentários duplicados",
+      "ganhadores reservas",
+      "registro de auditoria"
+    ]
+  },
+  "meta": {
+    "title": "Sorteio Comentários YouTube — Sortear Comentários sem Login",
+    "description": "Faça sorteio comentários YouTube grátis para sortear comentários sem login. Permite filtrar comentários duplicados, hashtags e exportar logs CSV/JSON."
+  },
+  "title": "Sorteio Comentários YouTube",
+  "subtitle": "Cole comentários ou importe CSV/TXT no navegador para remover perfis repetidos, filtrar hashtags ou lista negra e sortear ganhadores com reservas.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do sorteio comentários YouTube",
+    "howTo": "Como sortear comentários sem login em 3 passos",
+    "useCases": "Casos de uso para criadores e promoções",
+    "faq": "Perguntas frequentes sobre sorteios de comentários"
+  },
+  "directAnswer": "Um sorteio comentários YouTube escolhe de 1 a 20 ganhadores principais e reservas ordenados a partir de comentários colados ou arquivos CSV e TXT locais sem login OAuth nem chaves API. Rodando na memória do navegador com Fisher-Yates e Web Crypto, remove perfis duplicados, filtra hashtags e exporta logs CSV e JSON.",
+  "features": [
+    "Sem login OAuth ou API: aceita @handle: comentário, CSV, TSV, linhas ou importação local .csv/.txt",
+    "Deduplicação por autor único, filtro por palavra ou #Hashtag e lista negra com contagem ao vivo",
+    "Sorteia 1–20 ganhadores principais e até 20 reservas ordenados com Fisher-Yates e Web Crypto",
+    "Cartão público com horário UTC, ID do sorteio e exportação completa em CSV e JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ganhadores e reservas",
+      "value": "1–20 ganhadores + 0–20 reservas ordenados"
+    },
+    {
+      "label": "Formatos aceitos",
+      "value": "Colagem ou arquivo @handle, CSV, TSV, TXT"
+    },
+    {
+      "label": "Motor aleatório",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "Privacidade e auditoria",
+      "value": "Sem login · Sem envio · CSV/JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Cole comentários ou importe CSV/TXT",
+      "description": "Copie comentários do vídeo ou abra um CSV/TXT local. O leitor reconhece @handle, vírgulas e tabulações exibindo totais brutos e únicos na hora."
+    },
+    {
+      "title": "Ative duplicados, hashtag e lista negra",
+      "description": "Mantenha a remoção de duplicados ativa contra spam, adicione #Hashtag obrigatória se houver, exclua bots e escolha ganhadores e reservas."
+    },
+    {
+      "title": "Realize o sorteio e publique o comprovante",
+      "description": "Clique em Sortear Ganhador para a contagem regressiva. Capture o cartão UTC para a aba Comunidade e baixe o log CSV ou JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Marcos de inscritos com ganhadores reservas",
+      "description": "Comemore 10K ou 100K inscritos sorteando vários prêmios e ganhadores reservas ordenados para substituir sem repetir o sorteio."
+    },
+    {
+      "title": "Ações patrocinadas para filtrar comentários duplicados",
+      "description": "Garanta uma chance por inscrito ao filtrar comentários duplicados junto à #Hashtag da marca contra contas spam."
+    },
+    {
+      "title": "Lives de criadores para sortear comentários sem login",
+      "description": "Faça o sorteio ao vivo na tela ao sortear comentários sem login Google OAuth, evitando falhas de cota API."
+    },
+    {
+      "title": "Prêmios valiosos com registro de auditoria",
+      "description": "Baixe o registro de auditoria em CSV e JSON com totais antes e depois dos filtros, horário UTC e ordem dos reservas."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como funciona sortear comentários sem login sem OAuth nem API?",
+      "answer": "A leitura local no navegador processa listas coladas ou arquivos CSV e TXT sem pedir acesso Google. Sem chamadas API remotas, você evita cotas diárias e riscos OAuth."
+    },
+    {
+      "question": "Em que ordem atuam #Hashtag e filtrar comentários duplicados?",
+      "answer": "Primeiro sai a lista negra, depois valida-se a #Hashtag e por fim remove-se autores duplicados. Quem comentou normalmente antes de enviar a hashtag mantém seu bilhete."
+    },
+    {
+      "question": "Quantos vencedores e ganhadores reservas podem ser sorteados?",
+      "answer": "Um único embaralhamento imparcial seleciona 1 a 20 ganhadores principais e 0 a 20 ganhadores reservas ordenados sem repetir contas."
+    },
+    {
+      "question": "Qual algoritmo garante chances iguais aos participantes?",
+      "answer": "O embaralhamento Fisher-Yates com window.crypto.getRandomValues() e rejeição elimina viés de módulo, garantindo probabilidade exata k/N."
+    },
+    {
+      "question": "O que inclui o registro de auditoria CSV e JSON?",
+      "answer": "O registro de auditoria traz ID do sorteio, horário UTC, totais brutos, autores únicos, base elegível, regras ativas e listas de ganhadores e reservas."
+    },
+    {
+      "question": "Arquivos CSV importados são enviados a algum servidor?",
+      "answer": "Leitura, deduplicação, filtros, embaralhamento criptográfico e exportação CSV ou JSON rodam 100% na memória do navegador sem envios."
+    }
+  ],
+  "guide": {
+    "title": "Regras de Justiça e Referência de Auditoria Offline",
+    "intro": "Um sorteio comentários YouTube transparente combina aleatoriedade imparcial com filtros antispam claros. Confira as quatro regras de verificação e a comparação com ferramentas API online.",
+    "rulesTableTitle": "4 Regras de Verificação Justa e Antispam",
+    "colRule": "Regra",
+    "colLogic": "Lógica",
+    "colRisk": "Risco evitado",
+    "colOdds": "Probabilidade",
+    "colScale": "Escala",
+    "rules": {
+      "dedupe": {
+        "name": "Autor único",
+        "logic": "Normaliza @handle e mantém apenas o primeiro comentário válido.",
+        "risk": "Spam repetido de uma conta.",
+        "odds": "Restaura igualdade 1/N.",
+        "scale": "Todos (10–50.000+)"
+      },
+      "keyword": {
+        "name": "Palavra / #Hashtag",
+        "logic": "Valida a frase ou tag antes da deduplicação.",
+        "risk": "Comentários fora do tema.",
+        "odds": "Só participantes reais.",
+        "scale": "Patrocínios e senhas"
+      },
+      "blacklist": {
+        "name": "Lista negra e bots",
+        "logic": "Remove moderadores e bots conhecidos antes de sortear.",
+        "risk": "Seleção interna ou de bots.",
+        "odds": "Limpa o denominador N.",
+        "scale": "Sorteios recorrentes"
+      },
+      "backups": {
+        "name": "Reservas ordenados",
+        "logic": "Separa substitutos do mesmo embaralhamento Fisher-Yates.",
+        "risk": "Suspeitas ao refazer sorteio.",
+        "odds": "Justiça em sorteio único.",
+        "scale": "Prêmios físicos"
+      }
+    },
+    "compareTableTitle": "Sorteio Local Colagem/CSV vs. Ferramentas API / OAuth",
+    "compareIntro": "Escolha sorteios locais CSV quando segurança de conta, zero cotas e logs auditáveis forem prioridade.",
+    "compareColFactor": "Critério",
+    "compareColLocal": "Local colagem / CSV (Aqui)",
+    "compareColApi": "Ferramenta API / OAuth online",
+    "compareRows": {
+      "security": {
+        "label": "Segurança",
+        "local": "Sem OAuth, sem chave API e sem envio de dados.",
+        "api": "Geralmente pede login Google ou nuvem."
+      },
+      "speed": {
+        "label": "Velocidade e cotas",
+        "local": "Imediato no cliente sem limites ou planos.",
+        "api": "Cotas YouTube API, atrasos e paywalls."
+      },
+      "audit": {
+        "label": "Auditoria",
+        "local": "Cartão UTC e logs CSV/JSON para baixar.",
+        "api": "Raramente mostra totais prévios ou logs."
+      },
+      "bestFor": {
+        "label": "Uso ideal",
+        "local": "Lives, CSV e campanhas com privacidade.",
+        "api": "Busca por URL aceitando OAuth."
+      }
+    },
+    "algorithmTitle": "Embaralhamento Fisher-Yates e Web Crypto",
+    "algorithmBody": "Após limpar e deduplicar, este sorteio comentários YouTube executa Fisher-Yates completo com window.crypto.getRandomValues() e rejeição para chance exata k/N sem viés.",
+    "privacyTitle": "Privacidade 100% na Memória do Navegador",
+    "privacyBody": "Arquivos CSV/TXT, usuários, lista negra e logs exportados ficam exclusivamente na memória da aba do navegador sem sair para servidores.",
+    "relatedToolsPrompt": "Precisa de rifas, sorteador de nomes, embaralhador de listas ou sorteio ponderado?",
+    "linkRafflePicker": "Sorteador de Rifa",
+    "linkNamePicker": "Sorteador de Nomes",
+    "linkListRandomizer": "Embaralhador de Listas",
+    "linkWeightedPicker": "Sorteador Ponderado"
+  },
+  "ui": {
+    "sampleComments": "@lucas_setup: Setup incrível demais! Quero participar #sorteio\n@mari_studio: Essa dica de iluminação salvou minhas gravações #sorteio\n@lucas_setup: Comentando de novo pra dar sorte #sorteio\n@rafa_audio: Melhor comparativo de microfone, já me inscrevi #sorteio\n@bia_edits: Torcendo muito por esse fone! #sorteio\n@spam_bot_99: Ganhe cripto grátis clique no link do perfil\n@pedro_vlogs: Acompanhando desde os 5k inscritos, parabéns! #sorteio\n@julia_tech: Melhor teste de câmera do ano no YouTube #sorteio",
+    "inputHeading": "Lista de comentários (colar ou importar)",
+    "poolBadge": "{eligible} elegíveis / {raw} brutos",
+    "importFileButton": "Importar CSV/TXT",
+    "sampleButton": "Carregar exemplo",
+    "clearButton": "Limpar",
+    "importedFileNotice": "Carregado localmente de {fileName} (nunca enviado)",
+    "inputPlaceholder": "@handle: Vídeo sensacional! #sorteio\nautor,texto do comentário\nusuário\ttexto do comentário",
+    "inputFormatHint": "Aceita @handle: comentário, autor,comentário (CSV), autor+Tab+comentário (TSV) ou uma entrada por linha.",
+    "statRawLabel": "Comentários brutos",
+    "statUniqueLabel": "Autores únicos",
+    "statRemovedLabel": "Filtrados / dup.",
+    "statEligibleLabel": "Base elegível",
+    "dedupeLabel": "Remover duplicados por usuário / handle único",
+    "dedupeHint": "Mantém apenas uma participação válida por espectador contra spam repetido.",
+    "keywordLabel": "Palavra-chave ou #Hashtag obrigatória (opcional)",
+    "keywordPlaceholder": "ex.: #sorteio",
+    "blacklistLabel": "Excluir usuários / lista negra (separados por vírgula)",
+    "blacklistPlaceholder": "ex.: @spam_bot_99, @meucanal",
+    "winnerCountLabel": "Ganhadores (1–20)",
+    "backupCountLabel": "Reservas (0–20)",
+    "errorNoComments": "Cole pelo menos um comentário ou importe um arquivo CSV/TXT antes de sortear.",
+    "errorNoEligible": "Nenhum comentário atende aos filtros atuais de palavra-chave, lista negra e duplicados.",
+    "errorFileEmpty": "O arquivo selecionado está vazio. Escolha um CSV ou TXT contendo comentários.",
+    "errorFileRead": "Não foi possível ler o arquivo localmente. Tente outro CSV ou TXT em UTF-8.",
+    "pickButton": "Sortear Ganhador",
+    "pickManyButton": "Sortear {count} Ganhadores",
+    "drawingLabel": "Sorteando… {seconds}",
+    "resultsTitle": "Resultado e comprovante",
+    "copyButton": "Copiar resumo",
+    "copied": "Copiado!",
+    "exportCsv": "Auditoria CSV",
+    "exportJson": "Auditoria JSON",
+    "rollingHeading": "Embaralhando participantes elegíveis…",
+    "emptyState": "Cole comentários ou importe um CSV/TXT à esquerda, confira a base elegível e clique em Sortear Ganhador.",
+    "emptyPrivacyNote": "100% local no navegador · Sem login ou chave API",
+    "proofBadge": "Comprovante de Sorteio Local",
+    "proofTimestampLabel": "Data e hora (UTC)",
+    "proofSampleLabel": "Funil da amostra",
+    "proofSampleValue": "{raw} brutos · {unique} únicos · {eligible} elegíveis",
+    "proofRulesLabel": "Regras ativas",
+    "proofDedupeOn": "Autores únicos: ATIVO",
+    "proofDedupeOff": "Autores únicos: INATIVO",
+    "proofKeywordTag": "Filtro: {keyword}",
+    "proofKeywordNone": "Filtro: Nenhum",
+    "proofBlacklistTag": "Lista negra removidos: {count}",
+    "winnersHeading": "Ganhadores principais",
+    "backupsHeading": "Ganhadores reservas (em ordem)",
+    "backupsHint": "Use na ordem caso um ganhador não responda",
+    "summaryHeader": "Auditoria de Sorteio de Comentários YouTube — {drawId}",
+    "csvRole": "Papel",
+    "csvRank": "Posição",
+    "csvAuthor": "Autor",
+    "csvComment": "Comentário",
+    "csvRawComments": "Comentários brutos",
+    "csvUniqueAuthors": "Autores únicos",
+    "csvEligiblePool": "Base elegível",
+    "csvDeduplicated": "Deduplicado",
+    "csvKeywordFilter": "Filtro palavra",
+    "csvExcludedBlacklist": "Removidos lista negra",
+    "csvTimestampUtc": "Horário (UTC)",
+    "csvDrawId": "ID do Sorteio",
+    "csvRoleWinner": "Ganhador",
+    "csvRoleBackup": "Reserva",
+    "csvYes": "Sim",
+    "csvNo": "Não"
+  }
+}

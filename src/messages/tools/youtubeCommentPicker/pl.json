@@ -1,0 +1,252 @@
+{
+  "name": "Losowanie Komentarzy YouTube",
+  "summary": "Wylosuj 1–20 zwycięzców i listę rezerwową lokalnie z wklejonych komentarzy YouTube lub plików CSV/TXT bez logowania, z filtrem duplikatów i logiem audytu.",
+  "seoKeywords": {
+    "primary": "losowanie komentarzy YouTube",
+    "secondary": [
+      "losowanie bez logowania",
+      "filtrowanie duplikatów komentarzy",
+      "zwycięzcy rezerwowi",
+      "dziennik audytu losowania"
+    ]
+  },
+  "meta": {
+    "title": "Losowanie Komentarzy YouTube — Losowanie bez Logowania",
+    "description": "Darmowe losowanie komentarzy YouTube jako losowanie bez logowania. Oferuje filtrowanie duplikatów komentarzy, hashtagi, rezerwowych i eksport CSV/JSON."
+  },
+  "title": "Losowanie Komentarzy YouTube",
+  "subtitle": "Wklej komentarze lub wczytaj lokalny plik CSV/TXT, aby usunąć powtórzone konta, odfiltrować hashtagi lub czarną listę i uczciwie wyłonić zwycięzców z rezerwowymi.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja losowania komentarzy YouTube",
+    "howTo": "Jak przeprowadzić uczciwe losowanie w 3 krokach",
+    "useCases": "Zastosowania dla twórców i konkursów",
+    "faq": "Najczęstsze pytania o losowanie komentarzy YouTube"
+  },
+  "directAnswer": "Losowanie komentarzy YouTube pozwala wyłonić od 1 do 20 głównych laureatów oraz uporządkowaną listę rezerwową z wklejonych komentarzy lub lokalnych plików CSV i TXT bez logowania OAuth i kluczy API. Algorytm Fisher-Yates z Web Crypto w pamięci przeglądarki usuwa duplikaty autorów, filtruje hashtagi i czarne listy oraz eksportuje logi CSV i JSON ze znacznikiem czasu.",
+  "features": [
+    "Bez logowania OAuth i klucza API: obsługuje @handle: komentarz, CSV, TSV, pojedyncze wiersze oraz lokalny import .csv i .txt",
+    "Automatyczna deduplikacja unikalnych autorów, filtr wymaganego słowa lub #Hashtagu oraz czarna lista z licznikami na żywo",
+    "Losuje 1–20 zwycięzców głównych i do 20 uporządkowanych rezerwowych za pomocą tasowania Fisher-Yates i Web Crypto",
+    "Gotowa do zrzutu ekranu publiczna karta poświadczenia z czasem UTC, ID losowania oraz eksportem logu CSV i JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zwycięzcy i rezerwowi",
+      "value": "1–20 głównych + 0–20 rezerwowych w kolejności"
+    },
+    {
+      "label": "Obsługiwane formaty",
+      "value": "Wklejanie lub import @handle, CSV, TSV, TXT"
+    },
+    {
+      "label": "Silnik losujący",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "Prywatność i audyt",
+      "value": "Bez logowania · Zero wysyłki · CSV/JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wklej komentarze lub wczytaj plik CSV/TXT",
+      "description": "Skopiuj wiersze komentarzy spod filmu lub wybierz lokalny plik CSV albo TXT. Parser w przeglądarce sam rozpozna prefiksy @handle, kolumny z przecinkami lub tabulatorami i od razu pokaże liczebność próby."
+    },
+    {
+      "title": "Włącz usuwanie duplikatów, hashtag i czarną listę",
+      "description": "Pozostaw aktywną deduplikację po unikalnym autorze przeciwko spamowi, podaj wymagane słowo lub #Hashtag, wyklucz konta zespołu albo boty oraz wybierz liczbę zwycięzców i rezerwowych."
+    },
+    {
+      "title": "Wylosuj laureatów i opublikuj poświadczenie",
+      "description": "Kliknij Wylosuj Zwycięzcę, aby uruchomić odliczanie. Udostępnij zrzut karty z czasem UTC w zakładce Społeczność i pobierz pełny log CSV lub JSON dla pełnej przejrzystości."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Konkursy na progi subskrypcji i zwycięzcy rezerwowi",
+      "description": "Świętuj 10 tys. lub 100 tys. subskrybentów, wyłaniając kilku laureatów oraz uporządkowaną listę, na której zwycięzcy rezerwowi czekają na wypadek braku kontaktu bez powtarzania losowania."
+    },
+    {
+      "title": "Akcje sponsorowane z filtrowanie duplikatów komentarzy",
+      "description": "Zastosuj zasadę jednego zgłoszenia na widza poprzez filtrowanie duplikatów komentarzy i wymóg sponsorowanego #Hashtagu, blokując konta spamujące dziesiątkami wpisów."
+    },
+    {
+      "title": "Transmisje na żywo wymagające losowanie bez logowania",
+      "description": "Przeprowadź losowanie bez logowania na żywo na ekranie bez podpinania konta Google OAuth, ryzyka wyczerpania limitu API w trakcie streama ani ujawniania uprawnień kanału."
+    },
+    {
+      "title": "Cenne nagrody i pełny dziennik audytu losowania",
+      "description": "Pobierz dziennik audytu losowania w CSV i JSON zawierający liczby przed i po filtracji, aktywne reguły, czas UTC oraz kolejność rezerwowych jako dowód rzetelności."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak działa losowanie bez logowania bez YouTube OAuth ani klucza API?",
+      "answer": "Lokalny parser przeglądarki przetwarza wklejone listy lub pliki CSV i TXT bezpośrednio na urządzeniu zamiast prosić o dostęp do konta Google. Brak zapytań API oznacza brak dziennych limitów i ryzyka ujawnienia tokenów OAuth."
+    },
+    {
+      "question": "W jakiej kolejności działają hashtag oraz filtrowanie duplikatów komentarzy?",
+      "answer": "Filtracja działa w sprawiedliwej kolejności: najpierw odrzuca czarną listę, następnie sprawdza wymagane słowo lub #Hashtag, a dopiero jako trzeci krok wykonuje filtrowanie duplikatów komentarzy na unikalnego autora. Widz, który najpierw pochwalił film, a potem dopisał hashtag, zachowuje swój los."
+    },
+    {
+      "question": "Ilu laureatów głównych i ilu zwycięzcy rezerwowi można wylosować naraz?",
+      "answer": "Możesz wylosować od 1 do 20 zwycięzców głównych oraz od 0 do 20 osób na liście rezerwowej w jednym bezstronnym tasowaniu. Każda osoba pojawia się w wynikach najwyżej raz."
+    },
+    {
+      "question": "Jaki algorytm gwarantuje równe szanse każdemu uprawnionemu komentującemu?",
+      "answer": "Tasowanie Fisher-Yates zasilane przez window.crypto.getRandomValues() z losowaniem przez odrzucenie eliminuje błąd modulo. Każdy uprawniony uczestnik ma dokładną szansę k/N."
+    },
+    {
+      "question": "Jakie pola zawiera eksportowany dziennik audytu losowania?",
+      "answer": "Eksportowany dziennik audytu losowania w CSV i JSON zawiera unikalny identyfikator losowania, dokładny znacznik czasu UTC, liczbę surowych komentarzy, unikalnych autorów, pulę uprawnioną, podsumowanie filtrów oraz pełne listy laureatów i rezerwowych."
+    },
+    {
+      "question": "Czy wczytane pliki CSV z komentarzami są wysyłane na zewnętrzny serwer?",
+      "answer": "Żadne dane komentarzy nie opuszczają Twojego urządzenia. Odczyt pliku, deduplikacja, filtrowanie, tasowanie kryptograficzne oraz eksport CSV i JSON działają w 100% w lokalnej pamięci przeglądarki."
+    }
+  ],
+  "guide": {
+    "title": "Zasady Uczciwości i Referencja Audytu Losowania Komentarzy",
+    "intro": "Wiarygodne losowanie komentarzy YouTube wymaga bezstronnego generatora liczb losowych oraz przejrzystych reguł antyspamowych. Poniżej zestawiono cztery standardowe reguły weryfikacji i porównano lokalne losowanie CSV z narzędziami API online.",
+    "rulesTableTitle": "4 Popularne Reguły Weryfikacji Uczciwości i Strategie Antyspamowe",
+    "colRule": "Reguła weryfikacji",
+    "colLogic": "Logika filtrowania",
+    "colRisk": "Ograniczane ryzyko",
+    "colOdds": "Wpływ na szanse",
+    "colScale": "Najlepsza skala",
+    "rules": {
+      "dedupe": {
+        "name": "Deduplikacja unikalnego autora",
+        "logic": "Normalizuje @handle bez rozróżniania wielkości liter i zachowuje pierwszy spełniający warunki wpis.",
+        "risk": "Masowy spam komentarzami z jednego konta.",
+        "odds": "Przywraca ścisłą równość szans 1/N na widza.",
+        "scale": "Wszystkie konkursy (10 do 50 000+ wpisów)"
+      },
+      "keyword": {
+        "name": "Filtr słowa kluczowego / #Hashtagu",
+        "logic": "Sprawdza wymagane hasło lub #Hashtag jeszcze przed deduplikacją autorów.",
+        "risk": "Przypadkowy wybór komentarzy spoza konkursu.",
+        "odds": "Skupia pulę wyłącznie na świadomych uczestnikach.",
+        "scale": "Kampanie sponsorskie i filmy z hasłem"
+      },
+      "blacklist": {
+        "name": "Czarna lista i wykluczanie botów",
+        "logic": "Usuwa konta redakcji, moderatorów oraz znane boty przed tasowaniem.",
+        "risk": "Wylosowanie własnego zespołu lub bota reklamowego.",
+        "odds": "Oczyszcza mianownik N z nieuprawnionych kont.",
+        "scale": "Cykliczne losowania kanału i akcje marek"
+      },
+      "backups": {
+        "name": "Uporządkowana pula rezerwowa",
+        "logic": "Rezerwuje zmienników w kolejności z tego samego tasowania Fisher-Yates.",
+        "risk": "Nieodebrane nagrody i podejrzenia przy dogrywkach.",
+        "odds": "Utrzymuje uczciwość jednego losowania bez powtórek.",
+        "scale": "Nagrody fizyczne i wielostopniowe konkursy"
+      }
+    },
+    "compareTableTitle": "Lokalne Wklejanie/CSV vs. Zewnętrzne Narzędzia API / OAuth",
+    "compareIntro": "Wybierz lokalne losowanie z wklejonego tekstu lub CSV, gdy najważniejsze są bezpieczeństwo konta, brak limitów API i weryfikowalne logi offline.",
+    "compareColFactor": "Kryterium wyboru",
+    "compareColLocal": "Lokalne wklejanie / CSV (Tutaj)",
+    "compareColApi": "Zewnętrzne narzędzie API / OAuth online",
+    "compareRows": {
+      "security": {
+        "label": "Bezpieczeństwo konta i prywatność",
+        "local": "Brak logowania OAuth, brak kluczy API i brak wysyłania nicków na serwery.",
+        "api": "Często wymaga logowania Google, tokenów zewnętrznych lub zapisu w chmurze."
+      },
+      "speed": {
+        "label": "Szybkość i limity zapytań",
+        "local": "Natychmiastowe parsowanie w przeglądarce bez limitów API i opłat za skalę.",
+        "api": "Ograniczone limitami YouTube Data API, paginacją i płatnymi planami."
+      },
+      "audit": {
+        "label": "Audytowalność i przejrzystość",
+        "local": "Karta ze znacznikiem UTC oraz pliki audytu CSV i JSON gotowe do pobrania.",
+        "api": "Losowania serwerowe rzadko udostępniają dane sprzed filtracji lub pełne logi."
+      },
+      "bestFor": {
+        "label": "Optymalny scenariusz",
+        "local": "Streamy na żywo, eksporty CSV oraz konkursy marek dbających o prywatność.",
+        "api": "Szybkie pobranie po URL, gdy dostęp OAuth i limity API są akceptowalne."
+      }
+    },
+    "algorithmTitle": "Bezstronne Tasowanie Fisher-Yates i Web Crypto",
+    "algorithmBody": "Po oczyszczeniu i usunięciu duplikatów to losowanie komentarzy YouTube wykonuje pełne tasowanie Fisher-Yates na bazie window.crypto.getRandomValues() z odrzucaniem, dając każdemu uczestnikowi dokładną szansę k/N.",
+    "privacyTitle": "Prywatność w 100% w Pamięci Przeglądarki",
+    "privacyBody": "Importowane pliki CSV/TXT, wklejone nazwy użytkowników, czarna lista oraz wygenerowane pliki audytu pozostają wyłącznie w pamięci karty przeglądarki bez żadnego przesyłania na serwer.",
+    "relatedToolsPrompt": "Potrzebujesz losowania losów, wyboru imion, tasowania listy lub losowania z wagami?",
+    "linkRafflePicker": "Losowanie Loterii",
+    "linkNamePicker": "Losowanie Imion",
+    "linkListRandomizer": "Mieszanie Listy",
+    "linkWeightedPicker": "Losowanie Ważone"
+  },
+  "ui": {
+    "sampleComments": "@marek_setup: Świetne biurko! Zgłaszam się #konkurs\n@kasia_studio: Porada o świetle oszczędziła mi godziny #konkurs\n@marek_setup: Drugi komentarz na wszelki wypadek #konkurs\n@piotr_audio: Super test mikrofonów, wleciał sub #konkurs\n@ola_edits: Trzymam kciuki za słuchawki! #konkurs\n@spam_bot_99: Darmowe krypto kliknij link w profilu\n@tomek_vlogs: Oglądam od 5 tys. subów, gratulacje! #konkurs\n@zuzia_tech: Najlepszy test kamer w tym roku na YouTube #konkurs",
+    "inputHeading": "Lista komentarzy (wklej lub importuj)",
+    "poolBadge": "{eligible} uprawnionych / {raw} surowych",
+    "importFileButton": "Importuj CSV/TXT",
+    "sampleButton": "Wczytaj przykład",
+    "clearButton": "Wyczyść",
+    "importedFileNotice": "Wczytano lokalnie z {fileName} (bez wysyłania)",
+    "inputPlaceholder": "@handle: Super film! #konkurs\nautor,treść komentarza\nużytkownik\ttreść komentarza",
+    "inputFormatHint": "Obsługuje @handle: komentarz, autor,komentarz (CSV), autor+Tab+komentarz (TSV) lub jeden wpis w wierszu.",
+    "statRawLabel": "Surowe komentarze",
+    "statUniqueLabel": "Unikalni autorzy",
+    "statRemovedLabel": "Odfiltrowane / dup.",
+    "statEligibleLabel": "Pula uprawniona",
+    "dedupeLabel": "Usuń duplikaty po unikalnej nazwie / handle",
+    "dedupeHint": "Zostawia maksymalnie jeden ważny wpis na widza, blokując spamowanie.",
+    "keywordLabel": "Wymagane słowo kluczowe lub #Hashtag (opcjonalnie)",
+    "keywordPlaceholder": "np. #konkurs",
+    "blacklistLabel": "Wyklucz użytkowników / czarna lista (po przecinku)",
+    "blacklistPlaceholder": "np. @spam_bot_99, @mojkanal",
+    "winnerCountLabel": "Zwycięzcy (1–20)",
+    "backupCountLabel": "Rezerwowi (0–20)",
+    "errorNoComments": "Wklej przynajmniej jeden komentarz lub zaimportuj plik CSV/TXT przed losowaniem.",
+    "errorNoEligible": "Żaden komentarz nie spełnia bieżących filtrów słowa kluczowego, czarnej listy i duplikatów.",
+    "errorFileEmpty": "Wybrany plik jest pusty. Wybierz plik CSV lub TXT z komentarzami.",
+    "errorFileRead": "Nie udało się odczytać pliku lokalnie. Wypróbuj inny plik CSV lub TXT w UTF-8.",
+    "pickButton": "Wylosuj Zwycięzcę",
+    "pickManyButton": "Wylosuj {count} Zwycięzców",
+    "drawingLabel": "Losowanie… {seconds}",
+    "resultsTitle": "Wyniki i poświadczenie",
+    "copyButton": "Kopiuj podsumowanie",
+    "copied": "Skopiowano!",
+    "exportCsv": "Audyt CSV",
+    "exportJson": "Audyt JSON",
+    "rollingHeading": "Bezpieczne tasowanie uprawnionych…",
+    "emptyState": "Wklej komentarze lub importuj CSV/TXT po lewej, sprawdź uprawnioną pulę i kliknij Wylosuj Zwycięzcę.",
+    "emptyPrivacyNote": "100% lokalnie w przeglądarce · Bez logowania i klucza API",
+    "proofBadge": "Poświadczenie Lokalnego Losowania",
+    "proofTimestampLabel": "Znacznik czasu (UTC)",
+    "proofSampleLabel": "Lejek próby",
+    "proofSampleValue": "{raw} surowych · {unique} unikalnych · {eligible} uprawnionych",
+    "proofRulesLabel": "Aktywne reguły",
+    "proofDedupeOn": "Unikalni autorzy: WŁ.",
+    "proofDedupeOff": "Unikalni autorzy: WYŁ.",
+    "proofKeywordTag": "Filtr: {keyword}",
+    "proofKeywordNone": "Filtr: Brak",
+    "proofBlacklistTag": "Wykluczeni z czarnej listy: {count}",
+    "winnersHeading": "Główni zwycięzcy",
+    "backupsHeading": "Rezerwowi (w kolejności)",
+    "backupsHint": "Użyj po kolei, jeśli zwycięzca nie odpowie",
+    "summaryHeader": "Audyt Losowania Komentarzy YouTube — {drawId}",
+    "csvRole": "Rola",
+    "csvRank": "Pozycja",
+    "csvAuthor": "Autor",
+    "csvComment": "Komentarz",
+    "csvRawComments": "Surowe komentarze",
+    "csvUniqueAuthors": "Unikalni autorzy",
+    "csvEligiblePool": "Pula uprawniona",
+    "csvDeduplicated": "Deduplikacja",
+    "csvKeywordFilter": "Filtr słowa",
+    "csvExcludedBlacklist": "Usunięci z czarnej listy",
+    "csvTimestampUtc": "Czas (UTC)",
+    "csvDrawId": "ID Losowania",
+    "csvRoleWinner": "Zwycięzca",
+    "csvRoleBackup": "Rezerwowy",
+    "csvYes": "Tak",
+    "csvNo": "Nie"
+  }
+}

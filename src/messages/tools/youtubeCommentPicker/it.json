@@ -1,0 +1,252 @@
+{
+  "name": "Estrazione Commenti YouTube",
+  "summary": "Estrai 1–20 vincitori e riserve in locale da commenti YouTube incollati o file CSV/TXT senza login, con filtro duplicati e registro di controllo.",
+  "seoKeywords": {
+    "primary": "estrazione commenti YouTube",
+    "secondary": [
+      "sorteggio senza login",
+      "filtrare commenti duplicati",
+      "vincitori di riserva",
+      "registro di controllo"
+    ]
+  },
+  "meta": {
+    "title": "Estrazione Commenti YouTube — Sorteggio senza Login",
+    "description": "Strumento gratuito di estrazione commenti YouTube per un sorteggio senza login. Permette di filtrare commenti duplicati, hashtag ed export CSV/JSON."
+  },
+  "title": "Estrazione Commenti YouTube",
+  "subtitle": "Incolla commenti o importa CSV/TXT in locale per rimuovere profili ripetuti, filtrare hashtag o lista nera ed estrarre vincitori e riserve nel browser.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche dell'estrazione commenti YouTube",
+    "howTo": "Come fare un sorteggio senza login in 3 passaggi",
+    "useCases": "Casi d'uso per creator e giveaway",
+    "faq": "Domande frequenti sulle estrazioni commenti"
+  },
+  "directAnswer": "L'estrazione commenti YouTube seleziona da 1 a 20 vincitori principali e riserve ordinate da commenti incollati o file CSV e TXT locali senza accesso OAuth né chiavi API. Elaborando nella memoria del browser con Fisher-Yates e Web Crypto, rimuove gli autori duplicati, filtra hashtag ed esporta registri CSV e JSON.",
+  "features": [
+    "Zero OAuth o API: supporta @handle: commento, CSV, TSV, righe o import locale .csv/.txt",
+    "Deduplicazione per autore unico, filtro parola o #Hashtag e lista nera con conteggi live",
+    "Estrae 1–20 vincitori principali e fino a 20 riserve ordinate con Fisher-Yates e Web Crypto",
+    "Scheda pubblica con timestamp UTC, ID estrazione ed esportazione completa CSV e JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Vincitori e riserve",
+      "value": "1–20 vincitori + 0–20 riserve ordinate"
+    },
+    {
+      "label": "Formati supportati",
+      "value": "Incolla o file @handle, CSV, TSV, TXT"
+    },
+    {
+      "label": "Motore casuale",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "Privacy e controllo",
+      "value": "Zero login · Zero upload · CSV/JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Incolla commenti o importa CSV/TXT",
+      "description": "Copia i commenti del video o apri un CSV/TXT locale. Il parser rileva @handle, virgole e tabulazioni mostrando subito totali grezzi e unici."
+    },
+    {
+      "title": "Imposta duplicati, hashtag e lista nera",
+      "description": "Lascia attiva la deduplicazione per autore contro lo spam, aggiungi #Hashtag richiesto, escludi bot e scegli vincitori e riserve."
+    },
+    {
+      "title": "Estrai vincitori e pubblica il certificato",
+      "description": "Clicca su Estrai Vincitore per il conto alla rovescia. Salva lo screenshot UTC per la scheda Community e scarica il log CSV o JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Traguardi iscritti con vincitori di riserva",
+      "description": "Festeggia 10K o 100K iscritti estraendo più premi e vincitori di riserva ordinati per sostituire assenti senza ripetere il sorteggio."
+    },
+    {
+      "title": "Giveaway sponsorizzati per filtrare commenti duplicati",
+      "description": "Garantisci una partecipazione a testa con l'opzione per filtrare commenti duplicati insieme all'#Hashtag dello sponsor."
+    },
+    {
+      "title": "Dirette live con sorteggio senza login",
+      "description": "Condividi lo schermo in diretta con un sorteggio senza login Google OAuth, evitando blocchi da limiti API giornalieri."
+    },
+    {
+      "title": "Premi importanti con registro di controllo",
+      "description": "Scarica il registro di controllo in CSV e JSON con totali pre e post filtro, orario UTC e graduatoria delle riserve."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come funziona un sorteggio senza login senza OAuth né chiavi API?",
+      "answer": "L'elaborazione locale nel browser legge elenchi incollati o file CSV e TXT senza chiedere accesso Google. Senza chiamate API remote eviti quote giornaliere e rischi OAuth."
+    },
+    {
+      "question": "In quale ordine operano #Hashtag e filtrare commenti duplicati?",
+      "answer": "Prima viene esclusa la lista nera, poi verificato l'#Hashtag e infine eseguita la rimozione duplicati per autore unico, salvando la chance di chi ha aggiunto l'hashtag."
+    },
+    {
+      "question": "Quanti vincitori principali e vincitori di riserva si estraggono?",
+      "answer": "Un unico mescolamento imparziale estrae 1–20 vincitori principali e 0–20 vincitori di riserva ordinati senza alcun doppione."
+    },
+    {
+      "question": "Quale algoritmo garantisce uguali probabilità ai partecipanti?",
+      "answer": "Il mescolamento Fisher-Yates con window.crypto.getRandomValues() a rigetto elimina il bias di modulo, offrendo probabilità esatta k/N."
+    },
+    {
+      "question": "Cosa include il registro di controllo CSV e JSON?",
+      "answer": "Il registro di controllo include ID estrazione, timestamp UTC, commenti grezzi, autori unici, bacino idoneo, filtri e liste di vincitori e riserve."
+    },
+    {
+      "question": "I file CSV importati vengono caricati su server esterni?",
+      "answer": "Lettura file, deduplicazione, filtri, mescolamento crittografico ed export CSV o JSON girano al 100% nella memoria del browser senza invii."
+    }
+  ],
+  "guide": {
+    "title": "Regole di Equità e Riferimento di Controllo Offline",
+    "intro": "Un'estrazione commenti YouTube trasparente unisce casualità imparziale e regole antispam chiare. Consulta le quattro regole di verifica e il confronto con gli strumenti API online.",
+    "rulesTableTitle": "4 Regole di Verifica Equa e Antispam",
+    "colRule": "Regola",
+    "colLogic": "Logica",
+    "colRisk": "Rischio evitato",
+    "colOdds": "Probabilità",
+    "colScale": "Scala",
+    "rules": {
+      "dedupe": {
+        "name": "Autore unico",
+        "logic": "Normalizza @handle e conserva solo il primo commento valido.",
+        "risk": "Spam ripetuto da un account.",
+        "odds": "Ripristina parità 1/N.",
+        "scale": "Tutti (10–50.000+)"
+      },
+      "keyword": {
+        "name": "Parola / #Hashtag",
+        "logic": "Verifica parola o tag prima della deduplicazione.",
+        "risk": "Commenti fuori tema.",
+        "odds": "Solo veri partecipanti.",
+        "scale": "Sponsor e parole chiave"
+      },
+      "blacklist": {
+        "name": "Lista nera e bot",
+        "logic": "Rimuove moderatori e bot noti prima di mescolare.",
+        "risk": "Scelta staff o bot.",
+        "odds": "Pulisce il denominatore N.",
+        "scale": "Giveaway ricorrenti"
+      },
+      "backups": {
+        "name": "Riserve ordinate",
+        "logic": "Prenota sostituti dallo stesso Fisher-Yates.",
+        "risk": "Dubbi su nuove estrazioni.",
+        "odds": "Equità in sorteggio unico.",
+        "scale": "Premi fisici"
+      }
+    },
+    "compareTableTitle": "Estrazione Locale Incolla/CSV vs. Strumenti API / OAuth",
+    "compareIntro": "Scegli estrazioni locali CSV quando sicurezza account, zero quote e log verificabili sono prioritari.",
+    "compareColFactor": "Criterio",
+    "compareColLocal": "Locale incolla / CSV (Qui)",
+    "compareColApi": "Strumento API / OAuth online",
+    "compareRows": {
+      "security": {
+        "label": "Sicurezza",
+        "local": "Zero OAuth, zero chiavi API e nessun invio dati.",
+        "api": "Spesso chiede login Google o cloud."
+      },
+      "speed": {
+        "label": "Velocità e quote",
+        "local": "Immediata lato client senza limiti o abbonamenti.",
+        "api": "Quote YouTube API, ritardi e paywall."
+      },
+      "audit": {
+        "label": "Controllo",
+        "local": "Scheda UTC e log CSV/JSON scaricabili.",
+        "api": "Espone raramente conteggi pre-filtro o log."
+      },
+      "bestFor": {
+        "label": "Uso ideale",
+        "local": "Dirette, CSV e concorsi orientati alla privacy.",
+        "api": "Ricerche URL accettando OAuth."
+      }
+    },
+    "algorithmTitle": "Mescolamento Fisher-Yates e Web Crypto",
+    "algorithmBody": "Dopo pulizia e rimozione duplicati, questa estrazione commenti YouTube esegue Fisher-Yates completo con window.crypto.getRandomValues() a rigetto per probabilità k/N senza bias.",
+    "privacyTitle": "Privacy 100% nella Memoria del Browser",
+    "privacyBody": "File CSV/TXT, nomi, lista nera e log esportati restano esclusivamente nella memoria della scheda del browser senza trasmissioni esterne.",
+    "relatedToolsPrompt": "Cerchi anche una lotteria, selettore di nomi, mescolatore di liste o estrazioni pesate?",
+    "linkRafflePicker": "Estrattore per Lotteria",
+    "linkNamePicker": "Selettore Casuale di Nomi",
+    "linkListRandomizer": "Mescolatore di Liste",
+    "linkWeightedPicker": "Selettore Casuale Pesato"
+  },
+  "ui": {
+    "sampleComments": "@marco_setup: Postazione fantastica! Partecipo #giveaway\n@giulia_studio: Il consiglio sulle luci mi ha salvato ore di ripresa #giveaway\n@marco_setup: Lascio un secondo commento per sicurezza #giveaway\n@luca_audio: Ottimo confronto microfoni, iscritto subito #giveaway\n@sara_edits: Spero di vincere le cuffie! #giveaway\n@spam_bot_99: Crypto gratis clicca sul link nel profilo\n@davide_vlogs: Ti seguo dai 5k iscritti, complimenti! #giveaway\n@elena_tech: Miglior test fotocamera dell'anno su YouTube #giveaway",
+    "inputHeading": "Elenco commenti (incolla o importa)",
+    "poolBadge": "{eligible} idonei / {raw} grezzi",
+    "importFileButton": "Importa CSV/TXT",
+    "sampleButton": "Carica esempio",
+    "clearButton": "Pulisci",
+    "importedFileNotice": "Caricato in locale da {fileName} (mai inviato)",
+    "inputPlaceholder": "@handle: Video fantastico! #giveaway\nautore,testo del commento\nutente\ttesto del commento",
+    "inputFormatHint": "Supporta @handle: commento, autore,commento (CSV), autore+Tab+commento (TSV) o una voce per riga.",
+    "statRawLabel": "Commenti grezzi",
+    "statUniqueLabel": "Autori unici",
+    "statRemovedLabel": "Filtrati / dup.",
+    "statEligibleLabel": "Bacino idoneo",
+    "dedupeLabel": "Rimuovi duplicati per utente / handle unico",
+    "dedupeHint": "Mantiene una sola partecipazione valida per spettatore contro lo spam ripetuto.",
+    "keywordLabel": "Parola chiave o #Hashtag richiesto (opzionale)",
+    "keywordPlaceholder": "es. #giveaway",
+    "blacklistLabel": "Escludi utenti / lista nera (separati da virgola)",
+    "blacklistPlaceholder": "es. @spam_bot_99, @miocanale",
+    "winnerCountLabel": "Vincitori (1–20)",
+    "backupCountLabel": "Riserve (0–20)",
+    "errorNoComments": "Incolla almeno un commento o importa un file CSV/TXT prima di estrarre.",
+    "errorNoEligible": "Nessun commento soddisfa i filtri attuali di parola chiave, lista nera e duplicati.",
+    "errorFileEmpty": "Il file selezionato è vuoto. Scegli un CSV o TXT con commenti.",
+    "errorFileRead": "Impossibile leggere il file in locale. Prova un altro CSV o TXT UTF-8.",
+    "pickButton": "Estrai Vincitore",
+    "pickManyButton": "Estrai {count} Vincitori",
+    "drawingLabel": "Estrazione… {seconds}",
+    "resultsTitle": "Risultati e certificato",
+    "copyButton": "Copia riepilogo",
+    "copied": "Copiato!",
+    "exportCsv": "Audit CSV",
+    "exportJson": "Audit JSON",
+    "rollingHeading": "Mescolamento partecipanti idonei…",
+    "emptyState": "Incolla i commenti o importa un CSV/TXT a sinistra, verifica il bacino idoneo e clicca su Estrai Vincitore.",
+    "emptyPrivacyNote": "100% locale nel browser · Nessun login o chiave API",
+    "proofBadge": "Certificato di Estrazione Locale",
+    "proofTimestampLabel": "Timestamp (UTC)",
+    "proofSampleLabel": "Imbuto campione",
+    "proofSampleValue": "{raw} grezzi · {unique} unici · {eligible} idonei",
+    "proofRulesLabel": "Regole attive",
+    "proofDedupeOn": "Autori unici: ATTIVO",
+    "proofDedupeOff": "Autori unici: DISATTIVO",
+    "proofKeywordTag": "Filtro: {keyword}",
+    "proofKeywordNone": "Filtro: Nessuno",
+    "proofBlacklistTag": "Esclusi lista nera: {count}",
+    "winnersHeading": "Vincitori principali",
+    "backupsHeading": "Riserve (ordinate)",
+    "backupsHint": "Usale in ordine se un vincitore non risponde",
+    "summaryHeader": "Audit Estrazione Commenti YouTube — {drawId}",
+    "csvRole": "Ruolo",
+    "csvRank": "Posizione",
+    "csvAuthor": "Autore",
+    "csvComment": "Commento",
+    "csvRawComments": "Commenti grezzi",
+    "csvUniqueAuthors": "Autori unici",
+    "csvEligiblePool": "Bacino idoneo",
+    "csvDeduplicated": "Deduplicato",
+    "csvKeywordFilter": "Filtro parola",
+    "csvExcludedBlacklist": "Esclusi lista nera",
+    "csvTimestampUtc": "Timestamp (UTC)",
+    "csvDrawId": "ID Estrazione",
+    "csvRoleWinner": "Vincitore",
+    "csvRoleBackup": "Riserva",
+    "csvYes": "Sì",
+    "csvNo": "No"
+  }
+}

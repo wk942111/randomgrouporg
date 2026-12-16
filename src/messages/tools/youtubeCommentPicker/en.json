@@ -1,0 +1,252 @@
+{
+  "name": "YouTube Comment Picker",
+  "summary": "Pick 1–20 random YouTube giveaway winners and backup alternates locally from pasted comments or CSV/TXT files with dedupe, hashtag filters, and audit logs.",
+  "seoKeywords": {
+    "primary": "youtube comment picker",
+    "secondary": [
+      "giveaway winner picker",
+      "filter duplicate comments",
+      "no login comment picker",
+      "comment giveaway audit log"
+    ]
+  },
+  "meta": {
+    "title": "YouTube Comment Picker — Free Giveaway Winner Picker",
+    "description": "Free YouTube comment picker with no login needed. Deduplicate authors, match hashtags, draw 1–20 winners plus backups, and export CSV/JSON logs in browser."
+  },
+  "title": "YouTube Comment Picker",
+  "subtitle": "Paste comments or import a CSV/TXT export to deduplicate handles, filter hashtags or blacklists, and draw verifiable winners with backups in your browser.",
+  "sectionTitles": {
+    "quickFacts": "YouTube Comment Picker Specifications",
+    "howTo": "How to Run a Fair Comment Giveaway Draw",
+    "useCases": "Creator Giveaway & Contest Use Cases",
+    "faq": "Comment Giveaway Frequently Asked Questions"
+  },
+  "directAnswer": "A YouTube comment picker selects 1 to 20 winners and ranked backup winners from pasted comments or local CSV and TXT files without OAuth login or API keys. Running in browser memory with Fisher-Yates shuffling and Web Crypto randomness, it deduplicates authors, filters hashtags or blacklists, and exports timestamped CSV and JSON logs.",
+  "features": [
+    "Zero OAuth login or API keys: paste @handle: comment, CSV, TSV, or plain lines, or import local .csv/.txt files",
+    "Automatic unique-handle deduplication, required keyword or #Hashtag matching, and blacklist exclusion with live counts",
+    "Draws 1 to 20 primary winners plus up to 20 ranked backups via Fisher-Yates shuffle and Web Crypto rejection sampling",
+    "Public draw certificate card with UTC timestamp, Draw ID, active filter rules, and one-click CSV/JSON export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Winner & Backup Capacity",
+      "value": "1–20 winners + 0–20 ranked backups"
+    },
+    {
+      "label": "Supported Input Formats",
+      "value": "@handle, CSV, TSV, TXT paste or upload"
+    },
+    {
+      "label": "Randomization Engine",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "Account & Privacy",
+      "value": "Zero login · Zero upload · CSV/JSON audit"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Paste comments or upload a CSV/TXT file",
+      "description": "Copy video comments or import a local CSV or TXT file. The parser detects @handle prefixes, comma or tab columns, and plain lines while updating raw and unique totals."
+    },
+    {
+      "title": "Set deduplication, hashtag, and blacklist rules",
+      "description": "Keep unique-author deduplication on against spam, add a required keyword or #Hashtag, exclude staff or bot handles, and set 1–20 winners plus backups."
+    },
+    {
+      "title": "Draw winners and publish the audit proof",
+      "description": "Click Pick Winner for the countdown draw. Screenshot the UTC timestamp certificate for your Community post and export CSV or JSON logs for viewers."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Subscriber milestone giveaway winner picker",
+      "description": "Celebrate 10K or 100K milestones by drawing multiple prize winners with ordered backups and posting the UTC certificate card to your channel."
+    },
+    {
+      "title": "Brand contests that filter duplicate comments",
+      "description": "Enforce one entry per viewer and require a sponsor #Hashtag so spam accounts posting dozens of replies cannot skew draw odds."
+    },
+    {
+      "title": "Livestreams needing a no login comment picker",
+      "description": "Run live draws on screen without Google OAuth prompts, daily API quota errors mid-stream, or exposing private channel access."
+    },
+    {
+      "title": "High-value prizes with a comment giveaway audit log",
+      "description": "Download CSV and JSON audit records with pre- and post-filter totals, active rules, UTC time, and backup rankings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this no login comment picker work without YouTube OAuth or API keys?",
+      "answer": "Browser-local parsing reads pasted lists or local CSV and TXT files directly without Google account sign-in. With zero remote API calls, creators avoid daily quota limits and OAuth token risks."
+    },
+    {
+      "question": "How does it filter duplicate comments when a #Hashtag is also required?",
+      "answer": "Filtering runs in a strict fairness sequence: blacklist removal first, keyword or #Hashtag matching second, and unique-author deduplication third. Viewers who leave a casual comment before posting the valid hashtag keep one eligible ticket."
+    },
+    {
+      "question": "How many winners and backups can this giveaway winner picker draw?",
+      "answer": "One unbiased shuffle selects 1 to 20 primary winners plus 0 to 20 ranked backup alternates. Every winner and backup is unique from the eligible pool."
+    },
+    {
+      "question": "What algorithm guarantees equal win odds for every eligible commenter?",
+      "answer": "Fisher-Yates shuffling backed by window.crypto.getRandomValues() with rejection sampling eliminates modulo bias. Each qualifying participant holds an exact k/N chance among N eligible commenters."
+    },
+    {
+      "question": "What is inside the exported comment giveaway audit log?",
+      "answer": "CSV and JSON audit logs contain the Draw ID, UTC timestamp, raw count, unique authors, eligible pool size, active filter summary, and ranked primary and backup winners."
+    },
+    {
+      "question": "Are imported CSV comment files uploaded to any external server?",
+      "answer": "Zero comment data leaves your device. File reading, deduplication, keyword filtering, shuffling, and CSV or JSON export run 100% in browser memory."
+    }
+  ],
+  "guide": {
+    "title": "Comment Giveaway Fairness Rules & Offline Audit Reference",
+    "intro": "A transparent YouTube comment picker combines unbiased randomization with clear anti-spam rules. Compare the four verification rules and offline CSV draws versus online API scrapers below.",
+    "rulesTableTitle": "4 Fairness Verification Rules & Anti-Spam Strategies",
+    "colRule": "Rule",
+    "colLogic": "Filtering Logic",
+    "colRisk": "Risk Prevented",
+    "colOdds": "Odds Impact",
+    "colScale": "Best Scale",
+    "rules": {
+      "dedupe": {
+        "name": "Unique-Author Dedupe",
+        "logic": "Normalize @handle case-insensitively; keep first qualifying comment per user.",
+        "risk": "Comment flooding and reply spam.",
+        "odds": "Restores exact 1/N odds per viewer.",
+        "scale": "All sizes (10 to 50,000+)"
+      },
+      "keyword": {
+        "name": "Keyword / #Hashtag Gate",
+        "logic": "Match required phrase or #Hashtag before author deduplication.",
+        "risk": "Selecting off-topic non-entrants.",
+        "odds": "Limits odds strictly to real entrants.",
+        "scale": "Sponsor & secret-word videos"
+      },
+      "blacklist": {
+        "name": "Blacklist Exclusion",
+        "logic": "Strip staff, moderator, or known bot handles before drawing.",
+        "risk": "Staff or spam-bot self-selection.",
+        "odds": "Cleans invalid accounts from N.",
+        "scale": "Recurring & brand giveaways"
+      },
+      "backups": {
+        "name": "Ranked Backup Pool",
+        "logic": "Reserve ordered alternates from the same Fisher-Yates shuffle.",
+        "risk": "Unclaimed prizes and re-draw doubts.",
+        "odds": "Keeps single-draw fairness intact.",
+        "scale": "Physical & multi-tier prizes"
+      }
+    },
+    "compareTableTitle": "Local Paste/CSV Picker vs. Online API / OAuth Tools",
+    "compareIntro": "Choose local paste or CSV draws when account safety, zero quota limits, and auditable offline logs matter most.",
+    "compareColFactor": "Factor",
+    "compareColLocal": "Local Paste / CSV Draw (Here)",
+    "compareColApi": "Online API / OAuth Scraper",
+    "compareRows": {
+      "security": {
+        "label": "Account Security",
+        "local": "Zero OAuth login, API keys, or server uploads.",
+        "api": "Often requires Google sign-in or remote storage."
+      },
+      "speed": {
+        "label": "Speed & Quotas",
+        "local": "Instant local parsing with zero rate caps or paywalls.",
+        "api": "Limited by YouTube API quotas and pagination delays."
+      },
+      "audit": {
+        "label": "Auditability",
+        "local": "UTC proof card plus downloadable CSV and JSON logs.",
+        "api": "Rarely exposes pre-filter counts or reproducible logs."
+      },
+      "bestFor": {
+        "label": "Best Workflow",
+        "local": "Livestreams, CSV exports, and privacy-first contests.",
+        "api": "Quick URL lookups when OAuth access is acceptable."
+      }
+    },
+    "algorithmTitle": "Unbiased Fisher-Yates & Web Crypto Sampling",
+    "algorithmBody": "After cleaning and deduplicating comments, this YouTube comment picker runs a full Fisher-Yates shuffle via window.crypto.getRandomValues() with rejection sampling for exact k/N odds and zero modulo bias.",
+    "privacyTitle": "Zero-Upload Browser Memory Boundary",
+    "privacyBody": "Imported CSV/TXT files, handles, blacklists, and audit logs remain strictly in local browser memory with zero transmission to external servers.",
+    "relatedToolsPrompt": "Need ticket raffles, quick name draws, list shuffling, or weighted odds?",
+    "linkRafflePicker": "Raffle Winner Picker",
+    "linkNamePicker": "Random Name Picker",
+    "linkListRandomizer": "List Randomizer",
+    "linkWeightedPicker": "Weighted Random Picker"
+  },
+  "ui": {
+    "sampleComments": "@alex_builds: Loved this desk setup breakdown! Count me in #giveaway\n@maya_studio: That lighting tip saved me hours #giveaway\n@alex_builds: Leaving a second comment just in case #giveaway\n@chris_audio: Great microphone comparison, subscribing now #giveaway\n@nina_edits: Entering for the headphones! #giveaway\n@spam_bot_99: Free crypto promo click link\n@devon_vlogs: Been watching since 5k subs, congrats! #giveaway\n@priya_tech: Best camera test on YouTube this year #giveaway",
+    "inputHeading": "Comments list (paste or import)",
+    "poolBadge": "{eligible} eligible / {raw} raw",
+    "importFileButton": "Import CSV/TXT",
+    "sampleButton": "Load sample",
+    "clearButton": "Clear",
+    "importedFileNotice": "Loaded locally from {fileName} (never uploaded)",
+    "inputPlaceholder": "@handle: Awesome video! #giveaway\nauthor,comment text here\nusername\tcomment text here",
+    "inputFormatHint": "Supports @handle: comment, author,comment (CSV), author + tab + comment (TSV), or one entry per line.",
+    "statRawLabel": "Raw comments",
+    "statUniqueLabel": "Unique authors",
+    "statRemovedLabel": "Filtered / dupes",
+    "statEligibleLabel": "Eligible pool",
+    "dedupeLabel": "Deduplicate by unique username/handle",
+    "dedupeHint": "Keep only one qualifying entry per viewer so repeat comments cannot inflate odds.",
+    "keywordLabel": "Required keyword or #Hashtag (optional)",
+    "keywordPlaceholder": "e.g. #giveaway",
+    "blacklistLabel": "Exclude usernames / blacklist (comma-separated)",
+    "blacklistPlaceholder": "e.g. @spam_bot_99, @mychannel",
+    "winnerCountLabel": "Winners (1–20)",
+    "backupCountLabel": "Backup winners (0–20)",
+    "errorNoComments": "Paste at least one comment or import a CSV/TXT file before drawing.",
+    "errorNoEligible": "No comments match your current keyword, blacklist, and deduplication filters.",
+    "errorFileEmpty": "The selected file is empty. Choose a CSV or TXT file containing comments.",
+    "errorFileRead": "Could not read the selected file locally. Please try another UTF-8 CSV or TXT file.",
+    "pickButton": "Pick Winner",
+    "pickManyButton": "Pick {count} Winners",
+    "drawingLabel": "Drawing… {seconds}",
+    "resultsTitle": "Draw results & proof",
+    "copyButton": "Copy summary",
+    "copied": "Copied!",
+    "exportCsv": "Audit CSV",
+    "exportJson": "Audit JSON",
+    "rollingHeading": "Shuffling eligible commenters…",
+    "emptyState": "Paste comments or import a CSV/TXT file on the left, review your live eligible pool, then click Pick Winner.",
+    "emptyPrivacyNote": "100% browser-local · No login or API key required",
+    "proofBadge": "Verified Local Draw Proof",
+    "proofTimestampLabel": "Draw timestamp (UTC)",
+    "proofSampleLabel": "Sample funnel",
+    "proofSampleValue": "{raw} raw · {unique} unique · {eligible} eligible",
+    "proofRulesLabel": "Active rules",
+    "proofDedupeOn": "Unique authors: ON",
+    "proofDedupeOff": "Unique authors: OFF",
+    "proofKeywordTag": "Filter: {keyword}",
+    "proofKeywordNone": "Filter: None",
+    "proofBlacklistTag": "Blacklist removed: {count}",
+    "winnersHeading": "Primary winners",
+    "backupsHeading": "Backup winners (ranked)",
+    "backupsHint": "Use in order if a winner does not respond",
+    "summaryHeader": "YouTube Comment Draw Audit — {drawId}",
+    "csvRole": "Role",
+    "csvRank": "Rank",
+    "csvAuthor": "Author",
+    "csvComment": "Comment",
+    "csvRawComments": "Raw Comments",
+    "csvUniqueAuthors": "Unique Authors",
+    "csvEligiblePool": "Eligible Pool",
+    "csvDeduplicated": "Deduplicated",
+    "csvKeywordFilter": "Keyword Filter",
+    "csvExcludedBlacklist": "Blacklist Removed",
+    "csvTimestampUtc": "Timestamp (UTC)",
+    "csvDrawId": "Draw ID",
+    "csvRoleWinner": "Winner",
+    "csvRoleBackup": "Backup",
+    "csvYes": "Yes",
+    "csvNo": "No"
+  }
+}

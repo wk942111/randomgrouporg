@@ -1,0 +1,252 @@
+{
+  "name": "YouTube抽選",
+  "summary": "ログイン不要で貼り付けやCSV/TXTから重複コメント除外・ハッシュタグ抽出を行い、1〜20名の当選者と補欠候補をブラウザ内で公平抽選します。",
+  "seoKeywords": {
+    "primary": "YouTube抽選",
+    "secondary": [
+      "ログイン不要コメント抽選",
+      "重複コメント除外",
+      "補欠当選者リスト",
+      "抽選監査ログ"
+    ]
+  },
+  "meta": {
+    "title": "YouTube抽選 — 無料ログイン不要コメント抽選ツール",
+    "description": "無料のYouTube抽選ツール。ログイン不要コメント抽選に対応し、CSV/TXT読込、重複コメント除外、1〜20名の当選者と補欠選出、CSV/JSON出力までブラウザ完結。"
+  },
+  "title": "YouTube抽選ツール（コメントランダム選出）",
+  "subtitle": "OAuth連携やAPIキー不要。コメント貼付やCSV/TXT読込だけで重複除外・ハッシュタグ条件・ブラックリスト適用を行い当選者と補欠を公正に選出します。",
+  "sectionTitles": {
+    "quickFacts": "YouTube抽選の基本仕様",
+    "howTo": "ログイン不要コメント抽選の実行手順",
+    "useCases": "クリエイター企画・プレゼント活用例",
+    "faq": "動画コメント抽選のよくある質問"
+  },
+  "directAnswer": "YouTube抽選ツールは、GoogleログインやAPIキーを使わずに貼付コメントやCSV・TXTファイルから1〜20名の当選者と順位付き補欠をブラウザ内で選出します。Fisher-YatesシャッフルとWeb Crypto乱数で重複除外、ハッシュタグやブラックリスト抽出、UTC証明カード表示とCSV・JSONログ出力をローカル完結します。",
+  "features": [
+    "ログイン・APIキー不要：@ハンドル名: コメント、CSV、TSV、1行貼付やローカル.csv/.txt読込に対応",
+    "ユーザー単位の重複除外、必須キーワード・#ハッシュタグ抽出、ブラックリスト除外をリアルタイム表示",
+    "Fisher-YatesとWeb Crypto拒否サンプリングで1〜20名の本当選者と最大20名の補欠を無偏抽選",
+    "UTCタイムスタンプ・抽選ID入りの公開証明カードとCSV/JSON監査ログ出力を搭載"
+  ],
+  "quickFacts": [
+    {
+      "label": "当選・補欠枠",
+      "value": "本当選1〜20名 + 順位付き補欠0〜20名"
+    },
+    {
+      "label": "対応入力形式",
+      "value": "@handle・CSV・TSV・TXT貼付または読込"
+    },
+    {
+      "label": "乱数アルゴリズム",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "ログイン不要・完全ローカル・CSV/JSONログ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "コメント貼付またはCSV/TXT読込",
+      "description": "コメントを貼り付けるかローカルのCSV・TXTを選択します。@ハンドルや区切りを自動判別し件数を即時表示します。"
+    },
+    {
+      "title": "重複除外・ハッシュタグ・除外設定",
+      "description": "連投対策の重複除外をオンにし、必須キーワードや#ハッシュタグ、ボット除外を設定して当選・補欠数を決めます。"
+    },
+    {
+      "title": "抽選実行と公開証明・ログ保存",
+      "description": "抽選ボタンで結果確定後、UTC時刻入り証明カードを共有し、CSVやJSONの監査ログを保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "登録者記念の補欠当選者リスト作成",
+      "description": "登録者1万・10万人企画で当選者と順位付きの補欠当選者リストを一括作成し、辞退時も再抽選なしで繰り上げ可能です。"
+    },
+    {
+      "title": "企業企画での重複コメント除外対策",
+      "description": "重複コメント除外と指定ハッシュタグで1人1口を厳守し、連投スパムによる確率操作を防ぎます。"
+    },
+    {
+      "title": "生配信向けログイン不要コメント抽選",
+      "description": "画面共有中でもログイン不要コメント抽選ならGoogle認証が不要で、API上限エラーも起きません。"
+    },
+    {
+      "title": "高額賞品の抽選監査ログ公開",
+      "description": "元件数・重複除外数・フィルタ条件・UTC時刻・補欠順位をまとめた抽選監査ログをCSVとJSONで保存できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ログイン不要コメント抽選はAPIなしでどう読み込みますか？",
+      "answer": "ブラウザ内パーサーが貼付テキストやローカルCSV・TXTを直接解析するため、Google OAuth認証やAPIキーは不要です。日次クォータ上限や権限漏えいの心配がありません。"
+    },
+    {
+      "question": "ハッシュタグ条件と重複コメント除外の処理順は？",
+      "answer": "ブラックリスト除外、必須キーワード・#ハッシュタグ判定、ユニークユーザー重複コメント除外の順で処理します。感想後にハッシュタグを投稿した視聴者も1口残ります。"
+    },
+    {
+      "question": "1回で何名の当選者と補欠当選者リストを作れますか？",
+      "answer": "1回の無偏シャッフルで1〜20名の本当選者と0〜20名の順位付き補欠を重複なく選出できます。"
+    },
+    {
+      "question": "全応募者が等確率になる根拠は何ですか？",
+      "answer": "window.crypto.getRandomValues()の拒否サンプリングを用いたFisher-Yatesシャッフルが剰余バイアスを排除するため、N名中k名選出時の確率は厳密にk/Nです。"
+    },
+    {
+      "question": "抽選監査ログには何が記録されますか？",
+      "answer": "CSVとJSONの抽選監査ログには抽選ID、UTC時刻、元件数、ユニーク投稿者数、有効母数、フィルタ設定、本当選者・補欠順位がすべて含まれます。"
+    },
+    {
+      "question": "CSVファイルやハンドル名は送信されますか？",
+      "answer": "読込、重複除外、フィルタ、暗号論的シャッフル、CSV・JSON出力まで100%ブラウザメモリ内で完結し、外部送信はゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "SNSコメント抽選の公平ルールとオフライン監査リファレンス",
+    "intro": "納得感のあるYouTube抽選には無偏乱数と明確なスパム対策が不可欠です。4つの標準検証ルールとローカルCSV・オンラインAPI比較を確認できます。",
+    "rulesTableTitle": "4つの公平検証ルールと連投対策比較表",
+    "colRule": "検証ルール",
+    "colLogic": "処理ロジック",
+    "colRisk": "防ぐリスク",
+    "colOdds": "確率への影響",
+    "colScale": "適した規模",
+    "rules": {
+      "dedupe": {
+        "name": "ユニーク重複除外",
+        "logic": "大小文字と@を正規化し最初の有効1件のみ保持。",
+        "risk": "連投スパムによる独占。",
+        "odds": "厳密な1/N均等確率を復元。",
+        "scale": "全規模（10〜50,000+）"
+      },
+      "keyword": {
+        "name": "キーワード/#タグ",
+        "logic": "重複除外の前に必須語やタグ一致を判定。",
+        "risk": "企画外コメントの誤当選。",
+        "odds": "応募者のみに確率集約。",
+        "scale": "タイアップ・合言葉企画"
+      },
+      "blacklist": {
+        "name": "ブラックリスト除外",
+        "logic": "運営・ボットを抽選前に完全除外。",
+        "risk": "関係者やボット当選。",
+        "odds": "無効母数Nを排除。",
+        "scale": "定期企画・コラボ"
+      },
+      "backups": {
+        "name": "順位付き補欠枠",
+        "logic": "同一シャッフルから繰上げ候補を確保。",
+        "risk": "再抽選への操作疑惑。",
+        "odds": "単一抽選の公平性を維持。",
+        "scale": "発送賞品・複数等級"
+      }
+    },
+    "compareTableTitle": "ローカル貼付/CSV抽選 vs オンラインAPIツール比較",
+    "compareIntro": "アカウント安全性、クォータ制限回避、オフライン監査ログを重視する場合はローカルCSV抽選が有利です。",
+    "compareColFactor": "比較項目",
+    "compareColLocal": "ローカル貼付・CSV（本ツール）",
+    "compareColApi": "外部オンラインAPI・OAuth",
+    "compareRows": {
+      "security": {
+        "label": "安全性・プライバシー",
+        "local": "OAuth・APIキー不要、外部送信ゼロ。",
+        "api": "Google認証やサーバー保存が必要な例が多い。"
+      },
+      "speed": {
+        "label": "速度・上限",
+        "local": "ブラウザ即時解析、API上限や課金制限なし。",
+        "api": "日次クォータ、遅延、有料枠の制約あり。"
+      },
+      "audit": {
+        "label": "監査性・透明性",
+        "local": "UTC証明カードとCSV・JSON監査ログ出力。",
+        "api": "フィルタ前母数や再現ログ非公開が多い。"
+      },
+      "bestFor": {
+        "label": "適した用途",
+        "local": "生配信抽選、CSV検証、プライバシー重視企画。",
+        "api": "認証許容でURLのみ簡易取得したい場合。"
+      }
+    },
+    "algorithmTitle": "Fisher-YatesとWeb Crypto無偏乱数",
+    "algorithmBody": "本YouTube抽選エンジンはフィルタと重複除外の後にwindow.crypto.getRandomValues()の拒否サンプリングでFisher-Yatesシャッフルを実行し、厳密なk/N等確率選出を実現します。",
+    "privacyTitle": "外部送信ゼロのブラウザ完結設計",
+    "privacyBody": "読み込んだCSV・TXT、ハンドル名、ブラックリスト、監査ログはすべてブラウザタブのメモリ内のみで処理され外部へ送信されません。",
+    "relatedToolsPrompt": "抽選箱、名前抽選、リスト並び替え、重み付き抽選も必要ですか？",
+    "linkRafflePicker": "抽選ボックスツール",
+    "linkNamePicker": "ランダム名前抽選",
+    "linkListRandomizer": "リストランダム並び替え",
+    "linkWeightedPicker": "重み付きランダム抽選"
+  },
+  "ui": {
+    "sampleComments": "@sato_desk: デスク環境すごく参考になりました！応募します #プレゼント\n@mika_vlog: 照明のコツで映像が一気に変わりました #プレゼント\n@sato_desk: 当たりますように2回目のコメント！ #プレゼント\n@ken_audio: マイク比較が分かりやすくて登録しました #プレゼント\n@haru_edit: ヘッドホン欲しいです！応援してます #プレゼント\n@spam_bot_99: 稼げる副業リンクはこちら\n@ryo_camera: 登録者5千人の頃から見てます、おめでとうございます！ #プレゼント\n@aoi_tech: 今年一番わかりやすいカメラ比較でした #プレゼント",
+    "inputHeading": "コメントリスト（貼り付け・ファイル読込）",
+    "poolBadge": "有効 {eligible} / 元データ {raw}",
+    "importFileButton": "CSV/TXT読込",
+    "sampleButton": "サンプル読込",
+    "clearButton": "クリア",
+    "importedFileNotice": "{fileName} をローカルから読み込みました（外部送信なし）",
+    "inputPlaceholder": "@ハンドル名: 素敵な動画でした！ #プレゼント\n投稿者名,コメント本文\n投稿者名\tコメント本文",
+    "inputFormatHint": "@handle: コメント、author,comment（CSV）、author+タブ+comment（TSV）、1行1件の形式に対応。",
+    "statRawLabel": "元コメント数",
+    "statUniqueLabel": "ユニーク投稿者",
+    "statRemovedLabel": "除外・重複",
+    "statEligibleLabel": "有効抽選プール",
+    "dedupeLabel": "ユニークユーザー名・ハンドルで重複除外",
+    "dedupeHint": "1人につき有効コメント1件のみ採用し、連投による確率上昇を防ぎます。",
+    "keywordLabel": "必須キーワード・#ハッシュタグ（任意）",
+    "keywordPlaceholder": "例: #プレゼント",
+    "blacklistLabel": "除外ユーザー・ブラックリスト（カンマ区切り）",
+    "blacklistPlaceholder": "例: @spam_bot_99, @mychannel",
+    "winnerCountLabel": "当選者数（1〜20）",
+    "backupCountLabel": "補欠当選者数（0〜20）",
+    "errorNoComments": "抽選前にコメントを貼り付けるかCSV/TXTファイルを読み込んでください。",
+    "errorNoEligible": "現在のキーワード・ブラックリスト・重複除外の条件に一致する有効コメントがありません。",
+    "errorFileEmpty": "選択したファイルが空です。コメントを含むCSVまたはTXTファイルを選んでください。",
+    "errorFileRead": "ファイルをローカルで読み込めませんでした。UTF-8形式のCSVまたはTXTをお試しください。",
+    "pickButton": "当選者を抽選",
+    "pickManyButton": "{count}名の当選者を抽選",
+    "drawingLabel": "抽選中… {seconds}",
+    "resultsTitle": "抽選結果と公開証明",
+    "copyButton": "結果をコピー",
+    "copied": "コピーしました！",
+    "exportCsv": "監査CSV出力",
+    "exportJson": "監査JSON出力",
+    "rollingHeading": "有効コメントを安全にシャッフルしています…",
+    "emptyState": "左側にコメントを貼り付けるかCSV/TXTを読み込み、有効プールを確認して「当選者を抽選」を押してください。",
+    "emptyPrivacyNote": "100%ブラウザ完結・ログイン不要・サーバー送信なし",
+    "proofBadge": "ローカル検証済み抽選証明",
+    "proofTimestampLabel": "抽選タイムスタンプ（UTC）",
+    "proofSampleLabel": "対象データ内訳",
+    "proofSampleValue": "元 {raw}件 · ユニーク {unique}名 · 有効 {eligible}件",
+    "proofRulesLabel": "適用ルール",
+    "proofDedupeOn": "重複除外: ON",
+    "proofDedupeOff": "重複除外: OFF",
+    "proofKeywordTag": "キーワード: {keyword}",
+    "proofKeywordNone": "キーワード: 指定なし",
+    "proofBlacklistTag": "ブラックリスト除外: {count}件",
+    "winnersHeading": "本当選者",
+    "backupsHeading": "補欠当選者（順位付き）",
+    "backupsHint": "当選者から返信がない場合に上から順にご利用ください",
+    "summaryHeader": "YouTubeコメント抽選 監査ログ — {drawId}",
+    "csvRole": "区分",
+    "csvRank": "順位",
+    "csvAuthor": "投稿者",
+    "csvComment": "コメント",
+    "csvRawComments": "元コメント数",
+    "csvUniqueAuthors": "ユニーク投稿者数",
+    "csvEligiblePool": "有効プール数",
+    "csvDeduplicated": "重複除外",
+    "csvKeywordFilter": "キーワード条件",
+    "csvExcludedBlacklist": "ブラックリスト除外数",
+    "csvTimestampUtc": "抽選時刻(UTC)",
+    "csvDrawId": "抽選ID",
+    "csvRoleWinner": "本当選",
+    "csvRoleBackup": "補欠",
+    "csvYes": "あり",
+    "csvNo": "なし"
+  }
+}

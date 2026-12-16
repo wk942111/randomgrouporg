@@ -1,0 +1,252 @@
+{
+  "name": "Tirage Commentaires YouTube",
+  "summary": "Tirez 1–20 gagnants et suppléants localement depuis des commentaires YouTube collés ou CSV/TXT sans connexion, avec filtre doublons et journal d'audit.",
+  "seoKeywords": {
+    "primary": "tirage commentaires YouTube",
+    "secondary": [
+      "tirage sans connexion",
+      "filtrer commentaires doublons",
+      "gagnants suppléants",
+      "journal d'audit tirage"
+    ]
+  },
+  "meta": {
+    "title": "Tirage Commentaires YouTube — Tirage sans Connexion",
+    "description": "Outil gratuit de tirage commentaires YouTube pour un tirage sans connexion. Permet de filtrer commentaires doublons, hashtags et exporter en CSV/JSON."
+  },
+  "title": "Tirage Commentaires YouTube",
+  "subtitle": "Collez vos commentaires ou importez un CSV/TXT local pour dédoublonner les pseudos, filtrer par hashtag ou liste noire et tirer des gagnants avec suppléants.",
+  "sectionTitles": {
+    "quickFacts": "Caractéristiques du tirage commentaires YouTube",
+    "howTo": "Comment réaliser un tirage équitable en 3 étapes",
+    "useCases": "Cas d'usage pour créateurs et concours",
+    "faq": "Questions fréquentes sur les tirages de commentaires"
+  },
+  "directAnswer": "Un tirage commentaires YouTube sélectionne 1 à 20 gagnants principaux et suppléants classés depuis des commentaires collés ou des fichiers CSV et TXT locaux sans connexion OAuth ni clé API. Exécuté dans le navigateur avec Fisher-Yates et Web Crypto, il dédoublonne les comptes, filtre les hashtags et exporte des journaux CSV et JSON.",
+  "features": [
+    "Sans OAuth ni clé API : accepte @pseudo: commentaire, CSV, TSV, lignes ou import local .csv/.txt",
+    "Dédoublonnage par auteur unique, filtre mot-clé ou #Hashtag et liste noire avec compteurs en direct",
+    "Tire 1–20 gagnants principaux et jusqu'à 20 suppléants classés via Fisher-Yates et Web Crypto",
+    "Carte publique avec horodatage UTC, ID de tirage et export complet en CSV et JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Gagnants et suppléants",
+      "value": "1–20 gagnants + 0–20 suppléants classés"
+    },
+    {
+      "label": "Formats acceptés",
+      "value": "Collage ou import @handle, CSV, TSV, TXT"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Fisher-Yates + Web Crypto getRandomValues()"
+    },
+    {
+      "label": "Confidentialité et audit",
+      "value": "Sans login · Zéro envoi · CSV/JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Collez les commentaires ou importez un CSV/TXT",
+      "description": "Copiez les commentaires ou ouvrez un CSV/TXT local. L'analyseur reconnaît @pseudo, virgules et tabulations en affichant les compteurs bruts et uniques."
+    },
+    {
+      "title": "Activez doublons, hashtag et liste noire",
+      "description": "Gardez la déduplication par compte contre le spam, ajoutez un #Hashtag obligatoire si besoin, excluez les bots et choisissez gagnants et suppléants."
+    },
+    {
+      "title": "Lancez le tirage et publiez la preuve",
+      "description": "Cliquez sur Tirer le Gagnant pour le décompte. Capturez la carte UTC pour l'onglet Communauté et téléchargez le journal CSV ou JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Paliers d'abonnés avec gagnants suppléants",
+      "description": "Célébrez 10K ou 100K abonnés en tirant plusieurs lots et des gagnants suppléants classés pour remplacer un absent sans recommencer."
+    },
+    {
+      "title": "Concours sponsorisés pour filtrer commentaires doublons",
+      "description": "Imposez une chance par compte en activant l'option pour filtrer commentaires doublons et vérifier le #Hashtag partenaire contre le spam."
+    },
+    {
+      "title": "Lives créateurs exigeant un tirage sans connexion",
+      "description": "Effectuez un tirage sans connexion en direct à l'écran sans Google OAuth ni risque de quota API épuisé."
+    },
+    {
+      "title": "Gros lots documentés par un journal d'audit tirage",
+      "description": "Téléchargez le journal d'audit tirage en CSV et JSON avec totaux avant et après filtre, heure UTC et classement des suppléants."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment fonctionne un tirage sans connexion sans OAuth ni clé API ?",
+      "answer": "L'analyse locale dans le navigateur lit les commentaires collés ou fichiers CSV et TXT sans accès Google. Sans appel API distant, vous évitez quotas quotidiens et risques OAuth."
+    },
+    {
+      "question": "Dans quel ordre s'appliquent #Hashtag et filtrer commentaires doublons ?",
+      "answer": "La liste noire passe en premier, le #Hashtag en second et la déduplication par auteur unique en troisième. Un abonné qui salue puis publie le hashtag garde son ticket."
+    },
+    {
+      "question": "Combien de lauréats et de gagnants suppléants peut-on tirer ?",
+      "answer": "Un seul mélange impartial sélectionne 1 à 20 gagnants principaux et 0 à 20 gagnants suppléants ordonnés sans aucun doublon."
+    },
+    {
+      "question": "Quel algorithme garantit des chances égales à chaque participant ?",
+      "answer": "Le mélange Fisher-Yates alimenté par window.crypto.getRandomValues() avec rejet élimine le biais modulo, assurant une probabilité exacte k/N."
+    },
+    {
+      "question": "Que contient le journal d'audit tirage CSV et JSON ?",
+      "answer": "Le journal d'audit tirage rassemble l'ID du tirage, l'horodatage UTC, les totaux bruts, auteurs uniques, bassin éligible, filtres et listes ordonnées."
+    },
+    {
+      "question": "Les fichiers CSV importés sont-ils envoyés sur un serveur ?",
+      "answer": "Lecture, déduplication, filtres, mélange cryptographique et exports CSV ou JSON tournent à 100 % dans la mémoire du navigateur sans envoi externe."
+    }
+  ],
+  "guide": {
+    "title": "Règles d'Équité et Référence d'Audit Hors Ligne",
+    "intro": "Un tirage commentaires YouTube transparent allie aléa impartial et filtres antispam clairs. Consultez les quatre règles de vérification et la comparaison avec les outils API en ligne.",
+    "rulesTableTitle": "4 Règles de Vérification Équitable et Antispam",
+    "colRule": "Règle",
+    "colLogic": "Logique",
+    "colRisk": "Risque évité",
+    "colOdds": "Probabilité",
+    "colScale": "Échelle",
+    "rules": {
+      "dedupe": {
+        "name": "Auteur unique",
+        "logic": "Normalise @handle et garde le premier commentaire valide.",
+        "risk": "Spam massif d'un compte.",
+        "odds": "Rétablit l'égalité 1/N.",
+        "scale": "Tous (10–50 000+)"
+      },
+      "keyword": {
+        "name": "Mot-clé / #Hashtag",
+        "logic": "Vérifie le mot ou hashtag avant la déduplication.",
+        "risk": "Commentaires hors sujet.",
+        "odds": "Vrais participants seuls.",
+        "scale": "Sponsors et mots clés"
+      },
+      "blacklist": {
+        "name": "Liste noire et bots",
+        "logic": "Écarte modérateurs et bots connus avant le mélange.",
+        "risk": "Sélection interne ou bot.",
+        "odds": "Nettoie le dénominateur N.",
+        "scale": "Concours réguliers"
+      },
+      "backups": {
+        "name": "Suppléants classés",
+        "logic": "Réserve des remplaçants du même mélange Fisher-Yates.",
+        "risk": "Soupçons de nouveau tirage.",
+        "odds": "Équité en tirage unique.",
+        "scale": "Lots physiques"
+      }
+    },
+    "compareTableTitle": "Tirage Local Collage/CSV vs. Outils API / OAuth",
+    "compareIntro": "Choisissez le tirage local CSV lorsque sécurité du compte, zéro quota et journaux auditables priment.",
+    "compareColFactor": "Critère",
+    "compareColLocal": "Local collage / CSV (Ici)",
+    "compareColApi": "Outil API / OAuth en ligne",
+    "compareRows": {
+      "security": {
+        "label": "Sécurité",
+        "local": "Sans OAuth, sans clé API et sans envoi serveur.",
+        "api": "Exige souvent connexion Google ou cloud."
+      },
+      "speed": {
+        "label": "Vitesse et quotas",
+        "local": "Instantané côté client sans limites ni frais.",
+        "api": "Quotas YouTube API, délais et abonnements."
+      },
+      "audit": {
+        "label": "Auditabilité",
+        "local": "Carte UTC et journaux CSV/JSON téléchargeables.",
+        "api": "Expose rarement les chiffres avant filtre."
+      },
+      "bestFor": {
+        "label": "Usage idéal",
+        "local": "Lives, CSV et concours soucieux des données.",
+        "api": "Recherche URL en acceptant OAuth."
+      }
+    },
+    "algorithmTitle": "Mélange Fisher-Yates et Web Crypto Sans Biais",
+    "algorithmBody": "Après nettoyage et déduplication, ce tirage commentaires YouTube lance un Fisher-Yates complet via window.crypto.getRandomValues() avec rejet pour une probabilité k/N exacte.",
+    "privacyTitle": "Confidentialité 100 % en Mémoire Navigateur",
+    "privacyBody": "Fichiers CSV/TXT, pseudos, liste noire et journaux exportés restent strictement dans votre onglet navigateur sans aucun transfert serveur.",
+    "relatedToolsPrompt": "Besoin d'une tombola, d'un tirage de noms, d'un mélangeur de liste ou d'un tirage pondéré ?",
+    "linkRafflePicker": "Tirage au Sort Tombola",
+    "linkNamePicker": "Tirage au Sort de Noms",
+    "linkListRandomizer": "Mélangeur de Liste",
+    "linkWeightedPicker": "Tirage au Sort Pondéré"
+  },
+  "ui": {
+    "sampleComments": "@lucas_setup: Super bureau minimaliste ! Je participe #concours\n@camille_studio: L'astuce éclairage m'a fait gagner des heures #concours\n@lucas_setup: Un deuxième commentaire au cas où #concours\n@theo_audio: Super comparatif micro, je m'abonne #concours\n@chloe_edits: Je tente ma chance pour le casque ! #concours\n@spam_bot_99: Crypto gratuite cliquez sur le lien profil\n@hugo_vlogs: Abonné depuis les 5k, bravo pour le palier ! #concours\n@ines_tech: Meilleur test caméra de l'année sur YouTube #concours",
+    "inputHeading": "Liste des commentaires (coller ou importer)",
+    "poolBadge": "{eligible} éligibles / {raw} bruts",
+    "importFileButton": "Importer CSV/TXT",
+    "sampleButton": "Charger exemple",
+    "clearButton": "Effacer",
+    "importedFileNotice": "Chargé localement depuis {fileName} (jamais envoyé)",
+    "inputPlaceholder": "@pseudo: Super vidéo ! #concours\nauteur,texte du commentaire\npseudo\ttexte du commentaire",
+    "inputFormatHint": "Prend en charge @handle: commentaire, auteur,commentaire (CSV), auteur+Tab+commentaire (TSV) ou une ligne par entrée.",
+    "statRawLabel": "Commentaires bruts",
+    "statUniqueLabel": "Auteurs uniques",
+    "statRemovedLabel": "Filtrés / doublons",
+    "statEligibleLabel": "Bassin éligible",
+    "dedupeLabel": "Dédoublonner par pseudo / handle unique",
+    "dedupeHint": "Ne conserve qu'une entrée valide par spectateur pour bloquer le spam répété.",
+    "keywordLabel": "Mot-clé ou #Hashtag requis (optionnel)",
+    "keywordPlaceholder": "ex. #concours",
+    "blacklistLabel": "Exclure pseudos / liste noire (séparés par virgule)",
+    "blacklistPlaceholder": "ex. @spam_bot_99, @machaine",
+    "winnerCountLabel": "Gagnants (1–20)",
+    "backupCountLabel": "Suppléants (0–20)",
+    "errorNoComments": "Collez au moins un commentaire ou importez un fichier CSV/TXT avant le tirage.",
+    "errorNoEligible": "Aucun commentaire ne correspond aux filtres mot-clé, liste noire et doublons actuels.",
+    "errorFileEmpty": "Le fichier sélectionné est vide. Choisissez un CSV ou TXT contenant des commentaires.",
+    "errorFileRead": "Lecture locale impossible. Essayez un autre fichier CSV ou TXT encodé en UTF-8.",
+    "pickButton": "Tirer le Gagnant",
+    "pickManyButton": "Tirer {count} Gagnants",
+    "drawingLabel": "Tirage… {seconds}",
+    "resultsTitle": "Résultats et preuve du tirage",
+    "copyButton": "Copier le résumé",
+    "copied": "Copié !",
+    "exportCsv": "Audit CSV",
+    "exportJson": "Audit JSON",
+    "rollingHeading": "Mélange sécurisé des participants…",
+    "emptyState": "Collez les commentaires ou importez un CSV/TXT à gauche, vérifiez le bassin éligible puis cliquez sur Tirer le Gagnant.",
+    "emptyPrivacyNote": "100 % local dans le navigateur · Sans connexion ni clé API",
+    "proofBadge": "Preuve de Tirage Local Vérifié",
+    "proofTimestampLabel": "Horodatage (UTC)",
+    "proofSampleLabel": "Entonnoir d'échantillon",
+    "proofSampleValue": "{raw} bruts · {unique} uniques · {eligible} éligibles",
+    "proofRulesLabel": "Règles actives",
+    "proofDedupeOn": "Auteurs uniques : OUI",
+    "proofDedupeOff": "Auteurs uniques : NON",
+    "proofKeywordTag": "Filtre : {keyword}",
+    "proofKeywordNone": "Filtre : Aucun",
+    "proofBlacklistTag": "Liste noire retirés : {count}",
+    "winnersHeading": "Gagnants principaux",
+    "backupsHeading": "Suppléants (classés)",
+    "backupsHint": "À utiliser dans l'ordre si un gagnant ne répond pas",
+    "summaryHeader": "Audit Tirage Commentaires YouTube — {drawId}",
+    "csvRole": "Rôle",
+    "csvRank": "Rang",
+    "csvAuthor": "Auteur",
+    "csvComment": "Commentaire",
+    "csvRawComments": "Commentaires bruts",
+    "csvUniqueAuthors": "Auteurs uniques",
+    "csvEligiblePool": "Bassin éligible",
+    "csvDeduplicated": "Dédoublonné",
+    "csvKeywordFilter": "Filtre mot-clé",
+    "csvExcludedBlacklist": "Exclus liste noire",
+    "csvTimestampUtc": "Horodatage (UTC)",
+    "csvDrawId": "ID Tirage",
+    "csvRoleWinner": "Gagnant",
+    "csvRoleBackup": "Suppléant",
+    "csvYes": "Oui",
+    "csvNo": "Non"
+  }
+}
