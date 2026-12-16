@@ -149,7 +149,19 @@ export type ToolIconName =
   | 'hyperCurve'
   | 'crossedSwords'
   | 'smartphone'
-  | 'barChart';
+  | 'barChart'
+  | 'mealPlan'
+  | 'twisterSpin'
+  | 'whisperBubble'
+  | 'footballHelmet'
+  | 'draftPodium'
+  | 'animeStar'
+  | 'morseSignal'
+  | 'vennChart'
+  | 'scrambleTiles'
+  | 'commentPick'
+  | 'worldFlag'
+  | 'blackjackCards';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1233,6 +1245,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'classroom',
     icon: 'barChart',
     related: ['coinFlip', 'diceRoller', 'weightedPicker', 'numberGenerator', 'hypergeometricCalculator'],
+  },
+  {
+    id: 'randomMealGenerator',
+    slug: 'random-meal-generator',
+    category: 'random',
+    icon: 'mealPlan',
+    related: ['foodGenerator', 'workoutGenerator', 'choreWheel'],
+  },
+  {
+    id: 'twisterSpinner',
+    slug: 'twister-spinner',
+    category: 'games',
+    icon: 'twisterSpin',
+    related: ['spinWheel', 'classroomTimer', 'truthOrDareWheel'],
+  },
+  {
+    id: 'paranoiaQuestions',
+    slug: 'paranoia-questions',
+    category: 'games',
+    icon: 'whisperBubble',
+    related: ['mostLikelyTo', 'neverHaveIEver', 'truthOrDare', 'coinFlip'],
+  },
+  {
+    id: 'randomNflPlayerGenerator',
+    slug: 'random-nfl-player-generator',
+    category: 'games',
+    icon: 'footballHelmet',
+    related: ['nflTeamGenerator', 'draftOrderGenerator', 'fantasyTeamName', 'randomLineupGenerator'],
+  },
+  {
+    id: 'nbaDraftSimulator',
+    slug: 'nba-draft-simulator',
+    category: 'grouping',
+    icon: 'draftPodium',
+    related: ['draftOrderGenerator', 'nbaTeamGenerator', 'weightedPicker', 'bracketGenerator'],
+  },
+  {
+    id: 'randomAnimeGenerator',
+    slug: 'random-anime-generator',
+    category: 'games',
+    icon: 'animeStar',
+    related: ['movieGenerator', 'songGenerator', 'bookGenerator'],
+  },
+  {
+    id: 'morseCodeGenerator',
+    slug: 'morse-code-generator',
+    category: 'classroom',
+    icon: 'morseSignal',
+    related: ['letterGenerator', 'stringGenerator', 'randomRomanNumeralGenerator'],
+  },
+  {
+    id: 'probabilityCalculator',
+    slug: 'probability-calculator',
+    category: 'classroom',
+    icon: 'vennChart',
+    related: ['diceRoller', 'coinFlip', 'cardGenerator', 'weightedPicker'],
+  },
+  {
+    id: 'wordScrambleGenerator',
+    slug: 'word-scramble-generator',
+    category: 'classroom',
+    icon: 'scrambleTiles',
+    related: ['wordGenerator', 'fiveLetterWord', 'letterGenerator', 'riddleGenerator'],
+  },
+  {
+    id: 'youtubeCommentPicker',
+    slug: 'youtube-comment-picker',
+    category: 'grouping',
+    icon: 'commentPick',
+    related: ['raffleWinnerPicker', 'namePicker', 'listRandomizer', 'weightedPicker'],
+  },
+  {
+    id: 'randomFlagGenerator',
+    slug: 'random-flag-generator',
+    category: 'random',
+    icon: 'worldFlag',
+    related: ['countryGenerator', 'cityGenerator', 'stateGenerator'],
+  },
+  {
+    id: 'blackjackSimulator',
+    slug: 'blackjack-simulator',
+    category: 'games',
+    icon: 'blackjackCards',
+    related: ['cardGenerator', 'pokerHandGenerator', 'diceRoller', 'coinFlip'],
   },
 ];
 
