@@ -161,7 +161,19 @@ export type ToolIconName =
   | 'scrambleTiles'
   | 'commentPick'
   | 'worldFlag'
-  | 'blackjackCards';
+  | 'blackjackCards'
+  | 'workFork'
+  | 'carVin'
+  | 'fortuneCookie'
+  | 'ocSpark'
+  | 'dinosaur'
+  | 'melodyWave'
+  | 'yearClock'
+  | 'flowerBloom'
+  | 'dnaSpecies'
+  | 'bookTitle'
+  | 'mazeGrid'
+  | 'zipPost';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1329,6 +1341,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'blackjackCards',
     related: ['cardGenerator', 'pokerHandGenerator', 'diceRoller', 'coinFlip'],
+  },
+  {
+    id: 'wouldYouRatherWork',
+    slug: 'would-you-rather-questions-for-work',
+    category: 'games',
+    icon: 'workFork',
+    related: ['wouldYouRather', 'icebreakerQuestions', 'questionGenerator', 'namePicker'],
+  },
+  {
+    id: 'vinGenerator',
+    slug: 'vin-generator',
+    category: 'random',
+    icon: 'carVin',
+    related: ['macAddressGenerator', 'randomJsonGenerator', 'stringGenerator', 'uuidGenerator'],
+  },
+  {
+    id: 'fortuneCookieGenerator',
+    slug: 'fortune-cookie-generator',
+    category: 'random',
+    icon: 'fortuneCookie',
+    related: ['quoteGenerator', 'magic8Ball', 'tarotCard', 'lotteryNumberGenerator'],
+  },
+  {
+    id: 'ocGenerator',
+    slug: 'oc-generator',
+    category: 'games',
+    icon: 'ocSpark',
+    related: ['characterGenerator', 'colorPaletteGenerator', 'drawingGenerator', 'powerGenerator'],
+  },
+  {
+    id: 'randomDinosaurGenerator',
+    slug: 'random-dinosaur-generator',
+    category: 'random',
+    icon: 'dinosaur',
+    related: ['animalGenerator', 'factGenerator', 'drawingGenerator', 'elementGenerator'],
+  },
+  {
+    id: 'melodyGenerator',
+    slug: 'melody-generator',
+    category: 'random',
+    icon: 'melodyWave',
+    related: ['chordProgressionGenerator', 'songGenerator', 'numberGenerator', 'weightedPicker'],
+  },
+  {
+    id: 'randomYearGenerator',
+    slug: 'random-year-generator',
+    category: 'random',
+    icon: 'yearClock',
+    related: ['dateGenerator', 'birthdayGenerator', 'randomRomanNumeralGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'randomFlowerGenerator',
+    slug: 'random-flower-generator',
+    category: 'random',
+    icon: 'flowerBloom',
+    related: ['colorPaletteGenerator', 'drawingGenerator', 'colorGenerator', 'factGenerator'],
+  },
+  {
+    id: 'speciesGenerator',
+    slug: 'species-generator',
+    category: 'games',
+    icon: 'dnaSpecies',
+    related: ['planetGenerator', 'fantasyNameGenerator', 'characterGenerator', 'animalGenerator'],
+  },
+  {
+    id: 'bookTitleGenerator',
+    slug: 'book-title-generator',
+    category: 'random',
+    icon: 'bookTitle',
+    related: ['writingPromptGenerator', 'bookGenerator', 'wordGenerator'],
+  },
+  {
+    id: 'mazeGenerator',
+    slug: 'maze-generator',
+    category: 'games',
+    icon: 'mazeGrid',
+    related: ['chess960Generator', 'bingoCardGenerator', 'drawingGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'randomZipCodeGenerator',
+    slug: 'random-zip-code-generator',
+    category: 'random',
+    icon: 'zipPost',
+    related: ['stateGenerator', 'coordinateGenerator', 'randomPhoneNumberGenerator'],
   },
 ];
 

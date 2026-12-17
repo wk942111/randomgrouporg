@@ -78,6 +78,7 @@ ALLOWED_PROPER_TOKENS = {
     'imei', 'tac', 'gsma', 'luhn', 'gamertag', 'xbox', 'psn', 'steam',
     'haiku', 'pmf', 'cdf', 'akc', 'fci', 'tcg', 'mtg',
     'twister', 'paranoia', 'anime', 'youtube', 'blackjack', 'morse', 'itu', 'wav', 'wpm',
+    'vin', 'iso', 'sae', 'wmi', 'oc', 'midi', 'bpm', 'zip', 'usps', 'sfw', 'dfs', 'bfs', 'trpg',
     'csv', 'txt', 'svg', 'json', 'html', 'css', 'markdown', 'qr', 'api', 'rng',
     'prng', 'csprng', 'url', 'nfl', 'nba', 'mlb', 'nhl', 'eco', 'e164', 'pg', '13', 'ai', 'gpa', 'id',
     'utm', 'cidr', 'ascii', 'utf', 'utf8', 'sha', 'md5', 'hmac', 'crc32',
