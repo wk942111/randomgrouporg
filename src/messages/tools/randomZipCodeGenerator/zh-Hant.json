@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "title": "美國郵編產生器 - 線上產生隨機美國郵編與ZIP+4測試碼",
+    "description": "免費線上美國郵編產生器，涵蓋美國全部50個州及華盛頓特區真實有效的5位USPS郵遞區號，支援按州、地理大區與時區精準篩選，一鍵批次輸出並匯出CSV或JSON。"
+  },
+  "seoKeywords": {
+    "primary": "美國郵編產生器",
+    "secondary": [
+      "隨機美國郵編",
+      "美國ZIP+4郵編",
+      "USPS郵遞區號",
+      "測試郵編產生"
+    ]
+  },
+  "sectionTitles": {
+    "howTo": "如何使用隨機美國郵編篩選與批次產生",
+    "useCases": "測試郵編產生與 USPS郵遞區號 典型場景",
+    "faq": "美國ZIP+4郵編 與 USPS 常見問題"
+  },
+  "title": "美國郵編產生器",
+  "subtitle": "涵蓋美國全部 50 州與華盛頓特區真實有效的 5 位 USPS 郵遞區號及 9 位 ZIP+4 測試碼，支援按州、大區與時區篩選並匯出。",
+  "directAnswer": "美國郵編產生器可在瀏覽器本機一次產生 1 至 50 筆不重複的真實 5 位 USPS 郵遞區號或 9 位 ZIP+4 測試碼，覆蓋全美 50 州與華盛頓特區共 260 筆核驗記錄。您可按州、四大地理區域或 6 大時區篩選，檢視城市與首數字大區，並免費匯出 CSV、JSON 或 TXT。",
+  "quickFacts": [
+    {
+      "label": "涵蓋範圍",
+      "value": "美國 50 州 + DC（260 筆核驗 5 位 USPS 郵遞區號）"
+    },
+    {
+      "label": "支援格式",
+      "value": "5 位 ZIP（10001）與 9 位 ZIP+4（10001-4821）"
+    },
+    {
+      "label": "批次匯出",
+      "value": "1–50 筆不重複 · CSV、JSON、TXT"
+    },
+    {
+      "label": "隨機隱私",
+      "value": "Web Crypto API · 0 資料上傳"
+    }
+  ],
+  "features": [
+    "內建美國全部 50 州與華盛頓特區真實有效的 5 位 USPS 郵遞區號及城市對照表",
+    "一鍵切換標準 5 位郵編與 9 位 ZIP+4 格式，同步顯示州縮寫、首數字大區與時區",
+    "支援按指定州、東北/中西部/南部/西部大區及 6 大美國時區三維篩選",
+    "底層採用 window.crypto.getRandomValues() 執行無偏洗牌與防重複抽樣",
+    "支援單筆複製、全批複製以及 CSV / JSON / TXT 結構化匯出"
+  ],
+  "howTo": [
+    {
+      "title": "選擇格式與產生筆數",
+      "description": "切換標準 5 位 ZIP 或 9 位 ZIP+4 格式，透過輸入框或快捷按鈕設定 1 至 50 筆不重複輸出。"
+    },
+    {
+      "title": "依大區、時區或州份篩選",
+      "description": "選擇美國四大地理區域、六大時區或 50 州與 DC 中任一轄區，卡片同步標明城市、州縮寫、首數字大區與時區。"
+    },
+    {
+      "title": "一鍵複製或匯出檔案",
+      "description": "點擊任一卡片即可複製單筆郵編，或透過工具列複製全部並下載 CSV、JSON 與 TXT 檔案。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "跨境電商運費與 USPS郵遞區號 驗證",
+      "description": "抽樣東北、中西部、南部與西部真實郵遞區號，驗證物流分區運費、配送天數與各州銷售稅。"
+    },
+    {
+      "title": "結帳表單與測試郵編產生聯調",
+      "description": "用隨機美國郵編測試輸入驗證、前導零保留（如波士頓 02108）以及城市與州名自動帶出。"
+    },
+    {
+      "title": "美國ZIP+4郵編 格式與 API 壓測",
+      "description": "產生含連字號的 9 位測試樣本，檢查資料庫欄位長度、JSON 解析與倉儲分揀介面相容性。"
+    },
+    {
+      "title": "跨時區分群的隨機美國郵編分析",
+      "description": "抽取涵蓋東部、中部、山地、太平洋、阿拉斯加與夏威夷時區的樣本，用於區域路由與報表測試。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "產生的隨機美國郵編都是真實有效的 USPS 郵遞區號嗎？",
+      "answer": "美國郵編產生器輸出的每筆 5 位編碼皆來自真實有效的 USPS 公開區段及城市、州縮寫、大區與時區對照表。ZIP+4 模式會在核驗 5 位基礎郵編後附加 4 位測試延伸碼。"
+    },
+    {
+      "question": "美國ZIP+4郵編 的後 4 位延伸碼如何產生？",
+      "answer": "ZIP+4 延伸碼由加密隨機介面在 0001 至 9999 範圍內無偏抽樣補滿 4 位，再與核驗 5 位郵編拼接，專供軟體測試且不對應個人住址。"
+    },
+    {
+      "question": "測試郵編產生的結果能用於電商運費與稅率測試嗎？",
+      "answer": "開發與 QA 團隊可將產生的 5 位真實郵遞區號直接套用於物流計費 API 與州稅引擎聯調。因每筆 5 位郵編均對應真實 USPS 郵局與州界，分區費率與稅率皆可準確辨識。"
+    },
+    {
+      "question": "為什麼單州篩選時 5 位郵編上限低於 50 筆？",
+      "answer": "每個州內建 5 至 6 筆代表性真實城市的核驗 5 位 USPS 郵遞區號以確保不重複。若需單州一次產生最多 50 筆不重複測試碼，請切換至 ZIP+4 模式或放寬至大區篩選。"
+    },
+    {
+      "question": "抽樣公平性與本機隱私如何保障？",
+      "answer": "美國郵編隨機抽樣完全在本機瀏覽器記憶體中運作，透過 window.crypto.getRandomValues() 執行無取模偏差的 Fisher-Yates 洗牌，篩選條件、結果與匯出檔案皆零上傳。"
+    }
+  ],
+  "guide": {
+    "title": "美國郵編產生器參考指南：USPS 首數字分區與 ZIP+4 比較",
+    "intro": "USPS 依自東向西順序編排 5 位郵遞區號首數字（0 至 9）。參考下方分區表與格式比較，可快速挑選合適的測試樣本。",
+    "prefixTableTitle": "USPS 郵編首數字（0–9）地理大區與代表州對照表",
+    "colPrefix": "首數字",
+    "colArea": "地理大區",
+    "colStates": "代表州縮寫",
+    "colTimezones": "主要時區",
+    "colRange": "郵編區間",
+    "prefixes": {
+      "0": {
+        "area": "新英格蘭與紐澤西",
+        "timezones": "東部（ET）"
+      },
+      "1": {
+        "area": "大西洋中部北部",
+        "timezones": "東部（ET）"
+      },
+      "2": {
+        "area": "大西洋中部南部與首都",
+        "timezones": "東部（ET）"
+      },
+      "3": {
+        "area": "美國東南部",
+        "timezones": "東部 / 中部"
+      },
+      "4": {
+        "area": "五大湖東部與肯塔基",
+        "timezones": "東部 / 中部"
+      },
+      "5": {
+        "area": "中西部北部與北部平原",
+        "timezones": "中部 / 山地"
+      },
+      "6": {
+        "area": "中部平原與伊利諾",
+        "timezones": "中部（CT）"
+      },
+      "7": {
+        "area": "中南部與德克薩斯",
+        "timezones": "中部 / 山地"
+      },
+      "8": {
+        "area": "洛磯山地西部",
+        "timezones": "山地 / 太平洋"
+      },
+      "9": {
+        "area": "太平洋沿岸、AK 與 HI",
+        "timezones": "太平洋 / AK / HI"
+      }
+    },
+    "compareTitle": "標準 5 位 ZIP 與 9 位 ZIP+4 選型比較",
+    "compareIntro": "依系統精度挑選 5 位或 9 位格式，能避免地址驗證與運費計費誤判。",
+    "compareColDimension": "比較維度",
+    "compareColZip5": "標準 5 位 ZIP",
+    "compareColZip9": "9 位 ZIP+4",
+    "compareRows": {
+      "precision": {
+        "label": "投遞精度",
+        "zip5": "定位至目的地投遞郵局或都會區。",
+        "zip9": "附加 4 位區段碼，細化至街區或大樓。"
+      },
+      "format": {
+        "label": "結構驗證",
+        "zip5": "固定 5 位字串，須保留前導零（如 02108）。",
+        "zip9": "5 位加連字號與 4 位延伸碼（10001-4821），共 10 字元。"
+      },
+      "shipping": {
+        "label": "運費稅率",
+        "zip5": "支撐物流分區費率、天數預估與州稅查詢。",
+        "zip9": "適用細粒度地方稅區、CASS 標準化與自動分揀。"
+      },
+      "testing": {
+        "label": "推薦情境",
+        "zip5": "一般收件表單、城市州名帶出與跨區運費表。",
+        "zip9": "欄位長度邊界檢查、連字號解析與企業物流 API。"
+      }
+    },
+    "algorithmTitle": "USPS 對照與無偏演算法",
+    "algorithmBody": "美國郵編產生器依據 USPS 公開 5 位有效區段與 50 州及 DC 對照表運作，透過 window.crypto.getRandomValues() 結合拒絕採樣消除取模偏差；ZIP+4 後 4 位按 0001–9999 規則去重產生。",
+    "privacyTitle": "瀏覽器本機離線零上傳",
+    "privacyBody": "所有篩選、加密抽樣、複製及 CSV/JSON/TXT 匯出皆在本機瀏覽器記憶體中離線完成，零請求、零上傳。",
+    "relatedToolsPrompt": "探索更多美國資料與測試隨機工具：",
+    "linkStateGenerator": "美國隨機州份產生器",
+    "linkCoordinateGenerator": "隨機經緯度座標產生器",
+    "linkPhoneGenerator": "隨機電話號碼產生器"
+  },
+  "ui": {
+    "formatLabel": "郵編格式",
+    "formatZip5": "5 位標準 ZIP (10001)",
+    "formatZip9": "9 位 ZIP+4 (10001-4821)",
+    "countLabel": "產生數量（1–50）",
+    "regionLabel": "美國地理大區",
+    "timezoneLabel": "時區",
+    "stateLabel": "指定州 / 華盛頓特區",
+    "allRegions": "全部地理大區",
+    "allTimezones": "全部時區",
+    "allStates": "全美 50 州 + DC",
+    "regions": {
+      "northeast": "東北部 (Northeast)",
+      "midwest": "中西部 (Midwest)",
+      "south": "南部 (South)",
+      "west": "西部 (West)"
+    },
+    "timezones": {
+      "eastern": "東部時區 (ET)",
+      "central": "中部時區 (CT)",
+      "mountain": "山地時區 (MT)",
+      "pacific": "太平洋時區 (PT)",
+      "alaska": "阿拉斯加時區 (AKT)",
+      "hawaii": "夏威夷時區 (HT)"
+    },
+    "generateButton": "產生隨機郵編",
+    "resetFilters": "重設篩選",
+    "copyAll": "複製全部",
+    "copiedAll": "已複製全部",
+    "copyItem": "複製",
+    "copiedItem": "已複製",
+    "exportCsv": "匯出 CSV",
+    "exportJson": "匯出 JSON",
+    "exportTxt": "匯出 TXT",
+    "resultSummary": "目前顯示 {shown} 筆不重複測試郵編（篩選池含 {pool} 筆核驗 5 位 USPS 郵遞區號）",
+    "prefixLabel": "首數字 {prefix} 區",
+    "noMatchTitle": "目前篩選條件無相符郵編",
+    "noMatchBody": "所選地理大區、時區與州份的交集內沒有對應的美國郵遞區號，請重設篩選以從全美 50 州與 DC 重新抽樣。",
+    "noteCapped": "目前篩選池共有 {shown} 筆不重複的 5 位真實郵編；若需單次產生最多 50 筆不重複測試碼，請切換至 9 位 ZIP+4 模式。"
+  }
+}
