@@ -256,7 +256,7 @@ function clamp(value: number, min: number, max: number): number {
 
 function safeInt(min: number, max: number): number {
   if (min >= max) return min;
-  return clamp(randomInt(min, max), min, max);
+  return clamp(min + randomInt(max - min + 1), min, max);
 }
 
 function normalizeHue(hue: number): number {
