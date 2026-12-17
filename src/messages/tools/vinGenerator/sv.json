@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "VIN-nummer generator",
+    "secondary": [
+      "slumpmässigt chassinummer",
+      "test-VIN för utveckling",
+      "VIN kontrollsiffra kalkylator",
+      "VIN-nummer validering"
+    ]
+  },
+  "meta": {
+    "title": "VIN-Nummer Generator — ISO 3779 & VIN-Nummer Validering",
+    "description": "Gratis ISO 3779 VIN-nummer generator för test-VIN för utveckling med direkt VIN-nummer validering. Skapa upp till 100 giltiga 17-teckens mod-11 testkoder."
+  },
+  "name": "VIN-nummer generator",
+  "title": "VIN-Nummer Generator & ISO 3779 Validering",
+  "subtitle": "Skapa 17-teckens syntetiska test-VIN med giltig modulo-11 kontrollsiffra, årsmodellkoder (1980–2039) och omedelbar fältanalys.",
+  "directAnswer": "Denna ISO 3779 VIN-nummer generator skapar 17-teckens syntetiska chassinummer utan I, O och Q med korrekt modulo-11 kontrollsiffra på position 9 och årsmodellkoder för 1980–2039. All beräkning körs lokalt i webbläsaren via window.crypto.getRandomValues() utan serveruppladdning, genererar serier om 1–100 testkoder och tolkar varje segment för QA-formulär.",
+  "quickFacts": [
+    {
+      "label": "Standardformat",
+      "value": "ISO 3779 / SAE J853 (17 tecken, inga I/O/Q)"
+    },
+    {
+      "label": "Kontrollsiffra",
+      "value": "Position 9 viktad mod 11 (rest 10 = X)"
+    },
+    {
+      "label": "År & Batchstorlek",
+      "value": "Koder 1980–2039 · 1–100 koder per körning"
+    },
+    {
+      "label": "Integritet & Motor",
+      "value": "window.crypto.getRandomValues() · 0 uppladdningar"
+    }
+  ],
+  "features": [
+    "Strikt ISO 3779 / SAE J853 17-teckens syntes som automatiskt utesluter I, O och Q",
+    "Realtidsberäkning av viktad modulo-11 kontrollsiffra på position 9 med X vid rest 10",
+    "Regionala WMI-förval (QA-test, Nordamerika, Europa, Asien) samt eget 3-teckens WMI",
+    "Årsmodellväljare för 1980–2039 med 49 CFR 565-anpassning av teckentyp på position 7",
+    "Inbyggd validator och 6-segments tolk med fullständig 17-positions viktmatris",
+    "Batchgenerering upp till 100 unika testkoder med snabbkopiering samt TXT-, CSV- och JSON-export"
+  ],
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för VIN-Nummer Generator",
+    "howTo": "Så Använder Du Denna VIN-Nummer Generator",
+    "useCases": "Användningsområden för QA och Utveckling",
+    "faq": "Vanliga Frågor om VIN-Nummer Validering & Mod 11"
+  },
+  "howTo": [
+    {
+      "title": "Välj WMI-region och Årsmodell",
+      "description": "Välj ett syntetiskt QA-, Nordamerika-, Europa- eller Asien-WMI (eller ange ett eget 3-teckens prefix) och välj slumpmässigt eller fast år mellan 1980 och 2039."
+    },
+    {
+      "title": "Generera Serie och Kontrollera Position 9",
+      "description": "Välj mellan 1 och 100 rader och klicka på Generera. Varje 17-teckens kod färgkodar de 6 segmenten och markerar modulo-11 kontrollsiffran med viktad summa."
+    },
+    {
+      "title": "Tolka Segment eller Exportera Testdata",
+      "description": "Kopiera enskilda koder, ladda ner hela serien som TXT, CSV eller JSON, eller klicka på Granska för att öppna valfri kod i den inbyggda tolken."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Formulärtestning med Slumpmässigt Chassinummer",
+      "description": "Verifiera försäkrings-, verkstads- och reservdelsformulär mot strikta 17-teckens regexregler, spärr för förbjudna bokstäver och verklig kontrollsiffra på position 9."
+    },
+    {
+      "title": "Databasmaskering med Test-VIN för Utveckling",
+      "description": "Ersätt riktiga fordonsidentifierare i stagingdatabaser och QA-fixturer med strukturellt giltiga syntetiska koder som aldrig krockar med verkliga register."
+    },
+    {
+      "title": "API-integration och Automatiserade Regressionstester",
+      "description": "Exportera upp till 100 JSON- eller CSV-poster med färdiguppdelade WMI-, VDS-, års- och fabriksfält för enhetstester, ETL-flöden och webhooks."
+    },
+    {
+      "title": "Felsökning av Kontrollsiffra och 30-årscykel",
+      "description": "Inspektera avvisade strängar i tolken för att snabbt upptäcka fel längd, förbjudna I/O/Q-tecken, felaktig position 9 samt årsmodellcykler 1980–2039."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Tillhör de genererade koderna verkliga fordon eller register?",
+      "answer": "Syntetiska koder från denna VIN-nummer generator är matematiskt giltiga testvärden avsedda uteslutande för mjukvarutestning, formulärvalidering och databasanonymisering. De motsvarar inga riktiga fordon eller registreringar."
+    },
+    {
+      "question": "Hur beräknar denna VIN kontrollsiffra kalkylator position 9?",
+      "answer": "ISO 3779 omvandlar varje tillåten bokstav till ett tal, multiplicerar alla 17 positioner med viktvektorn [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] och delar summan med 11. Rest 0–9 blir siffran och rest 10 skrivs som X."
+    },
+    {
+      "question": "Vad kontrollerar verktyget vid VIN-nummer validering och tolkning?",
+      "answer": "Inbyggd VIN-nummer validering kontrollerar exakt längd på 17 tecken, stoppar förbjudna bokstäver I, O och Q samt ogiltiga symboler, räknar om modulo-11 kontrollsiffran på position 9 och delar upp WMI, VDS, år, fabrik och serienummer."
+    },
+    {
+      "question": "Varför förbjuder ISO 3779 bokstäverna I, O och Q?",
+      "answer": "ISO 3779 utesluter versalerna I, O och Q på samtliga 17 positioner för att undvika visuell förväxling med siffrorna 1, 0 och 9 på chassiskyltar och handlingar. Position 10 utesluter även U, Z och 0."
+    },
+    {
+      "question": "Skickar denna VIN-nummer generator genererade eller inklistrade koder till en server?",
+      "answer": "All generering, validering och export sker 100 % lokalt i webbläsaren med window.crypto.getRandomValues() för kryptografisk slump. Inga prefix, koder eller filer lämnar någonsin din enhet."
+    }
+  ],
+  "guide": {
+    "title": "ISO 3779 Struktur & Guide för VIN Kontrollsiffra Kalkylator",
+    "intro": "Varje giltigt 17-teckens chassinummer enligt ISO 3779 och SAE J853 består av sex fasta segment. Använd tabellerna nedan när du utformar regex och QA-testfall.",
+    "structureTableTitle": "ISO 3779 Anatomi för 17 Positioner, Vikter & Årskoder",
+    "colPosition": "Positioner",
+    "colSegment": "Segment",
+    "colLength": "Längd",
+    "colEncoding": "Kodning & Vikter",
+    "colRestrictions": "Förbjudna Tecken / Regler",
+    "segments": {
+      "wmi": {
+        "name": "WMI (World Manufacturer Identifier)",
+        "encoding": "Pos. 1 region, Pos. 2–3 tillverkare",
+        "rules": "Inga I, O, Q; QA-prefix undviker verkliga tilldelningar"
+      },
+      "vds": {
+        "name": "VDS (Vehicle Descriptor Section)",
+        "encoding": "Modell, kaross, motor och säkerhet",
+        "rules": "Inga I, O, Q; pos. 7 siffra (1980–2009) eller bokstav (2010–2039)"
+      },
+      "checkDigit": {
+        "name": "Kontrollsiffra",
+        "encoding": "0–9 eller X (viktad summa mod 11)",
+        "rules": "Obligatorisk i Nordamerika; egen vikt 0 i summan"
+      },
+      "year": {
+        "name": "Årsmodellkod",
+        "encoding": "30-årscykel (A–Y, 1–9 för 1980–2039)",
+        "rules": "Utesluter I, O, Q, U, Z samt siffran 0"
+      },
+      "plant": {
+        "name": "Fabrikskod",
+        "encoding": "1 alfanumeriskt tecken för monteringsfabrik",
+        "rules": "Inga I, O, Q; tilldelas internt av tillverkaren"
+      },
+      "serial": {
+        "name": "Löpande Serienummer",
+        "encoding": "6-siffrig produktionsföljd",
+        "rules": "Siffror 0–9 krävs vid strikt nordamerikansk validering"
+      }
+    },
+    "compareTitle": "Obligatorisk Kontrollsiffra (Nordamerika) vs Europeiska Format",
+    "compareIntro": "Internationella fordonsformulär avvisar ofta giltiga europeiska chassinummer när nordamerikansk position-9 kontroll tillämpas utan undantag.",
+    "compareColDimension": "Valideringsaspekt",
+    "compareColNorthAmerica": "Nordamerika (49 CFR 565 / FMVSS 115)",
+    "compareColEurope": "Europa (ISO 3779 Valfri Checksum)",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "Kontrollsiffra på Position 9",
+        "northAmerica": "Strikt obligatorisk viktad mod-11 siffra (0–9 eller X).",
+        "europe": "Valfri; många EU-bilar använder ett VDS-tecken eller Z."
+      },
+      "regexPattern": {
+        "label": "Regex-strategi i Formulär",
+        "northAmerica": "17 giltiga tecken plus blockerande mod-11 kontroll.",
+        "europe": "Validera 17 tecken utan I/O/Q; mod-11 avvikelse som varning."
+      },
+      "yearCodeRule": {
+        "label": "Årskod på Position 10",
+        "northAmerica": "Obligatorisk 30-års årsmodellkod (1980–2039).",
+        "europe": "Valfri hos vissa tillverkare; kan innehålla fast Z."
+      },
+      "qaRecommendation": {
+        "label": "QA-testtäckning",
+        "northAmerica": "Testa giltiga mod-11 koder och avsiktliga position-9 fel.",
+        "europe": "Kombinera strikta ISO-koder med europeiska S–Z prefix."
+      }
+    },
+    "algorithmTitle": "ISO 3779 Modulo-11 Kontrollsummeformel",
+    "algorithmBody": "Bokstäver översätts till fasta värden (A–H=1–8, J–N=1–5, P=7, R=9, S–Z=2–9) och multipliceras med viktvektorn nedan. Resten vid division med 11 ger 0–9 eller X vid 10.",
+    "privacyTitle": "Kryptografisk Slump & Lokal Integritet",
+    "privacyBody": "Slumpmässiga positioner hämtar obiaserade heltal direkt från window.crypto.getRandomValues() i webbläsaren. Inga koder, prefix eller analyserade strängar skickas eller loggas.",
+    "relatedToolsPrompt": "Behöver du fler strukturerade testidentifierare?",
+    "linkMacAddress": "Slumpmässig MAC-adress Generator",
+    "linkRandomJson": "Slumpmässig JSON Generator",
+    "linkRandomString": "Slumpmässig Sträng Generator",
+    "linkUuid": "Slumpmässig UUID Generator"
+  },
+  "ui": {
+    "disclaimerBadge": "Endast för Test & QA",
+    "disclaimerText": "Genererade VIN är syntetiska ISO 3779 testidentifierare avsedda enbart för mjukvaruutveckling, formulärvalidering inom försäkring/reservdelar och databasmaskering.",
+    "modeTabsLabel": "VIN-verktygslägen",
+    "tabGenerate": "Generera Test-VIN",
+    "tabValidate": "Validera & Tolka VIN",
+    "regionLabel": "Region / WMI-förval",
+    "regionTest": "Syntetisk QA-test WMI (1XX, WXX...)",
+    "regionNorthAmerica": "Nordamerika-prefix (1–5)",
+    "regionEurope": "Europa-prefix (S–Z)",
+    "regionAsia": "Asien-prefix (J–R)",
+    "regionAny": "Alla Regioner Blandat",
+    "decodedRegionNorthAmerica": "Nordamerika (1–5)",
+    "decodedRegionEurope": "Europa (S–Z)",
+    "decodedRegionAsia": "Asien (J–R)",
+    "decodedRegionAfrica": "Afrika (A–H)",
+    "decodedRegionOceania": "Oceanien (6–7)",
+    "decodedRegionSouthAmerica": "Sydamerika (8–9)",
+    "decodedRegionUnknown": "Okänd",
+    "yearLabel": "Årsmodell (Pos. 10)",
+    "yearRandom": "Slumpmässig (1980–2039)",
+    "customWmiLabel": "Eget WMI (Valfritt)",
+    "customWmiPlaceholder": "t.ex. 1TA (3 tecken)",
+    "countLabel": "Antal i Serie (1–100)",
+    "quickCountLabel": "Snabbval:",
+    "generateButton": "Generera {count} Test-VIN",
+    "isoValidBadge": "ISO 3779 Kontrollsiffra Giltig",
+    "checkDigitFormula": "Viktad summa {sum} mod 11 = {remainder} → Pos. 9: {digit}",
+    "segWmi": "WMI (Positioner 1–3)",
+    "segVds": "VDS (Positioner 4–8)",
+    "segCheckDigit": "Kontrollsiffra (Position 9)",
+    "segYear": "Årsmodellkod (Position 10)",
+    "segPlant": "Fabrikskod (Position 11)",
+    "segSerial": "Serienummer (Positioner 12–17)",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "Kontroll (#9)",
+    "segYearShort": "År (#10)",
+    "segPlantShort": "Fabrik (#11)",
+    "segSerialShort": "Serie (12–17)",
+    "copied": "Kopierad!",
+    "copySingle": "Kopiera VIN",
+    "inspectButton": "Granska i Tolk",
+    "batchHeading": "Genererade Test-VIN ({count})",
+    "copyAll": "Kopiera Alla",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportJson": "Exportera JSON",
+    "copyShort": "Kopiera",
+    "parseShort": "Tolka",
+    "validatorInputLabel": "Ange valfritt 17-teckens VIN för validering och fältuppdelning",
+    "validatorInputPlaceholder": "Klistra in ett 17-teckens VIN (t.ex. 1TA4B8G28TA104829)",
+    "clearButton": "Rensa",
+    "loadValidSample": "Ladda Giltigt Exempel",
+    "loadInvalidSample": "Ladda Felaktigt Exempel",
+    "statusEmpty": "Ange ett 17-teckens VIN ovan för att kontrollera ISO 3779-strukturen och position 9.",
+    "statusValidTitle": "Giltigt ISO 3779 VIN & Kontrollsiffra",
+    "statusValidDetail": "Alla 17 tecken är giltiga och position 9 stämmer med viktad summa {sum} mod 11 = {remainder} ({digit}).",
+    "statusCheckMismatchTitle": "Struktur OK — Avvikelse på Position 9",
+    "statusCheckMismatchDetail": "Hittade \"{actual}\" på position 9, förväntade \"{expected}\" (summa {sum} mod 11 = {remainder}). Obs: vissa europeiska VIN kräver inte kontrollsiffra.",
+    "statusFormatErrorTitle": "Ogiltigt VIN-format",
+    "errorLength": "Aktuell längd är {length} tecken; ISO 3779 kräver exakt 17 tecken.",
+    "errorForbiddenChars": "Innehåller förbjudna ISO 3779-bokstäver: {chars} (I, O och Q tillåts aldrig).",
+    "errorInvalidChars": "Innehåller otillåtna tecken: {chars}. Endast 0–9 och A–Z (utom I, O, Q) tillåts.",
+    "parseWmiTitle": "WMI (Positioner 1–3)",
+    "parseRegionPrefix": "Region",
+    "parseVdsTitle": "VDS (Positioner 4–8)",
+    "parseVdsHint": "Fordonsegenskaper, kaross och motortyp",
+    "parseCheckTitle": "Kontrollsiffra (Position 9)",
+    "parseCheckExpected": "Förväntad ISO 3779-siffra: {expected}",
+    "parseCheckPending": "Åtgärda formatfel för att beräkna",
+    "parseYearTitle": "Årsmodellkod (Position 10)",
+    "parseYearResolved": "Fastställt år: {year} (30-årscykel: {cycle})",
+    "parseYearCycle": "Möjliga år: {cycle}",
+    "parseYearInvalid": "Ej standardiserad årskod (I, O, Q, U, Z, 0 utesluts)",
+    "parsePlantTitle": "Monteringsfabrik (Position 11)",
+    "parsePlantHint": "Tillverkarspecifik fabriksidentifierare",
+    "parseSerialTitle": "Serienummer (Positioner 12–17)",
+    "parseSerialHint": "Löpande produktionsnummer",
+    "weightMatrixTitle": "Modulo-11 Viktmatris per Position",
+    "matrixPos": "Pos",
+    "matrixChar": "Tecken",
+    "matrixValue": "Värde",
+    "matrixWeight": "Vikt",
+    "matrixProduct": "Prod."
+  }
+}

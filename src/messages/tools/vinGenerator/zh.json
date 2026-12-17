@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "VIN码生成器",
+    "secondary": [
+      "随机VIN生成器",
+      "车架号生成器",
+      "VIN校验位计算器",
+      "VIN码验证器"
+    ]
+  },
+  "meta": {
+    "title": "VIN码生成器 — ISO 3779 车架号生成器与校验位验证",
+    "description": "免费在线 VIN码生成器与车架号生成器，内置实时 VIN码验证器。严格按 ISO 3779 标准离线批量生成 1–100 条合法 17 位测试车架号，精准计算第 9 位模 11 校验码。"
+  },
+  "name": "VIN码生成器",
+  "title": "VIN码生成器与 ISO 3779 车架号校验工具",
+  "subtitle": "一键生成符合 ISO 3779 标准的 17 位测试车架号，实时高亮第 9 位模 11 校验位，支持 1980–2039 年份码与逐段解析。",
+  "directAnswer": "本款 VIN码生成器严格遵循 ISO 3779 与 SAE J853 规范，实时生成 17 位合法测试车架号（自动排除易混淆字母 I、O、Q），并计算第 9 位加权模 11 校验位与 1980–2039 年份编码。工具全程在浏览器本地调用 window.crypto.getRandomValues() 运行且零数据上传，支持单次生成 1–100 条测试数据及逐段校验解析。",
+  "quickFacts": [
+    {
+      "label": "遵循标准",
+      "value": "ISO 3779 / SAE J853（17 位，禁 I/O/Q）"
+    },
+    {
+      "label": "校验位规则",
+      "value": "第 9 位加权模 11（余 10 记为 X）"
+    },
+    {
+      "label": "年份与批量",
+      "value": "1980–2039 年份码 · 单次 1–100 条"
+    },
+    {
+      "label": "随机与隐私",
+      "value": "window.crypto.getRandomValues() · 0 上传"
+    }
+  ],
+  "features": [
+    "严格遵循 ISO 3779 / SAE J853 规范生成 17 位虚拟测试车架号，自动排除字母 I、O、Q",
+    "实时计算并高亮第 9 位加权模 11 校验位（余数为 10 自动记为 X），展示完整加权和",
+    "支持虚构 QA 测试、北美、欧洲、亚洲 WMI 区域预设，并可自定义 3 位 WMI 前缀",
+    "覆盖 1980–2039 年共 60 个车型年份码，并按 49 CFR 565 自动对齐第 7 位字符类型",
+    "内置实时 VIN 校验与 6 段字段解析面板，提供 17 位字符转译值与权重乘积明细表",
+    "单次批量生成 1–100 条不重复测试码，支持一键复制及 TXT / CSV / JSON 导出"
+  ],
+  "sectionTitles": {
+    "quickFacts": "VIN码生成器核心规格",
+    "howTo": "如何使用随机VIN生成器与解析面板",
+    "useCases": "研发测试与表单校验典型场景",
+    "faq": "VIN码验证器与校验位常见问题"
+  },
+  "howTo": [
+    {
+      "title": "选择 WMI 区域与年份码",
+      "description": "挑选 QA、北美、欧洲或亚洲 WMI 预设（或自定义 3 位前缀），指定随机或 1980–2039 具体年份码。"
+    },
+    {
+      "title": "批量生成并核对第 9 位",
+      "description": "设置 1–100 数量点击生成，卡片自动分色标注 6 个字段并高亮第 9 位模 11 校验位与加权公式。"
+    },
+    {
+      "title": "导出样本或载入解析器",
+      "description": "支持一键复制或导出 TXT/CSV/JSON，也可将任意 17 位编号一键送入验证面板逐位排查。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "保险与汽配表单的随机VIN生成器联调",
+      "description": "在车险报价与汽配商城表单测试中，验证 17 位正则、禁用字母拦截与第 9 位校验逻辑。"
+    },
+    {
+      "title": "测试库脱敏与车架号生成器造数",
+      "description": "在预发库与回归脚本中，用结构合规的虚拟 17 位编码替换真实车主识别码，防止泄露与撞库。"
+    },
+    {
+      "title": "接口自动化与 ETL 压测",
+      "description": "一次导出最多 100 条含 WMI、VDS、年份与工厂字段的 CSV/JSON 样本，快速构建单测夹具。"
+    },
+    {
+      "title": "异常码排查与 30 年周期核验",
+      "description": "粘贴异常编码即可定位长度错误、非法 I/O/Q、第 9 位不匹配及 1980–2039 双周期年份。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "生成的虚拟车架号会对应真实车辆吗？",
+      "answer": "VIN码生成器产出的 17 位编码均为仅供软件开发、表单校验与数据库脱敏的虚拟测试占位符，不关联任何真实注册车辆或车厂出厂档案。"
+    },
+    {
+      "question": "VIN校验位计算器如何算出第 9 位？",
+      "answer": "ISO 3779 先将合法字母转译为数字，再把 17 位依次乘以权重 [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] 求和取模 11：余 0–9 取数字，余 10 记 X。"
+    },
+    {
+      "question": "内置的 VIN码验证器会检查哪些项？",
+      "answer": "内置的 VIN码验证器检查 17 位精确长度、拦截 I/O/Q 与非法符号、重算第 9 位模 11 校验位，并拆解 WMI、VDS、年份、工厂与流水号。"
+    },
+    {
+      "question": "为什么 ISO 3779 禁用字母 I、O 和 Q？",
+      "answer": "ISO 3779 在全部 17 位禁用 I、O、Q 以防与数字 1、0、9 视觉混淆；第 10 位年份码还会额外排除 U、Z 和数字 0。"
+    },
+    {
+      "question": "使用 VIN码生成器时数据会上传服务器吗？",
+      "answer": "所有生成与校验均在浏览器本地离线完成，通过 window.crypto.getRandomValues() 获取随机位，绝不向任何服务器上传数据。"
+    }
+  ],
+  "guide": {
+    "title": "ISO 3779 17 位结构与 VIN校验位计算器参考",
+    "intro": "标准 17 位车架号按 ISO 3779 分为六段。编写表单正则或 QA 用例时可直接对照下方分段表与欧美差异。",
+    "structureTableTitle": "ISO 3779 17 位结构分段、权重与年份表",
+    "colPosition": "位次",
+    "colSegment": "分段",
+    "colLength": "位数",
+    "colEncoding": "编码与权重",
+    "colRestrictions": "禁用字符 / 校验",
+    "segments": {
+      "wmi": {
+        "name": "WMI（制造厂代号）",
+        "encoding": "第 1 位区域，第 2–3 位制造厂",
+        "rules": "禁 I/O/Q；虚构测试前缀避免撞库"
+      },
+      "vds": {
+        "name": "VDS（车辆说明段）",
+        "encoding": "车型、车身与动力特征",
+        "rules": "禁 I/O/Q；第 7 位数字对应 1980–2009，字母对应 2010–2039"
+      },
+      "checkDigit": {
+        "name": "校验位",
+        "encoding": "0–9 或 X（加权和模 11）",
+        "rules": "北美强制校验；自身权重为 0"
+      },
+      "year": {
+        "name": "年份码",
+        "encoding": "30 年循环（1980–2039）",
+        "rules": "额外禁用 U、Z 与数字 0"
+      },
+      "plant": {
+        "name": "工厂码",
+        "encoding": "1 位装配厂代码",
+        "rules": "禁 I/O/Q；车厂内部定义"
+      },
+      "serial": {
+        "name": "流水号",
+        "encoding": "6 位顺序编号",
+        "rules": "北美严校验要求全数字 0–9"
+      }
+    },
+    "compareTitle": "北美强制第 9 位校验 vs 欧洲非强制格式对比",
+    "compareIntro": "跨境车队或保险表单若对所有地区强套北美校验，易误拒合法欧洲车架号。",
+    "compareColDimension": "对比维度",
+    "compareColNorthAmerica": "北美规范（49 CFR 565）",
+    "compareColEurope": "欧洲格式（ISO 3779 可选）",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "第 9 位校验",
+        "northAmerica": "强制模 11 校验（0–9 或 X）。",
+        "europe": "非强制；常用 VDS 字符或 Z。"
+      },
+      "regexPattern": {
+        "label": "表单正则策略",
+        "northAmerica": "17 位字符集正则加模 11 阻断。",
+        "europe": "校 17 位无 I/O/Q；模 11 降级为提示。"
+      },
+      "yearCodeRule": {
+        "label": "第 10 位年份码",
+        "northAmerica": "强制 1980–2039 循环码。",
+        "europe": "部分车厂可选，常用占位符 Z。"
+      },
+      "qaRecommendation": {
+        "label": "QA 覆盖建议",
+        "northAmerica": "覆盖合法模 11 与篡改第 9 位负向用例。",
+        "europe": "覆盖标准校验与欧洲 S–Z 前缀。"
+      }
+    },
+    "algorithmTitle": "ISO 3779 模 11 算法",
+    "algorithmBody": "字母转译为数字（A–H=1–8，J–N=1–5，P=7，R=9，S–Z=2–9），与权重数组乘积求和取模 11，余 0–9 直接写入，余 10 记 X。",
+    "privacyTitle": "加密随机与零上传边界",
+    "privacyBody": "随机位由浏览器本地 window.crypto.getRandomValues() 生成，纯前端离线运行，绝不上报任何数据。",
+    "relatedToolsPrompt": "相关结构化测试标识工具：",
+    "linkMacAddress": "随机 MAC 地址生成器",
+    "linkRandomJson": "随机 JSON 生成器",
+    "linkRandomString": "随机字符串生成器",
+    "linkUuid": "随机 UUID 生成器"
+  },
+  "ui": {
+    "disclaimerBadge": "仅限测试与脱敏",
+    "disclaimerText": "本工具生成的 VIN 均为符合 ISO 3779 结构的虚拟测试编号，仅用于软件开发、保险/汽配表单校验与数据库脱敏测试，严禁用于真实车辆登记或非法用途。",
+    "modeTabsLabel": "VIN 工具模式切换",
+    "tabGenerate": "批量生成测试 VIN",
+    "tabValidate": "VIN 校验与字段解析",
+    "regionLabel": "区域 / WMI 前缀预设",
+    "regionTest": "虚构 QA 测试 WMI（1XX、WXX...）",
+    "regionNorthAmerica": "北美区域前缀（1–5）",
+    "regionEurope": "欧洲区域前缀（S–Z）",
+    "regionAsia": "亚洲区域前缀（J–R）",
+    "regionAny": "全部区域混合随机",
+    "decodedRegionNorthAmerica": "北美（1–5）",
+    "decodedRegionEurope": "欧洲（S–Z）",
+    "decodedRegionAsia": "亚洲（J–R）",
+    "decodedRegionAfrica": "非洲（A–H）",
+    "decodedRegionOceania": "大洋洲（6–7）",
+    "decodedRegionSouthAmerica": "南美（8–9）",
+    "decodedRegionUnknown": "未知区域",
+    "yearLabel": "车型年份码（第 10 位）",
+    "yearRandom": "随机年份（1980–2039）",
+    "customWmiLabel": "自定义 WMI（可选）",
+    "customWmiPlaceholder": "例如 1TA（3 位字符）",
+    "countLabel": "批量数量（1–100）",
+    "quickCountLabel": "快捷数量：",
+    "generateButton": "生成 {count} 条测试 VIN",
+    "isoValidBadge": "ISO 3779 校验位有效",
+    "checkDigitFormula": "加权和 {sum} mod 11 = {remainder} → 第 9 位：{digit}",
+    "segWmi": "WMI 制造厂代码（第 1–3 位）",
+    "segVds": "VDS 车辆说明段（第 4–8 位）",
+    "segCheckDigit": "第 9 位校验位",
+    "segYear": "车型年份码（第 10 位）",
+    "segPlant": "装配工厂码（第 11 位）",
+    "segSerial": "生产流水号（第 12–17 位）",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "校验位 (#9)",
+    "segYearShort": "年份 (#10)",
+    "segPlantShort": "工厂 (#11)",
+    "segSerialShort": "流水号 (12–17)",
+    "copied": "已复制！",
+    "copySingle": "复制当前 VIN",
+    "inspectButton": "载入解析器核验",
+    "batchHeading": "已生成测试 VIN（共 {count} 条）",
+    "copyAll": "复制全部",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "exportJson": "导出 JSON",
+    "copyShort": "复制",
+    "parseShort": "解析",
+    "validatorInputLabel": "输入任意 17 位 VIN 即刻校验并逐段拆解",
+    "validatorInputPlaceholder": "粘贴 17 位车架号（如 1TA4B8G28TA104829）",
+    "clearButton": "清空",
+    "loadValidSample": "载入合法示例",
+    "loadInvalidSample": "载入错误校验位示例",
+    "statusEmpty": "在上方输入 17 位车架号，即可实时验证 ISO 3779 结构与第 9 位校验位。",
+    "statusValidTitle": "校验通过：合法 ISO 3779 VIN",
+    "statusValidDetail": "17 位字符全部合规，且第 9 位与加权和 {sum} mod 11 = {remainder}（{digit}）完全一致。",
+    "statusCheckMismatchTitle": "格式合规，但第 9 位校验位不匹配",
+    "statusCheckMismatchDetail": "当前第 9 位为「{actual}」，按模 11 应为「{expected}」（加权和 {sum} mod 11 = {remainder}）。注：部分欧洲车架号不强制校验第 9 位。",
+    "statusFormatErrorTitle": "VIN 格式不合法",
+    "errorLength": "当前长度为 {length} 位，ISO 3779 标准要求严格为 17 位。",
+    "errorForbiddenChars": "包含 ISO 3779 禁用字母：{chars}（严禁出现 I、O、Q）。",
+    "errorInvalidChars": "包含非法字符：{chars}，仅允许数字 0–9 与不含 I/O/Q 的大写字母。",
+    "parseWmiTitle": "WMI 制造厂代号（第 1–3 位）",
+    "parseRegionPrefix": "所属区域",
+    "parseVdsTitle": "VDS 车辆说明（第 4–8 位）",
+    "parseVdsHint": "用于标识车型、车身结构与动力属性",
+    "parseCheckTitle": "校验位（第 9 位）",
+    "parseCheckExpected": "ISO 3779 期望校验位：{expected}",
+    "parseCheckPending": "修正格式错误后即可计算校验位",
+    "parseYearTitle": "车型年份码（第 10 位）",
+    "parseYearResolved": "推断年份：{year}（30 年循环：{cycle}）",
+    "parseYearCycle": "可能年份：{cycle}",
+    "parseYearInvalid": "非标准年份码（不含 I、O、Q、U、Z、0）",
+    "parsePlantTitle": "装配工厂码（第 11 位）",
+    "parsePlantHint": "由制造厂指定的总装厂标识",
+    "parseSerialTitle": "生产流水号（第 12–17 位）",
+    "parseSerialHint": "车辆顺序生产编号段",
+    "weightMatrixTitle": "逐位字符转译与模 11 权重乘积明细",
+    "matrixPos": "位次",
+    "matrixChar": "字符",
+    "matrixValue": "转译值",
+    "matrixWeight": "权重",
+    "matrixProduct": "乘积"
+  }
+}

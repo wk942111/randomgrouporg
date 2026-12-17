@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "generatore di VIN",
+    "secondary": [
+      "generatore VIN casuale",
+      "numero di telaio fittizio",
+      "calcolatore cifra controllo VIN",
+      "validatore VIN"
+    ]
+  },
+  "meta": {
+    "title": "Generatore di VIN — Generatore VIN Casuale & Validatore",
+    "description": "Generatore di VIN ISO 3779 per numero di telaio fittizio con validatore VIN live. Crea fino a 100 codici test validi da 17 caratteri mod 11 offline."
+  },
+  "name": "Generatore di VIN",
+  "title": "Generatore di VIN e Validatore ISO 3779",
+  "subtitle": "Crea codici sintetici di test da 17 caratteri con cifra di controllo modulo 11 valida, codici anno-modello (1980–2039) e scomposizione immediata.",
+  "directAnswer": "Il generatore di VIN conforme a ISO 3779 crea codici identificativi veicolo sintetici da 17 caratteri privi di I, O e Q con cifra di controllo modulo 11 esatta in posizione 9 e codici anno-modello 1980–2039. Eseguito localmente con window.crypto.getRandomValues() senza invii ai server, produce lotti da 1 a 100 codici e analizza ogni sezione per test QA.",
+  "quickFacts": [
+    {
+      "label": "Standard Tecnico",
+      "value": "ISO 3779 / SAE J853 (17 caratteri, senza I/O/Q)"
+    },
+    {
+      "label": "Cifra di Controllo",
+      "value": "Posizione 9 ponderata mod 11 (resto 10 = X)"
+    },
+    {
+      "label": "Anno e Lotti",
+      "value": "Codici 1980–2039 · 1–100 codici per lotto"
+    },
+    {
+      "label": "Privacy e Motore",
+      "value": "window.crypto.getRandomValues() · 0 invii"
+    }
+  ],
+  "features": [
+    "Sintesi rigorosa ISO 3779 / SAE J853 a 17 caratteri con esclusione automatica di I, O e Q",
+    "Calcolo in tempo reale della cifra di controllo modulo 11 in posizione 9 con resto 10 come X",
+    "Preset WMI regionali (QA fittizio, Nord America, Europa, Asia) e WMI personalizzato di 3 caratteri",
+    "Selettore anno-modello 1980–2039 con allineamento della posizione 7 secondo 49 CFR 565",
+    "Validatore integrato e parser a 6 segmenti con matrice completa dei pesi sulle 17 posizioni",
+    "Generazione in batch fino a 100 codici univoci con copia rapida ed esportazione TXT, CSV e JSON"
+  ],
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Generatore di VIN",
+    "howTo": "Come Usare il Generatore VIN Casuale e il Parser",
+    "useCases": "Casi d'Uso per QA e Sviluppo Software",
+    "faq": "Domande Frequenti su Validatore VIN e Modulo 11"
+  },
+  "howTo": [
+    {
+      "title": "Scegli Regione WMI e Anno-Modello",
+      "description": "Seleziona un prefisso WMI sintetico QA, Nord America, Europa o Asia (oppure inserisci 3 caratteri personalizzati) e scegli un anno casuale o specifico tra 1980 e 2039."
+    },
+    {
+      "title": "Genera il Lotto e Verifica la Posizione 9",
+      "description": "Imposta da 1 a 100 elementi e avvia la generazione. Ogni codice di 17 caratteri evidenzia i 6 segmenti, la cifra di controllo modulo 11 e la formula della somma ponderata."
+    },
+    {
+      "title": "Analizza i Campi o Esporta il Set di Test",
+      "description": "Copia un singolo codice, scarica il lotto in TXT, CSV o JSON, oppure clicca Ispeziona per aprire qualsiasi stringa di 17 caratteri nel parser live."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Validazione Moduli con Generatore VIN Casuale",
+      "description": "Verifica preventivatori assicurativi, e-commerce ricambi e portali concessionari contro regex da 17 caratteri, blocco lettere I/O/Q e controllo reale della posizione 9."
+    },
+    {
+      "title": "Mascheramento Database con Numero di Telaio Fittizio",
+      "description": "Sostituisci gli identificativi reali dei clienti in ambienti di staging e fixture QA con codici sintetici conformi che non collidono mai con veicoli reali."
+    },
+    {
+      "title": "Integrazione API e Suite di Regressione",
+      "description": "Esporta fino a 100 record JSON o CSV con WMI, VDS, anno e stabilimento già estratti per alimentare unit test, pipeline ETL e webhook."
+    },
+    {
+      "title": "Debug Checksum e Cicli Trentennali",
+      "description": "Analizza stringhe scartate nel parser integrato per individuare subito errori di lunghezza, lettere vietate I/O/Q, cifra errata in posizione 9 e cicli 1980–2039."
+    }
+  ],
+  "faq": [
+    {
+      "question": "I codici creati corrispondono a veicoli o immatricolazioni reali?",
+      "answer": "I codici sintetici creati da questo generatore di VIN sono dati di test matematicamente validi destinati esclusivamente a QA software, validazione di moduli e anonimizzazione di database. Non appartengono ad alcun veicolo reale."
+    },
+    {
+      "question": "Come calcola la posizione 9 il calcolatore cifra controllo VIN?",
+      "answer": "Lo standard ISO 3779 converte ogni lettera consentita in un valore numerico, moltiplica le 17 posizioni per il vettore fisso [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] e divide il totale per 11. Resti 0–9 restano cifre, mentre 10 diventa X."
+    },
+    {
+      "question": "Cosa controlla il validatore VIN integrato durante l'analisi?",
+      "answer": "Il validatore VIN integrato verifica la lunghezza esatta di 17 caratteri, blocca le lettere vietate I, O e Q oltre ai simboli non ammessi, ricalcola la cifra modulo 11 in posizione 9 e separa WMI, VDS, anno, stabilimento e seriale."
+    },
+    {
+      "question": "Perché la norma ISO 3779 vieta le lettere I, O e Q?",
+      "answer": "La norma ISO 3779 esclude le maiuscole I, O e Q in tutte le 17 posizioni per evitare confusione visiva con le cifre 1, 0 e 9 sulle targhette metalliche e sui libretti. La posizione 10 esclude inoltre U, Z e 0."
+    },
+    {
+      "question": "Questo generatore di VIN invia i codici generati o incollati a un server?",
+      "answer": "Tutte le operazioni di generazione, verifica ed esportazione vengono eseguite al 100% localmente nel browser tramite window.crypto.getRandomValues(). Nessun prefisso, lotto o codice analizzato lascia mai il dispositivo."
+    }
+  ],
+  "guide": {
+    "title": "Struttura ISO 3779 e Guida al Calcolatore Cifra Controllo VIN",
+    "intro": "Ogni codice da 17 caratteri conforme a ISO 3779 e SAE J853 segue sei sezioni fisse. Consulta le tabelle seguenti per progettare regex e casi di test QA.",
+    "structureTableTitle": "Anatomia ISO 3779 delle 17 Posizioni, Pesi e Codici Anno",
+    "colPosition": "Posizioni",
+    "colSegment": "Sezione",
+    "colLength": "Lunghezza",
+    "colEncoding": "Codifica e Pesi",
+    "colRestrictions": "Caratteri Vietati / Regole",
+    "segments": {
+      "wmi": {
+        "name": "WMI (World Manufacturer Identifier)",
+        "encoding": "Pos. 1 regione, Pos. 2–3 costruttore",
+        "rules": "Senza I, O, Q; prefissi QA evitano assegnazioni reali"
+      },
+      "vds": {
+        "name": "VDS (Vehicle Descriptor Section)",
+        "encoding": "Modello, carrozzeria, motore, sicurezza",
+        "rules": "Senza I, O, Q; pos. 7 cifra (1980–2009) o lettera (2010–2039)"
+      },
+      "checkDigit": {
+        "name": "Cifra di Controllo",
+        "encoding": "0–9 o X (somma ponderata mod 11)",
+        "rules": "Obbligatoria in Nord America; peso proprio 0 nella somma"
+      },
+      "year": {
+        "name": "Codice Anno-Modello",
+        "encoding": "Ciclo di 30 anni (A–Y, 1–9 per 1980–2039)",
+        "rules": "Esclude I, O, Q, U, Z e la cifra 0"
+      },
+      "plant": {
+        "name": "Codice Stabilimento",
+        "encoding": "1 carattere alfanumerico di fabbrica",
+        "rules": "Senza I, O, Q; definito dal singolo costruttore"
+      },
+      "serial": {
+        "name": "Numero Sequenziale di Produzione",
+        "encoding": "Sequenza numerica di 6 cifre",
+        "rules": "Cifre 0–9 per la validazione nordamericana rigorosa"
+      }
+    },
+    "compareTitle": "Check Digit Obbligatorio (Nord America) vs Formati Europei",
+    "compareIntro": "I moduli internazionali respingono spesso numeri di telaio europei validi quando impongono in modo rigido la verifica nordamericana sulla posizione 9.",
+    "compareColDimension": "Criterio di Validazione",
+    "compareColNorthAmerica": "Nord America (49 CFR 565 / FMVSS 115)",
+    "compareColEurope": "Europa (ISO 3779 Checksum Opzionale)",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "Checksum Posizione 9",
+        "northAmerica": "Strettamente obbligatorio via modulo 11 (0–9 o X).",
+        "europe": "Facoltativo; molti veicoli UE usano un carattere VDS o Z."
+      },
+      "regexPattern": {
+        "label": "Strategia Regex Form",
+        "northAmerica": "17 caratteri validi più controllo bloccante modulo 11.",
+        "europe": "17 caratteri senza I/O/Q; scarto mod 11 come avviso non bloccante."
+      },
+      "yearCodeRule": {
+        "label": "Codice Anno (Posizione 10)",
+        "northAmerica": "Obbligatorio sul ciclo di 30 anni (1980–2039).",
+        "europe": "Opzionale per vari costruttori; spesso segnaposto Z."
+      },
+      "qaRecommendation": {
+        "label": "Copertura Test QA",
+        "northAmerica": "Testare codici mod 11 validi ed errori mirati in pos. 9.",
+        "europe": "Includere codici ISO rigorosi e prefissi europei S–Z."
+      }
+    },
+    "algorithmTitle": "Formula Checksum Modulo 11 (ISO 3779)",
+    "algorithmBody": "Le lettere si traducono in cifre fisse (A–H=1–8, J–N=1–5, P=7, R=9, S–Z=2–9) e si moltiplicano per il vettore pesi sottostante. Il resto modulo 11 produce 0–9 oppure X per 10.",
+    "privacyTitle": "Casualità Crittografica e Privacy Locale",
+    "privacyBody": "Le posizioni casuali usano window.crypto.getRandomValues() direttamente nel browser. Nessun codice, prefisso o valore analizzato viene mai registrato o caricato online.",
+    "relatedToolsPrompt": "Cerchi altri generatori di identificativi di test strutturati?",
+    "linkMacAddress": "Generatore di Indirizzi MAC Casuali",
+    "linkRandomJson": "Generatore JSON Casuale",
+    "linkRandomString": "Generatore di Stringhe Casuali",
+    "linkUuid": "Generatore UUID Casuale"
+  },
+  "ui": {
+    "disclaimerBadge": "Solo Test e QA",
+    "disclaimerText": "I VIN generati sono identificativi sintetici ISO 3779 destinati esclusivamente a sviluppo software, validazione di moduli assicurativi/ricambi e mascheramento database.",
+    "modeTabsLabel": "Modalità Strumento VIN",
+    "tabGenerate": "Genera VIN di Test",
+    "tabValidate": "Valida e Analizza VIN",
+    "regionLabel": "Regione / Prefisso WMI",
+    "regionTest": "WMI Fittizio QA (1XX, WXX...)",
+    "regionNorthAmerica": "Prefisso Nord America (1–5)",
+    "regionEurope": "Prefisso Europa (S–Z)",
+    "regionAsia": "Prefisso Asia (J–R)",
+    "regionAny": "Tutte le Regioni",
+    "decodedRegionNorthAmerica": "Nord America (1–5)",
+    "decodedRegionEurope": "Europa (S–Z)",
+    "decodedRegionAsia": "Asia (J–R)",
+    "decodedRegionAfrica": "Africa (A–H)",
+    "decodedRegionOceania": "Oceania (6–7)",
+    "decodedRegionSouthAmerica": "Sud America (8–9)",
+    "decodedRegionUnknown": "Sconosciuta",
+    "yearLabel": "Anno-Modello (Pos. 10)",
+    "yearRandom": "Casuale (1980–2039)",
+    "customWmiLabel": "WMI Personalizzato (Opzionale)",
+    "customWmiPlaceholder": "es. 1TA (3 caratteri)",
+    "countLabel": "Quantità Lotto (1–100)",
+    "quickCountLabel": "Scelta rapida:",
+    "generateButton": "Genera {count} VIN di Test",
+    "isoValidBadge": "Cifra di Controllo ISO 3779 Valida",
+    "checkDigitFormula": "Somma ponderata {sum} mod 11 = {remainder} → Pos. 9: {digit}",
+    "segWmi": "WMI (Posizioni 1–3)",
+    "segVds": "VDS (Posizioni 4–8)",
+    "segCheckDigit": "Cifra di controllo (Posizione 9)",
+    "segYear": "Anno-modello (Posizione 10)",
+    "segPlant": "Stabilimento (Posizione 11)",
+    "segSerial": "Seriale (Posizioni 12–17)",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "Check (#9)",
+    "segYearShort": "Anno (#10)",
+    "segPlantShort": "Impianto (#11)",
+    "segSerialShort": "Seriale (12–17)",
+    "copied": "Copiato!",
+    "copySingle": "Copia VIN",
+    "inspectButton": "Ispeziona nel Parser",
+    "batchHeading": "VIN di Test Generati ({count})",
+    "copyAll": "Copia Tutto",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "exportJson": "Esporta JSON",
+    "copyShort": "Copia",
+    "parseShort": "Analizza",
+    "validatorInputLabel": "Inserisci un qualsiasi VIN da 17 caratteri per validarlo e scomporlo",
+    "validatorInputPlaceholder": "Incolla un VIN di 17 caratteri (es. 1TA4B8G28TA104829)",
+    "clearButton": "Pulisci",
+    "loadValidSample": "Carica Esempio Valido",
+    "loadInvalidSample": "Carica Esempio Errato",
+    "statusEmpty": "Inserisci sopra un VIN da 17 caratteri per verificare la struttura ISO 3779 e la cifra di controllo in posizione 9.",
+    "statusValidTitle": "VIN e Cifra di Controllo ISO 3779 Validi",
+    "statusValidDetail": "Tutti i 17 caratteri sono validi e la posizione 9 corrisponde alla somma ponderata {sum} mod 11 = {remainder} ({digit}).",
+    "statusCheckMismatchTitle": "Struttura OK — Cifra Posizione 9 Non Corrispondente",
+    "statusCheckMismatchDetail": "Trovato \"{actual}\" in posizione 9, atteso \"{expected}\" (somma {sum} mod 11 = {remainder}). Nota: alcuni VIN europei non impongono il checksum.",
+    "statusFormatErrorTitle": "Formato VIN Non Valido",
+    "errorLength": "La lunghezza attuale è {length} caratteri; ISO 3779 richiede esattamente 17 caratteri.",
+    "errorForbiddenChars": "Contiene lettere vietate da ISO 3779: {chars} (I, O e Q non sono ammesse).",
+    "errorInvalidChars": "Contiene caratteri non supportati: {chars}. Sono ammessi solo 0–9 e A–Z (esclusi I, O, Q).",
+    "parseWmiTitle": "WMI (Posizioni 1–3)",
+    "parseRegionPrefix": "Regione",
+    "parseVdsTitle": "VDS (Posizioni 4–8)",
+    "parseVdsHint": "Attributi veicolo, carrozzeria e motorizzazione",
+    "parseCheckTitle": "Cifra di Controllo (Posizione 9)",
+    "parseCheckExpected": "Cifra attesa ISO 3779: {expected}",
+    "parseCheckPending": "Correggi gli errori di formato per calcolare",
+    "parseYearTitle": "Codice Anno-Modello (Posizione 10)",
+    "parseYearResolved": "Anno risolto: {year} (ciclo 30 anni: {cycle})",
+    "parseYearCycle": "Anni possibili: {cycle}",
+    "parseYearInvalid": "Non è un codice anno standard (esclusi I, O, Q, U, Z, 0)",
+    "parsePlantTitle": "Stabilimento (Posizione 11)",
+    "parsePlantHint": "Identificativo impianto assegnato dal costruttore",
+    "parseSerialTitle": "Numero Sequenziale (Posizioni 12–17)",
+    "parseSerialHint": "Sequenza numerica di produzione",
+    "weightMatrixTitle": "Matrice dei Pesi Modulo 11 per Posizione",
+    "matrixPos": "Pos",
+    "matrixChar": "Car.",
+    "matrixValue": "Valore",
+    "matrixWeight": "Peso",
+    "matrixProduct": "Prod."
+  }
+}

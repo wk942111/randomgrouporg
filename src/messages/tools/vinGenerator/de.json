@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "Fahrgestellnummer Generator",
+    "secondary": [
+      "zufällige Fahrgestellnummer",
+      "Test-FIN erstellen",
+      "VIN Prüfziffer Rechner",
+      "VIN Prüfer"
+    ]
+  },
+  "meta": {
+    "title": "Fahrgestellnummer Generator — VIN Prüfer (ISO 3779)",
+    "description": "Kostenloser Fahrgestellnummer Generator nach ISO 3779 mit live VIN Prüfer und Test-FIN erstellen. Bis zu 100 gültige 17-stellige Test-VINs offline lokal."
+  },
+  "name": "Fahrgestellnummer Generator",
+  "title": "Fahrgestellnummer Generator & ISO 3779 Prüfer",
+  "subtitle": "Erzeugen Sie 17-stellige Test-FINs mit gültiger Modulo-11-Prüfziffer, Modelljahrcodes (1980–2039) und direkter Segmentanalyse.",
+  "directAnswer": "Dieser ISO-3779 Fahrgestellnummer Generator erstellt 17-stellige synthetische Test-Fahrzeugidentifikationsnummern ohne I, O und Q inklusive korrekter Modulo-11-Prüfziffer an Stelle 9 sowie Modelljahrcodes von 1980 bis 2039. Die Berechnung läuft lokal über window.crypto.getRandomValues() ohne Server-Uploads für 1 bis 100 Testdatensätze samt Feldparser.",
+  "quickFacts": [
+    {
+      "label": "Norm & Format",
+      "value": "ISO 3779 / SAE J853 (17 Zeichen, ohne I/O/Q)"
+    },
+    {
+      "label": "Prüfziffer-Regel",
+      "value": "Stelle 9 gewichtet Modulo 11 (Rest 10 = X)"
+    },
+    {
+      "label": "Jahr & Stapelgröße",
+      "value": "Jahrcodes 1980–2039 · 1–100 pro Durchlauf"
+    },
+    {
+      "label": "Datenschutz & Zufall",
+      "value": "window.crypto.getRandomValues() · 0 Uploads"
+    }
+  ],
+  "features": [
+    "Strikte ISO 3779 / SAE J853 17-Zeichen-Synthese unter Ausschluss von I, O und Q",
+    "Echtzeit-Berechnung der Modulo-11-Prüfziffer an Position 9 mit X-Kennzeichnung bei Rest 10",
+    "Regionale WMI-Vorlagen (QA-Test, Nordamerika, Europa, Asien) plus optionales 3-Zeichen-WMI",
+    "Modelljahr-Auswahl von 1980 bis 2039 mit 49-CFR-565-Abgleich an Position 7",
+    "Integrierter Live-Validator und 6-Segment-Parser inklusive 17-Stellen-Gewichtstabelle",
+    "Stapelgenerierung bis 100 eindeutige Testcodes mit Kopierfunktion sowie TXT-, CSV- und JSON-Export"
+  ],
+  "sectionTitles": {
+    "quickFacts": "Spezifikationen für den Fahrgestellnummer Generator",
+    "howTo": "So nutzen Sie den Fahrgestellnummer Generator",
+    "useCases": "QA- und Softwaretest-Anwendungsfälle",
+    "faq": "Häufige Fragen zu VIN Prüfer und Prüfziffer"
+  },
+  "howTo": [
+    {
+      "title": "WMI-Region und Modelljahr wählen",
+      "description": "Wählen Sie ein synthetisches QA-, Nordamerika-, Europa- oder Asien-WMI (oder ein eigenes 3-Zeichen-Präfix) sowie ein zufälliges oder festes Modelljahr von 1980 bis 2039."
+    },
+    {
+      "title": "Stapel erzeugen und Stelle 9 prüfen",
+      "description": "Stellen Sie 1 bis 100 Datensätze ein und starten Sie die Generierung. Jede 17-stellige Nummer hebt die berechnete Modulo-11-Prüfziffer samt gewichteter Summe hervor."
+    },
+    {
+      "title": "Felder parsen oder Testdaten exportieren",
+      "description": "Kopieren Sie einzelne Codes, laden Sie die Liste als TXT, CSV oder JSON herunter oder öffnen Sie beliebige Nummern direkt im integrierten Parser."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Formularvalidierung durch zufällige Fahrgestellnummer",
+      "description": "Prüfen Sie Versicherungsrechner, Kfz-Teileshops und Händlerformulare gegen strenge 17-Zeichen-Regex-Regeln, I/O/Q-Sperren und echte Modulo-11-Prüfungen."
+    },
+    {
+      "title": "Datenbank-Maskierung durch Test-FIN erstellen",
+      "description": "Ersetzen Sie produktive Kunden-FINs in Staging-Datenbanken und QA-Fixtures durch formal gültige Kunstnummern ohne Bezug zu realen Fahrzeugbeständen."
+    },
+    {
+      "title": "API-Integration und automatisierte Regressionstests",
+      "description": "Exportieren Sie bis zu 100 JSON- oder CSV-Datensätze mit vorzerlegten WMI-, VDS-, Jahres- und Werkfeldern für Unit-Tests und ETL-Pipelines."
+    },
+    {
+      "title": "Prüfziffer-Debugging und 30-Jahres-Zyklus",
+      "description": "Analysieren Sie fehlerhafte Eingaben im integrierten Parser, um Längenfehler, unzulässige Zeichen I/O/Q, falsche Prüfziffern und Baujahreszyklen einzugrenzen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Gehören die erzeugten Nummern zu realen Fahrzeugen oder Zulassungen?",
+      "answer": "Synthetische Nummern aus diesem Werkzeug sind mathematisch gültige Testplatzhalter ausschließlich für Software-QA, Formularprüfungen und Datenbank-Anonymisierung. Sie verweisen auf keine realen Zulassungen oder Herstellerdaten."
+    },
+    {
+      "question": "Wie berechnet der VIN Prüfziffer Rechner die neunte Stelle?",
+      "answer": "Die Norm ISO 3779 ordnet jedem zulässigen Buchstaben einen Zahlenwert zu, multipliziert alle 17 Stellen mit dem Gewichtsvektor [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] und bildet den Rest modulo 11. Reste 0 bis 9 bleiben Ziffern, Rest 10 ergibt X."
+    },
+    {
+      "question": "Was überprüft der integrierte VIN Prüfer beim Zerlegen eines Codes?",
+      "answer": "Der integrierte VIN Prüfer kontrolliert die exakte Länge von 17 Zeichen, blockiert verbotene Buchstaben I, O, Q sowie Sonderzeichen, berechnet die Modulo-11-Prüfziffer an Stelle 9 neu und trennt WMI, VDS, Modelljahr, Werk und Seriennummer."
+    },
+    {
+      "question": "Warum verbietet ISO 3779 die Buchstaben I, O und Q?",
+      "answer": "ISO 3779 schließt die Großbuchstaben I, O und Q auf allen 17 Stellen aus, um Verwechslungen mit den Ziffern 1, 0 und 9 auf Typenschildern und Papieren zu verhindern. Position 10 schließt zusätzlich U, Z und 0 aus."
+    },
+    {
+      "question": "Sendet der Fahrgestellnummer Generator Eingaben an externe Server?",
+      "answer": "Sämtliche Generierungs- und Prüfschritte laufen vollständig lokal im Browser auf Basis von window.crypto.getRandomValues(). Weder erzeugte Stapel noch eingefügte Testcodes werden an Server übertragen."
+    }
+  ],
+  "guide": {
+    "title": "ISO-3779-Aufbau & Leitfaden zum VIN Prüfziffer Rechner",
+    "intro": "Jede normgerechte 17-stellige FIN gliedert sich nach ISO 3779 und SAE J853 in sechs feste Abschnitte. Die folgenden Tabellen unterstützen beim Entwurf von Regex- und QA-Regeln.",
+    "structureTableTitle": "ISO-3779-Struktur der 17 Positionen, Gewichte & Jahrcodes",
+    "colPosition": "Positionen",
+    "colSegment": "Abschnitt",
+    "colLength": "Länge",
+    "colEncoding": "Codierung & Gewichte",
+    "colRestrictions": "Verbote / Prüflogik",
+    "segments": {
+      "wmi": {
+        "name": "WMI (Weltherstellercode)",
+        "encoding": "Pos. 1 Region, Pos. 2–3 Hersteller",
+        "rules": "Kein I, O, Q; QA-Präfixe vermeiden echte Vergaben"
+      },
+      "vds": {
+        "name": "VDS (Fahrzeugbeschreibung)",
+        "encoding": "Baureihe, Karosserie, Motor, Rückhaltesystem",
+        "rules": "Kein I, O, Q; Pos. 7 Ziffer (1980–2009) oder Buchstabe (2010–2039)"
+      },
+      "checkDigit": {
+        "name": "Prüfziffer",
+        "encoding": "0–9 oder X (gewichtete Summe mod 11)",
+        "rules": "In Nordamerika Pflicht; Eigengewicht 0 in der Summe"
+      },
+      "year": {
+        "name": "Modelljahrcode",
+        "encoding": "30-Jahres-Zyklus (A–Y, 1–9 für 1980–2039)",
+        "rules": "Schließt I, O, Q, U, Z sowie Ziffer 0 aus"
+      },
+      "plant": {
+        "name": "Werkcode",
+        "encoding": "1 alphanumerisches Montagewerk-Zeichen",
+        "rules": "Kein I, O, Q; herstellerspezifische Belegung"
+      },
+      "serial": {
+        "name": "Fortlaufende Seriennummer",
+        "encoding": "6-stellige Produktionsfolge",
+        "rules": "Ziffern 0–9 für strenge nordamerikanische Prüfung"
+      }
+    },
+    "compareTitle": "Nordamerika-Pflichtprüfziffer vs. europäische FIN-Formate",
+    "compareIntro": "Internationale Flottenformulare lehnen oft gültige europäische FINs ab, wenn die nordamerikanische Stelle-9-Prüfung ohne Ausnahme erzwungen wird.",
+    "compareColDimension": "Prüfkriterium",
+    "compareColNorthAmerica": "Nordamerika (49 CFR 565 / FMVSS 115)",
+    "compareColEurope": "Europa (ISO 3779 optionale Prüfziffer)",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "Prüfziffer an Position 9",
+        "northAmerica": "Streng verpflichtend per Modulo-11-Summe (0–9 oder X).",
+        "europe": "Optional; viele EU-Modelle setzen dort ein VDS-Zeichen oder Z."
+      },
+      "regexPattern": {
+        "label": "Formular-Regex-Strategie",
+        "northAmerica": "17-Zeichen-Zeichensatz plus harte Modulo-11-Prüfung.",
+        "europe": "17 Zeichen ohne I/O/Q erzwingen; Modulo-11-Abweichung als Hinweis."
+      },
+      "yearCodeRule": {
+        "label": "Jahrcode an Position 10",
+        "northAmerica": "Pflichtangabe im 30-Jahres-Zyklus (1980–2039).",
+        "europe": "Bei manchen Herstellern optional; teils Platzhalter Z."
+      },
+      "qaRecommendation": {
+        "label": "QA-Testabdeckung",
+        "northAmerica": "Gültige Modulo-11-Codes und gezielte Stelle-9-Fehler testen.",
+        "europe": "Strenge ISO-Prüfziffern und europäische S–Z-Präfixe abdecken."
+      }
+    },
+    "algorithmTitle": "ISO-3779-Modulo-11-Prüfziffernformel",
+    "algorithmBody": "Buchstaben werden festen Ziffern zugeordnet (A–H=1–8, J–N=1–5, P=7, R=9, S–Z=2–9) und mit dem Gewichtsvektor multipliziert. Summe modulo 11 liefert 0–9 oder X bei Rest 10.",
+    "privacyTitle": "Kryptografischer Zufall & lokale Privatsphäre",
+    "privacyBody": "Zufällige Positionen beziehen unverzerrte Ganzzahlen lokal aus window.crypto.getRandomValues(). Keine Präfixe, Stapel oder Prüfnummern verlassen Ihren Browser.",
+    "relatedToolsPrompt": "Benötigen Sie weitere strukturierte Testkennungen?",
+    "linkMacAddress": "Zufälliger MAC-Adressen-Generator",
+    "linkRandomJson": "Zufälliger JSON-Generator",
+    "linkRandomString": "Zufälliger Zeichenketten-Generator",
+    "linkUuid": "Zufälliger UUID-Generator"
+  },
+  "ui": {
+    "disclaimerBadge": "Nur für Test & QA",
+    "disclaimerText": "Erzeugte VINs sind synthetische ISO-3779-Testkennungen ausschließlich für Softwareentwicklung, Versicherungs-/Teileformular-Prüfung und Datenbank-Maskierung.",
+    "modeTabsLabel": "VIN-Werkzeugmodi",
+    "tabGenerate": "Test-VINs erzeugen",
+    "tabValidate": "VIN prüfen & zerlegen",
+    "regionLabel": "Region / WMI-Vorlage",
+    "regionTest": "Synthetische QA-Test-WMI (1XX, WXX...)",
+    "regionNorthAmerica": "Nordamerika-Präfix (1–5)",
+    "regionEurope": "Europa-Präfix (S–Z)",
+    "regionAsia": "Asien-Präfix (J–R)",
+    "regionAny": "Alle Regionen gemischt",
+    "decodedRegionNorthAmerica": "Nordamerika (1–5)",
+    "decodedRegionEurope": "Europa (S–Z)",
+    "decodedRegionAsia": "Asien (J–R)",
+    "decodedRegionAfrica": "Afrika (A–H)",
+    "decodedRegionOceania": "Ozeanien (6–7)",
+    "decodedRegionSouthAmerica": "Südamerika (8–9)",
+    "decodedRegionUnknown": "Unbekannt",
+    "yearLabel": "Modelljahr (Stelle 10)",
+    "yearRandom": "Zufällig (1980–2039)",
+    "customWmiLabel": "Eigenes WMI (Optional)",
+    "customWmiPlaceholder": "z. B. 1TA (3 Zeichen)",
+    "countLabel": "Anzahl (1–100)",
+    "quickCountLabel": "Schnellwahl:",
+    "generateButton": "{count} Test-VINs erzeugen",
+    "isoValidBadge": "ISO-3779-Prüfziffer gültig",
+    "checkDigitFormula": "Gewichtete Summe {sum} mod 11 = {remainder} → Stelle 9: {digit}",
+    "segWmi": "WMI (Stellen 1–3)",
+    "segVds": "VDS (Stellen 4–8)",
+    "segCheckDigit": "Prüfziffer (Stelle 9)",
+    "segYear": "Modelljahrcode (Stelle 10)",
+    "segPlant": "Werkcode (Stelle 11)",
+    "segSerial": "Seriennummer (Stellen 12–17)",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "Prüf (#9)",
+    "segYearShort": "Jahr (#10)",
+    "segPlantShort": "Werk (#11)",
+    "segSerialShort": "Serie (12–17)",
+    "copied": "Kopiert!",
+    "copySingle": "VIN kopieren",
+    "inspectButton": "Im Parser prüfen",
+    "batchHeading": "Erzeugte Test-VINs ({count})",
+    "copyAll": "Alle kopieren",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "exportJson": "JSON exportieren",
+    "copyShort": "Kopieren",
+    "parseShort": "Prüfen",
+    "validatorInputLabel": "Beliebige 17-stellige VIN zum Prüfen und Zerlegen eingeben",
+    "validatorInputPlaceholder": "17-stellige VIN einfügen (z. B. 1TA4B8G28TA104829)",
+    "clearButton": "Leeren",
+    "loadValidSample": "Gültiges Beispiel laden",
+    "loadInvalidSample": "Fehler-Beispiel laden",
+    "statusEmpty": "Geben Sie oben eine 17-stellige VIN ein, um ISO-3779-Aufbau und Prüfziffer an Stelle 9 zu verifizieren.",
+    "statusValidTitle": "Gültige ISO-3779-VIN & Prüfziffer",
+    "statusValidDetail": "Alle 17 Zeichen sind zulässig und Stelle 9 entspricht der gewichteten Summe {sum} mod 11 = {remainder} ({digit}).",
+    "statusCheckMismatchTitle": "Struktur OK — Prüfziffer an Stelle 9 weicht ab",
+    "statusCheckMismatchDetail": "An Stelle 9 steht \"{actual}\", erwartet wird \"{expected}\" (Summe {sum} mod 11 = {remainder}). Hinweis: Manche EU-FINs nutzen keine Pflichtprüfziffer.",
+    "statusFormatErrorTitle": "Ungültiges VIN-Format",
+    "errorLength": "Aktuelle Länge: {length} Zeichen; ISO 3779 verlangt exakt 17 Zeichen.",
+    "errorForbiddenChars": "Enthält nach ISO 3779 verbotene Zeichen: {chars} (I, O und Q sind unzulässig).",
+    "errorInvalidChars": "Enthält ungültige Zeichen: {chars}. Nur 0–9 und A–Z (ohne I, O, Q) erlaubt.",
+    "parseWmiTitle": "WMI (Stellen 1–3)",
+    "parseRegionPrefix": "Region",
+    "parseVdsTitle": "VDS (Stellen 4–8)",
+    "parseVdsHint": "Fahrzeugmerkmale, Karosserie und Motorisierung",
+    "parseCheckTitle": "Prüfziffer (Stelle 9)",
+    "parseCheckExpected": "Erwartete ISO-3779-Prüfziffer: {expected}",
+    "parseCheckPending": "Formatfehler beheben, um Prüfziffer zu berechnen",
+    "parseYearTitle": "Modelljahrcode (Stelle 10)",
+    "parseYearResolved": "Aufgelöstes Jahr: {year} (30-Jahres-Zyklus: {cycle})",
+    "parseYearCycle": "Mögliche Jahre: {cycle}",
+    "parseYearInvalid": "Kein Standard-Jahrcode (I, O, Q, U, Z, 0 ausgeschlossen)",
+    "parsePlantTitle": "Montagewerk (Stelle 11)",
+    "parsePlantHint": "Herstellerseitige Werkskennung",
+    "parseSerialTitle": "Seriennummer (Stellen 12–17)",
+    "parseSerialHint": "Fortlaufende Produktionsnummer",
+    "weightMatrixTitle": "Positionsweise Modulo-11-Gewichtsmatrix",
+    "matrixPos": "Pos",
+    "matrixChar": "Zeichen",
+    "matrixValue": "Wert",
+    "matrixWeight": "Gewicht",
+    "matrixProduct": "Prod."
+  }
+}

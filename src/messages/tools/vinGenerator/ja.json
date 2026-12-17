@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "VIN生成ツール",
+    "secondary": [
+      "ランダムVIN生成",
+      "車台番号ジェネレーター",
+      "VINチェックディジット計算",
+      "VIN検証ツール"
+    ]
+  },
+  "meta": {
+    "title": "VIN生成ツール — ISO 3779 車台番号ジェネレーター・検証",
+    "description": "VIN生成ツール（ISO 3779 準拠）と車台番号ジェネレーター。内蔵 VIN検証ツールで 1〜100 件の有効な 17 桁テスト用 VIN と第 9 桁モジュロ 11 をオフライン生成できます。"
+  },
+  "name": "VIN生成ツール",
+  "title": "VIN生成ツールと ISO 3779 検証・解析",
+  "subtitle": "正しい第 9 桁モジュロ 11 チェックディジットと 1980–2039 年式コードを備えた 17 桁テスト用 VIN を生成し、即座にセグメント分解します。",
+  "directAnswer": "ISO 3779 準拠の VIN生成ツールは、I・O・Q を除外した 17 桁のテスト用車両識別番号と第 9 桁モジュロ 11 チェックディジット（1980–2039 年式対応）を自動作成します。window.crypto.getRandomValues() で送信ゼロのローカル実行に対応し、1〜100 件の一括生成と 6 区分解析が行えます。",
+  "quickFacts": [
+    {
+      "label": "準拠規格",
+      "value": "ISO 3779 / SAE J853（17 桁・I/O/Q 除外）"
+    },
+    {
+      "label": "チェックディジット",
+      "value": "第 9 桁加重モジュロ 11（余り 10 = X）"
+    },
+    {
+      "label": "年式・一括件数",
+      "value": "1980–2039 年式コード・1 回 1〜100 件"
+    },
+    {
+      "label": "乱数とプライバシー",
+      "value": "window.crypto.getRandomValues()・送信 0 件"
+    }
+  ],
+  "features": [
+    "I・O・Q を自動除外した ISO 3779 / SAE J853 準拠の 17 桁テスト用 VIN 生成",
+    "第 9 桁の加重モジュロ 11 チェックディジットをリアルタイム計算し余り 10 を X で強調表示",
+    "QA テスト・北米・欧州・アジアの WMI プリセットおよび 3 桁カスタム WMI 入力に対応",
+    "1980–2039 年の 60 年式コードと 49 CFR 565 準拠の第 7 桁文字種を自動整合",
+    "内蔵 VIN 検証パネルと 6 セグメント解析、17 桁すべての変換値・重み積一覧表を搭載",
+    "最大 100 件の重複なしバッチ生成とワンクリックコピー、TXT / CSV / JSON 出力に対応"
+  ],
+  "sectionTitles": {
+    "quickFacts": "VIN生成ツールの主要仕様",
+    "howTo": "ランダムVIN生成と解析パネルの使い方",
+    "useCases": "ソフトウェア開発・QA テストの活用事例",
+    "faq": "VIN検証ツールとチェックディジットのよくある質問"
+  },
+  "howTo": [
+    {
+      "title": "WMI と年式を選択",
+      "description": "QA・北米・欧州・アジアの WMI プリセット（または任意の 3 桁）と 1980–2039 の年式コードを選びます。"
+    },
+    {
+      "title": "生成して第 9 桁を確認",
+      "description": "1〜100 件を指定して生成。6 区分に色分けされ、第 9 桁モジュロ 11 と加重合計式が表示されます。"
+    },
+    {
+      "title": "出力または解析パネルで検証",
+      "description": "TXT・CSV・JSON で一括出力するか、任意の 17 桁を検証パネルへ送って各桁を確認します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "保険・部品フォームのランダムVIN生成テスト",
+      "description": "見積もりや部品検索フォームで 17 桁正規表現・I/O/Q 制限・第 9 桁チェックを検証します。"
+    },
+    {
+      "title": "DB マスキング向け車台番号ジェネレーター",
+      "description": "検証環境の実車番号を規格整合した架空 17 桁へ置換し、情報漏えいや実車衝突を防ぎます。"
+    },
+    {
+      "title": "API・自動回帰テスト用データ作成",
+      "description": "WMI・VDS・年式・工場別に構造化された最大 100 件の JSON/CSV を単体テストや ETL に投入できます。"
+    },
+    {
+      "title": "不正形式の切り分けと 30 年周期確認",
+      "description": "桁数不足・禁止文字・第 9 桁不一致・1980–2039 周期候補を解析パネルで即時に特定します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "生成されたテスト用 VIN は実在車両に紐づきますか？",
+      "answer": "VIN生成ツールが作成する 17 桁コードは、開発・フォーム検証・DB 匿名化専用の架空テスト識別子であり、実在車両やメーカー記録とは無関係です。"
+    },
+    {
+      "question": "VINチェックディジット計算は第 9 桁をどう求めますか？",
+      "answer": "ISO 3779 では文字を数値へ変換し、重み配列 [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] との積和を 11 で割った余り（0〜9、余り 10 は X）を第 9 桁とします。"
+    },
+    {
+      "question": "内蔵の VIN検証ツールは何をチェックしますか？",
+      "answer": "内蔵の VIN検証ツールは 17 桁長、禁止文字 I・O・Q の有無、第 9 桁モジュロ 11 を再計算し、WMI・VDS・年式・工場・連番へ分解します。"
+    },
+    {
+      "question": "なぜ ISO 3779 では I・O・Q が禁止ですか？",
+      "answer": "ISO 3779 は数字 1・0・9 との誤読を防ぐため全 17 桁で I・O・Q を禁止しています。第 10 桁の年式では U・Z・0 も除外されます。"
+    },
+    {
+      "question": "VIN生成ツールの入力や出力はサーバー送信されますか？",
+      "answer": "生成と検証はすべてブラウザ内で完結し、window.crypto.getRandomValues() で乱数を生成するため外部送信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "ISO 3779 構造と VINチェックディジット計算ガイド",
+    "intro": "ISO 3779 準拠の 17 桁 VIN は 6 区分で構成されます。正規表現や QA テスト設計に以下の表をご活用ください。",
+    "structureTableTitle": "ISO 3779 17 桁構造・重み・年式対照表",
+    "colPosition": "位置",
+    "colSegment": "区分",
+    "colLength": "桁数",
+    "colEncoding": "規則・重み",
+    "colRestrictions": "禁止文字 / 検証",
+    "segments": {
+      "wmi": {
+        "name": "WMI（製造者識別子）",
+        "encoding": "1 桁目地域、2–3 桁目製造者",
+        "rules": "I・O・Q 禁止、テスト用架空記号"
+      },
+      "vds": {
+        "name": "VDS（車両記述）",
+        "encoding": "車種・ボディ・エンジン属性",
+        "rules": "I・O・Q 禁止、7 桁目で 1980–2009/2010–2039 判別"
+      },
+      "checkDigit": {
+        "name": "チェックディジット",
+        "encoding": "0–9 または X（mod 11）",
+        "rules": "北米必須、自身重み 0"
+      },
+      "year": {
+        "name": "年式コード",
+        "encoding": "30 年周期（1980–2039）",
+        "rules": "I・O・Q・U・Z・0 除外"
+      },
+      "plant": {
+        "name": "工場コード",
+        "encoding": "1 桁の工場識別子",
+        "rules": "I・O・Q 禁止、メーカー独自"
+      },
+      "serial": {
+        "name": "シリアル番号",
+        "encoding": "6 桁の連続番号",
+        "rules": "北米厳格検証では数字 0–9"
+      }
+    },
+    "compareTitle": "北米必須チェック vs 欧州任意形式の比較",
+    "compareIntro": "国際フォームで北米の第 9 桁検証を一律強制すると、正当な欧州 VIN を誤拒否する恐れがあります。",
+    "compareColDimension": "比較項目",
+    "compareColNorthAmerica": "北米規格（49 CFR 565）",
+    "compareColEurope": "欧州形式（ISO 3779 任意）",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "第 9 桁検証",
+        "northAmerica": "モジュロ 11 必須（0–9 または X）。",
+        "europe": "任意。VDS 文字や Z を配置する車種あり。"
+      },
+      "regexPattern": {
+        "label": "フォーム検証方針",
+        "northAmerica": "17 桁正規表現＋モジュロ 11 厳格拒否。",
+        "europe": "I/O/Q 除外 17 桁必須、第 9 桁不一致は警告。"
+      },
+      "yearCodeRule": {
+        "label": "第 10 桁年式",
+        "northAmerica": "1980–2039 の 30 年周期コード必須。",
+        "europe": "一部メーカーは任意で固定 Z 使用。"
+      },
+      "qaRecommendation": {
+        "label": "QA テスト範囲",
+        "northAmerica": "正常 mod 11 値と第 9 桁改ざん値を検証。",
+        "europe": "厳格 ISO 値と欧州 S–Z プレフィックスを併用。"
+      }
+    },
+    "algorithmTitle": "ISO 3779 モジュロ 11 計算式",
+    "algorithmBody": "英字を数値（A–H=1–8, J–N=1–5, P=7, R=9, S–Z=2–9）へ変換し固定重みとの積和を 11 で割った余りから 0–9 または X を算出します。",
+    "privacyTitle": "暗号論的乱数とローカル処理",
+    "privacyBody": "window.crypto.getRandomValues() を端末内で実行し、入力・生成・出力の外部送信は一切行いません。",
+    "relatedToolsPrompt": "関連するテスト識別子ツール：",
+    "linkMacAddress": "ランダム MAC アドレス生成",
+    "linkRandomJson": "ランダム JSON 生成",
+    "linkRandomString": "ランダム文字列生成",
+    "linkUuid": "ランダム UUID 生成"
+  },
+  "ui": {
+    "disclaimerBadge": "テスト・QA 専用",
+    "disclaimerText": "生成される VIN はソフトウェア開発・保険/部品フォーム検証・データベースマスキング専用の仮想 ISO 3779 テスト識別子です。実車の登録や不正目的には使用しないでください。",
+    "modeTabsLabel": "VIN ツールモード切替",
+    "tabGenerate": "テスト VIN を生成",
+    "tabValidate": "VIN 検証・セグメント解析",
+    "regionLabel": "地域 / WMI プリセット",
+    "regionTest": "架空 QA テスト WMI（1XX, WXX...）",
+    "regionNorthAmerica": "北米プリセット（1–5）",
+    "regionEurope": "欧州プリセット（S–Z）",
+    "regionAsia": "アジアプリセット（J–R）",
+    "regionAny": "全地域ミックス",
+    "decodedRegionNorthAmerica": "北米（1–5）",
+    "decodedRegionEurope": "欧州（S–Z）",
+    "decodedRegionAsia": "アジア（J–R）",
+    "decodedRegionAfrica": "アフリカ（A–H）",
+    "decodedRegionOceania": "オセアニア（6–7）",
+    "decodedRegionSouthAmerica": "南米（8–9）",
+    "decodedRegionUnknown": "不明",
+    "yearLabel": "モデル年式（第 10 桁）",
+    "yearRandom": "ランダム（1980–2039）",
+    "customWmiLabel": "カスタム WMI（任意）",
+    "customWmiPlaceholder": "例: 1TA（3 桁）",
+    "countLabel": "一括生成件数（1–100）",
+    "quickCountLabel": "クイック件数：",
+    "generateButton": "テスト VIN を {count} 件生成",
+    "isoValidBadge": "ISO 3779 チェックディジット有効",
+    "checkDigitFormula": "加重合計 {sum} mod 11 = {remainder} → 第 9 桁: {digit}",
+    "segWmi": "WMI 製造者識別子（第 1–3 桁）",
+    "segVds": "VDS 車両記述（第 4–8 桁）",
+    "segCheckDigit": "チェックディジット（第 9 桁）",
+    "segYear": "モデル年式コード（第 10 桁）",
+    "segPlant": "工場コード（第 11 桁）",
+    "segSerial": "シリアル番号（第 12–17 桁）",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "検査 (#9)",
+    "segYearShort": "年式 (#10)",
+    "segPlantShort": "工場 (#11)",
+    "segSerialShort": "連番 (12–17)",
+    "copied": "コピー完了！",
+    "copySingle": "VIN をコピー",
+    "inspectButton": "解析パネルで検証",
+    "batchHeading": "生成済みテスト VIN（{count} 件）",
+    "copyAll": "すべてコピー",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "exportJson": "JSON 出力",
+    "copyShort": "コピー",
+    "parseShort": "解析",
+    "validatorInputLabel": "検証・解析したい 17 桁の VIN を入力",
+    "validatorInputPlaceholder": "17 桁の VIN を貼り付け（例: 1TA4B8G28TA104829）",
+    "clearButton": "クリア",
+    "loadValidSample": "有効サンプル読込",
+    "loadInvalidSample": "不一致サンプル読込",
+    "statusEmpty": "上の入力欄に 17 桁の VIN を入力すると、ISO 3779 構造と第 9 桁チェックディジットを即座に検証します。",
+    "statusValidTitle": "有効な ISO 3779 VIN およびチェックディジット",
+    "statusValidDetail": "17 桁すべての文字が有効で、第 9 桁は加重合計 {sum} mod 11 = {remainder}（{digit}）と一致しています。",
+    "statusCheckMismatchTitle": "構造は有効 — 第 9 桁チェックディジット不一致",
+    "statusCheckMismatchDetail": "第 9 桁は「{actual}」ですが、計算上の期待値は「{expected}」です（加重合計 {sum} mod 11 = {remainder}）。※一部の欧州車 VIN は第 9 桁を必須としません。",
+    "statusFormatErrorTitle": "無効な VIN フォーマット",
+    "errorLength": "文字数が {length} 桁です。ISO 3779 規格では厳密に 17 桁が必要です。",
+    "errorForbiddenChars": "ISO 3779 禁止文字が含まれています: {chars}（I・O・Q は使用不可）。",
+    "errorInvalidChars": "未対応文字が含まれています: {chars}。0–9 と I・O・Q を除く A–Z のみ使用できます。",
+    "parseWmiTitle": "WMI 製造者識別子（第 1–3 桁）",
+    "parseRegionPrefix": "地域",
+    "parseVdsTitle": "VDS 車両記述（第 4–8 桁）",
+    "parseVdsHint": "車種・ボディ形状・エンジン等の仕様属性",
+    "parseCheckTitle": "チェックディジット（第 9 桁）",
+    "parseCheckExpected": "ISO 3779 期待値: {expected}",
+    "parseCheckPending": "フォーマットエラーを修正すると計算されます",
+    "parseYearTitle": "モデル年式コード（第 10 桁）",
+    "parseYearResolved": "推定年式: {year}（30 年周期: {cycle}）",
+    "parseYearCycle": "候補年式: {cycle}",
+    "parseYearInvalid": "標準年式コードではありません（I・O・Q・U・Z・0 は除外）",
+    "parsePlantTitle": "組立工場（第 11 桁）",
+    "parsePlantHint": "メーカー割り当ての生産工場コード",
+    "parseSerialTitle": "製造シリアル番号（第 12–17 桁）",
+    "parseSerialHint": "車両の連続製造番号セグメント",
+    "weightMatrixTitle": "桁別変換値・モジュロ 11 重み積一覧",
+    "matrixPos": "位置",
+    "matrixChar": "文字",
+    "matrixValue": "変換値",
+    "matrixWeight": "重み",
+    "matrixProduct": "積"
+  }
+}

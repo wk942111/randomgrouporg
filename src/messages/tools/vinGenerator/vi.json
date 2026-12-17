@@ -1,0 +1,269 @@
+{
+  "seoKeywords": {
+    "primary": "tạo mã VIN",
+    "secondary": [
+      "tạo số VIN ngẫu nhiên",
+      "tạo số khung giả lập",
+      "tính ký tự kiểm tra VIN",
+      "kiểm tra mã VIN"
+    ]
+  },
+  "meta": {
+    "title": "Tạo Mã VIN ISO 3779 — Tạo Số VIN Ngẫu Nhiên & Kiểm Tra",
+    "description": "Công cụ tạo mã VIN chuẩn ISO 3779 miễn phí kèm kiểm tra mã VIN trực tiếp. Sinh 1–100 mã 17 ký tự hợp lệ mod 11 ngoại tuyến ngay trên trình duyệt."
+  },
+  "name": "Tạo mã VIN",
+  "title": "Công Cụ Tạo Mã VIN & Kiểm Tra ISO 3779",
+  "subtitle": "Sinh mã VIN thử nghiệm 17 ký tự hợp lệ theo chuẩn modulo 11, mã năm sản xuất (1980–2039) và tách 6 phân đoạn tức thì.",
+  "directAnswer": "Công cụ tạo mã VIN chuẩn ISO 3779 sinh số nhận dạng xe thử nghiệm 17 ký tự hợp lệ với ký tự kiểm tra vị trí 9 theo modulo 11 và mã năm 1980–2039. Mọi bước chạy cục bộ bằng window.crypto.getRandomValues(), không tải dữ liệu lên máy chủ, hỗ trợ lô 1–100 mã và phân tách cho QA.",
+  "quickFacts": [
+    {
+      "label": "Tiêu chuẩn",
+      "value": "ISO 3779 / SAE J853 (17 ký tự, bỏ I/O/Q)"
+    },
+    {
+      "label": "Ký tự kiểm tra",
+      "value": "Vị trí 9 trọng số mod 11 (dư 10 = X)"
+    },
+    {
+      "label": "Năm & Số lượng",
+      "value": "Mã năm 1980–2039 · 1–100 mã mỗi lần"
+    },
+    {
+      "label": "Bảo mật & Xử lý",
+      "value": "window.crypto.getRandomValues() · 0 tải lên"
+    }
+  ],
+  "features": [
+    "Sinh chuẩn xác 17 ký tự ISO 3779 / SAE J853 và tự động loại bỏ các chữ cái cấm I, O, Q",
+    "Tính trực tiếp ký tự kiểm tra vị trí 9 theo tổng trọng số modulo 11 và đánh dấu phần dư 10 là X",
+    "Chọn nhanh tiền tố WMI theo khu vực (QA giả lập, Bắc Mỹ, Châu Âu, Châu Á) hoặc nhập WMI 3 ký tự",
+    "Hỗ trợ đầy đủ 60 mã năm sản xuất 1980–2039 đồng bộ ký tự vị trí 7 theo chuẩn 49 CFR 565",
+    "Tích hợp bộ kiểm tra VIN và trình tách 6 phân đoạn kèm bảng trọng số 17 vị trí chi tiết",
+    "Sinh hàng loạt tới 100 mã không trùng lặp, sao chép một chạm và xuất TXT, CSV, JSON"
+  ],
+  "sectionTitles": {
+    "quickFacts": "Thông Số Kỹ Thuật Bộ Tạo Mã VIN",
+    "howTo": "Hướng Dẫn Tạo Số VIN Ngẫu Nhiên & Phân Tích",
+    "useCases": "Ứng Dụng Kiểm Thử Phần Mềm và QA",
+    "faq": "Câu Hỏi Về Kiểm Tra Mã VIN và Modulo 11"
+  },
+  "howTo": [
+    {
+      "title": "Chọn WMI và Năm",
+      "description": "Chọn tiền tố WMI (QA, Bắc Mỹ, Châu Âu, Châu Á) hoặc nhập 3 ký tự, rồi chọn năm 1980–2039."
+    },
+    {
+      "title": "Sinh Lô và Xem Vị Trí 9",
+      "description": "Đặt 1–100 mã rồi nhấn tạo. Kết quả tô màu 6 đoạn và nổi bật checksum mod 11."
+    },
+    {
+      "title": "Tách Trường hoặc Xuất Tệp",
+      "description": "Sao chép, xuất TXT/CSV/JSON hoặc mở mã 17 ký tự trong trình kiểm tra trực tiếp."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kiểm Thử Form Với Tạo Số VIN Ngẫu Nhiên",
+      "description": "Thử nghiệm form bảo hiểm và phụ tùng trước regex 17 ký tự, lọc I/O/Q và checksum vị trí 9."
+    },
+    {
+      "title": "Ẩn Danh DB Bằng Tạo Số Khung Giả Lập",
+      "description": "Thay số khung thật trong staging bằng mã tổng hợp đúng chuẩn, không trùng xe thật."
+    },
+    {
+      "title": "Kiểm Thử API và Hồi Quy",
+      "description": "Xuất tối đa 100 bản ghi JSON/CSV tách sẵn WMI, VDS, năm và nhà máy cho unit test và ETL."
+    },
+    {
+      "title": "Gỡ Lỗi Checksum và Chu Kỳ 30 Năm",
+      "description": "Dán chuỗi lỗi để phát hiện sai độ dài, ký tự cấm I/O/Q, sai vị trí 9 và chu kỳ 1980–2039."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mã sinh ra có thuộc xe thật không?",
+      "answer": "Mọi mã từ công cụ tạo mã VIN đều là dữ liệu giả lập hợp lệ chỉ dùng cho QA, thử form và ẩn danh DB, không liên kết xe thật."
+    },
+    {
+      "question": "Bộ tính ký tự kiểm tra VIN hoạt động ra sao?",
+      "answer": "ISO 3779 đổi chữ thành số, nhân 17 vị trí với [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2] rồi lấy dư chia 11: 0–9 giữ nguyên, dư 10 là X."
+    },
+    {
+      "question": "Trình kiểm tra mã VIN xác minh điều gì?",
+      "answer": "Trình kiểm tra mã VIN duyệt độ dài 17 ký tự, chặn I/O/Q, tính lại mod 11 vị trí 9 và tách WMI, VDS, năm, nhà máy, số sê-ri."
+    },
+    {
+      "question": "Vì sao ISO 3779 cấm I, O và Q?",
+      "answer": "ISO 3779 loại bỏ I, O, Q ở cả 17 vị trí để tránh nhầm với số 1, 0, 9. Vị trí 10 loại thêm U, Z và 0."
+    },
+    {
+      "question": "Công cụ tạo mã VIN có gửi dữ liệu lên máy chủ không?",
+      "answer": "Mọi thao tác chạy 100% cục bộ bằng window.crypto.getRandomValues(). Không có mã hay tệp nào rời khỏi thiết bị."
+    }
+  ],
+  "guide": {
+    "title": "Cấu Trúc ISO 3779 & Tính Ký Tự Kiểm Tra VIN",
+    "intro": "Mã VIN 17 ký tự chuẩn ISO 3779 gồm 6 đoạn cố định. Tra cứu hai bảng dưới đây khi viết regex và kịch bản QA.",
+    "structureTableTitle": "Cấu Trúc 17 Vị Trí ISO 3779 & Trọng Số",
+    "colPosition": "Vị trí",
+    "colSegment": "Đoạn",
+    "colLength": "Số ký tự",
+    "colEncoding": "Quy tắc & Trọng số",
+    "colRestrictions": "Hạn chế / Kiểm tra",
+    "segments": {
+      "wmi": {
+        "name": "WMI (Nhà sản xuất)",
+        "encoding": "Vị trí 1 khu vực, 2–3 hãng",
+        "rules": "Cấm I, O, Q; tiền tố QA giả lập"
+      },
+      "vds": {
+        "name": "VDS (Mô tả xe)",
+        "encoding": "Mẫu xe, thân, động cơ",
+        "rules": "Cấm I, O, Q; vị trí 7 số (1980–2009) hoặc chữ (2010–2039)"
+      },
+      "checkDigit": {
+        "name": "Ký tự kiểm tra",
+        "encoding": "0–9 hoặc X (mod 11)",
+        "rules": "Bắt buộc ở Bắc Mỹ; trọng số 0"
+      },
+      "year": {
+        "name": "Mã năm",
+        "encoding": "Chu kỳ 30 năm (1980–2039)",
+        "rules": "Bỏ I, O, Q, U, Z và số 0"
+      },
+      "plant": {
+        "name": "Nhà máy",
+        "encoding": "1 ký tự nhà máy",
+        "rules": "Cấm I, O, Q; hãng tự quy định"
+      },
+      "serial": {
+        "name": "Số thứ tự",
+        "encoding": "6 chữ số sản xuất",
+        "rules": "Số 0–9 cho chuẩn Bắc Mỹ"
+      }
+    },
+    "compareTitle": "Checksum Bắt Buộc Bắc Mỹ vs Châu Âu",
+    "compareIntro": "Form quốc tế dễ từ chối mã Châu Âu hợp lệ nếu ép buộc checksum vị trí 9 của Bắc Mỹ.",
+    "compareColDimension": "Tiêu chí",
+    "compareColNorthAmerica": "Bắc Mỹ (49 CFR 565)",
+    "compareColEurope": "Châu Âu (ISO 3779 Tùy Chọn)",
+    "compareRows": {
+      "pos9Rule": {
+        "label": "Vị trí 9",
+        "northAmerica": "Bắt buộc mod 11 (0–9 hoặc X).",
+        "europe": "Tùy chọn; thường dùng VDS hoặc Z."
+      },
+      "regexPattern": {
+        "label": "Regex Form",
+        "northAmerica": "17 ký tự hợp lệ kèm chặn mod 11.",
+        "europe": "17 ký tự bỏ I/O/Q; lệch mod 11 chỉ cảnh báo."
+      },
+      "yearCodeRule": {
+        "label": "Mã năm vị trí 10",
+        "northAmerica": "Bắt buộc theo chu kỳ 1980–2039.",
+        "europe": "Tùy chọn; có thể dùng chữ Z."
+      },
+      "qaRecommendation": {
+        "label": "Kiểm thử QA",
+        "northAmerica": "Thử mã mod 11 đúng và lỗi vị trí 9.",
+        "europe": "Thử cả chuẩn ISO và tiền tố S–Z."
+      }
+    },
+    "algorithmTitle": "Công Thức Modulo 11 ISO 3779",
+    "algorithmBody": "Đổi chữ sang số (A–H=1–8, J–N=1–5, P=7, R=9, S–Z=2–9), nhân mảng trọng số rồi chia 11 lấy dư: 0–9 giữ nguyên, 10 thành X.",
+    "privacyTitle": "Ngẫu Nhiên Mật Mã & Riêng Tư Cục Bộ",
+    "privacyBody": "Vị trí ngẫu nhiên lấy từ window.crypto.getRandomValues() trong trình duyệt, không ghi log hay tải lên máy chủ.",
+    "relatedToolsPrompt": "Công cụ tạo định danh thử nghiệm khác:",
+    "linkMacAddress": "Tạo Địa Chỉ MAC",
+    "linkRandomJson": "Tạo JSON Ngẫu Nhiên",
+    "linkRandomString": "Tạo Chuỗi Ngẫu Nhiên",
+    "linkUuid": "Tạo UUID Ngẫu Nhiên"
+  },
+  "ui": {
+    "disclaimerBadge": "Chỉ Dùng Cho QA & Kiểm Thử",
+    "disclaimerText": "Các mã VIN sinh ra là định danh thử nghiệm ISO 3779 giả lập dành riêng cho phát triển phần mềm, kiểm thử biểu mẫu bảo hiểm/phụ tùng và ẩn danh cơ sở dữ liệu.",
+    "modeTabsLabel": "Chế độ công cụ VIN",
+    "tabGenerate": "Sinh Mã VIN Thử Nghiệm",
+    "tabValidate": "Kiểm Tra & Tách Mã VIN",
+    "regionLabel": "Khu Vực / Tiền Tố WMI",
+    "regionTest": "WMI QA Giả Lập (1XX, WXX...)",
+    "regionNorthAmerica": "Tiền tố Bắc Mỹ (1–5)",
+    "regionEurope": "Tiền tố Châu Âu (S–Z)",
+    "regionAsia": "Tiền tố Châu Á (J–R)",
+    "regionAny": "Trộn Tất Cả Khu Vực",
+    "decodedRegionNorthAmerica": "Bắc Mỹ (1–5)",
+    "decodedRegionEurope": "Châu Âu (S–Z)",
+    "decodedRegionAsia": "Châu Á (J–R)",
+    "decodedRegionAfrica": "Châu Phi (A–H)",
+    "decodedRegionOceania": "Châu Đại Dương (6–7)",
+    "decodedRegionSouthAmerica": "Nam Mỹ (8–9)",
+    "decodedRegionUnknown": "Không xác định",
+    "yearLabel": "Năm Sản Xuất (Vị trí 10)",
+    "yearRandom": "Ngẫu nhiên (1980–2039)",
+    "customWmiLabel": "WMI Tùy Chỉnh (Không bắt buộc)",
+    "customWmiPlaceholder": "vd: 1TA (3 ký tự)",
+    "countLabel": "Số Lượng Lô (1–100)",
+    "quickCountLabel": "Chọn nhanh:",
+    "generateButton": "Tạo {count} Mã VIN Thử Nghiệm",
+    "isoValidBadge": "Ký Tự Kiểm Tra ISO 3779 Hợp Lệ",
+    "checkDigitFormula": "Tổng trọng số {sum} mod 11 = {remainder} → Vị trí 9: {digit}",
+    "segWmi": "WMI (Vị trí 1–3)",
+    "segVds": "VDS (Vị trí 4–8)",
+    "segCheckDigit": "Ký tự kiểm tra (Vị trí 9)",
+    "segYear": "Mã năm (Vị trí 10)",
+    "segPlant": "Nhà máy (Vị trí 11)",
+    "segSerial": "Số sê-ri (Vị trí 12–17)",
+    "segWmiShort": "WMI (1–3)",
+    "segVdsShort": "VDS (4–8)",
+    "segCheckShort": "Check (#9)",
+    "segYearShort": "Năm (#10)",
+    "segPlantShort": "Nhà máy (#11)",
+    "segSerialShort": "Sê-ri (12–17)",
+    "copied": "Đã chép!",
+    "copySingle": "Chép VIN",
+    "inspectButton": "Mở Trong Bộ Tách",
+    "batchHeading": "Mã VIN Thử Nghiệm Đã Tạo ({count})",
+    "copyAll": "Chép Tất Cả",
+    "exportTxt": "Xuất TXT",
+    "exportCsv": "Xuất CSV",
+    "exportJson": "Xuất JSON",
+    "copyShort": "Chép",
+    "parseShort": "Tách",
+    "validatorInputLabel": "Nhập bất kỳ mã VIN 17 ký tự nào để kiểm tra và phân tách",
+    "validatorInputPlaceholder": "Dán mã VIN 17 ký tự (vd: 1TA4B8G28TA104829)",
+    "clearButton": "Xóa",
+    "loadValidSample": "Nạp Mẫu Hợp Lệ",
+    "loadInvalidSample": "Nạp Mẫu Sai Checksum",
+    "statusEmpty": "Nhập mã VIN 17 ký tự ở trên để kiểm tra cấu trúc ISO 3779 và ký tự kiểm tra vị trí 9.",
+    "statusValidTitle": "Mã VIN & Ký Tự Kiểm Tra ISO 3779 Hợp Lệ",
+    "statusValidDetail": "Cả 17 ký tự đều hợp lệ và vị trí 9 khớp tổng trọng số {sum} mod 11 = {remainder} ({digit}).",
+    "statusCheckMismatchTitle": "Cấu Trúc Đúng — Sai Ký Tự Kiểm Tra Vị Trí 9",
+    "statusCheckMismatchDetail": "Vị trí 9 hiện là \"{actual}\", giá trị đúng phải là \"{expected}\" (tổng {sum} mod 11 = {remainder}). Lưu ý: một số VIN Châu Âu không bắt buộc checksum.",
+    "statusFormatErrorTitle": "Định Dạng VIN Không Hợp Lệ",
+    "errorLength": "Độ dài hiện tại là {length} ký tự; ISO 3779 yêu cầu đúng 17 ký tự.",
+    "errorForbiddenChars": "Chứa chữ cái cấm theo ISO 3779: {chars} (không được dùng I, O, Q).",
+    "errorInvalidChars": "Chứa ký tự không hợp lệ: {chars}. Chỉ chấp nhận 0–9 và A–Z (trừ I, O, Q).",
+    "parseWmiTitle": "WMI (Vị trí 1–3)",
+    "parseRegionPrefix": "Khu vực",
+    "parseVdsTitle": "VDS (Vị trí 4–8)",
+    "parseVdsHint": "Thuộc tính dòng xe, kiểu thân và động cơ",
+    "parseCheckTitle": "Ký Tự Kiểm Tra (Vị trí 9)",
+    "parseCheckExpected": "Giá trị ISO 3779 kỳ vọng: {expected}",
+    "parseCheckPending": "Sửa lỗi định dạng để tính checksum",
+    "parseYearTitle": "Mã Năm Sản Xuất (Vị trí 10)",
+    "parseYearResolved": "Năm xác định: {year} (chu kỳ 30 năm: {cycle})",
+    "parseYearCycle": "Các năm khả dĩ: {cycle}",
+    "parseYearInvalid": "Không phải mã năm chuẩn (loại I, O, Q, U, Z, 0)",
+    "parsePlantTitle": "Nhà Máy Lắp Ráp (Vị trí 11)",
+    "parsePlantHint": "Mã nhà máy do hãng sản xuất chỉ định",
+    "parseSerialTitle": "Số Thứ Tự (Vị trí 12–17)",
+    "parseSerialHint": "Chuỗi số thứ tự xuất xưởng",
+    "weightMatrixTitle": "Bảng Trọng Số Modulo 11 Từng Vị Trí",
+    "matrixPos": "Vị trí",
+    "matrixChar": "Ký tự",
+    "matrixValue": "Giá trị",
+    "matrixWeight": "Trọng số",
+    "matrixProduct": "Tích"
+  }
+}
