@@ -1,0 +1,260 @@
+{
+  "name": "Random Year Generator",
+  "summary": "Pick unbiased BC or AD years with Gregorian leap-year filters, century and zodiac tags, timeline quiz mode, and instant CSV export.",
+  "seoKeywords": {
+    "primary": "random year generator",
+    "secondary": [
+      "random year picker",
+      "leap year generator",
+      "historical year generator",
+      "random decade picker"
+    ]
+  },
+  "meta": {
+    "title": "Random Year Generator & Random Year Picker (BC to AD)",
+    "description": "Free random year generator and leap year generator for BC or AD spans. Filter leap years, label centuries and zodiacs, run timeline quizzes, export CSV."
+  },
+  "title": "Random Year Generator",
+  "subtitle": "Draw unbiased BC or AD years from any span with strict Gregorian leap-year filtering, zodiac tags, and classroom timeline quiz mode.",
+  "sectionTitles": {
+    "quickFacts": "Random Year Generator Specifications",
+    "howTo": "How to Use the Random Year Picker",
+    "useCases": "Historical Year Generator & Random Decade Picker Uses",
+    "faq": "Leap Year Generator & Calendar FAQ"
+  },
+  "directAnswer": "This random year generator draws 1 to 50 unbiased historical years across any custom BC or AD range from 9999 BC to 9999 AD using browser Web Crypto rejection sampling. It enforces strict Gregorian leap-year rules, skips Year 0 between 1 BC and 1 AD, labels centuries and zodiacs, and runs 100% locally with zero uploads.",
+  "features": [
+    "Custom BC and AD ranges up to 9999 with automatic Year-0 gap handling",
+    "One-click presets for 1980s, 1990s, 2000s, 20th century, last 100 years, and ancient-to-medieval eras",
+    "Strict proleptic Gregorian leap-year filter, unique no-repeat draws, and chronological sorting",
+    "Classroom historical timeline quiz mode with one-click hide and reveal for century and leap badges",
+    "Instant newline list copy, structured CSV copy, and local UTF-8 CSV file download"
+  ],
+  "quickFacts": [
+    {
+      "label": "Batch Capacity",
+      "value": "1 to 50 years per draw"
+    },
+    {
+      "label": "Supported Span",
+      "value": "9999 BC to 9999 AD (19,998 years)"
+    },
+    {
+      "label": "Calendar Rule",
+      "value": "97 leap years per 400-year Gregorian cycle"
+    },
+    {
+      "label": "Random Engine",
+      "value": "window.crypto.getRandomValues() locally"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select a decade preset or custom BC/AD bounds",
+      "description": "Tap a preset like 1980s, 20th Century, or Ancient–Medieval, or enter start and end years with BC/AD toggles. The header shows exact span and leap-year count live."
+    },
+    {
+      "title": "Set quantity, leap-year filter, and sort order",
+      "description": "Pick 1 to 50 draws, toggle leap-years-only or unique sampling without replacement, and choose random, oldest-first, or newest-first sorting before generating."
+    },
+    {
+      "title": "Review tags, run timeline quiz mode, or export",
+      "description": "Check each year's century, Gregorian leap status, and 12-animal zodiac cycle, switch to Classroom Timeline Quiz to mask and reveal answers, or download CSV locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Classroom drills with a historical year generator",
+      "description": "History teachers draw 5 to 10 years across ancient or modern spans, open Timeline Quiz mode with masked labels, and ask students to name each century and leap status."
+    },
+    {
+      "title": "Nostalgia trivia using a random decade picker",
+      "description": "Quiz hosts and podcasters tap 1980s, 1990s, or 2000s presets without repeats to pick fair years for music charts, films, and sports trivia rounds."
+    },
+    {
+      "title": "Calendar edge testing via a leap year generator",
+      "description": "QA engineers toggle the Gregorian leap filter across 1800 to 2100 to verify that 1900 and 2100 are excluded while 2000 and 2024 pass 400-year divisibility."
+    },
+    {
+      "title": "World-building with a random year picker",
+      "description": "Novelists and RPG gamemasters generate sorted unique timelines with sexagenary zodiac markers to structure dynasties, chronicles, and time-travel arcs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random year generator handle ranges crossing 1 BC to 1 AD?",
+      "answer": "The random year generator converts historical BC and AD inputs into continuous astronomical years where 1 BC equals 0 and 1 AD equals 1, removing Year 0 from sampling. A span from 500 BC to 500 AD therefore contains exactly 1,000 uniform years."
+    },
+    {
+      "question": "What rules does the leap year generator apply for century years?",
+      "answer": "The leap year generator uses the strict proleptic Gregorian rule: an astronomical year is leap when divisible by 4 and not 100, or divisible by 400. Thus 2000 and 2024 are leap years, while 1700, 1800, 1900, and 2100 remain common."
+    },
+    {
+      "question": "How does the random year picker avoid duplicates and bias?",
+      "answer": "The random year picker reads 32-bit integers from window.crypto.getRandomValues() with rejection sampling to eliminate modulo bias. When No Repeats is enabled, partial Fisher-Yates shuffling draws distinct years without replacement."
+    },
+    {
+      "question": "Can teachers use this historical year generator for timeline quizzes?",
+      "answer": "Classroom Timeline Quiz mode sorts every drawn batch chronologically along a vertical axis. One-click controls mask or reveal every century badge, zodiac sign, and leap indicator globally or card by card."
+    },
+    {
+      "question": "Does the random decade picker upload ranges or CSV files?",
+      "answer": "Every preset draw, zodiac conversion, and CSV export executes strictly inside your local browser memory with zero server requests and zero data uploads."
+    }
+  ],
+  "guide": {
+    "title": "Calendar Rules & Era Reference Guide",
+    "intro": "Knowing the 400-year Gregorian leap cycle, Year-0 continuity, and year vs. full-date granularity helps teachers, writers, and QA teams choose accurate intervals.",
+    "eraTableTitle": "Gregorian Leap-Year Rules & Historical Era Ranges",
+    "colStage": "Era or Calendar Rule",
+    "colRange": "Year Span",
+    "colSpan": "Total Years",
+    "colLeapFeature": "Gregorian Leap Pattern",
+    "colScenario": "Common Draw Uses",
+    "eras": {
+      "gregorianCycle": {
+        "name": "Full Gregorian Cycle",
+        "leapFeature": "Exactly 97 leap years; ÷4 not ÷100, or ÷400 (1900 common, 2000 leap)",
+        "scenario": "Calendar QA validation and leap-year math drills"
+      },
+      "ancientClassical": {
+        "name": "Classical Antiquity",
+        "leapFeature": "243 proleptic leap years; 1 BC maps to astronomical 0 with no Year 0",
+        "scenario": "Ancient history timelines and dynasty quizzes"
+      },
+      "medieval": {
+        "name": "Medieval Era",
+        "leapFeature": "242 proleptic leap years across ten full centuries",
+        "scenario": "Historical RPG world-building and chronicle prompts"
+      },
+      "earlyModern": {
+        "name": "Early Modern Era",
+        "leapFeature": "97 leap years; Gregorian reform began in 1582, skipping 1700, 1800, 1900",
+        "scenario": "Exploration, Enlightenment, and industrial timeline study"
+      },
+      "twentiethCentury": {
+        "name": "20th Century",
+        "leapFeature": "25 leap years because 2000 is divisible by 400",
+        "scenario": "Decade trivia, archival prompts, and modern history"
+      },
+      "modernDecades": {
+        "name": "21st Century (to 2026)",
+        "leapFeature": "6 leap years so far: 2004, 2008, 2012, 2016, 2020, 2024",
+        "scenario": "Recent pop-culture trivia and annual retrospectives"
+      }
+    },
+    "compareTitle": "Random Year Draw vs. Full Random Date Draw",
+    "compareIntro": "Matching temporal granularity removes month-day noise in macro history tasks while preserving exact dates for scheduling tests.",
+    "compareColDimension": "Comparison Factor",
+    "compareColYear": "Year-Level Generator (This Tool)",
+    "compareColDate": "Full Date Generator (Year-Month-Day)",
+    "compareRows": {
+      "granularity": {
+        "label": "Time Granularity",
+        "yearTool": "Macro BC/AD years with century, leap, and zodiac labels",
+        "dateTool": "Exact calendar days with month, day number, and weekday"
+      },
+      "calendarEdge": {
+        "label": "Calendar Boundaries",
+        "yearTool": "Skips Year 0 (1 BC to 1 AD) and filters 400-year Gregorian leaps",
+        "dateTool": "Handles 28/29/30/31-day months and February 29 validity"
+      },
+      "bestFor": {
+        "label": "Best Suited For",
+        "yearTool": "History timeline quizzes, decade trivia, and fiction eras",
+        "dateTool": "Scheduling simulations, QA date-picker tests, and birthdays"
+      }
+    },
+    "algorithmTitle": "Gregorian Leap Rule & No-Year-0 Mapping",
+    "algorithmBody": "Historical chronology jumps directly from 1 BC to 1 AD. BC years map internally to 1 minus year for contiguous intervals before applying strict Gregorian divisibility.",
+    "sample1900": "Common (÷100, not ÷400)",
+    "sample2000": "Leap year (÷400)",
+    "sampleZeroGap": "1-year step (no Year 0)",
+    "privacyTitle": "Web Crypto Rejection Sampling & Zero-Upload Privacy",
+    "privacyBody": "Every year index is sampled locally via window.crypto.getRandomValues() with rejection sampling to eliminate modulo bias. No range, quiz state, or CSV export ever leaves your browser.",
+    "relatedToolsPrompt": "Explore related date and number tools:",
+    "linkDateGenerator": "Random Date Generator",
+    "linkBirthdayGenerator": "Random Birthday Generator",
+    "linkRomanNumeral": "Random Roman Numeral Generator",
+    "linkNumberGenerator": "Random Number Generator"
+  },
+  "ui": {
+    "presetsLabel": "Era & Decade Presets",
+    "rangeSummary": "{total} years in range · {leaps} leap years",
+    "presets": {
+      "1980s": "1980s (1980–1989)",
+      "1990s": "1990s (1990–1999)",
+      "2000s": "2000s (2000–2009)",
+      "20thCentury": "20th Century (1901–2000)",
+      "last100": "Last 100 Years (1927–2026)",
+      "ancientMedieval": "Ancient–Medieval (500 BC–1500 AD)"
+    },
+    "startYearLabel": "Start Year",
+    "startEraLabel": "Start Year Era",
+    "endYearLabel": "End Year",
+    "endEraLabel": "End Year Era",
+    "eraBC": "BC",
+    "eraAD": "AD",
+    "yearBCFormat": "{year} BC",
+    "yearADFormat": "{year} AD",
+    "centuryBCFormat": "Century {century} BC",
+    "centuryADFormat": "Century {century} AD",
+    "noYearZeroNote": "Historical chronology skips Year 0: 1 BC transitions directly to 1 AD with continuous unbiased sampling.",
+    "countLabel": "Quantity (1–50)",
+    "filtersLabel": "Sampling Filters",
+    "leapOnlyLabel": "Leap years only (strict Gregorian rule)",
+    "noRepeatsLabel": "Exclude duplicates (no replacement)",
+    "sortLabel": "Result Order",
+    "sortOptions": {
+      "random": "Random",
+      "asc": "Oldest First",
+      "desc": "Newest First"
+    },
+    "generateButton": "Generate Random Years",
+    "viewModeLabel": "Display Mode",
+    "viewCards": "Year Cards",
+    "viewTimelineQuiz": "Timeline Quiz Mode",
+    "errors": {
+      "invalidRange": "Start year must be earlier than or equal to end year.",
+      "noLeapYears": "No Gregorian leap years exist in the selected range."
+    },
+    "uniqueCapNotice": "No-repeat mode capped the batch to all {actual} matching years in your range.",
+    "resultCountLabel": "{count} years generated",
+    "leapCountInBatch": "{count} leap years",
+    "copyListButton": "Copy List",
+    "copyCsvButton": "Copy CSV",
+    "downloadCsvButton": "Download CSV",
+    "copiedFeedback": "Copied!",
+    "leapBadge": "Leap Year",
+    "commonYearBadge": "Common Year",
+    "metaCentury": "Century",
+    "metaZodiac": "Zodiac / Cycle",
+    "quizBannerTitle": "Classroom Historical Timeline Quiz",
+    "quizBannerDesc": "Years are sorted chronologically. Hide century and leap-year badges to quiz students, then reveal answers one by one or all at once.",
+    "quizMaskAll": "Mask All",
+    "quizRevealAll": "Reveal All",
+    "quizHiddenPlaceholder": "Century & leap status hidden",
+    "quizRevealOne": "Reveal",
+    "quizHideOne": "Hide",
+    "csvHeaderYear": "Year",
+    "csvHeaderEra": "Era",
+    "csvHeaderCentury": "Century",
+    "csvHeaderLeap": "Leap Status",
+    "csvHeaderZodiac": "Zodiac",
+    "csvHeaderSexagenary": "Sexagenary Cycle",
+    "zodiacs": {
+      "rat": "Rat",
+      "ox": "Ox",
+      "tiger": "Tiger",
+      "rabbit": "Rabbit",
+      "dragon": "Dragon",
+      "snake": "Snake",
+      "horse": "Horse",
+      "goat": "Goat",
+      "monkey": "Monkey",
+      "rooster": "Rooster",
+      "dog": "Dog",
+      "pig": "Pig"
+    }
+  }
+}

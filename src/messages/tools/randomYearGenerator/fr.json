@@ -1,0 +1,260 @@
+{
+  "name": "Générateur d'Années",
+  "summary": "Tirez des années av. J.-C. ou apr. J.-C. sans biais avec filtre bissextile grégorien, siècle et zodiaque, mode quiz frise chronologique et export CSV.",
+  "seoKeywords": {
+    "primary": "générateur d'années",
+    "secondary": [
+      "tirage d'année aléatoire",
+      "filtre années bissextiles",
+      "années historiques",
+      "sélecteur de décennies"
+    ]
+  },
+  "meta": {
+    "title": "Générateur d'Années — Tirage d'Année Aléatoire (BC–AD)",
+    "description": "Utilisez ce générateur d'années gratuit avec filtre années bissextiles grégorien pour tirer av. ou apr. J.-C., créer une frise quiz et exporter CSV."
+  },
+  "title": "Générateur d'Années Aléatoires",
+  "subtitle": "Tirez des années impartiales av. ou apr. J.-C. sur tout intervalle avec filtre bissextile grégorien strict, zodiaque et mode quiz frise chronologique.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur d'Années",
+    "howTo": "Comment Faire un Tirage d'Année Aléatoire",
+    "useCases": "Années Historiques et Sélecteur de Décennies en Pratique",
+    "faq": "FAQ sur le Filtre Années Bissextiles et le Calendrier"
+  },
+  "directAnswer": "Le générateur d'années tire de 1 à 50 années impartiales de 9999 av. J.-C. à 9999 apr. J.-C. via l'échantillonnage par rejet Web Crypto du navigateur. Il applique les règles grégoriennes bissextiles strictes, saute l'an 0 entre 1 av. J.-C. et 1 apr. J.-C., affiche siècle et zodiaque et fonctionne 100% localement.",
+  "features": [
+    "Intervalles personnalisés av. et apr. J.-C. jusqu'à 9999 avec passage direct sans an 0 de 1 av. à 1 apr. J.-C.",
+    "Préréglages instantanés pour années 1980, 1990, 2000, XXe siècle, 100 dernières années et Antiquité–Moyen Âge",
+    "Filtre grégorien strict bissextiles uniquement, tirage sans remise et tri aléatoire, croissant ou décroissant",
+    "Mode quiz scolaire de frise chronologique pour masquer puis révéler siècle, bissextile et zodiaque",
+    "Copie rapide en liste par ligne, copie CSV structurée et téléchargement local UTF-8 CSV sans serveur"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité par Lot",
+      "value": "1 à 50 années par tirage"
+    },
+    {
+      "label": "Plage Prise en Charge",
+      "value": "9999 av. à 9999 apr. J.-C. (19 998 ans)"
+    },
+    {
+      "label": "Cycle Grégorien",
+      "value": "97 années bissextiles tous les 400 ans"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "window.crypto.getRandomValues() local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez un préréglage ou vos bornes av./apr. J.-C.",
+      "description": "Cliquez sur années 1980, XXe siècle ou Antiquité–Moyen Âge, ou saisissez début et fin avec av./apr. J.-C. L'en-tête calcule la durée et les bissextiles."
+    },
+    {
+      "title": "Réglez quantité, filtre bissextile et ordre",
+      "description": "Choisissez de 1 à 50 tirages, activez bissextiles uniquement ou sans doublons, puis sélectionnez un ordre aléatoire, croissant ou décroissant."
+    },
+    {
+      "title": "Lancez le quiz frise ou exportez en CSV",
+      "description": "Consultez siècle, bissextile et zodiaque sur chaque carte, passez au Quiz Frise pour interroger la classe ou téléchargez le CSV en local."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Révisions en classe avec des années historiques sur frise",
+      "description": "Les enseignants tirent 5 à 10 dates antiques ou modernes, masquent les badges en Quiz Frise et demandent aux élèves siècle et statut bissextile."
+    },
+    {
+      "title": "Blind-tests rétro grâce au sélecteur de décennies",
+      "description": "Animateurs et podcasteurs utilisent les raccourcis 1980, 1990 ou 2000 sans remise pour choisir des thèmes musicaux, films ou exploits sportifs."
+    },
+    {
+      "title": "Tests QA de calendrier via le filtre années bissextiles",
+      "description": "Les ingénieurs QA testent les passages de siècle 1800–2100 pour vérifier que 1900 et 2100 sont exclus alors que 2000 et 2024 respectent la règle des 400 ans."
+    },
+    {
+      "title": "Création d'univers par tirage d'année aléatoire",
+      "description": "Romanciers et maîtres de jeu créent des chronologies triées d'années uniques avec cycle sexagésimal et zodiaque pour bâtir dynasties et récits temporels."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur d'années gère-t-il 1 av. J.-C. à 1 apr. J.-C. ?",
+      "answer": "Le générateur d'années convertit les saisies historiques en années astronomiques continues où 1 av. J.-C. vaut 0 et 1 apr. J.-C. vaut 1, supprimant l'an 0 inexistant. Ainsi 500 av. à 500 apr. J.-C. compte exactement 1 000 ans équiprobables."
+    },
+    {
+      "question": "Quelles règles applique le filtre années bissextiles aux siècles ?",
+      "answer": "Le filtre années bissextiles suit la règle grégorienne proleptique stricte : divisible par 4 et non par 100, ou par 400. Donc 2000 et 2024 sont bissextiles, tandis que 1700, 1800, 1900 et 2100 sont communes."
+    },
+    {
+      "question": "Comment le tirage d'année aléatoire évite-t-il doublons et biais ?",
+      "answer": "Le tirage d'année aléatoire lit des entiers 32 bits depuis window.crypto.getRandomValues() avec échantillonnage par rejet sans biais modulo, et applique Fisher-Yates partiel sans remise."
+    },
+    {
+      "question": "Comment fonctionnent les années historiques en mode quiz frise ?",
+      "answer": "Le mode Quiz Frise classe automatiquement toutes les années historiques tirées par ordre chronologique vertical et masque ou révèle siècle, bissextile et zodiaque globalement ou par carte."
+    },
+    {
+      "question": "Le sélecteur de décennies envoie-t-il mes plages ou CSV au serveur ?",
+      "answer": "Le sélecteur de décennies exécute tous les calculs, filtres grégoriens, zodiaques et exports CSV dans la mémoire locale du navigateur sans aucune transmission serveur."
+    }
+  ],
+  "guide": {
+    "title": "Règles Grégoriennes et Repères d'Époques Historiques",
+    "intro": "Connaître le cycle grégorien de 400 ans, l'absence d'an 0 et l'écart entre tirage d'année ou de date complète aide enseignants, auteurs et QA à fixer des plages justes.",
+    "eraTableTitle": "Règles Grégoriennes Bissextiles et Plages d'Époques",
+    "colStage": "Époque ou Règle",
+    "colRange": "Plage",
+    "colSpan": "Ans",
+    "colLeapFeature": "Structure Bissextile Grégorienne",
+    "colScenario": "Usages Fréquents",
+    "eras": {
+      "gregorianCycle": {
+        "name": "Cycle Grégorien",
+        "leapFeature": "97 bissextiles exactes ; ÷4 non ÷100, ou ÷400 (1900 commune, 2000 bissextile)",
+        "scenario": "Tests QA calendrier et exercices mathématiques"
+      },
+      "ancientClassical": {
+        "name": "Antiquité Classique",
+        "leapFeature": "243 bissextiles proleptiques ; 1 av. J.-C. vaut 0 astronomique sans an 0",
+        "scenario": "Frises antiques et quiz de civilisations"
+      },
+      "medieval": {
+        "name": "Moyen Âge",
+        "leapFeature": "242 bissextiles proleptiques sur dix siècles complets",
+        "scenario": "Univers JdR historique et chroniques"
+      },
+      "earlyModern": {
+        "name": "Époque Moderne",
+        "leapFeature": "97 bissextiles ; réforme dès 1582 excluant 1700, 1800 et 1900",
+        "scenario": "Grandes Découvertes, Lumières et industrie"
+      },
+      "twentiethCentury": {
+        "name": "XXe Siècle",
+        "leapFeature": "25 bissextiles car l'an 2000 est divisible par 400",
+        "scenario": "Quiz décennies et histoire contemporaine"
+      },
+      "modernDecades": {
+        "name": "XXIe Siècle (à 2026)",
+        "leapFeature": "6 bissextiles : 2004, 2008, 2012, 2016, 2020 et 2024",
+        "scenario": "Rétrospectives annuelles et culture pop"
+      }
+    },
+    "compareTitle": "Tirage d'Année vs Tirage de Date Complète",
+    "compareIntro": "La bonne granularité supprime le bruit mois-jour dans les exercices historiques tout en gardant l'exactitude calendaire pour la planification.",
+    "compareColDimension": "Critère",
+    "compareColYear": "Outil d'Année (Cette Page)",
+    "compareColDate": "Outil de Date Complète",
+    "compareRows": {
+      "granularity": {
+        "label": "Granularité",
+        "yearTool": "Macro par année av./apr. J.-C. avec siècle, bissextile et zodiaque",
+        "dateTool": "Jours exacts avec mois, numéro de jour et jour de semaine"
+      },
+      "calendarEdge": {
+        "label": "Bornes Calendaires",
+        "yearTool": "Saute l'an 0 (1 av. à 1 apr. J.-C.) et filtre sur 400 ans",
+        "dateTool": "Gère mois de 28/29/30/31 jours et validité du 29 février"
+      },
+      "bestFor": {
+        "label": "Meilleur Usage",
+        "yearTool": "Quiz frise historique, trivia décennies et époques de fiction",
+        "dateTool": "Simulations de planning, QA sélecteur de date et anniversaires"
+      }
+    },
+    "algorithmTitle": "Règle Grégorienne et Continuité Sans An 0",
+    "algorithmBody": "La chronologie passe directement de 1 av. J.-C. à 1 apr. J.-C. En interne les années av. J.-C. deviennent 1 moins l'année pour la continuité avant le test grégorien.",
+    "sample1900": "Commune (÷100, pas ÷400)",
+    "sample2000": "Bissextile (÷400)",
+    "sampleZeroGap": "Pas de 1 an (sans 0)",
+    "privacyTitle": "Web Crypto et Confidentialité Zéro Envoi",
+    "privacyBody": "Chaque indice est tiré localement via window.crypto.getRandomValues() avec échantillonnage par rejet sans biais modulo. Aucune donnée ni CSV ne quitte votre navigateur.",
+    "relatedToolsPrompt": "Découvrez d'autres outils de dates et de nombres :",
+    "linkDateGenerator": "Générateur de Dates Aléatoires",
+    "linkBirthdayGenerator": "Générateur d'Anniversaires Aléatoires",
+    "linkRomanNumeral": "Générateur de Chiffres Romains",
+    "linkNumberGenerator": "Générateur de Nombres Aléatoires"
+  },
+  "ui": {
+    "presetsLabel": "Préréglages d'Époques et Décennies",
+    "rangeSummary": "{total} ans dans la plage · {leaps} bissextiles",
+    "presets": {
+      "1980s": "Années 1980 (1980–1989)",
+      "1990s": "Années 1990 (1990–1999)",
+      "2000s": "Années 2000 (2000–2009)",
+      "20thCentury": "XXe Siècle (1901–2000)",
+      "last100": "100 Dernières Années (1927–2026)",
+      "ancientMedieval": "Antiquité–Moyen Âge (500 BC–1500 AD)"
+    },
+    "startYearLabel": "Année de Début",
+    "startEraLabel": "Ère de Début",
+    "endYearLabel": "Année de Fin",
+    "endEraLabel": "Ère de Fin",
+    "eraBC": "av. J.-C.",
+    "eraAD": "apr. J.-C.",
+    "yearBCFormat": "{year} av. J.-C.",
+    "yearADFormat": "{year} apr. J.-C.",
+    "centuryBCFormat": "Siècle {century} av. J.-C.",
+    "centuryADFormat": "Siècle {century} apr. J.-C.",
+    "noYearZeroNote": "La chronologie historique ignore l'an 0 : 1 av. J.-C. passe directement à 1 apr. J.-C. avec un tirage continu sans biais.",
+    "countLabel": "Quantité (1–50)",
+    "filtersLabel": "Filtres de Tirage",
+    "leapOnlyLabel": "Années bissextiles uniquement (règle grégorienne)",
+    "noRepeatsLabel": "Exclure les doublons (sans remise)",
+    "sortLabel": "Ordre des Résultats",
+    "sortOptions": {
+      "random": "Aléatoire",
+      "asc": "Plus Anciennes",
+      "desc": "Plus Récentes"
+    },
+    "generateButton": "Générer des Années Aléatoires",
+    "viewModeLabel": "Mode d'Affichage",
+    "viewCards": "Cartes d'Années",
+    "viewTimelineQuiz": "Quiz Frise Chronologique",
+    "errors": {
+      "invalidRange": "L'année de début doit être antérieure ou égale à l'année de fin.",
+      "noLeapYears": "Aucune année bissextile grégorienne n'existe dans cette plage."
+    },
+    "uniqueCapNotice": "Le mode sans doublon a limité le lot aux {actual} années correspondantes disponibles.",
+    "resultCountLabel": "{count} années générées",
+    "leapCountInBatch": "{count} années bissextiles",
+    "copyListButton": "Copier la Liste",
+    "copyCsvButton": "Copier en CSV",
+    "downloadCsvButton": "Télécharger CSV",
+    "copiedFeedback": "Copié !",
+    "leapBadge": "Bissextile",
+    "commonYearBadge": "Année Commune",
+    "metaCentury": "Siècle",
+    "metaZodiac": "Zodiaque / Cycle",
+    "quizBannerTitle": "Mode Quiz Scolaire de Frise Chronologique",
+    "quizBannerDesc": "Les années sont triées chronologiquement. Masquez les repères de siècle et d'année bissextile pour interroger les élèves puis révélez les réponses une par une ou toutes ensemble.",
+    "quizMaskAll": "Tout Masquer",
+    "quizRevealAll": "Tout Révéler",
+    "quizHiddenPlaceholder": "Siècle et statut bissextile masqués",
+    "quizRevealOne": "Révéler",
+    "quizHideOne": "Masquer",
+    "csvHeaderYear": "Année",
+    "csvHeaderEra": "Ère",
+    "csvHeaderCentury": "Siècle",
+    "csvHeaderLeap": "Statut Bissextile",
+    "csvHeaderZodiac": "Zodiaque",
+    "csvHeaderSexagenary": "Cycle Sexagésimal",
+    "zodiacs": {
+      "rat": "Rat",
+      "ox": "Buffle",
+      "tiger": "Tigre",
+      "rabbit": "Lapin",
+      "dragon": "Dragon",
+      "snake": "Serpent",
+      "horse": "Cheval",
+      "goat": "Chèvre",
+      "monkey": "Singe",
+      "rooster": "Coq",
+      "dog": "Chien",
+      "pig": "Cochon"
+    }
+  }
+}
