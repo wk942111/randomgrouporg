@@ -1,0 +1,261 @@
+{
+  "name": "メロディ生成",
+  "summary": "12キーと8種類のスケールに対応したマルコフ連鎖ベースのメロディ生成ツール。ピアノロール試聴、小節ロック、標準MIDI・ABC記譜のローカル書き出しが可能です。",
+  "seoKeywords": {
+    "primary": "メロディ生成",
+    "secondary": [
+      "ランダム作曲ツール",
+      "MIDI 書き出し",
+      "ピアノロール試聴",
+      "スケール別メロディ"
+    ]
+  },
+  "meta": {
+    "title": "メロディ生成 — 無料ピアノロール試聴・MIDI 書き出し",
+    "description": "無料のメロディ生成ツールは12キー・8スケールに対応。ブラウザ内のピアノロール試聴、小節ロック、標準MIDI 書き出しとABC記譜出力をすべてローカルで完結できます。"
+  },
+  "title": "メロディ生成",
+  "subtitle": "12キーと8種類のスケールから自然なフレーズを作成し、Web Audio ピアノロールで試聴・小節ロックして標準 MIDI や ABC 記譜をローカル書き出しできます。",
+  "sectionTitles": {
+    "quickFacts": "メロディ生成の主な仕様",
+    "howTo": "スケール別メロディ作成の3ステップ",
+    "useCases": "ランダム作曲ツール・ピアノロール試聴の活用例",
+    "faq": "MIDI 書き出し・メロディ生成のよくある質問"
+  },
+  "directAnswer": "メロディ生成ツールは、Web Crypto の安全な乱数と順次進行を優先する1次マルコフモデルにより、12キー・8スケール・2〜8小節・60〜180 BPM の範囲で歌いやすいフレーズを自動作成します。4音色のピアノロールで即座に試聴でき、小節ロックや標準 MIDI・ABC 出力も100%ブラウザ内で完結します。",
+  "features": [
+    "CからBまでの12キーと8種類の主要スケール（メジャー、マイナー、メジャー/マイナーペンタトニック、ドリアン、ミクソリディアン、ブルース、ハーモニックマイナー）に対応",
+    "window.crypto.getRandomValues() で駆動する1次マルコフ順次進行モデルにより、強拍のコードトーン重視と主音・属音への自然な終止を実現",
+    "再生位置ハイライト、単音クリック試聴、小節単位ロック機能を備えたレスポンシブなピアノロール画面",
+    "外部音源不要の Web Audio API シンセサイザーを内蔵し、ピアノ・エレピ・スクエア・プラックの4音色を 60–180 BPM で即座に再生",
+    "DAW にそのまま取り込める単一トラック標準 MIDI（SMF Type 0・480 TPQ）のバイナリ生成と ABC 2.1 記譜・度数表示"
+  ],
+  "quickFacts": [
+    {
+      "label": "キーとスケール",
+      "value": "12キー・8種類のスケール"
+    },
+    {
+      "label": "小節数とテンポ",
+      "value": "2 / 4 / 8小節・60–180 BPM"
+    },
+    {
+      "label": "生成アルゴリズム",
+      "value": "順次マルコフ連鎖 + Web Crypto"
+    },
+    {
+      "label": "試聴と書き出し",
+      "value": "100%ローカル Web Audio・.mid / ABC"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "キー・スケール・小節数・BPMを設定",
+      "description": "12主音と8スケールを選び、2・4・8小節、60–180 BPM、音域幅、リズム密度を調整します。"
+    },
+    {
+      "title": "ピアノロールで試聴し小節をロック",
+      "description": "4音色で再生確認し、残したい小節をロックして未ロック部分のみ再生成できます。"
+    },
+    {
+      "title": "音名確認と MIDI・ABC 保存",
+      "description": "音名と度数を確認し、DAW用 MIDI(.mid) を保存するか ABC 記譜をコピーします。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "作曲の行き詰まりを破るランダム作曲ツール",
+      "description": "4小節のサビ案を素早く出力し、良い1小節をロックして後半の変奏を試せます。"
+    },
+    {
+      "title": "DAW 制作へ直結する標準 MIDI 書き出し",
+      "description": "BPMとベロシティ付きの SMF Type 0 を書き出し、Ableton や Logic Pro へ取り込めます。"
+    },
+    {
+      "title": "音感トレーニング向けピアノロール試聴",
+      "description": "音符をクリックして単音確認でき、再生中に光る度数表示で音程感覚を掴めます。"
+    },
+    {
+      "title": "旋法ごとの響きを比べるスケール別メロディ",
+      "description": "同一テンポでドリアン、ミクソリディアン、ブルース、和声短音階を比較できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このメロディ生成では不自然な大跳躍をどう抑えていますか？",
+      "answer": "1次マルコフ遷移モデルが順次進行を優先し、強拍にコードトーンを配置、最終小節を主音または属音へ収束させます。"
+    },
+    {
+      "question": "書き出した MIDI は Ableton や Logic Pro で使えますか？",
+      "answer": "標準 MIDI（SMF Type 0）は 480 TPQ、4/4拍子、BPM、ベロシティを格納し主要 DAW すべてに対応します。"
+    },
+    {
+      "question": "小節ロック後の再生成でも前後は滑らかにつながりますか？",
+      "answer": "小節ロックは指定音符を保持しつつ末尾音高をマルコフ連鎖へ渡し、隣接する未ロック小節を自然に接続します。"
+    },
+    {
+      "question": "ピアノロールの4音色に外部音源は必要ですか？",
+      "answer": "Web Audio API シンセがピアノ・エレピ・スクエア・プラックをリアルタイム合成するため外部ダウンロード不要です。"
+    },
+    {
+      "question": "作成したフレーズや MIDI が外部送信されることはありますか？",
+      "answer": "window.crypto.getRandomValues() の乱数、Web Audio 再生、ABC 変換、MIDI 出力は100%ローカル処理で外部送信ゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "メロディ生成の8スケール比較とマルコフモデル解説",
+    "intro": "スケールは半音構成と特徴音で感情を変えます。8スケールを比較し、順次マルコフ方式が一様ランダムより優れる理由を整理しました。",
+    "scaleTableTitle": "主要8スケールの半音構造・特徴音・感情・対応ジャンル一覧",
+    "colScale": "スケール名",
+    "colIntervals": "半音構造",
+    "colFeature": "特徴音・注意音",
+    "colMood": "聴感・感情カラー",
+    "colGenres": "代表的なジャンル",
+    "scales": {
+      "major": {
+        "name": "ナチュラルメジャー",
+        "feature": "長3度と導音7度・I上で4度の長音に注意",
+        "mood": "明るい、開放的、爽快",
+        "genres": "ポップス、フォーク、劇伴"
+      },
+      "minor": {
+        "name": "ナチュラルマイナー",
+        "feature": "短3度・短6度・短7度",
+        "mood": "切ない、叙情的、シネマティック",
+        "genres": "インディー、ロックバラード、サントラ"
+      },
+      "majorPentatonic": {
+        "name": "メジャーペンタトニック",
+        "feature": "4度と7度を除き半音衝突を回避",
+        "mood": "温かい、軽快、親しみやすい",
+        "genres": "カントリー、アコースティック、民謡"
+      },
+      "minorPentatonic": {
+        "name": "マイナーペンタトニック",
+        "feature": "2度と短6度を省いた力強い骨格",
+        "mood": "骨太、ソウルフル、クール",
+        "genres": "ロック、R&B、ヒップホップ"
+      },
+      "dorian": {
+        "name": "ドリアン旋法",
+        "feature": "短3度と明るいナチュラル6度の対比",
+        "mood": "グルーヴィー、ほろ苦い、神秘的",
+        "genres": "ファンク、フュージョン、ネオソウル"
+      },
+      "mixolydian": {
+        "name": "ミクソリディアン旋法",
+        "feature": "長3度にフラット7度を加えた響き",
+        "mood": "疾走感、陽気、ブルージー",
+        "genres": "クラシックロック、ブルースロック、ケルト"
+      },
+      "blues": {
+        "name": "ブルーススケール",
+        "feature": "4度と5度の間に経過音♭5（ブルーノート）",
+        "mood": "渋い、スウィング感、表情豊か",
+        "genres": "ブルース、ジャズ、ギターソロ"
+      },
+      "harmonicMinor": {
+        "name": "ハーモニックマイナー",
+        "feature": "長7度と短6度が生む増2度の強い張力",
+        "mood": "劇的、エキゾチック、緊張感",
+        "genres": "クラシック、ネオクラシカルメタル、タンゴ"
+      }
+    },
+    "compareTitle": "順次制約マルコフ方式 vs 完全一様ランダム音符の比較",
+    "compareIntro": "スケール内の音を等確率で選ぶと不規則に跳躍しがちですが、1次マルコフ順次モデルを使うことで実用的な歌唱ラインが生まれます。",
+    "compareColFactor": "比較項目",
+    "compareColMarkov": "順次制約マルコフモデル",
+    "compareColUniform": "完全一様ランダム抽音",
+    "compareRows": {
+      "contour": {
+        "label": "旋律の輪郭",
+        "markov": "隣接する順次進行（±1）と自然な3度を優先",
+        "uniform": "オクターブ級の急な跳躍が頻発し断片的"
+      },
+      "singability": {
+        "label": "歌いやすさとフック",
+        "markov": "口ずさみやすい自然なフレーズと反復感",
+        "uniform": "歌唱しにくく印象に残るモチーフが作りにくい"
+      },
+      "cadence": {
+        "label": "和声的な終止感",
+        "markov": "強拍にコードトーン、末尾で主音・属音へ解決",
+        "uniform": "不安定なスケール度数のまま無作為に終了"
+      },
+      "bestUse": {
+        "label": "作曲への実用性",
+        "markov": "ポップスサビ、DAW トップライン、モチーフ展開",
+        "uniform": "無調実験フレーズや初見音程トレーニング"
+      }
+    },
+    "algorithmTitle": "1次マルコフ順次重み付けと終止設計",
+    "algorithmBody": "音高遷移では隣接度数を最優先し、1拍目と3拍目の強拍でコードトーンの確率を高め、最終小節で主音または属音へ導いたうえで 480 TPQ の SMF Type 0 MIDI を生成します。",
+    "privacyTitle": "Web Crypto 乱数と100%ローカル非アップロード設計",
+    "privacyBody": "すべての確率遷移は window.crypto.getRandomValues() を用いてブラウザ内で算出されます。Web Audio API による音声合成、ABC 記譜化、バイナリ .mid ファイル生成まで外部送信は一切行われません。",
+    "relatedToolsPrompt": "関連する音楽・ランダムツールと組み合わせて活用：",
+    "linkChordProgression": "ランダムコード進行生成",
+    "linkSongGenerator": "ランダム楽曲アイデア生成",
+    "linkNumberGenerator": "ランダム数字生成",
+    "linkWeightedPicker": "重み付きランダム抽選"
+  },
+  "ui": {
+    "keyLabel": "キー（主音）",
+    "scaleLabel": "スケール",
+    "barsLabel": "小節数",
+    "bpmLabel": "テンポ",
+    "rangeLabel": "音域幅",
+    "densityLabel": "リズム密度",
+    "timbreLabel": "シンセ音色",
+    "scales": {
+      "major": "ナチュラルメジャー",
+      "minor": "ナチュラルマイナー",
+      "majorPentatonic": "メジャーペンタトニック",
+      "minorPentatonic": "マイナーペンタトニック",
+      "dorian": "ドリアン (Dorian)",
+      "mixolydian": "ミクソリディアン (Mixolydian)",
+      "blues": "ブルース (Blues)",
+      "harmonicMinor": "ハーモニックマイナー"
+    },
+    "ranges": {
+      "narrow": "狭い（1オクターブ）",
+      "medium": "標準（1.5オクターブ）",
+      "wide": "広い（2オクターブ）"
+    },
+    "densities": {
+      "sparse": "ゆったり",
+      "balanced": "標準",
+      "dense": "高密度"
+    },
+    "timbres": {
+      "piano": "ピアノ",
+      "electricPiano": "エレピ",
+      "square": "スクエアシンセ",
+      "pluck": "プラック"
+    },
+    "barsUnit": "{count}小節",
+    "bpmValue": "{bpm} BPM",
+    "generateBtn": "メロディ生成",
+    "playBtn": "再生",
+    "stopBtn": "停止",
+    "exportMidiBtn": "MIDI 書き出し (.mid)",
+    "copyAbcBtn": "ABC をコピー",
+    "downloadAbcBtn": ".abc を保存",
+    "copyNotesBtn": "音名一覧をコピー",
+    "unlockAllBtn": "すべてロック解除",
+    "copiedNotice": "クリップボードにコピーしました。",
+    "midiExportedNotice": "標準 MIDI (.mid) ファイルを保存しました。",
+    "abcDownloadedNotice": "ABC 記譜 (.abc) ファイルを保存しました。",
+    "allLockedNotice": "すべての小節がロックされています。1小節以上解除してから再生成してください。",
+    "barLabel": "{n}小節",
+    "lockBarAria": "{n}小節をロック",
+    "unlockBarAria": "{n}小節のロックを解除",
+    "lockedTag": "ロック中",
+    "pianoRollTitle": "インタラクティブ・ピアノロール",
+    "pianoRollHint": "音符や鍵盤ラベルをクリックして試聴できます。気に入った小節をロックしてから再生成しましょう。",
+    "sequenceTitle": "音名とスケール度数シーケンス",
+    "abcTitle": "ABC 記譜テキスト",
+    "noteCountBadge": "全 {count} 音",
+    "lockedCountBadge": "{count} 小節ロック",
+    "audioUnsupported": "このブラウザでは Web Audio API を利用できません。"
+  }
+}

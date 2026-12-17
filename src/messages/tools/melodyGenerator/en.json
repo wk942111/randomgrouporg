@@ -1,0 +1,261 @@
+{
+  "name": "Melody Generator",
+  "summary": "Generate Markov-weighted melodies across 12 keys and 8 scales, preview on a Web Audio piano roll, lock favorite bars, and export Standard MIDI or ABC locally.",
+  "seoKeywords": {
+    "primary": "melody generator",
+    "secondary": [
+      "random melody maker",
+      "midi melody export",
+      "piano roll synthesizer",
+      "scale melody creator"
+    ]
+  },
+  "meta": {
+    "title": "Melody Generator — Free MIDI Melody Export & Piano Roll",
+    "description": "Free melody generator with 12 keys, 8 modes, an interactive piano roll synthesizer, and MIDI melody export. Lock favorite bars and compose locally."
+  },
+  "title": "Melody Generator",
+  "subtitle": "Compose scale-locked phrases across 12 keys and 8 scales, audition on a Web Audio piano roll, lock favorite bars, and export Standard MIDI or ABC locally.",
+  "sectionTitles": {
+    "quickFacts": "Melody Generator Specifications",
+    "howTo": "How to Use the Scale Melody Creator",
+    "useCases": "Random Melody Maker & Piano Roll Synthesizer Uses",
+    "faq": "MIDI Melody Export & Melody Generator FAQ"
+  },
+  "directAnswer": "A melody generator creates original musical phrases across 12 keys, 8 scales, 2 to 8 bars, and 60 to 180 BPM using a first-order Markov model driven by Web Crypto randomness. Preview every note on an interactive Web Audio piano roll, lock favorite bars, and export Standard MIDI or ABC files 100% locally.",
+  "features": [
+    "12 root keys (C through B) paired with 8 essential scales: Major, Minor, Major/Minor Pentatonic, Dorian, Mixolydian, Blues, and Harmonic Minor",
+    "First-order stepwise-weighted Markov pitch engine powered by window.crypto.getRandomValues() with strong-beat chord tones and cadential endings",
+    "Interactive Piano Roll grid with live playhead tracking, single-note click audition, and per-bar locking to regenerate only unlocked measures",
+    "Pure browser Web Audio API synthesizer featuring 4 selectable timbres (Piano, Electric Piano, Square Synth, and Pluck) from 60 to 180 BPM",
+    "Instant client-side Standard MIDI File (SMF Type 0, 480 TPQ) binary download plus ABC 2.1 notation and note-degree readout"
+  ],
+  "quickFacts": [
+    {
+      "label": "Keys & Scales",
+      "value": "12 root keys · 8 musical scales"
+    },
+    {
+      "label": "Phrase Controls",
+      "value": "2, 4, or 8 bars · 60–180 BPM"
+    },
+    {
+      "label": "Pitch Engine",
+      "value": "Stepwise Markov + Web Crypto"
+    },
+    {
+      "label": "Audio & Export",
+      "value": "100% local Web Audio · .mid & ABC"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick key, scale, bar length, and tempo",
+      "description": "Select any of 12 root keys and 8 musical scales, then tune bar count (2, 4, or 8), tempo (60–180 BPM), pitch range, and rhythmic density."
+    },
+    {
+      "title": "Audition on the piano roll and lock bars",
+      "description": "Press Play to hear the phrase through 4 built-in Web Audio timbres. Click the lock toggle above any measure you like, then regenerate only unlocked bars."
+    },
+    {
+      "title": "Export binary MIDI or copy ABC notation",
+      "description": "Inspect the note names and scale degrees beneath the grid, then download a DAW-ready Standard MIDI (.mid) file or copy ABC notation directly."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Songwriting hooks with a random melody maker",
+      "description": "Break through writer's block by rolling fresh 4-bar vocal or lead motifs, locking one catchy opening bar, and iterating variations for the remaining measures."
+    },
+    {
+      "title": "DAW sketching via instant MIDI melody export",
+      "description": "Download clean SMF Type 0 MIDI files with embedded tempo and velocity, then drag them into Ableton Live, Logic Pro, FL Studio, or GarageBand."
+    },
+    {
+      "title": "Ear training on a browser piano roll synthesizer",
+      "description": "Audition scale intervals visually by clicking individual piano roll notes and following real-time scale-degree badges while playback highlights each beat."
+    },
+    {
+      "title": "Modal riffs using a custom scale melody creator",
+      "description": "Compare how Dorian, Mixolydian, Blues, and Harmonic Minor shift the mood of a phrase across identical tempos and rhythmic densities."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this melody generator avoid harsh random jumps?",
+      "answer": "First-order Markov transition weights prioritize stepwise neighbor intervals over wide leaps while biasing strong beats toward chord tones and resolving the final bar toward the tonic or dominant."
+    },
+    {
+      "question": "Can exported MIDI files open in Ableton, Logic Pro, or FL Studio?",
+      "answer": "Standard MIDI File (SMF Type 0) exports encode 480 ticks per quarter note, 4/4 time signature, exact BPM tempo metadata, and note velocities so every major DAW imports them accurately."
+    },
+    {
+      "question": "How does per-bar locking work during melody regeneration?",
+      "answer": "Bar locking preserves all notes inside locked measures and passes the final locked pitch into the Markov chain so newly generated adjacent bars connect smoothly without awkward jumps."
+    },
+    {
+      "question": "Do the piano roll playback timbres require audio sample downloads?",
+      "answer": "The built-in Web Audio API synthesizer generates Piano, Electric Piano, Square Synth, and Pluck sounds mathematically in real time inside your browser with zero external audio downloads."
+    },
+    {
+      "question": "Are generated melodies, notes, or MIDI exports uploaded to a server?",
+      "answer": "Every Web Crypto random draw via window.crypto.getRandomValues(), Web Audio playback buffer, ABC formatter, and binary MIDI export runs 100% locally in your browser with zero server upload."
+    }
+  ],
+  "guide": {
+    "title": "Melody Generator Scale Reference & Markov Model",
+    "intro": "Every musical scale creates a distinct emotional arc through its semitone intervals and characteristic tones. Compare the 8 supported scales and learn why stepwise Markov phrasing outperforms uniform random pitch selection.",
+    "scaleTableTitle": "8 Melody Scales: Intervals, Characteristic Notes & Genres",
+    "colScale": "Scale",
+    "colIntervals": "Semitones",
+    "colFeature": "Characteristic / Avoid Note",
+    "colMood": "Emotional Color",
+    "colGenres": "Typical Genres",
+    "scales": {
+      "major": {
+        "name": "Natural Major",
+        "feature": "Major 3rd & leading 7th; treat 4th carefully over I",
+        "mood": "Bright, triumphant, open",
+        "genres": "Pop, folk, film scores"
+      },
+      "minor": {
+        "name": "Natural Minor",
+        "feature": "Flat 3rd, flat 6th, flat 7th",
+        "mood": "Melancholic, reflective, cinematic",
+        "genres": "Indie, rock ballads, soundtrack"
+      },
+      "majorPentatonic": {
+        "name": "Major Pentatonic",
+        "feature": "Omits 4th and 7th (zero half-step tension)",
+        "mood": "Warm, uplifting, effortless",
+        "genres": "Country, acoustic pop, folk"
+      },
+      "minorPentatonic": {
+        "name": "Minor Pentatonic",
+        "feature": "Omits 2nd and flat 6th for clean riffs",
+        "mood": "Bold, soulful, gritty",
+        "genres": "Rock, R&B, hip-hop"
+      },
+      "dorian": {
+        "name": "Dorian Mode",
+        "feature": "Minor 3rd paired with raised natural 6th",
+        "mood": "Groovy, bittersweet, mysterious",
+        "genres": "Funk, jazz fusion, neo-soul"
+      },
+      "mixolydian": {
+        "name": "Mixolydian Mode",
+        "feature": "Major 3rd paired with lowered flat 7th",
+        "mood": "Driving, sunny, bluesy",
+        "genres": "Classic rock, blues-rock, Celtic"
+      },
+      "blues": {
+        "name": "Blues Scale",
+        "feature": "Chromatic flat 5th (blue note) between 4 and 5",
+        "mood": "Expressive, raw, swinging",
+        "genres": "Blues, jazz, rock solos"
+      },
+      "harmonicMinor": {
+        "name": "Harmonic Minor",
+        "feature": "Raised 7th creates an augmented 2nd from flat 6th",
+        "mood": "Dramatic, exotic, tense",
+        "genres": "Classical, neo-classical metal, tango"
+      }
+    },
+    "compareTitle": "Stepwise Markov vs. Uniform Random Pitch Generation",
+    "compareIntro": "Choosing notes with equal probability across a scale sounds erratic; constraining transitions with a first-order Markov chain yields natural, singable phrasing.",
+    "compareColFactor": "Dimension",
+    "compareColMarkov": "Stepwise Markov Model",
+    "compareColUniform": "Uniform Random Notes",
+    "compareRows": {
+      "contour": {
+        "label": "Melodic Contour",
+        "markov": "Favors stepwise neighbor steps (±1) with controlled thirds",
+        "uniform": "Frequent wide octave leaps with jagged direction shifts"
+      },
+      "singability": {
+        "label": "Singability & Hooks",
+        "markov": "Natural vocal flow and memorable rhythmic motifs",
+        "uniform": "Hard to sing or hum; lacks clear phrase contour"
+      },
+      "cadence": {
+        "label": "Harmonic Resolution",
+        "markov": "Strong beats favor chord tones; endings resolve to 1 or 5",
+        "uniform": "Ends arbitrarily on unstable scale degrees"
+      },
+      "bestUse": {
+        "label": "Songwriting Value",
+        "markov": "Pop hooks, DAW toplines, motif iteration",
+        "uniform": "Experimental atonal drills and interval reading"
+      }
+    },
+    "algorithmTitle": "Stepwise Markov Chain & Cadence Design",
+    "algorithmBody": "Each note transition samples from weighted probabilities favoring adjacent scale degrees, boosts chord tones on beats 1 and 3, and guides the final measure toward the tonic or dominant while exporting standard 480-TPQ SMF Type 0 MIDI.",
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Privacy",
+    "privacyBody": "All probabilistic transitions call window.crypto.getRandomValues() locally. Audio synthesis through the Web Audio API, ABC formatting, and binary .mid file packaging happen strictly inside your browser with zero data uploaded.",
+    "relatedToolsPrompt": "Pair your melody with companion music and random tools:",
+    "linkChordProgression": "Chord Progression Generator",
+    "linkSongGenerator": "Random Song Generator",
+    "linkNumberGenerator": "Random Number Generator",
+    "linkWeightedPicker": "Weighted Random Picker"
+  },
+  "ui": {
+    "keyLabel": "Root Key",
+    "scaleLabel": "Scale",
+    "barsLabel": "Length",
+    "bpmLabel": "Tempo",
+    "rangeLabel": "Pitch Range",
+    "densityLabel": "Rhythm Density",
+    "timbreLabel": "Synth Timbre",
+    "scales": {
+      "major": "Natural Major",
+      "minor": "Natural Minor",
+      "majorPentatonic": "Major Pentatonic",
+      "minorPentatonic": "Minor Pentatonic",
+      "dorian": "Dorian",
+      "mixolydian": "Mixolydian",
+      "blues": "Blues",
+      "harmonicMinor": "Harmonic Minor"
+    },
+    "ranges": {
+      "narrow": "Narrow (1 oct)",
+      "medium": "Medium (1.5 oct)",
+      "wide": "Wide (2 oct)"
+    },
+    "densities": {
+      "sparse": "Sparse",
+      "balanced": "Balanced",
+      "dense": "Dense"
+    },
+    "timbres": {
+      "piano": "Piano",
+      "electricPiano": "Electric Piano",
+      "square": "Square Synth",
+      "pluck": "Pluck"
+    },
+    "barsUnit": "{count} bars",
+    "bpmValue": "{bpm} BPM",
+    "generateBtn": "Generate Melody",
+    "playBtn": "Play",
+    "stopBtn": "Stop",
+    "exportMidiBtn": "Export MIDI (.mid)",
+    "copyAbcBtn": "Copy ABC",
+    "downloadAbcBtn": "Download .abc",
+    "copyNotesBtn": "Copy Notes",
+    "unlockAllBtn": "Unlock All",
+    "copiedNotice": "Copied to clipboard.",
+    "midiExportedNotice": "Downloaded Standard MIDI (.mid) file.",
+    "abcDownloadedNotice": "Downloaded ABC notation (.abc) file.",
+    "allLockedNotice": "All bars are locked. Unlock at least one bar to regenerate.",
+    "barLabel": "Bar {n}",
+    "lockBarAria": "Lock bar {n}",
+    "unlockBarAria": "Unlock bar {n}",
+    "lockedTag": "Locked",
+    "pianoRollTitle": "Interactive Piano Roll",
+    "pianoRollHint": "Click any note or key label to audition. Lock favorite bars before regenerating.",
+    "sequenceTitle": "Note Names & Scale Degrees",
+    "abcTitle": "ABC Notation",
+    "noteCountBadge": "{count} notes",
+    "lockedCountBadge": "{count} locked",
+    "audioUnsupported": "Web Audio API is unavailable in this browser."
+  }
+}

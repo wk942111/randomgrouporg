@@ -1,0 +1,261 @@
+{
+  "name": "Melodiegenerator",
+  "summary": "Erzeuge Markov-Melodien in 12 Tonarten und 8 Skalen, höre sie im Web-Audio-Piano-Roll an, sperre Takte und exportiere MIDI oder ABC lokal.",
+  "seoKeywords": {
+    "primary": "Melodiegenerator",
+    "secondary": [
+      "Zufallsmelodie erstellen",
+      "MIDI Melodie Export",
+      "Piano-Roll Synthesizer",
+      "Tonleiter Melodien"
+    ]
+  },
+  "meta": {
+    "title": "Melodiegenerator — Kostenloser MIDI Melodie Export & Synth",
+    "description": "Kostenloser Melodiegenerator mit 12 Tonarten, 8 Skalen, Piano-Roll Synthesizer und MIDI Melodie Export. Takte sperren und 100% lokal im Browser komponieren."
+  },
+  "title": "Melodiegenerator",
+  "subtitle": "Komponiere skalengebundene Phrasen in 12 Tonarten und 8 Skalen, höre sie im Web-Audio-Piano-Roll, sperre Lieblingstakte und exportiere Standard-MIDI oder ABC lokal.",
+  "sectionTitles": {
+    "quickFacts": "Melodiegenerator Spezifikationen",
+    "howTo": "Tonleiter Melodien in 3 Schritten erstellen",
+    "useCases": "Zufallsmelodie erstellen & Piano-Roll Synthesizer Einsätze",
+    "faq": "MIDI Melodie Export & Melodiegenerator FAQ"
+  },
+  "directAnswer": "Ein Melodiegenerator erzeugt musikalische Phrasen in 12 Tonarten, 8 Skalen, 2 bis 8 Takten und 60 bis 180 BPM mithilfe eines Markov-Modells auf Basis von Web Crypto. Höre jede Note im Web-Audio-Piano-Roll an, sperre Takte und exportiere Standard-MIDI oder ABC 100% lokal.",
+  "features": [
+    "12 Grundtöne (C bis B) mit 8 Skalen: Dur, Moll, Dur-/Moll-Pentatonik, Dorisch, Mixolydisch, Blues und Harmonisch Moll",
+    "Schrittgewichtetets Markov-Modell erster Ordnung mit window.crypto.getRandomValues(), Akkordtönen auf betonten Zählzeiten und sauberen Kadenzen",
+    "Interaktives Piano-Roll-Raster mit Playhead, Einzelton-Vorhören per Klick und individueller Taktsperre",
+    "Lokaler Web-Audio-API-Synthesizer mit 4 Klangfarben (Piano, E-Piano, Rechteck-Synth, Pluck) von 60 bis 180 BPM",
+    "Clientseitiger Standard-MIDI-Export (SMF Typ 0, 480 TPQ) sowie ABC-2.1-Notation und Noten-/Stufenanzeige"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tonarten & Skalen",
+      "value": "12 Grundtöne · 8 Tonleitern"
+    },
+    {
+      "label": "Phrasensteuerung",
+      "value": "2, 4 oder 8 Takte · 60–180 BPM"
+    },
+    {
+      "label": "Melodie-Engine",
+      "value": "Schritt-Markov + Web Crypto"
+    },
+    {
+      "label": "Audio & Export",
+      "value": "100% lokal Web Audio · .mid & ABC"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Tonart, Skala, Takte und Tempo wählen",
+      "description": "Wähle einen von 12 Grundtönen und 8 Skalen aus und stelle 2, 4 oder 8 Takte, 60–180 BPM, Tonumfang und Rhythmusdichte ein."
+    },
+    {
+      "title": "Im Piano-Roll vorhören und Takte sperren",
+      "description": "Starte die Wiedergabe mit 4 Web-Audio-Klängen. Sperre gelungene Takte per Klick und generiere nur die übrigen Takte neu."
+    },
+    {
+      "title": "Standard-MIDI exportieren oder ABC kopieren",
+      "description": "Prüfe Notennamen und Skalenstufen unter dem Raster, lade die DAW-fertige .mid-Datei herunter oder kopiere die ABC-Notation."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Songwriting-Hooks: Zufallsmelodie erstellen",
+      "description": "Überwinde Schreibblockaden mit frischen 4-Takt-Motiven, sperre einen starken Auftakt und variiere die Folgetakte gezielt."
+    },
+    {
+      "title": "DAW-Skizzen mit direktem MIDI Melodie Export",
+      "description": "Lade saubere SMF-Typ-0-MIDI-Dateien samt Tempo und Anschlagstärke herunter und ziehe sie in Ableton Live, Logic Pro oder FL Studio."
+    },
+    {
+      "title": "Gehörbildung am Piano-Roll Synthesizer",
+      "description": "Klicke einzelne Notenblöcke zum Vorhören an und verfolge beim Abspielen die live hervorgehobenen Skalenstufen."
+    },
+    {
+      "title": "Modale Riffs für Tonleiter Melodien",
+      "description": "Vergleiche Dorisch, Mixolydisch, Blues und Harmonisch Moll bei gleichem Tempo, um charakteristische Intervalle direkt zu hören."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie vermeidet dieser Melodiegenerator unnatürliche Zufallssprünge?",
+      "answer": "Ein Markov-Modell erster Ordnung gewichtet benachbarte Tonschritte deutlich höher als weite Sprünge, bevorzugt Akkordtöne auf betonten Zählzeiten und löst am Ende auf Tonika oder Dominante auf."
+    },
+    {
+      "question": "Funktionieren exportierte MIDI-Dateien in Ableton, Logic Pro oder FL Studio?",
+      "answer": "Standard-MIDI-Dateien (SMF Typ 0) speichern 480 TPQ Auflösung, 4/4-Taktart, exaktes BPM-Tempo und Velocity-Werte für reibungslosen Import in jede DAW."
+    },
+    {
+      "question": "Wie arbeitet die Taktsperre beim erneuten Generieren?",
+      "answer": "Die Taktsperre friert alle Noten gewählter Takte ein und übergibt den letzten gesperrten Ton an die Markov-Kette, damit angrenzende Takte nahtlos anschließen."
+    },
+    {
+      "question": "Benötigen die Piano-Roll-Klänge externe Sample-Downloads?",
+      "answer": "Der integrierte Web-Audio-API-Synthesizer berechnet Piano, E-Piano, Rechteck-Synth und Pluck direkt in Echtzeit im Browser ohne Audiodownloads."
+    },
+    {
+      "question": "Werden erzeugte Melodien oder MIDI-Dateien hochgeladen?",
+      "answer": "Jeder Zufallsschritt per window.crypto.getRandomValues(), die Web-Audio-Synthese, der ABC-Export und das binäre MIDI-Packaging laufen im Melodiegenerator 100% lokal ohne Upload."
+    }
+  ],
+  "guide": {
+    "title": "Melodiegenerator Skalen-Referenz & Markov-Modell",
+    "intro": "Jede Tonleiter prägt über ihre Halbtonschritte und Leittöne eine eigene Stimmung. Vergleiche die 8 unterstützten Skalen und warum schrittgewichtete Markov-Ketten gleichverteilten Zufallsnoten überlegen sind.",
+    "scaleTableTitle": "8 Melodie-Skalen: Halbtonstruktur, Merkmal & Genres",
+    "colScale": "Tonleiter",
+    "colIntervals": "Halbtöne",
+    "colFeature": "Charakter- / Meideton",
+    "colMood": "Klangfarbe",
+    "colGenres": "Typische Genres",
+    "scales": {
+      "major": {
+        "name": "Natürliches Dur",
+        "feature": "Große Terz & Leitton 7; Quarte über I vorsichtig nutzen",
+        "mood": "Hell, offen, optimistisch",
+        "genres": "Pop, Folk, Filmmusik"
+      },
+      "minor": {
+        "name": "Natürliches Moll",
+        "feature": "Kleine Terz, kleine Sexte, kleine Septime",
+        "mood": "Melancholisch, ruhig, filmisch",
+        "genres": "Indie, Rockballaden, Soundtrack"
+      },
+      "majorPentatonic": {
+        "name": "Dur-Pentatonik",
+        "feature": "Ohne Quarte und Septime (keine Halbtonreibung)",
+        "mood": "Warm, leicht, eingängig",
+        "genres": "Country, Akustik-Pop, Folk"
+      },
+      "minorPentatonic": {
+        "name": "Moll-Pentatonik",
+        "feature": "Ohne Sekunde und kleine Sexte für klare Riffs",
+        "mood": "Kraftvoll, soulig, direkt",
+        "genres": "Rock, R&B, Hip-Hop"
+      },
+      "dorian": {
+        "name": "Dorischer Modus",
+        "feature": "Kleine Terz kombiniert mit großer Sexte",
+        "mood": "Groovig, bittersüß, geheimnisvoll",
+        "genres": "Funk, Jazz-Fusion, Neo-Soul"
+      },
+      "mixolydian": {
+        "name": "Mixolydischer Modus",
+        "feature": "Große Terz kombiniert mit kleiner Septime",
+        "mood": "Treibend, sonnig, bluesig",
+        "genres": "Classic Rock, Bluesrock, Folk"
+      },
+      "blues": {
+        "name": "Bluesskala",
+        "feature": "Chromatische Blue Note (♭5) zwischen 4 und 5",
+        "mood": "Ausdrucksstark, rau, swingend",
+        "genres": "Blues, Jazz, Gitarrensoli"
+      },
+      "harmonicMinor": {
+        "name": "Harmonisch Moll",
+        "feature": "Erhöhte Septime bildet übermäßige Sekunde zu ♭6",
+        "mood": "Dramatisch, exotisch, spannungsvoll",
+        "genres": "Klassik, Neoklassik-Metal, Tango"
+      }
+    },
+    "compareTitle": "Schritt-Markov vs. Gleichverteilte Zufallsnoten",
+    "compareIntro": "Gleichverteilte Zufallsnoten wirken oft sprunghaft; ein schrittgewichtetes Markov-Modell liefert singbare, strukturierte Phrasen.",
+    "compareColFactor": "Kriterium",
+    "compareColMarkov": "Schritt-Markov-Modell",
+    "compareColUniform": "Gleichverteilte Zufallsnoten",
+    "compareRows": {
+      "contour": {
+        "label": "Melodiekontur",
+        "markov": "Bevorzugt Nachbarschritte (±1) und kontrollierte Terzen",
+        "uniform": "Häufige weite Oktavsprünge und abrupte Brüche"
+      },
+      "singability": {
+        "label": "Singbarkeit & Hook",
+        "markov": "Natürlicher Gesangsfluss und einprägsame Motive",
+        "uniform": "Schwer mitzusingen; kaum erkennbare Phrasierung"
+      },
+      "cadence": {
+        "label": "Harmonische Auflösung",
+        "markov": "Betonte Zählzeiten auf Akkordtönen; Schluss auf 1 oder 5",
+        "uniform": "Endet zufällig auf instabilen Stufen"
+      },
+      "bestUse": {
+        "label": "Kompositionswert",
+        "markov": "Pop-Hooks, DAW-Toplines, Motiv-Variationen",
+        "uniform": "Atonale Übungen und Intervall-Blattspiel"
+      }
+    },
+    "algorithmTitle": "Markov-Schrittgewichtung & Kadenzlogik",
+    "algorithmBody": "Jeder Notenübergang gewichtet angrenzende Skalenstufen am stärksten, betont Akkordtöne auf Zählzeit 1 und 3, führt das Ende zu Tonika oder Dominante und packt Standard-MIDI (SMF Typ 0, 480 TPQ).",
+    "privacyTitle": "Web-Crypto-Zufall & 100% lokale Privatsphäre",
+    "privacyBody": "Alle Übergänge nutzen lokal window.crypto.getRandomValues(). Web-Audio-API-Synthese, ABC-Formatierung und binäre .mid-Erstellung laufen ohne Datenübertragung direkt im Browser.",
+    "relatedToolsPrompt": "Kombiniere deine Melodien mit passenden Musik- und Zufallstools:",
+    "linkChordProgression": "Akkordfolgen-Generator",
+    "linkSongGenerator": "Zufälliger Song-Generator",
+    "linkNumberGenerator": "Zufallszahlengenerator",
+    "linkWeightedPicker": "Gewichteter Zufallsauswähler"
+  },
+  "ui": {
+    "keyLabel": "Grundton",
+    "scaleLabel": "Tonleiter",
+    "barsLabel": "Länge",
+    "bpmLabel": "Tempo",
+    "rangeLabel": "Tonumfang",
+    "densityLabel": "Rhythmusdichte",
+    "timbreLabel": "Synth-Klang",
+    "scales": {
+      "major": "Natürliches Dur",
+      "minor": "Natürliches Moll",
+      "majorPentatonic": "Dur-Pentatonik",
+      "minorPentatonic": "Moll-Pentatonik",
+      "dorian": "Dorisch",
+      "mixolydian": "Mixolydisch",
+      "blues": "Blues",
+      "harmonicMinor": "Harmonisch Moll"
+    },
+    "ranges": {
+      "narrow": "Eng (1 Okt.)",
+      "medium": "Mittel (1,5 Okt.)",
+      "wide": "Weit (2 Okt.)"
+    },
+    "densities": {
+      "sparse": "Locker",
+      "balanced": "Ausgewogen",
+      "dense": "Dicht"
+    },
+    "timbres": {
+      "piano": "Piano",
+      "electricPiano": "E-Piano",
+      "square": "Rechteck-Synth",
+      "pluck": "Pluck"
+    },
+    "barsUnit": "{count} Takte",
+    "bpmValue": "{bpm} BPM",
+    "generateBtn": "Melodie erzeugen",
+    "playBtn": "Abspielen",
+    "stopBtn": "Stopp",
+    "exportMidiBtn": "MIDI exportieren (.mid)",
+    "copyAbcBtn": "ABC kopieren",
+    "downloadAbcBtn": ".abc laden",
+    "copyNotesBtn": "Noten kopieren",
+    "unlockAllBtn": "Alle entsperren",
+    "copiedNotice": "In die Zwischenablage kopiert.",
+    "midiExportedNotice": "Standard-MIDI-Datei (.mid) heruntergeladen.",
+    "abcDownloadedNotice": "ABC-Notationsdatei (.abc) heruntergeladen.",
+    "allLockedNotice": "Alle Takte sind gesperrt. Entsperre mindestens einen Takt zum Neugenerieren.",
+    "barLabel": "Takt {n}",
+    "lockBarAria": "Takt {n} sperren",
+    "unlockBarAria": "Takt {n} entsperren",
+    "lockedTag": "Gesperrt",
+    "pianoRollTitle": "Interaktives Piano-Roll",
+    "pianoRollHint": "Klicke auf Noten oder Tasten zum Vorhören. Sperre Lieblingstakte vor dem Neugenerieren.",
+    "sequenceTitle": "Notennamen & Skalenstufen",
+    "abcTitle": "ABC-Notation",
+    "noteCountBadge": "{count} Noten",
+    "lockedCountBadge": "{count} gesperrt",
+    "audioUnsupported": "Web Audio API wird in diesem Browser nicht unterstützt."
+  }
+}
