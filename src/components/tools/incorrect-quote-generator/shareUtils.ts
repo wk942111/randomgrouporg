@@ -66,14 +66,15 @@ export function decodeQuoteShareToken(token: string): SharedQuoteState | null {
     const parsed = JSON.parse(decoded) as Record<string, unknown>;
 
     if (!isValidSize(parsed.n)) return null;
+    const size = parsed.n;
     if (!isValidStyle(parsed.s)) return null;
     if (!Array.isArray(parsed.c) || !parsed.c.every((v) => typeof v === 'string')) return null;
     if (typeof parsed.q !== 'string' || parsed.q.length === 0) return null;
-    if (!Array.isArray(parsed.p) || parsed.p.length !== parsed.n) return null;
+    if (!Array.isArray(parsed.p) || parsed.p.length !== size) return null;
 
     const slotOrder = parsed.p.map((v) => Number(v));
     const uniqueSlots = new Set(slotOrder);
-    if (uniqueSlots.size !== parsed.n || slotOrder.some((v) => !Number.isInteger(v) || v < 0 || v >= parsed.n)) {
+    if (uniqueSlots.size !== size || slotOrder.some((v) => !Number.isInteger(v) || v < 0 || v >= size)) {
       return null;
     }
 
@@ -82,7 +83,7 @@ export function decodeQuoteShareToken(token: string): SharedQuoteState | null {
     );
 
     return {
-      size: parsed.n,
+      size,
       style: parsed.s,
       names: cleanNames,
       quoteId: parsed.q,

@@ -2253,10 +2253,11 @@ function escapeXml(value: string): string {
 }
 
 function primitiveToSvgString(shape: SvgPrimitive): string {
-  const opAttr = shape.op !== undefined ? ` opacity="${shape.op}"` : '';
+  const opAttr =
+    'op' in shape && shape.op !== undefined ? ` opacity="${shape.op}"` : '';
   const rotAttr =
     'rot' in shape && shape.rot ? ` transform="${escapeXml(shape.rot)}"` : '';
-  const fillAttr = ` fill="${escapeXml(shape.f ?? 'none')}"`;
+  const fillAttr = ` fill="${escapeXml(('f' in shape ? shape.f : undefined) ?? 'none')}"`;
   const strokeAttr = shape.s
     ? ` stroke="${escapeXml(shape.s)}" stroke-width="${shape.sw ?? 2.5}" stroke-linecap="round" stroke-linejoin="round"`
     : '';
