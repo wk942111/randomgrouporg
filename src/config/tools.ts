@@ -173,7 +173,19 @@ export type ToolIconName =
   | 'dnaSpecies'
   | 'bookTitle'
   | 'mazeGrid'
-  | 'zipPost';
+  | 'zipPost'
+  | 'headcanonSpark'
+  | 'dialogueBubble'
+  | 'phoneticWord'
+  | 'bombFuse'
+  | 'themeLayers'
+  | 'pictureFrame'
+  | 'dndScroll'
+  | 'fruitCitrus'
+  | 'initiativeShield'
+  | 'poetryQuill'
+  | 'zodiacDial'
+  | 'punMask';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1425,6 +1437,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'zipPost',
     related: ['stateGenerator', 'coordinateGenerator', 'randomPhoneNumberGenerator'],
+  },
+  {
+    id: 'headcanonGenerator',
+    slug: 'headcanon-generator',
+    category: 'games',
+    icon: 'headcanonSpark',
+    related: ['ocGenerator', 'characterGenerator', 'shipNameGenerator', 'writingPromptGenerator', 'quoteGenerator'],
+  },
+  {
+    id: 'incorrectQuoteGenerator',
+    slug: 'incorrect-quote-generator',
+    category: 'games',
+    icon: 'dialogueBubble',
+    related: ['shipNameGenerator', 'ocGenerator', 'characterGenerator', 'quoteGenerator', 'paranoiaQuestions'],
+  },
+  {
+    id: 'fakeWordGenerator',
+    slug: 'fake-word-generator',
+    category: 'random',
+    icon: 'phoneticWord',
+    related: ['wordGenerator', 'fiveLetterWord', 'letterGenerator', 'wordScrambleGenerator', 'fantasyNameGenerator'],
+  },
+  {
+    id: 'bombTimer',
+    slug: 'bomb-timer',
+    category: 'classroom',
+    icon: 'bombFuse',
+    related: ['classroomTimer', 'charadesGenerator', 'wordGenerator', 'namePicker', 'triviaGenerator'],
+  },
+  {
+    id: 'randomThemeGenerator',
+    slug: 'random-theme-generator',
+    category: 'random',
+    icon: 'themeLayers',
+    related: ['topicGenerator', 'colorPaletteGenerator', 'drawingGenerator', 'writingPromptGenerator', 'icebreakerQuestions'],
+  },
+  {
+    id: 'randomPictureGenerator',
+    slug: 'random-picture-generator',
+    category: 'random',
+    icon: 'pictureFrame',
+    related: ['drawingGenerator', 'pictionaryWords', 'objectGenerator', 'emojiGenerator', 'charadesGenerator'],
+  },
+  {
+    id: 'dndNameGenerator',
+    slug: 'dnd-name-generator',
+    category: 'games',
+    icon: 'dndScroll',
+    related: ['fantasyNameGenerator', 'dndDiceRoller', 'dndStatRoller', 'dndShopGenerator', 'kingdomNameGenerator'],
+  },
+  {
+    id: 'randomFruitGenerator',
+    slug: 'random-fruit-generator',
+    category: 'random',
+    icon: 'fruitCitrus',
+    related: ['foodGenerator', 'randomFlowerGenerator', 'randomMealGenerator', 'colorGenerator', 'drawingGenerator'],
+  },
+  {
+    id: 'dndInitiativeTracker',
+    slug: 'dnd-initiative-tracker',
+    category: 'games',
+    icon: 'initiativeShield',
+    related: ['dndEncounterGenerator', 'dndDiceRoller', 'dndStatRoller', 'dndShopGenerator', 'randomLineupGenerator'],
+  },
+  {
+    id: 'poetryPromptGenerator',
+    slug: 'poetry-prompt-generator',
+    category: 'classroom',
+    icon: 'poetryQuill',
+    related: ['haikuGenerator', 'writingPromptGenerator', 'sentenceGenerator', 'wordGenerator', 'bookTitleGenerator'],
+  },
+  {
+    id: 'zodiacWheel',
+    slug: 'zodiac-wheel',
+    category: 'random',
+    icon: 'zodiacDial',
+    related: ['spinWheel', 'tarotCard', 'birthdayGenerator', 'magic8Ball'],
+  },
+  {
+    id: 'punGenerator',
+    slug: 'pun-generator',
+    category: 'random',
+    icon: 'punMask',
+    related: ['riddleGenerator', 'icebreakerQuestions', 'quoteGenerator', 'wordGenerator'],
   },
 ];
 
