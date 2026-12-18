@@ -1,0 +1,249 @@
+{
+  "name": "DnD Initiative Tracker",
+  "summary": "Track 5e combat turn order, roll CSPRNG 1d20 + DEX initiative, manage HP, AC, and 8 conditions, and save offline encounter presets in JSON.",
+  "seoKeywords": {
+    "primary": "dnd initiative tracker",
+    "secondary": [
+      "5e combat tracker",
+      "initiative order roller",
+      "monster group initiative",
+      "offline turn tracker"
+    ]
+  },
+  "meta": {
+    "title": "DnD Initiative Tracker — Free 5e Combat Tracker Online",
+    "description": "Free DnD initiative tracker and 5e combat tracker with CSPRNG 1d20 rolls, HP/AC bars, 8 status tags, up to 12 local browser presets, and JSON export."
+  },
+  "title": "DnD Initiative Tracker",
+  "subtitle": "Roll unbiased 1d20 + DEX initiative for players and monster batches, track rounds, HP, AC, and 5e conditions, and save offline encounters directly in your browser.",
+  "sectionTitles": {
+    "quickFacts": "DnD Initiative Tracker Specifications",
+    "howTo": "How to Run a 5e Combat Tracker Session",
+    "useCases": "Tabletop Initiative Order Roller & DM Workflows",
+    "faq": "5e Initiative & Turn Order FAQ"
+  },
+  "directAnswer": "A DnD initiative tracker manages 5e combat turn order by rolling 1d20 plus DEX modifiers through browser-local Web Crypto rejection sampling. It supports PCs, allies, and monster batches up to 20 per group, resolves ties by DEX and secondary CSPRNG checks, tracks HP, AC, and 8 conditions, and saves 12 local presets offline.",
+  "features": [
+    "Add player characters (PCs), ally NPCs, and numbered monster batches (1–20 at once, such as Goblin #1/#2) with DEX Mod, Max HP, and AC",
+    "One-click CSPRNG 1d20 + DEX rolling for all combatants or monsters only, plus optional grouped monster initiative and manual physical dice entry",
+    "Strict 5e sorting by Initiative Total, Dexterity modifier, and secondary Web Crypto tiebreaker, with up/down manual adjustments for Delay or Ready actions",
+    "Live Round counter, active turn highlight, quick damage/healing HP bars, and 8 standard 5e condition tags including Concentration and Prone",
+    "Three one-click sample encounters, up to 12 browser-local saved encounter presets, and full JSON export/import for zero-login offline play"
+  ],
+  "quickFacts": [
+    {
+      "label": "Batch Capacity",
+      "value": "Up to 20 auto-numbered monsters per add"
+    },
+    {
+      "label": "Tiebreak Order",
+      "value": "Total → DEX Mod → CSPRNG check"
+    },
+    {
+      "label": "Random Engine",
+      "value": "Web Crypto 1d20 rejection sampling (5% / face)"
+    },
+    {
+      "label": "Offline Storage",
+      "value": "12 local presets · JSON export · 0 uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add players, allies, and monster groups",
+      "description": "Choose PC, Ally NPC, or Monster, set DEX Mod, Max HP, and AC, or add up to 20 numbered foes at once. Leave Manual Init empty for digital rolls or enter a physical die."
+    },
+    {
+      "title": "Roll 1d20 + DEX and sort by 5e rules",
+      "description": "Click Roll All for the whole battlefield or Roll Monsters to keep player physical dice. Toggle Group identical monsters for mobs and nudge positions with arrows for Ready actions."
+    },
+    {
+      "title": "Advance rounds, track HP, and save presets",
+      "description": "Step rounds with Next Turn and Previous while applying damage or healing on each card and toggling 8 conditions. Save recurring fights locally or export JSON backups."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Weekly 5e combat tracker for dungeon masters",
+      "description": "Keep party AC, hit points, and Concentration spells visible on one screen across multi-wave dungeon crawls."
+    },
+    {
+      "title": "Rapid initiative order roller for surprise ambushes",
+      "description": "Load a sample encounter or add four bandits in one click, roll unbiased 1d20 + DEX for foes, and type players' table rolls directly in."
+    },
+    {
+      "title": "Large battles using monster group initiative",
+      "description": "Group identical skeletons, kobolds, or goblins onto one shared turn to cut DM bookkeeping during high-headcount sieges."
+    },
+    {
+      "title": "Convention & living-room offline turn tracker",
+      "description": "Prepare up to 12 boss fights at home, export JSON files, and run smooth combats at game stores without Wi-Fi or accounts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the DnD initiative tracker break 5e initiative ties?",
+      "answer": "The 5e sorting engine ranks combatants first by total initiative score, then by highest Dexterity modifier, and finally by a secondary Web Crypto tiebreaker roll so every clash resolves fairly and deterministically."
+    },
+    {
+      "question": "Can players roll physical dice while the DM rolls monsters digitally?",
+      "answer": "Dungeon Masters can type players' tabletop d20 results directly into each character's initiative box or the Manual Init field, then click Roll Monsters to generate CSPRNG 1d20 + DEX scores exclusively for enemies."
+    },
+    {
+      "question": "How does monster group initiative work for numbered mobs?",
+      "answer": "Monster group initiative assigns a single shared 1d20 plus DEX roll to all monsters sharing the same base name and Dexterity modifier, allowing Goblin Archer #1 through #3 to act together on the same count."
+    },
+    {
+      "question": "Which HP limits and 5e status conditions are supported during combat?",
+      "answer": "Combatant HP controls clamp hit points between 0 and maximum HP while flagging downed creatures at 0 HP, and eight toggleable condition tags cover Concentrating, Prone, Poisoned, Stunned, Restrained, Invisible, Frightened, and Unconscious."
+    },
+    {
+      "question": "Why are digital 1d20 rolls powered by Web Crypto rejection sampling?",
+      "answer": "Every digital 1d20 roll calls window.crypto.getRandomValues() with rejection sampling over 1 to 20, guaranteeing an exact 5.0% uniform distribution per die face without modulo bias or predictable pseudo-random sequences."
+    },
+    {
+      "question": "Does this offline turn tracker upload my party roster or saved encounters?",
+      "answer": "All party rosters, monster stats, localStorage encounter presets, and JSON exports remain 100% inside your browser memory with zero network requests, zero tracking, and zero server uploads."
+    }
+  ],
+  "guide": {
+    "title": "5e Combat Tracker Rules, Variants & Algorithm Reference",
+    "intro": "Behind this DnD initiative tracker is a browser-local Web Crypto 1d20 engine paired with standard 5e tiebreaking. Compare the four main tabletop initiative systems below to match your table's pacing.",
+    "tableTitle": "Tabletop RPG Initiative Rule Variants Comparison",
+    "colVariant": "Initiative Variant",
+    "colFormula": "Roll & Formula",
+    "colTiebreaker": "Tiebreaker Rule",
+    "colTactics": "Tactical Feel",
+    "colBestFor": "Best Group Size",
+    "variants": {
+      "individual": {
+        "name": "Standard 5e Individual (Default)",
+        "tiebreaker": "DEX Mod → Secondary Roll",
+        "tactics": "Granular spotlight; high-DEX heroes consistently act early",
+        "bestFor": "3–6 PCs + 1–6 monsters"
+      },
+      "grouped": {
+        "name": "Monster Group Initiative",
+        "tiebreaker": "Group DEX → Secondary Roll",
+        "tactics": "Fast DM turns; coordinated enemy volleys raise spike danger",
+        "bestFor": "4–6 PCs + 6–20 mob foes"
+      },
+      "side": {
+        "name": "Side Initiative (DMG Variant)",
+        "tiebreaker": "Reroll d20 or DM decides",
+        "tactics": "Full-team combos; swingy rounds when one side acts first",
+        "bestFor": "Fast one-shots & old-school tables"
+      },
+      "reroll": {
+        "name": "Per-Round Reroll / Dynamic",
+        "tiebreaker": "DEX Mod each round",
+        "tactics": "High tension and unpredictability; prevents fixed turn loops",
+        "bestFor": "Tactical boss duels (2–5 units)"
+      }
+    },
+    "compareTitle": "Balancing Combat Speed vs. Tactical Unpredictability",
+    "compareIntro": "Choosing the right initiative variant trades round-to-round speed against tactical granularity across your campaign.",
+    "compareItems": {
+      "individual": {
+        "title": "Standard Individual (1d20 + DEX)",
+        "body": "Individual rolls reward Dexterity builds and interleave enemy turns between players, preventing overwhelming opening volleys."
+      },
+      "grouped": {
+        "title": "Monster Group Initiative",
+        "body": "Grouping identical monsters accelerates large skirmishes because the DM resolves all goblins or skeletons in one sweep."
+      },
+      "side": {
+        "title": "Side Initiative",
+        "body": "Side initiative removes individual tracking and encourages team combos, though an unlucky roll lets every enemy strike first."
+      },
+      "reroll": {
+        "title": "Per-Round Reroll",
+        "body": "Re-rolling 1d20 every round injects suspense into boss fights, at the cost of extra sorting and occasional back-to-back turns."
+      }
+    },
+    "algoTitle": "Web Crypto Rejection Sampling & 5e Sorting",
+    "algoBody": "Digital initiative draws 32-bit integers from window.crypto.getRandomValues() and discards values above the largest multiple of 20, ensuring a uniform 1–20 distribution. Combatants then sort deterministically by total initiative, DEX modifier, and a secondary CSPRNG tiebreak.",
+    "privacyTitle": "Zero-Upload Browser-Local Privacy Boundary",
+    "privacyBody": "Active combat logs, custom monster rosters, saved localStorage presets, and downloaded JSON snapshots never leave your device. Because zero requests hit a backend server, you can run complete encounters offline without creating an account.",
+    "relatedToolsPrompt": "Complete your tabletop session with companion D&D tools:",
+    "linkEncounter": "D&D Encounter Generator",
+    "linkDice": "D&D Dice Roller",
+    "linkStat": "D&D Stat Roller",
+    "linkShop": "D&D Shop Generator"
+  },
+  "ui": {
+    "setupHeading": "Add Combatants",
+    "roleLabel": "Role",
+    "rolePc": "Player (PC)",
+    "roleAlly": "Ally NPC",
+    "roleMonster": "Monster",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Goblin or Lyra",
+    "dexModLabel": "DEX Mod",
+    "maxHpLabel": "Max HP",
+    "acLabel": "AC",
+    "countLabel": "Count",
+    "manualInitLabel": "Manual Init (optional)",
+    "manualInitPlaceholder": "Auto",
+    "addButton": "+ Add to Encounter",
+    "errorNameRequired": "Enter a combatant name before adding.",
+    "samplesHeading": "Sample encounters",
+    "sampleGoblin": "Goblin Ambush",
+    "sampleCrypt": "Crypt Boss",
+    "sampleDragon": "Dragon Lair",
+    "presetsHeading": "Saved encounters & JSON",
+    "presetNamePlaceholder": "Encounter name...",
+    "savePresetButton": "Save",
+    "noPresetsHint": "Save up to 12 encounters locally in your browser.",
+    "loadPresetButton": "Load",
+    "deletePresetAria": "Delete preset {name}",
+    "exportJsonButton": "Export JSON",
+    "importJsonButton": "Import JSON",
+    "copyOrderButton": "Copy Order",
+    "copiedLabel": "Copied!",
+    "clearAllButton": "Clear All",
+    "importSuccess": "Encounter imported ({count} combatants).",
+    "importError": "Invalid JSON encounter file.",
+    "presetSaved": "Saved preset \"{name}\".",
+    "roundBadge": "Round {round}",
+    "combatantCount": "{count} combatants",
+    "activeTurnLabel": "Active turn",
+    "noActiveTurn": "Add combatants and roll initiative to start.",
+    "prevTurnButton": "Previous",
+    "nextTurnButton": "Next Turn",
+    "resetRoundButton": "Reset Round",
+    "rollAllButton": "Roll All (1d20)",
+    "rollMonstersButton": "Roll Monsters",
+    "sortButton": "Sort 5e",
+    "groupMonstersToggle": "Group identical monsters",
+    "initLabel": "Init",
+    "initRollTooltip": "d20 ({roll}) {mod}",
+    "initManualTag": "Manual",
+    "dexShort": "DEX",
+    "acShort": "AC",
+    "hpShort": "HP",
+    "activeBadge": "Active",
+    "downedBadge": "0 HP",
+    "moveUpAria": "Move {name} up",
+    "moveDownAria": "Move {name} down",
+    "removeAria": "Remove {name}",
+    "hpAmountAria": "Damage or heal amount for {name}",
+    "damageButton": "- DMG",
+    "healButton": "+ Heal",
+    "conditionsToggle": "Conditions",
+    "emptyBoardTitle": "No combatants in this encounter yet",
+    "emptyBoardHint": "Add players and monsters on the left, or load a sample encounter to roll 5e initiative right away.",
+    "condConcentrating": "Concentrating",
+    "condProne": "Prone",
+    "condPoisoned": "Poisoned",
+    "condStunned": "Stunned",
+    "condRestrained": "Restrained",
+    "condInvisible": "Invisible",
+    "condFrightened": "Frightened",
+    "condUnconscious": "Unconscious",
+    "sampleGoblinName": "Goblin Road Ambush",
+    "sampleCryptName": "Crypt of the Necromancer",
+    "sampleDragonName": "Young Red Dragon Lair",
+    "copyHeader": "D&D Initiative Order — Round {round}"
+  }
+}
