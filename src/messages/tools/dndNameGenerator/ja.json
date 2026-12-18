@@ -1,0 +1,290 @@
+{
+  "name": "DnD名前生成",
+  "summary": "Web Crypto 重み付き音素エンジンで D&D 5e 定番9種族のキャラ名を自動生成。性別傾向・音節長・氏族姓・称号・発音アクセント・CSV出力に対応。",
+  "seoKeywords": {
+    "primary": "DnD名前生成",
+    "secondary": [
+      "TRPGキャラ名",
+      "ファンタジー種族名",
+      "NPC名前作成",
+      "DnDキャラ命名"
+    ]
+  },
+  "meta": {
+    "title": "DnD名前生成 — 9種族対応TRPGキャラ名・発音ガイド",
+    "description": "無料DnD名前生成ツール。エルフ・ドワーフ・ティーフリング・ドラゴンボーンなど9種族の音素ルールでTRPGキャラ名やNPC名前作成を実行し、発音や語根付きでTXT/CSV出力できます。"
+  },
+  "title": "DnD名前生成",
+  "subtitle": "5e SRD 定番9種族対応の音素合成エンジン。性別・音節・氏族姓・称号・発音ガイドをブラウザ内で即時生成。",
+  "sectionTitles": {
+    "quickFacts": "DnD名前生成の主な仕様",
+    "howTo": "TRPGキャラ名のカスタマイズ手順",
+    "useCases": "DnDキャラ命名とセッション活用例",
+    "faq": "ファンタジー種族名に関するよくある質問"
+  },
+  "directAnswer": "このDnD名前生成ツールはブラウザ内 Web Crypto 重み付き音素ステートマシンにより、エルフ・ドワーフ・ティーフリング・ドラゴンボーン・ハーフオーク・ハーフリング・ノーム・ヒューマン・ドラウの9種族名を合成します。性別傾向や音節長、氏族姓・称号を指定して1〜20件を一括出力し、発音アクセント、語根意味、お気に入り保存とTXT/CSV出力に完全ローカルで対応します。",
+  "features": [
+    "D&D 5e SRD の定番9種族ごとに頭子音・母音核・連結音・氏族語素の重み表を独立設計（静的リストの単純シャッフルではない）",
+    "男性・女性・中性の語尾傾向、短・中・長の音節数、名前のみ／氏族姓付き／史詩的称号付きの3構造を自在に組み合わせ可能",
+    "生成された全キャラクター名にアクセント付き発音ガイド、音節パターンタグ、2語根の意味解説を自動付与",
+    "window.crypto.getRandomValues() による偏りのない抽選と不自然な子音連結フィルタで1〜20件の重複なしバッチ生成を実現",
+    "ブラウザ内 localStorage にお気に入り名簿を保存でき、1クリックコピーや TXT・UTF-8 CSV ダウンロードもオフライン完結"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応 SRD 種族",
+      "value": "定番9種族＋全種族ランダム混合"
+    },
+    {
+      "label": "一括生成上限",
+      "value": "1〜20件（重複自動除外）"
+    },
+    {
+      "label": "合成アルゴリズム",
+      "value": "Web Crypto 重み付き音素状態機械"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100%ブラウザ完結・TXT/CSV対応"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "種族・性別・構造を選択",
+      "description": "9種族または全種族ミックスを選び、性別傾向、音節長、氏族姓や称号の有無を指定します。"
+    },
+    {
+      "title": "件数を設定して一括生成",
+      "description": "1〜20件を指定して生成をクリック。音素ルールが不自然な連結を除外し発音と語根付きで出力します。"
+    },
+    {
+      "title": "お気に入り登録とローカル出力",
+      "description": "星マークでブラウザ内名簿へ保存し、1クリックコピーや TXT・CSV ダウンロードで卓メモに活用できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "キャラ作成とTRPGキャラ名設計",
+      "description": "種族に合わせて音節長や氏族複合語を調整し、背景設定に合う呼びやすい名前を見つけられます。"
+    },
+    {
+      "title": "DMの即興対応とNPC名前作成",
+      "description": "予定外の酒場や衛兵にも1クリックで10〜20名を用意し、再登場キャラだけをお気に入り保存できます。"
+    },
+    {
+      "title": "自作卓のファンタジー種族名統一",
+      "description": "エルフ・ドワーフ・ドラウそれぞれの響きを一貫させ、独自世界の言語的な説得力を高められます。"
+    },
+    {
+      "title": "短編卓のDnDキャラ命名とCSV出力",
+      "description": "種族・音節数・発音・語根が揃った CSV を出力し、サンプルPCやオンライン卓の資料へすぐ流用できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このDnD名前生成は固定リストと何が違い重複しにくいのですか？",
+      "answer": "種族別の重み付き頭子音・母音核・連結音・性別語尾と氏族語幹を動的合成し不自然な連結を除外するため、1種族で数万通りの自然な名前を生成できます。"
+    },
+    {
+      "question": "対応する 5e SRD 種族とカスタマイズ項目は？",
+      "answer": "エルフ、ドワーフ、ティーフリング、ドラゴンボーン、ハーフオーク、ハーフリング、ノーム、ヒューマン、ドラウの9種族と性別3種・音節3段階・3構造に対応します。"
+    },
+    {
+      "question": "発音アクセントと語根の意味はどう決まりますか？",
+      "answer": "発音ガイドはドワーフの語頭強勢など種族韻律に沿って主アクセントを大文字表示し、語根の意味は抽選された語頭・語尾・氏族形態素から直接導出されます。"
+    },
+    {
+      "question": "Math.random() でなく Web Crypto を使う理由は？",
+      "answer": "window.crypto.getRandomValues() と棄却サンプリングにより剰余バイアスや偏りを防ぎ、20件バッチでも正確な重み分布を保ちます。"
+    },
+    {
+      "question": "お気に入り名簿や生成結果はサーバー送信されますか？",
+      "answer": "音素抽選、localStorage 保存、TXT・CSV 出力はすべてブラウザ内ローカルで完結し、外部サーバーへの送信は一切行われません。"
+    }
+  ],
+  "guide": {
+    "title": "9大ファンタジー種族名の音韻と合成エンジン",
+    "intro": "このDnD名前生成は重み付き音素ステートマシン、氏族語根、Web Crypto 乱数で動作します。9種族の傾向と方式比較を下記にまとめました。",
+    "raceTableTitle": "D&D 定番9種族の音素傾向・構語パターン・代表例一覧",
+    "colRace": "種族と生成例",
+    "colPhonemes": "主要音素の傾向",
+    "colStructure": "音節と氏族構造",
+    "colStyle": "語感とスタイル",
+    "colRoles": "主な適性ロール",
+    "races": {
+      "elf": {
+        "name": "エルフ Elf",
+        "phonemes": "流音 l/r/n、二重母音 ae/ia",
+        "structure": "2〜4音節＋自然系氏族姓",
+        "style": "流麗で母音豊か、詩的",
+        "roles": "ウィザード、レンジャー、長老"
+      },
+      "dwarf": {
+        "name": "ドワーフ Dwarf",
+        "phonemes": "破裂音 th/br/dr/kh、後母音 o/u",
+        "structure": "1〜3音節＋鍛冶・鉱石氏族",
+        "style": "重厚で語頭強勢、堅実",
+        "roles": "鍛冶師、クレリック、重戦士"
+      },
+      "tiefling": {
+        "name": "ティーフリング Tiefling",
+        "phonemes": "摩擦音 z/v/x/ph と鋭い歯擦音",
+        "structure": "2〜3音節＋美徳・信条名",
+        "style": "地獄由来の抑揚、劇的",
+        "roles": "ウォーロック、バード、異端者"
+      },
+      "dragonborn": {
+        "name": "ドラゴンボーン Dragonborn",
+        "phonemes": "帯気音 kr/rh/bh/sh、硬質な -ax",
+        "structure": "2〜4音節＋竜鱗の氏族名",
+        "style": "威厳ある響き、誇り高い",
+        "roles": "パラディン、騎士、氏族後継"
+      },
+      "halfOrc": {
+        "name": "ハーフオーク Half-Orc",
+        "phonemes": "軟口蓋音 g/k/gr/kr、低母音 a/u",
+        "structure": "1〜2音節＋武勲複合姓",
+        "style": "打撃的で力強く簡潔",
+        "roles": "バーバリアン、斥候、傭兵"
+      },
+      "halfling": {
+        "name": "ハーフリング Halfling",
+        "phonemes": "柔らかな唇音 m/p/b、明るい i/o",
+        "structure": "2音節＋田園・小川系の家名",
+        "style": "親しみやすく軽快",
+        "roles": "ローグ、宿屋主人、案内人"
+      },
+      "gnome": {
+        "name": "ノーム Gnome",
+        "phonemes": "軽快な f/z/t/nk/zz、軽い i/e",
+        "structure": "2〜3音節＋細工・機械系姓",
+        "style": "茶目っ気があり独創的",
+        "roles": "アーティフィサー、幻術師、学者"
+      },
+      "human": {
+        "name": "ヒューマン Human",
+        "phonemes": "子音と開母音の均整な配分",
+        "structure": "2〜3音節＋領地・家門姓",
+        "style": "汎用的で王道、自然",
+        "roles": "ファイター、貴族、町人"
+      },
+      "drow": {
+        "name": "ドラウ Drow",
+        "phonemes": "鋭い z/v/qu/zz と声門区切り",
+        "structure": "2〜3音節＋地下貴族家名",
+        "style": "冷徹で神秘的、歯擦音多用",
+        "roles": "暗殺者、秘術師、女家長"
+      }
+    },
+    "compareTitle": "動的音素合成エンジン vs. 固定名配列リスト",
+    "compareIntro": "長期キャンペーンで大量の NPC を管理する際、ルールベース合成は固定配列の重複限界を解消します。",
+    "compareColFactor": "比較項目",
+    "compareColEngine": "音素・形態素合成エンジン（本ツール）",
+    "compareColStatic": "固定の静的名前リスト",
+    "compareRows": {
+      "uniqueness": {
+        "label": "一意性と組み合わせ規模",
+        "engine": "各種族で数万通り以上の読みやすい名前を動的生成",
+        "static": "数十〜数百件の既製名に限られすぐ重複する"
+      },
+      "consistency": {
+        "label": "世界観と言語的一貫性",
+        "engine": "種族別の頭子音・母音・語尾重みで響きを統一",
+        "static": "由来が混在し種族ごとの特徴が曖昧になりやすい"
+      },
+      "campaignBatch": {
+        "label": "長期卓の NPC 一括供給",
+        "engine": "1〜20件の重複なしバッチに発音と語根を自動付与",
+        "static": "複数話の進行中に既出名が繰り返し出現する"
+      }
+    },
+    "algoTitle": "重み付き音素マシンと連結フィルタ",
+    "algoBody": "Web Crypto randomInt() で頭子音・母音・連結音・性別語尾を重み抽選し、同字3連続や4連続子音を除外して氏族姓・称号を結合します。",
+    "privacyTitle": "100%ブラウザ完結のオフライン設計",
+    "privacyBody": "合成、localStorage お気に入り保存、コピー、TXT/CSV 出力はすべて端末内で完結し、外部送信はゼロです。",
+    "relatedToolsPrompt": "キャラクター作成やセッション準備に役立つ関連ツール：",
+    "linkFantasyName": "ファンタジー名前生成",
+    "linkDndDice": "D&D ダイスローラー",
+    "linkDndStat": "D&D 能力値ローラー",
+    "linkDndShop": "D&D ショップ生成",
+    "linkKingdomName": "王国名ジェネレーター"
+  },
+  "ui": {
+    "raceLabel": "5e SRD 種族",
+    "raceAll": "全9種族ミックス",
+    "races": {
+      "elf": "エルフ",
+      "dwarf": "ドワーフ",
+      "tiefling": "ティーフリング",
+      "dragonborn": "ドラゴンボーン",
+      "halfOrc": "ハーフオーク",
+      "halfling": "ハーフリング",
+      "gnome": "ノーム",
+      "human": "ヒューマン",
+      "drow": "ドラウ"
+    },
+    "genderLabel": "性別傾向",
+    "genders": {
+      "masculine": "男性",
+      "feminine": "女性",
+      "neutral": "中性"
+    },
+    "structureLabel": "名前の構造",
+    "structures": {
+      "given": "名前のみ",
+      "givenClan": "名前＋氏族姓",
+      "givenTitle": "名前＋称号"
+    },
+    "lengthLabel": "音節の長さ",
+    "lengths": {
+      "short": "短め",
+      "medium": "標準",
+      "long": "長め"
+    },
+    "countLabel": "一括生成数（1〜20）",
+    "countHint": "重複しないオリジナル名を一括作成します。",
+    "generateButton": "{count}件の名前を生成",
+    "resultsTab": "生成結果（{count}）",
+    "favoritesTab": "お気に入り（{count}）",
+    "batchSummary": "{count}件の一意な名前 · {race} · {structure}",
+    "pronunciationLabel": "発音アクセント",
+    "meaningLabel": "語根の意味",
+    "rootMeaningPattern": "{first}・{second}",
+    "syllablesLabel": "{count}音節",
+    "copyOne": "コピー",
+    "copiedOne": "済",
+    "saveFavorite": "お気に入りに追加",
+    "removeFavorite": "お気に入りから削除",
+    "clearFavorites": "名簿をクリア",
+    "copyButton": "すべてコピー",
+    "copied": "コピー完了！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "emptyFavorites": "星アイコンをクリックすると、ブラウザ内のお気に入り名簿に保存されます。",
+    "csvName": "キャラクター名",
+    "csvRace": "種族",
+    "csvGender": "性別傾向",
+    "csvStructure": "構造",
+    "csvPronunciation": "発音アクセント",
+    "csvMeaning": "語根の意味",
+    "csvSyllables": "音節数",
+    "meanings": {
+      "star": "星明かり",
+      "stone": "岩と大地",
+      "flame": "炎と熾火",
+      "shadow": "影と黄昏",
+      "blade": "刃と武勇",
+      "storm": "嵐と雷鳴",
+      "silver": "銀月と霜",
+      "forest": "森と若葉",
+      "oath": "誓いと誉れ",
+      "crown": "王冠と統治",
+      "iron": "鉄と鍛冶炉",
+      "brook": "炉端と小川",
+      "spark": "火花と機巧",
+      "scale": "竜鱗と血脈",
+      "fang": "牙と剛力",
+      "song": "歌とそよ風"
+    }
+  }
+}
