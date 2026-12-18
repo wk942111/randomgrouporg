@@ -1,0 +1,305 @@
+{
+  "name": "Bombtimer",
+  "summary": "Kör het potatis och snabba klassrumslekar med dold Web Crypto-stubin (1–300 s), Web Audio-tickande, 48 ämneskort och helskärmsläge direkt i webbläsaren.",
+  "seoKeywords": {
+    "primary": "bombtimer",
+    "secondary": [
+      "slumptimer",
+      "het potatis",
+      "klassrumsspel",
+      "dold stubin"
+    ]
+  },
+  "meta": {
+    "title": "Bombtimer — Gratis Slumptimer & Het Potatis Online",
+    "description": "Gratis online bombtimer med hemlig Web Crypto-tid (1–300 s), Web Audio-tickande och 48 ämneskort. Perfekt slumptimer för het potatis och snabba lekar."
+  },
+  "title": "Bombtimer",
+  "subtitle": "Välj ett hemligt tidsintervall, tänd den animerade SVG-stubinen och led snabba frågelekar i klassrummet eller på festen direkt i din webbläsare.",
+  "sectionTitles": {
+    "quickFacts": "Bombtimer Specifikationer",
+    "howTo": "Så Använder Du Denna Slumptimer",
+    "useCases": "Idéer för Klassrumsspel och Het Potatis",
+    "faq": "Vanliga Frågor Om Dold Stubin"
+  },
+  "directAnswer": "En bombtimer är en webbläsarbaserad nedräknare som i hemlighet slumpar en explosionstid mellan 1 och 300 sekunder med lokal Web Crypto-slump. Växla mellan dold stubin och synligt läge med lokalt Web Audio-tickande, helskärmsprojektion och 6 kategorier med 48 ämneskort helt lokalt utan uppladdning av data.",
+  "features": [
+    "Fyra snabbval (5–15 s, 10–30 s, 15–45 s, 30–90 s) samt anpassat min- och maxintervall mellan 1 och 300 sekunder",
+    "Direkt växling mellan Dold Stubin (endast brinnande SVG-gnista utan siffror) och Synlig Stubin med förloppsindikator och tiondelar",
+    "Lokalt syntetiserat tickande och slutsignal via Web Audio API med ljud av/på, volymreglage och ljudtestknapp",
+    "Inbyggd kortlek med 48 ämneskort för skola och fest i 6 kategorier: djur, länder, verb, mat, historia och huvudräkning",
+    "Monoton performance.now()-tidtagning utan flikfördröjning, helskärmsläge för projektor och automatisk rundhistorik"
+  ],
+  "quickFacts": [
+    {
+      "label": "Stubinintervall",
+      "value": "1 till 300 sekunder (4 snabbval)"
+    },
+    {
+      "label": "Visningslägen",
+      "value": "Dold stubin & synlig klocka"
+    },
+    {
+      "label": "Ämneskort",
+      "value": "6 kategorier · 48 färdiga kort"
+    },
+    {
+      "label": "Motor & integritet",
+      "value": "Web Crypto + 100 % lokalt"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj ett snabbval eller ange eget tidsintervall",
+      "description": "Klicka på 5–15 s, 10–30 s, 15–45 s eller 30–90 s, eller fyll i valfria gränser mellan 1 och 300 sekunder. Välj Dold Stubin för full spänning eller Synlig Stubin för tydlig tidsmätare."
+    },
+    {
+      "title": "Testa lokalt ljud och välj kortkategori",
+      "description": "Justera volymen och klicka på Testa ljud för att kontrollera klassrummets högtalare. Slå på eller av ämneskorten och filtrera mellan djur, länder, verb, mat, historia eller huvudräkning."
+    },
+    {
+      "title": "Tänd stubinen, skicka vidare och granska rundor",
+      "description": "Klicka på Tänd stubinen eller tryck på Mellanslag för att slumpa den hemliga tiden och starta rundan. Efter smällen visas verklig tid i historiken och helskärm passar perfekt på storbild."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Klassrumsspel för snabb och vaken repetition",
+      "description": "Projicera den gnistrande stubinen på tavlan under glosförhör, huvudräkning eller geografi så att alla elever håller fokus utan att veta när tiden tar slut."
+    },
+    {
+      "title": "Het potatis i cirkel på fest och läger",
+      "description": "Skicka runt en mjuk boll medan varje person nämner något ur kategorin; den som håller föremålet när smällen kommer får en lekfull utmaning."
+    },
+    {
+      "title": "Ordassociation med dold stubin utan tidsspel",
+      "description": "Kombinera den hemliga nedräkningen med verb-, djur- eller landskort för fartfyllda sällskapsspelsrundor utan att köpa någon fysisk timer."
+    },
+    {
+      "title": "Oförutsägbara byten med en slumptimer",
+      "description": "Använd längre intervall på 30–90 sekunder för språkstafetter, hela havet stormar-varianter eller scenbyten i improvisationsteater."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur väljer denna bombtimer den hemliga detonationstiden?",
+      "answer": "Varje ny runda drar ett heltal i millisekunder likformigt mellan ditt minsta och högsta värde med window.crypto.getRandomValues() och förkastningssampling. Modulofel elimineras så varje millisekund har exakt lika stor chans."
+    },
+    {
+      "question": "Blir den dolda nedräkningen fördröjd om jag byter webbläsarflik?",
+      "answer": "Tidtagningen räknar förflutna millisekunder mot den monotona klockan performance.now() i stället för att räkna setInterval-steg. Även efter ett kort flikbyte smäller denna bombtimer på exakt rätt millisekund."
+    },
+    {
+      "question": "Kan jag dölja återstående sekunder men behålla gnistanimationen?",
+      "answer": "Läget Dold Stubin visar bara den brinnande SVG-gnistan och maskerade siffror så att ingen kan räkna ner slutet. Vill du se en krympande stubin och tiondels sekunder byter du när som helst till Synlig Stubin."
+    },
+    {
+      "question": "Varför skapas ljudeffekterna med Web Audio API i stället för MP3-filer?",
+      "answer": "Lokal syntes via Web Audio API ger omedelbart tickande och tydlig smäll utan nätverksfördröjning eller blockerade ljudlänkar i skolnätverk. Ljud av och volym sparas lokalt i webbläsaren."
+    },
+    {
+      "question": "Hur fungerar de 48 inbyggda ämneskorten för skola och fest?",
+      "answer": "Kortleken innehåller 48 kort inom djur, länder, verb, mat, historia och huvudräkning. Slå på automatisk kortdragning för varje ny runda, dra manuellt eller dölj kortpanelen helt."
+    },
+    {
+      "question": "Skickas rundhistorik eller klassrumsdata till någon server?",
+      "answer": "Kryptografisk slumpdragning, ljudsyntes, helskärmsvisning och rundhistorik körs helt i webbläsarens lokala minne. Ingen sessionsdata eller historik laddas någonsin upp till externa servrar."
+    }
+  ],
+  "guide": {
+    "title": "Guide till Stubinintervall, Likformig Slump och Integritet för Bombtimer",
+    "intro": "Bakom varje hemlig runda ligger en diskret likformig fördelning över millisekunder tillsammans med Web Crypto-entropi och monoton tidmätning. Använd tabellerna nedan för att matcha intervall och gruppstorlek.",
+    "presetTableTitle": "Snabbval för Stubinintervall i Klassrum och på Fest",
+    "colPreset": "Stubinval",
+    "colExpected": "Förväntat snitt",
+    "colPace": "Tempo per spelare",
+    "colPlayers": "Gruppstorlek",
+    "colGames": "Bästa aktiviteter",
+    "presets": {
+      "blitz": {
+        "name": "Blixtrunda",
+        "pace": "1–2 s direkt svar",
+        "games": "Huvudräkningssprint, enordskedjor, blixtquiz"
+      },
+      "classic": {
+        "name": "Klassisk (Rekommenderad)",
+        "pace": "2–3 s rappt pass",
+        "games": "Het potatis, ordassociation, snabb glosrepetition"
+      },
+      "classroom": {
+        "name": "Klassrumsquiz",
+        "pace": "3–5 s korta fraser",
+        "games": "Helklass-frågor, historia, geografi och huvudstäder"
+      },
+      "marathon": {
+        "name": "Lagstafett",
+        "pace": "5–8 s förklaringar",
+        "games": "Meningsbyggnad, improvisation, lagdiskussioner"
+      }
+    },
+    "compareTitle": "Dold Slumpstubin jämfört med Fast Synlig Nedräkning",
+    "compareIntro": "Att dölja slutpunkten i ett slumpintervall förändrar spelarnas beteende och klassrummets energi jämfört med ett vanligt tidtagarur.",
+    "compareColDimension": "Upplevelsefaktor",
+    "compareColHidden": "Dold slumpstubin (Uniform [T_min, T_max])",
+    "compareColFixed": "Fast synlig nedräkning",
+    "compareRows": {
+      "gaming": {
+        "label": "Rättvisa utan tidsfördröjning",
+        "hidden": "Tar bort taktiskt väntande till sista sekunden eftersom ingen känner till exakt slutpunkt.",
+        "fixed": "Spelare kan bevaka siffrorna och medvetet skicka vidare precis före noll."
+      },
+      "focus": {
+        "label": "Hela klassens fokus",
+        "hidden": "Håller varje elev aktivt förberedd på ett svar eftersom rundan kan brytas när som helst.",
+        "fixed": "Koncentrationen dalar ofta i början och stiger först under de sista sekunderna."
+      },
+      "tension": {
+        "label": "Spänning på fester",
+        "hidden": "Skapar äkta puls och spontana skratt genom oförutsägbara smällar varje runda.",
+        "fixed": "Förutsägbart tempo som passar formella pass men ger mindre spänning."
+      },
+      "bestFor": {
+        "label": "Bästa användningsområden",
+        "hidden": "Ordassociation, het potatis, snabba förhör och isbrytare.",
+        "fixed": "Tyst studietid, prov, tidsatta debatter och fasta stationsbyten."
+      }
+    },
+    "algorithmTitle": "Web Crypto Likformig Stubin & Monoton Klocka",
+    "algorithmBody": "Varje runda drar en millisekund i [T_min, T_max] via crypto.getRandomValues() med förkastningssampling, vilket ger väntevärdet exakt i mitten av intervallet. performance.now() förhindrar all tidsdrift.",
+    "privacyTitle": "100 % Lokal i Webbläsaren utan Uppladdning",
+    "privacyBody": "Denna bombtimer kör tickande, explosionsljud, SVG-gnista, kortdragning och rundhistorik helt offline i webbläsarfliken—utan konton, spårning eller dataöverföring till servrar.",
+    "relatedToolsPrompt": "Behöver du en fast klassrumstimer, ordgenerator eller rättvis namndragning?",
+    "linkClassroomTimer": "Klassrumstimer",
+    "linkCharades": "Charadgenerator",
+    "linkWordGenerator": "Slumpordgenerator",
+    "linkNamePicker": "Slumpa Namn",
+    "linkTrivia": "Frågesportsgenerator"
+  },
+  "ui": {
+    "displayModeLabel": "Visningsläge för stubin",
+    "modeHidden": "Dold stubin",
+    "modeVisible": "Synlig stubin",
+    "muteButton": "Ljud på",
+    "unmuteButton": "Ljud av",
+    "fullscreenButton": "Helskärm",
+    "exitFullscreenButton": "Avsluta helskärm",
+    "boomHeadline": "BOOM! TIDEN ÄR UTE!",
+    "detonatedAt": "Smällde vid {seconds} s",
+    "rangeSummary": "{min} s–{max} s",
+    "expectedDuration": "Förväntat snitt: ~{avg} s",
+    "statusHiddenRunning": "Hemlig stubin brinner — skicka vidare!",
+    "statusVisibleRunning": "Stubinen brinner — svara snabbt!",
+    "statusPaused": "Stubin pausad",
+    "statusDetonated": "Rundan slut — stubinen smällde",
+    "statusReady": "Redo att tända en hemlig stubin",
+    "promptCardLabel": "Ämneskort",
+    "startButton": "Tänd stubinen",
+    "pauseButton": "Pausa",
+    "resumeButton": "Återuppta",
+    "playAgainButton": "Ny runda",
+    "resetButton": "Återställ",
+    "nextPromptButton": "Nästa kort",
+    "presetsLabel": "Snabbval för stubinintervall",
+    "presetRangeLabel": "{min}–{max} s",
+    "presetNames": {
+      "blitz": "Blixtrunda",
+      "classic": "Klassisk",
+      "classroom": "Klassrumsquiz",
+      "marathon": "Lagstafett"
+    },
+    "customRangeLabel": "Anpassat intervall (1–300 sekunder)",
+    "minSecondsLabel": "Min sekunder",
+    "maxSecondsLabel": "Max sekunder",
+    "customRangeHint": "Varje runda slumpar i hemlighet en likformig smälltid mellan min och max.",
+    "audioHeading": "Web Audio-ljudeffekter",
+    "testSoundButton": "Testa ljud",
+    "testSoundPlayed": "Ton spelad!",
+    "volumeLabel": "Volym",
+    "volumeValue": "{percent}%",
+    "promptsHeading": "Ämneskort för klassrum & fest",
+    "promptsOn": "Kort på",
+    "promptsOff": "Kort av",
+    "autoDrawPromptLabel": "Dra automatiskt ett nytt kort inför varje ny runda",
+    "categories": {
+      "all": "Alla ämnen",
+      "animals": "Djur",
+      "countries": "Länder",
+      "verbs": "Verb",
+      "food": "Mat",
+      "history": "Historia & Geo",
+      "math": "Huvudräkning"
+    },
+    "prompts": {
+      "animals": [
+        "Nämn ett djur som lever i havet",
+        "Nämn ett däggdjur mindre än en huskatt",
+        "Nämn en fågel som inte kan eller sällan flyger",
+        "Nämn en reptil eller ett groddjur",
+        "Nämn ett djur som lever i Afrika",
+        "Nämn en insekt med vingar",
+        "Nämn ett nattaktivt djur",
+        "Nämn ett bondgårdsdjur eller husdjur"
+      ],
+      "countries": [
+        "Nämn ett land i Europa",
+        "Nämn ett land i Asien",
+        "Nämn en huvudstad var som helst i världen",
+        "Nämn en önation",
+        "Nämn ett land som gränsar till ett världshav",
+        "Nämn ett land i Sydamerika",
+        "Nämn ett land vars flagga har rött i sig",
+        "Nämn ett land där man talar spanska eller franska"
+      ],
+      "verbs": [
+        "Säg ett verb för något du gör i köket",
+        "Säg ett verb kopplat till sport eller träning",
+        "Säg ett verb som beskriver en känsla eller tanke",
+        "Säg något du kan göra helt ljudlöst",
+        "Säg ett verb som beskriver förflyttning",
+        "Säg ett verb kopplat till skola eller studier",
+        "Säg något du gör innan du går hemifrån",
+        "Säg ett verb kopplat till musik eller konst"
+      ],
+      "food": [
+        "Nämn en frukt som växer på ett träd",
+        "Nämn en grön grönsak",
+        "Nämn en klassisk frukosträtt",
+        "Nämn en efterrätt som serveras kall",
+        "Nämn en stark maträtt eller krydda",
+        "Nämn en populär gatumatsrätt",
+        "Nämn en dryck utan koffein",
+        "Nämn mat gjord på spannmål eller mjöl"
+      ],
+      "history": [
+        "Nämn en känd flod eller bergskedja i världen",
+        "Nämn en forntida civilisation eller ett historiskt rike",
+        "Nämn en berömd uppfinnare eller forskare",
+        "Nämn ett världsberömt landmärke eller monument",
+        "Nämn en planet, måne eller stjärnbild",
+        "Nämn en viktig uppfinning från de senaste 200 åren",
+        "Nämn en känd öken, ett sund eller ett hav",
+        "Nämn en klassisk författare, konstnär eller kompositör"
+      ],
+      "math": [
+        "Säg en multipel av 7 större än 14",
+        "Säg ett primtal under 100",
+        "Säg två positiva tal vars summa är 50",
+        "Säg ett kvadrattal (4, 9, 16, ...)",
+        "Säg ett tal som är delbart med både 3 och 5",
+        "Säg ett bråk som är lika med 1/2 eller 1/4",
+        "Säg en positiv multipel av 12",
+        "Säg ett udda tal mellan 40 och 99"
+      ]
+    },
+    "historyHeading": "Rundhistorik",
+    "historySummary": "{count} rundor · Snitt {avg} s",
+    "clearHistoryButton": "Rensa logg",
+    "historyEmpty": "Avslutade rundor visas här med avslöjad smälltid och använt ämneskort.",
+    "historyColRound": "Runda",
+    "historyColRange": "Intervall",
+    "historyColActual": "Smällde vid",
+    "historyColPrompt": "Kort",
+    "roundNumber": "#{round}",
+    "keyboardHint": "Genvägar: Mellanslag start/paus, R återställ, N nästa kort, F helskärm."
+  }
+}

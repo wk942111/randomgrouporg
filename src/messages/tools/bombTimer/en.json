@@ -1,0 +1,305 @@
+{
+  "name": "Bomb Timer",
+  "summary": "Run pass-the-bomb and classroom quick-fire games with a hidden Web Crypto fuse (1–300s), ticking Web Audio effects, prompt cards, and fullscreen mode.",
+  "seoKeywords": {
+    "primary": "bomb timer",
+    "secondary": [
+      "random bomb timer",
+      "pass the bomb timer",
+      "hot potato timer",
+      "classroom bomb game"
+    ]
+  },
+  "meta": {
+    "title": "Bomb Timer — Random Pass the Bomb & Hot Potato Timer",
+    "description": "Free online bomb timer with a secret Web Crypto fuse, tick audio, and prompt cards. Run a random bomb timer or hot potato timer in your browser."
+  },
+  "title": "Bomb Timer",
+  "subtitle": "Pick a secret detonation interval, spark the animated SVG fuse, and host tense classroom quizzes or party word-chain rounds directly in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Bomb Timer Specifications",
+    "howTo": "How to Use the Random Bomb Timer",
+    "useCases": "Classroom Bomb Game & Hot Potato Timer Ideas",
+    "faq": "Hidden-Fuse Gameplay Frequently Asked Questions"
+  },
+  "directAnswer": "A bomb timer is an online countdown tool that picks a hidden detonation moment between 1 and 300 seconds using browser-local Web Crypto randomness. Switch between secret-fuse and visible countdown modes with synthesized Web Audio ticking, fullscreen projection, and 6 built-in prompt categories—running 100% locally with zero data uploads.",
+  "features": [
+    "Secret hidden-fuse countdown using Web Crypto rejection sampling across 4 presets (5–15s, 10–30s, 15–45s, 30–90s) or custom 1–300s intervals",
+    "Instant toggle between Hidden Fuse mode (burning SVG spark only) and Visible Fuse mode (live progress bar and tenths-of-a-second clock)",
+    "Synthesized Web Audio API ticking, detonation alert, mute toggle, volume slider, and audio test button with zero external sound downloads",
+    "Built-in classroom and party prompt deck across 6 categories (animals, countries, verbs, food, history, and mental math) with one-click draw",
+    "Monotonic performance.now() timing, fullscreen classroom projection, and automatic round history logging actual detonation times"
+  ],
+  "quickFacts": [
+    {
+      "label": "Fuse Range",
+      "value": "1 to 300 seconds (4 presets)"
+    },
+    {
+      "label": "Display Modes",
+      "value": "Hidden fuse & visible countdown"
+    },
+    {
+      "label": "Prompt Deck",
+      "value": "6 categories · 48 built-in cards"
+    },
+    {
+      "label": "Engine & Privacy",
+      "value": "Web Crypto + Web Audio · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick a fuse interval preset or custom range",
+      "description": "Select 5–15s, 10–30s, 15–45s, or 30–90s, or type custom minimum and maximum bounds from 1 to 300 seconds. Choose Hidden Fuse to conceal remaining seconds or Visible Fuse to show a shrinking progress bar."
+    },
+    {
+      "title": "Configure sound effects and optional prompt cards",
+      "description": "Adjust the volume slider, click Test Sound to confirm classroom speakers, and toggle the prompt deck on or off. Filter by animals, countries, verbs, food, history, or mental math."
+    },
+    {
+      "title": "Ignite the fuse, pass the turn, and review rounds",
+      "description": "Press Ignite Fuse or Spacebar to sample a secret detonation time and begin passing turns. After detonation, inspect the revealed actual time in Round History and launch fullscreen for projector play."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Classroom bomb game for rapid-fire review",
+      "description": "Project the timer on a smartboard during vocabulary drills, mental math warm-ups, or historical recall so every student stays alert without knowing when the turn ends."
+    },
+    {
+      "title": "Hot potato timer for party circles",
+      "description": "Pass a plush ball or phone around a circle while naming items in a category; whoever holds the object when the spark hits detonation completes a light challenge."
+    },
+    {
+      "title": "Word association & pass the bomb timer rounds",
+      "description": "Combine the hidden fuse with built-in verb, animal, or country prompts to run tabletop-style word association rounds without buying physical timer hardware."
+    },
+    {
+      "title": "Unpredictable transitions with a random bomb timer",
+      "description": "Use longer 30–90 second ranges for ESL speaking relays, musical chairs variations, and improvisational theater switches where fixed clocks invite stalling."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this bomb timer select a secret detonation time?",
+      "answer": "Every new round samples an integer millisecond duration uniformly across your chosen minimum and maximum bounds using window.crypto.getRandomValues() with rejection sampling. Modulo bias is eliminated so every millisecond in the range is equally likely."
+    },
+    {
+      "question": "Does switching browser tabs cause the hidden countdown to drift?",
+      "answer": "Countdown timing tracks elapsed milliseconds against the browser's monotonic performance.now() clock rather than counting setInterval callbacks. Even when a tab runs in the background, detonation triggers at the exact scheduled duration."
+    },
+    {
+      "question": "Can I hide the remaining seconds while keeping the spark animation?",
+      "answer": "Hidden Fuse mode displays only the burning SVG spark and masked digits so nobody can count down the final seconds. Switch to Visible Fuse mode anytime if you prefer a shrinking fuse and live tenths-of-a-second readout."
+    },
+    {
+      "question": "Why are sound effects synthesized with Web Audio API instead of MP3 files?",
+      "answer": "Local Web Audio synthesis generates crisp ticking pulses and detonation alerts instantly with zero network latency or broken audio links. Mute and volume controls stay saved locally, and the Test Sound button verifies speaker playback before class."
+    },
+    {
+      "question": "How do the built-in classroom and party prompt cards work?",
+      "answer": "The prompt deck ships with 48 ready-to-play cards across animals, countries, verbs, food, history, and mental math. Toggle automatic rotation to deal a fresh card every round or hide the prompt bar for custom spoken topics."
+    },
+    {
+      "question": "Are round logs, audio settings, or classroom sessions sent to any server?",
+      "answer": "Random fuse sampling, audio synthesis, fullscreen rendering, and round history execute strictly inside your browser memory. Zero session details, timings, or user preferences are uploaded to any external server."
+    }
+  ],
+  "guide": {
+    "title": "Hidden-Fuse Presets, Uniform Timing & Privacy Reference",
+    "intro": "Behind every hidden round is a discrete uniform distribution over milliseconds paired with Web Crypto entropy and monotonic clock tracking. Use the tables below to match fuse intervals to your group size and game format.",
+    "presetTableTitle": "Fuse Interval Presets & Classroom / Party Selection Guide",
+    "colPreset": "Fuse Preset",
+    "colExpected": "Expected Mean",
+    "colPace": "Per-Player Pace",
+    "colPlayers": "Group Size",
+    "colGames": "Best-Fit Activities",
+    "presets": {
+      "blitz": {
+        "name": "Lightning Blitz",
+        "pace": "1–2 s instant recall",
+        "games": "Mental math sprints, single-word chains, lightning trivia"
+      },
+      "classic": {
+        "name": "Classic Pass (Recommended)",
+        "pace": "2–3 s brisk answers",
+        "games": "Pass-the-bomb word games, hot potato, ESL vocabulary review"
+      },
+      "classroom": {
+        "name": "Classroom Quiz",
+        "pace": "3–5 s full phrases",
+        "games": "Whole-class Q&A relays, history facts, geography naming"
+      },
+      "marathon": {
+        "name": "Group Relay",
+        "pace": "5–8 s explanations",
+        "games": "Sentence building, improv prompts, team discussion handoffs"
+      }
+    },
+    "compareTitle": "Secret Hidden Fuse vs. Fixed Visible Countdown",
+    "compareIntro": "Choosing an unknown random interval fundamentally changes player behavior compared with a standard visible stopwatch.",
+    "compareColDimension": "Experience Factor",
+    "compareColHidden": "Secret Hidden Fuse (Uniform [T_min, T_max])",
+    "compareColFixed": "Fixed Visible Countdown",
+    "compareRows": {
+      "gaming": {
+        "label": "Anti-Stalling Fairness",
+        "hidden": "Eliminates clock-watching and deliberate last-second handoffs because nobody knows the exact endpoint.",
+        "fixed": "Players can stall until 1 second remains and pass just before zero."
+      },
+      "focus": {
+        "label": "Classroom Attention",
+        "hidden": "Keeps every student actively preparing an answer because the turn can end at any moment.",
+        "fixed": "Attention often drops early in the countdown and spikes only during the final seconds."
+      },
+      "tension": {
+        "label": "Party Suspense",
+        "hidden": "Creates authentic hot-potato excitement with unpredictable bursts and laughs.",
+        "fixed": "Predictable pacing suited to structured exams or timed work blocks."
+      },
+      "bestFor": {
+        "label": "Ideal Use Cases",
+        "hidden": "Word association, hot potato, rapid recall quizzes, and icebreakers.",
+        "fixed": "Quiet study blocks, debate speeches, and formal station rotations."
+      }
+    },
+    "algorithmTitle": "Web Crypto Uniform Fuse & Monotonic Clock",
+    "algorithmBody": "Each round draws a millisecond offset across [T_min, T_max] via crypto.getRandomValues() rejection sampling so every instant carries equal probability. Elapsed time is measured from performance.now() to prevent frame or background-tab drift.",
+    "privacyTitle": "100% Browser-Local & Zero-Upload Boundary",
+    "privacyBody": "Ticking pulses, explosion audio, SVG spark animation, prompt selection, and round history run completely offline inside your browser tab with no accounts, analytics trackers, or server uploads.",
+    "relatedToolsPrompt": "Need fixed classroom timing, word prompts, or fair student picks?",
+    "linkClassroomTimer": "Classroom Timer",
+    "linkCharades": "Charades Generator",
+    "linkWordGenerator": "Random Word Generator",
+    "linkNamePicker": "Random Name Picker",
+    "linkTrivia": "Random Trivia Generator"
+  },
+  "ui": {
+    "displayModeLabel": "Fuse display mode",
+    "modeHidden": "Hidden Fuse",
+    "modeVisible": "Visible Fuse",
+    "muteButton": "Sound on",
+    "unmuteButton": "Muted",
+    "fullscreenButton": "Fullscreen",
+    "exitFullscreenButton": "Exit fullscreen",
+    "boomHeadline": "BOOM!",
+    "detonatedAt": "Detonated at {seconds}s",
+    "rangeSummary": "{min}s–{max}s",
+    "expectedDuration": "Expected mean: ~{avg}s",
+    "statusHiddenRunning": "Secret fuse burning — keep passing!",
+    "statusVisibleRunning": "Fuse burning — answer fast!",
+    "statusPaused": "Fuse paused",
+    "statusDetonated": "Round over — fuse detonated",
+    "statusReady": "Ready to ignite a secret fuse",
+    "promptCardLabel": "Topic Card",
+    "startButton": "Ignite Fuse",
+    "pauseButton": "Pause",
+    "resumeButton": "Resume",
+    "playAgainButton": "New Round",
+    "resetButton": "Reset",
+    "nextPromptButton": "Next Card",
+    "presetsLabel": "Fuse interval presets",
+    "presetRangeLabel": "{min}–{max}s",
+    "presetNames": {
+      "blitz": "Lightning Blitz",
+      "classic": "Classic Pass",
+      "classroom": "Classroom Quiz",
+      "marathon": "Group Relay"
+    },
+    "customRangeLabel": "Custom fuse range (1–300 seconds)",
+    "minSecondsLabel": "Min seconds",
+    "maxSecondsLabel": "Max seconds",
+    "customRangeHint": "Each round secretly picks a uniformly random detonation time between Min and Max.",
+    "audioHeading": "Web Audio sound effects",
+    "testSoundButton": "Test sound",
+    "testSoundPlayed": "Tone played!",
+    "volumeLabel": "Volume",
+    "volumeValue": "{percent}%",
+    "promptsHeading": "Classroom & party prompt cards",
+    "promptsOn": "Cards on",
+    "promptsOff": "Cards off",
+    "autoDrawPromptLabel": "Automatically draw a fresh card on each new round",
+    "categories": {
+      "all": "All Topics",
+      "animals": "Animals",
+      "countries": "Countries",
+      "verbs": "Verbs",
+      "food": "Food",
+      "history": "History & Geo",
+      "math": "Mental Math"
+    },
+    "prompts": {
+      "animals": [
+        "Name an animal that lives in the ocean",
+        "Name a mammal smaller than a house cat",
+        "Name a bird that cannot fly or rarely flies",
+        "Name a reptile or amphibian",
+        "Name an animal found in Africa",
+        "Name an insect with wings",
+        "Name a nocturnal animal",
+        "Name a farm animal or domestic pet"
+      ],
+      "countries": [
+        "Name a country in Europe",
+        "Name a country in Asia",
+        "Name a capital city anywhere in the world",
+        "Name an island nation",
+        "Name a country that borders an ocean",
+        "Name a country in South America",
+        "Name a country whose flag includes red",
+        "Name a country where Spanish or French is spoken"
+      ],
+      "verbs": [
+        "Say an action verb you do in the kitchen",
+        "Say a verb related to sports or exercise",
+        "Say an irregular past-tense verb",
+        "Say a verb you can do silently",
+        "Say a verb that describes movement",
+        "Say a verb related to school or studying",
+        "Say a verb you do before leaving home",
+        "Say a verb connected to music or art"
+      ],
+      "food": [
+        "Name a fruit that grows on a tree",
+        "Name a green vegetable",
+        "Name a traditional breakfast food",
+        "Name a dessert served cold",
+        "Name a spicy dish or ingredient",
+        "Name a popular street food",
+        "Name a beverage without caffeine",
+        "Name a food made with grains or flour"
+      ],
+      "history": [
+        "Name a famous world river or mountain range",
+        "Name an ancient civilization or empire",
+        "Name a renowned inventor or scientist",
+        "Name a famous landmark or monument",
+        "Name a planet, moon, or constellation",
+        "Name a historical invention from the last 200 years",
+        "Name a desert, strait, or famous sea",
+        "Name a classical author, artist, or composer"
+      ],
+      "math": [
+        "Say a multiple of 7 greater than 14",
+        "Say a prime number under 100",
+        "Say two numbers that add up to 50",
+        "Say a perfect square (4, 9, 16, ...)",
+        "Say a number divisible by both 3 and 5",
+        "Say a fraction equal to 1/2 or 1/4",
+        "Say a multiple of 12",
+        "Say an odd number between 40 and 99"
+      ]
+    },
+    "historyHeading": "Round history",
+    "historySummary": "{count} rounds · Avg {avg}s",
+    "clearHistoryButton": "Clear log",
+    "historyEmpty": "Completed rounds appear here with their revealed detonation time and prompt card.",
+    "historyColRound": "Round",
+    "historyColRange": "Fuse range",
+    "historyColActual": "Detonated at",
+    "historyColPrompt": "Prompt card",
+    "roundNumber": "#{round}",
+    "keyboardHint": "Shortcuts: Space to start/pause, R to reset, N for next card, F for fullscreen."
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "name": "Bombentimer",
+  "summary": "Spiele heiße Kartoffel und schnelle Unterrichtsrunden mit geheimer Web-Crypto-Zündschnur (1–300 s), Web-Audio-Ticken, 48 Themenkarten und Vollbildmodus.",
+  "seoKeywords": {
+    "primary": "Bombentimer",
+    "secondary": [
+      "Zufallstimer",
+      "heiße Kartoffel",
+      "Unterrichtsspiel",
+      "versteckte Zündschnur"
+    ]
+  },
+  "meta": {
+    "title": "Bombentimer — Online Zufallstimer & Heiße Kartoffel Timer",
+    "description": "Kostenloser Bombentimer mit geheimer Web-Crypto-Zündschnur (1–300 s), Web-Audio-Ticken und 48 Themenkarten. Ideal als Zufallstimer für heiße Kartoffel."
+  },
+  "title": "Bombentimer",
+  "subtitle": "Wähle ein geheimes Zeitfenster, entzünde den animierten SVG-Funken und leite spannende Quizrunden im Unterricht oder auf Partys direkt im Browser.",
+  "sectionTitles": {
+    "quickFacts": "Bombentimer Eckdaten",
+    "howTo": "So funktioniert der Zufallstimer",
+    "useCases": "Ideen für Unterrichtsspiel & Heiße Kartoffel",
+    "faq": "Häufige Fragen zur Versteckten Zündschnur"
+  },
+  "directAnswer": "Ein Bombentimer ist ein Online-Countdown, der per lokaler Web-Crypto-Zufallszahl einen geheimen Auslösezeitpunkt zwischen 1 und 300 Sekunden bestimmt. Wechsle nahtlos zwischen versteckter Zündschnur und sichtbarem Fortschritt mit synthetisiertem Web-Audio-Ticken, Vollbildprojektion und 6 Themenkategorien – komplett lokal im Browser ohne Datenübertragung.",
+  "features": [
+    "Vier Schnellpresets (5–15 s, 10–30 s, 15–45 s, 30–90 s) sowie frei wählbare Grenzen zwischen 1 und 300 Sekunden",
+    "Direkter Wechsel zwischen Versteckter Zündschnur (nur brennender SVG-Funke) und Sichtbarer Zündschnur mit Zehntelsekunden-Anzeige",
+    "Lokal über Web Audio API synthetisiertes Ticken und Explosionssignal mit Stummschaltung, Lautstärkeregler und Soundtest",
+    "48 integrierte Themenkarten für Schule und Party aus 6 Bereichen: Tiere, Länder, Verben, Essen, Geschichte und Kopfrechnen",
+    "Monotone performance.now()-Zeitmessung ohne Tab-Drift, Vollbildmodus fürs Whiteboard und automatisches Rundenprotokoll"
+  ],
+  "quickFacts": [
+    {
+      "label": "Zündbereich",
+      "value": "1 bis 300 Sekunden (4 Presets)"
+    },
+    {
+      "label": "Anzeigemodi",
+      "value": "Versteckte & sichtbare Zündschnur"
+    },
+    {
+      "label": "Themenkarten",
+      "value": "6 Kategorien · 48 Karten integriert"
+    },
+    {
+      "label": "Engine & Datenschutz",
+      "value": "Web Crypto + 100 % lokal"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Preset oder eigenes Zeitfenster festlegen",
+      "description": "Wähle 5–15 s, 10–30 s, 15–45 s oder 30–90 s oder gib eigene Mindest- und Höchstwerte zwischen 1 und 300 Sekunden ein. Nutze Versteckte Zündschnur für volle Spannung oder Sichtbare Zündschnur für klare Orientierung."
+    },
+    {
+      "title": "Sound testen und Themenkarten auswählen",
+      "description": "Stelle die Lautstärke ein und prüfe die Klassenraum-Lautsprecher per Soundtest. Schalte die Themenkarten ein oder aus und filtere nach Tieren, Ländern, Verben, Essen, Geschichte oder Kopfrechnen."
+    },
+    {
+      "title": "Zündschnur starten, weitergeben und Runden auswerten",
+      "description": "Klicke auf Zündschnur zünden oder drücke die Leertaste, um die geheime Zeit zu ziehen. Nach dem Knall siehst du die exakte Dauer im Protokoll und kannst jederzeit in den Vollbildmodus wechseln."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Unterrichtsspiel für schnelles Wiederholen im Klassenraum",
+      "description": "Projiziere den brennenden Funken im Vollbild auf das Whiteboard bei Vokabeltests, Kopfrechnen oder Geschichtsfragen, damit alle Lernenden durchgehend aufmerksam bleiben."
+    },
+    {
+      "title": "Heiße Kartoffel im Kreis bei Partys und Freizeiten",
+      "description": "Reicht einen Ball oder ein Kissen reihum, während jeder einen Begriff zur Kategorie nennt; wer den Gegenstand beim Knall hält, übernimmt eine kleine Aufgabe."
+    },
+    {
+      "title": "Wortketten ohne Zeitspiel dank versteckter Zündschnur",
+      "description": "Kombiniere den verborgenen Countdown mit Verb-, Tier- oder Länderkarten für rasante Wortassoziationen im Stil klassischer Brettspiele ohne eigene Timer-Hardware."
+    },
+    {
+      "title": "Unvorhersehbare Wechsel mit einem Zufallstimer",
+      "description": "Setze 30–90 Sekunden für Sprachstafetten, Reise nach Jerusalem oder Improtheater-Wechsel ein, bei denen feste Uhren schnell zum künstlichen Verzögern verleiten."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie bestimmt dieser Bombentimer den geheimen Auslösezeitpunkt?",
+      "answer": "Jede Runde zieht über window.crypto.getRandomValues() mit Verwerfungsverfahren eine gleichverteilte Millisekundenzahl zwischen Minimum und Maximum. Modulo-Verzerrungen werden ausgeschlossen, sodass jeder Moment exakt dieselbe Wahrscheinlichkeit besitzt."
+    },
+    {
+      "question": "Verzögert sich der geheime Ablauf beim Wechseln des Browser-Tabs?",
+      "answer": "Die Zeitmessung berechnet die verstrichenen Millisekunden direkt über die monotone Uhr performance.now() statt Intervalle zu zählen. Selbst bei kurzzeitigem Tab-Wechsel erfolgt die Auslösung auf die Millisekunde genau."
+    },
+    {
+      "question": "Kann ich die Restsekunden ausblenden und trotzdem die Funkenanimation zeigen?",
+      "answer": "Der Modus Versteckte Zündschnur zeigt ausschließlich den glühenden SVG-Funken und verdeckte Ziffern, damit niemand herunterzählen kann. Für eine schrumpfende Lunte samt Zehntelsekunden reicht ein Klick auf Sichtbare Zündschnur."
+    },
+    {
+      "question": "Warum erzeugt der Bombentimer Töne per Web Audio API statt MP3-Dateien?",
+      "answer": "Lokale Web-Audio-Synthese liefert sofortiges Ticken und klare Endsignale ganz ohne Ladezeiten oder blockierte Audiodateien in Schulnetzen. Stummschaltung und Lautstärke bleiben lokal im Browser gespeichert."
+    },
+    {
+      "question": "Wie funktionieren die 48 integrierten Themenkarten für Schule und Party?",
+      "answer": "Das Kartendeck enthält 48 Aufgaben aus den Bereichen Tiere, Länder, Verben, Essen, Geschichte und Kopfrechnen. Aktiviere den automatischen Kartenwechsel pro Runde, ziehe manuell neu oder blende das Deck aus."
+    },
+    {
+      "question": "Werden Rundenprotokolle oder Klassendaten an einen Server gesendet?",
+      "answer": "Zufallsziehung, Klangsynthese, Vollbilddarstellung und Rundenhistorie laufen vollständig im lokalen Arbeitsspeicher deines Browsers. Keine Sitzungsdaten, Zeiten oder Einstellungen werden an externe Server übertragen."
+    }
+  ],
+  "guide": {
+    "title": "Leitfaden zu Zeitfenstern, Gleichverteilung und Datenschutz beim Bombentimer",
+    "intro": "Hinter jeder verdeckten Runde steckt eine diskrete Gleichverteilung über Millisekunden kombiniert mit Web-Crypto-Entropie und monotoner Zeitmessung. Nutze die Tabellen zur Wahl des passenden Bereichs.",
+    "presetTableTitle": "Zündschnur-Presets für Unterricht und Partyspiele im Überblick",
+    "colPreset": "Zeitfenster",
+    "colExpected": "Erwartungswert",
+    "colPace": "Tempo pro Person",
+    "colPlayers": "Gruppengröße",
+    "colGames": "Typische Einsatzideen",
+    "presets": {
+      "blitz": {
+        "name": "Blitzrunde",
+        "pace": "1–2 s Sofortantwort",
+        "games": "Kopfrechen-Sprint, Ein-Wort-Ketten, Blitzquiz"
+      },
+      "classic": {
+        "name": "Klassisch (Empfohlen)",
+        "pace": "2–3 s flottes Weitergeben",
+        "games": "Heiße Kartoffel, Wortassoziation, Vokabel-Warm-up"
+      },
+      "classroom": {
+        "name": "Klassenquiz",
+        "pace": "3–5 s kurze Sätze",
+        "games": "Klassenstafetten, Geschichts- und Erdkunde-Check"
+      },
+      "marathon": {
+        "name": "Gruppenstaffel",
+        "pace": "5–8 s Erklärungen",
+        "games": "Satzbau-Ketten, Improvisation, Teamdiskussionen"
+      }
+    },
+    "compareTitle": "Versteckte Zufalls-Zündschnur vs. Fester sichtbarer Countdown",
+    "compareIntro": "Ein unbekanntes Zeitfenster verändert das Spielverhalten und die Aufmerksamkeit deutlich gegenüber einer klassischen Stoppuhr.",
+    "compareColDimension": "Vergleichskriterium",
+    "compareColHidden": "Geheime Zündschnur (Uniform [T_min, T_max])",
+    "compareColFixed": "Fester sichtbarer Countdown",
+    "compareRows": {
+      "gaming": {
+        "label": "Schutz vor Zeitschinden",
+        "hidden": "Verhindert taktisches Warten bis zur letzten Sekunde, da niemand das exakte Ende kennt.",
+        "fixed": "Spieler können die Zahlen beobachten und absichtlich kurz vor Null weitergeben."
+      },
+      "focus": {
+        "label": "Aufmerksamkeit der Klasse",
+        "hidden": "Hält alle Lernenden permanent gedanklich aktiv, weil der Zug jederzeit enden kann.",
+        "fixed": "Die Konzentration sinkt anfangs oft ab und steigt erst in den Schlusssekunden."
+      },
+      "tension": {
+        "label": "Spannung auf Partys",
+        "hidden": "Sorgt durch unberechenbare Knalleffekte für echtes Kribbeln und spontane Lacher.",
+        "fixed": "Planbarer Rhythmus für sachliche Abläufe, aber deutlich weniger Nervenkitzel."
+      },
+      "bestFor": {
+        "label": "Ideale Einsatzzwecke",
+        "hidden": "Wortketten, heiße Kartoffel, schnelle Abfragen und Kennenlernspiele.",
+        "fixed": "Stillarbeit, Prüfungen, Debattenzeiten und strikte Stationswechsel."
+      }
+    },
+    "algorithmTitle": "Web-Crypto-Gleichverteilung & Monotone Uhr",
+    "algorithmBody": "Jede Runde zieht via crypto.getRandomValues() mit Verwerfungsstichprobe einen Millisekundenwert aus [T_min, T_max], sodass der Erwartungswert exakt in der Mitte liegt. performance.now() verhindert jeden Zeitdrift.",
+    "privacyTitle": "100 % Browser-lokal ohne Datenübertragung",
+    "privacyBody": "Ticken, Explosionssound, SVG-Funke, Kartenauswahl und Rundenprotokoll funktionieren vollständig offline im Browser-Tab – ohne Konto, Tracker oder Server-Upload.",
+    "relatedToolsPrompt": "Fester Klassenraum-Timer, mehr Wortideen oder faire Namensauslosung gesucht?",
+    "linkClassroomTimer": "Klassenraum-Timer",
+    "linkCharades": "Scharade-Generator",
+    "linkWordGenerator": "Zufallswort-Generator",
+    "linkNamePicker": "Zufalls-Namenspicker",
+    "linkTrivia": "Trivia-Generator"
+  },
+  "ui": {
+    "displayModeLabel": "Anzeigemodus der Zündschnur",
+    "modeHidden": "Versteckte Zündschnur",
+    "modeVisible": "Sichtbare Zündschnur",
+    "muteButton": "Ton an",
+    "unmuteButton": "Stumm",
+    "fullscreenButton": "Vollbild",
+    "exitFullscreenButton": "Vollbild beenden",
+    "boomHeadline": "BUMM! ZEIT UM!",
+    "detonatedAt": "Ausgelöst nach {seconds} s",
+    "rangeSummary": "{min} s–{max} s",
+    "expectedDuration": "Erwarteter Schnitt: ~{avg} s",
+    "statusHiddenRunning": "Geheime Zündschnur brennt — schnell weitergeben!",
+    "statusVisibleRunning": "Zündschnur läuft — schnell antworten!",
+    "statusPaused": "Zündschnur pausiert",
+    "statusDetonated": "Runde vorbei — ausgelöst",
+    "statusReady": "Bereit für eine geheime Zündschnur",
+    "promptCardLabel": "Themenkarte",
+    "startButton": "Zündschnur zünden",
+    "pauseButton": "Pause",
+    "resumeButton": "Fortsetzen",
+    "playAgainButton": "Neue Runde",
+    "resetButton": "Zurücksetzen",
+    "nextPromptButton": "Nächste Karte",
+    "presetsLabel": "Schnellpresets für das Zeitfenster",
+    "presetRangeLabel": "{min}–{max} s",
+    "presetNames": {
+      "blitz": "Blitzrunde",
+      "classic": "Klassisch",
+      "classroom": "Klassenquiz",
+      "marathon": "Gruppenstaffel"
+    },
+    "customRangeLabel": "Eigenes Zeitfenster (1–300 Sekunden)",
+    "minSecondsLabel": "Min. Sekunden",
+    "maxSecondsLabel": "Max. Sekunden",
+    "customRangeHint": "Jede Runde wählt heimlich eine gleichverteilte Zeit zwischen Minimum und Maximum.",
+    "audioHeading": "Web-Audio-Soundeffekte",
+    "testSoundButton": "Sound testen",
+    "testSoundPlayed": "Ton abgespielt!",
+    "volumeLabel": "Lautstärke",
+    "volumeValue": "{percent}%",
+    "promptsHeading": "Themenkarten für Schule & Party",
+    "promptsOn": "Karten an",
+    "promptsOff": "Karten aus",
+    "autoDrawPromptLabel": "Bei jeder neuen Runde automatisch eine neue Karte ziehen",
+    "categories": {
+      "all": "Alle Themen",
+      "animals": "Tiere",
+      "countries": "Länder",
+      "verbs": "Verben",
+      "food": "Essen",
+      "history": "Geschichte & Geo",
+      "math": "Kopfrechnen"
+    },
+    "prompts": {
+      "animals": [
+        "Nenne ein Tier, das im Meer lebt",
+        "Nenne ein Säugetier, das kleiner als eine Hauskatze ist",
+        "Nenne einen Vogel, der nicht oder kaum fliegt",
+        "Nenne ein Reptil oder eine Amphibie",
+        "Nenne ein Tier, das in Afrika vorkommt",
+        "Nenne ein Insekt mit Flügeln",
+        "Nenne ein nachtaktives Tier",
+        "Nenne ein Bauernhoftier oder typisches Haustier"
+      ],
+      "countries": [
+        "Nenne ein Land in Europa",
+        "Nenne ein Land in Asien",
+        "Nenne eine Hauptstadt irgendwo auf der Welt",
+        "Nenne einen Inselstaat",
+        "Nenne ein Land mit Zugang zum Ozean",
+        "Nenne ein Land in Südamerika",
+        "Nenne ein Land mit Rot in der Flagge",
+        "Nenne ein Land, in dem Spanisch oder Französisch gesprochen wird"
+      ],
+      "verbs": [
+        "Nenne ein Verb für eine Tätigkeit in der Küche",
+        "Nenne ein Verb rund um Sport oder Bewegung",
+        "Nenne ein Verb für ein Gefühl oder einen Gedanken",
+        "Nenne eine Handlung, die man lautlos ausführen kann",
+        "Nenne ein Verb, das Fortbewegung beschreibt",
+        "Nenne ein Verb rund um Schule oder Lernen",
+        "Nenne etwas, das man vor dem Verlassen des Hauses tut",
+        "Nenne ein Verb aus Musik oder Kunst"
+      ],
+      "food": [
+        "Nenne eine Frucht, die an einem Baum wächst",
+        "Nenne ein grünes Gemüse",
+        "Nenne ein typisches Frühstücksgericht",
+        "Nenne ein Dessert, das kalt serviert wird",
+        "Nenne ein scharfes Gericht oder Gewürz",
+        "Nenne ein beliebtes Streetfood",
+        "Nenne ein Getränk ohne Koffein",
+        "Nenne ein Lebensmittel aus Getreide oder Mehl"
+      ],
+      "history": [
+        "Nenne einen berühmten Fluss oder ein Gebirge",
+        "Nenne eine antike Zivilisation oder ein Reich",
+        "Nenne eine bekannte Erfinderin oder Wissenschaftlerin",
+        "Nenne ein weltberühmtes Wahrzeichen",
+        "Nenne einen Planeten, Mond oder ein Sternbild",
+        "Nenne eine wichtige Erfindung der letzten 200 Jahre",
+        "Nenne eine bekannte Wüste, Meerenge oder ein Meer",
+        "Nenne eine klassische Autorin, Malerin oder Komponistin"
+      ],
+      "math": [
+        "Nenne ein Vielfaches von 7 größer als 14",
+        "Nenne eine Primzahl unter 100",
+        "Nenne zwei positive Zahlen mit der Summe 50",
+        "Nenne eine Quadratzahl (4, 9, 16, ...)",
+        "Nenne eine Zahl, die durch 3 und 5 teilbar ist",
+        "Nenne einen Bruch gleich 1/2 oder 1/4",
+        "Nenne ein positives Vielfaches von 12",
+        "Nenne eine ungerade Zahl zwischen 40 und 99"
+      ]
+    },
+    "historyHeading": "Rundenprotokoll",
+    "historySummary": "{count} Runden · Schnitt {avg} s",
+    "clearHistoryButton": "Protokoll leeren",
+    "historyEmpty": "Abgeschlossene Runden erscheinen hier mit aufgedeckter Auslösezeit und Themenkarte.",
+    "historyColRound": "Runde",
+    "historyColRange": "Zeitfenster",
+    "historyColActual": "Ausgelöst bei",
+    "historyColPrompt": "Themenkarte",
+    "roundNumber": "#{round}",
+    "keyboardHint": "Kürzel: Leertaste Start/Pause, R Zurücksetzen, N Nächste Karte, F Vollbild."
+  }
+}
