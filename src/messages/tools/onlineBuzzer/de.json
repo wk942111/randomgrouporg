@@ -1,0 +1,241 @@
+{
+  "name": "Digitaler Buzzer",
+  "summary": "Buzzer für 2–8 Teams mit Millisekunden-Sperre, Tasten 1–8/Q–P, 6 Web-Audio-Sounds, Frühstart-Sperre, Punktestand und Antwort-Timer.",
+  "seoKeywords": {
+    "primary": "digitaler Buzzer",
+    "secondary": [
+      "Quiz-Buzzer",
+      "Klassen-Buzzer",
+      "Trivia-Buzzer",
+      "Team-Buzzer"
+    ]
+  },
+  "meta": {
+    "title": "Digitaler Buzzer — Kostenloser Quiz-Buzzer für 2–8 Teams",
+    "description": "Kostenloser digitaler Buzzer für 2–8 Teams mit ms-Sperre, 6 Web-Audio-Sounds, Punktestand und Timer. Nutze den Quiz-Buzzer ohne Anmeldung lokal."
+  },
+  "title": "Digitaler Buzzer",
+  "subtitle": "Starte Quizrunden für 2–8 Teams auf einem Bildschirm mit Millisekunden-Sperre, 6 lokalen Web-Audio-Sounds, Tastenkürzeln und Live-Punktestand.",
+  "sectionTitles": {
+    "quickFacts": "Digitaler Buzzer: Technische Daten & Funktionen",
+    "howTo": "Quiz-Buzzer in 3 Schritten richtig einsetzen",
+    "useCases": "Beliebte Einsatzbereiche für Klassen-Buzzer & Trivia-Buzzer",
+    "faq": "Häufige Fragen zum Team-Buzzer"
+  },
+  "directAnswer": "Ein digitaler Buzzer sperrt das schnellste von 2 bis 8 Teams mit dem lokalen performance.now()-Millisekundentakt, Tasten 1–8 oder Q–P und 6 Web-Audio-API-Synthesizersounds. Integrierte Punktetafel, optionale Frühstart-Sperre, 5s–30s-Antworttimer, Vollbildmodus und Web-Crypto-Startauslosung laufen 100 % lokal direkt im Browser ohne Serverupload.",
+  "features": [
+    "2 bis 8 benennbare Teams mit großen Touch-Feldern, Tastenkürzeln 1–8 oder Q-W-E-R-U-I-O-P und Leertasten-Reset",
+    "Millisekunden-Mutex-Sperre über performance.now() mit exakter Zeitdifferenz (+ms) für alle Nachfolger",
+    "6 lokal erzeugte Web-Audio-API-Sounds (Klassiker, Klingel, Laser, Spielmelodie, Horn und Stiller Blitz)",
+    "Optionale Frühstart-Sperre (Early Lockout) gegen zu frühes Drücken vor dem Freigabesignal",
+    "Integrierte Punktetafel (+1, -1, +10), Vollbildmodus für Beamer, 5s–30s-Timer und Web-Crypto-Auslosung"
+  ],
+  "quickFacts": [
+    {
+      "label": "Teamgröße",
+      "value": "2 bis 8 Teams (Tasten 1–8 oder Q–P)"
+    },
+    {
+      "label": "Zeitmessung",
+      "value": "performance.now() ms-Sperre + Frühstart-Schutz"
+    },
+    {
+      "label": "Sound & Timer",
+      "value": "6 Web-Audio-Sounds · 5s–30s Countdown"
+    },
+    {
+      "label": "Datenschutz",
+      "value": "100 % lokal im Browser · Web-Crypto-Los"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Teams, Tastenbelegung und Sound wählen",
+      "description": "Lege 2 bis 8 Teams fest, vergib Teamnamen und wähle das Tastenset 1–8 oder Q–P. Teste einen der 6 lokalen Web-Audio-Sounds und aktiviere bei Bedarf Frühstart-Sperre und 5s–30s-Timer."
+    },
+    {
+      "title": "Runde freigeben und schnellsten Klick sperren",
+      "description": "Lies die Frage vor und drücke bei aktiver Frühstart-Sperre auf Freigeben oder Leertaste. Beim ersten Treffer fixiert die Sperre den Sieger und protokolliert jede +ms-Differenz."
+    },
+    {
+      "title": "Punkte vergeben und per Leertaste zurücksetzen",
+      "description": "Klicke im Banner direkt auf +1, +10 oder -1 für den Punktestand, schalte für Beamer auf Vollbild um und starte mit einem Druck auf die Leertaste die nächste Runde."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Interaktiver Klassen-Buzzer für schnelle Lernkontrollen",
+      "description": "Projiziere das Board ans Whiteboard, damit 2 bis 4 Schülergruppen ohne Smartphones und ohne Schul-WLAN um Vokabeln, Matheaufgaben und Prüfungswissen wetteifern."
+    },
+    {
+      "title": "Lebendiger Trivia-Buzzer für Spieleabende und Partys",
+      "description": "Teile die Laptop-Tastatur per Q–P auf oder tippe am Tablet, damit bis zu 8 Teams bei Musik-, Film- und Allgemeinwissensrunden mit sofortigem Signalton antreten."
+    },
+    {
+      "title": "Präziser Quiz-Buzzer mit strenger Frühstart-Regel",
+      "description": "Aktiviere vor dem Vorlesen die Frühstart-Sperre, sodass voreiliges Drücken automatisch als Foul markiert und das jeweilige Team für diese Frage gesperrt wird."
+    },
+    {
+      "title": "Beamerfähiger Team-Buzzer für Workshops und Schulungen",
+      "description": "Nutze Vollbildmodus, 10s- oder 15s-Antworttimer und faire Web-Crypto-Startauslosung für Onboarding-Events, Teambuilding und interaktive Trainings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie genau erkennt ein digitaler Buzzer das schnellste Team?",
+      "answer": "Ein digitaler Buzzer erfasst jede Eingabe über den hochauflösenden monotonen Browser-Takt performance.now() und setzt beim ersten gültigen Signal sofort eine synchrone Mutex-Sperre. Ohne Netzwerk-Ping erhalten alle Folge-Eingaben präzise +ms-Abstände."
+    },
+    {
+      "question": "Wie verhindert die Frühstart-Sperre Fehler beim Quiz-Buzzer?",
+      "answer": "Die Frühstart-Sperre versetzt jede neue Runde in einen Wartezustand, bis die Moderation Freigeben klickt oder die Leertaste drückt. Teams, die zuvor auslösen, erhalten sofort ein Foul-Abzeichen und bleiben für diese Frage gesperrt."
+    },
+    {
+      "question": "Funktionieren alle 6 Buzzer-Sounds offline ohne Audiodateien?",
+      "answer": "Alle 6 Presets entstehen in Echtzeit über Oszillatoren und Filter der Web Audio API direkt im Browser statt per MP3-Download. Klassiker, Klingel, Laser, Spielmelodie, Horn und Stiller Blitz arbeiten auch komplett offline sofort."
+    },
+    {
+      "question": "Welche Tastenkürzel werden für 2 bis 8 Teams unterstützt?",
+      "answer": "Jedes Team erhält ein großes Touch-Feld sowie eine feste Taste aus der Reihe 1–8 oder der geteilten Belegung Q-W-E-R-U-I-O-P. Die Leertaste steuert Freigabe und Reset, während Eingaben in Namensfeldern globale Kürzel pausieren."
+    },
+    {
+      "question": "Wie bestimmt die Startauslosung ein faires erstes Team?",
+      "answer": "Die Zufallsauslosung nutzt window.crypto.getRandomValues() mit Verwerfungsmethode für eine kryptografisch gleichverteilte Ganzzahl statt Math.random(). Jedes aktive Team besitzt exakt dieselbe Chance auf den ersten Zug."
+    },
+    {
+      "question": "Werden Teamnamen, Punkte oder Reaktionszeiten hochgeladen?",
+      "answer": "Sämtliche Buzzer-Ereignisse, Millisekundenwerte, Web-Audio-Signale, Punktestände und localStorage-Einstellungen bleiben zu 100 % lokal im Browser. Es werden keinerlei Daten oder Sitzungsprotokolle an Server übertragen."
+    }
+  ],
+  "guide": {
+    "title": "Quizformate, Taktarchitektur & Fairness-Leitfaden",
+    "intro": "Dieser digitaler Buzzer vereint performance.now()-Mutex, lokale Web-Audio-Synthese und Web-Crypto-Auslosung. Vergleiche unten vier bewährte Spielformate sowie lokale und vernetzte Lösungen.",
+    "formatTableTitle": "4 Quiz-Buzzer-Formate für Unterricht und Party",
+    "colFormat": "Quizformat",
+    "colTeams": "Teams",
+    "colLockout": "Sperrmechanismus",
+    "colPenalty": "Regel bei Falschantwort",
+    "colAudioTimer": "Sound & Countdown",
+    "formats": {
+      "classroomReview": {
+        "name": "Unterrichts-Wiederholung",
+        "teams": "2–4",
+        "lockout": "Sofortige Mutex-Sperre",
+        "penalty": "Kein Abzug; Chance an Rang 2",
+        "audioTimer": "Klingel · 10s"
+      },
+      "triviaNight": {
+        "name": "Party- & Pub-Quiz",
+        "teams": "4–6",
+        "lockout": "Frühstart-Sperre nach Signal",
+        "penalty": "Optional -1 oder Weitergabe",
+        "audioTimer": "Klassiker · 15s"
+      },
+      "academicBowl": {
+        "name": "Schul- & Fachwettbewerb",
+        "teams": "2–4",
+        "lockout": "Strenge Frühstart-Sperre + Foul",
+        "penalty": "-1 Punkt + direkter Rebound",
+        "audioTimer": "Spielmelodie · 5s"
+      },
+      "quietLibrary": {
+        "name": "Leises / Barrierefreies Quiz",
+        "teams": "2–8",
+        "lockout": "Sofortsperre mit visuellem Blitz",
+        "penalty": "Wechsel nach ms-Rangfolge",
+        "audioTimer": "Stiller Blitz · 30s"
+      }
+    },
+    "compareTitle": "Lokaler Einzelbildschirm-Buzzer vs. Vernetzte Mehrgeräte-Räume",
+    "compareIntro": "Wähle den lokalen Modus für null WLAN-Verzögerung und sofortigen Start im Raum; vernetzte Räume lohnen sich nur bei räumlich getrennten Spielern.",
+    "compareColFactor": "Kriterium",
+    "compareColLocal": "Lokal auf einem Bildschirm (Dieses Tool)",
+    "compareColNetwork": "Vernetzter Mehrgeräte-Raum",
+    "compareRows": {
+      "latency": {
+        "label": "Zeit-Fairness",
+        "local": "Null Netzlatenz; einheitlicher performance.now()-Takt",
+        "network": "30–300 ms WLAN-/Mobilfunk-Schwankung verzerrt Ergebnisse"
+      },
+      "offline": {
+        "label": "Offline-Betrieb",
+        "local": "100 % offline nutzbar an Beamer, Whiteboard und Laptop",
+        "network": "Abbruch bei instabilem Schul-WLAN oder Serverlast"
+      },
+      "setup": {
+        "label": "Aufwand & Kosten",
+        "local": "Sofort bereit ohne Raumcodes, Konten oder Handys",
+        "network": "Erfordert Beitrittscodes, Geräte-Login und Akkupflege"
+      },
+      "privacy": {
+        "label": "Datenschutz",
+        "local": "Nur Browser-Speicher & localStorage; null Uploads",
+        "network": "Leitet Teamnamen und Eingaben über externe Server"
+      }
+    },
+    "algoTitle": "Monotoner Takt-Mutex, Web Audio & Web Crypto",
+    "algoBody": "Die Erstauslösung nutzt performance.now(), das von Systemuhr-Sprüngen unberührt bleibt, plus synchronen Mutex gegen Gleichstand im selben Frame. Alle Klänge erzeugt die Web Audio API live; die Startauslosung nutzt window.crypto.getRandomValues() mit Verwerfungsverfahren.",
+    "privacyTitle": "100 % Browser-lokale Zero-Upload-Grenze",
+    "privacyBody": "Teamnamen, Punktestände, Millisekundenwerte, synthetisierte Klänge und Einstellungen verbleiben ausschließlich im Browser und localStorage – ohne Accounts, Tracker oder externe Audiodateien.",
+    "relatedToolsPrompt": "Ergänze Unterricht und Quizabend mit passenden Begleit-Tools:",
+    "linkClassroomTimer": "Klassen-Timer",
+    "linkTriviaGenerator": "Zufälliger Trivia-Generator",
+    "linkTeamGenerator": "Zufälliger Team-Generator",
+    "linkNamePicker": "Zufälliger Namensauswähler"
+  },
+  "ui": {
+    "statusIdle": "Bereitschaft — vor dem Drücken erst freigeben",
+    "statusArmed": "Runde aktiv — jetzt buzzern!",
+    "statusLocked": "{team} war am schnellsten!",
+    "teamCountLabel": "Teams",
+    "keymapLabel": "Tastenkürzel",
+    "keymapNumbers": "1–8",
+    "keymapLetters": "Q–P",
+    "soundLabel": "Buzzer-Sound",
+    "soundClassic": "Klassischer Buzzer",
+    "soundDing": "Klare Klingel",
+    "soundLaser": "Weltraum-Laser",
+    "soundChime": "Spielmelodie",
+    "soundHorn": "Tiefes Horn",
+    "soundSilent": "Stiller Blitz",
+    "testSoundButton": "Testen",
+    "muteButton": "Stumm",
+    "unmuteButton": "Ton an",
+    "earlyLockoutLabel": "Frühstart-Sperre",
+    "earlyLockoutHint": "Sperrt Teams, die vor der Freigabe drücken",
+    "timerLabel": "Antwort-Timer",
+    "timerOff": "Aus",
+    "timerSeconds": "{seconds}s",
+    "fullscreenEnter": "Vollbild",
+    "fullscreenExit": "Vollbild beenden",
+    "randomFirstButton": "Startteam losen",
+    "randomFirstResult": "Ausgelostes Startteam: {team}",
+    "armRoundButton": "Freigeben (Leertaste)",
+    "resetRoundButton": "Runde zurücksetzen (Leertaste)",
+    "resetScoresButton": "Punkte zurücksetzen",
+    "winnerBadge": "Schnellste",
+    "foulBadge": "Frühstart",
+    "firstTurnBadge": "Startet",
+    "buzzButtonLabel": "Buzzern",
+    "buzzButtonAria": "Buzzer für {team} auslösen (Taste {key})",
+    "teamNamePlaceholder": "Team {index}",
+    "teamNameAria": "Namen für Team {index} bearbeiten",
+    "defaultTeamName": "Team {index}",
+    "scoreLabel": "Punkte",
+    "addOne": "+1",
+    "minusOne": "-1",
+    "addTen": "+10",
+    "buzzOrderHeading": "Reihenfolge & Zeitdifferenz in ms",
+    "buzzOrderEmpty": "Drücke eine Team-Taste oder Schaltfläche für die schnellste Reaktion.",
+    "firstDeltaLabel": "Sieger (0 ms)",
+    "deltaMs": "+{ms} ms",
+    "foulLogLabel": "Frühstart-Foul (gesperrt)",
+    "timerRunning": "Restzeit",
+    "timerExpired": "Zeit abgelaufen!",
+    "timerPause": "Pause",
+    "timerResume": "Weiter",
+    "timerRestart": "Neu starten",
+    "keyboardHint": "Tipp: Teams drücken {keys}. Moderation drückt Leertaste zum {action}.",
+    "hostActionArm": "Freigeben oder Zurücksetzen",
+    "hostActionReset": "Zurücksetzen der Runde"
+  }
+}

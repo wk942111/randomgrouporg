@@ -1,0 +1,241 @@
+{
+  "name": "Przycisk Quizowy",
+  "summary": "Przycisk quizowy dla 2–8 drużyn z blokadą w ms, skrótami 1–8/Q–P, 6 dźwiękami Web Audio, blokadą falstartu, tablicą wyników i minutnikiem.",
+  "seoKeywords": {
+    "primary": "przycisk quizowy",
+    "secondary": [
+      "buzzer do quizu",
+      "przycisk klasowy",
+      "dzwonek teleturniejowy",
+      "przycisk drużynowy"
+    ]
+  },
+  "meta": {
+    "title": "Przycisk Quizowy — Darmowy Buzzer do Quizu dla 2–8 Drużyn",
+    "description": "Darmowy przycisk quizowy dla 2–8 drużyn z blokadą ms, 6 dźwiękami Web Audio i tablicą wyników. Uruchom buzzer do quizu lokalnie, w pełni offline."
+  },
+  "title": "Przycisk Quizowy",
+  "subtitle": "Prowadź rundy pytań dla 2–8 drużyn na jednym ekranie z blokadą co do milisekundy, 6 lokalnymi dźwiękami Web Audio, skrótami i punktacją.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia Przycisk Quizowy",
+    "howTo": "Jak Użyć Buzzer do Quizu w 3 Krokach",
+    "useCases": "Zastosowania dla Przycisk Klasowy i Przycisk Drużynowy",
+    "faq": "Najczęstsze Pytania o Dzwonek Teleturniejowy"
+  },
+  "directAnswer": "Przycisk quizowy blokuje najszybszą z 2 do 8 drużyn za pomocą lokalnego zegara performance.now() z dokładnością milisekundy, skrótów 1–8 lub Q–P oraz 6 dźwięków Web Audio API. Tablica wyników, blokada falstartu, minutnik 5s–30s i losowanie Web Crypto działają 100% lokalnie bez wysyłania danych.",
+  "features": [
+    "2 do 8 edytowalnych drużyn z dużymi panelami dotykowymi, skrótami 1–8 lub Q-W-E-R-U-I-O-P i resetem Spacją",
+    "Blokada wzajemna co do milisekundy w performance.now() pokazująca dokładną różnicę (+ms) kolejnych zgłoszeń",
+    "6 dźwięków syntetyzowanych lokalnie w Web Audio API (Klasyczny, Dzwonek, Laser, Melodia, Róg i Cichy Błysk)",
+    "Opcjonalna blokada falstartu (Early Lockout) wykluczająca drużyny klikające przed sygnałem prowadzącego",
+    "Tablica wyników (+1, -1, +10), pełny ekran pod projektor, minutnik 5s–30s oraz losowanie pierwszej tury Web Crypto"
+  ],
+  "quickFacts": [
+    {
+      "label": "Liczba drużyn",
+      "value": "2 do 8 drużyn (klawisze 1–8 lub Q–P)"
+    },
+    {
+      "label": "Pomiar i blokada",
+      "value": "performance.now() ms + blokada falstartu"
+    },
+    {
+      "label": "Dźwięk i czas",
+      "value": "6 dźwięków Web Audio · minutnik 5s–30s"
+    },
+    {
+      "label": "Prywatność",
+      "value": "100% lokalnie · losowanie Web Crypto"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ustaw drużyny, klawisze i dźwięk",
+      "description": "Wybierz od 2 do 8 drużyn, wpisz nazwy i wybierz układ skrótów 1–8 albo Q–P. Przetestuj 6 lokalnych dźwięków Web Audio i w razie potrzeby włącz blokadę falstartu lub minutnik 5s–30s."
+    },
+    {
+      "title": "Otwórz rundę i zablokuj najszybszych",
+      "description": "Przeczytaj pytanie i kliknij Otwórz rundę, gdy aktywna jest blokada falstartu. Pierwsze kliknięcie natychmiast blokuje zwycięzcę i zapisuje dokładne opóźnienie +ms pozostałych drużyn."
+    },
+    {
+      "title": "Przyznaj punkty i zresetuj Spacją",
+      "description": "Klikaj +1, +10 lub -1 bezpośrednio na górnym pasku, przełącz tryb pełnoekranowy na projektorze i naciśnij Spację, aby rozpocząć następną rundę."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Interaktywny przycisk klasowy do szybkich powtórek",
+      "description": "Wyświetl planszę na tablicy multimedialnej, aby 2 do 4 grup uczniów rywalizowało w słówkach, matematyce i powtórkach bez telefonów oraz szkolnego Wi-Fi."
+    },
+    {
+      "title": "Przycisk drużynowy na imprezy i rodzinne wieczory gier",
+      "description": "Podziel klawiaturę laptopa skrótami Q–P lub użyj tabletu, aby nawet 8 drużyn odpowiadało w quizach muzycznych, filmowych i z wiedzy ogólnej."
+    },
+    {
+      "title": "Buzzer do quizu ze ścisłą kontrolą falstartów",
+      "description": "Włącz blokadę falstartu przed odczytaniem pytania, aby każdy gracz klikający przed sygnałem prowadzącego został automatycznie oznaczony i zablokowany na tę rundę."
+    },
+    {
+      "title": "Dzwonek teleturniejowy na szkolenia i integracje firmowe",
+      "description": "Połącz pełny ekran, minutnik 10s lub 15s i losowanie Web Crypto pierwszej tury, by ożywić warsztaty, onboarding i konkursy zespołowe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak dokładnie przycisk quizowy wyłania najszybszą drużynę?",
+      "answer": "Przycisk quizowy mierzy każde zgłoszenie monotonicznym zegarem performance.now() przeglądarki i zakłada synchroniczną blokadę przy pierwszym poprawnym kliknięciu. Wspólny zegar lokalny eliminuje opóźnienia sieciowe i podaje precyzyjne wartości +ms."
+    },
+    {
+      "question": "Jak działa blokada falstartu w trybie buzzer do quizu?",
+      "answer": "Blokada falstartu ustawia każdą nową rundę w trybie gotowości, dopóki prowadzący nie kliknie Otwórz lub nie naciśnie Spacji. Wcześniejsze naciśnięcie nakłada oznaczenie falstartu i blokuje daną drużynę w bieżącym pytaniu."
+    },
+    {
+      "question": "Czy wszystkie 6 dźwięków działa offline bez pobierania plików MP3?",
+      "answer": "Wszystkie 6 efektów powstaje w czasie rzeczywistym dzięki oscylatorom i filtrom Web Audio API w przeglądarce. Klasyczny, Dzwonek, Laser, Melodia, Róg oraz Cichy Błysk reagują natychmiast nawet całkowicie bez dostępu do sieci."
+    },
+    {
+      "question": "Jakie skróty klawiszowe obsługuje narzędzie dla 2 do 8 drużyn?",
+      "answer": "Każda drużyna ma duży przycisk dotykowy oraz przypisany klawisz z rzędu 1–8 lub układu dzielonego Q-W-E-R-U-I-O-P. Prowadzący steruje rundą Spacją, a edycja nazw drużyn automatycznie wstrzymuje globalne skróty."
+    },
+    {
+      "question": "Jak losowanie pierwszej tury zapewnia pełną sprawiedliwość?",
+      "answer": "Losowanie wywołuje window.crypto.getRandomValues() z próbkowaniem odrzucającym, generując kryptograficznie równomierną liczbę zamiast Math.random(), co daje każdej aktywnej drużynie identyczne szanse."
+    },
+    {
+      "question": "Czy nazwy drużyn, punkty lub czasy reakcji trafiają na serwer?",
+      "answer": "Wszystkie zgłoszenia, pomiary w milisekundach, synteza Web Audio, wyniki i ustawienia localStorage pozostają w 100% lokalnie w przeglądarce. Żadne dane drużyn ani przebieg gry nie opuszczają urządzenia."
+    }
+  ],
+  "guide": {
+    "title": "Formaty Quizów, Architektura Zegara i Zasady Fair Play",
+    "intro": "Ten przycisk quizowy łączy blokadę performance.now(), lokalną syntezę Web Audio i losowanie Web Crypto. Skorzystaj z poniższej tabeli formatów oraz porównania trybu lokalnego z sieciowym.",
+    "formatTableTitle": "4 Formaty Konfiguracji Quizu Klasowego i Imprezowego",
+    "colFormat": "Format quizu",
+    "colTeams": "Drużyny",
+    "colLockout": "Reguła blokady",
+    "colPenalty": "Błędna odpowiedź",
+    "colAudioTimer": "Dźwięk i minutnik",
+    "formats": {
+      "classroomReview": {
+        "name": "Szybka powtórka w klasie",
+        "teams": "2–4",
+        "lockout": "Natychmiastowa blokada bez czekania",
+        "penalty": "Bez ujemnych punktów; szansa dla #2",
+        "audioTimer": "Dzwonek · 10s"
+      },
+      "triviaNight": {
+        "name": "Wieczór quizowy i impreza",
+        "teams": "4–6",
+        "lockout": "Blokada falstartu na sygnał",
+        "penalty": "Opcjonalne -1 lub przekazanie",
+        "audioTimer": "Klasyczny · 15s"
+      },
+      "academicBowl": {
+        "name": "Turniej szkolny i naukowy",
+        "teams": "2–4",
+        "lockout": "Ścisła blokada falstartu + kara",
+        "penalty": "-1 punkt + natychmiastowe odbicie",
+        "audioTimer": "Melodia · 5s"
+      },
+      "quietLibrary": {
+        "name": "Cicha sala / quiz dostępny",
+        "teams": "2–8",
+        "lockout": "Natychmiastowa blokada z błyskiem",
+        "penalty": "Kolejność według rankingu ms",
+        "audioTimer": "Cichy Błysk · 30s"
+      }
+    },
+    "compareTitle": "Lokalny Przycisk na Jednym Ekranie vs. Pokoje Sieciowe na Wiele Urządzeń",
+    "compareIntro": "Wybierz lokalny wspólny ekran, gdy kluczowy jest brak opóźnień Wi-Fi i szybki start w sali; pokoje sieciowe sprawdzają się głównie przy graczach zdalnych.",
+    "compareColFactor": "Kryterium",
+    "compareColLocal": "Lokalnie na Jednym Ekranie (To Narzędzie)",
+    "compareColNetwork": "Pokój Sieciowy Wiele Urządzeń",
+    "compareRows": {
+      "latency": {
+        "label": "Sprawiedliwość czasu",
+        "local": "Zero opóźnień sieci; jeden zegar performance.now()",
+        "network": "Wahania pingu Wi-Fi/LTE rzędu 30–300 ms"
+      },
+      "offline": {
+        "label": "Praca offline",
+        "local": "100% niezawodności bez internetu na projektorze",
+        "network": "Przerywa rundy przy przeciążonym szkolnym Wi-Fi"
+      },
+      "setup": {
+        "label": "Uruchomienie",
+        "local": "Start w sekundę bez kodów, kont i telefonów uczniów",
+        "network": "Wymaga kodów pokoju, logowania i kontroli baterii"
+      },
+      "privacy": {
+        "label": "Prywatność",
+        "local": "Wyłącznie pamięć przeglądarki i localStorage; zero wysyłki",
+        "network": "Przesyła nazwy drużyn i kliknięcia przez serwery"
+      }
+    },
+    "algoTitle": "Zegar Monotoniczny, Web Audio i Web Crypto",
+    "algoBody": "Rozstrzyganie opiera się na zegarze performance.now(), odpornym na zmiany czasu systemowego, oraz synchronicznej blokadzie eliminującej wyścigi w tej samej klatce. Dźwięki generuje Web Audio API, a losowanie wykorzystuje window.crypto.getRandomValues() z próbkowaniem odrzucającym.",
+    "privacyTitle": "Granica 100% Lokalnej Prywatności Bez Wysyłania",
+    "privacyBody": "Nazwy drużyn, punkty, różnice w milisekundach, przebiegi audio i preferencje pozostają wyłącznie w pamięci przeglądarki oraz localStorage — bez kont, ciasteczek śledzących i zewnętrznych serwerów.",
+    "relatedToolsPrompt": "Zbuduj pełną lekcję lub wieczór quizowy z powiązanymi narzędziami:",
+    "linkClassroomTimer": "Minutnik Klasowy",
+    "linkTriviaGenerator": "Generator Pytań Quizowych",
+    "linkTeamGenerator": "Generator Drużyn",
+    "linkNamePicker": "Losowanie Imion"
+  },
+  "ui": {
+    "statusIdle": "Gotowość — kliknij Otwórz rundę przed zgłoszeniem",
+    "statusArmed": "Runda otwarta — klikaj teraz!",
+    "statusLocked": "{team} zgłosiła się pierwsza!",
+    "teamCountLabel": "Drużyny",
+    "keymapLabel": "Skróty",
+    "keymapNumbers": "1–8",
+    "keymapLetters": "Q–P",
+    "soundLabel": "Dźwięk",
+    "soundClassic": "Klasyczny Buzzer",
+    "soundDing": "Czysty Dzwonek",
+    "soundLaser": "Kosmiczny Laser",
+    "soundChime": "Melodia Gry",
+    "soundHorn": "Niski Róg",
+    "soundSilent": "Cichy Błysk",
+    "testSoundButton": "Testuj",
+    "muteButton": "Wycisz",
+    "unmuteButton": "Włącz dźwięk",
+    "earlyLockoutLabel": "Blokada falstartu",
+    "earlyLockoutHint": "Blokuje drużyny klikające przed sygnałem",
+    "timerLabel": "Minutnik",
+    "timerOff": "Wył.",
+    "timerSeconds": "{seconds}s",
+    "fullscreenEnter": "Pełny ekran",
+    "fullscreenExit": "Zamknij pełny ekran",
+    "randomFirstButton": "Losuj pierwszą turę",
+    "randomFirstResult": "Wylosowana drużyna rozpoczynająca: {team}",
+    "armRoundButton": "Otwórz Rundę (Spacja)",
+    "resetRoundButton": "Resetuj Rundę (Spacja)",
+    "resetScoresButton": "Zeruj punkty",
+    "winnerBadge": "Pierwsza",
+    "foulBadge": "Falstart",
+    "firstTurnBadge": "Zaczyna",
+    "buzzButtonLabel": "Zgłoś się",
+    "buzzButtonAria": "Przycisk dla drużyny {team} (klawisz {key})",
+    "teamNamePlaceholder": "Drużyna {index}",
+    "teamNameAria": "Edytuj nazwę drużyny {index}",
+    "defaultTeamName": "Drużyna {index}",
+    "scoreLabel": "Punkty",
+    "addOne": "+1",
+    "minusOne": "-1",
+    "addTen": "+10",
+    "buzzOrderHeading": "Kolejność zgłoszeń i różnica ms",
+    "buzzOrderEmpty": "Naciśnij przycisk drużyny lub skrót, aby zablokować najszybszą reakcję.",
+    "firstDeltaLabel": "Zwycięzca (0 ms)",
+    "deltaMs": "+{ms} ms",
+    "foulLogLabel": "Falstart (zablokowana)",
+    "timerRunning": "Pozostały czas",
+    "timerExpired": "Czas minął!",
+    "timerPause": "Pauza",
+    "timerResume": "Wznów",
+    "timerRestart": "Od nowa",
+    "keyboardHint": "Wskazówka: Drużyny naciskają {keys}. Prowadzący naciska Spację, aby {action}.",
+    "hostActionArm": "otworzyć lub zresetować rundę",
+    "hostActionReset": "zresetować rundę"
+  }
+}

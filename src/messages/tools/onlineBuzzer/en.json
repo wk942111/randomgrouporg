@@ -1,0 +1,241 @@
+{
+  "name": "Online Buzzer",
+  "summary": "Host 2–8 team quiz rounds with millisecond lockout, keyboard shortcuts, 6 Web Audio buzzer sounds, early-foul mode, scoreboard, and countdown timer.",
+  "seoKeywords": {
+    "primary": "online buzzer",
+    "secondary": [
+      "quiz buzzer",
+      "trivia buzzer",
+      "game show buzzer",
+      "classroom buzzer"
+    ]
+  },
+  "meta": {
+    "title": "Online Buzzer — Free Quiz Buzzer for Teams & Classrooms",
+    "description": "Free online buzzer for 2–8 teams with millisecond lock, 6 Web Audio sounds, scoreboard, and timer. Run any trivia buzzer or classroom buzzer locally."
+  },
+  "title": "Online Buzzer",
+  "subtitle": "Run instant 2–8 team quiz rounds on one screen with millisecond lockout, 6 synthesized Web Audio sounds, keyboard shortcuts, and live scoring.",
+  "sectionTitles": {
+    "quickFacts": "Online Buzzer Specifications & Live Controls",
+    "howTo": "How to Run a Quiz Buzzer Round in 3 Steps",
+    "useCases": "Popular Classroom Buzzer & Trivia Buzzer Uses",
+    "faq": "Game Show Buzzer Frequently Asked Questions"
+  },
+  "directAnswer": "An online buzzer locks the fastest of 2 to 8 teams using browser-local performance.now() millisecond timing, dedicated 1–8 or Q–P keyboard shortcuts, and 6 Web Audio API synthesized sounds. Built-in score tracking, early-lockout foul protection, 5s–30s countdowns, and Web Crypto first-turn draws run 100% locally with zero uploads.",
+  "features": [
+    "2 to 8 customizable team buttons with dedicated 1–8 or Q-W-E-R-U-I-O-P keyboard shortcuts and Spacebar host reset",
+    "Millisecond mutex lock via performance.now() displaying exact reaction deltas (+ms) for every follow-up buzz",
+    "6 local Web Audio API synthesized sounds (Classic Buzzer, Crisp Ding, Space Laser, Game Chime, Low Horn, and Silent Flash)",
+    "Optional Early Lockout mode to penalize premature buzzes before the host arms each question",
+    "Built-in scoreboard (+1, -1, +10), projector fullscreen mode, 5s–30s answer countdowns, and Web Crypto random first-turn draw"
+  ],
+  "quickFacts": [
+    {
+      "label": "Team Capacity",
+      "value": "2 to 8 teams (1–8 or Q–P keys)"
+    },
+    {
+      "label": "Timing & Lockout",
+      "value": "performance.now() ms mutex + Early Lockout"
+    },
+    {
+      "label": "Audio & Timer",
+      "value": "6 Web Audio sounds · 5s–30s countdown"
+    },
+    {
+      "label": "Privacy & Draw",
+      "value": "100% browser-local · Web Crypto first turn"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Set teams, keys, and audio",
+      "description": "Choose 2 to 8 teams, edit names, and pick 1–8 or Q–P shortcuts. Preview the 6 Web Audio sounds and optionally enable Early Lockout or a 5s–30s timer."
+    },
+    {
+      "title": "Arm the round and lock the winner",
+      "description": "Read the question and press Arm when Early Lockout is active. The first tap or keypress locks the winner and logs +ms deltas for every runner-up."
+    },
+    {
+      "title": "Score and reset with Spacebar",
+      "description": "Click +1, +10, or -1 in the banner to update scores, enter Fullscreen for projectors, and hit Spacebar to reset for the next round."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Interactive classroom buzzer for review sprints",
+      "description": "Project onto a smartboard so 2 to 4 student groups compete on vocabulary, math, or exam drills without student phones or Wi-Fi."
+    },
+    {
+      "title": "Live trivia buzzer for pub nights and parties",
+      "description": "Share a laptop with Q–P keys or tap a tablet so up to 8 teams race on music, film, and general knowledge questions."
+    },
+    {
+      "title": "Academic quiz buzzer with early-lockout rules",
+      "description": "Enable Early Lockout before reading clues so any team buzzing before the Ready cue is flagged and locked out for that question."
+    },
+    {
+      "title": "Projector game show buzzer for workshops",
+      "description": "Combine Fullscreen, 10s or 15s countdowns, and Web Crypto first-turn draws to energize onboarding and team-building sessions."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurately does the online buzzer pick the fastest team?",
+      "answer": "The online buzzer stamps every input with performance.now() and applies a synchronous mutex on the first valid trigger. Sharing one local clock eliminates network ping bias and logs exact +ms deltas."
+    },
+    {
+      "question": "How does Early Lockout work in quiz buzzer rounds?",
+      "answer": "Early Lockout keeps each round in standby until the host clicks Arm or presses Spacebar. Teams pressing early get a foul badge and stay locked out for that question."
+    },
+    {
+      "question": "Can all 6 buzzer sounds play offline without audio files?",
+      "answer": "Every preset synthesizes in real time with Web Audio API oscillators rather than MP3 downloads. All 6 modes, including Silent Flash, respond instantly offline."
+    },
+    {
+      "question": "Which shortcuts and touch controls work for 2 to 8 teams?",
+      "answer": "Each team has a large touch pad plus a fixed key on 1–8 or Q-W-E-R-U-I-O-P. Spacebar arms or resets rounds, and typing team names pauses global shortcuts."
+    },
+    {
+      "question": "How does the random first-turn draw stay unbiased?",
+      "answer": "First-turn selection calls window.crypto.getRandomValues() with rejection sampling instead of Math.random(), giving every active team identical odds."
+    },
+    {
+      "question": "Are team names, scores, or buzz logs uploaded anywhere?",
+      "answer": "All buzz events, millisecond timings, Web Audio synthesis, scores, and localStorage settings run 100% locally in your browser with zero server uploads."
+    }
+  ],
+  "guide": {
+    "title": "Quiz Format Presets, Timing Architecture & Fairness Guide",
+    "intro": "This online buzzer combines a single-clock performance.now() mutex, local Web Audio synthesis, and Web Crypto first-turn draws. Use the preset matrix and local-vs-network comparison below to configure fair quiz rounds.",
+    "formatTableTitle": "4 Classroom & Party Quiz Buzzer Format Presets",
+    "colFormat": "Quiz Format",
+    "colTeams": "Teams",
+    "colLockout": "Lockout Rule",
+    "colPenalty": "Wrong-Answer Handling",
+    "colAudioTimer": "Recommended Sound & Timer",
+    "formats": {
+      "classroomReview": {
+        "name": "Classroom Review Sprint",
+        "teams": "2–4",
+        "lockout": "Instant mutex lock (no standby delay)",
+        "penalty": "No point deduction; rebound to #2 buzz",
+        "audioTimer": "Crisp Ding · 10s countdown"
+      },
+      "triviaNight": {
+        "name": "Party & Pub Trivia Night",
+        "teams": "4–6",
+        "lockout": "Early Lockout enabled for host cue",
+        "penalty": "Optional -1 or pass to runner-up",
+        "audioTimer": "Classic Buzzer · 15s countdown"
+      },
+      "academicBowl": {
+        "name": "Academic Quiz Bowl",
+        "teams": "2–4",
+        "lockout": "Strict Early Lockout + foul flag",
+        "penalty": "-1 point deduction + instant rebound",
+        "audioTimer": "Game Chime · 5s countdown"
+      },
+      "quietLibrary": {
+        "name": "Quiet Study / Accessible Quiz",
+        "teams": "2–8",
+        "lockout": "Instant lock with visual winner flash",
+        "penalty": "Turn passes cleanly to next ranked buzz",
+        "audioTimer": "Silent Flash · 30s countdown"
+      }
+    },
+    "compareTitle": "Local Single-Screen Buzzer vs. Networked Multi-Device Buzzer",
+    "compareIntro": "Choose a local shared-screen buzzer when eliminating Wi-Fi ping variance and setup friction matters most, or a networked room only when players sit in separate physical locations.",
+    "compareColFactor": "Evaluation Factor",
+    "compareColLocal": "Local Single-Screen (This Tool)",
+    "compareColNetwork": "Networked Multi-Device Room",
+    "compareRows": {
+      "latency": {
+        "label": "Timing Fairness",
+        "local": "Zero network latency; single performance.now() monotonic clock",
+        "network": "Subject to 30–300 ms Wi-Fi/cellular ping jitter across phones"
+      },
+      "offline": {
+        "label": "Offline Reliability",
+        "local": "Works 100% offline on classroom projectors or laptops",
+        "network": "Drops rounds whenever school Wi-Fi or server sockets lag"
+      },
+      "setup": {
+        "label": "Setup & Cost",
+        "local": "Instant launch, zero room codes, accounts, or participant phones",
+        "network": "Requires join codes, device sign-in, and battery management"
+      },
+      "privacy": {
+        "label": "Data Privacy",
+        "local": "Browser-local memory & localStorage only; zero uploads",
+        "network": "Routes team names and buzz events through remote servers"
+      }
+    },
+    "algoTitle": "Monotonic Clock Mutex, Web Audio & Web Crypto",
+    "algoBody": "First-buzz adjudication uses performance.now(), a monotonic high-resolution clock unaffected by OS wall-clock adjustments, paired with a synchronous mutex lock to prevent same-frame races. Sound effects synthesize live via Web Audio API oscillators, while random first-turn selection uses window.crypto.getRandomValues() rejection sampling.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Boundary",
+    "privacyBody": "Every team name, score change, millisecond delta, audio waveform, and saved preference remains strictly inside browser memory and localStorage. No accounts, cookies, room servers, or external audio files are ever contacted during play.",
+    "relatedToolsPrompt": "Build a complete classroom or trivia session with companion tools:",
+    "linkClassroomTimer": "Classroom Timer",
+    "linkTriviaGenerator": "Random Trivia Generator",
+    "linkTeamGenerator": "Random Team Generator",
+    "linkNamePicker": "Random Name Picker"
+  },
+  "ui": {
+    "statusIdle": "Standby — press Arm / Ready before buzzing",
+    "statusArmed": "Round live — buzz in now!",
+    "statusLocked": "{team} buzzed in first!",
+    "teamCountLabel": "Teams",
+    "keymapLabel": "Shortcut keys",
+    "keymapNumbers": "1–8",
+    "keymapLetters": "Q–P",
+    "soundLabel": "Buzzer sound",
+    "soundClassic": "Classic Buzzer",
+    "soundDing": "Crisp Ding",
+    "soundLaser": "Space Laser",
+    "soundChime": "Game Chime",
+    "soundHorn": "Low Horn",
+    "soundSilent": "Silent Flash",
+    "testSoundButton": "Test",
+    "muteButton": "Mute",
+    "unmuteButton": "Unmute",
+    "earlyLockoutLabel": "Early lockout",
+    "earlyLockoutHint": "Lock out teams that buzz before the host arms the round",
+    "timerLabel": "Answer timer",
+    "timerOff": "Off",
+    "timerSeconds": "{seconds}s",
+    "fullscreenEnter": "Fullscreen",
+    "fullscreenExit": "Exit fullscreen",
+    "randomFirstButton": "Random first turn",
+    "randomFirstResult": "Randomly selected to start first: {team}",
+    "armRoundButton": "Arm / Ready (Space)",
+    "resetRoundButton": "Reset Round (Space)",
+    "resetScoresButton": "Reset scores",
+    "winnerBadge": "First buzz",
+    "foulBadge": "Early foul",
+    "firstTurnBadge": "Starts first",
+    "buzzButtonLabel": "Buzz",
+    "buzzButtonAria": "Buzz in for {team} (key {key})",
+    "teamNamePlaceholder": "Team {index}",
+    "teamNameAria": "Edit name for team {index}",
+    "defaultTeamName": "Team {index}",
+    "scoreLabel": "Score",
+    "addOne": "+1",
+    "minusOne": "-1",
+    "addTen": "+10",
+    "buzzOrderHeading": "Buzz order & millisecond delta",
+    "buzzOrderEmpty": "Press any team buzzer or shortcut key to lock the fastest response.",
+    "firstDeltaLabel": "Winner (0 ms)",
+    "deltaMs": "+{ms} ms",
+    "foulLogLabel": "Early foul (locked out)",
+    "timerRunning": "Answer time left",
+    "timerExpired": "Time's up!",
+    "timerPause": "Pause",
+    "timerResume": "Resume",
+    "timerRestart": "Restart",
+    "keyboardHint": "Tip: Teams press {keys} to buzz. Host presses Space to {action}.",
+    "hostActionArm": "arm or reset the round",
+    "hostActionReset": "reset the round"
+  }
+}
