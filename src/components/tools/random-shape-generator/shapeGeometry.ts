@@ -1149,6 +1149,19 @@ function buildShapePrimitives(
 
       return { primitives };
     }
+    default: {
+      return {
+        primitives: [
+          {
+            kind: 'circle',
+            cx: round(cx),
+            cy: round(cy),
+            r: round(radius * 0.92),
+            ...style,
+          },
+        ],
+      };
+    }
   }
 }
 
