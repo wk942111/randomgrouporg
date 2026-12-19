@@ -185,7 +185,19 @@ export type ToolIconName =
   | 'initiativeShield'
   | 'poetryQuill'
   | 'zodiacDial'
-  | 'punMask';
+  | 'punMask'
+  | 'spellingList'
+  | 'dndSheet'
+  | 'draftBoard'
+  | 'languageGlobe'
+  | 'powerballSphere'
+  | 'quizBuzzer'
+  | 'musicVinyl'
+  | 'plotArc'
+  | 'geoShapes'
+  | 'npcHood'
+  | 'statScroll'
+  | 'quillLore';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1521,6 +1533,91 @@ export const TOOLS: ToolConfig[] = [
     category: 'random',
     icon: 'punMask',
     related: ['riddleGenerator', 'icebreakerQuestions', 'quoteGenerator', 'wordGenerator'],
+  },
+  {
+    id: 'spellingTestGenerator',
+    slug: 'spelling-test-generator',
+    category: 'classroom',
+    icon: 'spellingList',
+    childDirected: true,
+    related: ['wordGenerator', 'fiveLetterWord', 'sentenceGenerator', 'classroomTimer'],
+  },
+  {
+    id: 'dndCharacterGenerator',
+    slug: 'dnd-character-generator',
+    category: 'games',
+    icon: 'dndSheet',
+    related: ['dndStatRoller', 'dndBackstoryGenerator', 'dndNpcGenerator', 'dndDiceRoller'],
+  },
+  {
+    id: 'fantasyDraftSimulator',
+    slug: 'fantasy-draft-simulator',
+    category: 'grouping',
+    icon: 'draftBoard',
+    related: ['draftOrderGenerator', 'fantasyTeamName', 'nflTeamGenerator', 'nbaTeamGenerator'],
+  },
+  {
+    id: 'randomLanguageGenerator',
+    slug: 'random-language-generator',
+    category: 'random',
+    icon: 'languageGlobe',
+    related: ['countryGenerator', 'randomFlagGenerator', 'cityGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'powerballNumberGenerator',
+    slug: 'powerball-number-generator',
+    category: 'random',
+    icon: 'powerballSphere',
+    related: ['lotteryNumberGenerator', 'numberGenerator', 'bingoNumberGenerator', 'weightedPicker'],
+  },
+  {
+    id: 'onlineBuzzer',
+    slug: 'online-buzzer',
+    category: 'classroom',
+    icon: 'quizBuzzer',
+    related: ['classroomTimer', 'triviaGenerator', 'teamGenerator', 'namePicker'],
+  },
+  {
+    id: 'randomMusicGenreGenerator',
+    slug: 'random-music-genre-generator',
+    category: 'random',
+    icon: 'musicVinyl',
+    related: ['chordProgressionGenerator', 'melodyGenerator', 'bandNameGenerator', 'songGenerator'],
+  },
+  {
+    id: 'randomPlotGenerator',
+    slug: 'random-plot-generator',
+    category: 'games',
+    icon: 'plotArc',
+    related: ['writingPromptGenerator', 'characterGenerator', 'topicGenerator', 'dndBackstoryGenerator'],
+  },
+  {
+    id: 'randomShapeGenerator',
+    slug: 'random-shape-generator',
+    category: 'random',
+    icon: 'geoShapes',
+    related: ['drawingGenerator', 'colorGenerator', 'mathProblemGenerator', 'colorPaletteGenerator'],
+  },
+  {
+    id: 'dndNpcGenerator',
+    slug: 'dnd-npc-generator',
+    category: 'games',
+    icon: 'npcHood',
+    related: ['dndCharacterGenerator', 'dndStatBlockGenerator', 'dndNameGenerator', 'fantasyNameGenerator'],
+  },
+  {
+    id: 'dndStatBlockGenerator',
+    slug: 'dnd-stat-block-generator',
+    category: 'games',
+    icon: 'statScroll',
+    related: ['dndEncounterGenerator', 'dndNpcGenerator', 'dndStatRoller', 'dndInitiativeTracker'],
+  },
+  {
+    id: 'dndBackstoryGenerator',
+    slug: 'dnd-backstory-generator',
+    category: 'games',
+    icon: 'quillLore',
+    related: ['dndCharacterGenerator', 'dndNpcGenerator', 'characterGenerator', 'fantasyNameGenerator'],
   },
 ];
 

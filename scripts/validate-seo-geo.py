@@ -83,6 +83,7 @@ ALLOWED_PROPER_TOKENS = {
     'prng', 'csprng', 'url', 'nfl', 'nba', 'mlb', 'nhl', 'eco', 'e164', 'pg', '13', 'ai', 'gpa', 'id',
     'utm', 'cidr', 'ascii', 'utf', 'utf8', 'sha', 'md5', 'hmac', 'crc32',
     'lorem', 'ipsum', 'web', 'crypto', '50/50', 'bye',
+    'powerball', 'vtt', 'adp', '3rr', 'ppr', '2d', '3d', 'png', 'dc', 'pb', 'tts', 'gm',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
