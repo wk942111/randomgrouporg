@@ -1,0 +1,275 @@
+{
+  "name": "Générateur de Dictée",
+  "summary": "Créez des dictées d'anglais K–8 aléatoires avec lecture vocale locale, correction lettre par lettre Levenshtein, révision des erreurs et fiches imprimables.",
+  "seoKeywords": {
+    "primary": "générateur de dictée",
+    "secondary": [
+      "dictée en ligne",
+      "fiche de dictée",
+      "test orthographe",
+      "dictée audio"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Dictée — Dictée en Ligne & Fiche",
+    "description": "Générateur de dictée gratuit pour dictée en ligne avec voix locale (0.7×–1.2×), correction Levenshtein par lettre et fiche de dictée imprimable sans envoi."
+  },
+  "title": "Générateur de Dictée d'Anglais",
+  "subtitle": "Transformez vos listes hebdomadaires K–8 en dictées audio aléatoires avec correction instantanée par lettre ou en fiches d'élève et cartes enseignant prêtes à imprimer.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de Dictée",
+    "howTo": "Comment Créer un Test Orthographe Personnalisé",
+    "useCases": "Usages de Dictée en Ligne en Classe et à la Maison",
+    "faq": "Questions Fréquentes sur la Dictée Audio et l'Impression"
+  },
+  "directAnswer": "Un générateur de dictée convertit des listes personnalisées K–8 de 1 à 100 mots en évaluations orales aléatoires et fiches imprimables dans votre navigateur. Grâce au mélange Fisher-Yates Web Crypto, à la voix locale Web Speech API de 0.7× à 1.2× et à la correction Levenshtein par caractère, enseignants et parents évaluent l'orthographe sans aucun téléversement.",
+  "features": [
+    "Éditeur hebdomadaire acceptant mot | phrase d'exemple ainsi que des listes intégrées Grade K–2, 3–5 et 6–8",
+    "Mélange sans biais Fisher-Yates via crypto.getRandomValues() pour supprimer la mémorisation par position",
+    "Synthèse vocale locale Web Speech API réglable de 0.7× à 1.2×, réécoute illimitée et phrases à trous",
+    "Mode autocorrection avec score, surlignage vert et rouge Levenshtein et révision immédiate des mots manqués",
+    "Feuille de réponse numérotée pour élèves et carte enseignant séparée avec impression directe et export TXT ou CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité de Liste",
+      "value": "1 à 100 mots + listes K–8"
+    },
+    {
+      "label": "Vitesse Vocale",
+      "value": "0.7× à 1.2× Web Speech locale"
+    },
+    {
+      "label": "Mélange & Correction",
+      "value": "Web Crypto · Levenshtein"
+    },
+    {
+      "label": "Vie Privée Enfants",
+      "value": "100% local · 0 envoi serveur"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Saisissez votre liste ou chargez un niveau K–8",
+      "description": "Entrez un mot par ligne ou utilisez mot | phrase d'exemple, ou chargez les packs Grade K–2, 3–5 ou 6–8."
+    },
+    {
+      "title": "Réglez le débit vocal, le mélange et le mode",
+      "description": "Choisissez la dictée en ligne ou la fiche imprimable, réglez la vitesse de 0.7× à 1.2× et gardez le mélange Web Crypto."
+    },
+    {
+      "title": "Écoutez, analysez les lettres ou imprimez",
+      "description": "Écoutez chaque mot, validez pour voir le score et les erreurs lettre par lettre, révisez les ratés ou imprimez les fiches."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Dictée en ligne hebdomadaire en classe",
+      "description": "Les enseignants mélangent la liste du vendredi par aléa cryptographique pour mesurer l'orthographe réelle plutôt que l'ordre du cahier."
+    },
+    {
+      "title": "Dictée audio autonome à la maison",
+      "description": "Les parents saisissent la liste une fois et les enfants s'exercent seuls à 0.75× ou 0.85× avec des phrases masquées."
+    },
+    {
+      "title": "Fiche de dictée imprimable sur papier",
+      "description": "Créez des feuilles numérotées avec lignes et une carte enseignant assortie dans le même ordre aléatoire avec export CSV."
+    },
+    {
+      "title": "Test orthographe ciblé sur les erreurs",
+      "description": "Après correction, l'élève repère chaque lettre erronée via Levenshtein et relance une série mélangée limitée aux erreurs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur de dictée mélange-t-il l'ordre des mots équitablement ?",
+      "answer": "Le mélange local Fisher-Yates piloté par window.crypto.getRandomValues() attribue la même probabilité à chaque permutation. Supprimer l'ordre fixe oblige à restituer la graphie exacte sans s'appuyer sur la position."
+    },
+    {
+      "question": "La dictée audio fonctionne-t-elle sans envoyer de données à un serveur ?",
+      "answer": "L'interface Web Speech API (window.speechSynthesis) utilise uniquement les voix locales installées sur l'appareil entre 0.7× et 1.2×. Aucun fichier audio ni liste n'est transmis en ligne, et un avis s'affiche si le navigateur ne la prend pas en charge."
+    },
+    {
+      "question": "Comment l'algorithme Levenshtein signale-t-il chaque erreur de lettre ?",
+      "answer": "L'alignement par distance d'édition Levenshtein compare la saisie avec le mot attendu lettre par lettre. Les lettres justes apparaissent en vert, les erreurs ou ajouts barrés en rouge et les oublis en pointillés ambre."
+    },
+    {
+      "question": "Peut-on inclure des phrases dans un test orthographe sans révéler la réponse ?",
+      "answer": "Chaque ligne accepte la syntaxe mot | phrase d'exemple en plus des mots seuls. À l'écran comme sur la fiche élève, le mot cible est automatiquement remplacé par un blanc souligné pour conserver le sens sans montrer la graphie."
+    },
+    {
+      "question": "Que contient exactement le mode fiche de dictée imprimable ?",
+      "answer": "Le mode impression produit deux documents synchronisés sur le même tirage : une feuille élève numérotée avec lignes et indices masqués optionnels, ainsi qu'une carte enseignant indiquant le nombre de lettres et les phrases intégrales."
+    },
+    {
+      "question": "Les listes de mots ou scores des élèves sont-ils stockés sur un serveur ?",
+      "answer": "Le mélange, la synthèse vocale, l'évaluation Levenshtein, l'impression et les exports TXT ou CSV s'exécutent uniquement dans l'onglet local du navigateur. Aucun prénom, résultat ou liste scolaire n'est jamais transmis à l'extérieur."
+    }
+  ],
+  "guide": {
+    "title": "Repères d'Entraînement Orthographique K–8 et Méthode d'Évaluation",
+    "intro": "Ce générateur de dictée repose sur un mélange cryptographique Fisher-Yates, la voix locale Web Speech et le diagnostic lettre par lettre Levenshtein. Utilisez les tableaux ci-dessous pour ajuster le nombre de mots, la vitesse de lecture et la fréquence de révision selon le niveau.",
+    "gradeTableTitle": "Tableau K–8 : Nombre de Mots, Vitesse Vocale et Cycle de Révision",
+    "colStage": "Niveau Scolaire",
+    "colWordCount": "Mots / Test",
+    "colSpeechRate": "Débit Conseillé",
+    "colChallenges": "Difficultés Orthographiques",
+    "colReviewCycle": "Cycle de Révision",
+    "stages": {
+      "k2": {
+        "name": "Niveaux K–2",
+        "challenges": "Voyelles courtes/longues, groupes consonantiques, mots fréquents",
+        "reviewCycle": "Le jour même + rappel à J+2"
+      },
+      "g35": {
+        "name": "Niveaux 3–5",
+        "challenges": "Lettres muettes, consonnes doubles, préfixes et suffixes usuels",
+        "reviewCycle": "Lendemain + bilan du vendredi"
+      },
+      "g68": {
+        "name": "Niveaux 6–8",
+        "challenges": "Racines grecques/latines, voyelles atones, vocabulaire académique",
+        "reviewCycle": "Après 48 heures + contrôle de fin d'unité"
+      },
+      "enrichment": {
+        "name": "Concours / Défi",
+        "challenges": "Mots d'emprunt, homophones, radicaux polysyllabiques irréguliers",
+        "reviewCycle": "Rappels espacés à 3 et 7 jours"
+      }
+    },
+    "compareTitle": "Dictée en Ordre Aléatoire vs. Récitation en Ordre Fixe",
+    "compareIntro": "Mélanger l'ordre des mots transforme la validité du contrôle en distinguant la mémoire orthographique réelle des repères de position.",
+    "compareColFactor": "Critère d'Évaluation",
+    "compareColRandom": "Dictée Aléatoire (Recommandé)",
+    "compareColFixed": "Liste en Ordre Fixe",
+    "compareRows": {
+      "memoryCue": {
+        "label": "Indice Mnésique Testé",
+        "random": "Décodage phonétique et rappel orthographique autonome",
+        "fixed": "Repères des mots voisins et position sur la fiche"
+      },
+      "validity": {
+        "label": "Validité en Classe",
+        "random": "Mesure fidèle ; empêche la mémorisation de la séquence",
+        "fixed": "Scores surestimés lorsque l'ordre d'étude est appris par cœur"
+      },
+      "errorFeedback": {
+        "label": "Diagnostic des Erreurs",
+        "random": "Levenshtein isole les vraies lacunes pour un rattrapage ciblé",
+        "fixed": "Les mots fragiles se masquent derrière un ordre prévisible"
+      },
+      "bestUse": {
+        "label": "Meilleur Moment Pédagogique",
+        "random": "Contrôles hebdomadaires, bilans et révisions à la maison",
+        "fixed": "Découverte initiale de familles phonétiques en début de semaine"
+      }
+    },
+    "algorithmTitle": "Mélange Fisher-Yates CSPRNG & Distance Levenshtein",
+    "algorithmBody": "Chaque ordre d'épreuve repose sur des échanges Fisher-Yates sans biais via échantillonnage par rejet sur crypto.getRandomValues(). La correction calcule par programmation dynamique la distance d'édition Levenshtein pour signaler substitutions, ajouts et oublis.",
+    "privacyTitle": "Voix Locale & Frontière Zéro-Envoi pour les Élèves",
+    "privacyBody": "L'audio repose uniquement sur le moteur window.speechSynthesis intégré au navigateur, sans aucune API vocale externe. Listes, saisies et fiches imprimables restent sur l'appareil afin de protéger la vie privée en classe K–8.",
+    "relatedToolsPrompt": "Découvrez nos autres outils de vocabulaire et de classe :",
+    "linkRandomWord": "Générateur de Mots Aléatoires",
+    "linkFiveLetter": "Générateur de Mots de 5 Lettres",
+    "linkRandomSentence": "Générateur de Phrases Aléatoires",
+    "linkClassroomTimer": "Minuteur de Classe"
+  },
+  "ui": {
+    "modeLabel": "Mode d'évaluation",
+    "modeOnline": "Dictée en ligne et autocorrection",
+    "modePrintable": "Fiche imprimable et carte enseignant",
+    "privacyBadge": "100% local dans le navigateur · Zéro envoi",
+    "speechUnsupportedNotice": "Ce navigateur ne prend pas en charge la Web Speech API (speechSynthesis). Vous pouvez répondre avec les phrases à trous ou passer en mode Fiche Imprimable.",
+    "wordListLabel": "Liste hebdomadaire (un mot par ligne, optionnel : mot | phrase d'exemple)",
+    "wordCountBadge": "{count} / {max} mots",
+    "presetLabel": "Packs K–8 :",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "Effacer",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "Astuce : Utilisez une barre verticale (|) entre le mot et sa phrase d'exemple. Les doublons sont retirés automatiquement.",
+    "speechRateLabel": "Vitesse de lecture vocale",
+    "shuffleToggleLabel": "Mélanger l'ordre des mots (Web Crypto Fisher-Yates)",
+    "autoSentenceToggleLabel": "Lire la phrase d'exemple automatiquement après chaque mot",
+    "showHintToggleLabel": "Afficher la phrase de contexte masquée (mot caché)",
+    "includeHintsSheetLabel": "Inclure les phrases à trous sur la feuille de l'élève",
+    "errorEmptyList": "Saisissez au moins un mot ou chargez un niveau K–8 d'abord.",
+    "startTestButton": "Démarrer la dictée ({count} mots)",
+    "generateSheetButton": "Générer les fiches ({count} mots)",
+    "testAudioButton": "Tester la voix",
+    "questionProgress": "Mot {current} sur {total}",
+    "retryBadge": "Révision des erreurs",
+    "editListLink": "Modifier la liste",
+    "speakingButton": "Lecture…",
+    "playWordButton": "Écouter / Réécouter le mot",
+    "playSentenceButton": "Lire la phrase d'exemple",
+    "speedQuickLabel": "Vitesse :",
+    "contextHintPrefix": "Contexte :",
+    "speechFallbackInline": "La synthèse vocale n'est pas disponible sur ce navigateur. Utilisez la phrase ci-dessus ou la lecture à voix haute.",
+    "answerInputLabel": "Écrivez le mot entendu",
+    "answerInputPlaceholder": "Saisissez l'orthographe ici…",
+    "prevButton": "Précédent",
+    "nextButton": "Mot suivant",
+    "submitTestButton": "Valider et corriger",
+    "answeredCounter": "Répondu : {answered} sur {total}",
+    "finishEarlyButton": "Corriger maintenant",
+    "resultsHeading": "Résultats de la Dictée",
+    "perfectScoreMessage": "Score parfait ! Tous les mots correspondent exactement sans aucune faute de lettre.",
+    "missedSummaryMessage": "{missed} mot(s) demandent encore de l'entraînement. Consultez le détail lettre par lettre ci-dessous ou révisez uniquement les erreurs.",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "metricAccuracy": "Précision",
+    "metricScore": "Score",
+    "metricMissed": "Mots manqués",
+    "metricEditDistance": "Distance d'édition",
+    "retryMissedButton": "Revoir les erreurs ({count})",
+    "retakeFullButton": "Refaire toute la liste",
+    "editListButton": "Modifier la liste",
+    "legendMatch": "Lettre exacte",
+    "legendWrong": "Lettre erronée / en trop",
+    "legendMissing": "Lettre manquante (+)",
+    "colCorrectWord": "Mot attendu",
+    "colCharDiff": "Votre saisie (Diff)",
+    "colStatus": "Résultat",
+    "colAudio": "Audio",
+    "colLetters": "Lettres",
+    "colExampleSentence": "Phrase d'exemple",
+    "blankAnswer": "(vide)",
+    "statusCorrect": "Exact",
+    "statusMissed": "À revoir",
+    "tooltipMissingChar": "Lettre manquante : {char}",
+    "tooltipReplaceChar": "Saisi {actual}, attendu {expected}",
+    "tooltipExtraChar": "Lettre en trop : {actual}",
+    "replaySmallButton": "Écouter",
+    "readAloudSmallButton": "Lire",
+    "studentSheetTab": "Feuille élève",
+    "teacherCardTab": "Carte enseignant",
+    "reshuffleButton": "Remélanger l'ordre",
+    "printStudentButton": "Imprimer la feuille élève",
+    "printTeacherButton": "Imprimer la carte enseignant",
+    "sheetTitleLabel": "Titre de la fiche",
+    "sheetTitlePlaceholder": "Titre facultatif (ex. : Dictée Semaine 6)",
+    "defaultSheetTitle": "Dictée Hebdomadaire d'Anglais",
+    "sheetNameLine": "Nom : ____________________",
+    "sheetDateLine": "Date : ______________",
+    "sheetScoreLine": "Note : _____ / _____",
+    "wordsUnit": "mots",
+    "typedLabel": "Saisi",
+    "statusTestStarted": "Dictée démarrée avec {count} mots.",
+    "statusRetryStarted": "Série de révision lancée avec {count} mots manqués.",
+    "statusPrintableReady": "Feuille élève et carte enseignant générées avec {count} mots.",
+    "statusTestGraded": "Dictée corrigée : {correct} sur {total} justes ({percent}%).",
+    "exportResultsHeader": "Résultats de dictée — {correct}/{total} justes ({percent}%)",
+    "csvNumber": "#",
+    "csvTargetWord": "Mot attendu",
+    "csvYourAnswer": "Réponse élève",
+    "csvResult": "Résultat",
+    "csvEditDistance": "Distance d'édition",
+    "csvSentence": "Phrase d'exemple",
+    "csvLetters": "Lettres",
+    "csvMaskedHint": "Phrase à trou"
+  }
+}

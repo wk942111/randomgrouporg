@@ -1,0 +1,275 @@
+{
+  "name": "Generator Dyktand",
+  "summary": "Twórz losowe dyktanda z angielskiego K–8 z lokalnym lektorem w przeglądarce, oceną litera po literze Levenshteina, powtórką błędów i kartami do druku.",
+  "seoKeywords": {
+    "primary": "generator dyktand",
+    "secondary": [
+      "dyktando online",
+      "karta pracy",
+      "test ortograficzny",
+      "dyktando audio"
+    ]
+  },
+  "meta": {
+    "title": "Generator Dyktand — Dyktando Online i Karta Pracy",
+    "description": "Darmowy generator dyktand do dyktando online z lokalnym lektorem (0.7×–1.2×) w przeglądarce, oceną Levenshteina oraz karta pracy do druku bez wysyłania."
+  },
+  "title": "Generator Dyktand z Angielskiego",
+  "subtitle": "Zamień cotygodniowe listy słówek K–8 w losowe dyktanda głosowe z natychmiastowym sprawdzaniem liter albo w gotowe do druku arkusze ucznia i karty nauczyciela.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia Generator Dyktand",
+    "howTo": "Jak Przygotować Własny Test Ortograficzny",
+    "useCases": "Zastosowania Dyktando Online w Klasie i w Domu",
+    "faq": "Pytania o Dyktando Audio i Drukowanie Kart"
+  },
+  "directAnswer": "Generator dyktand zamienia własne listy słówek K–8 od 1 do 100 wyrazów w losowe sprawdziany ze słuchu oraz arkusze do druku bezpośrednio w przeglądarce. Wykorzystując tasowanie Fisher-Yates przez Web Crypto, lokalny głos Web Speech API od 0.7× do 1.2× oraz korektę Levenshteina litera po literze, chroni prywatność uczniów przy zerowym przesyłaniu danych.",
+  "features": [
+    "Edytor list tygodniowych w formacie słowo | zdanie przykładowe oraz gotowe zestawy Grade K–2, 3–5 i 6–8",
+    "Bezstronne tasowanie CSPRNG Fisher-Yates przez crypto.getRandomValues() eliminujące uczenie się kolejności",
+    "Lokalna synteza mowy Web Speech API w zakresie 0.7×–1.2×, powtarzanie odsłuchu i zdania z luką",
+    "Automatyczne sprawdzanie z wynikiem procentowym, zielono-czerwoną analizą Levenshteina i powtórką błędnych słów",
+    "Numerowany arkusz odpowiedzi ucznia i osobna karta nauczyciela z bezpośrednim drukiem oraz eksportem TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Pojemność Listy",
+      "value": "1–100 słów + zestawy K–8"
+    },
+    {
+      "label": "Tempo Lektora",
+      "value": "0.7×–1.2× lokalny Web Speech"
+    },
+    {
+      "label": "Losowanie i Ocena",
+      "value": "Web Crypto · Levenshtein"
+    },
+    {
+      "label": "Prywatność Dzieci",
+      "value": "100% w przeglądarce · 0 wysyłek"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wpisz listę tygodniową lub wczytaj zestaw K–8",
+      "description": "Podaj po jednym słowie w wierszu lub dodaj kontekst jako słowo | zdanie przykładowe, albo wybierz gotowy pakiet Grade K–2, Grade 3–5 lub Grade 6–8 jednym kliknięciem."
+    },
+    {
+      "title": "Ustaw tempo głosu, tasowanie i tryb sprawdzianu",
+      "description": "Wybierz dyktando online z automatyczną oceną albo kartę do druku na papier. Dostosuj prędkość między 0.7× a 1.2× i pozostaw aktywne losowanie Web Crypto."
+    },
+    {
+      "title": "Słuchaj, analizuj błędy literowe lub wydrukuj arkusze",
+      "description": "Odsłuchaj każde słowo i zdanie, wyślij odpowiedzi po analizę litera po literze, powtórz wyłącznie pomylone wyrazy albo wydrukuj arkusz ucznia i kartę nauczyciela."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cotygodniowe klasowe dyktando online",
+      "description": "Nauczyciele tasują piątkowe listy słówek losowością kryptograficzną, dzięki czemu uczniowie odtwarzają pisownię z pamięci zamiast z kolejności w zeszycie."
+    },
+    {
+      "title": "Samodzielne domowe dyktando audio ze słuchu",
+      "description": "Rodzice wpisują słówka raz w tygodniu, a dzieci ćwiczą same z lokalnym lektorem zwolnionym do 0.75× lub 0.85× i podpowiedziami zdań z luką."
+    },
+    {
+      "title": "Gotowa karta pracy do sprawdzianów papierowych",
+      "description": "Pedagodzy generują numerowane arkusze z liniami dla uczniów oraz spójną kartę nauczyciela w tej samej losowej kolejności z pełnymi zdaniami i eksportem CSV."
+    },
+    {
+      "title": "Ukierunkowany test ortograficzny z błędnych słów",
+      "description": "Po ocenie automatycznej uczeń sprawdza brakujące i błędne litery według Levenshteina, a następnie jednym kliknięciem powtarza tylko trudne słowa."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator dyktand zapewnia sprawiedliwe tasowanie kolejności słów?",
+      "answer": "Lokalny algorytm Fisher-Yates zasilany przez window.crypto.getRandomValues() nadaje każdej permutacji dokładnie takie samo prawdopodobieństwo. Rozbicie stałego układu wymusza prawdziwe odtwarzanie pisowni zamiast pamięci pozycji."
+    },
+    {
+      "question": "Czy dyktando audio wymaga wysyłania danych na zewnętrzny serwer mowy?",
+      "answer": "Wbudowane Web Speech API (window.speechSynthesis) korzysta wyłącznie z głosów systemowych zainstalowanych na urządzeniu w tempie od 0.7× do 1.2×. Żadne nagrania ani listy nie opuszczają przeglądarki, a w razie braku wsparcia wyświetla się komunikat zastępczy."
+    },
+    {
+      "question": "Jak odległość Levenshteina oznacza konkretne pomyłki w literach?",
+      "answer": "Dopasowanie Levenshteina porównuje wpisaną odpowiedź ze wzorcem znak po znaku. Poprawne litery świecą na zielono, błędne lub nadmiarowe są przekreślone na czerwono, a pominięte litery widać w przerywanej bursztynowej ramce."
+    },
+    {
+      "question": "Czy można dodać zdania do test ortograficzny bez zdradzania pisowni?",
+      "answer": "Każdy wiersz obsługuje zapis słowo | zdanie przykładowe obok samych słów. W trybie online i na arkuszu ucznia szukany wyraz zostaje automatycznie zastąpiony podkreśleniem, zachowując sens bez ujawniania liter."
+    },
+    {
+      "question": "Co zawiera tryb karta pracy do druku?",
+      "answer": "Tryb drukowania tworzy dwa zsynchronizowane materiały w tej samej losowej kolejności: numerowany arkusz odpowiedzi ucznia z liniami i opcjonalnymi zdaniami z luką oraz kartę nauczyciela z liczbą liter i pełnymi zdaniami."
+    },
+    {
+      "question": "Czy listy słówek lub wyniki uczniów trafiają na jakikolwiek serwer?",
+      "answer": "Całe tasowanie, odczyt głosowy, analiza Levenshteina, wydruk oraz eksport TXT i CSV odbywają się wyłącznie lokalnie w karcie przeglądarki. Żadne imiona, odpowiedzi ani słowniczki nie są przesyłane na zewnątrz."
+    }
+  ],
+  "guide": {
+    "title": "Poradnik Ćwiczeń Ortograficznych K–8 i Metodyka Oceny",
+    "intro": "Ten generator dyktand łączy kryptograficzne tasowanie Fisher-Yates, lokalny syntezator Web Speech oraz analizę znakową Levenshteina. Skorzystaj z poniższych tabel, aby dobrać liczbę słów, tempo czytania i harmonogram powtórek do etapu nauki.",
+    "gradeTableTitle": "Tabela K–8: Zalecana Liczba Słów, Tempo Lektora i Cykl Powtórek",
+    "colStage": "Etap Nauki",
+    "colWordCount": "Słowa / Test",
+    "colSpeechRate": "Zalecane Tempo",
+    "colChallenges": "Typowe Trudności Ortograficzne",
+    "colReviewCycle": "Cykl Powtórek Błędów",
+    "stages": {
+      "k2": {
+        "name": "Klasy K–2",
+        "challenges": "Samogłoski krótkie i długie, zbitki spółgłoskowe, słowa wysokiej częstotliwości",
+        "reviewCycle": "Tego samego dnia + test po 2 dniach"
+      },
+      "g35": {
+        "name": "Klasy 3–5",
+        "challenges": "Nieme litery, podwójne spółgłoski, popularne przedrostki i przyrostki",
+        "reviewCycle": "Następnego dnia + piątkowy sprawdzian"
+      },
+      "g68": {
+        "name": "Klasy 6–8",
+        "challenges": "Rdzenie grecko-łacińskie, samogłoski nieakcentowane, słownictwo szkolne",
+        "reviewCycle": "Po 48 godzinach + sprawdzian działowy"
+      },
+      "enrichment": {
+        "name": "Konkurs / Wyzwanie",
+        "challenges": "Zapożyczenia, homofony, nieregularne wyrazy wielosylabowe",
+        "reviewCycle": "Powtórki rozłożone po 3 i 7 dniach"
+      }
+    },
+    "compareTitle": "Dyktando w Kolejności Losowej vs. Stała Kolejność Listy",
+    "compareIntro": "Tasowanie kolejności pytań decyduje o tym, czy sprawdzian bada trwałą znajomość pisowni, czy jedynie zapamiętane sąsiedztwo wyrazów.",
+    "compareColFactor": "Kryterium Oceny",
+    "compareColRandom": "Dyktando Losowe (Zalecane)",
+    "compareColFixed": "Lista w Stałej Kolejności",
+    "compareRows": {
+      "memoryCue": {
+        "label": "Badany Trop Pamięciowy",
+        "random": "Dekodowanie fonetyczne i niezależne odtwarzanie pisowni",
+        "fixed": "Skojarzenia z sąsiednimi wyrazami i miejsce na kartce"
+      },
+      "validity": {
+        "label": "Trafność w Klasie",
+        "random": "Wysoka rzetelność; blokuje uczenie się kolejności na pamięć",
+        "fixed": "Wyniki mogą być zawyżone przez znajomość układu listy"
+      },
+      "errorFeedback": {
+        "label": "Diagnoza Błędów",
+        "random": "Levenshtein precyzyjnie wskazuje słabe wyrazy do powtórki",
+        "fixed": "Niepewne słowa ukrywają się za przewidywalnym porządkiem"
+      },
+      "bestUse": {
+        "label": "Najlepsze Zastosowanie",
+        "random": "Cotygodniowe kartkówki, kontrola opanowania i nauka w domu",
+        "fixed": "Pierwsze wprowadzenie grup fonetycznych na początku tygodnia"
+      }
+    },
+    "algorithmTitle": "Tasowanie Fisher-Yates CSPRNG i Różnice Levenshteina",
+    "algorithmBody": "Każda kolejność powstaje przez bezstronne zamiany Fisher-Yates z losowaniem przez odrzucanie na crypto.getRandomValues(). Przy sprawdzaniu programowanie dynamiczne wylicza dokładną odległość Levenshteina do zaznaczania zamian, wstawień i opuszczeń.",
+    "privacyTitle": "Lokalny Lektor i Zero Przesyłania dla Bezpieczeństwa Dzieci",
+    "privacyBody": "Dźwięk korzysta wyłącznie z wbudowanego w przeglądarkę mechanizmu window.speechSynthesis bez zewnętrznych usług TTS. Listy słów, odpowiedzi i arkusze do druku nigdy nie opuszczają urządzenia w klasach K–8.",
+    "relatedToolsPrompt": "Sprawdź również inne przydatne narzędzia słownikowe i klasowe:",
+    "linkRandomWord": "Generator Losowych Słów",
+    "linkFiveLetter": "Generator Słów 5-Literowych",
+    "linkRandomSentence": "Generator Losowych Zdań",
+    "linkClassroomTimer": "Minutnik Klasowy"
+  },
+  "ui": {
+    "modeLabel": "Tryb sprawdzianu",
+    "modeOnline": "Dyktando online i automatyczna ocena",
+    "modePrintable": "Karta do druku i arkusz nauczyciela",
+    "privacyBadge": "100% lokalnie w przeglądarce · Zero wysyłek",
+    "speechUnsupportedNotice": "Ta przeglądarka nie obsługuje Web Speech API (speechSynthesis). Możesz wpisywać odpowiedzi na podstawie zdań z luką lub przełączyć się na tryb Karty do druku.",
+    "wordListLabel": "Lista słówek na tydzień (po jednym w wierszu, opcjonalnie: słowo | zdanie)",
+    "wordCountBadge": "{count} / {max} słów",
+    "presetLabel": "Zestawy K–8:",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "Wyczyść",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "Wskazówka: Oddziel słowo od zdania pionową kreską (|). Duplikaty są usuwane automatycznie.",
+    "speechRateLabel": "Prędkość czytania głosu",
+    "shuffleToggleLabel": "Losowo przetasuj kolejność słów (Web Crypto Fisher-Yates)",
+    "autoSentenceToggleLabel": "Automatycznie przeczytaj zdanie przykładowe po każdym słowie",
+    "showHintToggleLabel": "Pokaż zdanie z luką jako podpowiedź (słowo ukryte)",
+    "includeHintsSheetLabel": "Dołącz zdania z luką na arkuszu odpowiedzi ucznia",
+    "errorEmptyList": "Wpisz co najmniej jedno słowo lub wczytaj najpierw zestaw K–8.",
+    "startTestButton": "Rozpocznij dyktando ({count} słów)",
+    "generateSheetButton": "Generuj karty do druku ({count} słów)",
+    "testAudioButton": "Przetestuj głos",
+    "questionProgress": "Słowo {current} z {total}",
+    "retryBadge": "Powtórka błędów",
+    "editListLink": "Edytuj listę",
+    "speakingButton": "Czytam…",
+    "playWordButton": "Odtwórz / Powtórz słowo",
+    "playSentenceButton": "Przeczytaj zdanie",
+    "speedQuickLabel": "Tempo:",
+    "contextHintPrefix": "Kontekst:",
+    "speechFallbackInline": "Odczyt głosowy nie jest dostępny w tej przeglądarce. Skorzystaj ze zdania powyżej lub przeczytaj słowo na głos.",
+    "answerInputLabel": "Wpisz usłyszane słowo",
+    "answerInputPlaceholder": "Wpisz pisownię tutaj…",
+    "prevButton": "Poprzednie",
+    "nextButton": "Następne słowo",
+    "submitTestButton": "Zakończ i sprawdź",
+    "answeredCounter": "Udzielono odpowiedzi: {answered} z {total}",
+    "finishEarlyButton": "Sprawdź teraz",
+    "resultsHeading": "Wyniki Dyktanda",
+    "perfectScoreMessage": "Idealny wynik! Każde słowo zostało zapisane bez ani jednego błędu literowego.",
+    "missedSummaryMessage": "{missed} słowo/słów wymaga powtórki. Sprawdź poniżej zaznaczone różnice liter lub powtórz od razu same błędy.",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "metricAccuracy": "Dokładność",
+    "metricScore": "Wynik",
+    "metricMissed": "Błędne słowa",
+    "metricEditDistance": "Łączna odległość edycji",
+    "retryMissedButton": "Powtórz błędne słowa ({count})",
+    "retakeFullButton": "Ćwicz całą listę ponownie",
+    "editListButton": "Edytuj listę słów",
+    "legendMatch": "Poprawna litera",
+    "legendWrong": "Błędna / zbędna litera",
+    "legendMissing": "Brakująca litera (+)",
+    "colCorrectWord": "Poprawne słowo",
+    "colCharDiff": "Twoja odpowiedź (Różnice)",
+    "colStatus": "Wynik",
+    "colAudio": "Dźwięk",
+    "colLetters": "Litery",
+    "colExampleSentence": "Zdanie przykładowe",
+    "blankAnswer": "(puste)",
+    "statusCorrect": "Poprawne",
+    "statusMissed": "Do powtórki",
+    "tooltipMissingChar": "Brakująca litera: {char}",
+    "tooltipReplaceChar": "Wpisano {actual}, oczekiwano {expected}",
+    "tooltipExtraChar": "Zbędna litera: {actual}",
+    "replaySmallButton": "Odtwórz",
+    "readAloudSmallButton": "Czytaj",
+    "studentSheetTab": "Arkusz ucznia",
+    "teacherCardTab": "Karta nauczyciela",
+    "reshuffleButton": "Przetasuj ponownie",
+    "printStudentButton": "Drukuj arkusz ucznia",
+    "printTeacherButton": "Drukuj kartę nauczyciela",
+    "sheetTitleLabel": "Tytuł karty pracy",
+    "sheetTitlePlaceholder": "Opcjonalny tytuł (np. Dyktando Tydzień 6)",
+    "defaultSheetTitle": "Cotygodniowe Dyktando z Angielskiego",
+    "sheetNameLine": "Imię i nazwisko: ____________________",
+    "sheetDateLine": "Data: ______________",
+    "sheetScoreLine": "Wynik: _____ / _____",
+    "wordsUnit": "słów",
+    "typedLabel": "Wpisano",
+    "statusTestStarted": "Rozpoczęto dyktando z {count} słowami.",
+    "statusRetryStarted": "Rozpoczęto powtórkę {count} błędnych słów.",
+    "statusPrintableReady": "Wygenerowano arkusz ucznia i kartę nauczyciela ({count} słów).",
+    "statusTestGraded": "Sprawdzono: {correct} z {total} poprawnych ({percent}%).",
+    "exportResultsHeader": "Wyniki dyktanda — {correct}/{total} poprawnych ({percent}%)",
+    "csvNumber": "#",
+    "csvTargetWord": "Poprawne słowo",
+    "csvYourAnswer": "Odpowiedź ucznia",
+    "csvResult": "Wynik",
+    "csvEditDistance": "Odległość edycji",
+    "csvSentence": "Zdanie przykładowe",
+    "csvLetters": "Liczba liter",
+    "csvMaskedHint": "Zdanie z luką"
+  }
+}

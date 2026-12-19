@@ -1,0 +1,275 @@
+{
+  "name": "スペルテスト作成",
+  "summary": "ブラウザ標準音声の読み上げ、文字単位の編集距離自動採点、間違い単語の再テスト、印刷用ワークシートを備えた K–8 向けスペルテスト作成ツール。",
+  "seoKeywords": {
+    "primary": "スペルテスト",
+    "secondary": [
+      "英単語テスト作成",
+      "音声ディクテーション",
+      "印刷用ワークシート",
+      "カスタム単語クイズ"
+    ]
+  },
+  "meta": {
+    "title": "スペルテスト — 英単語テスト作成・音声ディクテーション",
+    "description": "無料のスペルテストツールで英単語テスト作成と印刷用ワークシート出力をブラウザ完結で実施。0.7×–1.2×のローカル読み上げと文字単位の自動採点に対応し、サーバー送信ゼロです。"
+  },
+  "title": "スペルテスト作成ツール",
+  "subtitle": "毎週の K–8 英単語リストをランダム出題の音声ディクテーションや文字単位の自動採点クイズ、そのまま印刷できる生徒用解答用紙と教師用読み上げカードに変換します。",
+  "sectionTitles": {
+    "quickFacts": "スペルテストツールの主な仕様",
+    "howTo": "カスタム単語クイズの作り方",
+    "useCases": "授業・家庭での英単語テスト作成活用例",
+    "faq": "音声ディクテーションと印刷のよくある質問"
+  },
+  "directAnswer": "スペルテストツールは、1〜100語のカスタム英単語リストや K–8 学年別プリセットをブラウザ内でランダム出題の聴き取りテストと印刷用紙に変換します。Web Crypto の Fisher-Yates シャッフル、0.7×〜1.2× のローカル Web Speech API 読み上げ、Levenshtein 文字単位採点を採用し、単語帳や成績を一切外部送信せず安全に学習できます。",
+  "features": [
+    "1行1語または「単語 | 例文」形式で毎週の単語リストを入力可能、Grade K–2・3–5・6–8 の定番単語パックも収録",
+    "crypto.getRandomValues() に基づく Fisher-Yates シャッフルで順番の丸暗記を防ぎ公平に出題",
+    "ブラウザ標準の Web Speech API によるローカル音声再生、0.7×〜1.2× 速度調整、穴埋め例文ヒントを搭載",
+    "オンライン聴き取りモードでは正答率と Levenshtein 文字差分を赤・緑で可視化し、間違い単語だけを再テスト可能",
+    "番号付き記入欄の生徒用解答用紙と教師用読み上げカードを一括生成し、印刷や TXT・CSV 出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応単語数",
+      "value": "1〜100語 + K–8 学年プリセット"
+    },
+    {
+      "label": "ローカル再生速度",
+      "value": "0.7×〜1.2× Web Speech API"
+    },
+    {
+      "label": "出題・採点方式",
+      "value": "Web Crypto 乱数・Levenshtein"
+    },
+    {
+      "label": "子ども向けプライバシー",
+      "value": "100% ブラウザ完結・送信0件"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "単語リスト入力または K–8 プリセット選択",
+      "description": "1行1語または「単語 | 例文」で登録するか、Grade K–2・3–5・6–8 のプリセットをワンクリックで読み込みます。"
+    },
+    {
+      "title": "再生速度・シャッフル・モードを設定",
+      "description": "オンライン自動採点または印刷モードを選び、速度を 0.7×〜1.2× に調整して Web Crypto シャッフルを有効にします。"
+    },
+    {
+      "title": "聴き取り回答・差分確認・シート印刷",
+      "description": "音声を聴いて綴りを提出すると文字単位の添削と再テストが可能です。印刷モードで解答用紙と教師カードを出力できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "毎週の英語授業での英単語テスト作成",
+      "description": "暗号論的乱数で出題順を毎回混ぜることで、順番暗記を排除し正確な綴り定着度を測定できます。"
+    },
+    {
+      "title": "家庭での音声ディクテーション自主練習",
+      "description": "保護者が単語を登録すれば、子どもが 0.75×〜0.85× のローカル音声と穴埋め例文で何度でも一人練習できます。"
+    },
+    {
+      "title": "紙テスト用の印刷用ワークシート配布",
+      "description": "番号付き解答欄の生徒用シートと、同じランダム順で例文・文字数を一覧した教師用カードを同時に印刷・CSV保存できます。"
+    },
+    {
+      "title": "弱点克服のカスタム単語クイズ再演習",
+      "description": "採点画面の Levenshtein 差分で抜け字や誤字を確認し、間違えた単語だけをシャッフルし直して集中復習できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "スペルテストの出題順はどう公平にシャッフルされますか？",
+      "answer": "window.crypto.getRandomValues() による Fisher-Yates シャッフルが全並び順に均等な確率を与え、固定順の丸暗記を防ぎます。"
+    },
+    {
+      "question": "音声ディクテーションは外部サーバーと通信しますか？",
+      "answer": "Web Speech API（window.speechSynthesis）が端末の音声エンジンを 0.7×〜1.2× で直接再生するため外部送信ゼロです。非対応ブラウザでは代替案内を表示します。"
+    },
+    {
+      "question": "Levenshtein 自動採点では何が色分けされますか？",
+      "answer": "Levenshtein 動的計画法で1文字ずつ比較し、一致を緑、誤字・余分な文字を赤の取り消し線、抜け字を琥珀色の破線ラベルで表示します。"
+    },
+    {
+      "question": "カスタム単語クイズの例文で答えは隠れますか？",
+      "answer": "「単語 | 例文」形式の文脈文はヒント欄や生徒用シートで対象単語が自動的に下線へ置換され、正解の綴りを隠したまま提示します。"
+    },
+    {
+      "question": "印刷用ワークシートモードで作成できる資料は？",
+      "answer": "同一のランダム順から番号付き生徒用解答用紙と、正解・文字数・読み上げ例文入りの教師用カードの2種類を生成でき、TXT・CSV出力にも対応します。"
+    },
+    {
+      "question": "単語リストや結果が外部サーバーに保存されますか？",
+      "answer": "シャッフル、音声再生、採点、印刷、CSV出力のすべてがブラウザ内で完結します。氏名や解答が外部送信されることは一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "K–8 英語スペル練習の目安と評価方法リファレンス",
+    "intro": "このスペルテスト環境は、暗号論的 Fisher-Yates シャッフル、ローカル Web Speech 合成、Levenshtein 文字単位診断を組み合わせています。学年別の推奨語数や読み上げ速度、復習間隔の基準を以下で確認してください。",
+    "gradeTableTitle": "K–8 学年別おすすめ出題語数・読み上げ速度・復習サイクル目安表",
+    "colStage": "学習段階",
+    "colWordCount": "1回の語数",
+    "colSpeechRate": "推奨速度",
+    "colChallenges": "つまずきやすい綴り",
+    "colReviewCycle": "間違い単語の復習間隔",
+    "stages": {
+      "k2": {
+        "name": "小学 K–2 年生",
+        "challenges": "短母音・長母音、子音連結、基本サイトワード",
+        "reviewCycle": "当日再テスト＋2日後に確認"
+      },
+      "g35": {
+        "name": "小学 3–5 年生",
+        "challenges": "黙字（サイレント文字）、二重子音、接頭辞・接尾辞",
+        "reviewCycle": "翌日復習＋金曜の総合確認"
+      },
+      "g68": {
+        "name": "中学 6–8 年生",
+        "challenges": "ギリシャ・ラテン語源、曖昧母音、学習用多音節語",
+        "reviewCycle": "48時間後に再演習＋単元末テスト"
+      },
+      "enrichment": {
+        "name": "スペリングビー・発展",
+        "challenges": "外来語、同音異義語、不規則な多音節語幹",
+        "reviewCycle": "3日後と7日後の間隔反復"
+      }
+    },
+    "compareTitle": "ランダム順ディクテーション vs 固定順テスト：評価妥当性の比較",
+    "compareIntro": "出題順をシャッフルするかどうかで、テストが測定する記憶の種類と授業評価の信頼性が大きく変わります。",
+    "compareColFactor": "比較ポイント",
+    "compareColRandom": "ランダム順ディクテーション（推奨）",
+    "compareColFixed": "固定順リスト書き取り",
+    "compareRows": {
+      "memoryCue": {
+        "label": "測定する記憶の手がかり",
+        "random": "音素と文字の対応および独立した綴り再生力",
+        "fixed": "前後の単語との連想やプリント上の位置記憶"
+      },
+      "validity": {
+        "label": "授業評価の妥当性",
+        "random": "実戦的な英作文力に近く順番暗記を防止",
+        "fixed": "配布プリントの順番暗記で点数が過大評価されやすい"
+      },
+      "errorFeedback": {
+        "label": "弱点診断の精度",
+        "random": "文字単位の差分と再テストで苦手な綴りを確実に抽出",
+        "fixed": "順序のヒントに隠れて曖昧な単語を見逃しやすい"
+      },
+      "bestUse": {
+        "label": "適した指導場面",
+        "random": "週次小テスト、定着確認、家庭での反復練習",
+        "fixed": "新出単語の初回導入やフォニックス規則別の整理"
+      }
+    },
+    "algorithmTitle": "Fisher-Yates 暗号乱数シャッフルと Levenshtein 差分",
+    "algorithmBody": "出題順序は crypto.getRandomValues() の棄却サンプリングによる Fisher-Yates 法で偏りなく生成します。採点時は動的計画法で Levenshtein 編集距離を算出し、置換・余剰・欠落文字を正確に可視化します。",
+    "privacyTitle": "ローカル音声合成と子ども向けゼロ送信ポリシー",
+    "privacyBody": "読み上げはブラウザ標準の window.speechSynthesis のみを使用し、外部 TTS API へ送信しません。単語表、入力解答、印刷シートはすべて端末内に留まり、学校や家庭で安心して利用できます。",
+    "relatedToolsPrompt": "あわせて使える英語学習・授業支援ツール：",
+    "linkRandomWord": "ランダム英単語ジェネレーター",
+    "linkFiveLetter": "5文字英単語ジェネレーター",
+    "linkRandomSentence": "ランダム英文ジェネレーター",
+    "linkClassroomTimer": "教室タイマー"
+  },
+  "ui": {
+    "modeLabel": "テストモード",
+    "modeOnline": "オンライン聴き取り・自動採点",
+    "modePrintable": "印刷用ワークシート・教師カード",
+    "privacyBadge": "100% ブラウザ完結・サーバー送信ゼロ",
+    "speechUnsupportedNotice": "お使いのブラウザは Web Speech API（speechSynthesis）に対応していません。穴埋め例文ヒントを使ってオンライン入力するか、印刷用ワークシートモードをご利用ください。",
+    "wordListLabel": "毎週の単語リスト（1行1語、任意で「単語 | 例文」形式）",
+    "wordCountBadge": "{count} / {max} 語",
+    "presetLabel": "K–8 学年別プリセット：",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "クリア",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "ヒント：縦棒（|）で単語と例文を区切れます。重複単語は自動で除外されます。",
+    "speechRateLabel": "音声の読み上げ速度",
+    "shuffleToggleLabel": "出題順をランダムにシャッフル（Web Crypto Fisher-Yates）",
+    "autoSentenceToggleLabel": "単語のあとに例文も自動で読み上げる",
+    "showHintToggleLabel": "穴埋め例文ヒントを表示する（正解単語は非表示）",
+    "includeHintsSheetLabel": "生徒用解答用紙に穴埋め例文ヒントを含める",
+    "errorEmptyList": "単語を1語以上入力するか、K–8 プリセットを読み込んでください。",
+    "startTestButton": "オンラインテスト開始（{count} 語）",
+    "generateSheetButton": "印刷用シートを作成（{count} 語）",
+    "testAudioButton": "音声をテスト",
+    "questionProgress": "{current} 問目 / 全 {total} 問",
+    "retryBadge": "間違い単語の再テスト",
+    "editListLink": "単語リストを編集",
+    "speakingButton": "読み上げ中…",
+    "playWordButton": "単語を再生 / リプレイ",
+    "playSentenceButton": "例文を読み上げる",
+    "speedQuickLabel": "速度：",
+    "contextHintPrefix": "文脈ヒント：",
+    "speechFallbackInline": "このブラウザでは音声再生が利用できません。上の穴埋め例文または口頭読み上げをご活用ください。",
+    "answerInputLabel": "聴こえた英単語を入力してください",
+    "answerInputPlaceholder": "ここにスペルを入力…",
+    "prevButton": "前の問題",
+    "nextButton": "次の問題",
+    "submitTestButton": "提出して自動採点",
+    "answeredCounter": "回答済み {answered} / {total} 問",
+    "finishEarlyButton": "今すぐ採点する",
+    "resultsHeading": "スペルテスト採点結果",
+    "perfectScoreMessage": "満点です！すべての単語を1文字の間違いもなく正しく綴れました。",
+    "missedSummaryMessage": "{missed} 語に間違いがありました。下の文字差分を確認するか、間違い単語だけを再テストしましょう。",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT 出力",
+    "exportCsv": "CSV 出力",
+    "metricAccuracy": "正答率",
+    "metricScore": "正答数",
+    "metricMissed": "間違い語数",
+    "metricEditDistance": "総編集距離",
+    "retryMissedButton": "間違い単語を再テスト（{count} 語）",
+    "retakeFullButton": "全単語をもう一度練習",
+    "editListButton": "単語リストを編集",
+    "legendMatch": "一致した文字",
+    "legendWrong": "誤入力・余分な文字",
+    "legendMissing": "抜けた文字（+）",
+    "colCorrectWord": "正解の単語",
+    "colCharDiff": "あなたの解答（文字差分）",
+    "colStatus": "判定",
+    "colAudio": "音声",
+    "colLetters": "文字数",
+    "colExampleSentence": "読み上げ例文",
+    "blankAnswer": "（未回答）",
+    "statusCorrect": "正解",
+    "statusMissed": "要復習",
+    "tooltipMissingChar": "抜けた文字：{char}",
+    "tooltipReplaceChar": "入力 {actual} → 正解 {expected}",
+    "tooltipExtraChar": "余分な文字：{actual}",
+    "replaySmallButton": "再生",
+    "readAloudSmallButton": "読み上げ",
+    "studentSheetTab": "生徒用解答用紙",
+    "teacherCardTab": "教師用読み上げカード",
+    "reshuffleButton": "順番を再シャッフル",
+    "printStudentButton": "生徒用シートを印刷",
+    "printTeacherButton": "教師用カードを印刷",
+    "sheetTitleLabel": "ワークシートのタイトル",
+    "sheetTitlePlaceholder": "任意タイトル（例：第6週スペルテスト）",
+    "defaultSheetTitle": "週次スペルテスト",
+    "sheetNameLine": "氏名：____________________",
+    "sheetDateLine": "日付：______________",
+    "sheetScoreLine": "得点：_____ / _____",
+    "wordsUnit": "語",
+    "typedLabel": "解答",
+    "statusTestStarted": "{count} 語のオンラインスペルテストを開始しました。",
+    "statusRetryStarted": "間違えた {count} 語の復習ラウンドを開始しました。",
+    "statusPrintableReady": "{count} 語の印刷用ワークシートと教師用カードを作成しました。",
+    "statusTestGraded": "採点完了：{total} 問中 {correct} 問正解（正答率 {percent}%）。",
+    "exportResultsHeader": "スペルテスト結果 — {correct}/{total} 問正解（正答率 {percent}%）",
+    "csvNumber": "番号",
+    "csvTargetWord": "正解の単語",
+    "csvYourAnswer": "生徒の解答",
+    "csvResult": "判定",
+    "csvEditDistance": "編集距離",
+    "csvSentence": "例文",
+    "csvLetters": "文字数",
+    "csvMaskedHint": "穴埋めヒント"
+  }
+}

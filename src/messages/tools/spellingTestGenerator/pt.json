@@ -1,0 +1,275 @@
+{
+  "name": "Gerador de Ditado",
+  "summary": "Crie ditados de inglês K–8 aleatórios com voz local no navegador, correção letra a letra por Levenshtein, revisão de erros e folhas imprimíveis.",
+  "seoKeywords": {
+    "primary": "gerador de ditado",
+    "secondary": [
+      "teste de ortografia",
+      "folha de ditado",
+      "ditado com áudio",
+      "quiz de palavras"
+    ]
+  },
+  "meta": {
+    "title": "Gerador de Ditado — Teste de Ortografia Online",
+    "description": "Use este gerador de ditado gratuito para teste de ortografia com voz local (0.7×–1.2×), correção Levenshtein por letra e folha de ditado imprimível."
+  },
+  "title": "Gerador de Ditado Escolar",
+  "subtitle": "Transforme listas semanais de vocabulário K–8 em ditados com áudio aleatórios, correção instantânea por caractere ou folhas prontas para imprimir com cartão do professor.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Gerador de Ditado",
+    "howTo": "Como Criar um Quiz de Palavras Personalizado",
+    "useCases": "Usos de Teste de Ortografia em Sala e em Casa",
+    "faq": "Perguntas Frequentes sobre Ditado com Áudio e Folhas"
+  },
+  "directAnswer": "Um gerador de ditado transforma listas de 1 a 100 palavras K–8 em avaliações orais aleatórias e folhas imprimíveis diretamente no navegador. Combinando embaralhamento Fisher-Yates via Web Crypto, leitura local Web Speech API de 0.7× a 1.2× e correção Levenshtein caractere por caractere, professores e pais praticam ortografia sem enviar dados ao servidor.",
+  "features": [
+    "Editor semanal com suporte a palavra | frase de exemplo além de pacotes prontos para Grade K–2, 3–5 e 6–8",
+    "Embaralhamento CSPRNG Fisher-Yates com crypto.getRandomValues() para eliminar memorização pela posição na lista",
+    "Reprodução de voz local via Web Speech API ajustável entre 0.7× e 1.2×, repetição sob demanda e frases com lacunas",
+    "Correção automática com taxa de acerto, destaque verde e vermelho por Levenshtein e repetição imediata dos erros",
+    "Folha de respostas numerada para alunos e cartão do professor separado com impressão direta e exportação TXT ou CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidade da Lista",
+      "value": "1 a 100 palavras + pacotes K–8"
+    },
+    {
+      "label": "Velocidade de Voz",
+      "value": "0.7× a 1.2× Web Speech local"
+    },
+    {
+      "label": "Ordem e Correção",
+      "value": "Web Crypto · Levenshtein"
+    },
+    {
+      "label": "Privacidade Infantil",
+      "value": "100% local no navegador · 0 envios"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Insira a lista ou carregue um pacote K–8",
+      "description": "Digite uma palavra por linha ou use palavra | frase de exemplo, ou carregue os presets Grade K–2, 3–5 ou 6–8."
+    },
+    {
+      "title": "Ajuste velocidade, ordem e modo",
+      "description": "Escolha Ditado Online ou Folha Imprimível, ajuste a velocidade entre 0.7× e 1.2× e mantenha o embaralhamento Web Crypto."
+    },
+    {
+      "title": "Ouça, revise letras ou imprima folhas",
+      "description": "Ouça cada termo, envie para ver erros por letra, pratique só as palavras erradas ou imprima folha e cartão docente."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Teste de ortografia semanal em sala",
+      "description": "Professores embaralham a lista de sexta com aleatoriedade criptográfica para medir ortografia real em vez da ordem do caderno."
+    },
+    {
+      "title": "Ditado com áudio autônomo em casa",
+      "description": "Pais inserem o vocabulário uma vez e as crianças praticam sozinhas a 0.75× ou 0.85× com frases com lacuna."
+    },
+    {
+      "title": "Folha de ditado pronta para imprimir",
+      "description": "Gere folhas numeradas com linhas e um cartão do professor na mesma ordem embaralhada com frases completas e CSV."
+    },
+    {
+      "title": "Quiz de palavras focado nos erros",
+      "description": "Após a correção, o aluno vê letras trocadas via Levenshtein e refaz em ordem aleatória apenas os termos errados."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o gerador de ditado embaralha a ordem das palavras com justiça?",
+      "answer": "O algoritmo Fisher-Yates alimentado por window.crypto.getRandomValues() atribui probabilidade idêntica a toda permutação dentro do navegador. Quebrar a sequência fixa exige recordação ortográfica autêntica em vez de memória posicional."
+    },
+    {
+      "question": "O modo de ditado com áudio funciona sem enviar dados para servidores?",
+      "answer": "A interface Web Speech API (window.speechSynthesis) utiliza exclusivamente as vozes locais do próprio dispositivo entre 0.7× e 1.2×. Nenhum áudio ou lista sai do navegador, e navegadores sem suporte exibem aviso de alternativa."
+    },
+    {
+      "question": "Como a distância de Levenshtein destaca os erros letra por letra?",
+      "answer": "O alinhamento por distância de edição Levenshtein compara a resposta digitada com a palavra correta caractere por caractere. Letras certas ficam verdes, erradas ou extras aparecem riscadas em vermelho e letras faltantes surgem em âmbar tracejado."
+    },
+    {
+      "question": "Posso montar um quiz de palavras com frases de exemplo sem revelar a resposta?",
+      "answer": "Cada linha aceita a sintaxe palavra | frase de exemplo além de termos isolados. Durante o ditado e na folha do aluno, a palavra-alvo na frase é substituída automaticamente por sublinhados para manter a ortografia oculta."
+    },
+    {
+      "question": "O que acompanha o modo de folha de ditado imprimível?",
+      "answer": "O modo imprimível cria dois materiais alinhados na mesma ordem sorteada: uma folha numerada para o estudante com linhas e frases com lacunas opcionais, mais o cartão do professor com quantidade de letras e frases completas."
+    },
+    {
+      "question": "Listas escolares ou notas dos alunos são armazenadas em servidor externo?",
+      "answer": "Todo embaralhamento, síntese de voz, pontuação Levenshtein, impressão e exportação em TXT ou CSV acontece apenas na aba local do navegador. Nenhum nome, resposta ou lista personalizada é transmitido externamente."
+    }
+  ],
+  "guide": {
+    "title": "Referência de Prática Ortográfica K–8 e Validade de Avaliação",
+    "intro": "Por trás deste gerador de ditado estão o embaralhamento CSPRNG Fisher-Yates, síntese de voz local Web Speech e diagnóstico Levenshtein por caractere. Consulte as tabelas abaixo para definir volume de palavras, ritmo de leitura e ciclos de revisão adequados a cada série.",
+    "gradeTableTitle": "Tabela K–8 de Volume de Palavras, Velocidade de Leitura e Revisão",
+    "colStage": "Faixa Escolar",
+    "colWordCount": "Palavras / Teste",
+    "colSpeechRate": "Velocidade Ideal",
+    "colChallenges": "Desafios Ortográficos Comuns",
+    "colReviewCycle": "Ciclo de Revisão de Erros",
+    "stages": {
+      "k2": {
+        "name": "Séries K–2",
+        "challenges": "Vogais curtas e longas, encontros consonantais, palavras frequentes",
+        "reviewCycle": "Mesmo dia + revisão em 2 dias"
+      },
+      "g35": {
+        "name": "Séries 3–5",
+        "challenges": "Letras mudas, consoantes duplas, prefixos e sufixos regulares",
+        "reviewCycle": "Dia seguinte + revisão de sexta"
+      },
+      "g68": {
+        "name": "Séries 6–8",
+        "challenges": "Raízes gregas e latinas, vogais átonas, vocabulário acadêmico",
+        "reviewCycle": "Após 48 horas + teste de unidade"
+      },
+      "enrichment": {
+        "name": "Soletrando / Desafio",
+        "challenges": "Estrangeirismos, homófonos, radicais polissílabos irregulares",
+        "reviewCycle": "Prática espaçada em 3 e 7 dias"
+      }
+    },
+    "compareTitle": "Ditado em Ordem Aleatória vs. Recitação em Ordem Fixa",
+    "compareIntro": "Aleatorizar a ordem das questões muda o que a prova realmente avalia, separando memória ortográfica real de pistas de sequência.",
+    "compareColFactor": "Critério de Avaliação",
+    "compareColRandom": "Ditado Aleatório (Recomendado)",
+    "compareColFixed": "Lista em Ordem Fixa",
+    "compareRows": {
+      "memoryCue": {
+        "label": "Pista de Memória Avaliada",
+        "random": "Decodificação fonética e evocação ortográfica independente",
+        "fixed": "Associação com palavras vizinhas e posição na folha"
+      },
+      "validity": {
+        "label": "Validade em Sala",
+        "random": "Alta fidelidade; evita notas infladas por decoreba de ordem",
+        "fixed": "Notas podem superestimar domínio quando a sequência é decorada"
+      },
+      "errorFeedback": {
+        "label": "Diagnóstico de Erros",
+        "random": "Levenshtein isola falhas reais para treino imediato",
+        "fixed": "Lacunas podem ficar ocultas atrás da sequência previsível"
+      },
+      "bestUse": {
+        "label": "Melhor Uso Pedagógico",
+        "random": "Provas semanais, checagem de domínio e estudo em casa",
+        "fixed": "Apresentação inicial de famílias fonéticas no início da semana"
+      }
+    },
+    "algorithmTitle": "Embaralhamento Fisher-Yates CSPRNG e Distância Levenshtein",
+    "algorithmBody": "Cada sequência é sorteada com trocas Fisher-Yates sem viés usando amostragem por rejeição sobre crypto.getRandomValues(). Na correção, programação dinâmica calcula a distância de edição Levenshtein para sinalizar substituições, inserções e omissões.",
+    "privacyTitle": "Voz Local e Limite Zero-Upload para Privacidade Infantil",
+    "privacyBody": "O áudio usa exclusivamente o motor window.speechSynthesis nativo do navegador, sem APIs externas de voz. Listas, respostas e folhas impressas permanecem somente no dispositivo, protegendo turmas K–8.",
+    "relatedToolsPrompt": "Explore outras ferramentas complementares de vocabulário e sala de aula:",
+    "linkRandomWord": "Gerador de Palavras Aleatórias",
+    "linkFiveLetter": "Gerador de Palavras de 5 Letras",
+    "linkRandomSentence": "Gerador de Frases Aleatórias",
+    "linkClassroomTimer": "Temporizador de Sala de Aula"
+  },
+  "ui": {
+    "modeLabel": "Modo do teste",
+    "modeOnline": "Ditado online e correção automática",
+    "modePrintable": "Folha imprimível e cartão do professor",
+    "privacyBadge": "100% local no navegador · Zero envios",
+    "speechUnsupportedNotice": "Este navegador não oferece suporte à Web Speech API (speechSynthesis). Você ainda pode digitar usando as frases com lacunas ou alternar para o modo Folha Imprimível.",
+    "wordListLabel": "Lista semanal de palavras (uma por linha, opcional: palavra | frase de exemplo)",
+    "wordCountBadge": "{count} / {max} palavras",
+    "presetLabel": "Pacotes K–8:",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "Limpar",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "Dica: Use barra vertical (|) para separar a palavra da frase de exemplo. Duplicatas são removidas automaticamente.",
+    "speechRateLabel": "Velocidade de leitura",
+    "shuffleToggleLabel": "Embaralhar ordem das palavras (Web Crypto Fisher-Yates)",
+    "autoSentenceToggleLabel": "Ler a frase de exemplo automaticamente após cada palavra",
+    "showHintToggleLabel": "Mostrar frase de contexto com lacuna (palavra oculta)",
+    "includeHintsSheetLabel": "Incluir frases com lacunas na folha de respostas do aluno",
+    "errorEmptyList": "Digite pelo menos uma palavra ou carregue um pacote K–8 primeiro.",
+    "startTestButton": "Iniciar Ditado ({count} palavras)",
+    "generateSheetButton": "Gerar Folhas Imprimíveis ({count} palavras)",
+    "testAudioButton": "Testar Voz",
+    "questionProgress": "Palavra {current} de {total}",
+    "retryBadge": "Revisão de erros",
+    "editListLink": "Editar lista",
+    "speakingButton": "Lendo…",
+    "playWordButton": "Ouvir / Repetir Palavra",
+    "playSentenceButton": "Ouvir Frase de Exemplo",
+    "speedQuickLabel": "Velocidade:",
+    "contextHintPrefix": "Contexto:",
+    "speechFallbackInline": "A leitura por voz não está disponível neste navegador. Leia em voz alta ou use a frase acima.",
+    "answerInputLabel": "Digite a palavra que você ouviu",
+    "answerInputPlaceholder": "Digite a ortografia aqui…",
+    "prevButton": "Anterior",
+    "nextButton": "Próxima Palavra",
+    "submitTestButton": "Enviar e Corrigir",
+    "answeredCounter": "Respondidas {answered} de {total}",
+    "finishEarlyButton": "Corrigir agora",
+    "resultsHeading": "Resultado do Ditado",
+    "perfectScoreMessage": "Pontuação perfeita! Todas as palavras foram escritas sem nenhum erro de letra.",
+    "missedSummaryMessage": "{missed} palavra(s) precisam de prática. Confira abaixo o destaque por letra ou refaça apenas os erros.",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "metricAccuracy": "Precisão",
+    "metricScore": "Pontuação",
+    "metricMissed": "Palavras Erradas",
+    "metricEditDistance": "Distância de Edição",
+    "retryMissedButton": "Refazer Palavras Erradas ({count})",
+    "retakeFullButton": "Praticar Lista Completa",
+    "editListButton": "Editar Lista",
+    "legendMatch": "Letra correta",
+    "legendWrong": "Letra errada / extra",
+    "legendMissing": "Letra faltante (+)",
+    "colCorrectWord": "Palavra Correta",
+    "colCharDiff": "Sua Resposta (Diferenças)",
+    "colStatus": "Resultado",
+    "colAudio": "Áudio",
+    "colLetters": "Letras",
+    "colExampleSentence": "Frase de Exemplo",
+    "blankAnswer": "(em branco)",
+    "statusCorrect": "Correta",
+    "statusMissed": "Revisar",
+    "tooltipMissingChar": "Letra faltante: {char}",
+    "tooltipReplaceChar": "Digitou {actual}, esperado {expected}",
+    "tooltipExtraChar": "Letra extra: {actual}",
+    "replaySmallButton": "Ouvir",
+    "readAloudSmallButton": "Ler",
+    "studentSheetTab": "Folha do Aluno",
+    "teacherCardTab": "Cartão do Professor",
+    "reshuffleButton": "Reembaralhar Ordem",
+    "printStudentButton": "Imprimir Folha do Aluno",
+    "printTeacherButton": "Imprimir Cartão do Professor",
+    "sheetTitleLabel": "Título da folha",
+    "sheetTitlePlaceholder": "Título opcional (ex.: Ditado Semana 6)",
+    "defaultSheetTitle": "Ditado Semanal de Inglês",
+    "sheetNameLine": "Nome: ____________________",
+    "sheetDateLine": "Data: ______________",
+    "sheetScoreLine": "Nota: _____ / _____",
+    "wordsUnit": "palavras",
+    "typedLabel": "Digitado",
+    "statusTestStarted": "Ditado iniciado com {count} palavras.",
+    "statusRetryStarted": "Rodada de revisão iniciada com {count} palavras erradas.",
+    "statusPrintableReady": "Folha do aluno e cartão do professor gerados com {count} palavras.",
+    "statusTestGraded": "Ditado corrigido: {correct} de {total} corretas ({percent}%).",
+    "exportResultsHeader": "Resultado do Ditado — {correct}/{total} corretas ({percent}%)",
+    "csvNumber": "#",
+    "csvTargetWord": "Palavra Correta",
+    "csvYourAnswer": "Resposta do Aluno",
+    "csvResult": "Resultado",
+    "csvEditDistance": "Distância de Edição",
+    "csvSentence": "Frase de Exemplo",
+    "csvLetters": "Letras",
+    "csvMaskedHint": "Frase com Lacuna"
+  }
+}

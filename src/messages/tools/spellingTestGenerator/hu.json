@@ -1,0 +1,275 @@
+{
+  "name": "Helyesírási Teszt Generátor",
+  "summary": "Készíts véletlen sorrendű K–8 angol helyesírási teszteket helyi böngészős felolvasással, betűnkénti Levenshtein javítással, hibajavító körrel és nyomtatható lapokkal.",
+  "seoKeywords": {
+    "primary": "helyesírási teszt",
+    "secondary": [
+      "online tollbamondás",
+      "nyomtatható feladatlap",
+      "egyéni szódolgozat",
+      "hangos diktálás"
+    ]
+  },
+  "meta": {
+    "title": "Helyesírási Teszt — Online Tollbamondás & Feladatlap",
+    "description": "Ingyenes helyesírási teszt készítő online tollbamondás és nyomtatható feladatlap módokkal, 0.7×–1.2× helyi felolvasással és Levenshtein javítással."
+  },
+  "title": "Angol Helyesírási Teszt Generátor",
+  "subtitle": "Alakítsd át a heti K–8 szójegyzékeket véletlen sorrendű hangos diktálássá azonnali betűnkénti javítással, vagy nyomtatható tanulói feladatlapokká és tanári kártyákká.",
+  "sectionTitles": {
+    "quickFacts": "Helyesírási Teszt Főbb Specifikációk",
+    "howTo": "Hogyan Készíts Egyéni Szódolgozat Gyakorlót",
+    "useCases": "Online Tollbamondás Osztályteremben és Otthon",
+    "faq": "Gyakori Kérdések a Hangos Diktálás és Nyomtatás Kapcsán"
+  },
+  "directAnswer": "A helyesírási teszt generátor 1–100 szavas egyéni K–8 angol szójegyzékeket alakít véletlen sorrendű szóbeli tesztekké és nyomtatható lapokká közvetlenül a böngészőben. Web Crypto Fisher-Yates keveréssel, 0.7×–1.2× sebességű helyi Web Speech API felolvasással és betűnkénti Levenshtein értékeléssel teljesen szerverfeltöltés nélkül segíti a gyakorlást.",
+  "features": [
+    "Heti szólista-szerkesztő szó | példamondat formátummal, plusz beépített Grade K–2, 3–5 és 6–8 csomagokkal",
+    "Torzításmentes CSPRNG Fisher-Yates keverés crypto.getRandomValues() segítségével a sorrendi bemagolás ellen",
+    "Helyi böngészős Web Speech API felolvasás 0.7×–1.2× sebességgel, visszajátszással és kitakart példamondatokkal",
+    "Automatikus javítás találati aránnyal, zöld-piros Levenshtein betűeltéréssel és egykattintásos hibás szó újrapróbával",
+    "Számozott tanulói válaszlap és külön tanári felolvasókártya közvetlen nyomtatással, TXT és CSV exporttal"
+  ],
+  "quickFacts": [
+    {
+      "label": "Szólista Kapacitás",
+      "value": "1–100 szó + K–8 készletek"
+    },
+    {
+      "label": "Felolvasási Tempó",
+      "value": "0.7×–1.2× helyi Web Speech"
+    },
+    {
+      "label": "Keverés és Javítás",
+      "value": "Web Crypto · Levenshtein"
+    },
+    {
+      "label": "Gyermek Adatvédelem",
+      "value": "100% böngészőben · 0 feltöltés"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Írd be a heti szólistát vagy tölts be K–8 készletet",
+      "description": "Adj meg soronként egy szót, vagy egészítsd ki kontextussal a szó | példamondat alakban, illetve válaszd a Grade K–2, Grade 3–5 vagy Grade 6–8 előre összeállított listákat."
+    },
+    {
+      "title": "Állítsd be a tempót, a keverést és a tesztmódot",
+      "description": "Válassz az automatikus javítású online diktálás és a nyomtatható papíralapú feladatlap között. Állítsd a beszédtempót 0.7× és 1.2× közé, és hagyd bekapcsolva a Web Crypto keverést."
+    },
+    {
+      "title": "Hallgasd meg, ellenőrizd a betűket vagy nyomtass",
+      "description": "Hallgasd meg az egyes szavakat és példamondatokat, küldd be a megoldást a betűnkénti hibaelemzéshez, gyakorold újra csak a rontott szavakat, vagy nyomtasd ki a tanulói és tanári lapokat."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Heti tanórai online tollbamondás felmérés",
+      "description": "A tanárok kriptográfiai véletlenszerűséggel keverik meg a pénteki szólistát, így a diákok a füzetbeli sorrend helyett a valódi helyesírási mintákat idézik fel."
+    },
+    {
+      "title": "Önálló otthoni hangos diktálás gyakorlás",
+      "description": "A szülők egyszer megadják a heti szavakat, a gyerekek pedig önállóan ismételhetnek lassabb, 0.75× vagy 0.85× tempójú helyi felolvasással és kitakart mondattippekkel."
+    },
+    {
+      "title": "Papírra kész nyomtatható feladatlap csomagok",
+      "description": "A pedagógusok számozott, vonalazott tanulói lapot és azonos sorrendű, teljes példamondatos tanári felolvasókártyát készítenek egyetlen kattintással, CSV mentéssel."
+    },
+    {
+      "title": "Célzott egyéni szódolgozat a hibázott szavakra",
+      "description": "A javítás után a tanuló a Levenshtein betűkiemelés alapján pontosan látja a hiányzó vagy felcserélt karaktereket, majd azonnal újrakavarva újrapróbálja a rontott tételeket."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan keveri meg igazságosan a helyesírási teszt a szavak sorrendjét?",
+      "answer": "A böngészőben futó, window.crypto.getRandomValues() alapú Fisher-Yates algoritmus minden lehetséges szósorrendnek azonos valószínűséget ad. A rögzített sorrend felbontása a valódi írásképet méri a pozíciómemória helyett."
+    },
+    {
+      "question": "Igényel külső hangszolgáltatót a hangos diktálás funkció?",
+      "answer": "A beépített Web Speech API (window.speechSynthesis) közvetlenül az eszköz helyi hangjait szólaltatja meg 0.7× és 1.2× között. Egyetlen hangfájl vagy szólista sem hagyja el a böngészőt, nem támogatott böngészőben pedig világos értesítés jelenik meg."
+    },
+    {
+      "question": "Hogyan jelöli a Levenshtein szerkesztési távolság a pontos betűhibákat?",
+      "answer": "A Levenshtein karakterillesztés betűről betűre veti össze a beírt választ a célzó szóval. A helyes betűk zölddel, a hibás vagy felesleges karakterek piros áthúzással, a kihagyott betűk pedig szaggatott borostyán jelzéssel látszanak."
+    },
+    {
+      "question": "Használhatok példamondatokat egyéni szódolgozat esetén a válasz elárulása nélkül?",
+      "answer": "Minden sor támogatja a szó | példamondat formátumot a sima szavak mellett. Az online felületen és a tanulói lapon a célzó szó automatikusan aláhúzásra cserélődik, így a kontextus megmarad, a helyesírás viszont rejtve marad."
+    },
+    {
+      "question": "Mit tartalmaz a nyomtatható feladatlap mód?",
+      "answer": "A nyomtatási mód két összehangolt, azonos sorrendű dokumentumot készít: egy számozott, vonalazott tanulói válaszlapot választható kitakart mondatokkal, valamint egy tanári kártyát betűszámmal és teljes felolvasandó mondatokkal."
+    },
+    {
+      "question": "Tárolódnak a diákok szólistái vagy eredményei bármilyen szerveren?",
+      "answer": "A keverés, a helyi hangszintézis, a Levenshtein javítás, a nyomtatás és a TXT vagy CSV export kizárólag a böngészőlapon belül fut. Diáknevek, válaszok vagy egyéni listák soha nem továbbítódnak külső szerverre."
+    }
+  ],
+  "guide": {
+    "title": "K–8 Helyesírási Gyakorlási Iránymutatás és Értékelési Módszer",
+    "intro": "E helyesírási teszt működését kriptográfiai Fisher-Yates keverés, helyi Web Speech hangszintézis és betűszintű Levenshtein elemzés adja. Az alábbi táblázatok segítenek az évfolyamhoz illő szószám, tempó és ismétlési ütem kiválasztásában.",
+    "gradeTableTitle": "K–8 Ajánlott Szószám, Beszédtempó és Hibaismetlési Ciklus Táblázat",
+    "colStage": "Évfolyam",
+    "colWordCount": "Szó / Teszt",
+    "colSpeechRate": "Ajánlott Tempó",
+    "colChallenges": "Tipikus Helyesírási Nehézségek",
+    "colReviewCycle": "Hibás Szavak Ismétlése",
+    "stages": {
+      "k2": {
+        "name": "K–2. évfolyam",
+        "challenges": "Rövid/hosszú magánhangzók, mássalhangzó-torlódások, alapszókincs",
+        "reviewCycle": "Aznap + 2 nap múlva ellenőrzés"
+      },
+      "g35": {
+        "name": "3–5. évfolyam",
+        "challenges": "Néma betűk, kettős mássalhangzók, gyakori elő- és utótagok",
+        "reviewCycle": "Másnap + pénteki összegző teszt"
+      },
+      "g68": {
+        "name": "6–8. évfolyam",
+        "challenges": "Görög/latin szótövek, hangsúlytalan magánhangzók, szakszavak",
+        "reviewCycle": "48 óra múlva + témazáró ismétlés"
+      },
+      "enrichment": {
+        "name": "Verseny / Haladó",
+        "challenges": "Jövevényszavak, homofonok, rendhagyó több szótagú tövek",
+        "reviewCycle": "Időzített ismétlés 3 és 7 nap után"
+      }
+    },
+    "compareTitle": "Véletlen Sorrendű Diktálás vs. Rögzített Sorrendű Szólista",
+    "compareIntro": "A sorrend összekeverése alapvetően megváltoztatja a mérés érvényességét, elválasztva a valódi helyesírási tudást a sorrendi bemagolástól.",
+    "compareColFactor": "Értékelési Szempont",
+    "compareColRandom": "Véletlen Sorrendű Diktálás (Ajánlott)",
+    "compareColFixed": "Rögzített Sorrendű Lista",
+    "compareRows": {
+      "memoryCue": {
+        "label": "Mért Emlékezeti Kulcs",
+        "random": "Hang-betű megfeleltetés és önálló szófelidézés",
+        "fixed": "Szomszédos szavak asszociációja és listapozíció"
+      },
+      "validity": {
+        "label": "Tanórai Érvényesség",
+        "random": "Megbízhatóbb kép; megelőzi a sorrend betanulását",
+        "fixed": "A jegyek felülbecsülhetik a tudást rögzített sorrendnél"
+      },
+      "errorFeedback": {
+        "label": "Hibadiagnosztika",
+        "random": "A Levenshtein diff pontosan kiemeli a gyenge szavakat",
+        "fixed": "A bizonytalan szavak elrejtőzhetnek az ismert sorrend mögött"
+      },
+      "bestUse": {
+        "label": "Ideális Használat",
+        "random": "Heti dolgozatok, tudásmérés és otthoni önellenőrzés",
+        "fixed": "Új hangcsoportok első bemutatása a hét elején"
+      }
+    },
+    "algorithmTitle": "Fisher-Yates CSPRNG Keverés és Levenshtein Eltérés",
+    "algorithmBody": "Minden tesztsorrendet torzításmentes Fisher-Yates cserék generálnak crypto.getRandomValues() alapú elutasításos mintavétellel. Javításkor dinamikus programozás számítja a pontos Levenshtein távolságot a cserék, betoldások és kihagyások jelöléséhez.",
+    "privacyTitle": "Helyi Felolvasás és Feltöltésmentes Gyermekvédelem",
+    "privacyBody": "A hangos diktálás kizárólag a böngésző saját window.speechSynthesis motorját használja külső TTS API nélkül. A szólisták, válaszok és nyomtatható lapok az eszközön maradnak a K–8 osztálytermek biztonsága érdekében.",
+    "relatedToolsPrompt": "Fedezd fel további szókincs- és osztálytermi eszközeinket:",
+    "linkRandomWord": "Véletlen Szó Generátor",
+    "linkFiveLetter": "5 Betűs Szó Generátor",
+    "linkRandomSentence": "Véletlen Mondat Generátor",
+    "linkClassroomTimer": "Osztálytermi Időzítő"
+  },
+  "ui": {
+    "modeLabel": "Teszt mód",
+    "modeOnline": "Online diktálás és automatikus javítás",
+    "modePrintable": "Nyomtatható feladatlap és tanári kártya",
+    "privacyBadge": "100% helyi a böngészőben · 0 feltöltés",
+    "speechUnsupportedNotice": "Ez a böngésző nem támogatja a Web Speech API-t (speechSynthesis). A válaszokat kitakart példamondatokkal is beírhatod, vagy válthatsz Nyomtatható feladatlap módra.",
+    "wordListLabel": "Heti szójegyzék (soronként egy szó, opcionálisan: szó | példamondat)",
+    "wordCountBadge": "{count} / {max} szó",
+    "presetLabel": "K–8 csomagok:",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "Törlés",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "Tipp: Függőleges vonallal (|) választhatod el a szót és a példamondatot. Az ismétlődő szavak automatikusan kiszűrődnek.",
+    "speechRateLabel": "Felolvasási sebesség",
+    "shuffleToggleLabel": "Szavak sorrendjének véletlen keverése (Web Crypto Fisher-Yates)",
+    "autoSentenceToggleLabel": "Példamondat automatikus felolvasása minden szó után",
+    "showHintToggleLabel": "Kitakart példamondat megjelenítése (célzó szó elrejtve)",
+    "includeHintsSheetLabel": "Kitakart példamondatok felvétele a tanulói lapra",
+    "errorEmptyList": "Adj meg legalább egy szót, vagy tölts be előbb egy K–8 csomagot.",
+    "startTestButton": "Teszt indítása ({count} szó)",
+    "generateSheetButton": "Nyomtatható lapok készítése ({count} szó)",
+    "testAudioButton": "Hangpróba",
+    "questionProgress": "{current}. szó / {total}",
+    "retryBadge": "Hibás szavak ismétlése",
+    "editListLink": "Szólista szerkesztése",
+    "speakingButton": "Felolvasás…",
+    "playWordButton": "Szó lejátszása / ismétlése",
+    "playSentenceButton": "Példamondat felolvasása",
+    "speedQuickLabel": "Tempó:",
+    "contextHintPrefix": "Kontextus:",
+    "speechFallbackInline": "A hangos felolvasás nem elérhető ebben a böngészőben. Használd a fenti kontextusmondatot vagy olvass fel szóban.",
+    "answerInputLabel": "Írd le a hallott szót",
+    "answerInputPlaceholder": "Írd ide a helyesírást…",
+    "prevButton": "Előző",
+    "nextButton": "Következő szó",
+    "submitTestButton": "Beadás és javítás",
+    "answeredCounter": "Megválaszolva: {answered} / {total}",
+    "finishEarlyButton": "Javítás most",
+    "resultsHeading": "Helyesírási Teszt Eredménye",
+    "perfectScoreMessage": "Hibátlan eredmény! Minden szó tökéletesen, betűhiba nélkül egyezett.",
+    "missedSummaryMessage": "{missed} szó igényel még gyakorlást. Nézd meg alább a betűnkénti eltéréseket, vagy gyakorold újra csak a hibás szavakat.",
+    "copyButton": "Másolás",
+    "copied": "Másolva!",
+    "exportTxt": "TXT export",
+    "exportCsv": "CSV export",
+    "metricAccuracy": "Pontosság",
+    "metricScore": "Eredmény",
+    "metricMissed": "Hibás szavak",
+    "metricEditDistance": "Összes szerkesztési távolság",
+    "retryMissedButton": "Hibás szavak újrapróbája ({count})",
+    "retakeFullButton": "Teljes lista újrakezdése",
+    "editListButton": "Szólista szerkesztése",
+    "legendMatch": "Helyes betű",
+    "legendWrong": "Hibás / felesleges betű",
+    "legendMissing": "Hiányzó betű (+)",
+    "colCorrectWord": "Helyes szó",
+    "colCharDiff": "A te válaszod (Eltérés)",
+    "colStatus": "Eredmény",
+    "colAudio": "Hang",
+    "colLetters": "Betűk",
+    "colExampleSentence": "Példamondat",
+    "blankAnswer": "(üres)",
+    "statusCorrect": "Helyes",
+    "statusMissed": "Gyakorlandó",
+    "tooltipMissingChar": "Hiányzó betű: {char}",
+    "tooltipReplaceChar": "Beírva: {actual}, elvárt: {expected}",
+    "tooltipExtraChar": "Felesleges betű: {actual}",
+    "replaySmallButton": "Hallgat",
+    "readAloudSmallButton": "Felolvas",
+    "studentSheetTab": "Tanulói válaszlap",
+    "teacherCardTab": "Tanári kártya",
+    "reshuffleButton": "Újrakeverés",
+    "printStudentButton": "Tanulói lap nyomtatása",
+    "printTeacherButton": "Tanári kártya nyomtatása",
+    "sheetTitleLabel": "Feladatlap címe",
+    "sheetTitlePlaceholder": "Opcionális cím (pl. 6. heti angol tollbamondás)",
+    "defaultSheetTitle": "Heti Angol Helyesírási Teszt",
+    "sheetNameLine": "Név: ____________________",
+    "sheetDateLine": "Dátum: ______________",
+    "sheetScoreLine": "Pontszám: _____ / _____",
+    "wordsUnit": "szó",
+    "typedLabel": "Beírva",
+    "statusTestStarted": "Helyesírási teszt elindítva {count} szóval.",
+    "statusRetryStarted": "Hibajavító kör elindítva {count} szóval.",
+    "statusPrintableReady": "Tanulói lap és tanári kártya elkészítve {count} szóval.",
+    "statusTestGraded": "Javítás kész: {correct} / {total} helyes ({percent}%).",
+    "exportResultsHeader": "Helyesírási teszt eredmény — {correct}/{total} helyes ({percent}%)",
+    "csvNumber": "#",
+    "csvTargetWord": "Helyes szó",
+    "csvYourAnswer": "Tanulói válasz",
+    "csvResult": "Eredmény",
+    "csvEditDistance": "Szerkesztési távolság",
+    "csvSentence": "Példamondat",
+    "csvLetters": "Betűszám",
+    "csvMaskedHint": "Kitakart mondat"
+  }
+}

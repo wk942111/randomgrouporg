@@ -1,0 +1,275 @@
+{
+  "name": "拼写测试工具",
+  "summary": "在线生成随机出题的 K–8 英语听写测试，支持浏览器本地语音朗读、逐字符编辑距离自动批改、错词一键重练与可打印答题纸。",
+  "seoKeywords": {
+    "primary": "拼写测试工具",
+    "secondary": [
+      "在线听写测试",
+      "可打印听写纸",
+      "自定义单词测验",
+      "语音听写练习"
+    ]
+  },
+  "meta": {
+    "title": "拼写测试工具 — 在线听写测试与可打印答题纸",
+    "description": "免费拼写测试工具，快速生成在线听写测试与可打印听写纸，支持 0.7×–1.2× 浏览器本地语音朗读、Levenshtein 逐字批改与错词重练，零上传保护儿童隐私。"
+  },
+  "title": "拼写测试工具",
+  "subtitle": "将每周 K–8 英语单词表一键转为随机语序的本地语音听写测验，支持逐字母自动纠错、错词重练以及可直接打印的学生答题纸与教师念词卡。",
+  "sectionTitles": {
+    "quickFacts": "拼写测试工具核心规格速览",
+    "howTo": "如何创建自定义单词测验",
+    "useCases": "课堂与家庭在线听写测试场景",
+    "faq": "语音听写练习与打印常见问题"
+  },
+  "directAnswer": "拼写测试工具可在浏览器本地将 1 至 100 个 K–8 英语词条转化为随机题序的在线听写与纸质测验。系统基于 Web Crypto 的 Fisher-Yates 无偏洗牌算法打乱词序，结合 0.7× 至 1.2× 语速的本地 Web Speech API 朗读与 Levenshtein 逐字符编辑距离批改，所有词表与成绩均零上传，兼顾评估效度与儿童隐私合规。",
+  "features": [
+    "支持自定义每周单词表（每行一词或 单词 | 例句 格式），内置小学 K–2、3–5 与初中 6–8 分级高频词库",
+    "采用基于 crypto.getRandomValues() 的 Fisher-Yates 无偏洗牌打乱出题顺序，彻底消除按位置死记硬背干扰",
+    "调用浏览器原生 Web Speech API 本地离线朗读，支持 0.7×–1.2× 语速调节、单句朗读与挖空例句提示",
+    "在线听写模式自动计算正确率，通过 Levenshtein 算法逐字符标绿/标红纠错，并支持错词一键重练",
+    "一键生成编号横线学生答题纸与独立教师念词卡，支持直接打印以及 TXT、CSV 本地导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "单次词表容量",
+      "value": "1 至 100 词 + K–8 三档词库"
+    },
+    {
+      "label": "本地语音语速",
+      "value": "0.7× 至 1.2× Web Speech API"
+    },
+    {
+      "label": "洗牌与批改算法",
+      "value": "Web Crypto 洗牌 · Levenshtein"
+    },
+    {
+      "label": "儿童隐私边界",
+      "value": "100% 浏览器本地 · 0 服务器上传"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "输入每周单词表或载入 K–8 词库",
+      "description": "每行输入一个单词或使用 单词 | 例句 格式，也可一键载入 Grade K–2、3–5、6–8 预设高频词表。"
+    },
+    {
+      "title": "设置语速、随机乱序与模式",
+      "description": "选择在线听写批改或纸质打印模式，在 0.7× 至 1.2× 间调节本地语速并开启 Web Crypto 随机洗牌。"
+    },
+    {
+      "title": "听音拼写、复盘差异或打印试卷",
+      "description": "听音作答后即时查看正确率与逐字纠错、一键重练错词，或直接打印学生答题纸与教师念词卡。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "每周课堂在线听写测试",
+      "description": "教师用密码学洗牌打乱周五听写词序，让学生凭真实音形规律作答，杜绝按抄写本位置背诵。"
+    },
+    {
+      "title": "居家自主语音听写练习",
+      "description": "家长录入当周词表后，孩子可用 0.75× 或 0.85× 慢速本地语音与挖空例句独立反复听写。"
+    },
+    {
+      "title": "纸笔课堂可打印听写纸生成",
+      "description": "一键导出带姓名栏与编号横线的学生答题纸及同序教师念词卡，并支持 TXT 与 CSV 本地留存。"
+    },
+    {
+      "title": "聚焦错词的自定义单词测验",
+      "description": "批改后通过 Levenshtein 字符差异定位漏写或错写，一键启动仅含错词的二次随机听写。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "拼写测试工具如何确保每次听写的题序完全随机？",
+      "answer": "基于 window.crypto.getRandomValues() 的 Fisher-Yates 洗牌算法在浏览器本地为每种词序排列分配完全均等的概率，消除取模偏差，防止学生依赖原词表顺序猜词。"
+    },
+    {
+      "question": "语音听写练习是否需要联网请求外部语音接口？",
+      "answer": "浏览器内置的 Web Speech API（window.speechSynthesis）直接在设备本地调用系统语音引擎合成单词与例句，调节 0.7× 至 1.2× 语速全程零网络请求；若浏览器不支持，页面会自动展示友好降级提示。"
+    },
+    {
+      "question": "Levenshtein 编辑距离批改如何标注拼写错误？",
+      "answer": "Levenshtein 动态规划对齐算法会将学生输入与标准单词逐字符比对：匹配正确的字母标为绿色，写错或多余的字母以红色删除线标出，遗漏的字母则以琥珀色虚线加号清晰提示。"
+    },
+    {
+      "question": "如何在自定义单词测验中为单词添加例句而不泄露答案？",
+      "answer": "输入词表时只需按 单词 | 完整例句 格式分行填写即可。在在线听写与学生答题纸上，例句里的目标单词会自动替换为下划线空白，既提供语境线索又严格隐藏拼写答案。"
+    },
+    {
+      "question": "可打印听写纸模式具体包含哪些课堂材料？",
+      "answer": "打印模式会依据同一套随机词序同步生成两份文档：带编号横线与可选挖空提示的学生答题纸，以及列明标准单词、字母数量和完整朗读例句的教师念词卡，并支持复制与 CSV 导出。"
+    },
+    {
+      "question": "学生的听写词表与测验成绩会上传到服务器吗？",
+      "answer": "词表解析、随机洗牌、语音朗读、编辑距离评分及文件导出全部在当前浏览器标签页内完成，不会向任何外部服务器发送学生姓名、作答记录或自建词表，全面满足儿童隐私保护要求。"
+    }
+  ],
+  "guide": {
+    "title": "K–8 英语拼写训练建议与课堂测验评估指南",
+    "intro": "这款拼写测试工具结合了密码学安全洗牌、浏览器原生本地语音合成与 Levenshtein 逐字符差异诊断。教师与家长可参考下表，为不同年级设定合适的单次词量、朗读语速与复习节奏。",
+    "gradeTableTitle": "K–8 分级英语拼写训练建议词量、语速与重练周期参考表",
+    "colStage": "学习阶段",
+    "colWordCount": "单次听写词量",
+    "colSpeechRate": "推荐朗读语速",
+    "colChallenges": "常见拼写难点",
+    "colReviewCycle": "错词复习间隔",
+    "stages": {
+      "k2": {
+        "name": "小学 K–2 年级",
+        "challenges": "长短元音区分、常见辅音连缀、基础视觉高频词",
+        "reviewCycle": "当天重练 + 2 天后复测"
+      },
+      "g35": {
+        "name": "小学 3–5 年级",
+        "challenges": "不发音字母、双写辅音规则、常见前后缀拼写变化",
+        "reviewCycle": "次日巩固 + 周五综合抽测"
+      },
+      "g68": {
+        "name": "初中 6–8 年级",
+        "challenges": "希腊拉丁词根、非重读弱元音、学科高频多音节词",
+        "reviewCycle": "48 小时后复练 + 单元末总测"
+      },
+      "enrichment": {
+        "name": "拼词竞赛与拓展",
+        "challenges": "外来借词、同音异形词、不规则多音节词干",
+        "reviewCycle": "第 3 天与第 7 天间隔强化"
+      }
+    },
+    "compareTitle": "随机顺序听写测试 vs 固定顺序默写：课堂评估效度对比",
+    "compareIntro": "出题顺序是否随机，直接决定听写成绩反映的是长期词形记忆，还是短时的词表位置线索。",
+    "compareColFactor": "评估维度",
+    "compareColRandom": "随机顺序听写测试（推荐）",
+    "compareColFixed": "固定顺序默写",
+    "compareRows": {
+      "memoryCue": {
+        "label": "检验的记忆线索",
+        "random": "真实音形对应规则与独立词形提取能力",
+        "fixed": "相邻单词提示与列表先后位置记忆"
+      },
+      "validity": {
+        "label": "课堂评估效度",
+        "random": "更贴近真实写作提取，避免顺序背诵虚高",
+        "fixed": "易因学生按原表顺序死记而高估掌握程度"
+      },
+      "errorFeedback": {
+        "label": "错因诊断效果",
+        "random": "配合逐字差异比对精准锁定薄弱词并一键重练",
+        "fixed": "部分未掌握单词可能借固定次序蒙混过关"
+      },
+      "bestUse": {
+        "label": "最适合的课堂环节",
+        "random": "每周听写小测、单元达标检测与家庭自测",
+        "fixed": "新课首次带读与按自然拼读规律分组识记"
+      }
+    },
+    "algorithmTitle": "Web Crypto 洗牌与 Levenshtein 逐字比对原理",
+    "algorithmBody": "每次出题都通过 crypto.getRandomValues() 拒绝采样驱动 Fisher-Yates 交换，确保题序无偏。自动批改阶段使用动态规划计算标准词与作答的 Levenshtein 编辑距离，精确识别替换、多写与漏写字符。",
+    "privacyTitle": "本地语音合成与儿童隐私零上传边界",
+    "privacyBody": "听写朗读完全依托浏览器内置的 window.speechSynthesis 接口，无需调用外部语音云服务。自定义词表、作答文本与打印试卷全程驻留本机内存，零日志上传，安心适配 K–8 校园环境。",
+    "relatedToolsPrompt": "搭配更多课堂与英文词汇工具提升备课效率：",
+    "linkRandomWord": "随机单词生成器",
+    "linkFiveLetter": "5 字母单词生成器",
+    "linkRandomSentence": "随机句子生成器",
+    "linkClassroomTimer": "课堂计时器"
+  },
+  "ui": {
+    "modeLabel": "测验模式",
+    "modeOnline": "在线听写与自动批改",
+    "modePrintable": "可打印答题纸与教师卡",
+    "privacyBadge": "100% 浏览器本地运行 · 零上传",
+    "speechUnsupportedNotice": "当前浏览器不支持原生 Web Speech API（speechSynthesis）。您仍可借助挖空例句完成在线作答，或切换至「可打印答题纸」模式由教师口头念词。",
+    "wordListLabel": "每周听写词表（每行一词，可选格式：单词 | 例句）",
+    "wordCountBadge": "{count} / {max} 词",
+    "presetLabel": "K–8 分级预设：",
+    "preset_k2": "Grade K–2",
+    "preset_g35": "Grade 3–5",
+    "preset_g68": "Grade 6–8",
+    "clearListButton": "清空",
+    "wordListPlaceholder": "separate | Please separate the clean paper from the bin.\nnecessary | A warm coat is necessary in winter.\nlibrary | We borrowed three books from the library.",
+    "wordListHint": "提示：使用竖线（|）分隔单词与例句；系统会自动去重重复词条。",
+    "speechRateLabel": "本地朗读语速",
+    "shuffleToggleLabel": "随机打乱出题顺序（Web Crypto Fisher-Yates 洗牌）",
+    "autoSentenceToggleLabel": "播报单词后自动朗读例句",
+    "showHintToggleLabel": "显示挖空例句提示（隐藏目标拼写）",
+    "includeHintsSheetLabel": "在学生答题纸上附带挖空例句提示",
+    "errorEmptyList": "请先输入至少一个听写单词，或载入一组 K–8 分级词库。",
+    "startTestButton": "开始在线听写（{count} 词）",
+    "generateSheetButton": "生成可打印听写纸（{count} 词）",
+    "testAudioButton": "试听语音",
+    "questionProgress": "第 {current} 题 / 共 {total} 题",
+    "retryBadge": "错词重练模式",
+    "editListLink": "返回修改词表",
+    "speakingButton": "正在朗读…",
+    "playWordButton": "播放 / 重播单词",
+    "playSentenceButton": "朗读例句语境",
+    "speedQuickLabel": "语速：",
+    "contextHintPrefix": "例句语境：",
+    "speechFallbackInline": "当前浏览器无法调用本地语音朗读，请参考上方挖空例句或由老师念词。",
+    "answerInputLabel": "请输入听到的单词拼写",
+    "answerInputPlaceholder": "在此输入拼写…",
+    "prevButton": "上一题",
+    "nextButton": "下一题",
+    "submitTestButton": "提交并自动批改",
+    "answeredCounter": "已作答 {answered} / {total} 题",
+    "finishEarlyButton": "提前交卷批改",
+    "resultsHeading": "听写自动批改报告",
+    "perfectScoreMessage": "全部正确！所有单词拼写零错误通过。",
+    "missedSummaryMessage": "共有 {missed} 个单词需要巩固。查看下方逐字红绿差异，或一键启动错词重练。",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "metricAccuracy": "正确率",
+    "metricScore": "答对题数",
+    "metricMissed": "错词数量",
+    "metricEditDistance": "总编辑距离",
+    "retryMissedButton": "错词一键重练（{count} 词）",
+    "retakeFullButton": "重新听写完整词表",
+    "editListButton": "编辑单词表",
+    "legendMatch": "拼写正确字母",
+    "legendWrong": "写错或多余字母",
+    "legendMissing": "遗漏字母（+）",
+    "colCorrectWord": "标准单词",
+    "colCharDiff": "你的拼写（逐字对比）",
+    "colStatus": "批改结果",
+    "colAudio": "重听",
+    "colLetters": "字母数",
+    "colExampleSentence": "朗读例句",
+    "blankAnswer": "（未作答）",
+    "statusCorrect": "正确",
+    "statusMissed": "需巩固",
+    "tooltipMissingChar": "漏写字母：{char}",
+    "tooltipReplaceChar": "写成了 {actual}，应为 {expected}",
+    "tooltipExtraChar": "多写了字母：{actual}",
+    "replaySmallButton": "朗读",
+    "readAloudSmallButton": "念词",
+    "studentSheetTab": "学生答题纸",
+    "teacherCardTab": "教师念词卡",
+    "reshuffleButton": "重新随机排序",
+    "printStudentButton": "打印学生答题纸",
+    "printTeacherButton": "打印教师念词卡",
+    "sheetTitleLabel": "听写试卷标题",
+    "sheetTitlePlaceholder": "可选标题（例如：第 6 周英语听写测验）",
+    "defaultSheetTitle": "每周英语听写测验",
+    "sheetNameLine": "姓名：____________________",
+    "sheetDateLine": "日期：______________",
+    "sheetScoreLine": "得分：_____ / _____",
+    "wordsUnit": "词",
+    "typedLabel": "作答",
+    "statusTestStarted": "已开启包含 {count} 个单词的在线听写测验。",
+    "statusRetryStarted": "已开启包含 {count} 个错词的重练回合。",
+    "statusPrintableReady": "已生成包含 {count} 个单词的学生答题纸与教师念词卡。",
+    "statusTestGraded": "批改完成：共 {total} 题，答对 {correct} 题，正确率 {percent}%。",
+    "exportResultsHeader": "英语听写成绩单 — 答对 {correct}/{total} 题（正确率 {percent}%）",
+    "csvNumber": "题号",
+    "csvTargetWord": "标准单词",
+    "csvYourAnswer": "学生作答",
+    "csvResult": "批改结果",
+    "csvEditDistance": "编辑距离",
+    "csvSentence": "例句",
+    "csvLetters": "字母数",
+    "csvMaskedHint": "挖空例句提示"
+  }
+}
