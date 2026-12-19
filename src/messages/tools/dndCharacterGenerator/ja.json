@@ -1,0 +1,319 @@
+{
+  "name": "D&Dキャラ作成",
+  "summary": "D&D 5e SRD準拠の9種族・12クラス・レベル1〜20対応のキャラクターシートをワンクリック生成。Web Cryptoによる4d6最低値除外、標準配列、27ポイントバイに対応。",
+  "seoKeywords": {
+    "primary": "D&Dキャラ作成",
+    "secondary": [
+      "5eキャラクターシート",
+      "ランダムキャラ生成",
+      "4d6最低値除外",
+      "TRPGキャラメイク"
+    ]
+  },
+  "meta": {
+    "title": "D&Dキャラ作成 — 無料5eキャラクターシート自動生成ツール",
+    "description": "無料のD&Dキャラ作成ツール。5eキャラクターシートを4d6最低値除外・標準配列・27ポイントバイで自動生成し、AC・HP・習熟ボーナス計算からMarkdown/JSON出力まで対応。"
+  },
+  "title": "D&Dキャラ作成",
+  "subtitle": "D&D 5e SRDの9種族・12クラス・背景・属性から即プレイ可能なシートを自動生成。クラス適性に応じた能力値配分とレベル1〜20のHP・AC再計算に対応します。",
+  "sectionTitles": {
+    "quickFacts": "D&Dキャラ作成の仕様とルール対応",
+    "howTo": "5eキャラクターシートの作成手順",
+    "useCases": "ランダムキャラ生成とTRPGセッション活用例",
+    "faq": "TRPGキャラメイクに関するよくある質問"
+  },
+  "directAnswer": "D&Dキャラ作成ツールは、D&D 5e SRD公開ルールとブラウザ内のWeb Crypto乱数を用いて、9種族・12クラス・8背景・レベル1〜20の即戦力シートを自動構築します。4d6最低値除外、標準配列、27ポイントバイの3方式に対応し、種族修正・修正値・AC・イニシアチブ・HP・習熟ボーナスを自動算出、外部送信ゼロでMarkdownやJSON出力が可能です。",
+  "features": [
+    "D&D 5e SRDの定番9種族・12クラス・8背景・9属性を網羅し、気に入った項目だけ個別にロックして再抽選可能",
+    "Web Cryptoによる4d6最低値除外（出目内訳表示）、標準配列（15〜8）、画面上で微調整できる27ポイントバイの3方式",
+    "クラスごとの主要能力優先順に合わせて6能力値を自動配分し、種族ボーナス・能力修正値・AC・セーヴ習熟を即時計算",
+    "レベル1〜20のワンクリック切替で、ヒットダイスと耐久力修正値から最大HPと習熟ボーナス（+2〜+6）をリアルタイム更新",
+    "整形済みテキストのコピーやMarkdown（.md）・構造化JSON（.json）のローカル保存に対応し、サーバー送信は一切なし"
+  ],
+  "quickFacts": [
+    {
+      "label": "5e SRD収録内容",
+      "value": "9種族・12クラス・8背景・9属性"
+    },
+    {
+      "label": "能力値決定方式",
+      "value": "4d6最低値除外・標準配列・27ポイントバイ"
+    },
+    {
+      "label": "レベル成長対応",
+      "value": "レベル1〜20・習熟ボーナス +2〜+6"
+    },
+    {
+      "label": "乱数とプライバシー",
+      "value": "Web Crypto CSPRNG・100%ローカル処理"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "能力値方式とレベルを選ぶ",
+      "description": "4d6最低値除外、標準配列（15・14・13・12・10・8）、27ポイントバイから方式を選び、レベル1〜20を指定します。"
+    },
+    {
+      "title": "残したい要素をロックして再抽選",
+      "description": "生成後に種族・クラス・背景・属性・能力値のうち気に入った項目をロックし、未ロック項目だけ再ロールします。"
+    },
+    {
+      "title": "戦闘値を確認しローカル出力",
+      "description": "種族ボーナス適用後の修正値、AC、イニシアチブ、セーヴ、技能を確認し、コピーまたはMarkdown/JSON保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "単発卓向けの5eキャラクターシート即席作成",
+      "description": "レベル3・5・10のワンショットや途中脱落時でも、ルール準拠のHP・AC・習熟を備えた代役を数秒で用意できます。"
+    },
+    {
+      "title": "発想を広げるランダムキャラ生成",
+      "description": "意外な種族とクラスの組み合わせを偶然から見つけ、核をロックしたまま背景や属性を詰めて個性あるPCに仕上げます。"
+    },
+    {
+      "title": "4d6最低値除外と27ポイントバイの比較",
+      "description": "同じクラスで4d6・標準配列・27ポイントバイのACやHP差を比べ、キャンペーン前のルール合意に活用できます。"
+    },
+    {
+      "title": "オンライン卓向けTRPGキャラメイク出力",
+      "description": "Markdownメモとして記録へ貼り付けたり、JSONで保管してGM共有や仮想卓への転記を効率化できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "D&Dキャラ作成ではどのように6能力値がクラスへ配分されますか？",
+      "answer": "能力値配分ロジックは生成した6つの基礎値を降順に並べ、ウィザードなら知力と耐久力、ファイターなら筋力と耐久力といった5e SRDクラスごとの主要・副次優先順へ自動割り当てした後、種族ボーナスを加算します。"
+    },
+    {
+      "question": "4d6最低値除外・標準配列・27ポイントバイの数理的な違いは何ですか？",
+      "answer": "4d6最低値除外は1能力あたり期待値約12.24・範囲3〜18で振れ幅とドラマ性が高く、標準配列は15・14・13・12・10・8（平均12.00）で全員同一条件となり、27ポイントバイは基礎値8〜15を27ポイント予算内で自由に最適化できます。"
+    },
+    {
+      "question": "レベル1〜20の最大HP・AC・習熟ボーナスはどう計算されますか？",
+      "answer": "レベル1のHPはクラスのヒットダイス最大値＋耐久力修正値とし、レベル2以降は5e標準の固定平均（ヒットダイス÷2＋1）＋耐久力修正値を毎レベル加算（最低＋1）します。習熟ボーナスは+2〜+6で上昇し、ACはクラス初期装備または鎧なし防御で算出されます。"
+    },
+    {
+      "question": "種族やクラスだけ固定して、背景や能力値だけを振り直せますか？",
+      "answer": "種族・クラス・背景・属性・能力値ブロックの各欄に独立したロックボタンがあります。固定したい要素をロックすれば、以降の生成操作では未ロック項目だけが安全に再抽選されます。"
+    },
+    {
+      "question": "5eキャラクターシートはどの形式でコピー・保存できますか？",
+      "answer": "生成されたシートは整形済みMarkdownとしてワンクリックコピーできるほか、.mdファイルおよび基礎値・種族修正・戦闘値・セーヴ・技能を網羅した.jsonファイルとしてローカルにダウンロードできます。"
+    },
+    {
+      "question": "ダイスロールに偏りはありますか？入力データは送信されますか？",
+      "answer": "すべての4d6ロールとランダム選択はブラウザのwindow.crypto.getRandomValues()と棄却サンプリングを用いて偏りを排除しています。計算とファイル出力はすべて端末内で完結し、外部サーバーへの送信はゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "D&D 5e SRD 12クラス早見表と能力値方式ガイド",
+    "intro": "このD&Dキャラ作成ツールはD&D 5e SRD公開ルール表とWeb Crypto乱数エンジンに基づいています。以下の12クラス一覧と3方式の比較表をビルド設計の参考にしてください。",
+    "classTableTitle": "D&D 5e 12クラス主要能力・ヒットダイス・習熟セーヴ一覧",
+    "colClass": "クラス",
+    "colPrimary": "主要能力",
+    "colSecondary": "副次能力",
+    "colHitDie": "ヒットダイス",
+    "colSaves": "習熟セーヴ",
+    "classes": {
+      "barbarian": "バーバリアン",
+      "bard": "バード",
+      "cleric": "クレリック",
+      "druid": "ドルイド",
+      "fighter": "ファイター",
+      "monk": "モンク",
+      "paladin": "パラディン",
+      "ranger": "レンジャー",
+      "rogue": "ローグ",
+      "sorcerer": "ソーサラー",
+      "warlock": "ウォーロック",
+      "wizard": "ウィザード"
+    },
+    "abilities": {
+      "str": "筋力",
+      "dex": "敏捷力",
+      "con": "耐久力",
+      "int": "知力",
+      "wis": "判断力",
+      "cha": "魅力"
+    },
+    "methodCompareTitle": "4d6最低値除外 vs 標準配列 vs 27ポイントバイ比較",
+    "methodCompareIntro": "卓の雰囲気やバランス方針に合わせて、ダイスの偶然性を楽しむ方式か公平な固定・ポイント制かを選択しましょう。",
+    "methodColFactor": "比較項目",
+    "methodColRoll4d6": "4d6最低値除外",
+    "methodColStandard": "標準配列",
+    "methodColPointBuy": "27ポイントバイ",
+    "methodRows": {
+      "average": {
+        "label": "期待値と範囲",
+        "roll4d6": "平均約12.24・範囲 3〜18",
+        "standard": "平均12.00・15,14,13,12,10,8",
+        "pointBuy": "上限27pt・基礎範囲 8〜15"
+      },
+      "variance": {
+        "label": "パーティ均衡",
+        "roll4d6": "分散が大きく、英雄的高値や弱点が生まれる",
+        "standard": "全員が同一基準で最も公平",
+        "pointBuy": "同予算で特化・均衡を自在に調整"
+      },
+      "bestFor": {
+        "label": "おすすめ卓風",
+        "roll4d6": "古典的ロールプレイや偶然の物語重視",
+        "standard": "初心者卓・短時間の単発セッション",
+        "pointBuy": "長期戦術キャンペーン・綿密なビルド構築"
+      }
+    },
+    "algorithmTitle": "Web Crypto 4d6アルゴリズムと自動優先配分",
+    "algorithmBody": "各能力値でwindow.crypto.getRandomValues()から偏りのない1〜6を4回抽出し最低値を除外。6つの合計を降順に並べてクラス優先順へ自動配置した後、SRD種族修正を加えます。",
+    "privacyTitle": "5e SRD準拠と100%ブラウザ完結プライバシー",
+    "privacyBody": "9種族・12クラス・修正値・HP/AC計算およびMarkdown・JSON出力はすべてブラウザメモリ上でローカル実行され、サーバーへのアップロードや追跡は一切ありません。",
+    "relatedToolsPrompt": "他のTRPG向けジェネレーターも使いますか？",
+    "linkStatRoller": "D&D能力値ローラー",
+    "linkDiceRoller": "D&Dダイスローラー",
+    "linkBackstory": "D&D背景ストーリー生成",
+    "linkNpcGenerator": "D&D NPCジェネレーター"
+  },
+  "ui": {
+    "controlsHeading": "キャラクター設定",
+    "generateButton": "キャラを一括生成",
+    "statMethodLabel": "能力値の決定方式",
+    "methodRoll4d6": "4d6 最低値除外",
+    "methodStandardArray": "標準配列",
+    "methodPointBuy": "27ポイントバイ",
+    "methodRoll4d6Hint": "Web Cryptoで6面ダイス4個を振り最低値を除外し、クラス優先順へ自動割り当てします。",
+    "methodStandardArrayHint": "15・14・13・12・10・8の標準配列を選択クラスの優先順へ自動で配置します。",
+    "methodPointBuyHint": "ルール準拠の27ポイント配分（基礎8〜15）から開始し、シート上の − / + で微調整できます。",
+    "levelLabel": "キャラクターレベル",
+    "levelPrefix": "Lv {level}",
+    "levelHint": "1〜20レベルを切り替えると最大HP（ヒットダイス＋耐久力修正）と習熟ボーナス（+2〜+6）を即座に再計算します。",
+    "raceLabel": "種族（9 SRD）",
+    "classLabel": "クラス（12 SRD）",
+    "backgroundLabel": "背景",
+    "alignmentLabel": "属性",
+    "lockAria": "この項目をロック",
+    "unlockAria": "ロックを解除",
+    "lockedBadge": "ロック中",
+    "unlockedBadge": "ロック",
+    "lockStatsLabel": "6能力値ブロック",
+    "rerollStatsButton": "能力値のみ振り直す",
+    "characterNameLabel": "キャラクター名",
+    "characterNamePlaceholder": "冒険者の名前",
+    "rerollNameButton": "名前を変更",
+    "copyButton": "コピー",
+    "copied": "コピー完了！",
+    "exportMd": "MD出力",
+    "exportJson": "JSON出力",
+    "combatStatsHeading": "戦闘・基本ステータス",
+    "acLabel": "アーマー・クラス",
+    "hpLabel": "最大HP",
+    "initiativeLabel": "イニシアチブ",
+    "pbLabel": "習熟ボーナス",
+    "speedLabel": "移動速度",
+    "speedUnit": "{feet} ft",
+    "passivePerceptionLabel": "受動〈知覚〉",
+    "armorUnarmored": "鎧なし (10 + 敏捷力)",
+    "armorBarbarian": "鎧なし防御 (10 + 敏捷 + 耐久)",
+    "armorMonk": "鎧なし防御 (10 + 敏捷 + 判断)",
+    "armorLeather": "レザー (11 + 敏捷力)",
+    "armorLeatherShield": "レザー＋盾 (13 + 敏捷力)",
+    "armorScale": "スケイル・メイル (14 + 敏捷上限2)",
+    "armorScaleShield": "スケイル＋盾 (16 + 敏捷上限2)",
+    "armorChainMail": "チェイン・メイル (16)",
+    "abilitiesHeading": "6能力値と修正値",
+    "baseScoreLabel": "基礎値",
+    "rollDetailLabel": "4d6最低値除外の出目",
+    "pointBuyRemaining": "残り {remaining} / 27 pt",
+    "pointBuyReset": "27ptランダム配分",
+    "proficienciesHeading": "習熟項目",
+    "savingThrowsLabel": "セーヴィング・スロー",
+    "skillsLabel": "習熟技能",
+    "sizeLabel": "サイズ",
+    "sizeMedium": "中型",
+    "sizeSmall": "小型",
+    "darkvisionLabel": "暗視",
+    "darkvisionNone": "なし",
+    "statusGenerated": "レベル{level}の{race}{cls}を生成しました",
+    "races": {
+      "human": "ヒューマン",
+      "elf": "エルフ（ハイ）",
+      "dwarf": "ドワーフ（ヒル）",
+      "halfling": "ハーフリング（ライトフット）",
+      "dragonborn": "ドラゴンボーン",
+      "gnome": "ノーム（ロック）",
+      "halfElf": "ハーフエルフ",
+      "halfOrc": "ハーフオーク",
+      "tiefling": "ティーフリング"
+    },
+    "classes": {
+      "barbarian": "バーバリアン",
+      "bard": "バード",
+      "cleric": "クレリック",
+      "druid": "ドルイド",
+      "fighter": "ファイター",
+      "monk": "モンク",
+      "paladin": "パラディン",
+      "ranger": "レンジャー",
+      "rogue": "ローグ",
+      "sorcerer": "ソーサラー",
+      "warlock": "ウォーロック",
+      "wizard": "ウィザード"
+    },
+    "backgrounds": {
+      "acolyte": "侍祭",
+      "soldier": "兵士",
+      "sage": "賢者",
+      "criminal": "犯罪者",
+      "folkHero": "民衆英雄",
+      "noble": "貴族",
+      "outlander": "異邦人",
+      "artisan": "ギルド職人"
+    },
+    "alignments": {
+      "lg": "秩序にして善",
+      "ng": "中立にして善",
+      "cg": "混沌にして善",
+      "ln": "秩序にして中立",
+      "tn": "真なる中立",
+      "cn": "混沌にして中立",
+      "le": "秩序にして悪",
+      "ne": "中立にして悪",
+      "ce": "混沌にして悪"
+    },
+    "abilities": {
+      "str": "筋力",
+      "dex": "敏捷力",
+      "con": "耐久力",
+      "int": "知力",
+      "wis": "判断力",
+      "cha": "魅力"
+    },
+    "abilityShort": {
+      "str": "STR",
+      "dex": "DEX",
+      "con": "CON",
+      "int": "INT",
+      "wis": "WIS",
+      "cha": "CHA"
+    },
+    "skills": {
+      "acrobatics": "軽業",
+      "animalHandling": "動物使い",
+      "arcana": "魔法学",
+      "athletics": "運動",
+      "deception": "ペテン",
+      "history": "歴史",
+      "insight": "看破",
+      "intimidation": "威圧",
+      "investigation": "捜査",
+      "medicine": "医術",
+      "nature": "自然",
+      "perception": "知覚",
+      "performance": "芸能",
+      "persuasion": "説得",
+      "religion": "宗教",
+      "sleightOfHand": "手先の早業",
+      "stealth": "隠密",
+      "survival": "生存"
+    }
+  }
+}
