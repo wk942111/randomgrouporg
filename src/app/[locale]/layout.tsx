@@ -127,7 +127,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
         {process.env.NODE_ENV === 'production' && (
           <>
             {/* 在生产环境中输出调试信息到控制台 */}
-            <script defer data-domain="randomgroup.org" src="http://tj.xuantiku.top/js/script.hash.outbound-links.js"></script>
+            <script defer data-domain="randomgroup.org" src="https://tj.xuantiku.top/js/script.hash.outbound-links.js"></script>
             
           </>
         )}
