@@ -197,7 +197,19 @@ export type ToolIconName =
   | 'geoShapes'
   | 'npcHood'
   | 'statScroll'
-  | 'quillLore';
+  | 'quillLore'
+  | 'gameBadge'
+  | 'gradCap'
+  | 'birdWing'
+  | 'fishFin'
+  | 'hairWave'
+  | 'heraldicShield'
+  | 'lyricNote'
+  | 'squaresGrid'
+  | 'heroCape'
+  | 'browserGlobe'
+  | 'diceController'
+  | 'lotteryPingPong';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1618,6 +1630,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'quillLore',
     related: ['dndCharacterGenerator', 'dndNpcGenerator', 'characterGenerator', 'fantasyNameGenerator'],
+  },
+  {
+    id: 'gameTitleGenerator',
+    slug: 'game-title-generator',
+    category: 'games',
+    icon: 'gameBadge',
+    related: ['randomGameGenerator', 'bookTitleGenerator', 'gamertagGenerator', 'kingdomNameGenerator', 'randomPlotGenerator'],
+  },
+  {
+    id: 'randomCollegeGenerator',
+    slug: 'random-college-generator',
+    category: 'random',
+    icon: 'gradCap',
+    related: ['stateGenerator', 'cityGenerator', 'countryGenerator', 'randomNbaPlayerGenerator', 'characterGenerator'],
+  },
+  {
+    id: 'randomBirdGenerator',
+    slug: 'random-bird-generator',
+    category: 'random',
+    icon: 'birdWing',
+    related: ['animalGenerator', 'randomFishGenerator', 'randomDinosaurGenerator', 'drawingGenerator', 'randomFlowerGenerator'],
+  },
+  {
+    id: 'randomFishGenerator',
+    slug: 'random-fish-generator',
+    category: 'random',
+    icon: 'fishFin',
+    related: ['animalGenerator', 'randomBirdGenerator', 'randomDinosaurGenerator', 'drawingGenerator', 'colorPaletteGenerator'],
+  },
+  {
+    id: 'randomHairstyleGenerator',
+    slug: 'random-hairstyle-generator',
+    category: 'random',
+    icon: 'hairWave',
+    related: ['ocGenerator', 'characterGenerator', 'colorPaletteGenerator', 'drawingGenerator', 'randomThemeGenerator'],
+  },
+  {
+    id: 'coatOfArmsGenerator',
+    slug: 'coat-of-arms-generator',
+    category: 'games',
+    icon: 'heraldicShield',
+    related: ['kingdomNameGenerator', 'dndCharacterGenerator', 'dndBackstoryGenerator', 'colorPaletteGenerator', 'randomShapeGenerator'],
+  },
+  {
+    id: 'songWordGenerator',
+    slug: 'random-word-generator-for-songs',
+    category: 'games',
+    icon: 'lyricNote',
+    related: ['songGenerator', 'wordGenerator', 'chordProgressionGenerator', 'melodyGenerator', 'charadesGenerator'],
+  },
+  {
+    id: 'footballSquaresGenerator',
+    slug: 'football-squares-generator',
+    category: 'grouping',
+    icon: 'squaresGrid',
+    related: ['bracketGenerator', 'raffleWinnerPicker', 'draftOrderGenerator', 'teamGenerator', 'nflTeamGenerator'],
+  },
+  {
+    id: 'superheroGenerator',
+    slug: 'superhero-generator',
+    category: 'games',
+    icon: 'heroCape',
+    related: ['powerGenerator', 'ocGenerator', 'characterGenerator', 'randomPlotGenerator', 'coatOfArmsGenerator'],
+  },
+  {
+    id: 'randomWebsiteGenerator',
+    slug: 'random-website-generator',
+    category: 'random',
+    icon: 'browserGlobe',
+    related: ['factGenerator', 'topicGenerator', 'randomGameGenerator', 'randomPictureGenerator', 'questionGenerator'],
+  },
+  {
+    id: 'randomGameGenerator',
+    slug: 'random-game-generator',
+    category: 'games',
+    icon: 'diceController',
+    related: ['gameTitleGenerator', 'movieGenerator', 'spinWheel', 'charadesGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'draftLotterySimulator',
+    slug: 'draft-lottery-simulator',
+    category: 'grouping',
+    icon: 'lotteryPingPong',
+    related: ['draftOrderGenerator', 'nbaDraftSimulator', 'weightedPicker', 'raffleWinnerPicker', 'randomLineupGenerator'],
   },
 ];
 

@@ -84,6 +84,8 @@ ALLOWED_PROPER_TOKENS = {
     'utm', 'cidr', 'ascii', 'utf', 'utf8', 'sha', 'md5', 'hmac', 'crc32',
     'lorem', 'ipsum', 'web', 'crypto', '50/50', 'bye',
     'powerball', 'vtt', 'adp', '3rr', 'ppr', '2d', '3d', 'png', 'dc', 'pb', 'tts', 'gm',
+    'roguelike', 'https', 'http', 'nsfw', 'pdf', 'fps', 'mmo', 'mmorpg', 'jrpg', 'rts',
+    'moba', 'pc', 'ncaa', 'wnba', 'stem', 'iucn',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
