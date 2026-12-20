@@ -1,0 +1,257 @@
+{
+  "name": "Generador de juegos aleatorios",
+  "summary": "Elige a qué jugar entre 168 títulos seleccionados o tu propia lista backlog. Filtra por jugadores, duración y plataforma en local con Web Crypto.",
+  "seoKeywords": {
+    "primary": "generador de juegos",
+    "secondary": [
+      "qué juego jugar",
+      "selector de backlog",
+      "juegos para fiestas",
+      "elegir juego al azar"
+    ]
+  },
+  "meta": {
+    "title": "Generador de juegos — Selector de backlog y 168 títulos",
+    "description": "Generador de juegos gratis con 168 títulos clasificados y selector de backlog con pesos. Filtra por jugadores, duración o plataforma usando Web Crypto."
+  },
+  "title": "Generador de juegos aleatorios",
+  "subtitle": "Explora 168 juegos seleccionados en 6 categorías o pega tu lista pendiente con pesos opcionales para sortear de forma justa desde tu navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del generador de juegos",
+    "howTo": "Cómo usar el generador de juegos",
+    "useCases": "Usos frecuentes para fiestas y backlog",
+    "faq": "Preguntas frecuentes"
+  },
+  "directAnswer": "Un generador de juegos elige a qué jugar hoy entre 168 títulos de fiestas, mesa, cooperativos, indies, estrategia y solitario, o desde tu propia lista backlog. Filtra por jugadores, duración y plataforma y sortea sin repeticiones mediante Web Crypto Fisher-Yates en local sin subir datos a ningún servidor.",
+  "features": [
+    "168 juegos seleccionados en 6 categorías: rompehielos de fiesta, mesa y cartas, cooperativos y puzles, joyas indie, estrategia y modo solitario",
+    "Filtros combinables por jugadores (1, 2, 3–4, 5+), duración (menos de 15 min, 30–60 min, 60+ min) y plataforma o formato",
+    "Modo Backlog personalizado que admite un título por línea con pesos opcionales como Hades:3 y fusión opcional con la biblioteca",
+    "Exclusión de juegos ya sorteados para evitar repeticiones y enlaces privados #games= para compartir la lista con tu grupo",
+    "Mezcla Fisher-Yates y muestreo ponderado con window.crypto.getRandomValues(), además de copia rápida y exportación TXT o CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Biblioteca",
+      "value": "168 juegos · 6 categorías"
+    },
+    {
+      "label": "Filtros clave",
+      "value": "Jugadores · Tiempo · Formato"
+    },
+    {
+      "label": "Motor aleatorio",
+      "value": "Web Crypto Fisher-Yates"
+    },
+    {
+      "label": "Privacidad",
+      "value": "100% local · #games= · CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Elige biblioteca seleccionada o lista backlog",
+      "description": "Usa la biblioteca para filtrar 168 juegos por categoría, jugadores, duración y formato, o cambia al modo Backlog para pegar tus propios títulos con pesos como Hades:3."
+    },
+    {
+      "title": "Define cantidad y protección contra repetidos",
+      "description": "Elige 1 título para decidir al instante o hasta 10 para votar en grupo. Mantén marcada la exclusión de ya jugados para no repetir ningún juego hasta restablecer."
+    },
+    {
+      "title": "Sortea, comparte en privado o exporta",
+      "description": "Pulsa Sortear juego para ejecutar una selección local con Web Crypto. Copia un enlace privado por fragmento para tu escuadra o descarga los resultados en TXT y CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Decidir qué juego jugar en noches en solitario",
+      "description": "Evita pasar media hora mirando tu biblioteca tras el trabajo: filtra por Solitario y sesiones de 30–60 minutos para empezar a jugar en pocos segundos."
+    },
+    {
+      "title": "Vaciar pendientes con un selector de backlog",
+      "description": "Pega títulos sin empezar de PC, consola o mesa en el modo Backlog y asigna mayor peso a tus prioridades para avanzar sin fatiga de decisión."
+    },
+    {
+      "title": "Organizar reuniones con juegos para fiestas",
+      "description": "Filtra por 5+ jugadores y Sin material o Mesa y cartas para obtener al momento opciones rápidas como Codenames, Wavelength o Spyfall."
+    },
+    {
+      "title": "Retos en directo y partidas grupales: elegir juego al azar",
+      "description": "Prepara una lista ponderada con propuestas del grupo, comparte el enlace privado #games= y realiza sorteos sorpresa sin repetir títulos."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo garantiza este generador de juegos que elegir juego al azar sea imparcial?",
+      "answer": "El motor utiliza window.crypto.getRandomValues() del navegador para aplicar barajado Fisher-Yates uniforme en listas iguales y muestreo acumulado de 53 bits sin reemplazo cuando introduces pesos personalizados."
+    },
+    {
+      "question": "¿Cómo funcionan los pesos opcionales en el selector de backlog?",
+      "answer": "Cada línea del backlog acepta texto simple con peso 1 por defecto o un peso separado por dos puntos, coma o barra vertical como Hades:3, que triplica su probabilidad frente a una entrada de peso 1."
+    },
+    {
+      "question": "¿Puedo combinar la biblioteca integrada con mi lista personal?",
+      "answer": "El modo Backlog incluye una casilla opcional que suma con peso 1 todos los juegos filtrados de la biblioteca junto a tus títulos pegados, eliminando nombres duplicados."
+    },
+    {
+      "question": "¿Cómo evita la exclusión que salgan títulos repetidos?",
+      "answer": "El registro de jugados guarda los identificadores ya sorteados en el localStorage del navegador y los omite en sorteos posteriores hasta que desmarques la casilla o reinicies la lista."
+    },
+    {
+      "question": "¿Se suben mis listas al servidor al crear un enlace compartido?",
+      "answer": "Los enlaces privados codifican tu lista dentro del fragmento #games= en el lado del cliente, que ningún navegador envía al servidor, y un script integrado lo retira antes de cargar analíticas."
+    },
+    {
+      "question": "¿Sirve para descubrir qué juego jugar o juegos para fiestas sin conexión?",
+      "answer": "Los 168 registros de juegos, la lógica de filtros y las rutinas de Web Crypto se incluyen sin conexión en la página, funcionando por completo en local sin llamadas externas."
+    }
+  ],
+  "guide": {
+    "title": "Guía por número de jugadores y uso del backlog",
+    "intro": "Elegir un juego se complica al aumentar el grupo porque más participantes exigen reglas más ágiles y partidas mejor medidas. Consulta esta referencia según el tamaño de tu reunión.",
+    "groupTableTitle": "Formatos recomendados y duración ideal para 4 tamaños de grupo",
+    "colPlayers": "Tamaño del grupo",
+    "colFormat": "Mejor formato de juego",
+    "colDuration": "Duración sugerida",
+    "colOnboarding": "Curva de entrada",
+    "colFilterCombo": "Filtros recomendados",
+    "groupRows": {
+      "solo": {
+        "players": "1 jugador (Solitario)",
+        "format": "Roguelikes indie, puzles lógicos, simuladores tranquilos",
+        "duration": "10–45 min",
+        "onboarding": "Baja a media",
+        "filterCombo": "Solitario + Corto/Medio + PC/Móvil"
+      },
+      "duo": {
+        "players": "2 jugadores (Dúo)",
+        "format": "Campañas cooperativas, duelos de mesa o cartas",
+        "duration": "20–60 min",
+        "onboarding": "Baja a media",
+        "filterCombo": "2 jugadores + Cooperativo/Mesa"
+      },
+      "smallGroup": {
+        "players": "3–4 jugadores (Escuadra)",
+        "format": "Juegos de mesa euro, cooperativos de 4, estrategia",
+        "duration": "30–75 min",
+        "onboarding": "Media (5–10 min)",
+        "filterCombo": "3–4 jugadores + Medio + Mesa/PC"
+      },
+      "party": {
+        "players": "5+ jugadores (Fiesta)",
+        "format": "Deducción verbal, juegos de palabras, pantallas sociales",
+        "duration": "10–30 min",
+        "onboarding": "Muy baja (menos de 2 min)",
+        "filterCombo": "5+ jugadores + Corto + Sin material/Mesa"
+      }
+    },
+    "modeCompareTitle": "Biblioteca de descubrimiento vs. Selector de backlog personal",
+    "modeCompareIntro": "Ambos modos comparten el mismo motor Web Crypto, pero resuelven bloqueos distintos según juegues solo, en pareja o en grupo.",
+    "modeColScenario": "Escenario",
+    "modeColCurated": "Modo Biblioteca seleccionada",
+    "modeColBacklog": "Modo Backlog personalizado",
+    "modeRows": {
+      "soloBacklog": {
+        "scenario": "Reducir backlog en solitario",
+        "curated": "Descubre joyas indie o puzles fuera de tus géneros habituales",
+        "backlog": "Sortea solo entre juegos que ya tienes, ponderando tus favoritos"
+      },
+      "duoNight": {
+        "scenario": "Noche en pareja o cooperativa",
+        "curated": "Filtra en segundos clásicos para dos jugadores o duelos de mesa",
+        "backlog": "Une las propuestas de ambos en una única lista imparcial"
+      },
+      "groupParty": {
+        "scenario": "Noche de fiesta o escuadra",
+        "curated": "Ajusta las opciones al número de personas, tiempo y material disponible",
+        "backlog": "Permite compartir un enlace #games= con títulos multijugador instalados"
+      }
+    },
+    "algoTitle": "Catálogo offline de 168 juegos y algoritmo Web Crypto",
+    "algoBody": "La herramienta mantiene sin conexión un catálogo de 168 juegos etiquetados por categoría, jugadores, duración y plataforma, combinable con tu propia lista sin duplicados. Los grupos uniformes usan Fisher-Yates sin reemplazo vía window.crypto.getRandomValues() y los listados ponderados emplean muestreo CDF de 53 bits.",
+    "privacyTitle": "Privacidad local sin envíos al servidor",
+    "privacyBody": "Tu lista backlog, pesos personalizados, historial de sorteos y exportaciones TXT o CSV permanecen únicamente en la memoria del navegador y localStorage. Los enlaces #games= solo viajan en el fragmento local de la URL y se limpian antes de cualquier analítica.",
+    "relatedToolsPrompt": "¿Organizando una noche completa de ocio? Prueba también estas herramientas:",
+    "linkGameTitle": "Generador de nombres de juegos",
+    "linkMovieGenerator": "Generador de películas aleatorias",
+    "linkSpinWheel": "Ruleta aleatoria",
+    "linkCharades": "Generador de mímica"
+  },
+  "ui": {
+    "modeLabel": "Modo de selección",
+    "modeCurated": "Biblioteca (168)",
+    "modeBacklog": "Backlog propio",
+    "poolCountBadge": "{count} listos / {total} coinciden",
+    "categoryLabel": "Categoría",
+    "resetFiltersButton": "Restablecer filtros",
+    "filterAll": "Todos",
+    "categories": {
+      "party": "Fiesta y rompehielos",
+      "tabletop": "Mesa y cartas",
+      "coop": "Cooperativos y puzles",
+      "indie": "Joyas indie",
+      "strategy": "Estrategia y versus",
+      "solo": "Solitario relajado"
+    },
+    "playersLabel": "Jugadores",
+    "players": {
+      "solo": "Solo (1)",
+      "duo": "Dúo (2)",
+      "small": "Grupo (3–4)",
+      "party": "Fiesta (5+)"
+    },
+    "durationLabel": "Duración",
+    "durations": {
+      "quick": "Corta (≤15 min)",
+      "medium": "Media (30–60 min)",
+      "long": "Larga (60+ min)"
+    },
+    "formatLabel": "Plataforma y formato",
+    "formats": {
+      "verbal": "Sin material (oral)",
+      "tabletop": "Mesa y cartas",
+      "pcConsole": "PC y consola",
+      "mobile": "Móvil y online"
+    },
+    "sharedLoadedNotice": "Lista compartida cargada en local desde el enlace privado.",
+    "backlogInputLabel": "Tu lista de juegos (uno por línea, peso opcional ej. Hades:3)",
+    "loadSampleButton": "Cargar ejemplo",
+    "clearButton": "Limpiar",
+    "backlogPlaceholder": "Hades:3\nBalatro:2\nIt Takes Two\nCodenames\nHollow Knight",
+    "sampleBacklog": "Hades:3\nBalatro:2\nIt Takes Two:2\nStardew Valley\nSlay the Spire\nCodenames\nPortal 2 Co-op\nHollow Knight",
+    "backlogWeightHint": "{count} títulos únicos · Peso total {weight} (peso por defecto = 1)",
+    "mergeCuratedLabel": "Incluir también {count} juegos filtrados de la biblioteca (peso 1)",
+    "shareBacklogButton": "Copiar enlace privado",
+    "shareCopied": "¡Enlace copiado!",
+    "shareError": "Añade al menos un título (dentro del límite) para generar el enlace.",
+    "drawCountLabel": "Juegos a sortear",
+    "excludePlayedLabel": "Excluir ya sorteados",
+    "resetPlayedButton": "Reiniciar jugados ({count})",
+    "rollingLabel": "Sorteando…",
+    "pickOneButton": "Sortear un juego",
+    "pickManyButton": "Sortear {count} juegos",
+    "emptyAfterPlayed": "Ya salieron todos los juegos que coinciden. Pulsa Reiniciar jugados o amplía los filtros.",
+    "emptyBacklogPrompt": "Pega al menos un título arriba o pulsa Cargar ejemplo para probar el modo Backlog.",
+    "emptyFilterMatch": "Ningún juego integrado cumple todos los filtros activos. Pulsa Restablecer filtros.",
+    "resultsHeading": "Selección de hoy",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "tonightPickLabel": "Juego elegido",
+    "sourceCurated": "Biblioteca",
+    "sourceCustom": "Backlog",
+    "weightBadge": "p={weight} · {share}",
+    "emptyState": "Configura tus filtros o pega tu lista a la izquierda y pulsa Sortear para un resultado imparcial con Web Crypto.",
+    "recentHistoryLabel": "Sorteos recientes",
+    "clearHistoryButton": "Borrar historial",
+    "exportHeader": "Generador de juegos aleatorios — Juegos seleccionados",
+    "csvRank": "Orden",
+    "csvTitle": "Título",
+    "csvSource": "Origen",
+    "csvCategory": "Categoría",
+    "csvPlayers": "Jugadores",
+    "csvDuration": "Duración",
+    "csvWeight": "Peso"
+  }
+}

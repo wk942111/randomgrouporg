@@ -1,0 +1,257 @@
+{
+  "name": "Random Game Generator",
+  "summary": "Pick what to play next from 168 curated games or your own custom backlog list. Filter by players, duration, and platform with local Web Crypto draws.",
+  "seoKeywords": {
+    "primary": "random game generator",
+    "secondary": [
+      "what game to play",
+      "game backlog picker",
+      "party game picker",
+      "random video game picker"
+    ]
+  },
+  "meta": {
+    "title": "Random Game Generator — Pick What to Play Tonight",
+    "description": "Free random game generator with 168 curated titles and custom backlog sorting. Filter by players, duration, or platform and draw locally via Web Crypto."
+  },
+  "title": "Random Game Generator",
+  "subtitle": "Discover a game from 168 curated titles across 6 categories or paste your own weighted backlog list to draw fairly right in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random Game Generator Specifications",
+    "howTo": "How to Use the Random Game Generator",
+    "useCases": "When to Use a Party & Game Backlog Picker",
+    "faq": "Frequently Asked Questions"
+  },
+  "directAnswer": "A random game generator picks what to play next from 168 curated party, tabletop, co-op, indie, strategy, and solo games or your own custom backlog list. Filter by player count, session length, and platform, then draw without repeats using browser-local Web Crypto Fisher-Yates shuffling with zero server uploads.",
+  "features": [
+    "168 curated games across 6 categories: Party Icebreakers, Tabletop & Cards, Co-op & Puzzle, Indie Gems, Strategy & Versus, and Solo Chill",
+    "Multi-axis filters for player count (1, 2, 3–4, 5+), session length (under 15m, 30–60m, 60+m), and platform format",
+    "Custom Backlog mode supporting one title per line with optional weights such as Hades:3 and optional curated library merging",
+    "Session-wide played-game exclusion to draw without repeats plus private #games= hash links for squad sharing",
+    "Cryptographically secure Web Crypto Fisher-Yates and weighted CDF sampling with one-click copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Curated Library",
+      "value": "168 games · 6 categories"
+    },
+    {
+      "label": "Filter Axes",
+      "value": "Players · Duration · Platform"
+    },
+    {
+      "label": "Random Engine",
+      "value": "Web Crypto Fisher-Yates & CDF"
+    },
+    {
+      "label": "Privacy & Sharing",
+      "value": "100% local · #games= hash · CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose Curated Library or Custom Backlog",
+      "description": "Start in Curated Library mode to filter 168 built-in titles by category, player count, session length, and platform, or switch to Custom Backlog to paste your own games with optional weights like Hades:3."
+    },
+    {
+      "title": "Set draw count and repeat protection",
+      "description": "Select 1 pick for an instant decision or up to 10 picks to build a group shortlist. Keep Exclude already played checked so every draw removes previously picked titles until you reset."
+    },
+    {
+      "title": "Draw, share privately, or export",
+      "description": "Click Pick a Game to run a browser-local Web Crypto draw. Copy a private hash link to let friends draw from the same custom list, or export results to TXT and CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Deciding what game to play on solo evenings",
+      "description": "Stop scrolling endlessly through launchers after work by filtering the library to Solo and 30–60 minute sessions, letting unbiased randomness launch your evening in seconds."
+    },
+    {
+      "title": "Clearing libraries with a game backlog picker",
+      "description": "Paste unplayed PC, console, or tabletop titles into Backlog mode and assign higher weights to priority games so your queue shrinks without decision fatigue."
+    },
+    {
+      "title": "Hosting group nights with a party game picker",
+      "description": "Filter by 5+ players and No Props or Tabletop formats to surface crowd-pleasing icebreakers like Codenames, Wavelength, or Spyfall in under ten seconds."
+    },
+    {
+      "title": "Streaming challenges via a random video game picker",
+      "description": "Build a weighted viewer-voted shortlist, share the private hash link with moderators, and draw surprise games live on stream with zero repeats."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random game generator decide what game to play fairly?",
+      "answer": "The drawing engine uses browser-native window.crypto.getRandomValues() to drive Fisher-Yates shuffling for equal-odds pools and 53-bit cumulative distribution sampling when custom backlog weights are entered."
+    },
+    {
+      "question": "How do optional weights work in the game backlog picker?",
+      "answer": "Custom backlog lines accept plain titles or a weight suffix separated by a colon, comma, or pipe such as Hades:3. A weight of 3 gives that title three times the selection probability of a weight-1 entry."
+    },
+    {
+      "question": "Can I combine the curated library with my own list?",
+      "answer": "Backlog mode includes an optional checkbox that merges your currently filtered curated games at weight 1 alongside your pasted custom titles while deduplicating matching names."
+    },
+    {
+      "question": "How does played-game exclusion prevent duplicate picks?",
+      "answer": "Played-game tracking stores drawn game IDs in browser localStorage and filters them out of subsequent draws until you uncheck the option or click Reset played."
+    },
+    {
+      "question": "Are custom game lists uploaded when I create a share link?",
+      "answer": "Private share links encode your backlog into a client-side #games= URL fragment that browsers never send to web servers. An inline capture script strips the fragment before analytics load."
+    },
+    {
+      "question": "Does this game picker work offline for travel or game nights?",
+      "answer": "All 168 curated game records, filtering logic, and Web Crypto drawing routines are bundled offline in the page, so every filter and pick runs locally with zero external API calls."
+    }
+  ],
+  "guide": {
+    "title": "Game Night Player Size & Backlog Picker Reference",
+    "intro": "Choosing a game takes longer as group size grows because player count constrains both rules complexity and session pacing. Use this reference to match your headcount to the right filters and mode.",
+    "groupTableTitle": "Recommended Game Formats & Session Length by Player Group Size",
+    "colPlayers": "Group Size",
+    "colFormat": "Best Game Format",
+    "colDuration": "Target Length",
+    "colOnboarding": "Onboarding",
+    "colFilterCombo": "Recommended Filter Combo",
+    "groupRows": {
+      "solo": {
+        "players": "1 Player (Solo)",
+        "format": "Indie roguelikes, logic puzzles, cozy sims",
+        "duration": "10–45 min",
+        "onboarding": "Low to Medium",
+        "filterCombo": "Solo + Quick/Medium + PC/Mobile"
+      },
+      "duo": {
+        "players": "2 Players (Duo)",
+        "format": "Co-op story campaigns, head-to-head board duels",
+        "duration": "20–60 min",
+        "onboarding": "Low to Medium",
+        "filterCombo": "2 Players + Co-op/Tabletop"
+      },
+      "smallGroup": {
+        "players": "3–4 Players (Squad)",
+        "format": "Euro board games, 4-player co-op, tactical versus",
+        "duration": "30–75 min",
+        "onboarding": "Medium",
+        "filterCombo": "3–4 Players + Medium + Tabletop/PC"
+      },
+      "party": {
+        "players": "5+ Players (Party)",
+        "format": "Word deduction, verbal icebreakers, party screens",
+        "duration": "10–30 min",
+        "onboarding": "Very Low (under 2 min rules)",
+        "filterCombo": "5+ Players + Quick + Verbal/Tabletop"
+      }
+    },
+    "modeCompareTitle": "Curated Discovery Library vs. Custom Backlog Picker",
+    "modeCompareIntro": "Both modes use the same Web Crypto engine, but each solves a different kind of choice overload depending on who is playing.",
+    "modeColScenario": "Scenario",
+    "modeColCurated": "Curated Library Mode",
+    "modeColBacklog": "Custom Backlog Mode",
+    "modeRows": {
+      "soloBacklog": {
+        "scenario": "Solo Backlog Clearing",
+        "curated": "Surfaces fresh puzzle or indie ideas outside your usual genres",
+        "backlog": "Draws strictly from games you already own, with weights for top priorities"
+      },
+      "duoNight": {
+        "scenario": "Two-Player Date or Co-op Night",
+        "curated": "Filters to 2-player co-op or tabletop classics ready in minutes",
+        "backlog": "Combines both partners' picks into one shared shortlist with zero debate"
+      },
+      "groupParty": {
+        "scenario": "Squad & Party Game Nights",
+        "curated": "Instantly matches headcount, time budget, and available props",
+        "backlog": "Lets a squad share a #games= link of installed multiplayer titles"
+      }
+    },
+    "algoTitle": "Offline 168-Game Pool & Web Crypto Shuffling",
+    "algoBody": "The offline metadata pool stores 168 titles tagged by category, player headcount, duration, and platform. Unweighted pools execute unbiased Fisher-Yates shuffles via window.crypto.getRandomValues(), while weighted custom backlogs run sequential re-normalized 53-bit CDF draws without replacement.",
+    "privacyTitle": "Browser-Local Zero-Upload Privacy Boundary",
+    "privacyBody": "Your pasted backlog, custom weights, played-game history, and TXT/CSV exports stay strictly inside browser memory and localStorage. Shared squad links store encoded titles only in the #games= hash fragment, which is stripped before analytics run and never transmitted to any server.",
+    "relatedToolsPrompt": "Planning a full entertainment night? Try these companion pickers:",
+    "linkGameTitle": "Game Title Generator",
+    "linkMovieGenerator": "Random Movie Generator",
+    "linkSpinWheel": "Spin the Wheel",
+    "linkCharades": "Charades Generator"
+  },
+  "ui": {
+    "modeLabel": "Picker mode",
+    "modeCurated": "Curated Library (168)",
+    "modeBacklog": "Custom Backlog",
+    "poolCountBadge": "{count} ready / {total} matched",
+    "categoryLabel": "Category",
+    "resetFiltersButton": "Reset filters",
+    "filterAll": "All",
+    "categories": {
+      "party": "Party & Icebreakers",
+      "tabletop": "Tabletop & Cards",
+      "coop": "Co-op & Puzzle",
+      "indie": "Indie Gems",
+      "strategy": "Strategy & Versus",
+      "solo": "Solo Chill"
+    },
+    "playersLabel": "Players",
+    "players": {
+      "solo": "Solo (1)",
+      "duo": "Duo (2)",
+      "small": "Small (3–4)",
+      "party": "Party (5+)"
+    },
+    "durationLabel": "Session length",
+    "durations": {
+      "quick": "Quick (≤15 min)",
+      "medium": "Medium (30–60 min)",
+      "long": "Deep (60+ min)"
+    },
+    "formatLabel": "Platform & setup",
+    "formats": {
+      "verbal": "No Props (Verbal)",
+      "tabletop": "Board & Card",
+      "pcConsole": "PC & Console",
+      "mobile": "Mobile & Online"
+    },
+    "sharedLoadedNotice": "Loaded shared squad backlog privately from link hash.",
+    "backlogInputLabel": "Your game backlog (one per line, optional weight like Hades:3)",
+    "loadSampleButton": "Load sample",
+    "clearButton": "Clear",
+    "backlogPlaceholder": "Hades:3\nBalatro:2\nIt Takes Two\nCodenames\nHollow Knight",
+    "sampleBacklog": "Hades:3\nBalatro:2\nIt Takes Two:2\nStardew Valley\nSlay the Spire\nCodenames\nPortal 2 Co-op\nHollow Knight",
+    "backlogWeightHint": "{count} unique titles · Total weight {weight} (default weight = 1)",
+    "mergeCuratedLabel": "Also merge {count} matching curated library games (weight 1)",
+    "shareBacklogButton": "Copy private share link",
+    "shareCopied": "Share link copied!",
+    "shareError": "Add at least one game title (within size limit) to generate a share link.",
+    "drawCountLabel": "Games to pick",
+    "excludePlayedLabel": "Exclude already picked",
+    "resetPlayedButton": "Reset played ({count})",
+    "rollingLabel": "Picking…",
+    "pickOneButton": "Pick a Game",
+    "pickManyButton": "Pick {count} Games",
+    "emptyAfterPlayed": "Every matching game has already been picked. Click Reset played or widen your filters.",
+    "emptyBacklogPrompt": "Paste at least one game title above, or click Load sample to try Backlog mode.",
+    "emptyFilterMatch": "No curated games match all active filters. Click Reset filters to widen the pool.",
+    "resultsHeading": "Tonight's pick",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "tonightPickLabel": "Selected game",
+    "sourceCurated": "Curated",
+    "sourceCustom": "Backlog",
+    "weightBadge": "w={weight} · {share}",
+    "emptyState": "Choose your filters or paste your backlog on the left, then click Pick a Game for an unbiased Web Crypto draw.",
+    "recentHistoryLabel": "Recent draws",
+    "clearHistoryButton": "Clear history",
+    "exportHeader": "Random Game Generator — Selected Games",
+    "csvRank": "Rank",
+    "csvTitle": "Game Title",
+    "csvSource": "Source",
+    "csvCategory": "Category",
+    "csvPlayers": "Players",
+    "csvDuration": "Duration",
+    "csvWeight": "Weight"
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "name": "Générateur de jeux aléatoires",
+  "summary": "Choisissez votre prochain jeu parmi 168 titres sélectionnés ou votre propre backlog. Filtrez par joueurs, durée et plateforme avec Web Crypto en local.",
+  "seoKeywords": {
+    "primary": "générateur de jeux",
+    "secondary": [
+      "quel jeu jouer",
+      "liste de jeux backlog",
+      "jeux de soirée",
+      "tirage au sort jeu"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de jeux aléatoires — 168 titres & backlog",
+    "description": "Générateur de jeux gratuit avec 168 titres classés et un sélecteur de backlog pondéré. Filtrez par joueurs, durée ou plateforme et tirez via Web Crypto."
+  },
+  "title": "Générateur de jeux aléatoires",
+  "subtitle": "Explorez 168 titres sélectionnés dans 6 catégories ou collez votre liste personnelle pondérée pour tirer au sort équitablement dans votre navigateur.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du générateur de jeux",
+    "howTo": "Comment utiliser le générateur de jeux",
+    "useCases": "Cas pratiques pour soirées et backlog",
+    "faq": "Questions fréquentes"
+  },
+  "directAnswer": "Un générateur de jeux choisit à quoi jouer parmi 168 titres classés en soirées, société, coop, indépendant, stratégie et solo, ou depuis votre propre liste backlog. Filtrez par nombre de joueurs, durée et plateforme, puis effectuez un tirage sans répétition via Web Crypto Fisher-Yates en local sans aucun envoi serveur.",
+  "features": [
+    "168 jeux sélectionnés en 6 catégories : brise-glace de soirée, société et cartes, coop et énigmes, pépites indés, stratégie et solo détente",
+    "Filtres combinables par nombre de joueurs (1, 2, 3–4, 5+), durée de partie (15 min max, 30–60 min, 60+ min) et support",
+    "Mode Backlog personnalisé acceptant un titre par ligne avec poids optionnel comme Hades:3 et fusion possible avec la bibliothèque",
+    "Exclusion des jeux déjà tirés pour éviter les doublons et lien privé #games= afin de partager la liste avec votre groupe",
+    "Mélange Fisher-Yates et tirage pondéré via window.crypto.getRandomValues() avec copie rapide et export TXT ou CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Bibliothèque",
+      "value": "168 jeux · 6 catégories"
+    },
+    {
+      "label": "Axes de filtre",
+      "value": "Joueurs · Durée · Support"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Web Crypto Fisher-Yates"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100% local · #games= · CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir la bibliothèque ou votre backlog",
+      "description": "Commencez dans la bibliothèque pour filtrer 168 titres par catégorie, joueurs, durée et support, ou passez en mode Backlog pour coller vos jeux avec poids optionnels comme Hades:3."
+    },
+    {
+      "title": "Régler le nombre de tirages et l'exclusion",
+      "description": "Choisissez 1 jeu pour trancher aussitôt ou jusqu'à 10 titres pour créer une sélection à voter. Gardez l'exclusion des jeux déjà tirés cochée afin d'éviter toute répétition."
+    },
+    {
+      "title": "Tirer, partager en privé ou exporter",
+      "description": "Cliquez sur Tirer un jeu pour lancer une sélection Web Crypto locale. Copiez le lien privé par fragment pour vos amis ou exportez la liste en TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Décider à quel jeu jouer en soirée solo",
+      "description": "Arrêtez de parcourir vos lanceurs sans fin après le travail : filtrez sur Solo et 30–60 minutes pour laisser un tirage impartial lancer votre partie en quelques secondes."
+    },
+    {
+      "title": "Réduire sa liste de jeux backlog PC et console",
+      "description": "Collez vos titres achetés mais jamais lancés dans le mode Backlog et attribuez un poids supérieur aux priorités afin d'avancer sans fatigue décisionnelle."
+    },
+    {
+      "title": "Animer un groupe avec des jeux de soirée",
+      "description": "Filtrez sur 5+ joueurs et Sans matériel ou Société pour faire ressortir en un instant Codenames, Wavelength ou Spyfall lors d'une soirée improvisée."
+    },
+    {
+      "title": "Organiser un tirage au sort jeu entre amis ou en stream",
+      "description": "Préparez une liste pondérée des propositions du groupe, partagez le lien privé #games= et tirez des défis surprises sans jamais retomber deux fois sur le même titre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce générateur de jeux décide-t-il équitablement à quel jeu jouer ?",
+      "answer": "Le moteur aléatoire s'appuie sur window.crypto.getRandomValues() pour exécuter un mélange de Fisher-Yates uniforme sur les listes égales et un tirage pondéré 53 bits sans remise dès que des poids sont définis."
+    },
+    {
+      "question": "Comment utiliser les poids dans une liste de jeux backlog ?",
+      "answer": "Chaque ligne accepte un titre simple de poids 1 par défaut ou un suffixe numérique après deux-points, virgule ou barre verticale tel que Hades:3, ce qui triple ses chances par rapport à un poids 1."
+    },
+    {
+      "question": "Peut-on combiner sa liste personnelle avec la bibliothèque intégrée ?",
+      "answer": "Le mode Backlog propose une case à cocher qui fusionne les titres filtrés de la bibliothèque au poids 1 avec vos propres entrées tout en supprimant les doublons."
+    },
+    {
+      "question": "Comment l'exclusion empêche-t-elle un doublon lors du tirage au sort jeu ?",
+      "answer": "Le suivi des jeux déjà tirés enregistre les identifiants dans le localStorage du navigateur et les écarte des tirages suivants jusqu'à réinitialisation manuelle."
+    },
+    {
+      "question": "Les listes partagées par lien sont-elles envoyées sur un serveur ?",
+      "answer": "Les liens de partage privés encodent la liste dans un fragment #games= strictement local que le navigateur ne transmet jamais au serveur, puis un script intégré le retire avant les outils de mesure."
+    },
+    {
+      "question": "Peut-on choisir des jeux de soirée hors ligne en voyage ?",
+      "answer": "Les 168 fiches de jeux, la logique de filtrage et les routines Web Crypto sont incluses hors ligne dans la page, permettant un fonctionnement local sans appel réseau externe."
+    }
+  ],
+  "guide": {
+    "title": "Guide des tailles de groupe et du sélecteur de backlog",
+    "intro": "Choisir un jeu prend plus de temps lorsque le groupe s'agrandit, car le nombre de participants dicte la complexité des règles et le rythme des tours. Appuyez-vous sur ce tableau de référence.",
+    "groupTableTitle": "Formats recommandés et durée idéale selon 4 tailles de groupe",
+    "colPlayers": "Taille du groupe",
+    "colFormat": "Meilleur format de jeu",
+    "colDuration": "Durée conseillée",
+    "colOnboarding": "Prise en main",
+    "colFilterCombo": "Filtres recommandés",
+    "groupRows": {
+      "solo": {
+        "players": "1 joueur (Solo)",
+        "format": "Roguelikes indés, casse-têtes logiques, jeux détente",
+        "duration": "10–45 min",
+        "onboarding": "Faible à moyenne",
+        "filterCombo": "Solo + Rapide/Moyen + PC/Mobile"
+      },
+      "duo": {
+        "players": "2 joueurs (Duo)",
+        "format": "Campagnes coopératives, duels de plateau ou cartes",
+        "duration": "20–60 min",
+        "onboarding": "Faible à moyenne",
+        "filterCombo": "2 joueurs + Coop/Société"
+      },
+      "smallGroup": {
+        "players": "3–4 joueurs (Escouade)",
+        "format": "Jeux de plateau modernes, coop à 4, stratégie",
+        "duration": "30–75 min",
+        "onboarding": "Moyenne (5–10 min)",
+        "filterCombo": "3–4 joueurs + Moyen + Société/PC"
+      },
+      "party": {
+        "players": "5+ joueurs (Soirée)",
+        "format": "Déduction verbale, jeux d'ambiance, écrans partagés",
+        "duration": "10–30 min",
+        "onboarding": "Très faible (moins de 2 min)",
+        "filterCombo": "5+ joueurs + Rapide + Sans matériel/Société"
+      }
+    },
+    "modeCompareTitle": "Bibliothèque de découverte vs. Sélecteur de backlog personnel",
+    "modeCompareIntro": "Les deux modes partagent le même moteur Web Crypto mais répondent à des formes différentes d'indécision selon les participants.",
+    "modeColScenario": "Contexte",
+    "modeColCurated": "Mode Bibliothèque intégrée",
+    "modeColBacklog": "Mode Backlog personnalisé",
+    "modeRows": {
+      "soloBacklog": {
+        "scenario": "Vider son backlog en solo",
+        "curated": "Fait découvrir des puzzles ou titres indés hors de vos habitudes",
+        "backlog": "Pioche uniquement dans vos jeux possédés avec poids prioritaires"
+      },
+      "duoNight": {
+        "scenario": "Soirée à deux ou coop",
+        "curated": "Filtre en quelques secondes les classiques coopératifs ou duels",
+        "backlog": "Réunit les envies des deux joueurs dans une même liste impartiale"
+      },
+      "groupParty": {
+        "scenario": "Soirée amis et multijoueur",
+        "curated": "Adapte instantanément les idées au nombre de présents et au matériel",
+        "backlog": "Partage un lien #games= regroupant les jeux installés par toute l'équipe"
+      }
+    },
+    "algoTitle": "Base hors ligne de 168 jeux et mélange Web Crypto",
+    "algoBody": "L'outil embarque hors ligne 168 jeux indexés par catégorie, nombre de joueurs, durée et support, avec fusion dédoublonnée possible pour vos propres listes. Les tirages uniformes exécutent un mélange de Fisher-Yates via window.crypto.getRandomValues() et les listes pondérées utilisent une distribution cumulative 53 bits sans remise.",
+    "privacyTitle": "Traitement 100 % local sans envoi de données",
+    "privacyBody": "Votre backlog collé, vos poids personnalisés, l'historique des jeux tirés et vos exports TXT ou CSV demeurent exclusivement dans la mémoire du navigateur et le localStorage. Les liens #games= ne transitent jamais par un serveur et sont nettoyés avant les scripts statistiques.",
+    "relatedToolsPrompt": "Vous organisez toute une soirée loisirs ? Essayez aussi ces outils :",
+    "linkGameTitle": "Générateur de titres de jeu",
+    "linkMovieGenerator": "Générateur de films aléatoires",
+    "linkSpinWheel": "Roue de la chance",
+    "linkCharades": "Générateur de mimes"
+  },
+  "ui": {
+    "modeLabel": "Mode de tirage",
+    "modeCurated": "Bibliothèque (168)",
+    "modeBacklog": "Backlog perso",
+    "poolCountBadge": "{count} prêts / {total} correspondants",
+    "categoryLabel": "Catégorie",
+    "resetFiltersButton": "Réinitialiser les filtres",
+    "filterAll": "Tout",
+    "categories": {
+      "party": "Soirée & Brise-glace",
+      "tabletop": "Société & Cartes",
+      "coop": "Coop & Énigmes",
+      "indie": "Pépites indés",
+      "strategy": "Stratégie & Versus",
+      "solo": "Solo détente"
+    },
+    "playersLabel": "Joueurs",
+    "players": {
+      "solo": "Solo (1)",
+      "duo": "Duo (2)",
+      "small": "Groupe (3–4)",
+      "party": "Soirée (5+)"
+    },
+    "durationLabel": "Durée d'une partie",
+    "durations": {
+      "quick": "Rapide (≤15 min)",
+      "medium": "Moyenne (30–60 min)",
+      "long": "Longue (60+ min)"
+    },
+    "formatLabel": "Support & matériel",
+    "formats": {
+      "verbal": "Sans matériel (oral)",
+      "tabletop": "Plateau & Cartes",
+      "pcConsole": "PC & Console",
+      "mobile": "Mobile & En ligne"
+    },
+    "sharedLoadedNotice": "Liste de groupe chargée localement depuis le lien privé.",
+    "backlogInputLabel": "Votre backlog (un titre par ligne, poids optionnel ex. Hades:3)",
+    "loadSampleButton": "Charger un exemple",
+    "clearButton": "Effacer",
+    "backlogPlaceholder": "Hades:3\nBalatro:2\nIt Takes Two\nCodenames\nHollow Knight",
+    "sampleBacklog": "Hades:3\nBalatro:2\nIt Takes Two:2\nStardew Valley\nSlay the Spire\nCodenames\nPortal 2 Co-op\nHollow Knight",
+    "backlogWeightHint": "{count} titres uniques · Poids total {weight} (poids par défaut = 1)",
+    "mergeCuratedLabel": "Fusionner aussi les {count} jeux filtrés de la bibliothèque (poids 1)",
+    "shareBacklogButton": "Copier le lien privé",
+    "shareCopied": "Lien copié !",
+    "shareError": "Ajoutez au moins un titre (dans la limite de taille) pour créer un lien.",
+    "drawCountLabel": "Nombre de jeux à tirer",
+    "excludePlayedLabel": "Exclure les jeux déjà tirés",
+    "resetPlayedButton": "Réinitialiser ({count})",
+    "rollingLabel": "Tirage en cours…",
+    "pickOneButton": "Tirer un jeu",
+    "pickManyButton": "Tirer {count} jeux",
+    "emptyAfterPlayed": "Tous les jeux correspondants ont déjà été tirés. Réinitialisez les exclusions ou élargissez vos filtres.",
+    "emptyBacklogPrompt": "Collez au moins un titre ci-dessus ou cliquez sur Charger un exemple.",
+    "emptyFilterMatch": "Aucun jeu intégré ne correspond à tous ces filtres. Cliquez sur Réinitialiser les filtres.",
+    "resultsHeading": "Sélection du soir",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "tonightPickLabel": "Jeu sélectionné",
+    "sourceCurated": "Bibliothèque",
+    "sourceCustom": "Backlog",
+    "weightBadge": "p={weight} · {share}",
+    "emptyState": "Réglez vos filtres ou collez votre liste à gauche, puis lancez un tirage Web Crypto impartial.",
+    "recentHistoryLabel": "Tirages récents",
+    "clearHistoryButton": "Vider l'historique",
+    "exportHeader": "Générateur de jeux aléatoires — Jeux sélectionnés",
+    "csvRank": "Rang",
+    "csvTitle": "Titre",
+    "csvSource": "Source",
+    "csvCategory": "Catégorie",
+    "csvPlayers": "Joueurs",
+    "csvDuration": "Durée",
+    "csvWeight": "Poids"
+  }
+}
