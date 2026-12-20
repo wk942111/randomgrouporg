@@ -1,0 +1,254 @@
+{
+  "name": "Draftlotteri Simulator",
+  "summary": "Simulera NBA-, NHL-, MLB- och egna fantasy-draftlotterier med omvänd avslöjning, 10 000 lokala Monte Carlo-körningar, privat hashlänk och CSV-export.",
+  "seoKeywords": {
+    "primary": "draftlotteri simulator",
+    "secondary": [
+      "viktat draftlotteri",
+      "draftlotteri odds",
+      "fantasy draftlotteri",
+      "pingisbollslotteri"
+    ]
+  },
+  "meta": {
+    "title": "Draftlotteri Simulator — NBA, NHL, MLB & Fantasy Odds",
+    "description": "Gratis draftlotteri simulator för NBA, NHL, MLB och fantasy. Avslöja val baklänges, kör 10 000 lokala Monte Carlo-simuleringar och exportera CSV direkt."
+  },
+  "title": "Draftlotteri Simulator",
+  "subtitle": "Kör officiella NBA-, NHL-, MLB- eller egna viktade ligalotterier med omvänd kuvertavslöjning och lokal Monte Carlo-värmekarta över 10 000 omgångar.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Draftlotteri Simulator",
+    "howTo": "Så kör du ett viktat draftlotteri",
+    "useCases": "Populära sport- och fantasy draftlotteri scenarier",
+    "faq": "Vanliga frågor om draftlotteri odds"
+  },
+  "directAnswer": "En draftlotteri simulator tilldelar toppval med viktad dragning utan återläggning och lokal Web Crypto-slump i webbläsaren. Välj NBA (14 lag, topp 4 lottas), NHL (16 lag, max 10 placeringars hopp), MLB (18 lag, topp 6) eller egna fantasyvikter, avslöja baklänges eller kör 10 000 lokala Monte Carlo-simuleringar.",
+  "features": [
+    "Officiella mallar för NBA (14 lag, 14,0 % för de 3 sämsta), NHL (16 lag, max +10 hopp), MLB (18 lag, topp 6) samt egna fantasypooler (2–30 lag)",
+    "Direkt full simulering samt tv-liknande omvänd avslöjning från sista val till #1 med fyra pingisbollsnummer och tydliga upp-/nedflyttningsmärken",
+    "Lokal Monte Carlo-motor med 10 000 körningar som beräknar empiriska Pick #1-, Top 3-, Top 4-, medelval- och golvsannolikheter på millisekunder",
+    "Kryptografiskt säker dragning utan återläggning via window.crypto.getRandomValues() med villkorlig hoppgräns-validering helt utan modulobias",
+    "Integritetssäker hashlänk (#lottery=) för delning av egna ligavikter samt CSV-export med ett klick för både draftordning och värmekarta"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ligamallar",
+      "value": "NBA (14) · NHL (16) · MLB (18) · Egen (2–30)"
+    },
+    {
+      "label": "Monte Carlo-motor",
+      "value": "10 000 lokala webbläsarkörningar per klick"
+    },
+    {
+      "label": "Slumpkälla",
+      "value": "Web Crypto getRandomValues() · utan bias"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100 % lokalt i webbläsaren · Hash & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj ligamall eller justera antal bollar",
+      "description": "Välj NBA, NHL, MLB eller Egen Fantasy för att ladda kombinationerna. Lägg till eller ta bort 2 till 30 lag och ställ in bollar, lottade val och hoppgräns."
+    },
+    {
+      "title": "Simulera allt direkt eller avslöja baklänges",
+      "description": "Klicka Simulera alla val för omedelbar draftordning, eller starta Omvänd avslöjning för att öppna kuverten ett i taget från sista plats upp till #1."
+    },
+    {
+      "title": "Kör 10 000 Monte Carlo-simuleringar och dela",
+      "description": "Klicka Kör 10 000 simuleringar för den empiriska värmekartan över Pick #1, Top 3, Top 4 och golv, kopiera sedan din privata hashlänk eller exportera CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Fantasy draftlotteri för dynasty- och keeper-ligor",
+      "description": "Ge lag utanför slutspel fler lotteribollar för att motverka tanking, avslöja valen live i ligasamtalet och dela exakt samma pool via privat hashlänk."
+    },
+    {
+      "title": "Analys av draftlotteri odds inom proffsidrott",
+      "description": "Jämför hur NBA:s platta 14,0 %, NHL:s 10-platsers hoppgräns och MLB:s sex lottade val formar förväntade utfall över 10 000 simulerade säsonger."
+    },
+    {
+      "title": "Transparent viktat draftlotteri i livesändningar",
+      "description": "Skapa spänning i esport-, brädspels- eller jobbligor med omvänd kuvertavslöjning som visar seed-förflyttning och fyrabollskombinationer i realtid."
+    },
+    {
+      "title": "Statistiklektioner med pingisbollslotteri",
+      "description": "Demonstrera viktad dragning utan återläggning och de stora talens lag genom att jämföra en enskild dragning med 10 000 Monte Carlo-simuleringar."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur beräknar denna draftlotteri simulator ett viktat draftlotteri?",
+      "answer": "Simulatorn kör diskret viktad dragning utan återläggning med säkra Web Crypto-heltal. Varje omgång drar i proportion till återstående bollar och placerar övriga lag strikt efter omvänd tabellordning."
+    },
+    {
+      "question": "Hur fungerar NHL-regeln om maximalt 10 placeringars hopp?",
+      "answer": "I NHL-mallen begränsar en villkorlig validerare varje lotterivinnare till högst 10 placeringars klättring från sin seed. Om seed #12–#16 vinner första dragningen flyttar laget upp 10 steg medan seed #1 behåller val #1."
+    },
+    {
+      "question": "Hur exakta är draftlotteri odds från 10 000 Monte Carlo-körningar?",
+      "answer": "Tiotusen oberoende lokala körningar ger empiriska procent för Pick #1, Top 3, Top 4 och golv som konvergerar mycket nära exakta analytiska sannolikheter, oftast inom några tiondels procentenheter."
+    },
+    {
+      "question": "Kan ligaledare dela ett eget fantasy draftlotteri med alla medlemmar?",
+      "answer": "Ligaledare kan redigera upp till 30 lagnamn, bollvikter, lottade val och hoppgräns samt kopiera en privat hashlänk (#lottery=...) som varje medlem öppnar lokalt."
+    },
+    {
+      "question": "Skickas laglistor eller vikter för pingisbollslotteri till någon server?",
+      "answer": "Alla enskilda dragningar, 10 000 Monte Carlo-körningar, privata hashlänkar och CSV-nedladdningar körs uteslutande i webbläsarens minne via window.crypto.getRandomValues() helt utan serveruppladdning."
+    }
+  ],
+  "guide": {
+    "title": "Regel- och Algoritmreferens för Draftlotteri Simulator",
+    "intro": "Jämför officiella NBA-, NHL-, MLB- och fantasymallar tillsammans med dragningsmodeller, hoppgränsvalidering och lokala Web Crypto-integritetsgarantier.",
+    "rulesTableTitle": "Jämförelse av Draftlotteriregler: NBA, NHL, MLB & Fantasy",
+    "colLeague": "Ligamall",
+    "colTeams": "Lag",
+    "colDrawnPicks": "Lottade Val",
+    "colWorstOdds": "#1-Odds (Sämst)",
+    "colJumpLimit": "Max Hopp / Följdregel",
+    "leagues": {
+      "nba": {
+        "name": "NBA Draftlotteri",
+        "jumpLimit": "Ingen hoppgräns (alla 14 kan nå Top 4); de 3 sämsta delar 14,0 %"
+      },
+      "nhl": {
+        "name": "NHL Draftlotteri",
+        "jumpLimit": "Max 10 placeringars hopp per dragning; högst 2 lottlyft på 5 år"
+      },
+      "mlb": {
+        "name": "MLB Draftlotteri",
+        "jumpLimit": "Ingen hoppgräns i Top 6; årsvisa följdbegränsningar vid intäktsdelning"
+      },
+      "custom": {
+        "name": "Egen Fantasyliga",
+        "oddsLabel": "Valfritt",
+        "jumpLimit": "Valfri hoppgräns (Obegränsat eller 4–12 platser) med redigerbara bollar"
+      }
+    },
+    "compareTableTitle": "Viktat Lotteri vs Jämn Slumpning vs Fast Omvänd Tabell",
+    "compareTableIntro": "Arrangörer balanserar skydd mot tanking och sportslig jämnhet genom att bestämma hur starkt tabellen styr toppvalen.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColWeighted": "Viktat Pingisbollslotteri",
+    "compareColUniform": "Jämn Slumpmässig Blandning",
+    "compareColInverse": "Fast Omvänd Tabell",
+    "compareRows": {
+      "mechanism": {
+        "label": "Urvalsregel",
+        "weighted": "Viktad dragning utan återläggning för topp k, därefter seed-ordning",
+        "uniform": "Lika 1 / N chans för varje lag på samtliga draftplatser",
+        "inverse": "Deterministisk ordning från sämst till bäst utan slump"
+      },
+      "antiTanking": {
+        "label": "Skydd mot Tanking",
+        "weighted": "Starkt — plattar ut bottenoddsen så förluster aldrig garanterar #1",
+        "uniform": "Maximalt — tabellplacering ger noll fördel i lottningen",
+        "inverse": "Inget — uppmuntrar avsiktliga förluster i slutet av säsongen"
+      },
+      "fairness": {
+        "label": "Konkurrensbalans",
+        "weighted": "Balanserad — svagaste lagen behåller bästa genomsnittliga val",
+        "uniform": "Volatil — lag nära slutspel vinner #1 lika ofta som jumbon",
+        "inverse": "Förutsägbar — svagaste truppen får alltid högsta talangen"
+      },
+      "bestFor": {
+        "label": "Bästa Användning",
+        "weighted": "Proffsligor, dynasty fantasy och fleråriga keeper-ligor",
+        "uniform": "Årliga redraft-ligor och enstaka vänskapsdrafter",
+        "inverse": "Korta ensäsongsligor utan långsiktig tankingrisk"
+      }
+    },
+    "algorithmTitle": "Viktad Utan-Återläggning & Hoppgränsmotor",
+    "algorithmBody": "Varje omgång kör diskret viktad dragning utan återläggning bland återstående lag. Med aktiv hoppgräns (som NHL:s 10 platser) begränsar valideraren stora hopp till seed minus gräns medan högst seedade återstående lag behåller topplatsen.",
+    "privacyTitle": "Web Crypto-slump & Noll Uppladdning",
+    "privacyBody": "Både omvänd avslöjning och 10 000 Monte Carlo-körningar hämtar obiaserade heltal direkt via window.crypto.getRandomValues() i webbläsaren. Egna laglistor och hashlänkar når aldrig en fjärrserver.",
+    "relatedToolsPrompt": "Utforska relaterade draft- och viktade urvalsverktyg:",
+    "linkDraftOrder": "Draftordning Generator",
+    "linkNbaDraft": "NBA Draft Simulator",
+    "linkWeightedPicker": "Viktad Slumpväljare",
+    "linkRafflePicker": "Lotterivinnare Väljare"
+  },
+  "ui": {
+    "presetHeading": "Ligamall för lotteri",
+    "preset_nba_title": "NBA",
+    "preset_nba_desc": "14 lag · Topp 4 lottas",
+    "preset_nhl_title": "NHL",
+    "preset_nhl_desc": "16 lag · Max +10 hopp",
+    "preset_mlb_title": "MLB",
+    "preset_mlb_desc": "18 lag · Topp 6 lottas",
+    "preset_custom_title": "Fantasy",
+    "preset_custom_desc": "Egna vikter & gränser",
+    "presetNbaShort": "NBA-lag",
+    "presetNhlShort": "NHL-lag",
+    "presetMlbShort": "MLB-lag",
+    "presetCustomShort": "Fantasylag",
+    "presetTeamName": "{league} #{seed}",
+    "drawnPicksLabel": "Lottade toppval",
+    "maxJumpLabel": "Max hopp uppåt",
+    "maxJumpUnlimited": "Obegränsat hopp",
+    "maxJumpSpots": "Max +{spots} platser",
+    "poolSummaryLabel": "Aktiv bollpool",
+    "poolSummaryValue": "{teams} lag · {balls} bollar",
+    "simulateAllButton": "Simulera Alla Val",
+    "startReverseRevealButton": "Omvänd Avslöjning (#N → #1)",
+    "revealNextPickButton": "Avslöja Val #{pick}",
+    "revealRemainingButton": "Avslöja Resten",
+    "monteCarloButton": "Kör 10 000 Simuleringar",
+    "shareConfigButton": "Kopiera Delningslänk",
+    "shareCopiedButton": "Länk Kopierad!",
+    "sharedBanner": "Laddade delad egen ligakonfiguration från din privata hashlänk.",
+    "resetPresetButton": "Återställ NBA",
+    "errorMinTeams": "Lägg till minst 2 lag för att köra en lotterisimulering.",
+    "errorZeroBalls": "Tilldela minst 1 boll till ett eller flera lag före simulering.",
+    "errorShareFailed": "Kunde inte koda delningslänken. Håll lagnamnen korta.",
+    "liveSimulatedAll": "Draftlotteri klart för {count} lag. Val #1 går till {winner}.",
+    "liveRevealedPick": "Avslöjade val #{pick}: {team}.",
+    "liveMonteCarloDone": "Körde {trials} lokala Monte Carlo-simuleringar på {ms} ms.",
+    "liveShareCopied": "Privat hashlänk kopierad till urklipp.",
+    "poolEditorHeading": "Lotterilag & pingisbollar",
+    "addTeamButton": "+ Lägg till lag",
+    "teamNameAria": "Namn på lag {seed}",
+    "teamBallsAria": "Bollar för lag {seed}",
+    "removeTeamAria": "Ta bort lag {seed}",
+    "resultsHeading": "Simulerad draftordning",
+    "revealProgress": "Avslöjade {revealed} av {total} val (omvänd ordning)",
+    "resultsCompleteSummary": "{teams} val klara · Topp {drawn} avgjorda i lotteri",
+    "exportOrderCsvButton": "Exportera Ordning CSV",
+    "emptyBoardTitle": "Redo att dra pingisbollar",
+    "emptyBoardHint": "Klicka Simulera Alla Val för omedelbar ordning, Omvänd Avslöjning för kuvertöppning bakifrån, eller Kör 10 000 Simuleringar för värmekarta.",
+    "colPick": "Val",
+    "colTeam": "Lag",
+    "colMove": "Diff",
+    "colOdds": "#1-Odds",
+    "colPingPong": "Bollkod",
+    "seedShort": "Seed #{seed}",
+    "jumpCapTag": "Hopp begränsat",
+    "envelopeHidden": "Förseglat kuvert…",
+    "retainedTopTag": "Behöll toppen",
+    "standingsSlotTag": "Tabellordning",
+    "mcHeading": "10 000-Körningars Monte Carlo-värmekarta",
+    "mcSubheading": "{trials} lokala Web Crypto-simuleringar klara på {ms} ms",
+    "exportMcCsvButton": "Exportera Värmekarta CSV",
+    "mcColTeam": "Lag",
+    "mcColBalls": "Bollar",
+    "mcColPick1": "Val #1",
+    "mcColTop3": "Top 3",
+    "mcColTop4": "Top 4",
+    "mcColAvgPick": "Snittval",
+    "mcColFloor": "Golv (Sämst)",
+    "csvPick": "Val",
+    "csvTeam": "Lag",
+    "csvSeed": "Start-seed",
+    "csvBalls": "Bollar",
+    "csvOdds": "Bas #1-Odds (%)",
+    "csvMovement": "Förflyttning",
+    "csvLotteryHit": "Lotterivinst",
+    "csvCombo": "Kombination",
+    "csvYes": "Ja",
+    "csvNo": "Nej"
+  }
+}

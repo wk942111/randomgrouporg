@@ -1,0 +1,254 @@
+{
+  "name": "ドラフトロッタリーシミュレーター",
+  "summary": "NBA・NHL・MLB・カスタムファンタジーリーグの指名順抽選を再現。逆順公開、10,000回ローカルモンテカルロ確率ヒートマップ、プライバシーハッシュ共有、CSV出力に対応。",
+  "seoKeywords": {
+    "primary": "ドラフトロッタリー",
+    "secondary": [
+      "NBAドラフト抽選",
+      "指名順シミュレーション",
+      "ファンタジーリーグ抽選",
+      "ピンポン玉抽選"
+    ]
+  },
+  "meta": {
+    "title": "ドラフトロッタリーシミュレーター — NBAドラフト抽選・NHL・MLB確率",
+    "description": "無料のドラフトロッタリーシミュレーター。NBAドラフト抽選、NHL最大10順位ジャンプ制限、MLB18球団とカスタム配分に対応し、逆順公開と10,000回試行をローカル実行。"
+  },
+  "title": "ドラフトロッタリーシミュレーター",
+  "subtitle": "NBA・NHL・MLBおよびカスタム加重プールで、下位からの逆順公開と10,000回ブラウザローカル・モンテカルロ確率ヒートマップを瞬時に実行できます。",
+  "sectionTitles": {
+    "quickFacts": "ドラフトロッタリーシミュレーター主要仕様",
+    "howTo": "加重指名順シミュレーションの手順",
+    "useCases": "スポーツ・ファンタジーリーグ抽選の活用例",
+    "faq": "NBAドラフト抽選とルールよくある質問"
+  },
+  "directAnswer": "ドラフトロッタリーシミュレーターは、ブラウザローカルのWeb Crypto乱数と非復元加重サンプリングで公平な指名順を決定するツールです。NBA（14球団・上位4位抽選）、NHL（16球団・最大10位ジャンプ制限）、MLB（18球団・上位6位抽選）やカスタムファンタジー配分に対応し、逆順公開と10,000回モンテカルロ試行をローカルで実行できます。",
+  "features": [
+    "NBA（14球団・下位3球団各14.0%）、NHL（16球団・最大10位制限）、MLB（18球団・上位6位）、2〜30球団のカスタムを搭載",
+    "一括実行に加え最下位から1位へ向かう逆順公開モードを搭載し、4球のピンポン玉番号と変動バッジを表示",
+    "ローカルの10,000回モンテカルロエンジンが数ミリ秒で全体1位・Top3・Top4・平均順位・下限の実測ヒートマップを算出",
+    "window.crypto.getRandomValues()による非復元加重サンプリングとジャンプ上限検証器でバイアスを排除",
+    "プライバシーハッシュリンク（#lottery=）での設定共有と指名順・ヒートマップのCSV出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "内蔵テンプレート",
+      "value": "NBA (14) · NHL (16) · MLB (18) · カスタム (2–30)"
+    },
+    {
+      "label": "モンテカルロ試行",
+      "value": "ローカル10,000回独立シミュレーション"
+    },
+    {
+      "label": "乱数エンジン",
+      "value": "Web Crypto getRandomValues() · 非復元加重"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100%ブラウザ完結 · ハッシュ共有 & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "テンプレート選択またはボール数編集",
+      "description": "NBA・NHL・MLBまたはカスタムを選び、2〜30球団の追加・削除、ボール数、抽選枠数やジャンプ上限を調整します。"
+    },
+    {
+      "title": "一括シミュレートまたは逆順公開",
+      "description": "一括実行で全順位を即表示するか、逆順公開で最下位から1位まで1つずつ封筒を開き変動とピンポン玉番号を確認します。"
+    },
+    {
+      "title": "10,000回検証と共有・CSV出力",
+      "description": "10,000回モンテカルロで実測確率ヒートマップを確認し、プライバシー共有リンクのコピーやCSV出力を行います。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "ダイナスティ向けファンタジーリーグ抽選",
+      "description": "プレーオフ不参加チームに段階配分を与えてタンキングを防ぎ、逆順公開後にハッシュリンクで共有できます。"
+    },
+    {
+      "title": "NBAドラフト抽選と主要リーグ比較",
+      "description": "NBA均等14.0%、NHLの10位制限、MLB上位6位抽選が10,000試行の期待順位に与える差を比較できます。"
+    },
+    {
+      "title": "透明性の高い指名順シミュレーション配信",
+      "description": "eスポーツや社内ドラフト会議で最終枠から1位まで逆順開票し、順位ジャンプと4球コードを演出できます。"
+    },
+    {
+      "title": "統計授業でのピンポン玉抽選実験",
+      "description": "単発抽選のばらつきと10,000回試行の収束を対比し、非復元加重サンプリングと大数の法則を学べます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このドラフトロッタリーはNBAドラフト抽選をどう計算しますか？",
+      "answer": "非復元加重エンジンはWeb Crypto乱数整数を用いて残存ボール比率で当選球団を選び、残りの枠をシード順に確定します。"
+    },
+    {
+      "question": "NHLの最大10順位ジャンプ制限はどう機能しますか？",
+      "answer": "NHLプリセットの条件付き検証器は当選球団の繰り上げ幅を最大10順位に抑え、12〜16位当選時は1位シードが全体1位を保持します。"
+    },
+    {
+      "question": "10,000回モンテカルロの指名順シミュレーション精度は？",
+      "answer": "ブラウザ内の10,000回独立試行により、全体1位・Top3・Top4・下限の実測値は理論確率へコンマ数%以内で収束します。"
+    },
+    {
+      "question": "ファンタジーリーグ抽選のカスタム設定は共有できますか？",
+      "answer": "コミッショナーは最大30球団のボール数と上限を設定後、#lottery=リンクをコピーして全員にローカル復元させられます。"
+    },
+    {
+      "question": "チーム名やピンポン玉抽選の配分はサーバーに送信されますか？",
+      "answer": "単発抽選、10,000回計算、ハッシュ生成、CSV出力はすべてwindow.crypto.getRandomValues()でブラウザ内に完結し外部送信はゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "ドラフトロッタリー制度比較とアルゴリズム",
+    "intro": "NBA・NHL・MLB・カスタムの各仕様と非復元加重サンプリング、ジャンプ上限、ブラウザ完結の安全境界を解説します。",
+    "rulesTableTitle": "NBA / NHL / MLB・カスタム規定パラメータ比較表",
+    "colLeague": "テンプレート",
+    "colTeams": "球団数",
+    "colDrawnPicks": "抽選枠",
+    "colWorstOdds": "最下位1位確率",
+    "colJumpLimit": "最大ジャンプ・連続制限",
+    "leagues": {
+      "nba": {
+        "name": "NBA ロッタリー",
+        "jumpLimit": "上限なし（全14球団がTop4可能）。下位3球団各14.0%"
+      },
+      "nhl": {
+        "name": "NHL ロッタリー",
+        "jumpLimit": "最大10順位上昇まで。5年間で上昇は最大2回"
+      },
+      "mlb": {
+        "name": "MLB ロッタリー",
+        "jumpLimit": "Top6上限なし。収益分配球団に連続上位制限あり"
+      },
+      "custom": {
+        "name": "カスタムリーグ",
+        "oddsLabel": "任意設定",
+        "jumpLimit": "上限（無制限・4〜12位）とボール数を自在に編集"
+      }
+    },
+    "compareTableTitle": "加重ピンポン玉 vs 均等シャッフル vs 成績逆順固定",
+    "compareTableIntro": "運営者はタンキング抑止と戦力均衡のバランスを取るため重み付け方式を選択します。",
+    "compareColFactor": "比較項目",
+    "compareColWeighted": "加重ピンポン玉",
+    "compareColUniform": "均等シャッフル",
+    "compareColInverse": "成績逆順固定",
+    "compareRows": {
+      "mechanism": {
+        "label": "決定ルール",
+        "weighted": "上位k枠を非復元加重抽選、残りをシード順",
+        "uniform": "全チーム同一の1 / N確率で全順位を抽選",
+        "inverse": "乱数なしで成績最下位から順に確定"
+      },
+      "antiTanking": {
+        "label": "タンキング抑止",
+        "weighted": "高い — 最下位でも全体1位を確約しない",
+        "uniform": "最大 — 順位優遇ゼロで意図的敗戦を排除",
+        "inverse": "なし — 終盤の敗戦が直接高順位に直結"
+      },
+      "fairness": {
+        "label": "戦力均衡",
+        "weighted": "良好 — 弱小チームが最良の平均順位を維持",
+        "uniform": "変動大 — 強豪も最下位と同確率で1位獲得",
+        "inverse": "予測可能 — 最弱チームが必ず1位を獲得"
+      },
+      "bestFor": {
+        "label": "最適な用途",
+        "weighted": "プロリーグ、ダイナスティ・キーパーリーグ",
+        "uniform": "毎季リセットのリドラフトや単発企画",
+        "inverse": "複数年リスクがない短期単季リーグ"
+      }
+    },
+    "algorithmTitle": "非復元加重サンプリングとジャンプ検証器",
+    "algorithmBody": "各ラウンドで未確定球団に対し離散非復元加重サンプリングを実施します。ジャンプ上限が有効な場合、超過上昇をシード引く上限へ補正し残存最上位シードに最上位枠を残します。",
+    "privacyTitle": "Web Crypto乱数とゼロアップロード",
+    "privacyBody": "逆順公開も10,000回試行もwindow.crypto.getRandomValues()から無偏乱数を直接取得します。チーム名やハッシュリンクが外部サーバーへ送られることはありません。",
+    "relatedToolsPrompt": "関連するドラフト・加重抽選ツールを探す：",
+    "linkDraftOrder": "ドラフト順ジェネレーター",
+    "linkNbaDraft": "NBAドラフトシミュレーター",
+    "linkWeightedPicker": "重み付きランダムピッカー",
+    "linkRafflePicker": "抽選・ラッフル当選者ツール"
+  },
+  "ui": {
+    "presetHeading": "リーグテンプレートを選択",
+    "preset_nba_title": "NBA",
+    "preset_nba_desc": "14球団 · 上位4位抽選",
+    "preset_nhl_title": "NHL",
+    "preset_nhl_desc": "16球団 · 最大+10ジャンプ",
+    "preset_mlb_title": "MLB",
+    "preset_mlb_desc": "18球団 · 上位6位抽選",
+    "preset_custom_title": "カスタム",
+    "preset_custom_desc": "配分・制限を自在に編集",
+    "presetNbaShort": "NBA球団",
+    "presetNhlShort": "NHL球団",
+    "presetMlbShort": "MLB球団",
+    "presetCustomShort": "ファンタジー",
+    "presetTeamName": "{league} #{seed}",
+    "drawnPicksLabel": "抽選で決定する上位枠数",
+    "maxJumpLabel": "最大上昇ジャンプ制限",
+    "maxJumpUnlimited": "ジャンプ制限なし",
+    "maxJumpSpots": "最大 +{spots} 順位",
+    "poolSummaryLabel": "有効ボールプール",
+    "poolSummaryValue": "{teams}球団 · {balls}球",
+    "simulateAllButton": "全順位を一括シミュレート",
+    "startReverseRevealButton": "逆順公開を開始 (#N → #1)",
+    "revealNextPickButton": "第#{pick}位を公開",
+    "revealRemainingButton": "残りをすべて公開",
+    "monteCarloButton": "10,000回モンテカルロを実行",
+    "shareConfigButton": "共有リンクをコピー",
+    "shareCopiedButton": "リンクをコピーしました！",
+    "sharedBanner": "プライバシーハッシュリンクから共有されたカスタムロッタリー設定を読み込みました。",
+    "resetPresetButton": "NBAにリセット",
+    "errorMinTeams": "シミュレーションを実行するには最低2球団が必要です。",
+    "errorZeroBalls": "シミュレーション前に少なくとも1球団へ1以上のボール数を割り当ててください。",
+    "errorShareFailed": "現在の設定を共有リンクに変換できません。チーム名を短くしてください。",
+    "liveSimulatedAll": "{count}球団のロッタリーが完了しました。全体1位は{winner}です。",
+    "liveRevealedPick": "第#{pick}位を公開：{team}。",
+    "liveMonteCarloDone": "ローカルで{trials}回のモンテカルロ試行を{ms}msで完了しました。",
+    "liveShareCopied": "プライバシーハッシュ共有リンクをコピーしました。",
+    "poolEditorHeading": "参加球団とピンポン玉配分",
+    "addTeamButton": "+ 球団を追加",
+    "teamNameAria": "{seed}番球団の名前",
+    "teamBallsAria": "{seed}番球団のボール数",
+    "removeTeamAria": "{seed}番球団を削除",
+    "resultsHeading": "シミュレーション指名順",
+    "revealProgress": "{total}枠中 {revealed}枠を逆順公開済み",
+    "resultsCompleteSummary": "全{teams}枠確定 · 上位{drawn}枠をロッタリー抽選",
+    "exportOrderCsvButton": "指名順をCSV出力",
+    "emptyBoardTitle": "ピンポン玉抽選の準備完了",
+    "emptyBoardHint": "「全順位を一括シミュレート」で即結果表示、「逆順公開」で下位からの開票演出、または「10,000回モンテカルロ」で実測確率ヒートマップを確認できます。",
+    "colPick": "順位",
+    "colTeam": "球団",
+    "colMove": "変動",
+    "colOdds": "1位確率",
+    "colPingPong": "ピンポン玉番号",
+    "seedShort": "シード #{seed}",
+    "jumpCapTag": "ジャンプ上限",
+    "envelopeHidden": "未開封の封筒…",
+    "retainedTopTag": "最上位維持",
+    "standingsSlotTag": "成績順確定",
+    "mcHeading": "10,000回モンテカルロ実測確率ヒートマップ",
+    "mcSubheading": "ローカルWeb Cryptoで{trials}回試行完了（{ms} ms）",
+    "exportMcCsvButton": "ヒートマップをCSV出力",
+    "mcColTeam": "球団",
+    "mcColBalls": "ボール",
+    "mcColPick1": "1位",
+    "mcColTop3": "Top 3",
+    "mcColTop4": "Top 4",
+    "mcColAvgPick": "平均順位",
+    "mcColFloor": "最下限",
+    "csvPick": "順位",
+    "csvTeam": "球団",
+    "csvSeed": "事前シード",
+    "csvBalls": "ボール数",
+    "csvOdds": "基本1位確率 (%)",
+    "csvMovement": "順位変動",
+    "csvLotteryHit": "抽選当選",
+    "csvCombo": "ピンポン玉番号",
+    "csvYes": "はい",
+    "csvNo": "いいえ"
+  }
+}

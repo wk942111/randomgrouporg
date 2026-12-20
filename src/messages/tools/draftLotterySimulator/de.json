@@ -1,0 +1,254 @@
+{
+  "name": "Draft-Lotterie Simulator",
+  "summary": "Simuliere NBA-, NHL-, MLB- und eigene Fantasy-Draft-Lotterien mit Rückwärts-Enthüllung, 10.000 lokalen Monte-Carlo-Durchläufen, Privacy-Hash-Link und CSV-Export.",
+  "seoKeywords": {
+    "primary": "Draft-Lotterie Simulator",
+    "secondary": [
+      "gewichtete Draft-Lotterie",
+      "Draft-Wahrscheinlichkeiten",
+      "Fantasy-League-Draft",
+      "Pingpong-Auslosung"
+    ]
+  },
+  "meta": {
+    "title": "Draft-Lotterie Simulator — NBA, NHL, MLB & Fantasy Quoten",
+    "description": "Kostenloser Draft-Lotterie Simulator für NBA, NHL, MLB und Fantasy-Ligen. Enthülle Picks rückwärts, starte 10.000 Monte-Carlo-Tests und exportiere CSV lokal."
+  },
+  "title": "Draft-Lotterie Simulator",
+  "subtitle": "Starte NBA-, NHL-, MLB- oder eigene Fantasy-Lotterien mit spannender Rückwärts-Enthüllung und lokaler 10.000-Runden-Monte-Carlo-Heatmap.",
+  "sectionTitles": {
+    "quickFacts": "Draft-Lotterie Simulator Spezifikationen",
+    "howTo": "So funktioniert die gewichtete Draft-Lotterie",
+    "useCases": "Beliebte Sport- & Fantasy-League-Draft Szenarien",
+    "faq": "Häufige Fragen zu Draft-Wahrscheinlichkeiten"
+  },
+  "directAnswer": "Ein Draft-Lotterie Simulator vergibt Top-Draft-Picks per gewichteter Ziehung ohne Zurücklegen und lokalem Web-Crypto-Zufall im Browser. Wähle NBA (14 Teams, Top 4), NHL (16 Teams, max. 10 Plätze Sprunglimit), MLB (18 Teams, Top 6) oder eigene Fantasy-Gewichte, enthülle Picks rückwärts oder starte 10.000 lokale Monte-Carlo-Tests.",
+  "features": [
+    "Offizielle Vorlagen für NBA (14 Teams, je 14,0 % für die letzten 3), NHL (16 Teams, max. +10 Sprung), MLB (18 Teams, Top 6) sowie 2–30 eigene Fantasy-Teams",
+    "Sofortige Gesamtauslosung und TV-artige Rückwärts-Enthüllung vom letzten Pick bis #1 mit Vier-Kugel-Kombinationen und Auf-/Abstiegs-Badges",
+    "Lokale 10.000-Durchläufe-Monte-Carlo-Engine berechnet empirische Pick-#1-, Top-3-, Top-4-, Durchschnitts- und Boden-Wahrscheinlichkeiten in Millisekunden",
+    "Kryptografisch sichere Ziehung ohne Zurücklegen über window.crypto.getRandomValues() mit bedingtem Sprunglimit-Validator ohne Modulo-Bias",
+    "Datenschutzfreundlicher Hash-Link (#lottery=) zum Teilen eigener Liga-Gewichte sowie Ein-Klick-CSV-Export für Draft-Reihenfolge und Heatmap"
+  ],
+  "quickFacts": [
+    {
+      "label": "Liga-Vorlagen",
+      "value": "NBA (14) · NHL (16) · MLB (18) · Eigen (2–30)"
+    },
+    {
+      "label": "Monte-Carlo-Engine",
+      "value": "10.000 lokale Browser-Läufe pro Klick"
+    },
+    {
+      "label": "Zufallsquelle",
+      "value": "Web Crypto getRandomValues() · verzerrungsfrei"
+    },
+    {
+      "label": "Privatsphäre & CSV",
+      "value": "100 % lokal im Browser · Hash-Link & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Liga-Vorlage wählen oder Kugelgewichte anpassen",
+      "description": "Wähle NBA, NHL, MLB oder eigene Fantasy-Liga, füge 2 bis 30 Teams hinzu, bearbeite Namen sowie Kugelzahlen und stelle Ziehungspicks und Sprunglimit ein."
+    },
+    {
+      "title": "Alle Picks simulieren oder rückwärts enthüllen",
+      "description": "Klicke auf Alle simulieren für das komplette Ergebnis oder nutze Rückwärts-Enthüllung, um jeden Umschlag vom letzten Platz bis Pick #1 einzeln zu öffnen."
+    },
+    {
+      "title": "10.000 Monte-Carlo-Tests starten und exportieren",
+      "description": "Starte 10.000 Simulationen für die empirische Wahrscheinlichkeits-Heatmap, teile dein Setup per Privacy-Hash-Link oder lade die Tabelle als CSV herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Fantasy-League-Draft für Dynasty- & Keeper-Ligen",
+      "description": "Vergib gestaffelte Kugelzahlen an Nicht-Playoff-Manager gegen spätes Tanking, enthülle die Picks live im Liga-Call und teile die genaue Konfiguration per Hash-Link."
+    },
+    {
+      "title": "Analyse von Draft-Wahrscheinlichkeiten im Profisport",
+      "description": "Vergleiche, wie die flachen 14,0 % der NBA, das NHL-Sprunglimit von 10 Plätzen und die MLB-Top-6-Ziehung realistische Draft-Verteilungen über 10.000 Saisons prägen."
+    },
+    {
+      "title": "Transparente gewichtete Draft-Lotterie im Livestream",
+      "description": "Erzeuge Spannung bei Esports-, Tabletop- oder Firmenligen durch die Rückwärts-Enthüllung einzelner Umschläge samt Seed-Bewegung und Kugelcode."
+    },
+    {
+      "title": "Stochastik-Unterricht mit Pingpong-Auslosung",
+      "description": "Veranschauliche gewichtete Ziehung ohne Zurücklegen und das Gesetz der großen Zahlen durch den Vergleich eines Einzellaufs mit 10.000 Monte-Carlo-Simulationen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet dieser Draft-Lotterie Simulator eine gewichtete Draft-Lotterie?",
+      "answer": "Der Simulator führt diskrete gewichtete Ziehungen ohne Zurücklegen mit Web-Crypto-Ganzzahlen durch. Jedes Team gewinnt proportional zu seinen Kugeln im verbleibenden Pool; übrige Plätze folgen strikt der umgekehrten Tabellenfolge."
+    },
+    {
+      "question": "Wie greift das NHL-Sprunglimit von maximal 10 Plätzen?",
+      "answer": "In der NHL-Vorlage begrenzt ein bedingter Validator jeden Lotteriegewinner auf höchstens 10 Plätze Aufstieg ab seinem Start-Seed. Gewinnt Seed #12 bis #16 Ziehung #1, rückt dieses Team 10 Plätze vor und Seed #1 behält Pick #1."
+    },
+    {
+      "question": "Wie genau sind die Draft-Wahrscheinlichkeiten aus 10.000 Monte-Carlo-Tests?",
+      "answer": "Zehntausend unabhängige lokale Läufe liefern empirische Pick-#1-, Top-3-, Top-4- und Bodenwerte, die sehr eng — meist bis auf wenige Zehntelprozent — an den exakten analytischen Wahrscheinlichkeiten liegen."
+    },
+    {
+      "question": "Können Liga-Leiter einen eigenen Fantasy-League-Draft teilen?",
+      "answer": "Liga-Leiter können bis zu 30 Teamnamen, Kugelgewichte, Ziehungspicks und Sprunglimits anpassen und einen Privacy-Hash-Link (#lottery=...) kopieren, den alle Mitglieder lokal laden."
+    },
+    {
+      "question": "Werden Teamlisten oder Gewichte der Pingpong-Auslosung hochgeladen?",
+      "answer": "Alle Einzelziehungen, 10.000 Monte-Carlo-Läufe, Privacy-Hash-Links und CSV-Exporte laufen ausschließlich im Browser-Speicher über window.crypto.getRandomValues() ohne jeglichen Server-Upload."
+    }
+  ],
+  "guide": {
+    "title": "Draft-Lotterie Simulator Regeln & Algorithmus-Referenz",
+    "intro": "Vergleiche offizielle NBA-, NHL-, MLB- und Fantasy-Lotterieparameter samt Ziehungsmodellen, Sprunglimit-Validierung und lokaler Web-Crypto-Privatsphäre.",
+    "rulesTableTitle": "Regelvergleich: NBA, NHL, MLB & eigene Fantasy-Draft-Lotterie",
+    "colLeague": "Liga-Vorlage",
+    "colTeams": "Teams",
+    "colDrawnPicks": "Ausgeloste Picks",
+    "colWorstOdds": "#1-Chance (Letzter)",
+    "colJumpLimit": "Sprunglimit / Folgeregel",
+    "leagues": {
+      "nba": {
+        "name": "NBA Draft-Lotterie",
+        "jumpLimit": "Kein Sprunglimit (alle 14 können in die Top 4); letzte 3 teilen sich je 14,0 %"
+      },
+      "nhl": {
+        "name": "NHL Draft-Lotterie",
+        "jumpLimit": "Max. 10 Plätze Sprung pro Ziehung; höchstens 2 Lotterie-Aufstiege in 5 Jahren"
+      },
+      "mlb": {
+        "name": "MLB Draft-Lotterie",
+        "jumpLimit": "Kein Sprunglimit in Top 6; Folgelimits für Umsatzbeteiligungs-Clubs"
+      },
+      "custom": {
+        "name": "Eigene Fantasy-Liga",
+        "oddsLabel": "Frei wählbar",
+        "jumpLimit": "Optionales Sprunglimit (Unbegrenzt oder 4–12 Plätze) mit freien Gewichten"
+      }
+    },
+    "compareTableTitle": "Gewichtete Lotterie vs. Gleichverteilung vs. Feste Rückwärtsfolge",
+    "compareTableIntro": "Organisatoren wägen Anti-Tanking-Anreize gegen sportlichen Ausgleich ab, indem sie festlegen, wie stark die Vorsaison zählt.",
+    "compareColFactor": "Vergleichskriterium",
+    "compareColWeighted": "Gewichtete Pingpong-Lotterie",
+    "compareColUniform": "Gleichverteiltes Mischen",
+    "compareColInverse": "Feste Rückwärtsfolge",
+    "compareRows": {
+      "mechanism": {
+        "label": "Auswahlregel",
+        "weighted": "Gewichtete Ziehung ohne Zurücklegen für Top k, Rest nach Seed",
+        "uniform": "Gleiche 1 / N Chance für jedes Team auf jedem Draft-Platz",
+        "inverse": "Deterministische Reihenfolge von schlecht nach gut ohne Zufall"
+      },
+      "antiTanking": {
+        "label": "Anti-Tanking-Schutz",
+        "weighted": "Stark — glättet untere Quoten, sodass Verlieren nie #1 garantiert",
+        "uniform": "Maximal — Tabellenplatz bringt keinerlei Vorteil im Draft",
+        "inverse": "Keiner — fördert absichtliches Verlieren zum Saisonende"
+      },
+      "fairness": {
+        "label": "Wettbewerbsbalance",
+        "weighted": "Ausgewogen — schwächere Teams behalten den besten Durchschnittspick",
+        "uniform": "Volatil — Beinahe-Playoff-Teams ziehen #1 so oft wie Schlusslichter",
+        "inverse": "Planbar — der schwächste Kader erhält stets das Top-Talent"
+      },
+      "bestFor": {
+        "label": "Idealer Einsatz",
+        "weighted": "Profiligen, Dynasty-Fantasy- und mehrjährige Keeper-Ligen",
+        "uniform": "Jährliche Redraft-Fantasy-Ligen und einmalige lockere Drafts",
+        "inverse": "Kurze Ein-Saison-Ligen ohne langfristiges Tanking-Risiko"
+      }
+    },
+    "algorithmTitle": "Gewichtete Ziehung ohne Zurücklegen & Sprunglimit-Engine",
+    "algorithmBody": "Jede Runde führt diskrete gewichtete Ziehung ohne Zurücklegen über offene Teams durch. Bei aktivem Sprunglimit (z. B. 10 Plätze in der NHL) begrenzt der Validator zu große Sprünge auf Seed minus Limit, während der höchste verbleibende Seed den Top-Platz behält.",
+    "privacyTitle": "Web Crypto Zufall & Zero-Upload-Grenze",
+    "privacyBody": "Sowohl die Rückwärts-Enthüllung als auch 10.000 Monte-Carlo-Läufe beziehen verzerrungsfreie Ganzzahlen direkt aus window.crypto.getRandomValues() im Browser. Eigene Kader und Privacy-Hash-Links erreichen niemals einen Remote-Server.",
+    "relatedToolsPrompt": "Weitere Draft- und Gewichtungs-Tools entdecken:",
+    "linkDraftOrder": "Draft-Reihenfolge-Generator",
+    "linkNbaDraft": "NBA-Draft-Simulator",
+    "linkWeightedPicker": "Gewichteter Zufalls-Picker",
+    "linkRafflePicker": "Gewinnspiel-Auslosung"
+  },
+  "ui": {
+    "presetHeading": "Liga-Lotterie-Vorlage",
+    "preset_nba_title": "NBA",
+    "preset_nba_desc": "14 Teams · Top 4 gelost",
+    "preset_nhl_title": "NHL",
+    "preset_nhl_desc": "16 Teams · Max. +10 Sprung",
+    "preset_mlb_title": "MLB",
+    "preset_mlb_desc": "18 Teams · Top 6 gelost",
+    "preset_custom_title": "Fantasy",
+    "preset_custom_desc": "Eigene Gewichte & Limits",
+    "presetNbaShort": "NBA-Team",
+    "presetNhlShort": "NHL-Team",
+    "presetMlbShort": "MLB-Team",
+    "presetCustomShort": "Fantasy-Team",
+    "presetTeamName": "{league} #{seed}",
+    "drawnPicksLabel": "Ausgeloste Top-Picks",
+    "maxJumpLabel": "Max. Aufstiegs-Sprunglimit",
+    "maxJumpUnlimited": "Unbegrenzter Sprung",
+    "maxJumpSpots": "Max. +{spots} Plätze",
+    "poolSummaryLabel": "Aktiver Kugelpool",
+    "poolSummaryValue": "{teams} Teams · {balls} Kugeln",
+    "simulateAllButton": "Alle Picks simulieren",
+    "startReverseRevealButton": "Rückwärts enthüllen (#N → #1)",
+    "revealNextPickButton": "Pick #{pick} enthüllen",
+    "revealRemainingButton": "Rest enthüllen",
+    "monteCarloButton": "10.000 Simulationen starten",
+    "shareConfigButton": "Share-Link kopieren",
+    "shareCopiedButton": "Link kopiert!",
+    "sharedBanner": "Geteilte eigene Liga-Konfiguration aus dem Privacy-Hash-Link geladen.",
+    "resetPresetButton": "Auf NBA zurücksetzen",
+    "errorMinTeams": "Füge mindestens 2 Teams hinzu, um eine Lotterie zu simulieren.",
+    "errorZeroBalls": "Weise mindestens einem Team mindestens 1 Kugel zu.",
+    "errorShareFailed": "Konfiguration konnte nicht kodiert werden. Halte Teamnamen kurz.",
+    "liveSimulatedAll": "Lotterie für {count} Teams fertig. Pick #1 geht an {winner}.",
+    "liveRevealedPick": "Pick #{pick} enthüllt: {team}.",
+    "liveMonteCarloDone": "{trials} lokale Monte-Carlo-Läufe in {ms} ms abgeschlossen.",
+    "liveShareCopied": "Privacy-Hash-Link in die Zwischenablage kopiert.",
+    "poolEditorHeading": "Lotterie-Teams & Kugelgewichte",
+    "addTeamButton": "+ Team hinzufügen",
+    "teamNameAria": "Name von Team {seed}",
+    "teamBallsAria": "Kugeln für Team {seed}",
+    "removeTeamAria": "Team {seed} entfernen",
+    "resultsHeading": "Simulierte Draft-Reihenfolge",
+    "revealProgress": "{revealed} von {total} Picks enthüllt (rückwärts)",
+    "resultsCompleteSummary": "{teams} Picks final · Top {drawn} per Lotterie ermittelt",
+    "exportOrderCsvButton": "Reihenfolge als CSV",
+    "emptyBoardTitle": "Bereit für die Kugelziehung",
+    "emptyBoardHint": "Klicke auf Alle Picks simulieren für das Sofortergebnis, Rückwärts enthüllen für Spannung von hinten nach vorn, oder starte 10.000 Simulationen.",
+    "colPick": "Pick",
+    "colTeam": "Team",
+    "colMove": "Diff.",
+    "colOdds": "#1-Chance",
+    "colPingPong": "Kugel-Code",
+    "seedShort": "Seed #{seed}",
+    "jumpCapTag": "Limit aktiv",
+    "envelopeHidden": "Versiegelter Umschlag…",
+    "retainedTopTag": "Top behalten",
+    "standingsSlotTag": "Tabellenfolge",
+    "mcHeading": "10.000-Läufe Monte-Carlo-Wahrscheinlichkeits-Heatmap",
+    "mcSubheading": "{trials} lokale Web-Crypto-Simulationen in {ms} ms abgeschlossen",
+    "exportMcCsvButton": "Heatmap als CSV",
+    "mcColTeam": "Team",
+    "mcColBalls": "Kugeln",
+    "mcColPick1": "Pick #1",
+    "mcColTop3": "Top 3",
+    "mcColTop4": "Top 4",
+    "mcColAvgPick": "Ø Pick",
+    "mcColFloor": "Boden (Min)",
+    "csvPick": "Pick",
+    "csvTeam": "Team",
+    "csvSeed": "Start-Seed",
+    "csvBalls": "Kugeln",
+    "csvOdds": "Basis-#1-Chance (%)",
+    "csvMovement": "Bewegung",
+    "csvLotteryHit": "Lotterie-Treffer",
+    "csvCombo": "Kugel-Code",
+    "csvYes": "Ja",
+    "csvNo": "Nein"
+  }
+}

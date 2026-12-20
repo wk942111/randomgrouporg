@@ -1,0 +1,254 @@
+{
+  "name": "Draft Lottery Simulator",
+  "summary": "Simulate NBA, NHL, MLB, and custom fantasy draft lotteries with reverse pick reveal, 10,000-trial Monte Carlo odds, privacy hash sharing, and CSV export.",
+  "seoKeywords": {
+    "primary": "draft lottery simulator",
+    "secondary": [
+      "weighted draft lottery",
+      "draft lottery odds",
+      "fantasy draft lottery",
+      "ping pong ball lottery"
+    ]
+  },
+  "meta": {
+    "title": "Draft Lottery Simulator — NBA, NHL, MLB & Fantasy Odds",
+    "description": "Free draft lottery simulator with NBA, NHL, MLB, and custom fantasy odds. Reveal picks in reverse, run 10,000 Monte Carlo trials, and export CSV locally."
+  },
+  "title": "Draft Lottery Simulator",
+  "subtitle": "Run official-style NBA, NHL, MLB, or custom weighted league lotteries with reverse envelope reveal and 10,000-trial Monte Carlo probability heatmaps.",
+  "sectionTitles": {
+    "quickFacts": "Draft Lottery Simulator Specifications",
+    "howTo": "How to Simulate a Weighted Draft Lottery",
+    "useCases": "Popular Sports & Fantasy Draft Lottery Uses",
+    "faq": "Draft Lottery Odds & Rules FAQ"
+  },
+  "directAnswer": "A draft lottery simulator assigns top draft picks using weighted sampling without replacement and browser-local Web Crypto randomness. Choose NBA (14 teams, top 4 drawn), NHL (16 teams, 10-spot jump cap), MLB (18 teams, top 6 drawn), or custom fantasy weights, reveal picks in reverse, or run 10,000 local Monte Carlo trials.",
+  "features": [
+    "Official-style presets for NBA (14 teams, 14.0% bottom-three odds), NHL (16 teams, 10-spot max jump), MLB (18 teams, top 6 drawn), and custom fantasy pools",
+    "Instant full-board simulation plus broadcast-style reverse reveal from the last pick up to #1 overall with ping-pong ball numbers and movement badges",
+    "10,000-trial browser-local Monte Carlo engine computing empirical Pick #1, Top 3, Top 4, average pick, and floor probabilities in milliseconds",
+    "Cryptographically secure window.crypto.getRandomValues() sampling without replacement and conditional jump-cap validation",
+    "Privacy-preserving hash link sharing for custom league setups plus one-click CSV export for draft boards and probability heatmaps"
+  ],
+  "quickFacts": [
+    {
+      "label": "League Presets",
+      "value": "NBA (14) · NHL (16) · MLB (18) · Custom (2–30)"
+    },
+    {
+      "label": "Monte Carlo Engine",
+      "value": "10,000 local browser trials per click"
+    },
+    {
+      "label": "Randomness Source",
+      "value": "Web Crypto getRandomValues() · zero bias"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · Hash share & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select a league preset or customize ball weights",
+      "description": "Pick NBA, NHL, MLB, or Custom Fantasy to load official-style combination counts. Add or remove teams (2 to 30), edit names and ping-pong ball weights, and set drawn pick counts or jump caps."
+    },
+    {
+      "title": "Simulate all picks or reveal in reverse",
+      "description": "Click Simulate All for an instant draft order, or launch Reverse Reveal to open envelopes one by one from the final slot up to Pick #1 with jump deltas and four-ball combinations."
+    },
+    {
+      "title": "Run 10,000 Monte Carlo trials and share",
+      "description": "Click Run 10,000 Simulations to generate an empirical probability heatmap across Pick #1, Top 3, Top 4, and floor slots, then copy a privacy hash link or export results to CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Fantasy draft lottery for dynasty & keeper leagues",
+      "description": "Assign higher ping-pong ball counts to non-playoff managers to discourage late-season tanking, reveal picks live on a league call, and share the exact pool via a privacy hash link."
+    },
+    {
+      "title": "Pro sports draft lottery odds testing",
+      "description": "Compare how NBA flat bottom-three 14.0% shares, NHL 10-spot jump limits, and MLB six-pick drawings reshape realistic draft outcomes across 10,000 simulated seasons."
+    },
+    {
+      "title": "Transparent weighted draft lottery broadcasts",
+      "description": "Use reverse pick-by-pick envelope reveal to build suspense during esports, tabletop, or office league draft nights while showing exact seed movement and four-ball combos."
+    },
+    {
+      "title": "Classroom ping pong ball lottery probability labs",
+      "description": "Demonstrate weighted sampling without replacement and the law of large numbers by comparing a single lottery draw against 10,000 empirical Monte Carlo runs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this draft lottery simulator calculate weighted draft lottery picks?",
+      "answer": "This simulator runs discrete weighted sampling without replacement using Web Crypto random integers. Each team draws in proportion to its ping-pong balls divided by remaining pool balls, and non-lottery slots fill strictly in inverse standings order."
+    },
+    {
+      "question": "How does the NHL 10-spot max jump rule work in the simulator?",
+      "answer": "Under the NHL preset, a conditional jump-cap validator restricts any lottery winner to moving up at most 10 positions from its starting seed. If a team seeded #12 through #16 wins Draw #1, it moves up 10 spots while Seed #1 retains Pick #1."
+    },
+    {
+      "question": "How accurate are the 10,000-trial Monte Carlo draft lottery odds?",
+      "answer": "Running 10,000 independent local trials produces empirical Pick #1, Top 3, Top 4, and floor percentages that converge tightly around exact analytical probabilities, typically within a few tenths of a percentage point."
+    },
+    {
+      "question": "Can commissioners run a custom fantasy draft lottery and share the setup?",
+      "answer": "Commissioners can edit team names, add or remove up to 30 teams, customize lottery ball counts, and copy a privacy hash link (#lottery=...) so every league member can inspect the exact weights locally."
+    },
+    {
+      "question": "Are custom team lists or ping pong ball lottery weights uploaded to a server?",
+      "answer": "All single draws, 10,000-trial Monte Carlo simulations, privacy hash links, and CSV downloads execute exclusively in browser memory via window.crypto.getRandomValues(). Zero team names or lottery weights are ever uploaded."
+    }
+  ],
+  "guide": {
+    "title": "Draft Lottery Simulator Rules & Algorithm Reference",
+    "intro": "Compare official NBA, NHL, MLB, and custom fantasy lottery parameters alongside sampling models, jump-cap mechanics, and browser-local cryptographic guarantees.",
+    "rulesTableTitle": "NBA, NHL, MLB & Custom Fantasy Draft Lottery Rules Comparison",
+    "colLeague": "League Template",
+    "colTeams": "Lottery Teams",
+    "colDrawnPicks": "Drawn Picks",
+    "colWorstOdds": "Worst-Team #1 Odds",
+    "colJumpLimit": "Max Jump / Consecutive Limit",
+    "leagues": {
+      "nba": {
+        "name": "NBA Draft Lottery",
+        "jumpLimit": "No jump cap (any of 14 teams can reach Top 4); bottom 3 share 14.0%"
+      },
+      "nhl": {
+        "name": "NHL Draft Lottery",
+        "jumpLimit": "Max 10-spot jump per draw; teams limited to 2 lottery moves in 5 years"
+      },
+      "mlb": {
+        "name": "MLB Draft Lottery",
+        "jumpLimit": "No jump cap across Top 6; revenue-sharing clubs face consecutive-year limits"
+      },
+      "custom": {
+        "name": "Custom Fantasy League",
+        "oddsLabel": "User-defined",
+        "jumpLimit": "Optional jump cap (Unlimited or 4–12 spots) with editable ball weights"
+      }
+    },
+    "compareTableTitle": "Weighted Ping-Pong Lottery vs. Uniform Shuffle vs. Inverse Standings",
+    "compareTableIntro": "League organizers balance anti-tanking incentives against competitive parity by choosing how strongly prior standings influence top picks.",
+    "compareColFactor": "Comparison Dimension",
+    "compareColWeighted": "Weighted Ping-Pong Lottery",
+    "compareColUniform": "Uniform Random Shuffle",
+    "compareColInverse": "Inverse Standings Order",
+    "compareRows": {
+      "mechanism": {
+        "label": "Selection Rule",
+        "weighted": "Weighted sampling without replacement for top k picks, then seed order",
+        "uniform": "Equal 1 / N chance for every team across all draft slots",
+        "inverse": "Deterministic worst-to-best order with zero randomness"
+      },
+      "antiTanking": {
+        "label": "Anti-Tanking Protection",
+        "weighted": "Strong — flattens bottom odds so losing never guarantees #1",
+        "uniform": "Maximum — standings provide zero advantage in draft order",
+        "inverse": "None — incentivizes deliberate losing late in the season"
+      },
+      "fairness": {
+        "label": "Competitive Balance",
+        "weighted": "Balanced — struggling teams still hold the highest average pick",
+        "uniform": "Volatile — fringe playoff teams win #1 as often as bottom clubs",
+        "inverse": "Predictable — weakest roster always receives the top prospect"
+      },
+      "bestFor": {
+        "label": "Best Use Case",
+        "weighted": "Pro sports, dynasty fantasy, and multi-season keeper leagues",
+        "uniform": "Fresh redraft fantasy leagues and one-off casual drafts",
+        "inverse": "Short single-season leagues without multi-year tanking risk"
+      }
+    },
+    "algorithmTitle": "Weighted Without-Replacement & Jump-Cap Engine",
+    "algorithmBody": "Each lottery round performs discrete weighted sampling without replacement over unassigned teams. When a jump cap is enabled (such as NHL's 10-spot limit), a conditional validator clamps oversized jumps to seed minus maxJump while allowing the top remaining seed to retain the unallocated top slot.",
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Boundary",
+    "privacyBody": "Both single reverse-reveal drawings and 10,000-trial Monte Carlo heatmaps draw unbiased integers directly from window.crypto.getRandomValues() inside your browser. Custom league rosters and privacy hash links never touch a remote server.",
+    "relatedToolsPrompt": "Explore related draft and weighted selection tools:",
+    "linkDraftOrder": "Draft Order Generator",
+    "linkNbaDraft": "NBA Draft Simulator",
+    "linkWeightedPicker": "Weighted Random Picker",
+    "linkRafflePicker": "Raffle Winner Picker"
+  },
+  "ui": {
+    "presetHeading": "League lottery template",
+    "preset_nba_title": "NBA",
+    "preset_nba_desc": "14 teams · Top 4 drawn",
+    "preset_nhl_title": "NHL",
+    "preset_nhl_desc": "16 teams · Max +10 jump",
+    "preset_mlb_title": "MLB",
+    "preset_mlb_desc": "18 teams · Top 6 drawn",
+    "preset_custom_title": "Custom Fantasy",
+    "preset_custom_desc": "Editable weights & caps",
+    "presetNbaShort": "NBA Team",
+    "presetNhlShort": "NHL Team",
+    "presetMlbShort": "MLB Team",
+    "presetCustomShort": "Fantasy Team",
+    "presetTeamName": "{league} #{seed}",
+    "drawnPicksLabel": "Lottery-drawn top picks",
+    "maxJumpLabel": "Max upward jump cap",
+    "maxJumpUnlimited": "Unlimited jump",
+    "maxJumpSpots": "Max +{spots} spots",
+    "poolSummaryLabel": "Active ball pool",
+    "poolSummaryValue": "{teams} teams · {balls} balls",
+    "simulateAllButton": "Simulate All Picks",
+    "startReverseRevealButton": "Reverse Reveal (#N → #1)",
+    "revealNextPickButton": "Reveal Pick #{pick}",
+    "revealRemainingButton": "Reveal Remaining",
+    "monteCarloButton": "Run 10,000 Simulations",
+    "shareConfigButton": "Copy Share Link",
+    "shareCopiedButton": "Share Link Copied!",
+    "sharedBanner": "Loaded a shared custom league lottery configuration from your privacy hash link.",
+    "resetPresetButton": "Reset to NBA",
+    "errorMinTeams": "Add at least 2 teams to run a draft lottery simulation.",
+    "errorZeroBalls": "Assign at least 1 lottery ball to one or more teams before simulating.",
+    "errorShareFailed": "Unable to encode this setup into a share link. Keep team names concise.",
+    "liveSimulatedAll": "Draft lottery complete for {count} teams. Pick #1 goes to {winner}.",
+    "liveRevealedPick": "Revealed Pick #{pick}: {team}.",
+    "liveMonteCarloDone": "Completed {trials} Monte Carlo simulations locally in {ms} ms.",
+    "liveShareCopied": "Copied privacy hash link to clipboard.",
+    "poolEditorHeading": "Lottery teams & ping-pong balls",
+    "addTeamButton": "+ Add team",
+    "teamNameAria": "Team {seed} name",
+    "teamBallsAria": "Team {seed} lottery balls",
+    "removeTeamAria": "Remove team {seed}",
+    "resultsHeading": "Simulated draft order",
+    "revealProgress": "Revealed {revealed} of {total} picks (reverse order)",
+    "resultsCompleteSummary": "{teams} picks finalized · Top {drawn} decided by lottery",
+    "exportOrderCsvButton": "Export Order CSV",
+    "emptyBoardTitle": "Ready to draw ping-pong balls",
+    "emptyBoardHint": "Click Simulate All Picks for an instant full draft order, Reverse Reveal to open envelopes from last to first, or Run 10,000 Simulations for empirical odds.",
+    "colPick": "Pick",
+    "colTeam": "Team",
+    "colMove": "Move",
+    "colOdds": "#1 Odds",
+    "colPingPong": "Ping-Pong Combo",
+    "seedShort": "Seed #{seed}",
+    "jumpCapTag": "Jump capped",
+    "envelopeHidden": "Sealed envelope…",
+    "retainedTopTag": "Retained top slot",
+    "standingsSlotTag": "Standings order",
+    "mcHeading": "10,000-Trial Monte Carlo Probability Heatmap",
+    "mcSubheading": "{trials} local Web Crypto simulations completed in {ms} ms",
+    "exportMcCsvButton": "Export Heatmap CSV",
+    "mcColTeam": "Team",
+    "mcColBalls": "Balls",
+    "mcColPick1": "Pick #1",
+    "mcColTop3": "Top 3",
+    "mcColTop4": "Top 4",
+    "mcColAvgPick": "Avg Pick",
+    "mcColFloor": "Floor (Worst)",
+    "csvPick": "Pick",
+    "csvTeam": "Team",
+    "csvSeed": "Pre-Lottery Seed",
+    "csvBalls": "Lottery Balls",
+    "csvOdds": "Base #1 Odds (%)",
+    "csvMovement": "Movement",
+    "csvLotteryHit": "Won Lottery Draw",
+    "csvCombo": "Ping-Pong Combo",
+    "csvYes": "Yes",
+    "csvNo": "No"
+  }
+}
