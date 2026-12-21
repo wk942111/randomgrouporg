@@ -1,0 +1,242 @@
+{
+  "name": "Generator kluczy API",
+  "summary": "Generuj kryptograficznie bezpieczne klucze API 128–512 bitów w formatach Base64URL, Hex, Base58, Base32 lub alfanumerycznym lokalnie w przeglądarce przez Web Crypto.",
+  "seoKeywords": {
+    "primary": "generator kluczy API",
+    "secondary": [
+      "tajny klucz",
+      "token Base64URL",
+      "klucz CSPRNG",
+      "entropia klucza"
+    ]
+  },
+  "meta": {
+    "title": "Generator kluczy API — Tajny klucz & token Base64URL CSPRNG",
+    "description": "Darmowy generator kluczy API oparty na Web Crypto w przeglądarce. Twórz 128–512-bitowe tajne klucze i tokeny Base64URL lokalnie z eksportem .env i JSON."
+  },
+  "title": "Generator kluczy API",
+  "subtitle": "Twórz kryptograficznie bezpieczne klucze dostępu w formatach Base64URL, Hex, Base58, Base32 lub alfanumerycznym z prefiksami środowiska i podglądem entropii Shannona.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja generator kluczy API",
+    "howTo": "Jak wygenerować bezpieczny klucz CSPRNG",
+    "useCases": "Zastosowania tajny klucz i token Base64URL",
+    "faq": "Najczęstsze pytania o entropia klucza i bezpieczeństwo"
+  },
+  "directAnswer": "Generator kluczy API tworzy kryptograficznie bezpieczne tokeny dostępu i klucze podpisu bezpośrednio w Twojej przeglądarce za pomocą Web Crypto getRandomValues CSPRNG. Wybierz 128, 192, 256 lub 512 bitów entropii w formatach Base64URL, Hex, Base58, Base32 lub alfanumerycznym, dodaj prefiks taki jak sk_live_ i eksportuj do 50 kluczy lokalnie.",
+  "features": [
+    "Pięć formatów dla zespołów inżynierskich: Base64URL RFC 4648 bez dopełnienia, Hex, Bitcoin Base58 bez znaków 0/O/I/l, Base32 i alfanumeryczny",
+    "Poziomy entropii 128, 192, 256 lub 512 bitów oparte na window.crypto.getRandomValues i próbkowaniu odrzucającym bez obciążenia modulo",
+    "Szybkie prefiksy środowiskowe (sk_live_, sk_test_, pk_live_, pk_test_, ak_), własny prefiks oraz opcjonalne grupowanie myślnikiem co 8 znaków",
+    "Bieżący podgląd dokładnej entropii Shannona (bity), długości części losowej, przestrzeni kluczy (2^N) i klasy odporności na atak siłowy",
+    "Generowanie wsadowe 1–50 kluczy z kopiowaniem pojedynczym lub zbiorczym, eksportem .env, JSON, CSV, TXT oraz przyciskiem bezpiecznego czyszczenia ekranu"
+  ],
+  "quickFacts": [
+    {
+      "label": "Poziomy entropii",
+      "value": "128, 192, 256 lub 512 bitów"
+    },
+    {
+      "label": "Obsługiwane formaty",
+      "value": "Base64URL, Hex, Base58, Base32, Alfanumeryczny"
+    },
+    {
+      "label": "Silnik losowości",
+      "value": "Web Crypto CSPRNG + próbkowanie odrzucające"
+    },
+    {
+      "label": "Partie i prywatność",
+      "value": "1–50 kluczy · 100% lokalnie w przeglądarce (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz format kodowania i głębokość entropii",
+      "description": "Wskaż Base64URL, Hex, Base58, Base32 lub format alfanumeryczny oraz ustaw 128, 192, 256 lub 512 bitów. Panel metryk natychmiast przelicza entropię Shannona, długość i wykładnik przestrzeni kluczy."
+    },
+    {
+      "title": "Skonfiguruj prefiks środowiska i wielkość partii",
+      "description": "Zastosuj gotowy prefiks jak sk_live_ lub sk_test_, wpisz własny prefiks usługi, włącz opcjonalne dzielenie myślnikiem co 8 znaków i ustaw liczbę kluczy od 1 do 50."
+    },
+    {
+      "title": "Wygeneruj lokalnie, wyeksportuj i wyczyść ekran",
+      "description": "Kliknij Generuj, aby pobrać świeże bajty CSPRNG w pamięci przeglądarki. Skopiuj wybrane klucze lub pobierz pliki .env, JSON, CSV i TXT, a następnie użyj przycisku Wyczyść ekran."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Uwierzytelnianie backendu i zarządzanie tajny klucz",
+      "description": "Wydawaj 256-bitowe poświadczenia z prefiksami sk_live_ i sk_test_ dla mikroserwisów REST, bramek GraphQL i integracji partnerskich, aby skanery sekretów natychmiast wykrywały przypadkowe wycieki w Git."
+    },
+    {
+      "title": "OAuth Bearer i kompaktowy token Base64URL",
+      "description": "Twórz 43-znakowe tokeny Base64URL bez znaków równości (=), które bezpiecznie działają w nagłówkach HTTP Authorization, parametrach URL i ciasteczkach bez dodatkowego kodowania procentowego."
+    },
+    {
+      "title": "Podpisywanie webhooków HMAC i rotacja klucz CSPRNG",
+      "description": "Generuj 256- lub 512-bitowe sekrety Hex albo Base64URL do weryfikacji webhooków płatniczych, symetrycznych podpisów JWT HMAC oraz zaplanowanej bezprzestojowej rotacji kluczy."
+    },
+    {
+      "title": "Konfiguracja .env w CI/CD oraz audyty entropia klucza",
+      "description": "Twórz do 50 niezależnych tokenów dla środowisk staging, sandbox i workerów jednym kliknięciem, weryfikuj dokładną entropię Shannona pod kątem audytu i pobieraj gotowe pliki .env lub JSON."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak ten generator kluczy API gwarantuje kryptograficzną losowość?",
+      "answer": "Interfejs window.crypto.getRandomValues() pobiera bajty bezpośrednio z kryptograficznego generatora systemu operacyjnego (CSPRNG) i nigdy nie korzysta z Math.random(). Formaty Hex, Base64URL i Base32 kodują bajty bijektywnie, a Base58 i alfanumeryczny stosują próbkowanie odrzucające Uint32, eliminując całkowicie obciążenie modulo."
+    },
+    {
+      "question": "Dlaczego entropia klucza na produkcji powinna wynosić minimum 256 bitów?",
+      "answer": "Sekret 256-bitowy tworzy przestrzeń 2^256 możliwych kombinacji, dając standardowy margines bezpieczeństwa przeciw klasycznym atakom siłowym oraz przyspieszeniu kwantowemu Grovera, przy zwartej długości 43 znaków Base64URL lub 64 znaków Hex."
+    },
+    {
+      "question": "Kiedy token Base64URL sprawdza się lepiej niż Hex lub Base58?",
+      "answer": "Base64URL mieści 6 bitów w jednym znaku, więc 256-bitowy token jest o jedną trzecią krótszy od Hex i pozostaje bezpieczny w URL bez dopełnienia. Base58 pomija mylące znaki (0, O, I, l) przy ręcznym odczycie, a Hex pasuje do tradycyjnych narzędzi HMAC."
+    },
+    {
+      "question": "Czy dodanie prefiksu takiego jak sk_live_ lub pk_test_ zwiększa entropię?",
+      "answer": "Stały prefiks środowiskowy nie dodaje żadnej entropii kryptograficznej, ponieważ jest jawny i znany atakującym. Jego celem jest rozdzielenie środowisk produkcyjnych od testowych oraz ułatwienie automatycznego wykrywania wycieków w repozytoriach kodu."
+    },
+    {
+      "question": "Dlaczego 128-bitowy UUID v4 jest słabszy niż 256-bitowy klucz CSPRNG?",
+      "answer": "Standard UUID v4 rezerwuje 6 stałych bitów na wersję i wariant RFC 4122, zostawiając jedynie 122 efektywne bity losowe przeznaczone na identyfikatory baz danych. Klucz CSPRNG 256-bitowy daje o 134 bity więcej entropii specjalnie do uwierzytelniania Bearer i sekretów podpisu."
+    },
+    {
+      "question": "Czy wygenerowane klucze są wysyłane na serwer lub zapisywane w przeglądarce?",
+      "answer": "Całe pobieranie bajtów, kodowanie i eksport plików .env, JSON oraz CSV odbywa się wyłącznie w ulotnej pamięci Twojej przeglądarki, bez żądań sieciowych, bez logów serwera i bez zapisu w localStorage. Kliknięcie Wyczyść ekran natychmiast usuwa widok kluczy."
+    }
+  ],
+  "guide": {
+    "title": "Porównanie gęstości entropii kodowań i bezpieczeństwa tajnych kluczy",
+    "intro": "Ten generator kluczy API łączy próbkowanie Web Crypto CSPRNG z bezstronnym mapowaniem znaków. Poniższe tabele zestawiają gęstość entropii pięciu standardowych formatów oraz różnicę bezpieczeństwa między UUID v4 a kluczami 256-bitowymi.",
+    "formatTableTitle": "Tabela długości znaków i gęstości entropii formatów API Key / Secret",
+    "colFormat": "Format kodowania",
+    "colAlphabet": "Rozmiar alfabetu",
+    "colBitsPerChar": "Entropia / znak",
+    "colLength256": "Długość 256-bit",
+    "colUseCase": "Typowe zastosowanie inżynierskie",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "Sekrety podpisu HMAC, klucze AES, weryfikacja webhooków, starsze konfiguracje"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648, bez dopełnienia)",
+        "useCase": "Tokeny Bearer, sekrety OAuth, nagłówki HTTP, zwarte klucze bezpieczne w URL"
+      },
+      "base58": {
+        "name": "Base58 (Alfabet Bitcoin)",
+        "useCase": "Czytelne tokeny CLI i klucze panelowe unikające pomyłek między 0, O, I i l"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648, bez dopełnienia)",
+        "useCase": "Systemy nierozróżniające wielkości liter, współdzielone sekrety TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "Alfanumeryczny (Base62)",
+        "useCase": "Rygorystyczne parsery bez znaków specjalnych oraz klucze z prefiksem"
+      }
+    },
+    "compareTitle": "128-bitowy UUID v4 kontra 256-bitowy sekret Base64URL / Hex",
+    "compareIntro": "Identyfikatory zasobów i sekrety kryptograficzne pełnią odmienne role. Stosuj UUID v4 do publicznych odniesień, a pełne 256-bitowe sekrety do uwierzytelniania.",
+    "compareColDimension": "Kryterium oceny",
+    "compareColUuid": "128-bitowy UUID v4",
+    "compareColSecret256": "256-bitowy sekret Base64URL / Hex",
+    "compareRows": {
+      "entropy": {
+        "label": "Efektywna entropia losowa",
+        "uuid": "122 bity (6 bitów stałych dla wersji 4 oraz wariantu RFC 4122)",
+        "secret256": "Pełne 256 bitów nieobciążonej losowości kryptograficznej"
+      },
+      "keySpace": {
+        "label": "Całkowita przestrzeń kluczy",
+        "uuid": "2^122 (~5,3 × 10^36 możliwych wartości)",
+        "secret256": "2^256 (~1,16 × 10^77 możliwych wartości)"
+      },
+      "purpose": {
+        "label": "Zalecane zastosowanie",
+        "uuid": "Klucze główne baz danych, identyfikatory korelacji, publiczne ID zasobów",
+        "secret256": "Klucze API Bearer, sekrety podpisu HMAC-SHA256, tokeny webhooków"
+      },
+      "security": {
+        "label": "Margines bezpieczeństwa",
+        "uuid": "Odporny na kolizje dla ID, lecz nieprzeznaczony na tajny klucz wysokiej klasy",
+        "secret256": "Standard branżowy przeciw klasycznym i postkwantowym atakom siłowym"
+      }
+    },
+    "algorithmTitle": "Próbkowanie bajtów CSPRNG i bezstronne mapowanie odrzucające",
+    "algorithmBody": "Formaty Hex, Base64URL i Base32 mapują losowe bajty z crypto.getRandomValues() wprost na stałe szerokości bitowe. Dla alfabetów niebędących potęgą dwójki, takich jak Base58 (58) i Alfanumeryczny (62), próbkowanie odrzucające Uint32 odrzuca wartości powyżej największej wielokrotności N, gwarantując zerowe obciążenie modulo.",
+    "privacyTitle": "100% lokalna prywatność w przeglądarce bez wysyłania danych",
+    "privacyBody": "Każdy klucz powstaje wyłącznie w lokalnej sesji Twojej przeglądarki bez zapytań do serwera, bez logów i bez zapisu w localStorage. Po wklejeniu sekretów do sejfu lub pliku .env kliknij Wyczyść ekran.",
+    "relatedToolsPrompt": "Potrzebujesz haseł, UUID, losowych ciągów znaków lub wartości hex?",
+    "linkPasswordGenerator": "Generator losowych haseł",
+    "linkUuidGenerator": "Generator losowych UUID",
+    "linkStringGenerator": "Generator losowych ciągów",
+    "linkHexGenerator": "Generator losowych wartości Hex"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% lokalne generowanie przez Web Crypto API",
+    "securityBadgeDesc": "Klucze powstają lokalnie przez window.crypto.getRandomValues() bez ruchu sieciowego, bez logów serwera i bez zapisu w localStorage.",
+    "formatLabel": "Format kodowania",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alfanumeryczny",
+    "formatHintBase64url": "Alfabet RFC 4648 bezpieczny w URL (A–Z, a–z, 0–9, -, _) bez =. 6,00 bitów/znak.",
+    "formatHintHex": "Szesnastkowy małymi literami (0–9, a–f). 4,00 bity/znak; idealny dla HMAC i AES.",
+    "formatHintBase58": "Alfabet Bitcoin bez 0, O, I oraz l przez bezstronne próbkowanie odrzucające. 5,86 bitów/znak.",
+    "formatHintBase32": "Wielkie litery A–Z i 2–7 RFC 4648 bez =. Niewrażliwy na wielkość; 5,00 bitów/znak.",
+    "formatHintAlphanumeric": "Litery i cyfry (0–9, A–Z, a–z) bez symboli metodą próbkowania odrzucającego. 5,95 bitów/znak.",
+    "entropyLabel": "Rozmiar entropii",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "Prefiks środowiska",
+    "prefixNone": "Bez prefiksu",
+    "prefixPlaceholder": "Własny prefiks (np. app_prod_)",
+    "prefixHint": "Prefiksy oznaczają środowisko dla skanerów sekretów, ale nie dodają entropii.",
+    "hyphenLabel": "Grupy z myślnikami (co 8 znaków)",
+    "hyphenHint": "Dzieli część losową na 8-znakowe bloki ułatwiające wzrokowe sprawdzenie.",
+    "countLabel": "Liczba w partii",
+    "countHint": "Wygeneruj od 1 do 50 niezależnych kluczy naraz.",
+    "generateButton": "Generuj klucz API",
+    "generateManyButton": "Generuj {count} kluczy API",
+    "clearScreenButton": "Wyczyść ekran",
+    "resultsTitle": "Wygenerowane klucze API",
+    "resultsSubtitle": "{count} kluczy · {format} · cel {bits}-bit",
+    "resultsEmptySubtitle": "Wyniki bezpiecznie usunięte z pamięci ekranu",
+    "copyAllButton": "Kopiuj wszystko",
+    "copySingleButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Entropia Shannona",
+    "metricLength": "Część losowa",
+    "metricTotalChars": "Łącznie {total} znaków",
+    "metricKeySpace": "Przestrzeń kluczy",
+    "metricStrength": "Poziom ochrony",
+    "strength": {
+      "standard": "Standard",
+      "high": "Wysoki",
+      "enterprise": "Produkcyjny",
+      "quantumSafe": "Maks / Postkwantowy"
+    },
+    "strengthDesc": {
+      "standard": "Wystarczający dla tokenów sesji",
+      "high": "Mocne poświadczenia usług",
+      "enterprise": "Standard produkcyjny API",
+      "quantumSafe": "256-bitowy margines postkwantowy"
+    },
+    "clearedTitle": "Ekran bezpiecznie wyczyszczony",
+    "clearedDesc": "Wszystkie wyświetlone klucze API zostały usunięte ze strony. Kliknij Generuj, aby utworzyć nowe lokalne klucze.",
+    "emptyTitle": "Brak wyświetlonych kluczy API",
+    "emptyDesc": "Wybierz format kodowania oraz poziom entropii i kliknij Generuj.",
+    "csvIndex": "Lp.",
+    "csvEnv": "Zmienna Env",
+    "csvKey": "Klucz API",
+    "csvFormat": "Format",
+    "csvEntropy": "Entropia (bity)",
+    "csvLength": "Łączna długość"
+  }
+}

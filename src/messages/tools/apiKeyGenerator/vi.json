@@ -1,0 +1,242 @@
+{
+  "name": "Công cụ tạo khóa API",
+  "summary": "Tạo khóa API bảo mật mật mã 128 đến 512 bit theo chuẩn Base64URL, Hex, Base58, Base32 hoặc chữ số cục bộ ngay trong trình duyệt bằng Web Crypto API.",
+  "seoKeywords": {
+    "primary": "tạo khóa API",
+    "secondary": [
+      "khóa bí mật an toàn",
+      "token Base64URL",
+      "khóa CSPRNG",
+      "entropy khóa API"
+    ]
+  },
+  "meta": {
+    "title": "Tạo khóa API — Khóa bí mật an toàn & token Base64URL cục bộ",
+    "description": "Công cụ tạo khóa API trực tuyến miễn phí dùng Web Crypto ngay trong trình duyệt. Sinh khóa bí mật 128–512 bit và token Base64URL cục bộ, xuất .env và JSON."
+  },
+  "title": "Công cụ tạo khóa API",
+  "subtitle": "Tạo thông tin xác thực mật mã an toàn ở định dạng Base64URL, Hex, Base58, Base32 hoặc chữ và số kèm tiền tố môi trường, đo entropy Shannon trực tiếp và xuất cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông số kỹ thuật công cụ tạo khóa API",
+    "howTo": "Cách tạo khóa CSPRNG và khóa bí mật an toàn",
+    "useCases": "Ứng dụng token Base64URL và entropy khóa API",
+    "faq": "Câu hỏi thường gặp về khóa bí mật và entropy khóa API"
+  },
+  "directAnswer": "Công cụ tạo khóa API sinh token xác thực và khóa ký mật mã trực tiếp trong trình duyệt nhờ Web Crypto getRandomValues CSPRNG. Chọn mức 128, 192, 256 hoặc 512 bit với Base64URL, Hex, Base58, Base32 hay chữ số, gắn tiền tố sk_live_ và xuất tối đa 50 khóa cục bộ.",
+  "features": [
+    "Năm chuẩn mã hóa dành cho kỹ sư: Base64URL RFC 4648 không đệm, Hex chữ thường, Base58 Bitcoin loại bỏ 0/O/I/l, Base32 và chữ số",
+    "Tùy chọn độ sâu entropy 128, 192, 256 hoặc 512 bit sử dụng window.crypto.getRandomValues kết hợp lấy mẫu loại bỏ không thiên lệch",
+    "Tiền tố môi trường có sẵn (sk_live_, sk_test_, pk_live_, pk_test_, ak_), nhập tiền tố tùy chỉnh và tùy chọn phân đoạn gạch nối mỗi 8 ký tự",
+    "Hiển thị trực tiếp entropy Shannon chính xác (bit), độ dài phần ngẫu nhiên, không gian khóa (2^N) và mức độ chống vét cạn",
+    "Sinh hàng loạt 1–50 khóa độc lập, sao chép từng dòng hoặc toàn bộ, xuất tệp .env, JSON, CSV, TXT và nút xóa màn hình an toàn ngay lập tức"
+  ],
+  "quickFacts": [
+    {
+      "label": "Mức entropy",
+      "value": "128, 192, 256 hoặc 512 bit"
+    },
+    {
+      "label": "Định dạng hỗ trợ",
+      "value": "Base64URL, Hex, Base58, Base32, Chữ và số"
+    },
+    {
+      "label": "Thuật toán ngẫu nhiên",
+      "value": "Web Crypto CSPRNG + lấy mẫu loại bỏ"
+    },
+    {
+      "label": "Hàng loạt & bảo mật",
+      "value": "1–50 khóa · 100% cục bộ trình duyệt (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn định dạng và entropy",
+      "description": "Chọn Base64URL, Hex, Base58, Base32 hoặc chữ số với mức 128–512 bit để cập nhật ngay entropy Shannon và không gian khóa."
+    },
+    {
+      "title": "Đặt tiền tố và số lượng",
+      "description": "Chọn nhanh sk_live_ hoặc tự nhập tiền tố, bật gạch nối mỗi 8 ký tự nếu cần và đặt 1–50 khóa."
+    },
+    {
+      "title": "Sinh, xuất tệp và xóa màn hình",
+      "description": "Nhấn Tạo để lấy byte cục bộ, tải .env, JSON, CSV hoặc TXT rồi nhấn Xóa màn hình để hủy văn bản gốc."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Xác thực backend và khóa bí mật an toàn",
+      "description": "Cấp khóa 256 bit kèm tiền tố sk_live_, sk_test_ cho REST và GraphQL giúp máy quét Git phát hiện rò rỉ ngay."
+    },
+    {
+      "title": "OAuth Bearer và token Base64URL gọn nhẹ",
+      "description": "Sinh token Base64URL 43 ký tự không dấu =, dùng sạch trong tiêu đề HTTP Authorization và URL không cần mã hóa."
+    },
+    {
+      "title": "Ký HMAC webhook và xoay khóa CSPRNG",
+      "description": "Tạo khóa Hex hoặc Base64URL 256–512 bit cho xác minh webhook thanh toán, ký JWT HMAC và xoay vòng định kỳ."
+    },
+    {
+      "title": "Tệp .env CI/CD và entropy khóa API",
+      "description": "Sinh tới 50 khóa cho staging và worker trong một lần bấm, kiểm tra entropy Shannon rồi xuất .env hoặc JSON."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Công cụ tạo khóa API bảo đảm ngẫu nhiên mật mã ra sao?",
+      "answer": "Giao diện window.crypto.getRandomValues() lấy byte từ CSPRNG hệ điều hành và không dùng Math.random(). Hex, Base64URL, Base32 ánh xạ song ánh; Base58 và chữ số dùng lấy mẫu loại bỏ Uint32 không thiên lệch."
+    },
+    {
+      "question": "Vì sao entropy khóa API sản xuất nên đạt 256 bit?",
+      "answer": "Khóa 256 bit có 2^256 tổ hợp, chống vét cạn cổ điển và Grover lượng tử trong khi chỉ dài 43 ký tự Base64URL."
+    },
+    {
+      "question": "Khi nào chọn token Base64URL thay Hex hoặc Base58?",
+      "answer": "Base64URL đạt 6 bit/ký tự nên ngắn hơn Hex một phần ba và an toàn URL; Base58 bỏ 0, O, I, l để dễ đọc mắt thường."
+    },
+    {
+      "question": "Tiền tố sk_live_ có tăng entropy không?",
+      "answer": "Tiền tố cố định không tăng entropy vì luôn công khai, nhưng phân tách môi trường và giúp máy quét phát hiện khóa lộ."
+    },
+    {
+      "question": "Vì sao UUID v4 128 bit yếu hơn khóa CSPRNG 256 bit?",
+      "answer": "UUID v4 khóa cố định 6 bit phiên bản nên chỉ còn 122 bit ngẫu nhiên cho ID cơ sở dữ liệu, không đủ cho xác thực Bearer."
+    },
+    {
+      "question": "Khóa sinh ra có gửi lên máy chủ hay lưu trình duyệt?",
+      "answer": "Mọi bước chạy hoàn toàn trong bộ nhớ trình duyệt, không gửi mạng, không log và không ghi localStorage; Xóa màn hình hủy ngay."
+    }
+  ],
+  "guide": {
+    "title": "Mật độ entropy định dạng và bảo mật khóa",
+    "intro": "Công cụ tạo khóa API kết hợp Web Crypto CSPRNG với ánh xạ không sai lệch. Bảng dưới đối chiếu 5 định dạng và UUID v4.",
+    "formatTableTitle": "Bảng độ dài và mật độ entropy định dạng API Key",
+    "colFormat": "Định dạng",
+    "colAlphabet": "Ký tự",
+    "colBitsPerChar": "Bit/ký tự",
+    "colLength256": "Dài 256-bit",
+    "colUseCase": "Ứng dụng điển hình",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "Khóa HMAC, AES, xác thực webhook"
+      },
+      "base64url": {
+        "name": "Base64URL (không đệm)",
+        "useCase": "Bearer token, OAuth, tiêu đề HTTP"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin)",
+        "useCase": "Token CLI tránh nhầm 0/O/I/l"
+      },
+      "base32": {
+        "name": "Base32 (không đệm)",
+        "useCase": "Không phân biệt hoa thường, TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "Chữ và số (Base62)",
+        "useCase": "Hệ thống cấm ký hiệu và khóa tiền tố"
+      }
+    },
+    "compareTitle": "UUID v4 128-bit và khóa Base64URL / Hex 256-bit",
+    "compareIntro": "Dùng UUID v4 cho mã định danh công khai và dùng khóa đủ 256 bit entropy cho xác thực.",
+    "compareColDimension": "Tiêu chí",
+    "compareColUuid": "UUID v4 (128-bit)",
+    "compareColSecret256": "Khóa Base64URL / Hex (256-bit)",
+    "compareRows": {
+      "entropy": {
+        "label": "Entropy thực tế",
+        "uuid": "122 bit (6 bit phiên bản cố định)",
+        "secret256": "Đủ 256 bit ngẫu nhiên không thiên lệch"
+      },
+      "keySpace": {
+        "label": "Không gian khóa",
+        "uuid": "2^122 (~5,3 × 10^36)",
+        "secret256": "2^256 (~1,16 × 10^77)"
+      },
+      "purpose": {
+        "label": "Vai trò",
+        "uuid": "Khóa chính DB, ID công khai",
+        "secret256": "Khóa Bearer, bí mật HMAC-SHA256"
+      },
+      "security": {
+        "label": "Biên an toàn",
+        "uuid": "Chống trùng ID, không dùng làm bí mật",
+        "secret256": "Chuẩn chống vét cạn cổ điển & hậu lượng tử"
+      }
+    },
+    "algorithmTitle": "Lấy mẫu CSPRNG và loại bỏ không sai lệch",
+    "algorithmBody": "Hex, Base64URL và Base32 ánh xạ byte từ crypto.getRandomValues() trực tiếp. Base58 (58) và Chữ số (62) dùng loại bỏ Uint32 vượt bội số lớn nhất của N để loại bỏ sai lệch chia dư.",
+    "privacyTitle": "Riêng tư 100% cục bộ không tải lên",
+    "privacyBody": "Khóa chỉ sinh trong trình duyệt, không gọi máy chủ, không log và không ghi localStorage. Nhấn Xóa màn hình sau khi sao chép vào kho bí mật hoặc .env.",
+    "relatedToolsPrompt": "Cần thêm mật khẩu, UUID, chuỗi ngẫu nhiên hay giá trị hệ 16?",
+    "linkPasswordGenerator": "Trình tạo mật khẩu ngẫu nhiên",
+    "linkUuidGenerator": "Trình tạo UUID ngẫu nhiên",
+    "linkStringGenerator": "Trình tạo chuỗi ngẫu nhiên",
+    "linkHexGenerator": "Trình tạo mã Hex ngẫu nhiên"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% tạo cục bộ bằng Web Crypto API trên trình duyệt",
+    "securityBadgeDesc": "Khóa được sinh trực tiếp qua window.crypto.getRandomValues() không gửi qua mạng, không ghi log máy chủ và không lưu localStorage.",
+    "formatLabel": "Định dạng mã hóa",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Chữ và số",
+    "formatHintBase64url": "Bảng ký tự an toàn URL RFC 4648 (A–Z, a–z, 0–9, -, _) không dấu =. 6,00 bit/ký tự.",
+    "formatHintHex": "Thập lục phân chữ thường (0–9, a–f). 4,00 bit/ký tự; lý tưởng cho HMAC và AES.",
+    "formatHintBase58": "Bảng chữ Bitcoin bỏ 0, O, I, l bằng lấy mẫu loại bỏ không thiên lệch. 5,86 bit/ký tự.",
+    "formatHintBase32": "Chữ hoa A–Z và 2–7 theo RFC 4648 không dấu =. Không phân biệt hoa thường; 5,00 bit/ký tự.",
+    "formatHintAlphanumeric": "Chữ và số (0–9, A–Z, a–z) không ký hiệu bằng lấy mẫu loại bỏ. 5,95 bit/ký tự.",
+    "entropyLabel": "Độ sâu entropy",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "Tiền tố môi trường",
+    "prefixNone": "Không tiền tố",
+    "prefixPlaceholder": "Tiền tố tùy chỉnh (vd: app_prod_)",
+    "prefixHint": "Tiền tố giúp phân biệt môi trường cho công cụ quét bí mật nhưng không tăng thêm entropy.",
+    "hyphenLabel": "Nhóm bằng gạch nối (mỗi 8 ký tự)",
+    "hyphenHint": "Tách phần ngẫu nhiên thành từng đoạn 8 ký tự để dễ kiểm tra bằng mắt.",
+    "countLabel": "Số lượng hàng loạt",
+    "countHint": "Tạo đồng thời từ 1 đến 50 khóa độc lập.",
+    "generateButton": "Tạo khóa API",
+    "generateManyButton": "Tạo {count} khóa API",
+    "clearScreenButton": "Xóa màn hình",
+    "resultsTitle": "Khóa API đã tạo",
+    "resultsSubtitle": "{count} khóa · {format} · mục tiêu {bits}-bit",
+    "resultsEmptySubtitle": "Đã xóa an toàn dữ liệu khỏi bộ nhớ hiển thị",
+    "copyAllButton": "Sao chép tất cả",
+    "copySingleButton": "Sao chép",
+    "copied": "Đã sao chép!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Entropy Shannon",
+    "metricLength": "Độ dài phần ngẫu nhiên",
+    "metricTotalChars": "Tổng {total} ký tự",
+    "metricKeySpace": "Không gian khóa",
+    "metricStrength": "Mức bảo mật",
+    "strength": {
+      "standard": "Tiêu chuẩn",
+      "high": "Cao",
+      "enterprise": "Sản xuất",
+      "quantumSafe": "Tối đa / Hậu lượng tử"
+    },
+    "strengthDesc": {
+      "standard": "Đủ cho token phiên làm việc",
+      "high": "Khóa dịch vụ bảo mật cao",
+      "enterprise": "Chuẩn API môi trường thật",
+      "quantumSafe": "Biên độ hậu lượng tử 256-bit"
+    },
+    "clearedTitle": "Đã xóa màn hình an toàn",
+    "clearedDesc": "Toàn bộ khóa API hiển thị đã được xóa khỏi trang. Nhấn Tạo để sinh khóa mới cục bộ.",
+    "emptyTitle": "Chưa có khóa API nào được hiển thị",
+    "emptyDesc": "Chọn định dạng mã hóa và mức entropy, sau đó nhấn Tạo.",
+    "csvIndex": "STT",
+    "csvEnv": "Biến môi trường",
+    "csvKey": "Khóa API",
+    "csvFormat": "Định dạng",
+    "csvEntropy": "Entropy (bit)",
+    "csvLength": "Tổng độ dài"
+  }
+}

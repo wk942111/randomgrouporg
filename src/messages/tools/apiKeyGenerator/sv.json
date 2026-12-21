@@ -1,0 +1,242 @@
+{
+  "name": "API-nyckelgenerator",
+  "summary": "Skapa kryptografiskt säkra 128- till 512-bitars API-nycklar i Base64URL, Hex, Base58, Base32 eller alfanumeriskt format lokalt i webbläsaren via Web Crypto.",
+  "seoKeywords": {
+    "primary": "API-nyckelgenerator",
+    "secondary": [
+      "hemlig nyckel",
+      "Base64URL-token",
+      "CSPRNG-nyckel",
+      "nyckelentropi"
+    ]
+  },
+  "meta": {
+    "title": "API-nyckelgenerator — Hemlig nyckel & Base64URL-token lokalt",
+    "description": "Gratis API-nyckelgenerator med Web Crypto i webbläsaren. Skapa 128–512-bitars Base64URL-token, Hex och Base58 lokalt med direkt .env- och JSON-export."
+  },
+  "title": "API-nyckelgenerator",
+  "subtitle": "Generera kryptografiskt säkra åtkomstnycklar i Base64URL, Hex, Base58, Base32 eller alfanumeriskt format med miljöprefix, live Shannon-entropi och lokal export.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för API-nyckelgenerator",
+    "howTo": "Så skapar du en säker CSPRNG-nyckel",
+    "useCases": "Användningsområden för hemlig nyckel & Base64URL-token",
+    "faq": "Vanliga frågor om API-nyckelgenerator & nyckelentropi"
+  },
+  "directAnswer": "En API-nyckelgenerator skapar kryptografiskt säkra åtkomsttoken och signeringshemligheter direkt i din webbläsare med hjälp av Web Crypto getRandomValues CSPRNG. Välj 128, 192, 256 eller 512 bitars entropi i formaten Base64URL, Hex, Base58, Base32 eller alfanumeriskt, lägg till miljöprefix som sk_live_, granska exakt Shannon-entropi och exportera upp till 50 nycklar lokalt utan serverkontakt.",
+  "features": [
+    "Fem utvecklarformat: RFC 4648 Base64URL utan utfyllnad, Hex, Bitcoin Base58 utan förväxlingsbara 0/O/I/l, Base32 och alfanumeriskt",
+    "Valbar entropi på 128, 192, 256 eller 512 bitar byggd på window.crypto.getRandomValues och opartisk rejection sampling",
+    "Snabbval för miljöprefix (sk_live_, sk_test_, pk_live_, pk_test_, ak_), eget prefix samt valfri bindestrecksgruppering var åttonde tecken",
+    "Realtidsberäkning av teoretisk Shannon-entropi (bitar), slumpdelens längd, nyckelutrymme (2^N) och brute-force-säkerhetsnivå",
+    "Batchgenerering av 1–50 nycklar med enkel- eller helkopiering, export till .env, JSON, CSV och TXT samt säker skärmrensning med ett klick"
+  ],
+  "quickFacts": [
+    {
+      "label": "Entropinivåer",
+      "value": "128, 192, 256 eller 512 bitar"
+    },
+    {
+      "label": "Format som stöds",
+      "value": "Base64URL, Hex, Base58, Base32, Alfanumeriskt"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto CSPRNG + rejection sampling"
+    },
+    {
+      "label": "Batch & integritet",
+      "value": "1–50 nycklar · 100 % lokalt i webbläsaren (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj kodningsformat och entropidjup",
+      "description": "Välj Base64URL, Hex, Base58, Base32 eller alfanumeriskt format och ställ in 128, 192, 256 eller 512 bitar. Kontrollpanelen uppdaterar direkt Shannon-entropi, teckenlängd och nyckelutrymme."
+    },
+    {
+      "title": "Ställ in miljöprefix och antal nycklar",
+      "description": "Använd ett snabbprefix som sk_live_ eller sk_test_, ange ett eget tjänsteprefix, aktivera vid behov bindestreck var åttonde tecken för lättare kontroll och välj mellan 1 och 50 nycklar."
+    },
+    {
+      "title": "Generera lokalt, exportera och rensa skärmen",
+      "description": "Klicka på Generera för att sampla färska CSPRNG-byte i webbläsarminnet. Kopiera enskilda nycklar eller exportera .env, JSON, CSV och TXT, och klicka sedan på Rensa skärm för att radera klartext."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Backend-autentisering & arbetsflöden för hemlig nyckel",
+      "description": "Utfärda 256-bitars autentiseringsnycklar med prefix som sk_live_ och sk_test_ för REST-mikrotjänster, GraphQL-gateways och partnerintegrationer så att hemlighetsskannrar omedelbart upptäcker läckor i Git."
+    },
+    {
+      "title": "OAuth Bearer & kompakt Base64URL-token",
+      "description": "Skapa 43 tecken långa Base64URL-token utan avslutande likhetstecken som fungerar rent i HTTP Authorization-huvuden, URL-parametrar och cookies utan extra procentkodning."
+    },
+    {
+      "title": "Webhook HMAC-signering & rotation av CSPRNG-nyckel",
+      "description": "Generera 256- eller 512-bitars Hex- eller Base64URL-hemligheter för verifiering av betalningswebhooks, symmetriska JWT HMAC-signaturer och planerad nyckelrotation utan driftstopp."
+    },
+    {
+      "title": "CI/CD .env-konfiguration & granskning av nyckelentropi",
+      "description": "Skapa upp till 50 separata staging-, sandbox- och worker-token i ett klick, dokumentera exakt Shannon-entropi vid säkerhetsrevisioner och ladda ned färdiga .env- eller JSON-filer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur garanterar denna API-nyckelgenerator kryptografisk slumpmässighet?",
+      "answer": "Vår API-nyckelgenerator använder window.crypto.getRandomValues() för att hämta byte direkt från operativsystemets kryptografiska slumpgenerator (CSPRNG) och använder aldrig Math.random(). Hex, Base64URL och Base32 kodar byte bijektivt, medan Base58 och alfanumeriskt tillämpar Uint32 rejection sampling för att helt eliminera modulobias."
+    },
+    {
+      "question": "Varför bör produktionens nyckelentropi vara minst 256 bitar?",
+      "answer": "En 256-bitars hemlighet rymmer 2^256 möjliga nycklar, vilket ger en vedertagen säkerhetsmarginal mot klassiska brute-force-attacker och kvantbaserad Grover-acceleration, samtidigt som nyckeln bara tar 43 Base64URL-tecken eller 64 Hex-tecken."
+    },
+    {
+      "question": "När är en Base64URL-token bättre än Hex eller Base58?",
+      "answer": "Base64URL packar 6 bitar per tecken, vilket gör en 256-bitars nyckel en tredjedel kortare än Hex och ändå URL-säker utan utfyllnad. Base58 utesluter förväxlingsbara tecken (0, O, I, l) vid manuell avläsning, medan Hex passar äldre HMAC-verktyg."
+    },
+    {
+      "question": "Ger ett eget prefix som sk_live_ eller pk_test_ högre entropi?",
+      "answer": "Ett fast miljöprefix tillför ingen kryptografisk entropi eftersom texten är känd för angripare. Dess säkerhetsvärde ligger i tydlig separering mellan produktion och test samt automatisk upptäckt i kodförråd med hemlighetsskanning."
+    },
+    {
+      "question": "Varför är en 128-bitars UUID v4 svagare än en 256-bitars CSPRNG-nyckel?",
+      "answer": "UUID v4 låser 6 fasta bitar för version och RFC 4122-variant, vilket lämnar 122 effektiva slumpbitar avsedda för databas-ID:n. En 256-bitars CSPRNG-nyckel ger 134 extra entropibitar byggda uttryckligen för Bearer-autentisering och signeringshemligheter."
+    },
+    {
+      "question": "Skickas genererade nycklar till någon server eller sparas de i webbläsaren?",
+      "answer": "Denna API-nyckelgenerator kör all bytesampling, kodning och export till .env, JSON eller CSV uteslutande i webbläsarens flyktiga arbetsminne utan nätverksanrop, utan serverloggar och utan lagring i localStorage. Klick på Rensa skärm tar bort visade nycklar direkt."
+    }
+  ],
+  "guide": {
+    "title": "Referens för kodningars entropitäthet & nyckelsäkerhet",
+    "intro": "Bakom denna API-nyckelgenerator ligger Web Crypto CSPRNG-sampling i kombination med opartiska teckenmappningar. Jämför nedan entropitätheten hos fem standardformat samt säkerhetsmarginalen mellan UUID v4 och 256-bitars hemligheter.",
+    "formatTableTitle": "Jämförelsetabell för längd och entropitäthet i API-nyckelformat",
+    "colFormat": "Kodningsformat",
+    "colAlphabet": "Alfabetstorlek",
+    "colBitsPerChar": "Entropi / tecken",
+    "colLength256": "Längd vid 256 bit",
+    "colUseCase": "Typisk teknisk användning",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "HMAC-signeringshemligheter, AES-nycklar, webhookverifiering, äldre konfigurationer"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648, utan utfyllnad)",
+        "useCase": "Bearer-token, OAuth-hemligheter, HTTP-huvuden, kompakta URL-säkra nycklar"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin-alfabet)",
+        "useCase": "Läsbara CLI-token och kontrollpanelsnycklar som undviker 0/O/I/l-förväxling"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648, utan utfyllnad)",
+        "useCase": "Skiftlägesokänsliga system, delade TOTP/MFA-hemligheter, muntlig avläsning"
+      },
+      "alphanumeric": {
+        "name": "Alfanumeriskt (Base62)",
+        "useCase": "Strikt alfanumeriska tolkar utan symboler och prefixade leverantörsnycklar"
+      }
+    },
+    "compareTitle": "128-bitars UUID v4 jämfört med 256-bitars Base64URL / Hex-hemlighet",
+    "compareIntro": "Resursidentifierare och kryptografiska hemligheter löser olika uppgifter. Använd UUID v4 för unika offentliga referenser och fulla 256-bitars hemligheter för autentisering.",
+    "compareColDimension": "Utvärderingsfaktor",
+    "compareColUuid": "128-bitars UUID v4",
+    "compareColSecret256": "256-bitars Base64URL / Hex-hemlighet",
+    "compareRows": {
+      "entropy": {
+        "label": "Effektiv slumpentropi",
+        "uuid": "122 bitar (6 fasta bitar för version 4 och RFC 4122-variant)",
+        "secret256": "Fulla 256 bitar opartisk kryptografisk slumpmässighet"
+      },
+      "keySpace": {
+        "label": "Totalt nyckelutrymme",
+        "uuid": "2^122 (~5,3 × 10^36 möjliga värden)",
+        "secret256": "2^256 (~1,16 × 10^77 möjliga värden)"
+      },
+      "purpose": {
+        "label": "Rekommenderad roll",
+        "uuid": "Databasens primärnycklar, korrelations-ID:n, offentliga resurs-ID:n",
+        "secret256": "Bearer API-nycklar, HMAC-SHA256-signeringshemligheter, webhooktoken"
+      },
+      "security": {
+        "label": "Säkerhetsmarginal",
+        "uuid": "Kollisionssäker för ID:n, men inte konstruerad som högsäkerhetshemlighet",
+        "secret256": "Branschstandard mot klassiska och postkvantiska brute-force-attacker"
+      }
+    },
+    "algorithmTitle": "CSPRNG-bytesampling & opartisk rejection mapping",
+    "algorithmBody": "Hex, Base64URL och Base32 översätter slumpbyte från crypto.getRandomValues() direkt till fasta bitbredder. För alfabet som inte är tvåpotenser som Base58 (58) och Alfanumeriskt (62) förkastar Uint32 rejection sampling värden över den största multipeln av N för att garantera noll modulobias.",
+    "privacyTitle": "100 % lokal integritetsgräns i webbläsaren utan uppladdning",
+    "privacyBody": "Varje nyckel skapas uteslutande i din lokala webbläsarsession helt utan serveranrop, utan loggning och utan lagring i localStorage. Klicka på Rensa skärm när du har klistrat in dina hemligheter i ditt valv eller din .env-fil.",
+    "relatedToolsPrompt": "Behöver du lösenord, UUID:er, slumpsträngar eller hexadecimala värden?",
+    "linkPasswordGenerator": "Slumpmässig lösenordsgenerator",
+    "linkUuidGenerator": "Slumpmässig UUID-generator",
+    "linkStringGenerator": "Slumpmässig stränggenerator",
+    "linkHexGenerator": "Slumpmässig Hex-generator"
+  },
+  "ui": {
+    "securityBadgeTitle": "100 % lokal generering med Web Crypto API",
+    "securityBadgeDesc": "Nycklar genereras lokalt via window.crypto.getRandomValues() utan nätverksanrop, utan serverloggar och utan localStorage.",
+    "formatLabel": "Kodningsformat",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alfanumeriskt",
+    "formatHintBase64url": "RFC 4648 URL-säkert alfabet (A–Z, a–z, 0–9, -, _) utan =. 6,00 bitar/tecken.",
+    "formatHintHex": "Hexadecimalt i gemener (0–9, a–f). 4,00 bitar/tecken; idealiskt för HMAC och AES.",
+    "formatHintBase58": "Bitcoin-alfabet utan 0, O, I och l via opartisk rejection sampling. 5,86 bitar/tecken.",
+    "formatHintBase32": "RFC 4648 versaler A–Z och 2–7 utan =. Skiftlägesokänsligt; 5,00 bitar/tecken.",
+    "formatHintAlphanumeric": "Bokstäver och siffror (0–9, A–Z, a–z) utan symboler via rejection sampling. 5,95 bitar/tecken.",
+    "entropyLabel": "Entropistorlek",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "Miljöprefix",
+    "prefixNone": "Inget prefix",
+    "prefixPlaceholder": "Eget prefix (t.ex. app_prod_)",
+    "prefixHint": "Prefix märker upp miljöer för hemlighetsskannrar utan att tillföra entropi.",
+    "hyphenLabel": "Bindestrecksgrupper (var 8:e tecken)",
+    "hyphenHint": "Delar slumpdelen i 8-teckensblock för enklare visuell kontroll.",
+    "countLabel": "Antal i batch",
+    "countHint": "Generera 1 till 50 oberoende nycklar åt gången.",
+    "generateButton": "Generera API-nyckel",
+    "generateManyButton": "Generera {count} API-nycklar",
+    "clearScreenButton": "Rensa skärm",
+    "resultsTitle": "Genererade API-nycklar",
+    "resultsSubtitle": "{count} nycklar · {format} · mål {bits}-bit",
+    "resultsEmptySubtitle": "Utdata har rensats säkert från skärmminnet",
+    "copyAllButton": "Kopiera alla",
+    "copySingleButton": "Kopiera",
+    "copied": "Kopierad!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Shannon-entropi",
+    "metricLength": "Slumpdel",
+    "metricTotalChars": "{total} tecken totalt",
+    "metricKeySpace": "Nyckelutrymme",
+    "metricStrength": "Säkerhetsnivå",
+    "strength": {
+      "standard": "Standard",
+      "high": "Hög",
+      "enterprise": "Produktion",
+      "quantumSafe": "Max / Postkvant"
+    },
+    "strengthDesc": {
+      "standard": "Tillräcklig för sessionstoken",
+      "high": "Starka tjänstenycklar",
+      "enterprise": "Produktionsstandard för API",
+      "quantumSafe": "256-bitars postkvantmarginal"
+    },
+    "clearedTitle": "Skärmen är säkert rensad",
+    "clearedDesc": "Alla visade API-nycklar har tagits bort från sidan. Klicka på Generera för att skapa nya lokala nycklar.",
+    "emptyTitle": "Inga API-nycklar visas",
+    "emptyDesc": "Välj ett kodningsformat och entropistorlek och klicka sedan på Generera.",
+    "csvIndex": "Nr",
+    "csvEnv": "Env-variabel",
+    "csvKey": "API-nyckel",
+    "csvFormat": "Format",
+    "csvEntropy": "Entropi (bitar)",
+    "csvLength": "Total längd"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "name": "API Key Generator",
+  "summary": "Generate cryptographically secure 128 to 512-bit API keys in Base64URL, Hex, Base58, Base32, or Alphanumeric formats locally using browser Web Crypto.",
+  "seoKeywords": {
+    "primary": "api key generator",
+    "secondary": [
+      "secret key generator",
+      "base64url token",
+      "csprng key",
+      "api secret entropy"
+    ]
+  },
+  "meta": {
+    "title": "API Key Generator — Secret Key & Base64URL Token Tool",
+    "description": "Free online API key generator powered by browser Web Crypto CSPRNG. Create 128–512 bit Base64URL tokens and access credentials locally with .env & JSON export."
+  },
+  "title": "API Key Generator",
+  "subtitle": "Generate cryptographically secure secrets in Base64URL, Hex, Base58, Base32, or Alphanumeric formats with custom prefixes and instant Shannon entropy metrics.",
+  "sectionTitles": {
+    "quickFacts": "API Key Generator Specifications",
+    "howTo": "How to Create a CSPRNG Secret Key",
+    "useCases": "Developer API Secret & Base64URL Token Uses",
+    "faq": "Secret Key & Token Frequently Asked Questions"
+  },
+  "directAnswer": "An API key generator creates cryptographically secure access credentials and signing secrets directly inside your browser using Web Crypto getRandomValues CSPRNG. Choose 128, 192, 256, or 512 bits of entropy across Base64URL, Hex, Base58, Base32, and Alphanumeric encodings, prepend prefixes like sk_live_, inspect Shannon entropy, and export up to 50 keys locally.",
+  "features": [
+    "Five developer-grade encodings: RFC 4648 Base64URL (unpadded), Hex, Bitcoin Base58 (omitting 0/O/I/l), Base32, and Alphanumeric",
+    "Selectable 128, 192, 256, or 512-bit entropy levels backed by window.crypto.getRandomValues and rejection sampling",
+    "Environment prefix presets (sk_live_, sk_test_, pk_live_, pk_test_, ak_), custom prefixes, and optional hyphenated grouping",
+    "Live Shannon entropy calculation, character length, keyspace exponent (2^N), and brute-force resistance tier display",
+    "Batch generation for 1–50 credentials with one-click copy, .env, JSON, CSV, and TXT export plus instant Clear Screen"
+  ],
+  "quickFacts": [
+    {
+      "label": "Entropy Levels",
+      "value": "128, 192, 256, or 512 bits"
+    },
+    {
+      "label": "Supported Encodings",
+      "value": "Base64URL, Hex, Base58, Base32, Alphanumeric"
+    },
+    {
+      "label": "Randomness Engine",
+      "value": "Web Crypto CSPRNG + rejection sampling"
+    },
+    {
+      "label": "Batch & Privacy",
+      "value": "1–50 keys · 100% browser-local (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select encoding format and entropy depth",
+      "description": "Pick Base64URL, Hex, Base58, Base32, or Alphanumeric and choose 128, 192, 256, or 512 bits. The dashboard updates Shannon entropy, keyspace exponent, and output length immediately."
+    },
+    {
+      "title": "Configure environment prefixes and batch count",
+      "description": "Apply a quick preset such as sk_live_ or sk_test_, type a custom namespace prefix, toggle 8-character hyphen grouping if needed, and set the batch size between 1 and 50."
+    },
+    {
+      "title": "Generate, export, and clear screen",
+      "description": "Click Generate to sample fresh browser-local CSPRNG bytes. Copy individual credentials or export .env, JSON, CSV, and TXT files, then click Clear Screen to wipe plaintext output."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Backend authentication & secret key generator workflows",
+      "description": "Issue 256-bit prefixed credentials such as sk_live_ and sk_test_ for REST microservices, GraphQL gateways, and partner integrations so secret scanners can identify leaked keys immediately."
+    },
+    {
+      "title": "OAuth Bearer & compact base64url token issuance",
+      "description": "Produce 43-character unpadded Base64URL credentials that fit cleanly in HTTP Authorization headers, query parameters, and cookies without percent-encoding or trailing equals signs."
+    },
+    {
+      "title": "Webhook HMAC signing & csprng key rotation",
+      "description": "Generate 256-bit or 512-bit Hex or Base64URL signing secrets for Stripe-style webhook payload verification, JWT symmetric HMAC signatures, and scheduled zero-downtime key rotation."
+    },
+    {
+      "title": "CI/CD .env seeding & api secret entropy audits",
+      "description": "Create up to 50 distinct staging, sandbox, and worker tokens in one click, verify exact Shannon entropy bits for compliance reviews, and download ready-to-paste .env or JSON files."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this API key generator guarantee cryptographic randomness?",
+      "answer": "This API key generator samples raw bytes from window.crypto.getRandomValues(), the browser's OS-backed CSPRNG. Hex, Base64URL, and Base32 encode bytes bijectively, while Base58 and Alphanumeric use Uint32 rejection sampling to eliminate modulo bias completely."
+    },
+    {
+      "question": "Why should production API secret entropy be at least 256 bits?",
+      "answer": "A 256-bit secret spans 2^256 possible keys, providing a standard cryptographic security margin against brute-force search and Grover-style quantum speedups while remaining compact at 43 Base64URL characters or 64 Hex characters."
+    },
+    {
+      "question": "When is a Base64URL token better than Hex or Base58?",
+      "answer": "Base64URL packs 6 bits per character, making a 256-bit token 33% shorter than Hex while staying URL-safe without padding. Base58 omits look-alike characters (0, O, I, l) for manual reading, whereas Hex matches legacy HMAC tooling."
+    },
+    {
+      "question": "What does a custom prefix like sk_live_ do for security?",
+      "answer": "Environment prefixes like sk_live_ or pk_test_ separate production from sandbox credentials and enable automated secret-scanning tools to detect accidental repository commits before an attacker exploits the token. Prefixes add zero entropy."
+    },
+    {
+      "question": "Why is a 128-bit UUID v4 weaker than a 256-bit CSPRNG key?",
+      "answer": "UUID v4 reserves 6 fixed version and variant bits, leaving 122 effective random bits suitable for database IDs. A 256-bit CSPRNG key delivers 134 additional bits of entropy specifically designed for bearer authentication and signing secrets."
+    },
+    {
+      "question": "Are generated keys uploaded, logged, or stored in browser storage?",
+      "answer": "All byte sampling, encoding, and .env/JSON/CSV exports execute strictly in volatile browser memory with zero network calls, zero telemetry logs, and zero localStorage writes. Clicking Clear Screen erases rendered keys immediately."
+    }
+  ],
+  "guide": {
+    "title": "Encoding Entropy Density & Secret Security Reference",
+    "intro": "Behind this API key generator is Web Crypto CSPRNG sampling paired with unbiased encoding maps. Compare standard secret formats and UUID security margins below.",
+    "formatTableTitle": "API Key & Secret Encoding Length and Entropy Density Table",
+    "colFormat": "Encoding Format",
+    "colAlphabet": "Alphabet Size",
+    "colBitsPerChar": "Entropy / Char",
+    "colLength256": "256-bit Length",
+    "colUseCase": "Typical Engineering Use",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "HMAC signing secrets, AES keys, webhook verification, legacy configs"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648, Unpadded)",
+        "useCase": "Bearer tokens, OAuth secrets, HTTP headers, compact URL-safe keys"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin Alphabet)",
+        "useCase": "Human-readable CLI tokens, dashboard keys avoiding 0/O/I/l confusion"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648, Unpadded)",
+        "useCase": "Case-insensitive systems, TOTP/MFA shared secrets, voice-read tokens"
+      },
+      "alphanumeric": {
+        "name": "Alphanumeric (Base62)",
+        "useCase": "Strict alphanumeric parsers, prefixed vendor keys without symbols"
+      }
+    },
+    "compareTitle": "128-bit UUID v4 vs. 256-bit Base64URL / Hex Secret Keys",
+    "compareIntro": "Identifiers and cryptographic secrets solve different problems. Use UUID v4 for unique resource references and full-entropy 256-bit secrets for authentication.",
+    "compareColDimension": "Evaluation Factor",
+    "compareColUuid": "128-bit UUID v4",
+    "compareColSecret256": "256-bit Base64URL / Hex Secret",
+    "compareRows": {
+      "entropy": {
+        "label": "Effective Random Entropy",
+        "uuid": "122 bits (6 bits fixed for version 4 and RFC 4122 variant)",
+        "secret256": "Full 256 bits of unbiased cryptographic randomness"
+      },
+      "keySpace": {
+        "label": "Total Key Space",
+        "uuid": "2^122 (~5.3 × 10^36 possible values)",
+        "secret256": "2^256 (~1.16 × 10^77 possible values)"
+      },
+      "purpose": {
+        "label": "Recommended Engineering Role",
+        "uuid": "Database primary keys, correlation IDs, public resource identifiers",
+        "secret256": "Bearer API keys, HMAC-SHA256 signing secrets, webhook tokens"
+      },
+      "security": {
+        "label": "Security Margin",
+        "uuid": "Collision-resistant for IDs, but never intended as a high-assurance secret",
+        "secret256": "Industry-standard margin against classical and post-quantum brute force"
+      }
+    },
+    "algorithmTitle": "CSPRNG Byte Sampling & Unbiased Rejection Mapping",
+    "algorithmBody": "Hex, Base64URL, and Base32 map cryptographically random bytes from crypto.getRandomValues() directly to fixed bit widths. For non-power-of-two alphabets like Base58 (58) and Alphanumeric (62), Uint32 rejection sampling discards values above the largest multiple of N to guarantee zero modulo bias.",
+    "privacyTitle": "100% Browser-Local Zero-Upload Privacy Boundary",
+    "privacyBody": "Every credential is generated exclusively inside your local browser session with zero backend API calls, zero server logs, and zero localStorage persistence. Use Clear Screen after pasting secrets into your vault or .env file.",
+    "relatedToolsPrompt": "Need passwords, UUIDs, custom strings, or raw hex values?",
+    "linkPasswordGenerator": "Random Password Generator",
+    "linkUuidGenerator": "Random UUID Generator",
+    "linkStringGenerator": "Random String Generator",
+    "linkHexGenerator": "Random Hex Generator"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% Browser-Local Web Crypto API Generation",
+    "securityBadgeDesc": "Keys are generated locally via window.crypto.getRandomValues() with zero network requests, zero server logs, and zero localStorage writes.",
+    "formatLabel": "Encoding format",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alphanumeric",
+    "formatHintBase64url": "RFC 4648 URL-safe alphabet (A–Z, a–z, 0–9, -, _) with no = padding. 6.00 bits/char.",
+    "formatHintHex": "Lowercase hexadecimal (0–9, a–f). 4.00 bits/char; ideal for HMAC and AES configs.",
+    "formatHintBase58": "Bitcoin alphabet omitting look-alike 0, O, I, and l via unbiased rejection sampling. 5.86 bits/char.",
+    "formatHintBase32": "RFC 4648 uppercase A–Z and 2–7 without = padding. Case-insensitive; 5.00 bits/char.",
+    "formatHintAlphanumeric": "Letters and digits (0–9, A–Z, a–z) with zero symbols via rejection sampling. 5.95 bits/char.",
+    "entropyLabel": "Entropy size",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "Environment prefix",
+    "prefixNone": "No prefix",
+    "prefixPlaceholder": "Custom prefix (e.g. app_prod_)",
+    "prefixHint": "Prefixes label key environments for secret scanners without adding cryptographic entropy.",
+    "hyphenLabel": "Hyphenated groups (every 8 chars)",
+    "hyphenHint": "Splits the random body into 8-character segments for easier visual verification.",
+    "countLabel": "Batch quantity",
+    "countHint": "Generate 1 to 50 independent credentials at once.",
+    "generateButton": "Generate API Key",
+    "generateManyButton": "Generate {count} API Keys",
+    "clearScreenButton": "Clear Screen",
+    "resultsTitle": "Generated API Keys",
+    "resultsSubtitle": "{count} keys · {format} · {bits}-bit target",
+    "resultsEmptySubtitle": "Output cleared from screen memory",
+    "copyAllButton": "Copy All",
+    "copySingleButton": "Copy",
+    "copied": "Copied!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Shannon Entropy",
+    "metricLength": "Random Body",
+    "metricTotalChars": "{total} total chars",
+    "metricKeySpace": "Key Space",
+    "metricStrength": "Security Tier",
+    "strength": {
+      "standard": "Standard",
+      "high": "High",
+      "enterprise": "Enterprise",
+      "quantumSafe": "Max / PQ-Ready"
+    },
+    "strengthDesc": {
+      "standard": "Sufficient for session tokens",
+      "high": "Strong service credentials",
+      "enterprise": "Production API standard",
+      "quantumSafe": "256-bit post-quantum margin"
+    },
+    "clearedTitle": "Screen securely cleared",
+    "clearedDesc": "All rendered API keys have been wiped from the page. Click Generate to create new browser-local keys.",
+    "emptyTitle": "No API keys displayed",
+    "emptyDesc": "Choose an encoding format and entropy size, then click Generate.",
+    "csvIndex": "Index",
+    "csvEnv": "Env Variable",
+    "csvKey": "API Key",
+    "csvFormat": "Format",
+    "csvEntropy": "Entropy (bits)",
+    "csvLength": "Total Length"
+  }
+}

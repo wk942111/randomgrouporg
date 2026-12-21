@@ -1,0 +1,242 @@
+{
+  "name": "API密钥生成器",
+  "summary": "使用浏览器 Web Crypto 本地生成 128 至 512 位加密安全 API 密钥，支持 Base64URL、Hex、Base58、Base32 与字母数字编码及 .env 批量导出。",
+  "seoKeywords": {
+    "primary": "API密钥生成器",
+    "secondary": [
+      "随机密钥生成",
+      "Base64URL令牌",
+      "加密安全密钥",
+      "密钥信息熵"
+    ]
+  },
+  "meta": {
+    "title": "API密钥生成器 — 免费在线随机密钥与Base64URL令牌工具",
+    "description": "免费在线API密钥生成器，基于浏览器Web Crypto本地生成128至512位随机密钥与Base64URL令牌，支持自定义前缀与.env批量导出。"
+  },
+  "title": "API密钥生成器",
+  "subtitle": "直接调用浏览器 Web Crypto API 本地生成高熵安全凭证，自由切换 Base64URL、Hex、Base58、Base32 与字母数字编码，实时计算香农信息熵并支持批量导出。",
+  "sectionTitles": {
+    "quickFacts": "API密钥生成器核心规格",
+    "howTo": "如何创建加密安全密钥",
+    "useCases": "随机密钥生成与Base64URL令牌应用场景",
+    "faq": "密钥信息熵与安全常见问题"
+  },
+  "directAnswer": "API密钥生成器在浏览器本地调用 Web Crypto getRandomValues 密码学安全随机数（CSPRNG），即时创建 128、192、256 或 512 位接口凭证与签名密钥。支持 Base64URL、Hex、Base58、Base32 与字母数字编码，可配 sk_live_ 前缀并批量本地导出最多 50 条。",
+  "features": [
+    "内置五种工程级编码格式：RFC 4648 无填充 Base64URL、小写 Hex、剔除 0/O/I/l 的 Bitcoin Base58、Base32 与纯字母数字",
+    "支持 128、192、256、512 位四档熵深度，底层结合 window.crypto.getRandomValues 与拒绝采样消除取模偏差",
+    "提供 sk_live_、sk_test_、pk_live_、pk_test_、ak_ 环境前缀快捷预设、自定义前缀输入及可选 8 位短横线分段",
+    "实时计算精确香农信息熵（bits）、随机主体长度、密钥空间量级（2^N）与暴力破解抗性等级",
+    "单次批量生成 1–50 个独立凭证，支持一键单条复制、全量复制、.env / JSON / CSV / TXT 导出及一键安全清屏"
+  ],
+  "quickFacts": [
+    {
+      "label": "可选熵位数",
+      "value": "128、192、256 或 512 bits"
+    },
+    {
+      "label": "支持编码格式",
+      "value": "Base64URL、Hex、Base58、Base32、字母数字"
+    },
+    {
+      "label": "底层随机引擎",
+      "value": "Web Crypto CSPRNG + 无偏拒绝采样"
+    },
+    {
+      "label": "批量与隐私",
+      "value": "1–50 条/批 · 100% 浏览器本地（.env/JSON/CSV）"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择编码格式与熵位数",
+      "description": "按协议挑选 Base64URL、Hex、Base58、Base32 或字母数字并设定 128–512 位熵，右侧即时更新信息熵与密钥空间。"
+    },
+    {
+      "title": "配置前缀与批量数量",
+      "description": "套用 sk_live_ 等快捷前缀或自定义输入，按需开启 8 位短横线分段，设定 1–50 条批量数。"
+    },
+    {
+      "title": "本地生成导出并清屏",
+      "description": "点击生成在本地采样全新随机字节，复制或导出 .env/JSON/CSV/TXT 后点击“安全清屏”擦除明文。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "后端鉴权与随机密钥生成",
+      "description": "为 REST 与 GraphQL 服务签发带 sk_live_、sk_test_ 前缀的 256 位凭证，便于仓库扫描器即时拦截泄露。"
+    },
+    {
+      "title": "OAuth Bearer 与 Base64URL令牌",
+      "description": "生成 43 位无填充 Base64URL 凭证，直接写入 HTTP Authorization 头或 URL 参数而无需转义。"
+    },
+    {
+      "title": "Webhook 验签与加密安全密钥轮换",
+      "description": "用 256 或 512 位 Hex 与 Base64URL 密钥作为回调 HMAC Secret、JWT 签名密钥与定期轮换凭证。"
+    },
+    {
+      "title": "CI/CD 环境初始化与密钥信息熵审计",
+      "description": "一键生成多达 50 个测试或 Worker 独立凭证，核验香农信息熵并直接导出 .env 或 JSON。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "这款API密钥生成器如何确保加密安全随机性？",
+      "answer": "浏览器 window.crypto.getRandomValues() 直接对接系统 CSPRNG，严禁 Math.random()。Hex、Base64URL 与 Base32 双射编码，Base58 与字母数字以 Uint32 拒绝采样消除取模偏差。"
+    },
+    {
+      "question": "生产密钥信息熵为何建议至少 256 位？",
+      "answer": "256 位密钥空间达 2^256，可同时抵御经典穷举与量子 Grover 加速，且 Base64URL 下仅 43 字符。"
+    },
+    {
+      "question": "Base64URL令牌比 Hex 和 Base58 强在哪？",
+      "answer": "Base64URL 每字符 6 位熵，比 Hex 短三分之一且免 URL 转义；Base58 剔除 0/O/I/l 适合人工核对。"
+    },
+    {
+      "question": "添加 sk_live_ 等自定义前缀会增加熵值吗？",
+      "answer": "固定前缀对攻击者公开，不增加随机熵；其作用是区分生产与测试环境并协助 Git 密钥扫描定位泄露。"
+    },
+    {
+      "question": "为何不宜拿 128 位 UUID v4 当作 API 密钥？",
+      "answer": "UUID v4 固定占用 6 位版本与变体标识，仅剩 122 位随机熵，适合做数据库主键而非高强度鉴权 Secret。"
+    },
+    {
+      "question": "生成的明文密钥会上传或写入本地缓存吗？",
+      "answer": "采样、编码与文件导出全程仅在浏览器内存运行，零网络上传、零日志、零 localStorage 落盘，可一键清屏。"
+    }
+  ],
+  "guide": {
+    "title": "编码格式熵密度与安全选型参考",
+    "intro": "这款API密钥生成器基于 Web Crypto CSPRNG 与无偏映射。下表对比五种格式密度及 UUID v4 与 256 位密钥差异。",
+    "formatTableTitle": "常见 API Key / Secret 编码长度与熵密度表",
+    "colFormat": "编码格式",
+    "colAlphabet": "字符集",
+    "colBitsPerChar": "每字符熵",
+    "colLength256": "256-bit 长度",
+    "colUseCase": "工程典型用途",
+    "formats": {
+      "hex": {
+        "name": "Hex（16 进制）",
+        "useCase": "HMAC 签名密钥、AES、Webhook 校验"
+      },
+      "base64url": {
+        "name": "Base64URL（无填充）",
+        "useCase": "Bearer Token、OAuth、HTTP 请求头"
+      },
+      "base58": {
+        "name": "Base58（Bitcoin）",
+        "useCase": "CLI 令牌，避免 0/O/I/l 混淆"
+      },
+      "base32": {
+        "name": "Base32（无填充）",
+        "useCase": "大小写不敏感系统与 TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "字母数字（Base62）",
+        "useCase": "禁用符号的严格解析器与前缀凭证"
+      }
+    },
+    "compareTitle": "128-bit UUID v4 与 256-bit Base64URL / Hex 密钥对比",
+    "compareIntro": "公开资源索引可用 UUID v4，鉴权与签名应采用 256 位满熵密钥。",
+    "compareColDimension": "对比维度",
+    "compareColUuid": "128-bit UUID v4",
+    "compareColSecret256": "256-bit Base64URL / Hex",
+    "compareRows": {
+      "entropy": {
+        "label": "有效随机熵",
+        "uuid": "122 位（6 位固定版本与变体）",
+        "secret256": "完整 256 位无偏密码学随机熵"
+      },
+      "keySpace": {
+        "label": "密钥空间",
+        "uuid": "2^122（约 5.3 × 10^36）",
+        "secret256": "2^256（约 1.16 × 10^77）"
+      },
+      "purpose": {
+        "label": "适用场景",
+        "uuid": "数据库主键、公开资源编号",
+        "secret256": "Bearer 密钥、HMAC 签名 Secret"
+      },
+      "security": {
+        "label": "安全边界",
+        "uuid": "适合防碰撞，非高保证认证秘密",
+        "secret256": "生产级抗经典与后量子穷举标准"
+      }
+    },
+    "algorithmTitle": "CSPRNG 采样与无偏拒绝映射",
+    "algorithmBody": "Hex、Base64URL 与 Base32 直接映射 crypto.getRandomValues() 随机字节；Base58（58）与字母数字（62）采用 Uint32 拒绝采样丢弃越界值，彻底消除取模偏差。",
+    "privacyTitle": "100% 浏览器本地零上传隐私边界",
+    "privacyBody": "密钥仅在本地内存生成，零网络请求、零服务端日志、零 localStorage 写入。复制后点击“安全清屏”立即擦除页面显示。",
+    "relatedToolsPrompt": "还需要随机密码、UUID、自定义字符串或十六进制数？",
+    "linkPasswordGenerator": "随机密码生成器",
+    "linkUuidGenerator": "随机 UUID 生成器",
+    "linkStringGenerator": "随机字符串生成器",
+    "linkHexGenerator": "随机十六进制生成器"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% 浏览器本地 Web Crypto API 生成",
+    "securityBadgeDesc": "所有密钥仅在当前浏览器本地调用 window.crypto.getRandomValues() 生成，绝不经网络传输、绝不记录日志、绝不写入 localStorage。",
+    "formatLabel": "编码格式",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex（16 进制）",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "字母数字 (Base62)",
+    "formatHintBase64url": "RFC 4648 URL 安全字符集（A–Z, a–z, 0–9, -, _），无 = 填充，每字符 6.00 bits。",
+    "formatHintHex": "小写十六进制（0–9, a–f），每字符 4.00 bits，适合 HMAC 与 AES 配置。",
+    "formatHintBase58": "Bitcoin 字母表，剔除易混淆字符 0/O/I/l，采用拒绝采样零偏差，每字符 5.86 bits。",
+    "formatHintBase32": "RFC 4648 大写 A–Z 与 2–7，无 = 填充，大小写不敏感，每字符 5.00 bits。",
+    "formatHintAlphanumeric": "纯字母与数字（0–9, A–Z, a–z），无特殊符号且零取模偏差，每字符 5.95 bits。",
+    "entropyLabel": "熵位数（安全强度）",
+    "bitsOption": "{bits} bits",
+    "prefixLabel": "环境前缀",
+    "prefixNone": "无前缀",
+    "prefixPlaceholder": "输入自定义前缀（如 app_prod_）",
+    "prefixHint": "前缀用于区分生产/测试环境并辅助密钥泄露扫描，不会增加随机信息熵。",
+    "hyphenLabel": "短横线分段格式（每 8 位分组）",
+    "hyphenHint": "在随机主体中每 8 个字符插入短横线，方便人工核对与抄录。",
+    "countLabel": "批量生成数量",
+    "countHint": "单次可独立生成 1 至 50 个高熵密钥。",
+    "generateButton": "生成 API 密钥",
+    "generateManyButton": "批量生成 {count} 个密钥",
+    "clearScreenButton": "安全清屏",
+    "resultsTitle": "已生成的 API 密钥",
+    "resultsSubtitle": "共 {count} 条 · {format} · 目标 {bits} bits",
+    "resultsEmptySubtitle": "页面明文密钥已安全清除",
+    "copyAllButton": "全量复制",
+    "copySingleButton": "复制",
+    "copied": "已复制！",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "香农理论信息熵",
+    "metricLength": "随机主体长度",
+    "metricTotalChars": "含前缀共 {total} 字符",
+    "metricKeySpace": "密钥空间量级",
+    "metricStrength": "抗破解参考等级",
+    "strength": {
+      "standard": "标准级",
+      "high": "高强度",
+      "enterprise": "企业生产级",
+      "quantumSafe": "极致 / 抗量子级"
+    },
+    "strengthDesc": {
+      "standard": "适用于会话与临时令牌",
+      "high": "适合高强度服务凭证",
+      "enterprise": "生产环境 API 推荐标准",
+      "quantumSafe": "具备 256 位后量子安全余量"
+    },
+    "clearedTitle": "已安全清屏",
+    "clearedDesc": "页面中展示的明文密钥已全部清除。点击左侧“生成”按钮可在本地重新创建新密钥。",
+    "emptyTitle": "当前无展示密钥",
+    "emptyDesc": "选择编码格式与熵位数后，点击生成按钮立即在本地创建安全密钥。",
+    "csvIndex": "序号",
+    "csvEnv": "环境变量名",
+    "csvKey": "API 密钥",
+    "csvFormat": "编码格式",
+    "csvEntropy": "信息熵 (bits)",
+    "csvLength": "总长度"
+  }
+}

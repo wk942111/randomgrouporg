@@ -1,0 +1,242 @@
+{
+  "name": "APIキー生成ツール",
+  "summary": "ブラウザのWeb Crypto APIで128〜512ビットの安全なAPIキーをBase64URL、Hex、Base58、Base32、英数字形式でローカル生成し、.envやJSONで一括出力します。",
+  "seoKeywords": {
+    "primary": "APIキー生成",
+    "secondary": [
+      "シークレットキー生成",
+      "Base64URLトークン",
+      "暗号学的乱数",
+      "エントロピー計算"
+    ]
+  },
+  "meta": {
+    "title": "APIキー生成 — 無料シークレットキー・Base64URLトークン作成",
+    "description": "ブラウザのWeb Cryptoで128〜512ビットの安全なAPIキー生成を完全ローカル実行。シークレットキー生成、Base64URLトークン作成、.envとJSON一括出力に対応。"
+  },
+  "title": "APIキー生成ツール",
+  "subtitle": "ブラウザ内の Web Crypto API を使い、Base64URL・Hex・Base58・Base32・英数字の安全な認証キーをゼロ送信で作成。環境プレフィックスやシャノン・エントロピーの即時確認に対応します。",
+  "sectionTitles": {
+    "quickFacts": "APIキー生成ツールの主要仕様",
+    "howTo": "シークレットキー生成の3ステップ",
+    "useCases": "Base64URLトークンと暗号学的乱数の実務活用",
+    "faq": "エントロピー計算とセキュリティのよくある質問"
+  },
+  "directAnswer": "APIキー生成ツールは、ブラウザ内蔵の Web Crypto getRandomValues 暗号学的乱数（CSPRNG）で安全な認証トークンと署名鍵を端末ローカル作成します。128・192・256・512ビット強度と5形式を選び、sk_live_接頭辞付きで最大50件を出力可能です。",
+  "features": [
+    "RFC 4648 パディングなし Base64URL、小文字 Hex、紛らわしい 0/O/I/l を除外した Bitcoin Base58、Base32、英数字の5形式を搭載",
+    "128・192・256・512ビットの4段階エントロピーを window.crypto.getRandomValues と棄却サンプリングで無偏生成",
+    "sk_live_・sk_test_・pk_live_・pk_test_・ak_ などの環境プレフィックスプリセット、任意接頭辞、8文字ハイフン区切りに対応",
+    "シャノン理論エントロピー（bits）、ランダム本体長、鍵空間規模（2^N）、総当たり耐性ランクをリアルタイム表示",
+    "1〜50件のバッチ生成、個別コピー・一括コピー、.env / JSON / CSV / TXT エクスポート、画面即時消去（Clear Screen）を装備"
+  ],
+  "quickFacts": [
+    {
+      "label": "エントロピー設定",
+      "value": "128 / 192 / 256 / 512 bits"
+    },
+    {
+      "label": "対応エンコード",
+      "value": "Base64URL・Hex・Base58・Base32・英数字"
+    },
+    {
+      "label": "乱数生成方式",
+      "value": "Web Crypto CSPRNG + 棄却サンプリング"
+    },
+    {
+      "label": "バッチと保護",
+      "value": "1〜50件 · 100%ローカル処理（.env/JSON/CSV）"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "形式とエントロピーを選択",
+      "description": "Base64URL・Hex・Base58・Base32・英数字と128〜512ビット強度を選ぶと、正確なエントロピーと鍵空間が即時反映されます。"
+    },
+    {
+      "title": "接頭辞と生成件数を設定",
+      "description": "sk_live_等のプリセットや任意接頭辞を設定し、必要に応じ8文字ハイフン区切りと1〜50件を指定します。"
+    },
+    {
+      "title": "生成・出力し画面クリア",
+      "description": "生成ボタンで新しい乱数バイトを抽出し、コピーや.env・JSON・CSV出力後は画面クリアで平文を即消去できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "バックエンド認証とシークレットキー生成",
+      "description": "RESTやGraphQL向けにsk_live_・sk_test_付き256ビット鍵を発行し、リポジトリの漏洩スキャン検知を容易にします。"
+    },
+    {
+      "title": "OAuth Bearer と Base64URLトークン",
+      "description": "パディングなしの43文字Base64URLトークンを作成し、HTTPヘッダーやURLへエンコード不要で格納します。"
+    },
+    {
+      "title": "Webhook HMAC と暗号学的乱数ローテーション",
+      "description": "決済Webhook検証、JWT対称署名、無停止ローテーション用の256〜512ビットHex・Base64URL鍵を安全に発行します。"
+    },
+    {
+      "title": "CI/CD .env 展開とエントロピー計算監査",
+      "description": "ステージングやワーカー用に最大50件を一括発行し、シャノン・エントロピーを確認して.envやJSONで保存します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このAPIキー生成は暗号学的安全性をどう保証しますか？",
+      "answer": "window.crypto.getRandomValues() はOS由来のCSPRNGを使い Math.random() を排除します。Hex・Base64URL・Base32は全単射、Base58と英数字はUint32棄却サンプリングで剰余バイアスを除去します。"
+    },
+    {
+      "question": "本番エントロピー計算で256ビット以上が推奨される理由は？",
+      "answer": "256ビットは2^256通りの鍵空間を持ち、古典攻撃と量子グローバー探索の両方に十分な安全余裕を保ちつつBase64URLで43文字に収まります。"
+    },
+    {
+      "question": "Base64URLトークンと Hex・Base58 の違いは？",
+      "answer": "Base64URLは1文字6ビットでHexより約3割短くURL安全です。Base58は0・O・I・lを除外して目視向き、Hexは既存HMAC向けです。"
+    },
+    {
+      "question": "sk_live_ のような接頭辞は強度を増やしますか？",
+      "answer": "固定接頭辞は既知文字列のためエントロピーは増えませんが、本番・検証の誤用防止とGit上の自動漏洩検知に役立ちます。"
+    },
+    {
+      "question": "128ビット UUID v4 をAPIシークレットに使う問題点は？",
+      "answer": "UUID v4は6ビットをバージョン等に固定消費するため有効乱数は122ビットです。DB主キー向けであり、認証鍵には256ビットが必須です。"
+    },
+    {
+      "question": "生成キーがサーバー送信や保存をされることは？",
+      "answer": "乱数取得からエンコード、.env・JSON・CSV出力までブラウザメモリ内のみで完結し、外部送信・ログ・localStorage保存は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "エンコード別エントロピー密度と安全設計リファレンス",
+    "intro": "このAPIキー生成は Web Crypto CSPRNG と無偏マッピングで構成されます。5形式の密度と UUID v4 の比較を以下で確認できます。",
+    "formatTableTitle": "API Key / Secret 形式別の鍵長・エントロピー密度対照表",
+    "colFormat": "形式",
+    "colAlphabet": "文字種",
+    "colBitsPerChar": "ビット/文字",
+    "colLength256": "256-bit長",
+    "colUseCase": "主な用途",
+    "formats": {
+      "hex": {
+        "name": "Hex（16進数）",
+        "useCase": "HMAC署名鍵、AES鍵、Webhook検証"
+      },
+      "base64url": {
+        "name": "Base64URL（無パディング）",
+        "useCase": "Bearerトークン、OAuth、HTTPヘッダー"
+      },
+      "base58": {
+        "name": "Base58（Bitcoin）",
+        "useCase": "0/O/I/lを避けるCLI・手動確認鍵"
+      },
+      "base32": {
+        "name": "Base32（無パディング）",
+        "useCase": "大小区別不要システム、TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "英数字（Base62）",
+        "useCase": "記号不可パーサーと接頭辞付き鍵"
+      }
+    },
+    "compareTitle": "128-bit UUID v4 と 256-bit Base64URL / Hex 鍵の比較",
+    "compareIntro": "公開リソースIDには UUID v4 を、認証と署名には256ビット完全ランダム鍵を選定してください。",
+    "compareColDimension": "比較項目",
+    "compareColUuid": "128-bit UUID v4",
+    "compareColSecret256": "256-bit Base64URL / Hex",
+    "compareRows": {
+      "entropy": {
+        "label": "有効乱数エントロピー",
+        "uuid": "122ビット（6ビットはバージョン等に固定）",
+        "secret256": "無偏の暗号学的ランダム256ビット"
+      },
+      "keySpace": {
+        "label": "鍵空間規模",
+        "uuid": "2^122（約 5.3 × 10^36）",
+        "secret256": "2^256（約 1.16 × 10^77）"
+      },
+      "purpose": {
+        "label": "推奨用途",
+        "uuid": "DB主キー、公開リソースID",
+        "secret256": "Bearer API鍵、HMAC署名シークレット"
+      },
+      "security": {
+        "label": "安全余裕",
+        "uuid": "衝突回避向け・高保証秘密には非推奨",
+        "secret256": "古典・耐量子双方の本番標準"
+      }
+    },
+    "algorithmTitle": "CSPRNG抽出と棄却サンプリング",
+    "algorithmBody": "Hex・Base64URL・Base32は crypto.getRandomValues() のバイト列を直接変換し、Base58（58）と英数字（62）は Uint32 棄却サンプリングで剰余バイアスをゼロに抑えます。",
+    "privacyTitle": "100% ローカル・ゼロ送信の保護設計",
+    "privacyBody": "すべての鍵は端末ブラウザのメモリ内のみで生成され、サーバー通信・ログ・localStorage保存を行いません。コピー後は画面クリアで即時消去できます。",
+    "relatedToolsPrompt": "パスワード、UUID、ランダム文字列、16進数も必要ですか？",
+    "linkPasswordGenerator": "ランダムパスワード生成",
+    "linkUuidGenerator": "ランダム UUID 生成",
+    "linkStringGenerator": "ランダム文字列生成",
+    "linkHexGenerator": "ランダム16進数生成"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% ブラウザローカル Web Crypto API 生成",
+    "securityBadgeDesc": "すべてのキーは端末内の window.crypto.getRandomValues() のみで作成され、ネットワーク送信・ログ記録・localStorage 保存を一切行いません。",
+    "formatLabel": "エンコード形式",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex（16進数）",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "英数字 (Base62)",
+    "formatHintBase64url": "RFC 4648 URL安全文字（A–Z, a–z, 0–9, -, _）、= パディングなし。6.00 bits/文字。",
+    "formatHintHex": "小文字16進数（0–9, a–f）。4.00 bits/文字で HMAC や AES 設定に最適。",
+    "formatHintBase58": "0・O・I・l を除外した Bitcoin 文字表を棄却サンプリングで無偏生成。5.86 bits/文字。",
+    "formatHintBase32": "RFC 4648 大文字 A–Z と 2–7、= パディングなし。大小区別不要で 5.00 bits/文字。",
+    "formatHintAlphanumeric": "記号なしの英数字（0–9, A–Z, a–z）を棄却サンプリングで無偏生成。5.95 bits/文字。",
+    "entropyLabel": "エントロピー（ビット数）",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "環境プレフィックス",
+    "prefixNone": "なし",
+    "prefixPlaceholder": "任意の接頭辞（例: app_prod_）",
+    "prefixHint": "プレフィックスは環境識別と漏洩スキャン検知用であり、乱数エントロピーは増やしません。",
+    "hyphenLabel": "ハイフン区切り（8文字ごと）",
+    "hyphenHint": "ランダム本体を8文字単位で区切り、目視確認しやすくします。",
+    "countLabel": "一括生成件数",
+    "countHint": "1〜50件の独立したキーを一度に作成できます。",
+    "generateButton": "APIキーを生成",
+    "generateManyButton": "{count}件のAPIキーを生成",
+    "clearScreenButton": "画面を安全にクリア",
+    "resultsTitle": "生成されたAPIキー",
+    "resultsSubtitle": "{count}件 · {format} · 目標 {bits}-bit",
+    "resultsEmptySubtitle": "画面メモリ上のキーを消去しました",
+    "copyAllButton": "すべてコピー",
+    "copySingleButton": "コピー",
+    "copied": "コピー済！",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "シャノン・エントロピー",
+    "metricLength": "ランダム本体長",
+    "metricTotalChars": "接頭辞込み {total} 文字",
+    "metricKeySpace": "鍵空間規模",
+    "metricStrength": "総当たり耐性",
+    "strength": {
+      "standard": "標準",
+      "high": "高強度",
+      "enterprise": "本番推奨",
+      "quantumSafe": "最高 / 耐量子"
+    },
+    "strengthDesc": {
+      "standard": "セッション・一時トークン向け",
+      "high": "高強度サービス認証向け",
+      "enterprise": "本番 API 標準セキュリティ",
+      "quantumSafe": "256-bit 耐量子安全余裕"
+    },
+    "clearedTitle": "画面を安全にクリアしました",
+    "clearedDesc": "表示されていた平文の API キーをすべて消去しました。新しいキーを作るには生成ボタンを押してください。",
+    "emptyTitle": "表示中のAPIキーはありません",
+    "emptyDesc": "エンコード形式とエントロピーを選択し、生成ボタンを押してください。",
+    "csvIndex": "番号",
+    "csvEnv": "環境変数名",
+    "csvKey": "APIキー",
+    "csvFormat": "形式",
+    "csvEntropy": "エントロピー (bits)",
+    "csvLength": "総文字数"
+  }
+}

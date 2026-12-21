@@ -1,0 +1,242 @@
+{
+  "name": "API 키 생성기",
+  "summary": "브라우저 Web Crypto API를 사용해 128~512비트 암호학적으로 안전한 API 키를 Base64URL, Hex, Base58, Base32, 영숫자 형식으로 로컬 생성하고 .env 및 JSON으로 내보내세요.",
+  "seoKeywords": {
+    "primary": "API 키 생성기",
+    "secondary": [
+      "시크릿 키 생성",
+      "Base64URL 토큰",
+      "암호화 난수",
+      "키 엔트로피"
+    ]
+  },
+  "meta": {
+    "title": "API 키 생성기 — 무료 시크릿 키 & Base64URL 토큰 도구",
+    "description": "브라우저 Web Crypto로 128~512비트 API 키 생성기를 로컬에서 안전하게 실행하세요. 시크릿 키 생성, Base64URL 토큰 및 .env, JSON 일괄 내보내기를 지원합니다."
+  },
+  "title": "API 키 생성기",
+  "subtitle": "브라우저 내장 Web Crypto API로 Base64URL, Hex, Base58, Base32, 영숫자 형식의 고강도 보안 자격 증명을 네트워크 전송 없이 즉시 생성하고 섀넌 엔트로피를 실시간으로 확인하세요.",
+  "sectionTitles": {
+    "quickFacts": "API 키 생성기 핵심 사양",
+    "howTo": "안전한 시크릿 키 생성 방법",
+    "useCases": "개발자용 Base64URL 토큰 및 암호화 난수 활용",
+    "faq": "키 엔트로피 및 보안 자주 묻는 질문"
+  },
+  "directAnswer": "API 키 생성기는 브라우저의 Web Crypto getRandomValues 암호화 난수 생성기(CSPRNG)를 통해 서버 전송 없이 안전한 인증 토큰과 서명용 시크릿 키를 로컬에서 즉시 만드는 개발자 도구입니다. 128, 192, 256, 512비트 엔트로피와 Base64URL, Hex, Base58, Base32, 영숫자 인코딩을 선택하고 sk_live_ 같은 환경 접두사를 붙여 최대 50개까지 한 번에 생성하고 내보낼 수 있습니다.",
+  "features": [
+    "RFC 4648 패딩 없는 Base64URL, 소문자 Hex, 혼동 문자 0/O/I/l을 제외한 Bitcoin Base58, Base32, 영숫자 등 5가지 실무 인코딩 지원",
+    "window.crypto.getRandomValues와 기각 샘플링 기반의 편향 없는 128, 192, 256, 512비트 엔트로피 단계 제공",
+    "sk_live_, sk_test_, pk_live_, pk_test_, ak_ 환경 접두사 프리셋, 사용자 지정 접두사 입력 및 8자 단위 하이픈 구분 옵션",
+    "정확한 섀넌 이론 엔트로피(bits), 랜덤 본문 길이, 키 공간 규모(2^N), 무차별 대입 저항 등급 실시간 표시",
+    "1~50개 일괄 생성, 개별 및 전체 복사, .env / JSON / CSV / TXT 파일 내보내기, 즉시 화면 지우기(Clear Screen) 기능"
+  ],
+  "quickFacts": [
+    {
+      "label": "엔트로피 수준",
+      "value": "128, 192, 256 또는 512 bits"
+    },
+    {
+      "label": "지원 인코딩 형식",
+      "value": "Base64URL, Hex, Base58, Base32, 영숫자"
+    },
+    {
+      "label": "난수 생성 엔진",
+      "value": "Web Crypto CSPRNG + 기각 샘플링"
+    },
+    {
+      "label": "일괄 생성 및 프라이버시",
+      "value": "1~50개 · 100% 브라우저 로컬 (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "인코딩 형식과 엔트로피 비트 선택",
+      "description": "Base64URL, Hex, Base58, Base32 또는 영숫자를 고르고 128~512비트 강도를 지정하면 섀넌 엔트로피와 키 공간이 즉시 계산됩니다."
+    },
+    {
+      "title": "환경 접두사와 일괄 개수 구성",
+      "description": "sk_live_ 같은 프리셋을 적용하거나 직접 접두사를 입력하고, 필요 시 8자 하이픈 구분을 켠 뒤 1~50개를 설정하세요."
+    },
+    {
+      "title": "로컬 생성, 내보내기 및 화면 지우기",
+      "description": "생성 버튼으로 새 난수 바이트를 추출한 뒤 개별 복사나 .env, JSON, CSV, TXT로 저장하고 안전 화면 지우기로 평문을 삭제하세요."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "백엔드 인증 및 시크릿 키 생성 관리",
+      "description": "REST 및 GraphQL 서비스용으로 sk_live_, sk_test_ 접두사가 붙은 256비트 키를 발급해 저장소 시크릿 스캐너가 유출을 즉시 탐지하도록 합니다."
+    },
+    {
+      "title": "OAuth Bearer 및 간결한 Base64URL 토큰 발급",
+      "description": "등호(=) 패딩이 없는 43자 Base64URL 토큰을 생성해 HTTP Authorization 헤더, URL 쿼리, 쿠키에 추가 인코딩 없이 전달합니다."
+    },
+    {
+      "title": "Webhook HMAC 서명 및 암호화 난수 키 순환",
+      "description": "결제 웹훅 검증, JWT 대칭 HMAC 서명 및 무중단 정기 키 순환에 필요한 256·512비트 Hex·Base64URL 시크릿을 안전하게 준비합니다."
+    },
+    {
+      "title": "CI/CD .env 시딩 및 키 엔트로피 보안 감사",
+      "description": "스테이징과 워커용 독립 키를 최대 50개까지 발급하고 섀넌 엔트로피를 확인한 뒤 .env 또는 JSON 파일로 바로 내보냅니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "이 API 키 생성기는 암호학적 난수 안전성을 어떻게 보장하나요?",
+      "answer": "브라우저의 window.crypto.getRandomValues()는 OS 수준 암호화 난수(CSPRNG)에서 직접 바이트를 추출하며 Math.random()을 쓰지 않습니다. Base58과 영숫자는 Uint32 기각 샘플링으로 모듈로 편향을 제거합니다."
+    },
+    {
+      "question": "운영 환경 키 엔트로피를 최소 256비트 이상 권장하는 이유는?",
+      "answer": "256비트 시크릿은 2^256 키 공간을 제공해 고전적 무차별 대입과 양자 그로버 가속에도 충분한 안전 여유를 확보하며 Base64URL 기준 43자로 간결합니다."
+    },
+    {
+      "question": "Base64URL 토큰은 Hex나 Base58과 어떻게 다른가요?",
+      "answer": "Base64URL은 문자당 6비트를 담아 256비트 키가 Hex보다 3분의 1 짧고 URL에 안전합니다. Base58은 0, O, I, l을 빼 육안 확인에 좋고 Hex는 기존 HMAC 도구와 호환됩니다."
+    },
+    {
+      "question": "sk_live_ 같은 접두사를 추가하면 엔트로피가 늘어나나요?",
+      "answer": "고정 접두사는 공개된 문자열이므로 엔트로피를 늘리지 않습니다. 대신 운영·테스트 환경을 구분하고 Git 시크릿 스캐너가 유출을 자동 탐지하게 돕습니다."
+    },
+    {
+      "question": "128비트 UUID v4가 256비트 시크릿 키보다 약한 이유는?",
+      "answer": "UUID v4는 6비트를 버전·변형 표시로 고정해 유효 난수가 122비트뿐입니다. DB ID에는 적합하지만 인증·서명에는 256비트 풀 엔트로피 키가 필요합니다."
+    },
+    {
+      "question": "생성된 키가 서버로 전송되거나 브라우저에 저장되나요?",
+      "answer": "모든 난수 생성, 인코딩, .env·JSON·CSV 내보내기는 브라우저 메모리에서만 실행되며 네트워크 전송, 로그, localStorage 저장이 전혀 없습니다."
+    }
+  ],
+  "guide": {
+    "title": "인코딩별 엔트로피 밀도 및 시크릿 보안 설계 레퍼런스",
+    "intro": "이 API 키 생성기는 Web Crypto CSPRNG 원시 바이트 추출과 무편향 인코딩 매핑을 결합합니다. 실무에서 자주 쓰는 다섯 가지 인코딩 형식의 길이·엔트로피 밀도와 UUID v4 대비 256비트 시크릿의 보안 수준 차이를 아래 표에서 비교해 보세요.",
+    "formatTableTitle": "주요 API Key / Secret 인코딩별 문자 길이 및 엔트로피 밀도 비교표",
+    "colFormat": "인코딩 형식",
+    "colAlphabet": "문자 집합 크기",
+    "colBitsPerChar": "문자당 엔트로피",
+    "colLength256": "256-bit 길이",
+    "colUseCase": "주요 엔지니어링 용도",
+    "formats": {
+      "hex": {
+        "name": "Hex (16진수)",
+        "useCase": "HMAC 서명 시크릿, AES 키, 웹훅 검증, 레거시 설정 파일"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648 패딩 없음)",
+        "useCase": "Bearer 토큰, OAuth 시크릿, HTTP 헤더, URL 안전 압축 키"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin 문자표)",
+        "useCase": "0/O/I/l 혼동을 방지하는 CLI 토큰 및 대시보드 수동 확인용 키"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648 패딩 없음)",
+        "useCase": "대소문자 미구분 시스템, TOTP/MFA 공유 시크릿, 구두 전달 코드"
+      },
+      "alphanumeric": {
+        "name": "Alphanumeric (Base62 영숫자)",
+        "useCase": "특수 기호를 허용하지 않는 엄격한 파서 및 접두사 결합 토큰"
+      }
+    },
+    "compareTitle": "128-bit UUID v4 vs 256-bit Base64URL / Hex 시크릿 키 보안 수준 비교",
+    "compareIntro": "리소스 식별자와 암호학적 비밀 키는 해결하는 문제가 다릅니다. 공개 객체 참조에는 UUID v4를 쓰고, API 인증과 서명에는 완전한 256비트 엔트로피 키를 선택하세요.",
+    "compareColDimension": "평가 기준",
+    "compareColUuid": "128-bit UUID v4",
+    "compareColSecret256": "256-bit Base64URL / Hex 시크릿",
+    "compareRows": {
+      "entropy": {
+        "label": "유효 랜덤 엔트로피",
+        "uuid": "122비트 (버전 4 및 RFC 4122 변형 식별자용 6비트 고정)",
+        "secret256": "편향 없는 암호학적 난수 256비트 전체 확보"
+      },
+      "keySpace": {
+        "label": "전체 키 공간 규모",
+        "uuid": "2^122 (약 5.3 × 10^36가지 가능 값)",
+        "secret256": "2^256 (약 1.16 × 10^77가지 가능 값)"
+      },
+      "purpose": {
+        "label": "권장 엔지니어링 역할",
+        "uuid": "데이터베이스 기본 키, 요청 추적 상관 ID, 공개 리소스 식별자",
+        "secret256": "Bearer API 키, HMAC-SHA256 서명 시크릿, 웹훅 검증 토큰"
+      },
+      "security": {
+        "label": "보안 마진 수준",
+        "uuid": "분산 환경 ID 충돌 방지에는 충분하나 고보안 인증 비밀로는 부적합",
+        "secret256": "고전 및 양자 이후 무차별 대입 공격에 대응하는 업계 표준 수준"
+      }
+    },
+    "algorithmTitle": "CSPRNG 바이트 샘플링 및 무편향 기각 매핑",
+    "algorithmBody": "Hex, Base64URL, Base32는 crypto.getRandomValues()에서 생성한 암호학적으로 안전한 바이트를 고정 비트 폭으로 직접 변환합니다. 문자 수가 2의 거듭제곱이 아닌 Base58(58개)과 영숫자(62개)는 N의 최대 배수를 초과하는 Uint32 값을 버리는 기각 샘플링으로 모듈로 편향을 완전히 없앱니다.",
+    "privacyTitle": "100% 브라우저 로컬 제로 업로드 프라이버시 경계",
+    "privacyBody": "모든 자격 증명은 오직 로컬 브라우저 세션 메모리 안에서만 생성되며 백엔드 API 호출, 서버 액세스 로그, localStorage 저장을 전혀 수행하지 않습니다. 시크릿 볼트나 .env 파일에 복사한 뒤에는 안전 화면 지우기로 화면의 키를 즉시 비워 두세요.",
+    "relatedToolsPrompt": "비밀번호, UUID, 임의 문자열 또는 16진수 값도 필요하신가요?",
+    "linkPasswordGenerator": "랜덤 비밀번호 생성기",
+    "linkUuidGenerator": "랜덤 UUID 생성기",
+    "linkStringGenerator": "랜덤 문자열 생성기",
+    "linkHexGenerator": "랜덤 16진수 생성기"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% 브라우저 로컬 Web Crypto API 생성",
+    "securityBadgeDesc": "모든 키는 로컬 브라우저의 window.crypto.getRandomValues()로만 생성되며 네트워크 전송, 서버 로그, localStorage 저장이 전혀 없습니다.",
+    "formatLabel": "인코딩 형식",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (16진수)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "영숫자 (Base62)",
+    "formatHintBase64url": "RFC 4648 URL 안전 문자(A–Z, a–z, 0–9, -, _), = 패딩 없음. 6.00 bits/자.",
+    "formatHintHex": "소문자 16진수(0–9, a–f). 4.00 bits/자로 HMAC 및 AES 설정에 적합합니다.",
+    "formatHintBase58": "혼동 문자 0, O, I, l을 제외한 Bitcoin 문자표를 기각 샘플링으로 무편향 생성. 5.86 bits/자.",
+    "formatHintBase32": "RFC 4648 대문자 A–Z 및 2–7, = 패딩 없음. 대소문자 미구분, 5.00 bits/자.",
+    "formatHintAlphanumeric": "특수 기호 없는 영숫자(0–9, A–Z, a–z)를 기각 샘플링으로 무편향 생성. 5.95 bits/자.",
+    "entropyLabel": "엔트로피 크기",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "환경 접두사",
+    "prefixNone": "접두사 없음",
+    "prefixPlaceholder": "사용자 지정 접두사 (예: app_prod_)",
+    "prefixHint": "접두사는 환경 구분과 시크릿 스캐너 탐지 용도이며 암호학적 엔트로피는 추가하지 않습니다.",
+    "hyphenLabel": "하이픈 구분 (8자마다 분할)",
+    "hyphenHint": "랜덤 본문을 8자 단위로 하이픈 구분해 육안 확인을 쉽게 만듭니다.",
+    "countLabel": "일괄 생성 수량",
+    "countHint": "한 번에 1개부터 50개까지 독립된 자격 증명을 생성합니다.",
+    "generateButton": "API 키 생성",
+    "generateManyButton": "API 키 {count}개 생성",
+    "clearScreenButton": "안전 화면 지우기",
+    "resultsTitle": "생성된 API 키",
+    "resultsSubtitle": "{count}개 · {format} · 목표 {bits}-bit",
+    "resultsEmptySubtitle": "화면 메모리에서 출력이 안전하게 삭제되었습니다",
+    "copyAllButton": "전체 복사",
+    "copySingleButton": "복사",
+    "copied": "복사됨!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "섀넌 엔트로피",
+    "metricLength": "랜덤 본문 길이",
+    "metricTotalChars": "총 {total}자 (접두사 포함)",
+    "metricKeySpace": "키 공간 규모",
+    "metricStrength": "보안 등급",
+    "strength": {
+      "standard": "표준",
+      "high": "고강도",
+      "enterprise": "운영 표준",
+      "quantumSafe": "최고 / 양자 대비"
+    },
+    "strengthDesc": {
+      "standard": "세션 및 임시 토큰에 적합",
+      "high": "고강도 서비스 인증용",
+      "enterprise": "프로덕션 API 권장 기준",
+      "quantumSafe": "256-bit 양자 이후 보안 마진"
+    },
+    "clearedTitle": "화면이 안전하게 지워졌습니다",
+    "clearedDesc": "페이지에 표시되던 모든 평문 API 키가 즉시 제거되었습니다. 생성 버튼을 눌러 로컬에서 새 키를 만드세요.",
+    "emptyTitle": "표시된 API 키가 없습니다",
+    "emptyDesc": "인코딩 형식과 엔트로피 크기를 선택한 뒤 생성 버튼을 누르세요.",
+    "csvIndex": "번호",
+    "csvEnv": "환경 변수",
+    "csvKey": "API 키",
+    "csvFormat": "형식",
+    "csvEntropy": "엔트로피 (bits)",
+    "csvLength": "총 길이"
+  }
+}

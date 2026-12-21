@@ -1,0 +1,242 @@
+{
+  "name": "Generatore chiave API",
+  "summary": "Genera chiavi API crittograficamente sicure da 128 a 512 bit in formato Base64URL, Hex, Base58, Base32 o alfanumerico localmente nel browser con Web Crypto.",
+  "seoKeywords": {
+    "primary": "generatore chiave API",
+    "secondary": [
+      "chiave segreta sicura",
+      "token Base64URL",
+      "chiave CSPRNG",
+      "entropia della chiave"
+    ]
+  },
+  "meta": {
+    "title": "Generatore chiave API — Chiave segreta sicura & Base64URL",
+    "description": "Generatore chiave API online gratis con Web Crypto nel browser. Crea chiavi segrete sicure da 128–512 bit e token Base64URL locali con export .env e JSON."
+  },
+  "title": "Generatore chiave API",
+  "subtitle": "Crea credenziali crittografiche sicure in Base64URL, Hex, Base58, Base32 o alfanumerico con prefissi di ambiente, calcolo dell'entropia di Shannon ed esportazione locale.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del generatore chiave API",
+    "howTo": "Come creare una chiave CSPRNG sicura",
+    "useCases": "Usi di chiave segreta sicura e token Base64URL",
+    "faq": "Domande frequenti su entropia della chiave e sicurezza"
+  },
+  "directAnswer": "Un generatore chiave API produce token di accesso e segreti di firma crittograficamente sicuri direttamente nel browser tramite Web Crypto getRandomValues CSPRNG. Scegli 128, 192, 256 o 512 bit di entropia nei formati Base64URL, Hex, Base58, Base32 o alfanumerico, aggiungi prefissi come sk_live_ ed esporta fino a 50 chiavi localmente.",
+  "features": [
+    "Cinque codifiche pensate per gli sviluppatori: Base64URL RFC 4648 senza padding, Hex, Base58 Bitcoin privo di 0/O/I/l, Base32 e alfanumerico",
+    "Livelli di entropia selezionabili da 128, 192, 256 o 512 bit basati su window.crypto.getRandomValues e campionamento a rifiuto senza distorsioni",
+    "Prefissi rapidi di ambiente (sk_live_, sk_test_, pk_live_, pk_test_, ak_), prefisso personalizzato e raggruppamento opzionale con trattini ogni 8 caratteri",
+    "Calcolo istantaneo dell'entropia teorica di Shannon (bit), lunghezza del corpo casuale, spazio delle chiavi (2^N) e grado di resistenza a forza bruta",
+    "Generazione in blocco da 1 a 50 credenziali con copia singola o totale, export .env, JSON, CSV, TXT e pulsante di cancellazione sicura dello schermo"
+  ],
+  "quickFacts": [
+    {
+      "label": "Livelli di entropia",
+      "value": "128, 192, 256 o 512 bit"
+    },
+    {
+      "label": "Formati supportati",
+      "value": "Base64URL, Hex, Base58, Base32, Alfanumerico"
+    },
+    {
+      "label": "Motore casuale",
+      "value": "Web Crypto CSPRNG + campionamento a rifiuto"
+    },
+    {
+      "label": "Lotti e privacy",
+      "value": "1–50 chiavi · 100% locale nel browser (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegliere formato e profondità di entropia",
+      "description": "Seleziona Base64URL, Hex, Base58, Base32 o alfanumerico e imposta 128–512 bit per aggiornare subito entropia e spazio chiavi."
+    },
+    {
+      "title": "Impostare prefisso e quantità del lotto",
+      "description": "Applica sk_live_ o un prefisso personalizzato, attiva i trattini ogni 8 caratteri se utile e scegli da 1 a 50 chiavi."
+    },
+    {
+      "title": "Generare, esportare e pulire lo schermo",
+      "description": "Clicca Genera per estrarre byte locali, copia o scarica .env, JSON, CSV e TXT, poi usa Pulisci schermo."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Autenticazione backend e chiave segreta sicura",
+      "description": "Emetti chiavi a 256 bit con prefissi sk_live_ e sk_test_ per REST e GraphQL così gli scanner individuano subito fughe su Git."
+    },
+    {
+      "title": "OAuth Bearer ed emissione token Base64URL",
+      "description": "Crea token Base64URL da 43 caratteri senza riempimento (=) ideali per header HTTP Authorization e URL senza codifica."
+    },
+    {
+      "title": "Firma HMAC webhook e rotazione chiave CSPRNG",
+      "description": "Genera segreti Hex o Base64URL da 256 o 512 bit per verificare webhook di pagamento, firmare JWT ed eseguire rotazioni."
+    },
+    {
+      "title": "File .env CI/CD e audit entropia della chiave",
+      "description": "Crea fino a 50 chiavi per staging e worker con un clic, controlla l'entropia di Shannon ed esporta .env o JSON."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce questo generatore chiave API casualità crittografica?",
+      "answer": "L'API window.crypto.getRandomValues() preleva byte dal CSPRNG del sistema operativo senza usare Math.random(). Hex, Base64URL e Base32 mappano biunivocamente, mentre Base58 e alfanumerico usano campionamento a rifiuto Uint32 senza bias."
+    },
+    {
+      "question": "Perché l'entropia della chiave in produzione deve essere almeno 256 bit?",
+      "answer": "Un segreto da 256 bit offre 2^256 combinazioni, resistendo a forza bruta classica e accelerazione quantistica di Grover in soli 43 caratteri Base64URL."
+    },
+    {
+      "question": "Quando un token Base64URL è migliore di Hex o Base58?",
+      "answer": "Base64URL racchiude 6 bit per carattere risultando un terzo più corto di Hex e sicuro negli URL. Base58 evita 0, O, I, l per lettura manuale."
+    },
+    {
+      "question": "Un prefisso come sk_live_ aumenta l'entropia?",
+      "answer": "Un prefisso fisso è pubblico e non aggiunge entropia, ma separa produzione e test e aiuta gli scanner di repository."
+    },
+    {
+      "question": "Perché un UUID v4 a 128 bit è più debole di una chiave CSPRNG?",
+      "answer": "UUID v4 blocca 6 bit per versione e variante lasciando 122 bit casuali per ID database, contro 256 bit pieni per un segreto API."
+    },
+    {
+      "question": "Le chiavi vengono caricate sul server o salvate nel browser?",
+      "answer": "Campionamento, codifica ed esportazione avvengono solo nella memoria volatile del browser senza rete, log o localStorage. Pulisci schermo rimuove subito l'output."
+    }
+  ],
+  "guide": {
+    "title": "Densità di entropia e sicurezza delle chiavi segrete",
+    "intro": "Questo generatore chiave API unisce campionamento Web Crypto CSPRNG e mappature prive di bias. Confronta i cinque formati e UUID v4.",
+    "formatTableTitle": "Tabella lunghezza e densità di entropia dei formati API Key",
+    "colFormat": "Formato",
+    "colAlphabet": "Alfabeto",
+    "colBitsPerChar": "Entropia / car.",
+    "colLength256": "Lunghezza 256 bit",
+    "colUseCase": "Uso tipico",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "Segreti HMAC, chiavi AES e verifica webhook"
+      },
+      "base64url": {
+        "name": "Base64URL (senza padding)",
+        "useCase": "Token Bearer, OAuth e header HTTP"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin)",
+        "useCase": "Token CLI evitando confusione 0/O/I/l"
+      },
+      "base32": {
+        "name": "Base32 (senza padding)",
+        "useCase": "Sistemi case-insensitive e TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "Alfanumerico (Base62)",
+        "useCase": "Parser senza simboli e chiavi con prefisso"
+      }
+    },
+    "compareTitle": "UUID v4 a 128 bit vs. segreto Base64URL / Hex a 256 bit",
+    "compareIntro": "Usa UUID v4 per riferimenti pubblici e segreti a 256 bit di piena entropia per autenticazione e firme.",
+    "compareColDimension": "Criterio",
+    "compareColUuid": "UUID v4 (128 bit)",
+    "compareColSecret256": "Segreto Base64URL / Hex (256 bit)",
+    "compareRows": {
+      "entropy": {
+        "label": "Entropia effettiva",
+        "uuid": "122 bit (6 bit fissi versione/variante)",
+        "secret256": "256 bit completi senza bias"
+      },
+      "keySpace": {
+        "label": "Spazio chiavi",
+        "uuid": "2^122 (~5,3 × 10^36)",
+        "secret256": "2^256 (~1,16 × 10^77)"
+      },
+      "purpose": {
+        "label": "Ruolo consigliato",
+        "uuid": "Chiavi primarie DB e ID pubblici",
+        "secret256": "Chiavi Bearer e segreti HMAC-SHA256"
+      },
+      "security": {
+        "label": "Margine sicurezza",
+        "uuid": "Anti-collisione ID, non segreto critico",
+        "secret256": "Standard classico e post-quantistico"
+      }
+    },
+    "algorithmTitle": "Campionamento CSPRNG e rifiuto senza bias",
+    "algorithmBody": "Hex, Base64URL e Base32 mappano byte di crypto.getRandomValues() su bit fissi. Base58 (58) e Alfanumerico (62) usano campionamento a rifiuto Uint32 oltre il massimo multiplo di N per zero bias.",
+    "privacyTitle": "Privacy 100% locale senza caricamenti",
+    "privacyBody": "Ogni chiave nasce solo nel browser senza chiamate di rete, log o localStorage. Premi Pulisci schermo dopo aver copiato i segreti nel vault o nel file .env.",
+    "relatedToolsPrompt": "Ti servono password, UUID, stringhe casuali o valori esadecimali?",
+    "linkPasswordGenerator": "Generatore di password casuali",
+    "linkUuidGenerator": "Generatore di UUID casuali",
+    "linkStringGenerator": "Generatore di stringhe casuali",
+    "linkHexGenerator": "Generatore esadecimale casuale"
+  },
+  "ui": {
+    "securityBadgeTitle": "Generazione 100% locale con Web Crypto API",
+    "securityBadgeDesc": "Le chiavi sono generate localmente con window.crypto.getRandomValues() senza richieste di rete, senza log di server e senza localStorage.",
+    "formatLabel": "Formato di codifica",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alfanumerico",
+    "formatHintBase64url": "Alfabeto RFC 4648 sicuro per URL (A–Z, a–z, 0–9, -, _) senza =. 6,00 bit/car.",
+    "formatHintHex": "Esadecimale minuscolo (0–9, a–f). 4,00 bit/car.; ideale per HMAC e AES.",
+    "formatHintBase58": "Alfabeto Bitcoin senza 0, O, I e l tramite campionamento a rifiuto. 5,86 bit/car.",
+    "formatHintBase32": "Maiuscole A–Z e 2–7 RFC 4648 senza =. Case-insensitive; 5,00 bit/car.",
+    "formatHintAlphanumeric": "Lettere e cifre (0–9, A–Z, a–z) senza simboli via campionamento a rifiuto. 5,95 bit/car.",
+    "entropyLabel": "Dimensione entropia",
+    "bitsOption": "{bits} bit",
+    "prefixLabel": "Prefisso di ambiente",
+    "prefixNone": "Nessun prefisso",
+    "prefixPlaceholder": "Prefisso personalizzato (es. app_prod_)",
+    "prefixHint": "I prefissi identificano l'ambiente per gli scanner di segreti senza aggiungere entropia.",
+    "hyphenLabel": "Gruppi con trattini (ogni 8 caratteri)",
+    "hyphenHint": "Suddivide il corpo casuale in blocchi da 8 caratteri per facilitare il controllo visivo.",
+    "countLabel": "Quantità del lotto",
+    "countHint": "Genera da 1 a 50 credenziali indipendenti contemporaneamente.",
+    "generateButton": "Genera chiave API",
+    "generateManyButton": "Genera {count} chiavi API",
+    "clearScreenButton": "Pulisci schermo",
+    "resultsTitle": "Chiavi API generate",
+    "resultsSubtitle": "{count} chiavi · {format} · obiettivo {bits} bit",
+    "resultsEmptySubtitle": "Output cancellato in sicurezza dalla memoria dello schermo",
+    "copyAllButton": "Copia tutto",
+    "copySingleButton": "Copia",
+    "copied": "Copiato!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Entropia di Shannon",
+    "metricLength": "Corpo casuale",
+    "metricTotalChars": "{total} caratteri totali",
+    "metricKeySpace": "Spazio chiavi",
+    "metricStrength": "Livello sicurezza",
+    "strength": {
+      "standard": "Standard",
+      "high": "Alto",
+      "enterprise": "Produzione",
+      "quantumSafe": "Max / Post-quantistico"
+    },
+    "strengthDesc": {
+      "standard": "Sufficiente per token di sessione",
+      "high": "Credenziali di servizio robuste",
+      "enterprise": "Standard per API di produzione",
+      "quantumSafe": "Margine post-quantistico 256 bit"
+    },
+    "clearedTitle": "Schermo pulito in sicurezza",
+    "clearedDesc": "Tutte le chiavi API visualizzate sono state rimosse dalla pagina. Fai clic su Genera per creare nuove chiavi locali.",
+    "emptyTitle": "Nessuna chiave API visualizzata",
+    "emptyDesc": "Scegli un formato di codifica e la dimensione dell'entropia, poi fai clic su Genera.",
+    "csvIndex": "Indice",
+    "csvEnv": "Variabile Env",
+    "csvKey": "Chiave API",
+    "csvFormat": "Formato",
+    "csvEntropy": "Entropia (bit)",
+    "csvLength": "Lunghezza totale"
+  }
+}

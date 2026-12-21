@@ -1,0 +1,242 @@
+{
+  "name": "API-sleutel generator",
+  "summary": "Genereer cryptografisch veilige 128- tot 512-bits API-sleutels in Base64URL, Hex, Base58, Base32 of alfanumeriek lokaal in je browser met de Web Crypto API.",
+  "seoKeywords": {
+    "primary": "API-sleutel generator",
+    "secondary": [
+      "geheime sleutel",
+      "Base64URL-token",
+      "CSPRNG-sleutel",
+      "sleutel-entropie"
+    ]
+  },
+  "meta": {
+    "title": "API-sleutel generator — Geheime sleutel & Base64URL-token",
+    "description": "Gratis online API-sleutel generator via Web Crypto in je browser. Maak 128 tot 512-bit geheime sleutels en Base64URL-tokens lokaal met .env- en JSON-export."
+  },
+  "title": "API-sleutel generator",
+  "subtitle": "Maak cryptografisch sterke toegangssleutels in Base64URL, Hex, Base58, Base32 of alfanumeriek met omgevingsprefixen, directe Shannon-entropie en lokale export.",
+  "sectionTitles": {
+    "quickFacts": "Specificaties van de API-sleutel generator",
+    "howTo": "Zo maak je een veilige CSPRNG-sleutel",
+    "useCases": "Toepassingen voor geheime sleutel & Base64URL-token",
+    "faq": "Veelgestelde vragen over sleutel-entropie & beveiliging"
+  },
+  "directAnswer": "Een API-sleutel generator maakt cryptografisch veilige toegangstokens en ondertekeningssleutels rechtstreeks in je browser met Web Crypto getRandomValues CSPRNG. Kies 128, 192, 256 of 512 bits entropie in Base64URL, Hex, Base58, Base32 of alfanumeriek, voeg voorvoegsels zoals sk_live_ toe, controleer de Shannon-entropie en exporteer tot 50 sleutels lokaal.",
+  "features": [
+    "Vijf ontwikkelaarsformaten: RFC 4648 Base64URL zonder opvulling, Hex, Bitcoin Base58 zonder 0/O/I/l, Base32 en alfanumeriek",
+    "Kiesbare entropieniveaus van 128, 192, 256 of 512 bits op basis van window.crypto.getRandomValues en zuivere rejection sampling",
+    "Snelle omgevingsprefixen (sk_live_, sk_test_, pk_live_, pk_test_, ak_), eigen prefix en optionele streepjes per 8 tekens",
+    "Live berekening van theoretische Shannon-entropie (bits), willekeurige lengte, sleutelruimte (2^N) en brute-force weerstand",
+    "Batchgeneratie van 1–50 sleutels met kopiëren per stuk of alles tegelijk, .env-, JSON-, CSV-, TXT-export en direct scherm wissen"
+  ],
+  "quickFacts": [
+    {
+      "label": "Entropieniveaus",
+      "value": "128, 192, 256 of 512 bits"
+    },
+    {
+      "label": "Ondersteunde formaten",
+      "value": "Base64URL, Hex, Base58, Base32, Alfanumeriek"
+    },
+    {
+      "label": "Willekeursmotor",
+      "value": "Web Crypto CSPRNG + rejection sampling"
+    },
+    {
+      "label": "Batch & privacy",
+      "value": "1–50 sleutels · 100% browser-lokaal (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kies coderingsformaat en entropiediepte",
+      "description": "Selecteer Base64URL, Hex, Base58, Base32 of alfanumeriek en stel 128, 192, 256 of 512 bits in. Het dashboard werkt direct de Shannon-entropie, de tekenlengte en de sleutelruimte-exponent bij."
+    },
+    {
+      "title": "Stel omgevingsprefix en aantal in",
+      "description": "Kies een voorinstelling zoals sk_live_ of sk_test_, typ een eigen dienstprefix, schakel desgewenst groepering per 8 tekens met streepjes in en bepaal een batchgrootte tussen 1 en 50."
+    },
+    {
+      "title": "Genereer lokaal, exporteer en wis het scherm",
+      "description": "Klik op Genereren om nieuwe CSPRNG-bytes in het browsergeheugen op te halen. Kopieer afzonderlijke sleutels of download .env-, JSON-, CSV- en TXT-bestanden en klik daarna op Scherm wissen."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Backend-authenticatie & geheime sleutel beheer",
+      "description": "Geef 256-bits sleutels met voorvoegsels zoals sk_live_ en sk_test_ uit voor REST-microservices, GraphQL-gateways en partnerkoppelingen zodat secret scanners per ongeluk gecommitte sleutels direct signaleren."
+    },
+    {
+      "title": "OAuth Bearer & compacte Base64URL-token uitgifte",
+      "description": "Produceer 43 tekens lange Base64URL-tokens zonder opvultekens (=) die probleemloos passen in HTTP Authorization-headers, queryparameters en cookies zonder extra procentcodering."
+    },
+    {
+      "title": "Webhook HMAC-ondertekening & CSPRNG-sleutel rotatie",
+      "description": "Genereer 256- of 512-bits Hex- of Base64URL-geheimen voor verificatie van betalingswebhooks, symmetrische JWT HMAC-handtekeningen en geplande sleutelrotaties zonder downtime."
+    },
+    {
+      "title": "CI/CD .env-configuratie & sleutel-entropie audits",
+      "description": "Maak in één keer tot 50 gescheiden staging-, sandbox- en worker-tokens aan, verifieer de exacte Shannon-entropie voor compliance-controles en download direct kant-en-klare .env- of JSON-bestanden."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hoe garandeert deze API-sleutel generator cryptografische willekeur?",
+      "answer": "De browserinterface window.crypto.getRandomValues() haalt bytes direct uit de cryptografische generator van het besturingssysteem (CSPRNG) en gebruikt nooit Math.random(). Hex, Base64URL en Base32 coderen bijectief, terwijl Base58 en alfanumeriek Uint32 rejection sampling gebruiken om elke modulo-bias te voorkomen."
+    },
+    {
+      "question": "Waarom moet de sleutel-entropie in productie minstens 256 bits zijn?",
+      "answer": "Een 256-bits geheim omvat 2^256 mogelijke sleutels en biedt een erkende veiligheidsmarge tegen klassieke brute-force aanvallen én kwantumversnelling via Grover, terwijl de sleutel in Base64URL slechts 43 tekens of in Hex 64 tekens lang blijft."
+    },
+    {
+      "question": "Wanneer is een Base64URL-token beter dan Hex of Base58?",
+      "answer": "Base64URL slaat 6 bits per teken op, waardoor een 256-bits token een derde korter is dan Hex en toch URL-veilig blijft zonder opvulling. Base58 vermijdt verwarrende tekens (0, O, I, l) bij handmatig lezen, terwijl Hex aansluit bij oudere HMAC-tools."
+    },
+    {
+      "question": "Voegt een prefix zoals sk_live_ of pk_test_ extra entropie toe?",
+      "answer": "Een vast omgevingsprefix voegt geen cryptografische entropie toe omdat de tekst publiek bekend is. De waarde zit in het scheiden van live- en testomgevingen en het automatisch herkennen van gelekte sleutels door repository-scanners."
+    },
+    {
+      "question": "Waarom is een 128-bits UUID v4 zwakker dan een 256-bits CSPRNG-sleutel?",
+      "answer": "UUID v4 reserveert 6 vaste bits voor versie en RFC 4122-variant, waardoor er 122 echte willekeurige bits overblijven voor database-ID's. Een 256-bits CSPRNG-sleutel levert 134 extra bits entropie speciaal voor Bearer-authenticatie en ondertekeningsgeheimen."
+    },
+    {
+      "question": "Worden gegenereerde sleutels geüpload, gelogd of lokaal opgeslagen?",
+      "answer": "Alle byte-aanroepen, coderingen en exports naar .env, JSON of CSV draaien strikt in het vluchtige geheugen van je browser zonder netwerkverkeer, zonder serverlogs en zonder localStorage-opslag. Scherm wissen verwijdert de weergave onmiddellijk."
+    }
+  ],
+  "guide": {
+    "title": "Referentie voor coderingsentropiedichtheid & geheime sleutel beveiliging",
+    "intro": "Achter deze API-sleutel generator werkt Web Crypto CSPRNG-sampling in combinatie met zuivere tekenmappings. Vergelijk hieronder de entropiedichtheid van vijf standaardformaten en het veiligheidsverschil tussen UUID v4 en 256-bits geheimen.",
+    "formatTableTitle": "Overzichtstabel van lengte en entropiedichtheid per API-sleutelformaat",
+    "colFormat": "Coderingsformaat",
+    "colAlphabet": "Alfabet",
+    "colBitsPerChar": "Entropie / teken",
+    "colLength256": "Lengte 256-bit",
+    "colUseCase": "Typische toepassing",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "HMAC-ondertekeningssleutels, AES-sleutels, webhookverificatie, legacy-configs"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648, zonder padding)",
+        "useCase": "Bearer-tokens, OAuth-geheimen, HTTP-headers, compacte URL-veilige sleutels"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin-alfabet)",
+        "useCase": "Leesbare CLI-tokens en dashboardsleutels zonder 0/O/I/l-verwarring"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648, zonder padding)",
+        "useCase": "Hoofdletterongevoelige systemen, gedeelde TOTP/MFA-geheimen"
+      },
+      "alphanumeric": {
+        "name": "Alfanumeriek (Base62)",
+        "useCase": "Strenge parsers zonder symbolen en leverancierssleutels met prefix"
+      }
+    },
+    "compareTitle": "128-bits UUID v4 vs. 256-bits Base64URL / Hex geheime sleutels",
+    "compareIntro": "Object-ID's en cryptografische geheimen hebben verschillende doelen. Gebruik UUID v4 voor unieke publieke verwijzingen en volledige 256-bits geheimen voor authenticatie.",
+    "compareColDimension": "Beoordelingsfactor",
+    "compareColUuid": "128-bits UUID v4",
+    "compareColSecret256": "256-bits Base64URL / Hex geheim",
+    "compareRows": {
+      "entropy": {
+        "label": "Effectieve willekeurige entropie",
+        "uuid": "122 bits (6 vaste bits voor versie 4 en RFC 4122-variant)",
+        "secret256": "Volledige 256 bits zuivere cryptografische willekeur"
+      },
+      "keySpace": {
+        "label": "Totale sleutelruimte",
+        "uuid": "2^122 (~5,3 × 10^36 mogelijke waarden)",
+        "secret256": "2^256 (~1,16 × 10^77 mogelijke waarden)"
+      },
+      "purpose": {
+        "label": "Aanbevolen rol",
+        "uuid": "Primaire databasesleutels, correlatie-ID's, publieke object-ID's",
+        "secret256": "Bearer API-sleutels, HMAC-SHA256 ondertekeningsgeheimen, webhooktokens"
+      },
+      "security": {
+        "label": "Veiligheidsmarge",
+        "uuid": "Botsingsbestendig voor ID's, maar niet bedoeld als hoogwaardig geheim",
+        "secret256": "Industriestandaard tegen klassieke en post-kwantum brute-force aanvallen"
+      }
+    },
+    "algorithmTitle": "CSPRNG-bytesampling & zuivere rejection mapping",
+    "algorithmBody": "Hex, Base64URL en Base32 zetten willekeurige bytes uit crypto.getRandomValues() direct om naar vaste bitbreedtes. Voor alfabetten die geen macht van twee zijn zoals Base58 (58) en Alfanumeriek (62) verwerpt Uint32 rejection sampling waarden boven het grootste veelvoud van N om elke modulo-bias uit te sluiten.",
+    "privacyTitle": "100% browserlokale zero-upload privacygrens",
+    "privacyBody": "Elke sleutel ontstaat uitsluitend in je lokale browsersessie zonder backend-aanroepen, zonder serverlogs en zonder opslag in localStorage. Gebruik Scherm wissen nadat je de geheimen in je kluis of .env-bestand hebt geplakt.",
+    "relatedToolsPrompt": "Ook wachtwoorden, UUID's, willekeurige tekenreeksen of hexwaarden nodig?",
+    "linkPasswordGenerator": "Willekeurige wachtwoordgenerator",
+    "linkUuidGenerator": "Willekeurige UUID-generator",
+    "linkStringGenerator": "Willekeurige stringgenerator",
+    "linkHexGenerator": "Willekeurige hex-generator"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% browserlokale Web Crypto API-generatie",
+    "securityBadgeDesc": "Sleutels worden lokaal gegenereerd via window.crypto.getRandomValues() zonder netwerkverkeer, zonder serverlogs en zonder localStorage.",
+    "formatLabel": "Coderingsformaat",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alfanumeriek",
+    "formatHintBase64url": "RFC 4648 URL-veilig alfabet (A–Z, a–z, 0–9, -, _) zonder = padding. 6,00 bits/teken.",
+    "formatHintHex": "Hexadecimaal in kleine letters (0–9, a–f). 4,00 bits/teken; ideaal voor HMAC en AES.",
+    "formatHintBase58": "Bitcoin-alfabet zonder 0, O, I en l via zuivere rejection sampling. 5,86 bits/teken.",
+    "formatHintBase32": "RFC 4648 hoofdletters A–Z en 2–7 zonder = padding. Hoofdletterongevoelig; 5,00 bits/teken.",
+    "formatHintAlphanumeric": "Letters en cijfers (0–9, A–Z, a–z) zonder symbolen via rejection sampling. 5,95 bits/teken.",
+    "entropyLabel": "Entropiegrootte",
+    "bitsOption": "{bits}-bit",
+    "prefixLabel": "Omgevingsprefix",
+    "prefixNone": "Geen prefix",
+    "prefixPlaceholder": "Eigen prefix (bijv. app_prod_)",
+    "prefixHint": "Prefixen labelen omgevingen voor secret scanners zonder entropie toe te voegen.",
+    "hyphenLabel": "Groeperen met streepjes (elke 8 tekens)",
+    "hyphenHint": "Splitst het willekeurige deel in blokken van 8 tekens voor makkelijke controle.",
+    "countLabel": "Batchaantal",
+    "countHint": "Genereer 1 tot 50 onafhankelijke sleutels tegelijk.",
+    "generateButton": "API-sleutel genereren",
+    "generateManyButton": "{count} API-sleutels genereren",
+    "clearScreenButton": "Scherm wissen",
+    "resultsTitle": "Gegenereerde API-sleutels",
+    "resultsSubtitle": "{count} sleutels · {format} · doel {bits}-bit",
+    "resultsEmptySubtitle": "Uitvoer veilig gewist uit schermgeheugen",
+    "copyAllButton": "Alles kopiëren",
+    "copySingleButton": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Shannon-entropie",
+    "metricLength": "Willekeurig deel",
+    "metricTotalChars": "{total} tekens totaal",
+    "metricKeySpace": "Sleutelruimte",
+    "metricStrength": "Beveiligingsniveau",
+    "strength": {
+      "standard": "Standaard",
+      "high": "Hoog",
+      "enterprise": "Productie",
+      "quantumSafe": "Max / Post-kwantum"
+    },
+    "strengthDesc": {
+      "standard": "Voldoende voor sessietokens",
+      "high": "Sterke dienstgegevens",
+      "enterprise": "Productie-API standaard",
+      "quantumSafe": "256-bit post-kwantummarge"
+    },
+    "clearedTitle": "Scherm veilig gewist",
+    "clearedDesc": "Alle weergegeven API-sleutels zijn van de pagina verwijderd. Klik op Genereren voor nieuwe lokale sleutels.",
+    "emptyTitle": "Geen API-sleutels weergegeven",
+    "emptyDesc": "Kies een coderingsformaat en entropiegrootte en klik op Genereren.",
+    "csvIndex": "Index",
+    "csvEnv": "Env-variabele",
+    "csvKey": "API-sleutel",
+    "csvFormat": "Formaat",
+    "csvEntropy": "Entropie (bits)",
+    "csvLength": "Totale lengte"
+  }
+}

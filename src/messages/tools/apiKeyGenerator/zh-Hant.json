@@ -1,0 +1,242 @@
+{
+  "name": "API金鑰產生器",
+  "summary": "使用瀏覽器 Web Crypto 本機產生 128 至 512 位元加密安全 API 金鑰，支援 Base64URL、Hex、Base58、Base32 與英數編碼及 .env 批次匯出。",
+  "seoKeywords": {
+    "primary": "API金鑰產生器",
+    "secondary": [
+      "隨機金鑰產生",
+      "Base64URL權杖",
+      "加密安全金鑰",
+      "金鑰資訊熵"
+    ]
+  },
+  "meta": {
+    "title": "API金鑰產生器 — 免費線上隨機金鑰與Base64URL權杖工具",
+    "description": "免費線上API金鑰產生器，透過瀏覽器Web Crypto本機產生128至512位元隨機金鑰與Base64URL權杖，支援自訂前綴與.env批次匯出。"
+  },
+  "title": "API金鑰產生器",
+  "subtitle": "直接呼叫瀏覽器 Web Crypto API 於本機產生高熵安全憑證，自由切換 Base64URL、Hex、Base58、Base32 與英數字元編碼，即時計算香農資訊熵並支援批次匯出。",
+  "sectionTitles": {
+    "quickFacts": "API金鑰產生器核心規格",
+    "howTo": "如何建立加密安全金鑰",
+    "useCases": "隨機金鑰產生與Base64URL權杖應用場景",
+    "faq": "金鑰資訊熵與安全常見問題"
+  },
+  "directAnswer": "API金鑰產生器於瀏覽器本機呼叫 Web Crypto getRandomValues 密碼學安全亂數（CSPRNG），即時建立 128、192、256 或 512 位元介面憑證與簽章金鑰。支援 Base64URL、Hex、Base58、Base32 與英數編碼，可配 sk_live_ 前綴並本機匯出最多 50 組。",
+  "features": [
+    "內建五種工程級編碼格式：RFC 4648 無填充 Base64URL、小寫 Hex、排除 0/O/I/l 的 Bitcoin Base58、Base32 與純英數字元",
+    "支援 128、192、256、512 位元四段熵深度，底層結合 window.crypto.getRandomValues 與拒絕取樣消除取模偏差",
+    "提供 sk_live_、sk_test_、pk_live_、pk_test_、ak_ 環境前綴快速預設、自訂前綴輸入及可選 8 字元連字號分段",
+    "即時計算精確香農資訊熵（bits）、隨機主體長度、金鑰空間量級（2^N）與抗暴力破解算力參考等級",
+    "單次批次產生 1–50 組獨立憑證，支援一鍵單筆複製、全量複製、.env / JSON / CSV / TXT 匯出及一鍵安全清屏"
+  ],
+  "quickFacts": [
+    {
+      "label": "可選熵位元數",
+      "value": "128、192、256 或 512 bits"
+    },
+    {
+      "label": "支援編碼格式",
+      "value": "Base64URL、Hex、Base58、Base32、英數字元"
+    },
+    {
+      "label": "底層亂數引擎",
+      "value": "Web Crypto CSPRNG + 無偏拒絕取樣"
+    },
+    {
+      "label": "批次與隱私",
+      "value": "1–50 組/批 · 100% 瀏覽器本機（.env/JSON/CSV）"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇編碼格式與熵位元數",
+      "description": "依協定挑選 Base64URL、Hex、Base58、Base32 或英數並設定 128–512 位元熵，右側即時更新資訊熵與金鑰空間。"
+    },
+    {
+      "title": "設定前綴與批次數量",
+      "description": "套用 sk_live_ 等快捷前綴或自訂輸入，依需求開啟 8 字元連字號分段，設定 1–50 組批次數。"
+    },
+    {
+      "title": "本機產生匯出並清屏",
+      "description": "點擊產生於本機取樣全新隨機位元組，複製或匯出 .env/JSON/CSV/TXT 後點擊「安全清屏」清除明文。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "後端驗證與隨機金鑰產生",
+      "description": "為 REST 與 GraphQL 服務簽發帶 sk_live_、sk_test_ 前綴的 256 位元憑證，便於儲存庫掃描器即時攔截外洩。"
+    },
+    {
+      "title": "OAuth Bearer 與 Base64URL權杖",
+      "description": "產生 43 字元無填充 Base64URL 憑證，直接寫入 HTTP Authorization 標頭或網址參數而無須轉義。"
+    },
+    {
+      "title": "Webhook 驗簽與加密安全金鑰輪換",
+      "description": "用 256 或 512 位元 Hex 與 Base64URL 金鑰作為回呼 HMAC Secret、JWT 簽章金鑰與定期輪換憑證。"
+    },
+    {
+      "title": "CI/CD 環境初始化與金鑰資訊熵稽核",
+      "description": "一鍵產生多達 50 組測試或 Worker 獨立憑證，核驗香農資訊熵並直接匯出 .env 或 JSON。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "這款API金鑰產生器如何確保加密安全隨機性？",
+      "answer": "瀏覽器 window.crypto.getRandomValues() 直接對接系統 CSPRNG，嚴禁 Math.random()。Hex、Base64URL 與 Base32 雙射編碼，Base58 與英數以 Uint32 拒絕取樣消除取模偏差。"
+    },
+    {
+      "question": "正式金鑰資訊熵為何建議至少 256 位元？",
+      "answer": "256 位元金鑰空間達 2^256，可同時抵禦經典窮舉與量子 Grover 加速，且 Base64URL 下僅 43 字元。"
+    },
+    {
+      "question": "Base64URL權杖比 Hex 和 Base58 強在哪？",
+      "answer": "Base64URL 每字元 6 位元熵，比 Hex 短三分之一且免 URL 轉義；Base58 剔除 0/O/I/l 適合人工核對。"
+    },
+    {
+      "question": "加上 sk_live_ 等自訂前綴會增加熵值嗎？",
+      "answer": "固定前綴對攻擊者公開，不增加隨機熵；其作用是區分正式與測試環境並協助 Git 掃描定位外洩。"
+    },
+    {
+      "question": "為何不宜拿 128 位元 UUID v4 當作 API 金鑰？",
+      "answer": "UUID v4 固定佔用 6 位元版本與變體標記，僅剩 122 位元隨機熵，適合做資料庫主鍵而非高強度驗證 Secret。"
+    },
+    {
+      "question": "產生的明文金鑰會上傳或寫入本機快取嗎？",
+      "answer": "取樣、編碼與檔案匯出全程僅在瀏覽器記憶體執行，零網路上傳、零日誌、零 localStorage 寫入，可一鍵清屏。"
+    }
+  ],
+  "guide": {
+    "title": "編碼格式熵密度與安全選型參考",
+    "intro": "這款API金鑰產生器基於 Web Crypto CSPRNG 與無偏映射。下表對比五種格式密度及 UUID v4 與 256 位元金鑰差異。",
+    "formatTableTitle": "常見 API Key / Secret 編碼長度與熵密度表",
+    "colFormat": "編碼格式",
+    "colAlphabet": "字元集",
+    "colBitsPerChar": "每字元熵",
+    "colLength256": "256-bit 長度",
+    "colUseCase": "工程典型用途",
+    "formats": {
+      "hex": {
+        "name": "Hex（16 進位）",
+        "useCase": "HMAC 簽章金鑰、AES、Webhook 驗證"
+      },
+      "base64url": {
+        "name": "Base64URL（無填充）",
+        "useCase": "Bearer Token、OAuth、HTTP 標頭"
+      },
+      "base58": {
+        "name": "Base58（Bitcoin）",
+        "useCase": "CLI 權杖，避免 0/O/I/l 混淆"
+      },
+      "base32": {
+        "name": "Base32（無填充）",
+        "useCase": "大小寫不敏感系統與 TOTP/MFA"
+      },
+      "alphanumeric": {
+        "name": "英數字元（Base62）",
+        "useCase": "禁用符號的嚴格解析器與前綴憑證"
+      }
+    },
+    "compareTitle": "128-bit UUID v4 與 256-bit Base64URL / Hex 金鑰對比",
+    "compareIntro": "公開資源索引可用 UUID v4，驗證與簽章應採用 256 位元滿熵金鑰。",
+    "compareColDimension": "對比維度",
+    "compareColUuid": "128-bit UUID v4",
+    "compareColSecret256": "256-bit Base64URL / Hex",
+    "compareRows": {
+      "entropy": {
+        "label": "有效隨機熵",
+        "uuid": "122 位元（6 位元固定版本與變體）",
+        "secret256": "完整 256 位元無偏密碼學隨機熵"
+      },
+      "keySpace": {
+        "label": "金鑰空間",
+        "uuid": "2^122（約 5.3 × 10^36）",
+        "secret256": "2^256（約 1.16 × 10^77）"
+      },
+      "purpose": {
+        "label": "適用場景",
+        "uuid": "資料庫主鍵、公開資源編號",
+        "secret256": "Bearer 金鑰、HMAC 簽章 Secret"
+      },
+      "security": {
+        "label": "安全邊界",
+        "uuid": "適合防碰撞，非高保證驗證秘密",
+        "secret256": "正式級抗經典與後量子窮舉標準"
+      }
+    },
+    "algorithmTitle": "CSPRNG 取樣與無偏拒絕映射",
+    "algorithmBody": "Hex、Base64URL 與 Base32 直接映射 crypto.getRandomValues() 隨機位元組；Base58（58）與英數（62）採 Uint32 拒絕取樣捨棄越界值，徹底消除取模偏差。",
+    "privacyTitle": "100% 瀏覽器本機零上傳隱私邊界",
+    "privacyBody": "金鑰僅在本機記憶體產生，零網路請求、零伺服器日誌、零 localStorage 寫入。複製後點擊「安全清屏」立即清除畫面顯示。",
+    "relatedToolsPrompt": "還需要隨機密碼、UUID、自訂字串或十六進位數？",
+    "linkPasswordGenerator": "隨機密碼產生器",
+    "linkUuidGenerator": "隨機 UUID 產生器",
+    "linkStringGenerator": "隨機字串產生器",
+    "linkHexGenerator": "隨機十六進位產生器"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% 瀏覽器本機 Web Crypto API 產生",
+    "securityBadgeDesc": "所有金鑰僅在目前瀏覽器本機呼叫 window.crypto.getRandomValues() 產生，絕不經網路傳輸、絕不記錄日誌、絕不寫入 localStorage。",
+    "formatLabel": "編碼格式",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex（16 進位）",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "英數字元 (Base62)",
+    "formatHintBase64url": "RFC 4648 URL 安全字元集（A–Z, a–z, 0–9, -, _），無 = 填充，每字元 6.00 bits。",
+    "formatHintHex": "小寫十六進位（0–9, a–f），每字元 4.00 bits，適合 HMAC 與 AES 設定。",
+    "formatHintBase58": "Bitcoin 字母表，剔除易混淆字元 0/O/I/l，採拒絕取樣零偏差，每字元 5.86 bits。",
+    "formatHintBase32": "RFC 4648 大寫 A–Z 與 2–7，無 = 填充，大小寫不敏感，每字元 5.00 bits。",
+    "formatHintAlphanumeric": "純字母與數字（0–9, A–Z, a–z），無特殊符號且零取模偏差，每字元 5.95 bits。",
+    "entropyLabel": "熵位元數（安全強度）",
+    "bitsOption": "{bits} bits",
+    "prefixLabel": "環境前綴",
+    "prefixNone": "無前綴",
+    "prefixPlaceholder": "輸入自訂前綴（如 app_prod_）",
+    "prefixHint": "前綴用於區分正式/測試環境並輔助外洩掃描，不會增加隨機資訊熵。",
+    "hyphenLabel": "連字號分段格式（每 8 字元分組）",
+    "hyphenHint": "在隨機主體中每 8 個字元插入連字號，方便人工核對與抄錄。",
+    "countLabel": "批次產生數量",
+    "countHint": "單次可獨立產生 1 至 50 組高熵金鑰。",
+    "generateButton": "產生 API 金鑰",
+    "generateManyButton": "批次產生 {count} 組金鑰",
+    "clearScreenButton": "安全清屏",
+    "resultsTitle": "已產生的 API 金鑰",
+    "resultsSubtitle": "共 {count} 筆 · {format} · 目標 {bits} bits",
+    "resultsEmptySubtitle": "畫面明文金鑰已安全清除",
+    "copyAllButton": "全量複製",
+    "copySingleButton": "複製",
+    "copied": "已複製！",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "香農理論資訊熵",
+    "metricLength": "隨機主體長度",
+    "metricTotalChars": "含前綴共 {total} 字元",
+    "metricKeySpace": "金鑰空間量級",
+    "metricStrength": "抗破解參考等級",
+    "strength": {
+      "standard": "標準級",
+      "high": "高強度",
+      "enterprise": "企業正式級",
+      "quantumSafe": "極致 / 抗量子級"
+    },
+    "strengthDesc": {
+      "standard": "適用於工作階段與暫時權杖",
+      "high": "適合高強度服務憑證",
+      "enterprise": "正式環境 API 建議標準",
+      "quantumSafe": "具備 256 位元後量子安全餘裕"
+    },
+    "clearedTitle": "已安全清屏",
+    "clearedDesc": "畫面中顯示的明文金鑰已全部清除。點選左側「產生」按鈕可於本機重新建立新金鑰。",
+    "emptyTitle": "目前無顯示金鑰",
+    "emptyDesc": "選擇編碼格式與熵位元數後，點選產生按鈕立即於本機建立安全金鑰。",
+    "csvIndex": "序號",
+    "csvEnv": "環境變數名稱",
+    "csvKey": "API 金鑰",
+    "csvFormat": "編碼格式",
+    "csvEntropy": "資訊熵 (bits)",
+    "csvLength": "總長度"
+  }
+}

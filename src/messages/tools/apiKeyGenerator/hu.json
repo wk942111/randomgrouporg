@@ -1,0 +1,242 @@
+{
+  "name": "API kulcs generátor",
+  "summary": "Készítsen kriptográfiailag biztonságos 128–512 bites API kulcsokat Base64URL, Hex, Base58, Base32 vagy alfanumerikus formátumban helyben a böngészőben Web Crypto API-val.",
+  "seoKeywords": {
+    "primary": "API kulcs generátor",
+    "secondary": [
+      "titkos kulcs generátor",
+      "Base64URL azonosító",
+      "CSPRNG kulcs",
+      "kulcs entrópia"
+    ]
+  },
+  "meta": {
+    "title": "API kulcs generátor — Titkos kulcs & Base64URL azonosító",
+    "description": "Ingyenes online API kulcs generátor böngészős Web Crypto motorral. 128–512 bites titkos kulcs és Base64URL azonosító helyi létrehozása .env és JSON exporttal."
+  },
+  "title": "API kulcs generátor",
+  "subtitle": "Generáljon kriptográfiailag erős titkos kulcsokat Base64URL, Hex, Base58, Base32 vagy alfanumerikus formátumban környezeti előtagokkal és élő Shannon-entrópia méréssel.",
+  "sectionTitles": {
+    "quickFacts": "API kulcs generátor műszaki adatok",
+    "howTo": "Biztonságos CSPRNG kulcs készítése",
+    "useCases": "Titkos kulcs generátor és Base64URL azonosító alkalmazások",
+    "faq": "Gyakori kérdések a kulcs entrópia és biztonság témában"
+  },
+  "directAnswer": "Egy API kulcs generátor kriptográfiailag biztonságos hozzáférési tokeneket és aláíró titkokat állít elő közvetlenül a böngészőben a Web Crypto getRandomValues CSPRNG segítségével. Válasszon 128, 192, 256 vagy 512 bit entrópiát Base64URL, Hex, Base58, Base32 vagy alfanumerikus kódolásban, adjon hozzá sk_live_ előtagot, és exportáljon akár 50 kulcsot helyben.",
+  "features": [
+    "Öt fejlesztői kódolás: RFC 4648 töltés nélküli Base64URL, kisbetűs Hex, 0/O/I/l karakterektől mentes Bitcoin Base58, Base32 és alfanumerikus",
+    "Választható 128, 192, 256 vagy 512 bites entrópia a window.crypto.getRandomValues és torzításmentes elutasításos mintavételezés alapján",
+    "Gyors környezeti előtagok (sk_live_, sk_test_, pk_live_, pk_test_, ak_), egyéni előtag mező és opcionális 8 karakteres kötőjeles tagolás",
+    "Valós idejű Shannon-entrópia (bit), véletlen törzshossz, kulcstér-kitevő (2^N) és brute-force ellenállási szint megjelenítése",
+    "1–50 kulcs kötegelt létrehozása egyedi vagy teljes másolással, .env, JSON, CSV, TXT exporttal és azonnali biztonságos képernyőtörléssel"
+  ],
+  "quickFacts": [
+    {
+      "label": "Entrópia szintek",
+      "value": "128, 192, 256 vagy 512 bit"
+    },
+    {
+      "label": "Támogatott formátumok",
+      "value": "Base64URL, Hex, Base58, Base32, Alfanumerikus"
+    },
+    {
+      "label": "Véletlenszám-motor",
+      "value": "Web Crypto CSPRNG + elutasításos mintavétel"
+    },
+    {
+      "label": "Köteg és adatvédelem",
+      "value": "1–50 kulcs · 100% böngészőben helyben (.env/JSON/CSV)"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Kódolási formátum és entrópia mélység választása",
+      "description": "Válassza ki a Base64URL, Hex, Base58, Base32 vagy alfanumerikus kódolást, majd állítsa be a 128, 192, 256 vagy 512 bites erősséget. A műszerfal azonnal frissíti a Shannon-entrópiát, a hosszt és a kulcsteret."
+    },
+    {
+      "title": "Környezeti előtag és kötegmennyiség beállítása",
+      "description": "Alkalmazzon gyors előtagot, például sk_live_ vagy sk_test_, írjon be saját névtér-előtagot, kapcsolja be a 8 karakteres kötőjeles bontást vizuális ellenőrzéshez, és adjon meg 1–50 darabos mennyiséget."
+    },
+    {
+      "title": "Helyi generálás, exportálás és képernyőtörlés",
+      "description": "Kattintson a Generálás gombra friss CSPRNG bájtok helyi mintavételezéséhez. Másolja a kulcsokat vagy töltsön le .env, JSON, CSV és TXT fájlt, majd kattintson a Képernyő törlése gombra."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Backend hitelesítés és titkos kulcs generátor munkafolyamatok",
+      "description": "Bocsásson ki sk_live_ és sk_test_ előtaggal ellátott 256 bites hitelesítő kulcsokat REST mikroszolgáltatásokhoz, GraphQL átjárókhoz és partnerintegrációkhoz, hogy a kódtár-szkennerek azonnal felismerjék a kiszivárgott kulcsokat."
+    },
+    {
+      "title": "OAuth Bearer és kompakt Base64URL azonosító kiállítás",
+      "description": "Készítsen 43 karakteres, egyenlőségjel (=) nélküli Base64URL tokeneket, amelyek százalékos kódolás nélkül illeszkednek HTTP Authorization fejlécekbe, URL paraméterekbe és sütikbe."
+    },
+    {
+      "title": "Webhook HMAC aláírás és CSPRNG kulcs rotáció",
+      "description": "Állítson elő 256 vagy 512 bites Hex és Base64URL aláíró titkokat fizetési webhookok ellenőrzéséhez, szimmetrikus JWT HMAC aláírásokhoz és ütemezett, leállásmentes kulcscseréhez."
+    },
+    {
+      "title": "CI/CD .env előkészítés és kulcs entrópia auditok",
+      "description": "Hozzon létre egyszerre akár 50 különálló staging, sandbox és worker tokent, ellenőrizze a pontos Shannon-entrópiát megfelelőségi auditokhoz, és exportáljon kész .env vagy JSON fájlt."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hogyan garantálja ez az API kulcs generátor a kriptográfiai véletlenszerűséget?",
+      "answer": "A böngésző window.crypto.getRandomValues() felülete közvetlenül az operációs rendszer kriptográfiai véletlenszám-generátorából (CSPRNG) kér bájtokat, és soha nem használ Math.random() hívást. A Hex, Base64URL és Base32 bijektíven kódol, míg a Base58 és az alfanumerikus Uint32 elutasításos mintavétellel zárja ki a modulo torzítást."
+    },
+    {
+      "question": "Miért ajánlott legalább 256 bites kulcs entrópia éles rendszerekben?",
+      "answer": "Egy 256 bites titok 2^256 lehetséges kombinációt fed le, amely iparági szabványú védelmet nyújt a klasszikus brute-force támadások és a kvantumos Grover-gyorsítás ellen is, miközben Base64URL formátumban csupán 43, Hexben 64 karakter hosszú."
+    },
+    {
+      "question": "Mikor jobb egy Base64URL azonosító a Hex vagy Base58 kódolásnál?",
+      "answer": "A Base64URL karakterenként 6 bitet tárol, így a 256 bites kulcs harmadával rövidebb a Hexnél és URL-biztos töltőkarakter nélkül. A Base58 kihagyja a könnyen összetéveszthető 0, O, I, l jeleket kézi olvasáshoz, a Hex pedig a hagyományos HMAC eszközökhöz illik."
+    },
+    {
+      "question": "Növeli-e a biztonsági entrópiát egy sk_live_ vagy pk_test_ előtag?",
+      "answer": "A rögzített környezeti előtag nem ad hozzá kriptográfiai entrópiát, mert nyilvánosan ismert szöveg. Valódi haszna az éles és tesztkörnyezet egyértelmű elkülönítése, valamint az automatikus titokszivárgás-felismerés a Git tárolókban."
+    },
+    {
+      "question": "Miért gyengébb egy 128 bites UUID v4, mint egy 256 bites CSPRNG kulcs?",
+      "answer": "Az UUID v4 hat rögzített bitet foglal le a verzió és az RFC 4122 variáns jelölésére, így csak 122 valódi véletlen bitet ad, ami adatbázis-azonosítókhoz készült. Egy 256 bites CSPRNG kulcs 134 további entrópiabitot biztosít Bearer hitelesítéshez és aláíró titkokhoz."
+    },
+    {
+      "question": "Feltöltődnek vagy elmentődnek a generált kulcsok a szerverre vagy a böngészőbe?",
+      "answer": "Minden bájtmintavétel, kódolás és .env, JSON vagy CSV export kizárólag a böngésző illékony memóriájában zajlik hálózati kérés, szervernaplózás és localStorage írás nélkül. A Képernyő törlése gomb azonnal eltávolítja a megjelenített kulcsokat."
+    }
+  ],
+  "guide": {
+    "title": "Kódolási entrópia-sűrűség és titkos kulcs biztonsági kézikönyv",
+    "intro": "Ez az API kulcs generátor Web Crypto CSPRNG mintavételt és torzításmentes karakterleképezést kombinál. Hasonlítsa össze alább az öt szabványos formátum entrópia-sűrűségét, valamint az UUID v4 és a 256 bites titkok közötti biztonsági különbséget.",
+    "formatTableTitle": "API Key / Secret kódolási formátumok hossza és entrópia-sűrűsége",
+    "colFormat": "Kódolási formátum",
+    "colAlphabet": "Ábécé méret",
+    "colBitsPerChar": "Entrópia / kar.",
+    "colLength256": "256 bites hossz",
+    "colUseCase": "Tipikus mérnöki felhasználás",
+    "formats": {
+      "hex": {
+        "name": "Hex (Base16)",
+        "useCase": "HMAC aláíró titkok, AES kulcsok, webhook ellenőrzés, örökölt konfigurációk"
+      },
+      "base64url": {
+        "name": "Base64URL (RFC 4648, töltés nélkül)",
+        "useCase": "Bearer tokenek, OAuth titkok, HTTP fejlécek, kompakt URL-biztos kulcsok"
+      },
+      "base58": {
+        "name": "Base58 (Bitcoin ábécé)",
+        "useCase": "Emberi olvasásra szánt CLI tokenek és felületi kulcsok 0/O/I/l tévesztés nélkül"
+      },
+      "base32": {
+        "name": "Base32 (RFC 4648, töltés nélkül)",
+        "useCase": "Kis- és nagybetű-érzéketlen rendszerek, TOTP/MFA megosztott titkok"
+      },
+      "alphanumeric": {
+        "name": "Alfanumerikus (Base62)",
+        "useCase": "Különleges jeleket tiltó elemzők és előtaggal ellátott szolgáltatói kulcsok"
+      }
+    },
+    "compareTitle": "128 bites UUID v4 vs. 256 bites Base64URL / Hex titkos kulcs",
+    "compareIntro": "Az erőforrás-azonosítók és a kriptográfiai titkok eltérő célt szolgálnak. Használjon UUID v4-et nyilvános objektumhivatkozásokhoz, és teljes 256 bites entrópiájú kulcsot hitelesítéshez.",
+    "compareColDimension": "Értékelési szempont",
+    "compareColUuid": "128 bites UUID v4",
+    "compareColSecret256": "256 bites Base64URL / Hex titok",
+    "compareRows": {
+      "entropy": {
+        "label": "Valódi véletlen entrópia",
+        "uuid": "122 bit (6 rögzített bit a 4-es verzióhoz és RFC 4122 variánshoz)",
+        "secret256": "Teljes 256 bit torzításmentes kriptográfiai véletlenszerűség"
+      },
+      "keySpace": {
+        "label": "Teljes kulcstér",
+        "uuid": "2^122 (~5,3 × 10^36 lehetséges érték)",
+        "secret256": "2^256 (~1,16 × 10^77 lehetséges érték)"
+      },
+      "purpose": {
+        "label": "Ajánlott szerepkör",
+        "uuid": "Adatbázis elsődleges kulcsok, korrelációs azonosítók, nyilvános ID-k",
+        "secret256": "Bearer API kulcsok, HMAC-SHA256 aláíró titkok, webhook tokenek"
+      },
+      "security": {
+        "label": "Biztonsági tartalék",
+        "uuid": "Ütközésálló azonosítóként, de nem nagy biztonságú titoknak készült",
+        "secret256": "Iparági szabvány klasszikus és posztkvantum brute-force ellen"
+      }
+    },
+    "algorithmTitle": "CSPRNG bájtmintavétel és torzításmentes elutasításos leképezés",
+    "algorithmBody": "A Hex, Base64URL és Base32 közvetlenül rögzített bitszélességre képezi le a crypto.getRandomValues() véletlen bájtjait. A nem kettőhatvány méretű Base58 (58) és Alfanumerikus (62) ábécéknél az Uint32 elutasításos mintavétel eldobja az N legnagyobb többszörösén túli értékeket, teljesen megszüntetve a modulo torzítást.",
+    "privacyTitle": "100%-ban helyi, feltöltésmentes böngészős adatvédelem",
+    "privacyBody": "Minden hitelesítő kulcs kizárólag a helyi böngésző munkamenetében jön létre háttérhívások, szervernaplók és localStorage tárolás nélkül. A titkok vaultba vagy .env fájlba másolása után kattintson a Képernyő törlése gombra.",
+    "relatedToolsPrompt": "Jelszavakra, UUID-kra, véletlen karakterláncokra vagy hex értékekre is szüksége van?",
+    "linkPasswordGenerator": "Véletlen jelszó generátor",
+    "linkUuidGenerator": "Véletlen UUID generátor",
+    "linkStringGenerator": "Véletlen szöveg generátor",
+    "linkHexGenerator": "Véletlen Hex generátor"
+  },
+  "ui": {
+    "securityBadgeTitle": "100% böngészőben helyi Web Crypto API generálás",
+    "securityBadgeDesc": "A kulcsok helyben a window.crypto.getRandomValues() segítségével készülnek hálózati kérés, szervernapló és localStorage mentés nélkül.",
+    "formatLabel": "Kódolási formátum",
+    "formatBase64url": "Base64URL",
+    "formatHex": "Hex (Base16)",
+    "formatBase58": "Base58",
+    "formatBase32": "Base32",
+    "formatAlphanumeric": "Alfanumerikus",
+    "formatHintBase64url": "RFC 4648 URL-biztos ábécé (A–Z, a–z, 0–9, -, _) = töltés nélkül. 6,00 bit/karakter.",
+    "formatHintHex": "Kisbetűs hexadecimális (0–9, a–f). 4,00 bit/karakter; ideális HMAC és AES beállításokhoz.",
+    "formatHintBase58": "Bitcoin ábécé 0, O, I, l nélkül, torzításmentes elutasításos mintavétellel. 5,86 bit/karakter.",
+    "formatHintBase32": "RFC 4648 nagybetűs A–Z és 2–7 = töltés nélkül. Kis/nagybetű-független; 5,00 bit/karakter.",
+    "formatHintAlphanumeric": "Betűk és számok (0–9, A–Z, a–z) szimbólumok nélkül, elutasításos mintavétellel. 5,95 bit/karakter.",
+    "entropyLabel": "Entrópia mérete",
+    "bitsOption": "{bits} bit",
+    "prefixLabel": "Környezeti előtag",
+    "prefixNone": "Nincs előtag",
+    "prefixPlaceholder": "Egyéni előtag (pl. app_prod_)",
+    "prefixHint": "Az előtagok a környezetet jelölik a titokszkennereknek, kriptográfiai entrópiát nem adnak.",
+    "hyphenLabel": "Kötőjeles csoportok (8 karakterenként)",
+    "hyphenHint": "A véletlen törzset 8 karakteres blokkokra bontja a könnyebb vizuális ellenőrzéshez.",
+    "countLabel": "Köteg mennyisége",
+    "countHint": "Egyszerre 1–50 független kulcs generálása.",
+    "generateButton": "API kulcs generálása",
+    "generateManyButton": "{count} API kulcs generálása",
+    "clearScreenButton": "Képernyő törlése",
+    "resultsTitle": "Generált API kulcsok",
+    "resultsSubtitle": "{count} kulcs · {format} · cél {bits} bit",
+    "resultsEmptySubtitle": "Kimenet biztonságosan törölve a képernyő memóriájából",
+    "copyAllButton": "Összes másolása",
+    "copySingleButton": "Másolás",
+    "copied": "Másolva!",
+    "exportEnv": ".env",
+    "exportJson": "JSON",
+    "exportCsv": "CSV",
+    "exportTxt": "TXT",
+    "metricEntropy": "Shannon-entrópia",
+    "metricLength": "Véletlen törzs",
+    "metricTotalChars": "Összesen {total} karakter",
+    "metricKeySpace": "Kulcstér",
+    "metricStrength": "Biztonsági szint",
+    "strength": {
+      "standard": "Alap",
+      "high": "Magas",
+      "enterprise": "Éles szabvány",
+      "quantumSafe": "Max / Posztkvantum"
+    },
+    "strengthDesc": {
+      "standard": "Elegendő munkamenet-tokenhez",
+      "high": "Erős szolgáltatás-hitelesítés",
+      "enterprise": "Éles API ajánlott szint",
+      "quantumSafe": "256 bites posztkvantum tartalék"
+    },
+    "clearedTitle": "Képernyő biztonságosan törölve",
+    "clearedDesc": "Minden megjelenített API kulcs eltávolítva az oldalról. Kattintson a Generálás gombra új helyi kulcsokhoz.",
+    "emptyTitle": "Nincs megjelenített API kulcs",
+    "emptyDesc": "Válasszon kódolási formátumot és entrópia méretet, majd kattintson a Generálás gombra.",
+    "csvIndex": "Sorszám",
+    "csvEnv": "Env változó",
+    "csvKey": "API kulcs",
+    "csvFormat": "Formátum",
+    "csvEntropy": "Entrópia (bit)",
+    "csvLength": "Teljes hossz"
+  }
+}
