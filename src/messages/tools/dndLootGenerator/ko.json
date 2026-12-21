@@ -1,0 +1,220 @@
+{
+  "name": "DnD 전리품 생성기",
+  "summary": "D&D 5e SRD 기준 CR 0–4부터 CR 17+까지 개별 몬스터 드랍과 보스 보물 창고 코인, 보석, 미술품, 마법 아이템을 굴리고 파티원 수에 맞춰 자동 분배합니다.",
+  "seoKeywords": {
+    "primary": "DnD 전리품 생성기",
+    "secondary": [
+      "5e 보물 창고",
+      "개별 몬스터 드랍",
+      "마법 아이템 추첨",
+      "파티 골드 분배"
+    ]
+  },
+  "meta": {
+    "title": "DnD 전리품 생성기 — 5e 보물 창고 & 마법 아이템 추첨",
+    "description": "무료 DnD 전리품 생성기로 5e 보물 창고와 마법 아이템 추첨을 실행하세요. Web Crypto d100 주사위로 코인, 보석, 미술품과 1~10인 균등 정산을 브라우저에서 로컬 처리합니다."
+  },
+  "title": "DnD 전리품 생성기",
+  "subtitle": "D&D 5e SRD 4단계 도전 지수(CR) 확률표에 따라 개별 몬스터 드랍이나 보스 보물 창고를 즉시 굴리고, CP–PP를 GP로 환산해 파티원에게 공정하게 분배하세요.",
+  "sectionTitles": {
+    "quickFacts": "DnD 전리품 생성기 핵심 규격",
+    "howTo": "5e 보물 창고 및 몬스터 드랍 생성 방법",
+    "useCases": "TRPG 세션, 보스전 보상 및 파티 골드 분배 활용",
+    "faq": "5e 보물 창고 및 마법 아이템 추첨 자주 묻는 질문"
+  },
+  "directAnswer": "DnD 전리품 생성기는 브라우저 로컬 Web Crypto 난수(crypto.getRandomValues)를 사용해 D&D 5e SRD 4개 도전 지수 구간(CR 0–4, 5–10, 11–16, 17+)의 개별 보물과 보물 창고 표를 자동으로 굴립니다. CP·SP·EP·GP·PP 화폐 합산, 보석·미술품, 희귀도별 마법 아이템, 1~10인 파티 골드 균등 분배를 서버 업로드 없이 로컬에서 즉시 계산합니다.",
+  "features": [
+    "CR 0–4, CR 5–10, CR 11–16, CR 17+ 4개 D&D 5e SRD 구간을 모두 지원하는 개별 몬스터(1~20마리) 및 보스 보물 창고 이중 모드",
+    "CP·SP·EP·GP·PP 5종 화폐를 표준 5e 환율(1 PP = 10 GP, 1 GP = 2 EP = 10 SP = 100 CP)로 자동 합산해 총 GP 가치 산출",
+    "SRD d100 보물 창고 표 기반으로 10~5,000 GP 보석, 25~7,500 GP 미술품 및 A~I 테이블 마법 아이템과 희귀도 배지 자동 추출",
+    "1~10명 모험가 파티 인원수에 맞춘 정확한 GP 균등 분배 계산기와 나머지 CP 잔액 표시",
+    "모든 d100 판정과 다면체 주사위 식을 확인할 수 있는 투명성 로그 및 Markdown·일반 텍스트 세션 리포트 복사·다운로드"
+  ],
+  "quickFacts": [
+    {
+      "label": "지원 CR 구간",
+      "value": "4개 SRD 단계: CR 0–4, 5–10, 11–16, 17+"
+    },
+    {
+      "label": "전리품 모드",
+      "value": "개별 몬스터(1~20마리) & 보스 보물 창고"
+    },
+    {
+      "label": "파티 분배 범위",
+      "value": "1~10명 정확한 GP 몫 및 CP 잔액 계산"
+    },
+    {
+      "label": "엔진 및 개인정보",
+      "value": "Web Crypto d100 · 100% 브라우저 로컬 실행"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "전리품 모드와 도전 지수(CR) 단계 선택",
+      "description": "일반 몬스터가 지닌 소지금을 굴릴 때는 개별 몬스터 모드를, 던전 보스나 비밀 금고 보상을 만들 때는 보물 창고 모드를 선택한 뒤 전투에 맞는 CR 구간(CR 0–4, 5–10, 11–16, 17+)을 고릅니다."
+    },
+    {
+      "title": "몬스터 수와 파티 인원수 설정",
+      "description": "개별 모드에서는 1마리부터 20마리까지 한 번에 지정해 각각의 d100 판정을 일괄 합산할 수 있습니다. 파티 인원수를 1~10명으로 맞추면 총 GP 가치가 1인당 몫과 잔액으로 실시간 계산됩니다."
+    },
+    {
+      "title": "주사위 굴림, d100 로그 검증 및 리포트 내보내기",
+      "description": "생성 버튼을 누르면 화폐, 보석, 미술품, 희귀도가 표시된 SRD 마법 아이템이 출력됩니다. d100 로그를 펼쳐 모든 주사위 굴림을 확인하고 Markdown 또는 텍스트 형식으로 복사·저장하세요."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "보스전 클리어와 5e 보물 창고 보상 준비",
+      "description": "드래곤 둥지, 리치의 서재, 던전 최심부 금고처럼 큰 보상이 필요한 순간에 CR 구간에 맞는 막대한 화폐, 이름 있는 보석, 미술품, 마법 아이템을 단 몇 초 만에 구성할 수 있습니다."
+    },
+    {
+      "title": "빠른 전투 정산을 위한 개별 몬스터 드랍",
+      "description": "고블린 무리, 도적단, 광신도 등 1~20마리를 처치한 직후 규칙서를 일일이 뒤적이지 않고 모든 개체의 d100 소지금을 한꺼번에 굴려 화폐별로 자동 합산합니다."
+    },
+    {
+      "title": "세션 종료 후 공정한 파티 골드 분배",
+      "description": "플래티넘, 일렉트럼, 실버, 코퍼 화폐와 보석·미술품 가치를 단일 GP 기준으로 환산한 뒤 1~10명의 플레이어에게 오차 없이 균등 분배해 정산 시간을 크게 줄입니다."
+    },
+    {
+      "title": "캠페인 준비용 SRD 마법 아이템 추첨",
+      "description": "공식 SRD 테이블 A~I에서 물약, 주문 두루마리, 마법 무구와 전설 장비를 확률대로 뽑고 각 아이템의 희귀도와 d100 출처를 기록해 플레이어와 투명하게 공유합니다."
+    }
+  ],
+  "faq": [
+    {
+      "question": "이 DnD 전리품 생성기는 D&D 5e SRD 규칙을 어떻게 반영하나요?",
+      "answer": "D&D 5e SRD의 4개 도전 지수 구간(CR 0–4, 5–10, 11–16, 17+)이 개별 보물표와 보물 창고 표 모두에 그대로 구현되어 있습니다. 화폐 주사위 식, d100 구간, 보석·미술품 가치, 마법 아이템 테이블 A~I가 표준 5e 성장 곡선을 따릅니다."
+    },
+    {
+      "question": "언제 개별 몬스터 드랍 대신 5e 보물 창고 모드를 써야 하나요?",
+      "answer": "개별 몬스터 드랍은 정찰대 조우나 일반 잡몹 전투처럼 소소한 주머니 화폐만 나오는 상황에 적합합니다. 반면 5e 보물 창고는 던전 공략 완료, 보스 처치, 주요 퀘스트 달성처럼 대량의 금화와 보석, 마법 장비를 지급하는 이정표 보상에 사용합니다."
+    },
+    {
+      "question": "파티 골드 분배 기능은 5종 화폐와 잔액을 어떻게 계산하나요?",
+      "answer": "파티 골드 분배 계산기는 표준 5e 환율(1 PP = 10 GP, 1 GP = 2 EP = 10 SP = 100 CP)을 적용해 모든 화폐와 보석·미술품 가치를 정수 코퍼(CP) 단위로 변환한 뒤 인원수로 나눕니다. 정수 나눗셈 덕분에 부동소수점 반올림 오차가 없으며 남는 CP까지 명확히 표시합니다."
+    },
+    {
+      "question": "마법 아이템 추첨 목록에는 어떤 등급과 아이템이 포함되나요?",
+      "answer": "마법 아이템 추첨 풀은 D&D 5e SRD 5.1 공개 콘텐츠의 테이블 A~I 아이템으로 구성되어 일반(Common), 고급(Uncommon), 희귀(Rare), 매우 희귀(Very Rare), 전설(Legendary) 등급을 모두 다룹니다. 모든 결과에 희귀도 배지와 테이블 번호, d100 숫자가 함께 표기됩니다."
+    },
+    {
+      "question": "d100 백면체와 다면체 주사위 결과가 편향되지 않음을 어떻게 보장하나요?",
+      "answer": "모든 d100 판정과 다면체(d4, d6, d8, d10) 굴림은 Math.random() 대신 브라우저 Web Crypto API(crypto.getRandomValues)와 기각 샘플링 알고리즘을 사용합니다. 기각 샘플링이 나머지 연산 편향을 제거해 1부터 100까지 각 숫자가 정확히 1% 확률로 등장합니다."
+    },
+    {
+      "question": "캠페인 설정이나 생성된 전리품 리포트가 외부 서버로 전송되나요?",
+      "answer": "모든 보물표 조회, 화폐 환산, 파티 분배, Markdown 및 텍스트 내보내기 작업은 전적으로 사용자 브라우저 로컬 메모리 안에서만 실행됩니다. 파티 인원수, 전투 기록, 생성된 전리품 로그 중 어떤 정보도 외부 서버로 업로드되지 않습니다."
+    }
+  ],
+  "guide": {
+    "title": "D&D 5e 보물 확률표 및 캠페인 경제 밸런스 가이드",
+    "intro": "이 DnD 전리품 생성기는 브라우저 로컬 Web Crypto 엔트로피로 구동되는 4단계 D&D 5e SRD 백분율 보물 시스템을 구현했습니다. 아래 CR별 기대 보상과 분배 전략을 참고해 캠페인 화폐 경제를 안정적으로 운영해 보세요.",
+    "crTableTitle": "D&D 5e 4개 CR 구간별 개별 드랍 및 보물 창고 기대 가치 비교표",
+    "colTier": "도전 지수 구간",
+    "colIndividual": "개별 몬스터 화폐 구간",
+    "colHoardCoins": "보물 창고 기본 화폐 식",
+    "colValuables": "보석·미술품 가치 단계",
+    "colMagicOdds": "마법 아이템 발동 확률",
+    "tiers": {
+      "cr0_4": "지역 영웅 (1~4레벨)",
+      "cr5_10": "왕국의 영웅 (5~10레벨)",
+      "cr11_16": "왕국의 달인 (11~16레벨)",
+      "cr17_plus": "세계의 달인 (17~20레벨)"
+    },
+    "economyCompareTitle": "개별 몬스터 드랍 vs. 보스 보물 창고 vs. 파티 균등 분배 비교",
+    "economyCompareIntro": "전리품 지급 방식에 따라 파티의 주문 재료 수급, 중갑 구매 시점, 마법 아이템 희소성 등 장기 캠페인의 경제 균형이 크게 달라집니다.",
+    "ecoColFactor": "캠페인 경제 요소",
+    "ecoColIndividual": "개별 몬스터 드랍",
+    "ecoColHoard": "이정표 보스 보물 창고",
+    "ecoColPartySplit": "파티 인원 균등 분배",
+    "ecoRows": {
+      "pacing": {
+        "label": "골드 유입 속도",
+        "individual": "식량, 화살, 여관비를 충당하는 완만하고 꾸준한 소액 화폐 유입",
+        "hoard": "판금 갑옷, 거점 건설, 고위 주문 보석을 마련하는 단계별 대규모 보상",
+        "partySplit": "특정 플레이어의 자산 독점을 막고 파티 전체 구매력을 균일하게 유지"
+      },
+      "rarity": {
+        "label": "마법 아이템 통제",
+        "individual": "자동 마법 아이템 드랍이 없어 저마법 구간 밸런스 유지에 유리",
+        "hoard": "CR 구간별로 64%에서 86% 확률로 SRD 테이블 A~I 아이템 지급",
+        "partySplit": "유동 골드 가치와 조율 장비를 분리해 파티 내 공정한 거래 유도"
+      },
+      "bestFor": {
+        "label": "추천 세션 활용",
+        "individual": "도로 매복, 정찰병 교전, 다수 잡몹이 등장하는 일반 전투 방",
+        "hoard": "던전 최종전, 드래곤 레어, 주요 스토리 챕터 완료 보상",
+        "partySplit": "세션 종료 시 1~10명 파티원의 정확한 골드 및 잔액 정산"
+      }
+    },
+    "currencyTitle": "D&D 5e 표준 화폐 환율 체계",
+    "currencyBody": "5종의 표준 화폐를 모두 정수 코퍼(CP) 단위로 환산한 뒤 파티원 수로 나누므로 혼합 화폐 정산에서도 소수점 오차가 발생하지 않습니다.",
+    "privacyTitle": "Web Crypto d100 엔진 및 로컬 무업로드 원칙",
+    "privacyBody": "모든 d100 확률표 판정과 다면체 주사위 계산은 브라우저 내 window.crypto.getRandomValues()에서 편향 없는 정수를 추출해 로컬로 처리합니다. 어떤 세션 기록도 외부로 전송되지 않습니다.",
+    "relatedToolsPrompt": "지금 TRPG 세션을 진행 중이신가요? 아래 도구와 함께 활용해 보세요:",
+    "linkDndDice": "D&D 주사위 굴리기",
+    "linkDndStats": "D&D 능력치 생성기",
+    "linkDiceRoller": "온라인 주사위 굴리기"
+  },
+  "ui": {
+    "modeLabel": "보물 모드",
+    "modeIndividual": "개별 몬스터 드랍",
+    "modeIndividualHint": "처치한 몬스터 수(1~20마리)별 일괄 판정",
+    "modeHoard": "보스 보물 창고",
+    "modeHoardHint": "대량 코인, 보석, 미술품 및 SRD 마법 아이템",
+    "crTierLabel": "도전 지수(CR) 구간",
+    "tierDesc": {
+      "cr0_4": "1~4레벨 · 지역 영웅",
+      "cr5_10": "5~10레벨 · 왕국의 영웅",
+      "cr11_16": "11~16레벨 · 왕국의 달인",
+      "cr17_plus": "17~20레벨 · 세계의 달인"
+    },
+    "monsterCountLabel": "처치한 몬스터 수",
+    "monsterCountHint": "1~20마리 개별 d100 일괄 굴림",
+    "partySizeLabel": "파티 인원수",
+    "partySizeHint": "1~10명에게 총 GP 자동 균등 분배",
+    "rollHoardButton": "보물 창고 굴리기",
+    "rollIndividualButton": "개별 드랍 굴리기",
+    "resetButton": "초기화",
+    "exchangeRateLabel": "표준 5e 화폐 환율",
+    "resultsHeading": "생성된 전리품",
+    "monstersMeta": "몬스터 {count}마리",
+    "formatMarkdown": "Markdown",
+    "formatText": "일반 텍스트",
+    "copyReportButton": "리포트 복사",
+    "copied": "복사됨!",
+    "downloadMdButton": ".md 다운로드",
+    "downloadTxtButton": ".txt 다운로드",
+    "emptyState": "CR 구간과 모드를 선택한 뒤 버튼을 눌러 5e SRD 전리품을 생성하세요.",
+    "coinsHeading": "화폐 합계",
+    "coinValueLabel": "화폐 환산",
+    "coinNames": {
+      "pp": "플래티넘",
+      "gp": "골드",
+      "ep": "일렉트럼",
+      "sp": "실버",
+      "cp": "코퍼"
+    },
+    "partySplitHeading": "파티 골드 분배",
+    "grandTotalLabel": "총 가치(GP)",
+    "partySplitExact": "{party}명 균등 분배: 1인당 {each} GP (딱 떨어짐).",
+    "partySplitWithRemainder": "{party}명 균등 분배: 1인당 {each} GP · 잔액 {remainderGp} GP ({remainderCp} CP).",
+    "valuablesHeading": "보석 및 미술품",
+    "noValuables": "이번 d100 판정에서는 추가 보석이나 미술품이 나오지 않았습니다.",
+    "gemsLabel": "보석",
+    "artLabel": "미술품",
+    "magicHeading": "SRD 마법 아이템",
+    "noMagicItems": "이번 보물 창고 d100 판정에서는 마법 아이템이 발동되지 않았습니다.",
+    "rarityCommon": "일반",
+    "rarityUncommon": "고급",
+    "rarityRare": "희귀",
+    "rarityVeryRare": "매우 희귀",
+    "rarityLegendary": "전설",
+    "rollLogSummary": "d100 및 주사위 투명성 로그 ({count}단계)",
+    "logColStep": "단계",
+    "logColDice": "주사위 / 표",
+    "logColResult": "굴림 결과",
+    "reportTitle": "D&D 5e 전리품 세션 리포트",
+    "noneRolled": "없음"
+  }
+}

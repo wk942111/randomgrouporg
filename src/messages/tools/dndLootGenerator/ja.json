@@ -1,0 +1,220 @@
+{
+  "name": "DnD戦利品生成",
+  "summary": "D&D 5e SRD準拠のCR 0–4からCR 17+まで、個別モンスター報酬とボス財宝の山（硬貨・宝石・美術品・魔法アイテム）を自動抽選し、パーティ人数で均等分配します。",
+  "seoKeywords": {
+    "primary": "DnD戦利品生成",
+    "secondary": [
+      "5e財宝テーブル",
+      "個別モンスター報酬",
+      "マジックアイテム抽選",
+      "パーティ分配計算"
+    ]
+  },
+  "meta": {
+    "title": "DnD戦利品生成 — 5e財宝テーブル・マジックアイテム抽選",
+    "description": "無料のDnD戦利品生成ツール。D&D 5e財宝テーブルと個別モンスター報酬に対応し、Web Cryptoのd100で硬貨・宝石・美術品とGP均等割りをブラウザ内で完結実行します。"
+  },
+  "title": "DnD戦利品生成",
+  "subtitle": "D&D 5e SRDの4段階チャレンジ・レーティング（CR）確率表に従い、個別モンスター報酬やボスの財宝の山をブラウザ内で即座に抽選し、GP換算とパーティ均等分配まで自動化します。",
+  "sectionTitles": {
+    "quickFacts": "DnD戦利品生成の主な仕様とルール",
+    "howTo": "5e財宝テーブルと個別報酬の抽選手順",
+    "useCases": "TRPGセッション・ボス戦・パーティ分配計算の活用例",
+    "faq": "5e財宝テーブルとマジックアイテム抽選のよくある質問"
+  },
+  "directAnswer": "DnD戦利品生成は、ブラウザ標準のWeb Crypto乱数（crypto.getRandomValues）を用いてD&D 5e SRDの4つのCR帯（CR 0–4、5–10、11–16、17+）の個別報酬と財宝の山を抽選する無料ツールです。CP〜PPのGP換算、宝石・美術品、レア度付き魔法アイテム、1〜10人の均等分配を外部送信ゼロで処理します。",
+  "features": [
+    "CR 0–4、CR 5–10、CR 11–16、CR 17+の4段階に対応した個別モンスター報酬（1〜20体一括）とボス財宝の山の2モード搭載",
+    "銅・銀・エレクトラム・金・白金貨（CP/SP/EP/GP/PP）を標準5eレート（1 PP = 10 GP、1 GP = 2 EP = 10 SP = 100 CP）で自動GP換算",
+    "SRD準拠のd100財宝表により10〜5,000 GPの宝石、25〜7,500 GPの美術品、テーブルA〜Iのレア度付き魔法アイテムを連動抽選",
+    "1〜10人の冒険者パーティ向けに総GP価値を整数CPベースで誤差なく均等分配し、1人あたりの取り分と端数CPを明示",
+    "すべてのd100出目と多面ダイス式を確認できる透明性ログ、およびMarkdown・テキスト形式のセッション記録コピー＆保存"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応CR帯",
+      "value": "SRD 4段階：CR 0–4 / 5–10 / 11–16 / 17+"
+    },
+    {
+      "label": "抽選モード",
+      "value": "個別モンスター（1〜20体）＆ボス財宝の山"
+    },
+    {
+      "label": "パーティ分配",
+      "value": "1〜10人の正確なGP配分とCP端数表示"
+    },
+    {
+      "label": "乱数とプライバシー",
+      "value": "Web Crypto d100・100%ブラウザ完結"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "モードとCR帯を選択",
+      "description": "雑魚用の個別報酬またはボス用の財宝の山を選び、CR 0–4、5–10、11–16、17+を指定します。"
+    },
+    {
+      "title": "敵の数とパーティ人数を設定",
+      "description": "個別モードは1〜20体を一括抽選でき、1〜10人の人数指定で1人あたりのGPと端数を即座に算出します。"
+    },
+    {
+      "title": "抽選・ログ確認・レポート出力",
+      "description": "硬貨・宝石・魔法アイテムを抽選し、d100ログを確認してMarkdownまたはテキストで保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "ボス部屋と5e財宝テーブルの準備",
+      "description": "ドラゴンの巣穴やダンジョン最奥の宝箱を数秒で生成し、CR帯に合う硬貨・宝石・美術品・魔法装備を整えます。"
+    },
+    {
+      "title": "通常戦闘を速める個別モンスター報酬",
+      "description": "ゴブリンや盗賊1〜20体分の所持金を戦闘直後に一括抽選し、硬貨の手計算を省きます。"
+    },
+    {
+      "title": "セッション終了時のパーティ分配計算",
+      "description": "5種硬貨と貴金属の総額をGPへ統一し、1〜10人へ端数CPまで正確に配分します。"
+    },
+    {
+      "title": "シナリオ準備のマジックアイテム抽選",
+      "description": "SRD表A〜Iからポーションや伝説武器をd100確率で抽出し、レア度と出目を記録します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このDnD戦利品生成ツールはD&D 5e SRDのどの規則に対応していますか？",
+      "answer": "D&D 5e SRDの4つのCR帯（CR 0–4、5–10、11–16、17+）の個別報酬表と財宝の山テーブルを完全内蔵しています。硬貨式、d100分岐、宝石・美術品、魔法表A〜Iすべて標準5e準拠です。"
+    },
+    {
+      "question": "個別モンスター報酬と5e財宝テーブルはどう使い分けるべきですか？",
+      "answer": "個別モンスター報酬は硬貨のみの日常戦闘向けで、5e財宝テーブルはダンジョン踏破やボス討伐の節目報酬として大口硬貨と魔法装備を授与する際に使います。"
+    },
+    {
+      "question": "パーティ分配計算は5種類の硬貨と端数をどのように処理しますか？",
+      "answer": "パーティ分配計算は標準5eレート（1 PP = 10 GP、1 GP = 2 EP = 10 SP = 100 CP）で全額を整数CPへ変換してから人数で割るため、丸め誤差なく端数CPを表示します。"
+    },
+    {
+      "question": "マジックアイテム抽選ではどのレア度とアイテムが出現しますか？",
+      "answer": "マジックアイテム抽選はD&D 5e SRD 5.1の表A〜Iに基づき、コモンからレジェンダリーまで全5段階を網羅し、レア度・表記号・d100出目を併記します。"
+    },
+    {
+      "question": "d100や多面ダイスの乱数に偏りがないことをどう保証していますか？",
+      "answer": "全d100と多面ダイスはMath.random()ではなくWeb Crypto API（crypto.getRandomValues）と棄却サンプリングを用い、1〜100が厳密に各1%で出現します。"
+    },
+    {
+      "question": "キャンペーンの設定や抽選した戦利品ログはサーバーに送信されますか？",
+      "answer": "表参照、通貨換算、パーティ分配、Markdown・テキスト出力はすべてブラウザのローカルメモリで完結し、外部送信はゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "D&D 5e 財宝確率表とキャンペーン経済バランス解説",
+    "intro": "このDnD戦利品生成の内部では、ブラウザローカルのWeb Cryptoエントロピーで4段階のD&D 5e SRDパーセンタイル表を演算しています。各CR帯の硬貨レンジや魔法アイテム発動率を確認し、キャンペーン内の資産バランス設計にお役立てください。",
+    "crTableTitle": "D&D 5e 4つのCR帯別：個別報酬と財宝の山期待値一覧表",
+    "colTier": "CR帯",
+    "colIndividual": "個別報酬の硬貨レンジ",
+    "colHoardCoins": "財宝の山の基礎硬貨式",
+    "colValuables": "宝石・美術品ランク",
+    "colMagicOdds": "魔法アイテム発動率",
+    "tiers": {
+      "cr0_4": "地域の英雄（レベル1–4）",
+      "cr5_10": "王国の英雄（レベル5–10）",
+      "cr11_16": "王国の達人（レベル11–16）",
+      "cr17_plus": "世界の達人（レベル17–20）"
+    },
+    "economyCompareTitle": "個別報酬 vs. ボス財宝の山 vs. パーティ均等分配の経済比較",
+    "economyCompareIntro": "戦利品の配布タイミングと分配ルールは、呪文構成要素の購入、重装鎧の入手時期、魔法装備の希少性に直接影響します。",
+    "ecoColFactor": "経済バランス項目",
+    "ecoColIndividual": "個別モンスター報酬",
+    "ecoColHoard": "節目ボスの財宝の山",
+    "ecoColPartySplit": "パーティ人数での均等分配",
+    "ecoRows": {
+      "pacing": {
+        "label": "所持金の増え方",
+        "individual": "食料・矢弾・宿代を賄う緩やかで継続的な小額収入",
+        "hoard": "プレートアーマーや拠点建設、高レベル呪文宝石を支える段階的な大口報酬",
+        "partySplit": "特定キャラへの資産偏在を防ぎ、パーティ全体の装備更新ペースを揃える"
+      },
+      "rarity": {
+        "label": "魔法装備の管理",
+        "individual": "自動的な魔法アイテム排出がなく、低魔力シナリオでも制御しやすい",
+        "hoard": "CR帯に応じて64%〜86%の確率でSRDテーブルA〜Iから抽選",
+        "partySplit": "換金可能なGP総額と同調装備を切り分けて公平な分配交渉を助ける"
+      },
+      "bestFor": {
+        "label": "最適な運用シーン",
+        "individual": "街道の待ち伏せ、巡回兵戦、複数雑魚との連続遭遇",
+        "hoard": "ダンジョン最終戦、ドラゴンの巣穴、主要クエスト達成報酬",
+        "partySplit": "セッション終了時の1〜10人分の精算と端数CPの明確化"
+      }
+    },
+    "currencyTitle": "D&D 5e 標準5通貨の換算レート",
+    "currencyBody": "5種類の硬貨をすべて最小の整数銅貨（CP）へ変換してから均等割りするため、異なる硬貨が混在しても丸め誤差が一切発生しません。",
+    "privacyTitle": "Web Crypto d100エンジンとローカル完結のプライバシー境界",
+    "privacyBody": "すべてのd100判定と多面ダイス計算はブラウザ内のwindow.crypto.getRandomValues()から偏りのない整数を取得して実行されます。遭遇データや出力ログが外部へ送信されることはありません。",
+    "relatedToolsPrompt": "TRPGセッションを進行中ですか？関連ダイス・キャラ作成ツールも併用できます：",
+    "linkDndDice": "D&Dダイスローラー",
+    "linkDndStats": "D&D能力値ローラー",
+    "linkDiceRoller": "多面ダイスローラー"
+  },
+  "ui": {
+    "modeLabel": "戦利品モード",
+    "modeIndividual": "個別モンスター報酬",
+    "modeIndividualHint": "撃破数（1〜20体）ごとの所持金を一括抽選",
+    "modeHoard": "ボス財宝の山",
+    "modeHoardHint": "大量硬貨・宝石・美術品・SRD魔法アイテム",
+    "crTierLabel": "チャレンジ・レーティング（CR）帯",
+    "tierDesc": {
+      "cr0_4": "レベル1–4・地域の英雄",
+      "cr5_10": "レベル5–10・王国の英雄",
+      "cr11_16": "レベル11–16・王国の達人",
+      "cr17_plus": "レベル17–20・世界の達人"
+    },
+    "monsterCountLabel": "撃破モンスター数",
+    "monsterCountHint": "1〜20体分をまとめてd100抽選",
+    "partySizeLabel": "パーティ人数",
+    "partySizeHint": "1〜10人で総GPを自動均等分配",
+    "rollHoardButton": "財宝の山を抽選",
+    "rollIndividualButton": "個別報酬を抽選",
+    "resetButton": "リセット",
+    "exchangeRateLabel": "標準5e通貨レート",
+    "resultsHeading": "抽選された戦利品",
+    "monstersMeta": "モンスター {count}体",
+    "formatMarkdown": "Markdown",
+    "formatText": "テキスト",
+    "copyReportButton": "レポートをコピー",
+    "copied": "コピーしました！",
+    "downloadMdButton": ".mdを保存",
+    "downloadTxtButton": ".txtを保存",
+    "emptyState": "CR帯とモードを選び、ボタンを押して5e SRD戦利品を生成してください。",
+    "coinsHeading": "硬貨の合計",
+    "coinValueLabel": "硬貨換算",
+    "coinNames": {
+      "pp": "白金貨",
+      "gp": "金貨",
+      "ep": "エレクトラム",
+      "sp": "銀貨",
+      "cp": "銅貨"
+    },
+    "partySplitHeading": "パーティGP分配",
+    "grandTotalLabel": "総価値（GP）",
+    "partySplitExact": "{party}人で均等分配：1人あたり {each} GP（割り切れ）。",
+    "partySplitWithRemainder": "{party}人で均等分配：1人あたり {each} GP・端数 {remainderGp} GP（{remainderCp} CP）。",
+    "valuablesHeading": "宝石・美術品",
+    "noValuables": "今回のd100判定では追加の宝石や美術品は出ませんでした。",
+    "gemsLabel": "宝石",
+    "artLabel": "美術品",
+    "magicHeading": "SRD魔法アイテム",
+    "noMagicItems": "今回の財宝d100判定では魔法アイテムが発動しませんでした。",
+    "rarityCommon": "コモン",
+    "rarityUncommon": "アンコモン",
+    "rarityRare": "レア",
+    "rarityVeryRare": "ベリーレア",
+    "rarityLegendary": "レジェンダリー",
+    "rollLogSummary": "d100＆ダイス透明性ログ（全 {count}件）",
+    "logColStep": "ステップ",
+    "logColDice": "ダイス / 表",
+    "logColResult": "抽選結果",
+    "reportTitle": "D&D 5e 戦利品セッション記録",
+    "noneRolled": "なし"
+  }
+}
