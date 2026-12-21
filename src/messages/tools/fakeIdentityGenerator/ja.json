@@ -1,0 +1,246 @@
+{
+  "name": "ダミー個人情報生成",
+  "summary": "ブラウザ内でRFC 2606・555予約番号準拠の合成テストプロフィールを1〜50件一括生成し、JSON・CSV・SQL形式で出力できます。",
+  "seoKeywords": {
+    "primary": "ダミー個人情報",
+    "secondary": [
+      "テストデータ生成",
+      "架空プロフィール",
+      "モックユーザー",
+      "合成テストデータ"
+    ]
+  },
+  "meta": {
+    "title": "ダミー個人情報生成ツール — テストデータ生成と架空プロフィール",
+    "description": "無料のダミー個人情報生成ツール。QAやUI検証向けにRFC 2606メール、555テスト電話、架空プロフィールをブラウザ内で1〜50件一括生成し、合成テストデータをJSON・CSV・SQL出力。"
+  },
+  "title": "ダミー個人情報生成ツール",
+  "subtitle": "RFC 2606 メールと 555-01xx 電話番号を備えた 1〜50 件の合成プロフィールをブラウザ内で生成し、JSON・CSV・SQL 出力できます。",
+  "sectionTitles": {
+    "quickFacts": "ダミー個人情報生成ツールの仕様",
+    "howTo": "テストデータ生成の手順",
+    "useCases": "架空プロフィールとモックユーザー活用例",
+    "faq": "ダミー個人情報に関するよくある質問"
+  },
+  "directAnswer": "ダミー個人情報生成ツールは、ブラウザ内の Web Crypto getRandomValues 乱数で 1〜50 件の合成テストデータを生成します。各架空プロフィールは RFC 2606 の example.com メール、北米 555-0100〜555-0199 予約番号、地域住所、RFC 4122 UUID v4 を備え、実在 PII ゼロで JSON・CSV・SQL 出力に対応します。",
+  "features": [
+    "米国・英国・ドイツ・日本・国際ミックスの 5 地域スタイルで 1〜50 件のテスト用人物データを一括生成",
+    "RFC 2606 予約ドメイン（@example.com / .org / .net）と北米 555-0100〜555-0199 架空番号帯に厳格準拠",
+    "性別フィルター、年齢帯プリセット（18–25・26–40・41–65・カスタム）および 12 項目の出力カラム選択に対応",
+    "カード表示とテーブル表示の切り替えに加え、JSON・CSV・SQL INSERT INTO test_users をワンクリックで出力",
+    "完全ブラウザローカル処理で外部送信ゼロ。実在のマイナンバー・SSN・クレジットカード番号は一切生成しません"
+  ],
+  "quickFacts": [
+    {
+      "label": "一括生成件数",
+      "value": "1 回 1〜50 件の合成プロフィール"
+    },
+    {
+      "label": "準拠規格",
+      "value": "RFC 2606・555-0100..0199・UUID v4"
+    },
+    {
+      "label": "出力形式",
+      "value": "JSON・CSV・SQL INSERT 文"
+    },
+    {
+      "label": "プライバシー",
+      "value": "100% ブラウザ処理・実在 PII ゼロ"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "地域・年齢・出力項目を選択",
+      "description": "米国・英国・ドイツ・日本・国際形式と性別・年齢層を選び、12 項目から必要な列だけを選択します。"
+    },
+    {
+      "title": "1〜50 件の合成データを一括生成",
+      "description": "件数を 1〜50 で指定し生成を実行します。Web Crypto 乱数が RFC 2606 メール、555 電話、UUID v4 を即時生成します。"
+    },
+    {
+      "title": "表示切替と JSON・CSV・SQL 出力",
+      "description": "カード表示とテーブル表示を確認し、SQL INSERT INTO test_users プレビューや各種ファイルをワンクリック保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "フォーム検証とテストデータ生成",
+      "description": "会員登録・年齢確認・国際郵便番号の自動検証で、外部へ誤送信されない RFC 2606 メールと 555 番号を活用できます。"
+    },
+    {
+      "title": "UI 設計と架空プロフィール作成",
+      "description": "SaaS 管理画面や CRM テーブルのデザインレビューに自然な氏名・職種を入れ、実在顧客データを露出せず検証できます。"
+    },
+    {
+      "title": "DB 投入とモックユーザー構築",
+      "description": "選択列に一致する SQL INSERT INTO test_users、JSON、CSV を出力し、開発 DB や CI 環境を数秒で初期化できます。"
+    },
+    {
+      "title": "UX 検証向け合成テストデータ",
+      "description": "地域別・年齢別のデモ用ペルソナを Synthetic QA Test Data Only 表記付きで即座に用意できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ダミー個人情報は実在人物のプライバシーを侵害しませんか？",
+      "answer": "合成テストレコードはオフライン架空辞書からブラウザ内 Web Crypto getRandomValues で独立生成されます。RFC 2606 ドメインと 555-0100〜555-0199 番号のみを使い実在 PII を一切含みません。"
+    },
+    {
+      "question": "メールが example.com・example.org・example.net 限定の理由は？",
+      "answer": "RFC 2606 がこれら 3 ドメインをテスト専用に予約しているため、QA 通知が実在受信箱へ誤配信される事故を防げます。"
+    },
+    {
+      "question": "555 電話番号は SMS や入力検証で安全ですか？",
+      "answer": "NANPA は 555-0100〜555-0199 を架空用途に公式予約しており、実在契約者への誤発信を確実に回避できます。"
+    },
+    {
+      "question": "マイナンバー・SSN・カード番号は生成されますか？",
+      "answer": "公的身分証番号、SSN、パスポート、決済カード番号は設計上除外しており、Synthetic QA Test Data Only を明示しています。"
+    },
+    {
+      "question": "SQL エクスポートはどのような形式ですか？",
+      "answer": "チェック項目をスネークケース列名に変換し、シングルクォートを自動エスケープした INSERT INTO test_users 文を出力します。"
+    },
+    {
+      "question": "生成データはサーバーへ送信されますか？",
+      "answer": "プロフィール合成、RFC 4122 UUID v4 生成、JSON・CSV・SQL 出力はすべてブラウザメモリ内で完結し外部送信はゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "合成テストプロフィール RFC・ISO 規格リファレンス",
+    "intro": "各フィールドは公開 RFC・ISO 予約規格に準拠し、誤配信や個人情報リスクなく QA 検証を効率化します。",
+    "standardsTableTitle": "合成テストプロフィール各フィールド RFC/ISO 予約規格一覧",
+    "colField": "項目",
+    "colStandard": "規格・予約範囲",
+    "colSample": "サンプル",
+    "colCompliance": "安全・準拠理由",
+    "colQaChecks": "主な QA 検証点",
+    "standards": {
+      "email": {
+        "field": "テストメール",
+        "standard": "RFC 2606 予約域",
+        "compliance": "IANA 非配送ドメインで誤送信防止",
+        "qaChecks": "正規表現、小文字化、一意制約"
+      },
+      "phone": {
+        "field": "テスト電話",
+        "standard": "NANPA 555-0100..0199",
+        "compliance": "公式架空番号帯で実回線なし",
+        "qaChecks": "E.164、入力マスク、SMS 制御"
+      },
+      "uuid": {
+        "field": "レコード UUID",
+        "standard": "RFC 4122 UUID v4",
+        "compliance": "122 ビット乱数で個人属性ゼロ",
+        "qaChecks": "主キー一意性、UUID 形式検証"
+      },
+      "dateOfBirth": {
+        "field": "生年月日と年齢",
+        "standard": "ISO 8601 (YYYY-MM-DD)",
+        "compliance": "指定年齢範囲内で独立合成",
+        "qaChecks": "年齢制限、うるう年、TZ 変換"
+      },
+      "address": {
+        "field": "住所と郵便番号",
+        "standard": "架空通り名＋地域書式",
+        "compliance": "テスト通り名と各国郵便書式",
+        "qaChecks": "文字数、郵便正規表現、Unicode"
+      },
+      "excludedPii": {
+        "field": "公的 ID・カード",
+        "standard": "厳格除外ポリシー",
+        "sampleLabel": "設計上非生成",
+        "compliance": "SSN・身分証・決済番号を排除",
+        "qaChecks": "DLP スキャン、監査チェック"
+      }
+    },
+    "compareTitle": "準拠合成データ vs. 本番データ匿名化比較",
+    "compareIntro": "GDPR・CCPA 対応と開発速度の面で、予約規格ベースの合成データは本番マスキングより優れます。",
+    "compareColDimension": "比較項目",
+    "compareColSynthetic": "準拠合成データ (RFC 2606 / 555)",
+    "compareColMaskedProd": "本番データ匿名化",
+    "compareRows": {
+      "privacyLaw": {
+        "label": "GDPR / CCPA",
+        "synthetic": "実在 PII ゼロで保管監査の対象外",
+        "maskedProd": "匿名化証明と権限監査が必須"
+      },
+      "reidRisk": {
+        "label": "再識別リスク",
+        "synthetic": "ゼロ — 架空辞書から毎回独立生成",
+        "maskedProd": "準識別子の相関で残存リスクあり"
+      },
+      "deliverySpeed": {
+        "label": "開発・CI 速度",
+        "synthetic": "ブラウザ内で 1〜50 件即時出力",
+        "maskedProd": "ETL 構築や DBA 承認が必要"
+      },
+      "edgeCases": {
+        "label": "多地域テスト",
+        "synthetic": "米英独日書式と年齢を自在切替",
+        "maskedProd": "既存顧客構成に偏りやすい"
+      }
+    },
+    "privacyTitle": "Web Crypto ローカル合成とゼロアップロード境界",
+    "privacyBody": "window.crypto.getRandomValues() でオフライン辞書から無偏抽出し、RFC 4122 v4 ビットマスク、RFC 2606 メール、NANPA 555-0100〜555-0199 電話を完全にブラウザメモリ内で合成します。外部送信は一切ありません。",
+    "relatedToolsPrompt": "単一項目生成や JSON 作成も必要ですか？",
+    "linkNameGenerator": "ランダム名前生成",
+    "linkBirthdayGenerator": "ランダム誕生日生成",
+    "linkPhoneGenerator": "ランダム電話番号生成",
+    "linkJsonGenerator": "ランダム JSON 生成"
+  },
+  "ui": {
+    "complianceBadge": "Synthetic QA Test Data Only",
+    "complianceNotice": "ソフトウェアテスト・UI モックアップ・DB シード専用です。RFC 2606 @example.* ドメインと 555-0100..555-0199 番号のみを使用し、実在の公的 ID・SSN・カード番号は生成しません。",
+    "regionLabel": "地域スタイル",
+    "regionUs": "米国 (US)",
+    "regionUk": "英国 (UK)",
+    "regionDe": "ドイツ (DE)",
+    "regionJp": "日本 (JP)",
+    "regionIntl": "国際ミックス",
+    "genderLabel": "性別フィルター",
+    "genderAny": "指定なし",
+    "genderFemale": "女性",
+    "genderMale": "男性",
+    "genderNonbinary": "ノンバイナリー",
+    "ageRangeLabel": "年齢範囲",
+    "ageCustom": "カスタム",
+    "minAgeLabel": "最小年齢 (18–90)",
+    "maxAgeLabel": "最大年齢 (18–90)",
+    "countLabel": "一括生成件数",
+    "countHint": "1〜50 件",
+    "fieldsLabel": "出力カラム選択",
+    "selectAllFields": "すべて選択",
+    "selectMinimalFields": "最小セット",
+    "fieldFullName": "氏名",
+    "fieldGender": "性別",
+    "fieldDateOfBirth": "生年月日",
+    "fieldAge": "年齢",
+    "fieldEmail": "テストメール (RFC 2606)",
+    "fieldPhone": "テスト電話 (555)",
+    "fieldStreetAddress": "架空番地・通り",
+    "fieldCityStatePostal": "市区町村 / 州県 / 郵便番号",
+    "fieldCountry": "国・地域",
+    "fieldUsername": "ユーザー名",
+    "fieldJobTitle": "職種",
+    "fieldUuid": "UUID v4",
+    "generateSingleButton": "テストプロフィールを 1 件生成",
+    "generateBatchButton": "テストプロフィールを {count} 件生成",
+    "clearButton": "クリア",
+    "resultsTitle": "生成された合成テストプロフィール",
+    "resultsSummary": "{count} 件の合成レコード · {fields} カラム選択中",
+    "viewModeLabel": "表示形式",
+    "viewCards": "カード",
+    "viewTable": "テーブル",
+    "copyJson": "JSON をコピー",
+    "copySql": "SQL をコピー",
+    "exportJson": "JSON 出力",
+    "exportCsv": "CSV 出力",
+    "exportSql": "SQL 出力",
+    "showSqlPreview": "SQL プレビュー",
+    "hideSqlPreview": "SQL を隠す",
+    "copyRecord": "コピー",
+    "copied": "コピーしました！",
+    "emptyState": "上で地域スタイル・年齢範囲・出力カラムを設定し、生成ボタンをクリックして準拠テストプロフィールを作成してください。"
+  }
+}

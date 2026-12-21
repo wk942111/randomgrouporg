@@ -1,0 +1,246 @@
+{
+  "name": "虛擬身分產生器",
+  "summary": "在瀏覽器本機批次產生 1 至 50 筆符合 RFC 2606 與 555 保留規範的合成測試檔案，支援自訂欄位及 JSON、CSV、SQL 匯出。",
+  "seoKeywords": {
+    "primary": "虛擬身分產生器",
+    "secondary": [
+      "測試資料產生",
+      "模擬使用者檔案",
+      "假資料產生器",
+      "合規測試身分"
+    ]
+  },
+  "meta": {
+    "title": "虛擬身分產生器 — 合規測試資料產生與模擬使用者檔案",
+    "description": "免費線上虛擬身分產生器，專為軟體測試與UI原型打造合規測試資料產生工具。一鍵批次產生1至50筆RFC 2606信箱、555測試電話與模擬使用者檔案，支援JSON、CSV及SQL匯出。"
+  },
+  "title": "虛擬身分產生器",
+  "subtitle": "在瀏覽器本機產生 1 至 50 筆符合 RFC 2606 與 555-01xx 規範的合成測試檔案，支援多地區地址、UUID v4 及 JSON、CSV、SQL 匯出。",
+  "sectionTitles": {
+    "quickFacts": "虛擬身分產生器核心規格",
+    "howTo": "如何進行合規測試資料產生",
+    "useCases": "模擬使用者檔案與軟體測試場景",
+    "faq": "虛擬身分產生器常見問題"
+  },
+  "directAnswer": "虛擬身分產生器在瀏覽器本機使用 Web Crypto getRandomValues 亂數引擎，單次批次建立 1 至 50 筆結構化測試資料。每筆模擬使用者檔案皆採用 RFC 2606 保留信箱、北美 555-0100 至 555-0199 虛構測試電話、多地區測試地址及 RFC 4122 UUID v4，不涉及真實個人隱私且支援 JSON、CSV 與 SQL 匯出。",
+  "features": [
+    "支援美、英、德、日及國際混合 5 種地區風格，一次批次輸出 1 至 50 筆結構化測試檔案",
+    "測試信箱嚴格限定 RFC 2606 保留網域（@example.com/.org/.net），測試電話限定北美 555-0100 至 555-0199 保留號段",
+    "提供性別傾向、年齡段預設（18–25、26–40、41–65 或自訂）以及 12 項輸出欄位自由勾選",
+    "支援卡片與表格雙檢視模式切換，一鍵複製或匯出 JSON、CSV 與 SQL INSERT INTO test_users 腳本",
+    "全程瀏覽器本機離線合成，醒目標註 Synthetic QA Test Data Only，嚴禁產生真實身分證號、SSN 或信用卡號"
+  ],
+  "quickFacts": [
+    {
+      "label": "批次上限",
+      "value": "單次 1–50 筆合成檔案"
+    },
+    {
+      "label": "保留規範",
+      "value": "RFC 2606、555-0100..0199、UUID v4"
+    },
+    {
+      "label": "匯出格式",
+      "value": "JSON、CSV、SQL INSERT"
+    },
+    {
+      "label": "隱私邊界",
+      "value": "100% 瀏覽器本機 · 零真實 PII"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇地區、年齡與輸出欄位",
+      "description": "挑選美、英、德、日或國際風格，設定性別與年齡區間，並從 12 項欄位中勾選所需項目。"
+    },
+    {
+      "title": "批次合成 1 至 50 筆檔案",
+      "description": "設定 1–50 筆數量並點擊產生。本機 Web Crypto 即時組合 RFC 2606 信箱、555-01xx 電話與 UUID v4。"
+    },
+    {
+      "title": "雙檢視確認並匯出腳本",
+      "description": "切換卡片或表格檢視核對欄位，預覽 SQL INSERT INTO test_users，一鍵匯出 JSON、CSV 或 SQL。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "表單驗證與自動化測試資料產生",
+      "description": "在註冊表單、年齡檢核與郵遞區號正則測試中使用不可路由保留網域與 555 號段，杜絕誤寄郵件簡訊。"
+    },
+    {
+      "title": "UI 原型與模擬使用者檔案填充",
+      "description": "為 SaaS 後台、CRM 表格與帳戶卡片注入多地區姓名與職稱，評審排版無須使用真實客戶截圖。"
+    },
+    {
+      "title": "資料庫填充與假資料產生器聯調",
+      "description": "匯出帶單引號跳脫的 SQL INSERT INTO test_users、JSON 或 CSV，數秒內完成測試庫與 CI 初始化。"
+    },
+    {
+      "title": "產品演練與合規測試身分展示",
+      "description": "在跨區域使用者旅程工作坊與客戶展示中按需建立多地區虛擬角色，清楚標註僅供測試使用。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "虛擬身分產生器如何避免外洩真實個人隱私？",
+      "answer": "每筆合成測試檔案皆由離線虛構詞庫經瀏覽器本機 Web Crypto getRandomValues 隨機組合而成。信箱限定 RFC 2606 保留網域，電話限定 555-0100 至 555-0199，絕不讀取真實隱私。"
+    },
+    {
+      "question": "為什麼測試信箱僅限 example.com、example.org 和 example.net？",
+      "answer": "RFC 2606 將這三個網域保留用於文件與測試，可確保測試環境絕不會將郵件誤寄至真實收件匣。"
+    },
+    {
+      "question": "555 測試電話號碼適合簡訊與表單測試嗎？",
+      "answer": "北美編號計畫（NANPA）將 555-0100 至 555-0199 保留為虛構號段，永不分配真實用戶，測試安全無誤撥風險。"
+    },
+    {
+      "question": "這個假資料產生器會輸出身分證號、SSN 或信用卡號嗎？",
+      "answer": "真實證件號、SSN、護照號與金融卡號被嚴格排除，頁面與匯出均標註 Synthetic QA Test Data Only。"
+    },
+    {
+      "question": "SQL 匯出如何格式化模擬使用者檔案？",
+      "answer": "SQL 匯出依勾選欄位對應為蛇形命名產生 INSERT INTO test_users 語句，並自動跳脫字串單引號。"
+    },
+    {
+      "question": "產生的資料會被上傳或儲存到伺服器嗎？",
+      "answer": "所有隨機合成、RFC 4122 UUID v4 產生及 JSON、CSV、SQL 匯出全在瀏覽器記憶體完成，零網路上傳。"
+    }
+  ],
+  "guide": {
+    "title": "軟體測試合成檔案規範與合規參考",
+    "intro": "所有欄位遵循公開 RFC 與 ISO 保留測試規範，協助團隊合規完成聯調與資料表填充。",
+    "standardsTableTitle": "軟體測試合成檔案各欄位 RFC/ISO 保留測試規範對照表",
+    "colField": "檔案欄位",
+    "colStandard": "測試標準 / 保留段",
+    "colSample": "範例格式",
+    "colCompliance": "為何安全合規",
+    "colQaChecks": "常見 QA 驗證點",
+    "standards": {
+      "email": {
+        "field": "測試信箱",
+        "standard": "RFC 2606 保留域",
+        "compliance": "IANA 不可路由域，防止誤寄真實郵件",
+        "qaChecks": "信箱正則、小寫化、唯一索引"
+      },
+      "phone": {
+        "field": "測試電話",
+        "standard": "NANPA 555-0100..0199",
+        "compliance": "官方虛構保留段，無在網用戶",
+        "qaChecks": "E.164 解析、輸入遮罩、簡訊沙盒"
+      },
+      "uuid": {
+        "field": "唯一 UUID",
+        "standard": "RFC 4122 UUID v4",
+        "compliance": "122 位元純隨機識別，無個人資訊",
+        "qaChecks": "主鍵唯一性、UUID 格式驗證"
+      },
+      "dateOfBirth": {
+        "field": "生日與年齡",
+        "standard": "ISO 8601 (YYYY-MM-DD)",
+        "compliance": "依區間合成，無真實自然人對應",
+        "qaChecks": "年齡門檻、閏年、跨時區解析"
+      },
+      "address": {
+        "field": "街道與郵編",
+        "standard": "虛構街道 + 地區郵編",
+        "compliance": "測試街道搭配美英德日郵編語法",
+        "qaChecks": "長度上限、郵編正則、Unicode"
+      },
+      "excludedPii": {
+        "field": "證件與卡號",
+        "standard": "強制排除策略",
+        "sampleLabel": "預設不產生",
+        "compliance": "零 SSN、身分證與卡號，降合規面",
+        "qaChecks": "安全稽核、DLP 掃描通過"
+      }
+    },
+    "compareTitle": "合規合成測試資料 vs. 正式環境資料脫敏對比",
+    "compareIntro": "在 GDPR/CCPA 合規與聯調效率上，保留規範合成資料顯著優於正式庫脫敏。",
+    "compareColDimension": "比較維度",
+    "compareColSynthetic": "合規合成資料 (RFC 2606 / 555)",
+    "compareColMaskedProd": "正式環境資料脫敏",
+    "compareRows": {
+      "privacyLaw": {
+        "label": "GDPR / CCPA",
+        "synthetic": "零真實個人資料，不在 PII 稽核範圍",
+        "maskedProd": "須持續稽核脫敏完整性與權限"
+      },
+      "reidRisk": {
+        "label": "再識別風險",
+        "synthetic": "無 — 離線虛構詞庫獨立隨機組合",
+        "maskedProd": "準識別項殘留仍存關聯風險"
+      },
+      "deliverySpeed": {
+        "label": "研發聯調效率",
+        "synthetic": "瀏覽器秒出 1–50 筆 JSON/CSV/SQL",
+        "maskedProd": "仰賴 ETL 脫敏與 DBA 簽核"
+      },
+      "edgeCases": {
+        "label": "多地區邊界",
+        "synthetic": "按需切換美英德日與自訂年齡",
+        "maskedProd": "受限於現有客戶分佈"
+      }
+    },
+    "privacyTitle": "Web Crypto 本機演算法與零上傳隱私邊界",
+    "privacyBody": "工具透過 window.crypto.getRandomValues() 從離線詞庫無偏抽樣，依 RFC 4122 v4 產生 UUID，並鎖定 RFC 2606 信箱域與 555-0100..555-0199 號段，全程瀏覽器本機執行，零真實 PII、零上傳。",
+    "relatedToolsPrompt": "需要單一欄位產生或 JSON 結構？",
+    "linkNameGenerator": "隨機姓名產生器",
+    "linkBirthdayGenerator": "隨機生日產生器",
+    "linkPhoneGenerator": "隨機電話號碼產生器",
+    "linkJsonGenerator": "隨機 JSON 產生器"
+  },
+  "ui": {
+    "complianceBadge": "Synthetic QA Test Data Only",
+    "complianceNotice": "僅供軟體測試、UI 原型與資料庫填充使用。嚴格採用 RFC 2606 保留信箱域與北美 555-0100..555-0199 保留電話段，絕不產生真實身分證號、SSN 或信用卡號。",
+    "regionLabel": "地區風格",
+    "regionUs": "美國 (US)",
+    "regionUk": "英國 (UK)",
+    "regionDe": "德國 (DE)",
+    "regionJp": "日本 (JP)",
+    "regionIntl": "國際混合",
+    "genderLabel": "性別傾向",
+    "genderAny": "不限",
+    "genderFemale": "女性",
+    "genderMale": "男性",
+    "genderNonbinary": "非二元",
+    "ageRangeLabel": "年齡範圍",
+    "ageCustom": "自訂",
+    "minAgeLabel": "最小年齡 (18–90)",
+    "maxAgeLabel": "最大年齡 (18–90)",
+    "countLabel": "批次筆數",
+    "countHint": "單次 1 至 50 筆",
+    "fieldsLabel": "自訂輸出欄位",
+    "selectAllFields": "全選欄位",
+    "selectMinimalFields": "精簡欄位",
+    "fieldFullName": "姓名",
+    "fieldGender": "性別",
+    "fieldDateOfBirth": "出生日期",
+    "fieldAge": "年齡",
+    "fieldEmail": "測試信箱 (RFC 2606)",
+    "fieldPhone": "測試電話 (555)",
+    "fieldStreetAddress": "虛構街道",
+    "fieldCityStatePostal": "城市 / 州省 / 郵編",
+    "fieldCountry": "國家/地區",
+    "fieldUsername": "測試使用者名稱",
+    "fieldJobTitle": "職稱",
+    "fieldUuid": "UUID v4",
+    "generateSingleButton": "產生 1 筆測試檔案",
+    "generateBatchButton": "批次產生 {count} 筆測試檔案",
+    "clearButton": "清空",
+    "resultsTitle": "合成測試檔案結果",
+    "resultsSummary": "共 {count} 筆合成紀錄 · 已選 {fields} 個欄位",
+    "viewModeLabel": "結果檢視切換",
+    "viewCards": "卡片檢視",
+    "viewTable": "表格檢視",
+    "copyJson": "複製 JSON",
+    "copySql": "複製 SQL",
+    "exportJson": "匯出 JSON",
+    "exportCsv": "匯出 CSV",
+    "exportSql": "匯出 SQL",
+    "showSqlPreview": "預覽 SQL",
+    "hideSqlPreview": "收合 SQL",
+    "copyRecord": "複製",
+    "copied": "已複製！",
+    "emptyState": "請在上方設定地區風格、年齡範圍與輸出欄位，再點擊產生按鈕建立合規合成測試檔案。"
+  }
+}

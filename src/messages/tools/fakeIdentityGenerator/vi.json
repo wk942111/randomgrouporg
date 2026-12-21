@@ -1,0 +1,246 @@
+{
+  "name": "Trình Tạo Danh Tính Giả",
+  "summary": "Tạo cục bộ 1–50 hồ sơ kiểm thử theo RFC 2606 và số 555 với cột tùy chọn cùng xuất JSON, CSV, SQL.",
+  "seoKeywords": {
+    "primary": "danh tính giả",
+    "secondary": [
+      "dữ liệu kiểm thử",
+      "hồ sơ người dùng giả",
+      "dữ liệu tổng hợp",
+      "hồ sơ QA"
+    ]
+  },
+  "meta": {
+    "title": "Trình Tạo Danh Tính Giả — Dữ Liệu Kiểm Thử QA",
+    "description": "Công cụ tạo danh tính giả miễn phí cho lập trình viên và thiết kế UI. Tạo nhanh dữ liệu kiểm thử chuẩn RFC 2606, số 555 cùng xuất tệp JSON, CSV hoặc SQL."
+  },
+  "title": "Trình Tạo Danh Tính Giả",
+  "subtitle": "Tạo 1–50 hồ sơ RFC 2606 và số 555-01xx kèm địa chỉ đa vùng, UUID v4 và xuất JSON, CSV, SQL cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông số trình tạo danh tính giả",
+    "howTo": "Cách tạo dữ liệu kiểm thử",
+    "useCases": "Ứng dụng hồ sơ người dùng giả",
+    "faq": "Hỏi đáp về danh tính giả"
+  },
+  "directAnswer": "Trình tạo danh tính giả sinh 1–50 bản ghi dữ liệu kiểm thử ngay trong trình duyệt nhờ Web Crypto getRandomValues. Mỗi hồ sơ gồm email RFC 2606 example.com, số 555-0100..555-0199, địa chỉ đa vùng và UUID v4 RFC 4122 không chứa PII thật, xuất JSON, CSV, SQL.",
+  "features": [
+    "Tạo hàng loạt 1–50 hồ sơ QA theo định dạng US, UK, DE, JP và Quốc tế",
+    "Email RFC 2606 (@example.com/.org/.net) và số hư cấu NANPA 555-0100..555-0199",
+    "Chọn 12 cột, lọc giới tính, tuổi (18–25, 26–40, 41–65, tùy chỉnh) và xem thẻ/bảng",
+    "Xuất một chạm JSON, CSV, SQL INSERT INTO test_users kèm nhãn Synthetic QA Test Data Only",
+    "Chạy 100% cục bộ trình duyệt, không tạo căn cước, SSN hay thẻ ngân hàng thật"
+  ],
+  "quickFacts": [
+    {
+      "label": "Dung lượng",
+      "value": "1–50 hồ sơ mỗi lượt"
+    },
+    {
+      "label": "Chuẩn dự phòng",
+      "value": "RFC 2606, 555-0100..0199, UUID v4"
+    },
+    {
+      "label": "Định dạng xuất",
+      "value": "JSON, CSV, SQL INSERT"
+    },
+    {
+      "label": "Quyền riêng tư",
+      "value": "100% trình duyệt · 0 PII thật"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Chọn khu vực, tuổi và cột",
+      "description": "Chọn kiểu US, UK, DE, JP hoặc Quốc tế, đặt giới tính, khoảng tuổi và tích các cột cần thiết."
+    },
+    {
+      "title": "Tạo 1–50 bản ghi tổng hợp",
+      "description": "Nhập số lượng 1–50 rồi nhấn Tạo. Web Crypto ghép ngay email RFC 2606, số 555-01xx và UUID v4."
+    },
+    {
+      "title": "Xem và xuất tệp kiểm thử",
+      "description": "Đổi chế độ thẻ hoặc bảng, xem trước SQL INSERT INTO test_users và tải JSON, CSV, SQL."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kiểm tra biểu mẫu và dữ liệu kiểm thử",
+      "description": "Kiểm thử form đăng ký, tuổi, mã bưu chính và email bằng miền không định tuyến an toàn."
+    },
+    {
+      "title": "Mẫu UI với hồ sơ người dùng giả",
+      "description": "Điền bảng SaaS, CRM và thẻ tài khoản bằng tên, chức danh đa vùng mà không lộ dữ liệu thật."
+    },
+    {
+      "title": "Nạp cơ sở dữ liệu bằng dữ liệu tổng hợp",
+      "description": "Xuất lệnh SQL INSERT INTO test_users, JSON hoặc CSV để nạp nhanh môi trường staging và CI."
+    },
+    {
+      "title": "Hội thảo UX và hồ sơ QA an toàn",
+      "description": "Tạo nhanh nhóm nhân vật theo vùng miền, độ tuổi cho demo sản phẩm mà không dùng dữ liệu khách hàng."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Trình tạo danh tính giả ngăn rò rỉ dữ liệu thật thế nào?",
+      "answer": "Mọi bản ghi tổng hợp được ghép cục bộ từ kho từ hư cấu qua Web Crypto getRandomValues. Email dùng miền RFC 2606, số thuộc 555-0100..555-0199, không đọc dữ liệu thật."
+    },
+    {
+      "question": "Vì sao email giới hạn ở example.com, example.org và example.net?",
+      "answer": "Chuẩn RFC 2606 dành riêng ba tên miền này cho tài liệu và kiểm thử, chặn gửi nhầm thư vào hộp thư thật."
+    },
+    {
+      "question": "Số điện thoại 555 có an toàn cho kiểm thử SMS không?",
+      "answer": "NANPA dành dải 555-0100..555-0199 cho mục đích hư cấu, bảo đảm không bao giờ gọi nhầm thuê bao hoạt động."
+    },
+    {
+      "question": "Dữ liệu tổng hợp có tạo căn cước, SSN hay thẻ tín dụng không?",
+      "answer": "Giấy tờ thật, SSN và thẻ thanh toán bị loại bỏ hoàn toàn. Mọi bản ghi gắn nhãn Synthetic QA Test Data Only."
+    },
+    {
+      "question": "Xuất SQL định dạng hồ sơ người dùng giả ra sao?",
+      "answer": "Xuất SQL tạo lệnh INSERT INTO test_users với cột snake_case khớp trường đã chọn và tự động thoát dấu nháy đơn."
+    },
+    {
+      "question": "Hồ sơ QA có bị gửi lên máy chủ ngoài không?",
+      "answer": "Quá trình tạo hồ sơ, UUID v4 RFC 4122 và xuất JSON, CSV, SQL chạy hoàn toàn trong bộ nhớ trình duyệt, không gửi mạng."
+    }
+  ],
+  "guide": {
+    "title": "Chuẩn dự phòng kiểm thử RFC và ISO",
+    "intro": "Mọi trường đều tuân thủ chuẩn dự phòng RFC và ISO để kiểm thử an toàn, không lộ quyền riêng tư.",
+    "standardsTableTitle": "Bảng chuẩn RFC/ISO cho hồ sơ kiểm thử tổng hợp",
+    "colField": "Trường",
+    "colStandard": "Chuẩn / Dải",
+    "colSample": "Mẫu",
+    "colCompliance": "Tính an toàn",
+    "colQaChecks": "Điểm kiểm thử QA",
+    "standards": {
+      "email": {
+        "field": "Email thử",
+        "standard": "RFC 2606",
+        "compliance": "Miền IANA không định tuyến, tránh gửi thật",
+        "qaChecks": "Regex email, chữ thường, chỉ mục duy nhất"
+      },
+      "phone": {
+        "field": "Điện thoại thử",
+        "standard": "NANPA 555-0100..0199",
+        "compliance": "Dải hư cấu chính thức, không trùng thuê bao",
+        "qaChecks": "E.164, mặt nạ nhập, chặn SMS sandbox"
+      },
+      "uuid": {
+        "field": "UUID bản ghi",
+        "standard": "RFC 4122 v4",
+        "compliance": "Mã ngẫu nhiên 122-bit, không lộ danh tính",
+        "qaChecks": "Khóa chính duy nhất, định dạng UUID"
+      },
+      "dateOfBirth": {
+        "field": "Ngày sinh & tuổi",
+        "standard": "ISO 8601 (YYYY-MM-DD)",
+        "compliance": "Tạo theo khung tuổi, không gắn người thật",
+        "qaChecks": "Giới hạn tuổi, năm nhuận, múi giờ"
+      },
+      "address": {
+        "field": "Đường & mã vùng",
+        "standard": "Đường giả + mã bưu chính",
+        "compliance": "Cú pháp US/UK/DE/JP với tên đường thử",
+        "qaChecks": "Độ dài trường, regex bưu chính, Unicode"
+      },
+      "excludedPii": {
+        "field": "Giấy tờ & thẻ thật",
+        "standard": "Loại trừ nghiêm ngặt",
+        "sampleLabel": "Không tạo",
+        "compliance": "Không SSN, căn cước hay thẻ, giảm rủi ro",
+        "qaChecks": "Kiểm toán chính sách, quét DLP xanh"
+      }
+    },
+    "compareTitle": "Dữ liệu tổng hợp chuẩn so với ẩn danh dữ liệu thật",
+    "compareIntro": "Dữ liệu tổng hợp RFC 2606 / 555 giảm gánh nặng GDPR/CCPA và tăng tốc phát triển.",
+    "compareColDimension": "Tiêu chí",
+    "compareColSynthetic": "Dữ liệu tổng hợp (RFC 2606 / 555)",
+    "compareColMaskedProd": "Dữ liệu thật đã ẩn danh",
+    "compareRows": {
+      "privacyLaw": {
+        "label": "GDPR / CCPA",
+        "synthetic": "Không PII thật; ngoài phạm vi lưu giữ",
+        "maskedProd": "Cần chứng minh ẩn danh và kiểm duyệt"
+      },
+      "reidRisk": {
+        "label": "Rủi ro tái định danh",
+        "synthetic": "Không — ghép mới từ kho từ hư cấu",
+        "maskedProd": "Vẫn có rủi ro liên kết thuộc tính"
+      },
+      "deliverySpeed": {
+        "label": "Tốc độ Dev & CI",
+        "synthetic": "Tạo ngay 1–50 dòng JSON/CSV/SQL",
+        "maskedProd": "Cần ETL làm sạch và duyệt DBA"
+      },
+      "edgeCases": {
+        "label": "Thử đa khu vực",
+        "synthetic": "Đổi US/UK/DE/JP và tuổi tức thì",
+        "maskedProd": "Lệch theo cơ cấu khách hàng cũ"
+      }
+    },
+    "privacyTitle": "Thuật toán Web Crypto & không tải lên",
+    "privacyBody": "Công cụ dùng window.crypto.getRandomValues() chọn từ kho ngoại tuyến, gắn bit RFC 4122 v4 và khóa miền RFC 2606 cùng số 555-0100..555-0199 hoàn toàn trong bộ nhớ trình duyệt, không tải lên mạng.",
+    "relatedToolsPrompt": "Cần tạo trường đơn hoặc JSON tùy chỉnh?",
+    "linkNameGenerator": "Tạo Tên Ngẫu Nhiên",
+    "linkBirthdayGenerator": "Tạo Ngày Sinh Ngẫu Nhiên",
+    "linkPhoneGenerator": "Tạo Số Điện Thoại Ngẫu Nhiên",
+    "linkJsonGenerator": "Tạo JSON Ngẫu Nhiên"
+  },
+  "ui": {
+    "complianceBadge": "Synthetic QA Test Data Only",
+    "complianceNotice": "Chỉ dành cho kiểm thử phần mềm, mẫu giao diện UI và nạp cơ sở dữ liệu thử nghiệm. Chỉ dùng tên miền RFC 2606 @example.* và dải số 555-0100..555-0199 — không bao giờ tạo giấy tờ thật, SSN hay thẻ thanh toán.",
+    "regionLabel": "Phong cách khu vực",
+    "regionUs": "Mỹ (US)",
+    "regionUk": "Anh (UK)",
+    "regionDe": "Đức (DE)",
+    "regionJp": "Nhật (JP)",
+    "regionIntl": "Quốc tế",
+    "genderLabel": "Lọc giới tính",
+    "genderAny": "Bất kỳ",
+    "genderFemale": "Nữ",
+    "genderMale": "Nam",
+    "genderNonbinary": "Phi nhị nguyên",
+    "ageRangeLabel": "Khoảng tuổi",
+    "ageCustom": "Tùy chỉnh",
+    "minAgeLabel": "Tuổi tối thiểu (18–90)",
+    "maxAgeLabel": "Tuổi tối đa (18–90)",
+    "countLabel": "Số lượng mỗi đợt",
+    "countHint": "1 đến 50 bản ghi",
+    "fieldsLabel": "Cột xuất dữ liệu",
+    "selectAllFields": "Chọn tất cả",
+    "selectMinimalFields": "Bộ tối giản",
+    "fieldFullName": "Họ và tên",
+    "fieldGender": "Giới tính",
+    "fieldDateOfBirth": "Ngày sinh",
+    "fieldAge": "Tuổi",
+    "fieldEmail": "Email thử (RFC 2606)",
+    "fieldPhone": "Điện thoại thử (555)",
+    "fieldStreetAddress": "Địa chỉ đường giả",
+    "fieldCityStatePostal": "Thành phố / Bang / Mã bưu chính",
+    "fieldCountry": "Quốc gia",
+    "fieldUsername": "Tên đăng nhập",
+    "fieldJobTitle": "Chức danh",
+    "fieldUuid": "UUID v4",
+    "generateSingleButton": "Tạo 1 hồ sơ kiểm thử",
+    "generateBatchButton": "Tạo {count} hồ sơ kiểm thử",
+    "clearButton": "Xóa",
+    "resultsTitle": "Hồ sơ kiểm thử tổng hợp đã tạo",
+    "resultsSummary": "{count} bản ghi tổng hợp · đã chọn {fields} cột",
+    "viewModeLabel": "Chế độ hiển thị",
+    "viewCards": "Thẻ",
+    "viewTable": "Bảng",
+    "copyJson": "Sao chép JSON",
+    "copySql": "Sao chép SQL",
+    "exportJson": "Xuất JSON",
+    "exportCsv": "Xuất CSV",
+    "exportSql": "Xuất SQL",
+    "showSqlPreview": "Xem trước SQL",
+    "hideSqlPreview": "Ẩn SQL",
+    "copyRecord": "Sao chép",
+    "copied": "Đã sao chép!",
+    "emptyState": "Hãy cấu hình khu vực, khoảng tuổi và các cột ở trên rồi nhấn Tạo để nhận hồ sơ kiểm thử tổng hợp an toàn."
+  }
+}

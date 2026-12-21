@@ -1,0 +1,246 @@
+{
+  "name": "Generator fałszywych danych",
+  "summary": "Generuj lokalnie od 1 do 50 syntetycznych profili QA zgodnych z RFC 2606 i numeracją 555 z wyborem kolumn oraz eksportem JSON, CSV i SQL.",
+  "seoKeywords": {
+    "primary": "generator fałszywych danych",
+    "secondary": [
+      "syntetyczne dane testowe",
+      "fikcyjny profil użytkownika",
+      "dane testowe QA",
+      "generator tożsamości"
+    ]
+  },
+  "meta": {
+    "title": "Generator fałszywych danych — Syntetyczne dane testowe",
+    "description": "Darmowy generator fałszywych danych do makiet UI i baz. Twórz fikcyjny profil użytkownika z e-mailami RFC 2606, numerami 555 oraz eksportem JSON, CSV i SQL."
+  },
+  "title": "Generator fałszywych danych",
+  "subtitle": "Generuj lokalnie 1–50 syntetycznych profili QA z adresami e-mail RFC 2606, numerami 555-01xx, adresami regionalnymi, UUID v4 oraz eksportem JSON, CSV i SQL.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja — generator fałszywych danych",
+    "howTo": "Jak tworzyć syntetyczne dane testowe",
+    "useCases": "Fikcyjny profil użytkownika i dane testowe QA",
+    "faq": "Generator fałszywych danych — częste pytania"
+  },
+  "directAnswer": "Generator fałszywych danych tworzy lokalnie od 1 do 50 rekordów w ramach kategorii syntetyczne dane testowe przy użyciu Web Crypto getRandomValues w przeglądarce. Każdy fikcyjny profil użytkownika łączy e-mail RFC 2606 example.com, numer z puli 555-0100 do 555-0199, adres regionalny i UUID v4 RFC 4122 bez prawdziwych danych osobowych, z eksportem JSON, CSV i SQL.",
+  "features": [
+    "Generowanie wsadowe od 1 do 50 ustrukturyzowanych profili QA w stylach US, UK, DE, JP oraz Międzynarodowym",
+    "Zarezerwowane domeny e-mail RFC 2606 (@example.com, @example.org, @example.net) oraz fikcyjne numery NANPA 555-0100 do 555-0199",
+    "Wybór 12 kolumn wynikowych, filtry płci, przedziały wieku (18–25, 26–40, 41–65 lub własny) i widok kart/tabeli",
+    "Eksport jednym kliknięciem do JSON, CSV i SQL INSERT INTO test_users z wyraźnym oznaczeniem Synthetic QA Test Data Only",
+    "Synteza w 100% lokalna w przeglądarce bez wysyłania na serwer i bez prawdziwych numerów PESEL, SSN czy kart płatniczych"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rozmiar partii",
+      "value": "Od 1 do 50 syntetycznych profili na raz"
+    },
+    {
+      "label": "Standardy rezerwacji",
+      "value": "RFC 2606, 555-0100..0199, RFC 4122 v4"
+    },
+    {
+      "label": "Formaty eksportu",
+      "value": "JSON, CSV, zapytania SQL INSERT"
+    },
+    {
+      "label": "Granica prywatności",
+      "value": "100% lokalnie w przeglądarce · zero realnych PII"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz region, wiek i kolumny wynikowe",
+      "description": "Wskaż format US, UK, DE, JP lub Międzynarodowy, ustaw płeć oraz przedział wieku, a następnie zaznacz dokładnie potrzebne kolumny spośród 12 ustrukturyzowanych pól profilu."
+    },
+    {
+      "title": "Wygeneruj od 1 do 50 rekordów syntetycznych",
+      "description": "Ustaw liczbę rekordów w zakresie 1–50 i kliknij Generuj. Lokalny silnik Web Crypto natychmiast złoży e-maile RFC 2606, numery 555-01xx, spójną datę urodzenia i klucze UUID v4."
+    },
+    {
+      "title": "Sprawdź widoki i wyeksportuj pliki testowe",
+      "description": "Przełączaj widok kart i tabeli, otwórz podgląd SQL INSERT INTO test_users oraz skopiuj lub pobierz gotowe pliki JSON, CSV i SQL do zasilenia baz testowych."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Walidacja formularzy i syntetyczne dane testowe",
+      "description": "Testuj rejestrację, progi wiekowe, międzynarodowe kody pocztowe i parsery e-mail przy użyciu nierutowalnych domen, które nigdy nie wyślą wiadomości do prawdziwych odbiorców."
+    },
+    {
+      "title": "Makiety UI oraz fikcyjny profil użytkownika",
+      "description": "Wypełniaj panele SaaS, tabele CRM i karty kont realistycznymi nazwiskami z różnych regionów i stanowiskami bez prezentowania danych rzeczywistych klientów."
+    },
+    {
+      "title": "Zasilanie baz pod dane testowe QA",
+      "description": "Eksportuj gotowe skrypty SQL INSERT INTO test_users, tablice JSON lub arkusze CSV, aby błyskawicznie wypełniać tabele stagingowe i automatyczne testy CI."
+    },
+    {
+      "title": "Warsztaty produktowe i bezpieczny generator tożsamości",
+      "description": "Twórz na żądanie zróżnicowane persony z wielu krajów i grup wiekowych na potrzeby prezentacji UX bez naruszania zasad minimalizacji danych."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator fałszywych danych chroni przed wyciekiem prawdziwych PII?",
+      "answer": "Wszystkie rekordy testowe powstają lokalnie z fikcyjnych słowników offline przy użyciu Web Crypto getRandomValues. Adresy e-mail korzystają wyłącznie z domen RFC 2606, a numery mieszczą się w zakresie 555-0100–555-0199 bez dostępu do prawdziwych danych osobowych."
+    },
+    {
+      "question": "Dlaczego wszystkie e-maile ograniczono do example.com, example.org i example.net?",
+      "answer": "Standard RFC 2606 rezerwuje example.com, example.org oraz example.net wyłącznie dla dokumentacji i testów oprogramowania. Dzięki temu automatyczne powiadomienia QA nigdy nie trafią na prawdziwe skrzynki."
+    },
+    {
+      "question": "Czy wygenerowane numery 555 są bezpieczne do testów SMS i formularzy?",
+      "answer": "Północnoamerykańskie numery z przedziału 555-0100 do 555-0199 są oficjalnie zarezerwowane przez NANPA do celów fikcyjnych. Każdy wygenerowany numer pozostaje w tym zakresie i nie połączy się z aktywnym abonentem."
+    },
+    {
+      "question": "Czy generator tożsamości tworzy numery PESEL, SSN albo karty płatnicze?",
+      "answer": "Dokumenty urzędowe, numery PESEL, SSN, paszporty oraz numery kart płatniczych są celowo wykluczone. Każdy profil ma oznaczenie Synthetic QA Test Data Only gwarantujące bezpieczne użycie w inżynierii oprogramowania."
+    },
+    {
+      "question": "Jak eksport SQL formatuje każdy fikcyjny profil użytkownika?",
+      "answer": "Eksport SQL tworzy opatrzone komentarzem polecenie INSERT INTO test_users, którego kolumny w formacie snake_case dokładnie odpowiadają zaznaczonym polom. Pojedyncze apostrofy są automatycznie eskapowane."
+    },
+    {
+      "question": "Czy wygenerowane dane testowe QA są przesyłane na zewnętrzny serwer?",
+      "answer": "Całe składanie profili, tworzenie UUID v4 RFC 4122 oraz eksport plików JSON, CSV i SQL odbywa się wyłącznie w pamięci przeglądarki. Żadne żądanie z wygenerowanymi rekordami nie opuszcza urządzenia."
+    }
+  ],
+  "guide": {
+    "title": "Referencja standardów rezerwacji testowej RFC i ISO",
+    "intro": "Każde pole generowane przez to narzędzie przestrzega publicznych norm rezerwacji testowych, dzięki czemu zespoły QA walidują parsery bez ryzyka przypadkowej wysyłki czy naruszenia RODO.",
+    "standardsTableTitle": "Tabela standardów RFC/ISO dla pól syntetycznych profili QA",
+    "colField": "Pole profilu",
+    "colStandard": "Standard / Zakres rezerwacji",
+    "colSample": "Przykładowy format",
+    "colCompliance": "Dlaczego bezpieczne i zgodne",
+    "colQaChecks": "Typowe testy QA",
+    "standards": {
+      "email": {
+        "field": "E-mail testowy",
+        "standard": "Domeny zarezerwowane RFC 2606",
+        "compliance": "Nierutowalne domeny IANA zapobiegają przypadkowej dostawie",
+        "qaChecks": "Regex e-mail, małe litery, indeks unikalności"
+      },
+      "phone": {
+        "field": "Telefon testowy",
+        "standard": "NANPA 555-0100 do 555-0199",
+        "compliance": "Oficjalny fikcyjny blok bez aktywnych numerów abonenckich",
+        "qaChecks": "Parsowanie E.164, maski pól, zabezpieczenia SMS sandbox"
+      },
+      "uuid": {
+        "field": "UUID rekordu",
+        "standard": "RFC 4122 UUID v4",
+        "compliance": "Losowy identyfikator 122-bitowy bez sekwencji i danych osobowych",
+        "qaChecks": "Unikalność klucza głównego, walidacja formatu UUID"
+      },
+      "dateOfBirth": {
+        "field": "Data urodzenia i wiek",
+        "standard": "ISO 8601 (YYYY-MM-DD)",
+        "compliance": "Syntetyzowana w zadanym wieku bez prawdziwych dat urodzenia",
+        "qaChecks": "Weryfikacja wieku, lata przestępne, strefy czasowe"
+      },
+      "address": {
+        "field": "Ulica i kod pocztowy",
+        "standard": "Fikcyjna ulica + kod regionalny",
+        "compliance": "Testowe nazwy ulic ze składnią kodów US/UK/DE/JP",
+        "qaChecks": "Limity długości, regex kodu pocztowego, renderowanie Unicode"
+      },
+      "excludedPii": {
+        "field": "Prawdziwe ID i karty",
+        "standard": "Ścisła polityka wykluczenia",
+        "sampleLabel": "Pominięte z założenia",
+        "compliance": "Brak PESEL, SSN i kart płatniczych zmniejsza zakres audytu",
+        "qaChecks": "Audyt polityk, pozytywny wynik skanerów DLP"
+      }
+    },
+    "compareTitle": "Zgodne dane syntetyczne vs. anonimizowane dane produkcyjne",
+    "compareIntro": "Wybór syntetycznych danych rezerwowych zamiast maskowanych zrzutów produkcyjnych upraszcza zgodność z RODO/GDPR oraz CCPA i przyspiesza testy lokalne.",
+    "compareColDimension": "Kryterium",
+    "compareColSynthetic": "Zgodne dane syntetyczne (RFC 2606 / 555)",
+    "compareColMaskedProd": "Anonimizowane dane produkcyjne",
+    "compareRows": {
+      "privacyLaw": {
+        "label": "Zakres RODO / GDPR / CCPA",
+        "synthetic": "Zero prawdziwych danych osobowych; poza zakresem retencji PII",
+        "maskedProd": "Wymaga formalnych dowodów anonimizacji i przeglądów uprawnień"
+      },
+      "reidRisk": {
+        "label": "Ryzyko ponownej identyfikacji",
+        "synthetic": "Brak — rekordy powstają od zera z fikcyjnych list",
+        "maskedProd": "Ryzyko szczątkowe przy korelacji quasi-identyfikatorów"
+      },
+      "deliverySpeed": {
+        "label": "Tempo Dev i CI",
+        "synthetic": "Natychmiast 1–50 wierszy JSON/CSV/SQL prosto w przeglądarce",
+        "maskedProd": "Wymaga potoków ETL maskujących i akceptacji DBA"
+      },
+      "edgeCases": {
+        "label": "Testy wieloregionalne",
+        "synthetic": "Dowolne przełączanie formatów US, UK, DE, JP i granic wieku",
+        "maskedProd": "Ograniczone strukturą demograficzną obecnych klientów"
+      }
+    },
+    "privacyTitle": "Synteza Web Crypto i granica zero wysyłek",
+    "privacyBody": "Narzędzie pobiera próbki z regionalnych słowników offline poprzez window.crypto.getRandomValues(), nakłada maski bitowe RFC 4122 v4 na UUID oraz wymusza domeny RFC 2606 i numery NANPA 555-0100–555-0199 w całości w pamięci przeglądarki bez żadnego przesyłania sieciowego.",
+    "relatedToolsPrompt": "Potrzebujesz generatorów pojedynczych pól lub struktur JSON?",
+    "linkNameGenerator": "Generator Losowych Imion",
+    "linkBirthdayGenerator": "Generator Losowych Dat Urodzenia",
+    "linkPhoneGenerator": "Generator Losowych Numerów Telefonów",
+    "linkJsonGenerator": "Generator Losowego JSON"
+  },
+  "ui": {
+    "complianceBadge": "Synthetic QA Test Data Only",
+    "complianceNotice": "Wyłącznie do testów oprogramowania, makiet UI i zasilania baz testowych. Używa domen RFC 2606 @example.* oraz numerów 555-0100..555-0199 — nigdy prawdziwych dokumentów, SSN ani kart.",
+    "regionLabel": "Styl regionalny",
+    "regionUs": "US",
+    "regionUk": "UK",
+    "regionDe": "DE",
+    "regionJp": "JP",
+    "regionIntl": "Międzynarodowy",
+    "genderLabel": "Filtr płci",
+    "genderAny": "Dowolna",
+    "genderFemale": "Kobieta",
+    "genderMale": "Mężczyzna",
+    "genderNonbinary": "Niebinarna",
+    "ageRangeLabel": "Przedział wieku",
+    "ageCustom": "Własny",
+    "minAgeLabel": "Min. wiek (18–90)",
+    "maxAgeLabel": "Maks. wiek (18–90)",
+    "countLabel": "Liczba rekordów",
+    "countHint": "1 do 50 rekordów",
+    "fieldsLabel": "Kolumny wynikowe",
+    "selectAllFields": "Zaznacz wszystko",
+    "selectMinimalFields": "Zestaw minimalny",
+    "fieldFullName": "Imię i nazwisko",
+    "fieldGender": "Płeć",
+    "fieldDateOfBirth": "Data urodzenia",
+    "fieldAge": "Wiek",
+    "fieldEmail": "E-mail testowy (RFC 2606)",
+    "fieldPhone": "Telefon testowy (555)",
+    "fieldStreetAddress": "Fikcyjna ulica",
+    "fieldCityStatePostal": "Miasto / Region / Kod",
+    "fieldCountry": "Kraj",
+    "fieldUsername": "Nazwa użytkownika",
+    "fieldJobTitle": "Stanowisko",
+    "fieldUuid": "UUID v4",
+    "generateSingleButton": "Wygeneruj 1 profil testowy",
+    "generateBatchButton": "Wygeneruj {count} profili testowych",
+    "clearButton": "Wyczyść",
+    "resultsTitle": "Wygenerowane syntetyczne profile testowe",
+    "resultsSummary": "{count} rekordów syntetycznych · wybrane kolumny: {fields}",
+    "viewModeLabel": "Tryb widoku",
+    "viewCards": "Karty",
+    "viewTable": "Tabela",
+    "copyJson": "Kopiuj JSON",
+    "copySql": "Kopiuj SQL",
+    "exportJson": "Eksportuj JSON",
+    "exportCsv": "Eksportuj CSV",
+    "exportSql": "Eksportuj SQL",
+    "showSqlPreview": "Podgląd SQL",
+    "hideSqlPreview": "Ukryj SQL",
+    "copyRecord": "Kopiuj",
+    "copied": "Skopiowano!",
+    "emptyState": "Skonfiguruj powyżej region, przedział wieku oraz kolumny, a następnie kliknij Generuj, aby utworzyć zgodne profile testowe."
+  }
+}
