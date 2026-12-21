@@ -209,7 +209,19 @@ export type ToolIconName =
   | 'heroCape'
   | 'browserGlobe'
   | 'diceController'
-  | 'lotteryPingPong';
+  | 'lotteryPingPong'
+  | 'otpHeart'
+  | 'albumSleeve'
+  | 'metronomeBeat'
+  | 'apiKeyToken'
+  | 'aestheticSpark'
+  | 'decisionSignpost'
+  | 'chordStaff'
+  | 'scattergoriesCard'
+  | 'personaCard'
+  | 'treasureChest'
+  | 'sudokuGrid'
+  | 'dungeonMap';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1714,6 +1726,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'grouping',
     icon: 'lotteryPingPong',
     related: ['draftOrderGenerator', 'nbaDraftSimulator', 'weightedPicker', 'raffleWinnerPicker', 'randomLineupGenerator'],
+  },
+  {
+    id: 'otpPromptGenerator',
+    slug: 'otp-prompt-generator',
+    category: 'games',
+    icon: 'otpHeart',
+    related: ['shipNameGenerator', 'ocGenerator', 'writingPromptGenerator', 'characterGenerator', 'pairGenerator'],
+  },
+  {
+    id: 'randomAlbumGenerator',
+    slug: 'random-album-generator',
+    category: 'random',
+    icon: 'albumSleeve',
+    related: ['songGenerator', 'bandNameGenerator', 'chordProgressionGenerator', 'melodyGenerator', 'movieGenerator'],
+  },
+  {
+    id: 'rhythmGenerator',
+    slug: 'rhythm-generator',
+    category: 'random',
+    icon: 'metronomeBeat',
+    related: ['chordProgressionGenerator', 'songGenerator', 'classroomTimer', 'diceRoller'],
+  },
+  {
+    id: 'apiKeyGenerator',
+    slug: 'api-key-generator',
+    category: 'random',
+    icon: 'apiKeyToken',
+    related: ['passwordGenerator', 'uuidGenerator', 'stringGenerator', 'hexGenerator'],
+  },
+  {
+    id: 'randomAestheticGenerator',
+    slug: 'random-aesthetic-generator',
+    category: 'random',
+    icon: 'aestheticSpark',
+    related: ['colorPaletteGenerator', 'randomGradientGenerator', 'drawingGenerator'],
+  },
+  {
+    id: 'randomDecisionMaker',
+    slug: 'random-decision-maker',
+    category: 'grouping',
+    icon: 'decisionSignpost',
+    related: ['weightedPicker', 'spinWheel', 'yesNoWheel', 'coinFlip', 'bracketGenerator'],
+  },
+  {
+    id: 'randomChordGenerator',
+    slug: 'random-chord-generator',
+    category: 'random',
+    icon: 'chordStaff',
+    related: ['chordProgressionGenerator', 'melodyGenerator', 'rhythmGenerator', 'songWordGenerator', 'randomMusicGenreGenerator'],
+  },
+  {
+    id: 'scattergoriesListGenerator',
+    slug: 'scattergories-list-generator',
+    category: 'games',
+    icon: 'scattergoriesCard',
+    related: ['letterGenerator', 'pictionaryWords', 'charadesGenerator', 'classroomTimer'],
+  },
+  {
+    id: 'fakeIdentityGenerator',
+    slug: 'fake-identity-generator',
+    category: 'random',
+    icon: 'personaCard',
+    related: ['nameGenerator', 'birthdayGenerator', 'randomPhoneNumberGenerator', 'randomJsonGenerator'],
+  },
+  {
+    id: 'dndLootGenerator',
+    slug: 'dnd-loot-generator',
+    category: 'games',
+    icon: 'treasureChest',
+    related: ['dndDiceRoller', 'dndStatRoller', 'diceRoller'],
+  },
+  {
+    id: 'sudokuGenerator',
+    slug: 'sudoku-generator',
+    category: 'games',
+    icon: 'sudokuGrid',
+    related: ['numberGenerator', 'bingoCardGenerator', 'chess960Generator', 'mathProblemGenerator'],
+  },
+  {
+    id: 'dndMapGenerator',
+    slug: 'dnd-map-generator',
+    category: 'games',
+    icon: 'dungeonMap',
+    related: ['mazeGenerator', 'dndEncounterGenerator', 'kingdomNameGenerator', 'dndDiceRoller', 'dndShopGenerator'],
   },
 ];
 

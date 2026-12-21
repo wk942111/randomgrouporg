@@ -86,6 +86,9 @@ ALLOWED_PROPER_TOKENS = {
     'powerball', 'vtt', 'adp', '3rr', 'ppr', '2d', '3d', 'png', 'dc', 'pb', 'tts', 'gm',
     'roguelike', 'https', 'http', 'nsfw', 'pdf', 'fps', 'mmo', 'mmorpg', 'jrpg', 'rts',
     'moba', 'pc', 'ncaa', 'wnba', 'stem', 'iucn',
+    'sudoku', 'scattergories', 'base64', 'base64url', 'base58', 'base32', 'rfc', 'jwt',
+    'oauth', 'rest', 'sdk', 'hexcrawl', 'bsp', 'qa', 'pii', 'gdpr', 'ccpa', 'lp', 'ep',
+    'cd', 'r&b', 'edm', 'gp',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
