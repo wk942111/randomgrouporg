@@ -65,8 +65,8 @@ export default function middleware(request: NextRequest) {
 // 匹配所有路由
 export const config = {
   matcher: [
-    // 匹配所有非静态/API路由
-    '/((?!api|_next|_vercel|.*\\..*).*)',
+    // 匹配所有非静态/API路由（仅排除 /api 与 /api/*，避免误排除 /api-key-generator 等页面路由）
+    '/((?!api(?:/|$)|_next|_vercel|.*\\..*).*)',
     // 匹配带有语言前缀的路由
     '/(zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)/:path*'
   ]
