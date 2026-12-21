@@ -817,13 +817,14 @@ export function formatLootReport(
   lines.push('');
 
   lines.push(isMd ? `## ${labels.coinsHeading}` : `${labels.coinsHeading}:`);
-  const coinEntries: Array<[string, number]> = [
+  const rawCoinEntries: Array<[string, number]> = [
     ['PP', result.coins.pp],
     ['GP', result.coins.gp],
     ['EP', result.coins.ep],
     ['SP', result.coins.sp],
     ['CP', result.coins.cp],
-  ].filter(([, amount]) => amount > 0);
+  ];
+  const coinEntries = rawCoinEntries.filter(([, amount]) => amount > 0);
 
   if (coinEntries.length === 0) {
     lines.push(isMd ? `- ${labels.noneLabel}` : `  - ${labels.noneLabel}`);

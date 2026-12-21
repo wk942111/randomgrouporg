@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { OptionToggle } from '../shared/OptionToggle';
 import { ResultToolbar } from '../shared/ResultToolbar';
 import { copyText, csvCell } from '@/utils/download';
 import { parseLines, randomInt } from '@/utils/random';
@@ -801,13 +800,37 @@ export function RandomDecisionMaker() {
           {/* 等权模式不放回开关 */}
           {mode === 'equal' && (
             <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-3">
-              <OptionToggle
-                id="decision-without-replacement"
-                label={t('withoutReplacementLabel')}
-                description={t('withoutReplacementHint')}
-                checked={withoutReplacement}
-                onChange={setWithoutReplacement}
-              />
+              <div className="flex items-start justify-between gap-3">
+                <label
+                  htmlFor="decision-without-replacement"
+                  className="min-w-0 flex-1 cursor-pointer space-y-0.5"
+                >
+                  <span dir="auto" className="block text-sm font-medium text-neutral-800">
+                    {t('withoutReplacementLabel')}
+                  </span>
+                  <span dir="auto" className="block text-xs text-neutral-500">
+                    {t('withoutReplacementHint')}
+                  </span>
+                </label>
+                <button
+                  id="decision-without-replacement"
+                  type="button"
+                  role="switch"
+                  aria-checked={withoutReplacement}
+                  onClick={() => setWithoutReplacement((prev) => !prev)}
+                  className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${
+                    withoutReplacement ? 'bg-primary-600' : 'bg-neutral-300'
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                      withoutReplacement
+                        ? 'translate-x-5 rtl:-translate-x-5'
+                        : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
           )}
 
