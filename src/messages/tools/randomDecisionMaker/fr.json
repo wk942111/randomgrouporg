@@ -1,0 +1,251 @@
+{
+  "name": "Décideur Aléatoire",
+  "summary": "Sortez de l'indécision grâce à 3 modes locaux dans le navigateur : tirage équitable 1/N via Web Crypto, décision pondérée pour et contre et tournoi à élimination avec test d'intuition.",
+  "seoKeywords": {
+    "primary": "décideur aléatoire",
+    "secondary": [
+      "sélecteur de choix",
+      "décision pondérée",
+      "tournoi à élimination",
+      "pour et contre"
+    ]
+  },
+  "meta": {
+    "title": "Décideur Aléatoire — Décision Pondérée & Tournoi",
+    "description": "Décideur aléatoire gratuit avec tirage équitable 1/N, scores pondérés et tournoi à élimination. Comparez de 2 à 32 options avec test d'intuition."
+  },
+  "title": "Décideur Aléatoire",
+  "subtitle": "Tranchez vos dilemmes quotidiens ou votes d'équipe par tirage équitable 1/N, probabilités pondérées pour et contre ou tournoi à élimination directement dans votre navigateur.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Décideur Aléatoire",
+    "howTo": "Comment Utiliser le Sélecteur de Choix",
+    "useCases": "Cas d'Usage en Décision Pondérée et Tournoi",
+    "faq": "Questions Fréquentes sur le Décideur Aléatoire"
+  },
+  "directAnswer": "Un décideur aléatoire brise la paralysie du choix avec 3 modes locaux dans le navigateur : tirage équitable 1/N via Web Crypto, décision pondérée pour et contre et tournoi à élimination Fisher-Yates. Saisissez 2 à 32 options, testez votre intuition en écartant les résultats hésitants et exportez TXT ou CSV sans envoi serveur.",
+  "features": [
+    "Trois moteurs de décision réunis : tirage équitable 1/N, notation pondérée pour et contre et tournoi à élimination face à face",
+    "Capacité de 2 à 32 options personnalisées plus 4 modèles prêts à l'emploi pour repas, week-end, tâches et sorties d'équipe",
+    "Barres de probabilité en temps réel calculées par somme de préfixes cumulative avec recherche binaire et entropie Web Crypto 53 bits",
+    "Test d'intuition instantané pour valider le gagnant ou exclure un choix hésitant et relancer le tirage immédiatement",
+    "Journal local des décisions, export TXT et CSV et partage par lien privé dans le fragment hash de l'URL sans serveur"
+  ],
+  "quickFacts": [
+    {
+      "label": "Modes de Décision",
+      "value": "3 modes (Équitable, Pondéré, Élimination)"
+    },
+    {
+      "label": "Capacité d'Options",
+      "value": "2 à 32 choix personnalisés + 4 modèles"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Échantillonnage par rejet Web Crypto et Fisher-Yates"
+    },
+    {
+      "label": "Confidentialité & Export",
+      "value": "100% local navigateur · Lien hash, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ajoutez 2 à 32 options ou chargez un modèle",
+      "description": "Saisissez chaque option, collez une liste en bloc ou chargez l'un des 4 modèles pour repas, week-end, tâches ou sorties."
+    },
+    {
+      "title": "Choisissez équitable, pondéré ou tournoi",
+      "description": "Utilisez le tirage 1/N (avec ou sans remise), notez pour (1–10) et contre (0–9) en mode pondéré, ou lancez un tournoi face à face."
+    },
+    {
+      "title": "Tirez, vérifiez votre intuition et exportez",
+      "description": "Validez si le choix convient ou cliquez Exclure et retirer pour révéler votre préférence. Copiez le lien hash privé ou exportez TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Repas quotidiens avec sélecteur de choix",
+      "description": "Listez restaurants ou recettes et lancez un tirage 1/N sans remise pour conclure le débat en quelques secondes."
+    },
+    {
+      "title": "Priorisation des tâches par décision pondérée",
+      "description": "Notez bénéfices et contraintes afin que les tâches clés obtiennent de meilleures cotes tout en brisant la procrastination."
+    },
+    {
+      "title": "Votes d'équipe en tournoi à élimination",
+      "description": "Mélangez 4 à 32 idées par Fisher-Yates et tranchez chaque duel par vote manuel ou pile ou face cryptographique."
+    },
+    {
+      "title": "Plans de week-end selon pour et contre",
+      "description": "Équilibrez budget et envie avec pour (1–10) et contre (0–9), puis confirmez le gagnant grâce au test d'intuition."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le décideur aléatoire garantit-il des tirages sans biais ?",
+      "answer": "Chaque tirage équitable appelle window.crypto.getRandomValues() avec échantillonnage par rejet pour assurer une probabilité exacte 1/N sans biais modulo, tandis que le mode pondéré exploite une entropie Web Crypto 53 bits et une recherche binaire sur somme de préfixes."
+    },
+    {
+      "question": "Comment les notes pour et contre deviennent-elles des probabilités ?",
+      "answer": "Sans poids personnalisé, chaque option reçoit le poids automatique max(1, Pour - Contre + 1) avec Pour de 1 à 10 et Contre de 0 à 9. Sa chance exacte correspond à son poids divisé par la somme de tous les poids actifs."
+    },
+    {
+      "question": "Comment fonctionne le mode tournoi à élimination face à face ?",
+      "answer": "Le tournoi à élimination mélange les options actives via Fisher-Yates, forme des duels A contre B et vous laisse faire avancer le gagnant manuellement ou par pile ou face cryptographique jusqu'au champion final."
+    },
+    {
+      "question": "À quoi sert le test d'intuition après le tirage ?",
+      "answer": "Le test d'intuition s'affiche dès la révélation du gagnant pour capter votre réaction spontanée. Accepter confirme votre satisfaction, alors que cliquer sur Exclure et retirer écarte une option décevante et révèle ce que vous voulez vraiment."
+    },
+    {
+      "question": "Mes options ou liens partagés sont-ils envoyés vers un serveur ?",
+      "answer": "Tous les calculs, brouillons localStorage, journaux de décision et exports TXT ou CSV s'exécutent uniquement dans votre navigateur sans aucun envoi serveur. Les liens partagés conservent les options dans le fragment hash privé de l'URL, jamais transmis au serveur."
+    },
+    {
+      "question": "Combien d'options puis-je comparer simultanément dans cet outil ?",
+      "answer": "Chaque mode accepte de 2 à 32 options simultanées, permet d'exclure ou de restaurer des pistes individuellement sans effacer leurs libellés et offre une restauration en un clic pour relancer de nouvelles manches."
+    }
+  ],
+  "guide": {
+    "title": "Guide : Tirage Équitable, Décision Pondérée et Tournoi à Élimination",
+    "intro": "Chaque choix réclame un degré d'analyse différent. Comparez les trois modèles mathématiques de ce décideur aléatoire selon le nombre de candidats et la place souhaitée pour vos préférences.",
+    "tableTitle": "Comparatif des 3 Modes Aléatoires et Semi-Aléatoires de Décision",
+    "colMode": "Mode de Décision",
+    "colMechanism": "Mécanisme Mathématique Clé",
+    "colOptionRange": "Options Idéales",
+    "colPreferenceInput": "Part de Préférence",
+    "colBestFor": "Meilleurs Cas d'Usage",
+    "modes": {
+      "equal": {
+        "name": "Tirage Équitable",
+        "mechanism": "Échantillonnage par rejet Web Crypto à probabilité uniforme 1/N",
+        "preferenceInput": "Aucune (strictement neutre)",
+        "bestFor": "Départages rapides, repas quotidiens et tours équitables"
+      },
+      "weighted": {
+        "name": "Pondéré Pour et Contre",
+        "mechanism": "Somme de préfixes cumulative avec recherche binaire O(log n) 53 bits",
+        "preferenceInput": "Moyenne (Pour 1–10, Contre 0–9 ou poids libre)",
+        "bestFor": "Priorités de tâches, voyages et tirages orientés"
+      },
+      "knockout": {
+        "name": "Tournoi à Élimination",
+        "mechanism": "Tableau mélangé par Fisher-Yates avec vote manuel ou pile ou face",
+        "preferenceInput": "Élevée (hybride humain et aléatoire par duel)",
+        "bestFor": "Sorties d'équipe, soirées cinéma et longues listes"
+      }
+    },
+    "comparisonTitle": "Choix Quotidiens Simples vs. Décisions Collectives Importantes",
+    "lowStakesTitle": "Dilemmes Quotidiens à Faible Enjeu (Équitable + Intuition)",
+    "lowStakesBody": "Lorsque toutes les pistes conviennent — choisir un déjeuner, une séance de sport ou un premier chapitre — le hasard exact 1/N supprime la rumination en quelques secondes. Associer tirage immédiat et test d'intuition écarte vite un choix tiède sans grille complexe.",
+    "highStakesTitle": "Projets d'Équipe et Arbitrages Importants (Pondéré & Tournoi)",
+    "highStakesBody": "Quand le budget, l'effort ou l'adhésion du groupe varient, le pur hasard paraît arbitraire. Le tirage pondéré respecte les priorités réelles tout en débloquant la situation, tandis que le tournoi Fisher-Yates découpe les grandes listes en duels A contre B transparents.",
+    "algorithmPrivacyTitle": "Algorithmes Cryptographiques et Confidentialité Locale Zéro Envoi",
+    "algorithmPrivacyBody": "Cet outil n'utilise jamais de Math.random() prévisible ni d'API distante. Le tirage équitable repose sur l'échantillonnage par rejet de crypto.getRandomValues(), le tirage pondéré parcourt une somme de préfixes par recherche binaire et le tableau éliminatoire s'appuie sur Fisher-Yates en mémoire locale. Même les liens partagés gardent vos options uniquement dans le fragment hash privé du navigateur.",
+    "formulaEqualLabel": "Tirage uniforme Web Crypto sans biais",
+    "formulaWeightedLabel": "Recherche binaire sur somme de préfixes",
+    "formulaKnockoutLabel": "Tirage uniforme du tableau éliminatoire",
+    "relatedToolsPrompt": "Besoin d'une roue visuelle, d'un pile ou face ou d'un arbre de tournoi complet ?",
+    "linkWeightedPicker": "Sélecteur Pondéré",
+    "linkSpinWheel": "Roue de la Fortune",
+    "linkYesNoWheel": "Roue Oui ou Non",
+    "linkCoinFlip": "Pile ou Face",
+    "linkBracketGenerator": "Générateur de Tableau"
+  },
+  "ui": {
+    "modeSelectorLabel": "Mode de décision",
+    "activeCountSummary": "{active}/{total} actives (max {max})",
+    "modeEqual": "Tirage Équitable",
+    "modeWeighted": "Pour & Contre",
+    "modeKnockout": "Tournoi Éliminatoire",
+    "modeEqualDesc": "Probabilité exacte 1/N sans biais",
+    "modeWeightedDesc": "Notez pour/contre avec cotes en direct",
+    "modeKnockoutDesc": "Duels A vs B par vote ou pile ou face",
+    "templatesLabel": "Modèles rapides",
+    "templateFood": "Quoi manger",
+    "templateWeekend": "Week-end",
+    "templateTask": "Prochaine tâche",
+    "templateTeam": "Sortie d'équipe",
+    "templateFoodItems": "Bar à Ramen\nPizza au Feu de Bois\nBento Sushi\nBol Méditerranéen\nTacos Maison",
+    "templateWeekendItems": "Sentier Côtier\nMusée d'Art Moderne\nCafé Jeux de Société\nJardin Botanique\nMarathon Cinéma Maison",
+    "templateTaskItems": "Finaliser la Proposition Sprint\nVider la Boîte de Réception\nRefactoriser le Module Cœur\nRédiger les Notes de Version\nRelire les Pull Requests",
+    "templateTeamItems": "Défi Escape Game\nSoirée Bowling & Arcade\nAtelier Cuisine Collective\nPique-nique au Parc\nSoirée Quiz d'Équipe",
+    "bulkPasteToggle": "Collage groupé",
+    "bulkPasteClose": "Masquer le collage",
+    "bulkPasteLabel": "Collez une option par ligne (jusqu'à 32 choix)",
+    "bulkPastePlaceholder": "Option A\nOption B\nOption C\nOption D",
+    "bulkReplaceButton": "Remplacer la liste",
+    "bulkAppendButton": "Ajouter à la fin",
+    "withoutReplacementLabel": "Éliminer l'option tirée (sans remise)",
+    "withoutReplacementHint": "Chaque option tirée est barrée automatiquement afin que les tirages suivants piochent uniquement parmi les restantes.",
+    "optionsHeading": "Options candidates",
+    "restoreAllButton": "Restaurer {count} exclues",
+    "optionNameAria": "Nom de l'option {index}",
+    "optionPlaceholder": "Option {index}",
+    "eliminateOption": "Exclure",
+    "restoreOption": "Restaurer",
+    "removeOptionAria": "Supprimer l'option {index}",
+    "prosLabel": "Pour (1–10)",
+    "consLabel": "Contre (0–9)",
+    "customWeightLabel": "Poids",
+    "autoWeightPlaceholder": "Auto",
+    "addOptionButton": "+ Ajouter une option",
+    "shareLinkButton": "Copier le lien privé",
+    "shareCopiedButton": "Lien privé copié !",
+    "actionEqualPick": "Lancer un Tirage Équitable",
+    "actionWeightedPick": "Lancer un Tirage Pondéré",
+    "actionStartBracket": "Démarrer le Tournoi",
+    "actionRestartBracket": "Remélanger le Tournoi",
+    "rollingButton": "Décision en cours…",
+    "rollingLabel": "Évaluation des options…",
+    "resultsHeading": "Résultat de décision",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "winnerLabel": "Choix retenu",
+    "championLabel": "Champion du tournoi",
+    "equalPickMeta": "1/{pool} · {share} de chance",
+    "weightedPickMeta": "poids {weight} / {total} · {share}",
+    "knockoutChampionMeta": "{entrants} options · {rounds} tours",
+    "knockoutRoundProgress": "Tour {round}/{totalRounds} · Duel {match}/{matches}",
+    "knockoutContenderA": "Candidat A",
+    "knockoutContenderB": "Candidat B",
+    "knockoutVoteButton": "Cliquer pour qualifier →",
+    "knockoutCoinFlipButton": "Tirer à Pile ou Face Ce Duel",
+    "coinDecidedNote": "Qualifié par pile ou face : {winner}",
+    "knockoutCompletedHeading": "Tours terminés",
+    "knockoutRoundBadge": "Tour {round}",
+    "knockoutByeLabel": "Exempté",
+    "gutCheckTitle": "Test d'intuition",
+    "gutCheckPrompt": "Que ressentez-vous face à ce résultat ? En cas de légère hésitation, excluez cette option et relancez le tirage pour révéler votre vraie préférence.",
+    "gutAcceptButton": "Satisfait, accepter",
+    "gutEliminateRedrawButton": "Hésitant ? Exclure et retirer",
+    "gutStatusPending": "En attente",
+    "gutStatusAccepted": "Acceptée",
+    "gutStatusEliminated": "Exclue",
+    "gutAcceptedNotice": "\"{winner}\" a été confirmé comme décision finale.",
+    "gutEliminatedNotice": "\"{eliminated}\" a été exclu selon votre intuition et une nouvelle option a été tirée.",
+    "gutBracketRestartNotice": "\"{eliminated}\" a été exclu et un nouveau tournoi a été mélangé avec les options restantes.",
+    "gutNoRemainingNotice": "\"{eliminated}\" a été exclu. Restaurez des options exclues pour tirer à nouveau.",
+    "gutLastStandingMeta": "Dernière option active restante",
+    "emptyState": "Ajoutez 2 à 32 options à gauche, choisissez le mode de décision et cliquez sur le bouton pour trancher localement.",
+    "historyTitle": "Journal des décisions",
+    "clearHistoryButton": "Effacer le journal",
+    "historyEmpty": "Vos tirages récents et champions de tournoi apparaîtront ici pour consultation rapide ou export CSV.",
+    "sharedLoadedNotice": "Options chargées depuis un lien privé local du navigateur.",
+    "shareCopiedNotice": "Lien privé copié ! Les options restent dans le fragment # de l'URL et ne sont jamais envoyées.",
+    "errorBulkEmpty": "Saisissez au moins une ligne non vide pour importer.",
+    "errorNoActiveOptions": "Ajoutez d'abord au moins une option active nommée.",
+    "errorMinTwoActive": "Conservez au moins 2 options actives nommées pour lancer ce mode.",
+    "errorAllEliminated": "Toutes les options sont exclues. Restaurez-les pour tirer à nouveau.",
+    "errorShareInvalid": "Ajoutez au moins 2 options nommées pour générer un lien partageable.",
+    "exportCurrentWinner": "Décision Actuelle",
+    "csvStep": "Entrée",
+    "csvTime": "Heure",
+    "csvMode": "Mode",
+    "csvWinner": "Option Choisie",
+    "csvDetail": "Détails",
+    "csvGutCheck": "Intuition"
+  }
+}

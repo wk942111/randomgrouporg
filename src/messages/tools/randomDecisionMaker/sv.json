@@ -1,0 +1,251 @@
+{
+  "name": "Slumpbeslutare",
+  "summary": "Bryt beslutsångest lokalt i webbläsaren med 3 lägen: exakt 1/N Web Crypto-dragning, viktat beslut med för- och nackdelar samt utslagsturnering med magkänslekoll.",
+  "seoKeywords": {
+    "primary": "slumpbeslutare",
+    "secondary": [
+      "slumpväljare",
+      "viktat beslut",
+      "utslagsturnering",
+      "för- och nackdelar"
+    ]
+  },
+  "meta": {
+    "title": "Slumpbeslutare — Viktat Beslut & Utslagsturnering",
+    "description": "Gratis slumpbeslutare med lika 1/N-dragning, egna vikter och utslagsturnering direkt lokalt i webbläsaren. Jämför 2 till 32 alternativ med magkänslekoll."
+  },
+  "title": "Slumpbeslutare",
+  "subtitle": "Lös vardagsval eller teamomröstningar med exakta 1/N-dragningar, viktade odds från för- och nackdelar eller en utslagsturnering direkt i webbläsaren.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Slumpbeslutare",
+    "howTo": "Så Använder du Denna Slumpväljare",
+    "useCases": "Scenarier för Viktat Beslut & Utslagsturnering",
+    "faq": "Vanliga Frågor om Slumpbeslutare"
+  },
+  "directAnswer": "En slumpbeslutare löser beslutsångest genom 3 lokala webbläsarlägen: lika 1/N Web Crypto-dragning, viktade för- och nackdelar samt Fisher-Yates utslagsturnering. Lägg in 2 till 32 alternativ, testa magkänslan genom att utesluta tveksamma utfall och exportera TXT eller CSV helt utan serveruppladdning.",
+  "features": [
+    "Tre beslutsmotorer i ett verktyg: lika 1/N-dragning, viktad för- och nackdelspoäng samt parvis utslagsturnering",
+    "Stöd för 2 till 32 egna alternativ plus 4 färdiga mallar för mat, helgplaner, uppgifter och teamaktiviteter",
+    "Realtidsstaplar för sannolikhet via kumulativ prefixsumma med binärsökning och 53-bitars Web Crypto-slump",
+    "Direkt magkänslekoll för att godkänna vinnaren eller utesluta ett tveksamt val och dra om direkt",
+    "Lokal beslutslogg, export till TXT och CSV samt privat delning via URL-hashfragment utan serverlagring"
+  ],
+  "quickFacts": [
+    {
+      "label": "Beslutslägen",
+      "value": "3 lägen (Lika, Viktat, Utslagsturnering)"
+    },
+    {
+      "label": "Antal Alternativ",
+      "value": "2 till 32 egna val + 4 mallar"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto rejection sampling & Fisher-Yates"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100% lokalt i webbläsaren · Hash-länk, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Lägg till 2 till 32 alternativ eller ladda en mall",
+      "description": "Skriv in dina förslag ett i taget, klistra in en hel lista i bulk eller välj någon av de 4 mallarna för mat, helgplaner, prioriteringar eller teamträff."
+    },
+    {
+      "title": "Välj lika dragning, viktat läge eller utslagsturnering",
+      "description": "Använd Lika dragning för ren 1/N-slump med valfri uteslutning, poängsätt fördelar (1–10) och nackdelar (0–9) med livestaplar i Viktat läge, eller starta en utslagsturnering."
+    },
+    {
+      "title": "Dra, gör magkänslekollen och spara loggen",
+      "description": "Godkänn utfallet om det känns rätt, eller klicka Uteslut och dra om när tvekan avslöjar din verkliga favorit. Kopiera den privata hash-länken eller exportera TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Vardagsmat med en snabb slumpväljare",
+      "description": "Lista lunchställen, hämtmat eller middagsrecept och kör en lika 1/N-dragning utan återläggning så att vänner slipper diskutera i tjugo minuter."
+    },
+    {
+      "title": "Prioritera uppgifter som ett viktat beslut",
+      "description": "Poängsätt projekt efter nytta och motstånd så att viktigare uppgifter får större sannolikhetsstaplar medan en rättvis dragning bryter uppskjutandet."
+    },
+    {
+      "title": "Gruppomröstningar i en utslagsturnering",
+      "description": "Lotta 4 till 32 filmer, aktiviteter eller restauranger med Fisher-Yates och avgör varje duell genom handröstning eller kryptografiskt slantsinglande vid oavgjort."
+    },
+    {
+      "title": "Helgplaner vägda med för- och nackdelar",
+      "description": "Balansera budget, restid och pepp med fördelar (1–10) och nackdelar (0–9) för varje utflykt och kontrollera sedan vinnaren med magkänslekollen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer en slumpbeslutare helt opartiska resultat?",
+      "answer": "Varje lika dragning använder window.crypto.getRandomValues() med rejection sampling för exakt 1/N-sannolikhet utan modulofel, medan det viktade läget använder 53-bitars Web Crypto-slump och binärsökning över en prefixsumma."
+    },
+    {
+      "question": "Hur omvandlas för- och nackdelar till viktade sannolikheter?",
+      "answer": "Om egen vikt lämnas tom får varje alternativ den automatiska vikten max(1, Fördelar - Nackdelar + 1) med fördelar 1–10 och nackdelar 0–9. Exakt vinstchans är alternativets vikt delat med summan av alla aktiva vikter."
+    },
+    {
+      "question": "Hur fungerar den parvisa utslagsturneringen?",
+      "answer": "Utslagsturneringen blandar alla aktiva alternativ med Fisher-Yates, parar ihop dem i dueller A mot B och låter dig rösta fram vinnare manuellt eller singla kryptografisk slant tills en slutlig segrare återstår."
+    },
+    {
+      "question": "Vad är magkänslekollen och varför hjälper den?",
+      "answer": "Magkänslekollen visas direkt efter resultatet så att du lägger märke till din spontana reaktion. Godkänn bekräftar valet, medan Uteslut och dra om tar bort ett oönskat utfall och lyfter fram vad du faktiskt föredrar."
+    },
+    {
+      "question": "Skickas mina alternativ eller delade länkar till någon server?",
+      "answer": "Alla beräkningar, localStorage-utkast, beslutsloggar samt TXT- och CSV-exporter körs uteslutande i din webbläsare utan serveruppladdning. Delningslänkar lagrar bara data i URL:ens privata hashfragment som aldrig skickas till servern."
+    },
+    {
+      "question": "Hur många alternativ kan jag jämföra samtidigt?",
+      "answer": "Alla tre lägen stöder mellan 2 och 32 alternativ samtidigt, låter dig utesluta eller återställa enskilda val utan att radera texten och återställer alla uteslutna alternativ med ett klick."
+    }
+  ],
+  "guide": {
+    "title": "Guide: Lika Dragning, Viktat Beslut & Utslagsturnering",
+    "intro": "Olika beslut kräver olika mycket struktur. Jämför de tre matematiska modellerna i denna slumpbeslutare för att matcha antal kandidater med hur starka preferenser du har.",
+    "tableTitle": "Jämförelse av 3 Slumpmässiga & Halvslumpmässiga Beslutslägen",
+    "colMode": "Beslutsläge",
+    "colMechanism": "Matematisk Kärnmekanism",
+    "colOptionRange": "Rekommenderat Antal",
+    "colPreferenceInput": "Preferensviktning",
+    "colBestFor": "Bästa Scenarier",
+    "modes": {
+      "equal": {
+        "name": "Lika Slumpdragning",
+        "mechanism": "Web Crypto rejection sampling med exakt 1/N likformig sannolikhet",
+        "preferenceInput": "Ingen (helt neutral)",
+        "bestFor": "Snabba vardagsval, lunch och rättvis turordning"
+      },
+      "weighted": {
+        "name": "Viktade För- och Nackdelar",
+        "mechanism": "Kumulativ prefixsumma med O(log n) binärsökning och 53-bitars slump",
+        "preferenceInput": "Medel (För 1–10, Mot 0–9 eller egen vikt)",
+        "bestFor": "Arbetsprioriteringar, resmål och riktade dragningar"
+      },
+      "knockout": {
+        "name": "Parvis Utslagsturnering",
+        "mechanism": "Fisher-Yates-lottat spelträd med manuell röst eller slantsingling",
+        "preferenceInput": "Hög (hybrid A-mot-B-jämförelse)",
+        "bestFor": "Teamaktiviteter, filmkvällar och stora kandidatlistor"
+      }
+    },
+    "comparisonTitle": "Enkla Vardagsval vs. Viktiga Gruppbeslut",
+    "lowStakesTitle": "Vardagliga Lågriskval (Lika Dragning + Magkänslekoll)",
+    "lowStakesBody": "När varje alternativ duger — som lunch, träningspass eller första boken — stoppar ren 1/N-slump övertänkande på sekunder. Tillsammans med magkänslekollen sållar du snabbt bort motvilliga träffar utan krångliga poängmatriser.",
+    "highStakesTitle": "Teamförslag & Viktiga Avvägningar (Viktat & Utslagsturnering)",
+    "highStakesBody": "När kostnad, insats eller samsyn skiljer sig åt känns ren slump godtycklig. Viktade dragningar respekterar verkliga prioriteringar, medan en Fisher-Yates utslagsturnering bryter ner långa listor till tydliga A-mot-B-dueller som hela gruppen kan rösta på.",
+    "algorithmPrivacyTitle": "Kryptografiska Algoritmer & Lokal Integritet Utan Uppladdning",
+    "algorithmPrivacyBody": "Verktyget använder aldrig förutsägbart Math.random() eller fjärr-API:er. Lika dragning bygger på crypto.getRandomValues() rejection sampling, viktad dragning använder binärsökning på en prefixsumma och turneringsträdet blandas med Fisher-Yates lokalt i minnet. Även delningslänkar behåller alternativen i klientens URL-hashfragment.",
+    "formulaEqualLabel": "Opartisk Web Crypto 1/N-dragning",
+    "formulaWeightedLabel": "Binärsökning över prefixsumma",
+    "formulaKnockoutLabel": "Likformig slumplottning av spelträd",
+    "relatedToolsPrompt": "Behöver du ett snurrhjul, slantsingling eller ett helt turneringsträd?",
+    "linkWeightedPicker": "Viktad Slumpväljare",
+    "linkSpinWheel": "Snurra Hjulet",
+    "linkYesNoWheel": "Ja eller Nej-hjul",
+    "linkCoinFlip": "Singla Slant",
+    "linkBracketGenerator": "Turneringsträd-generator"
+  },
+  "ui": {
+    "modeSelectorLabel": "Beslutsläge",
+    "activeCountSummary": "{active}/{total} aktiva (max {max})",
+    "modeEqual": "Lika Dragning",
+    "modeWeighted": "För & Nackdelar",
+    "modeKnockout": "Utslagsturnering",
+    "modeEqualDesc": "Exakt 1/N opartisk dragning",
+    "modeWeightedDesc": "Poängsätt för/emot med liveodds",
+    "modeKnockoutDesc": "Dueller med röstning & slantsingling",
+    "templatesLabel": "Snabbmallar",
+    "templateFood": "Vad ska vi äta",
+    "templateWeekend": "Helgplaner",
+    "templateTask": "Nästa uppgift",
+    "templateTeam": "Teamaktivitet",
+    "templateFoodItems": "Ramenbar\nVedugnspizza\nSushibento\nMedelhavsbowl\nTacotruck",
+    "templateWeekendItems": "Kustvandring\nModerna Museet\nBrädspelskafé\nBotaniska Trädgården\nFilmmaraton Hemma",
+    "templateTaskItems": "Slutför Sprintproposal\nRensa Inkorgen\nRefaktorera Kärnmodul\nSkriv Releasenotes\nGranska Pull Requests",
+    "templateTeamItems": "Escape Room-utmaning\nBowling & Arkadkväll\nMatlagningsworkshop\nPicknick i Parken\nQuizkväll i Loungen",
+    "bulkPasteToggle": "Klistra in lista",
+    "bulkPasteClose": "Dölj inklistring",
+    "bulkPasteLabel": "Klistra in ett alternativ per rad (upp till 32 val)",
+    "bulkPastePlaceholder": "Alternativ A\nAlternativ B\nAlternativ C\nAlternativ D",
+    "bulkReplaceButton": "Ersätt lista",
+    "bulkAppendButton": "Lägg till i slutet",
+    "withoutReplacementLabel": "Uteslut draget alternativ (utan återläggning)",
+    "withoutReplacementHint": "Varje draget alternativ stryks automatiskt så att nästa dragning bara väljer bland återstående val.",
+    "optionsHeading": "Kandidatalternativ",
+    "restoreAllButton": "Återställ {count} uteslutna",
+    "optionNameAria": "Namn på alternativ {index}",
+    "optionPlaceholder": "Alternativ {index}",
+    "eliminateOption": "Uteslut",
+    "restoreOption": "Återställ",
+    "removeOptionAria": "Ta bort alternativ {index}",
+    "prosLabel": "För (1–10)",
+    "consLabel": "Mot (0–9)",
+    "customWeightLabel": "Vikt",
+    "autoWeightPlaceholder": "Auto",
+    "addOptionButton": "+ Lägg till alternativ",
+    "shareLinkButton": "Kopiera privat länk",
+    "shareCopiedButton": "Privat länk kopierad!",
+    "actionEqualPick": "Dra Lika Slumpvinnare",
+    "actionWeightedPick": "Dra Viktad Vinnare",
+    "actionStartBracket": "Starta Utslagsturnering",
+    "actionRestartBracket": "Blanda om Turneringen",
+    "rollingButton": "Beslutar…",
+    "rollingLabel": "Utvärderar alternativ…",
+    "resultsHeading": "Beslutsresultat",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "winnerLabel": "Valt alternativ",
+    "championLabel": "Turneringsvinnare",
+    "equalPickMeta": "1/{pool} · {share} chans",
+    "weightedPickMeta": "vikt {weight} / {total} · {share}",
+    "knockoutChampionMeta": "{entrants} deltagare · {rounds} rundor",
+    "knockoutRoundProgress": "Runda {round}/{totalRounds} · Match {match}/{matches}",
+    "knockoutContenderA": "Kandidat A",
+    "knockoutContenderB": "Kandidat B",
+    "knockoutVoteButton": "Klicka för att gå vidare →",
+    "knockoutCoinFlipButton": "Singla Slant om Denna Match",
+    "coinDecidedNote": "Slantsinglingen valde: {winner}",
+    "knockoutCompletedHeading": "Avklarade rundor",
+    "knockoutRoundBadge": "Runda {round}",
+    "knockoutByeLabel": "Walkover",
+    "gutCheckTitle": "Magkänslekoll",
+    "gutCheckPrompt": "Hur känns det här resultatet? Om du känner en lätt tvekan, uteslut alternativet och dra om för att hitta vad du verkligen vill.",
+    "gutAcceptButton": "Nöjd, godkänn",
+    "gutEliminateRedrawButton": "Tveksam? Uteslut & dra om",
+    "gutStatusPending": "Väntar",
+    "gutStatusAccepted": "Godkänd",
+    "gutStatusEliminated": "Utesluten",
+    "gutAcceptedNotice": "Bekräftade \"{winner}\" som ditt slutgiltiga beslut.",
+    "gutEliminatedNotice": "Uteslöt \"{eliminated}\" utifrån magkänslan och drog ett nytt alternativ.",
+    "gutBracketRestartNotice": "Uteslöt \"{eliminated}\" och blandade om turneringen med återstående val.",
+    "gutNoRemainingNotice": "Uteslöt \"{eliminated}\". Återställ uteslutna alternativ för att dra igen.",
+    "gutLastStandingMeta": "Sista aktiva alternativet kvar",
+    "emptyState": "Lägg in 2 till 32 alternativ till vänster, välj beslutsläge och klicka på knappen för att besluta lokalt.",
+    "historyTitle": "Beslutslogg",
+    "clearHistoryButton": "Rensa logg",
+    "historyEmpty": "Dina senaste dragningar och turneringsvinnare visas här för snabb översikt eller CSV-export.",
+    "sharedLoadedNotice": "Laddade alternativ från en privat lokal webbläsarlänk.",
+    "shareCopiedNotice": "Privat länk kopierad! Alternativen stannar i URL:ens #-fragment och laddas aldrig upp.",
+    "errorBulkEmpty": "Ange minst en icke-tom rad att importera.",
+    "errorNoActiveOptions": "Lägg till minst ett namngivet aktivt alternativ först.",
+    "errorMinTwoActive": "Ha minst 2 namngivna aktiva alternativ innan du kör det här läget.",
+    "errorAllEliminated": "Alla alternativ är uteslutna. Återställ dem för att dra igen.",
+    "errorShareInvalid": "Lägg till minst 2 namngivna alternativ för att skapa en delningslänk.",
+    "exportCurrentWinner": "Aktuellt Beslut",
+    "csvStep": "Post",
+    "csvTime": "Tid",
+    "csvMode": "Läge",
+    "csvWinner": "Valt Alternativ",
+    "csvDetail": "Detaljer",
+    "csvGutCheck": "Magkänsla"
+  }
+}

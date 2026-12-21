@@ -1,0 +1,251 @@
+{
+  "name": "Losowy Decydent",
+  "summary": "Przełam paraliż decyzyjny lokalnie w przeglądarce dzięki 3 trybom: równe losowanie 1/N Web Crypto, decyzja ważona plusów i minusów oraz turniej pucharowy z testem intuicji.",
+  "seoKeywords": {
+    "primary": "losowy decydent",
+    "secondary": [
+      "wybór losowy",
+      "decyzja ważona",
+      "turniej pucharowy",
+      "plusy i minusy"
+    ]
+  },
+  "meta": {
+    "title": "Losowy Decydent — Decyzja Ważona i Turniej Pucharowy",
+    "description": "Darmowy losowy decydent z równym losowaniem 1/N, wagami oraz trybem turniej pucharowy. Porównuj 2 do 32 opcji i testuj intuicję lokalnie bez serwera."
+  },
+  "title": "Losowy Decydent",
+  "subtitle": "Rozstrzygaj codzienne dylematy i głosowania zespołu przez dokładne losowanie 1/N, szanse ważone punktami plusów i minusów lub turniej pucharowy w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia Losowy Decydent",
+    "howTo": "Jak Używać Funkcji Wybór Losowy",
+    "useCases": "Scenariusze: Decyzja Ważona i Turniej Pucharowy",
+    "faq": "Losowy Decydent — Najczęstsze Pytania"
+  },
+  "directAnswer": "Losowy decydent przełamuje niezdecydowanie w 3 lokalnych trybach przeglądarki: równe losowanie 1/N Web Crypto, ocena plusów i minusów z wagami oraz turniej pucharowy Fisher-Yates. Wpisz od 2 do 32 opcji, sprawdź intuicję wykluczając wątpliwe wyniki i eksportuj TXT lub CSV bez wysyłania danych.",
+  "features": [
+    "Trzy silniki decyzyjne w jednym narzędziu: równe losowanie 1/N, punktacja plusów i minusów z wagami oraz turniej pucharowy parami",
+    "Obsługa od 2 do 32 własnych opcji oraz 4 gotowe szablony na jedzenie, weekend, zadania i integrację zespołu",
+    "Paski prawdopodobieństwa na żywo oparte na skumulowanej sumie prefiksowej z wyszukiwaniem binarnym i 53-bitowym Web Crypto",
+    "Natychmiastowy test intuicji pozwalający zaakceptować wynik albo wykluczyć niechcianą opcję i wylosować ponownie",
+    "Lokalna historia decyzji, eksport TXT i CSV oraz prywatny link udostępniania w fragmencie hash URL bez serwera"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tryby Decyzji",
+      "value": "3 tryby (Równy, Ważony, Turniej pucharowy)"
+    },
+    {
+      "label": "Limit Opcji",
+      "value": "2 do 32 własnych propozycji + 4 szablony"
+    },
+    {
+      "label": "Silnik Losowania",
+      "value": "Próbkowanie z odrzuceniem Web Crypto i Fisher-Yates"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · Link hash, TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Dodaj 2 do 32 opcji lub wczytaj szablon",
+      "description": "Wpisz kandydatów wiersz po wierszu, wklej całą listę hurtowo albo kliknij jeden z 4 szablonów dla posiłków, planów weekendowych, zadań lub wyjścia zespołu."
+    },
+    {
+      "title": "Wybierz tryb równy, ważony lub turniej pucharowy",
+      "description": "Użyj losowania równego 1/N z opcją bez zwracania, przełącz na tryb ważony, aby ocenić plusy (1–10) i minusy (0–9) z paskami na żywo, lub uruchom turniej parami."
+    },
+    {
+      "title": "Wylosuj, sprawdź intuicję i zapisz dziennik",
+      "description": "Zaakceptuj zwycięzcę, jeśli czujesz ulgę, albo kliknij Wyklucz i losuj ponownie, gdy wahanie ujawnia ukrytą preferencję. Skopiuj prywatny link hash lub wyeksportuj TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Codzienne posiłki przez szybki wybór losowy",
+      "description": "Wypisz pobliskie restauracje, dania na wynos lub pomysły na kolację i uruchom losowanie 1/N bez zwracania, aby zakończyć długie dyskusje w kilka sekund."
+    },
+    {
+      "title": "Priorytety zadań jako decyzja ważona",
+      "description": "Oceń zaległe zadania pod kątem korzyści i wysiłku, by kluczowe punkty zyskały większe szanse na pasku prawdopodobieństwa przy zachowaniu sprawiedliwego rozstrzygnięcia."
+    },
+    {
+      "title": "Głosowania grupowe przez turniej pucharowy",
+      "description": "Rozlosuj drabinkę 4 do 32 filmów, gier lub miejsc wyjazdu algorytmem Fisher-Yates i rozstrzygaj pojedynki ręcznie albo kryptograficznym rzutem monetą przy remisie."
+    },
+    {
+      "title": "Plany weekendowe według plusy i minusy",
+      "description": "Zrównoważ budżet, czas dojazdu i atrakcyjność wpisując plusy (1–10) i minusy (0–9) każdej propozycji, a następnie zweryfikuj wynik testem intuicji."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak losowy decydent gwarantuje brak przekłamań losowania?",
+      "answer": "Każde losowanie równe wywołuje window.crypto.getRandomValues() z próbkowaniem z odrzuceniem dla dokładnych szans 1/N bez błędu modulo, a tryb ważony korzysta z 53-bitowej entropii Web Crypto i wyszukiwania binarnego po sumie prefiksowej."
+    },
+    {
+      "question": "Jak punkty plusów i minusów przekładają się na prawdopodobieństwo?",
+      "answer": "Bez ręcznej wagi każda opcja otrzymuje automatyczną wagę max(1, Plusy - Minusy + 1) dla Plusów 1–10 i Minusów 0–9. Jej dokładna szansa wygranej równa się jej wadze podzielonej przez sumę wszystkich aktywnych wag."
+    },
+    {
+      "question": "Jak działa turniej pucharowy parami z głosowaniem i monetą?",
+      "answer": "Turniej pucharowy tasuje aktywne opcje algorytmem Fisher-Yates, tworzy bezpośrednie pojedynki A kontra B i pozwala wyłaniać zwycięzców ręcznym kliknięciem lub kryptograficznym rzutem monetą aż do finałowego mistrza."
+    },
+    {
+      "question": "Do czego służy test intuicji po ogłoszeniu wyniku?",
+      "answer": "Test intuicji pojawia się zaraz po wskazaniu zwycięzcy, by wychwycić Twoją natychmiastową reakcję emocjonalną. Akceptacja zatwierdza wybór, a Wyklucz i losuj ponownie usuwa rozczarowującą opcję i odsłania prawdziwą preferencję."
+    },
+    {
+      "question": "Czy moje opcje lub udostępniane linki trafiają na serwer?",
+      "answer": "Wszystkie obliczenia, robocze zapisy w localStorage, dzienniki decyzji i eksporty TXT lub CSV działają wyłącznie w przeglądarce bez wysyłania danych na serwery. Linki udostępniania zapisują dane tylko w prywatnym fragmencie hash URL."
+    },
+    {
+      "question": "Ile opcji mogę porównywać jednocześnie w tym narzędziu?",
+      "answer": "W każdym trybie możesz wprowadzić od 2 do 32 opcji, wykluczać lub przywracać pojedyncze pozycje bez usuwania ich nazw oraz jednym kliknięciem przywrócić wszystkie wykluczone elementy."
+    }
+  ],
+  "guide": {
+    "title": "Poradnik: Losowanie Równe, Decyzja Ważona i Turniej Pucharowy",
+    "intro": "Różne wybory wymagają różnego poziomu analizy. Porównaj trzy modele matematyczne wbudowane w ten losowy decydent, aby dopasować liczbę opcji do wagi decyzji.",
+    "tableTitle": "Porównanie 3 Losowych i Półlosowych Trybów Decyzji",
+    "colMode": "Tryb Decyzji",
+    "colMechanism": "Kluczowy Mechanizm Matematyczny",
+    "colOptionRange": "Zalecana Liczba",
+    "colPreferenceInput": "Wpływ Preferencji",
+    "colBestFor": "Najlepsze Zastosowania",
+    "modes": {
+      "equal": {
+        "name": "Równe Losowanie 1/N",
+        "mechanism": "Próbkowanie z odrzuceniem Web Crypto z równym rozkładem 1/N",
+        "preferenceInput": "Brak (pełna neutralność)",
+        "bestFor": "Szybkie codzienne wybory, lunch i sprawiedliwa kolejność"
+      },
+      "weighted": {
+        "name": "Ważone Plusy i Minusy",
+        "mechanism": "Skumulowana suma prefiksowa z wyszukiwaniem binarnym O(log n) 53-bit",
+        "preferenceInput": "Średni (Plusy 1–10, Minusy 0–9 lub własna waga)",
+        "bestFor": "Priorytety zadań, kierunki podróży i losowania z preferencją"
+      },
+      "knockout": {
+        "name": "Turniej Pucharowy",
+        "mechanism": "Rozstawienie Fisher-Yates plus głos ręczny lub rzut monetą",
+        "preferenceInput": "Wysoki (hybrydowe porównania A kontra B)",
+        "bestFor": "Wyjścia zespołowe, wieczory filmowe i długie listy opcji"
+      }
+    },
+    "comparisonTitle": "Drobne Codzienne Wybory vs. Ważne Decyzje Zespołowe",
+    "lowStakesTitle": "Codzienne Wybory Niskiego Ryzyka (Równe 1/N + Test Intuicji)",
+    "lowStakesBody": "Gdy każda opcja jest dobra — jak wybór obiadu, treningu czy pierwszej książki — czysty przypadek 1/N ucina nadmierne analizowanie w kilka sekund. Połączenie go z testem intuicji szybko eliminuje niechciane trafienia bez żmudnych tabel.",
+    "highStakesTitle": "Propozycje Zespołu i Poważne Kompromisy (Ważony i Turniej)",
+    "highStakesBody": "Kiedy warianty różnią się kosztem, wysiłkiem lub poparciem grupy, ślepy traf bywa zbyt arbitralny. Losowanie ważone oddaje realne priorytety, a turniej pucharowy Fisher-Yates rozbija długie listy na przejrzyste pojedynki A kontra B.",
+    "algorithmPrivacyTitle": "Algorytmy Kryptograficzne i Lokalna Prywatność Bez Wysyłania",
+    "algorithmPrivacyBody": "Narzędzie nie korzysta z przewidywalnego Math.random() ani zewnętrznych API. Losowanie równe opiera się na próbkowaniu z odrzuceniem z crypto.getRandomValues(), losowanie ważone przeszukuje binarnie sumę prefiksową, a drabinka turniejowa powstaje z tasowania Fisher-Yates w pamięci lokalnej. Linki udostępniania również zachowują dane wyłącznie w fragmencie hash URL po stronie przeglądarki.",
+    "formulaEqualLabel": "Bezstronne losowanie Web Crypto 1/N",
+    "formulaWeightedLabel": "Wyszukiwanie binarne po sumie prefiksowej",
+    "formulaKnockoutLabel": "Równomierne rozstawienie drabinki",
+    "relatedToolsPrompt": "Potrzebujesz koła fortuny, rzutu monetą lub pełnej drabinki turniejowej?",
+    "linkWeightedPicker": "Losowanie Ważone",
+    "linkSpinWheel": "Koło Fortuny",
+    "linkYesNoWheel": "Koło Tak lub Nie",
+    "linkCoinFlip": "Rzut Monetą",
+    "linkBracketGenerator": "Generator Drabinki"
+  },
+  "ui": {
+    "modeSelectorLabel": "Tryb decyzji",
+    "activeCountSummary": "{active}/{total} aktywnych (maks. {max})",
+    "modeEqual": "Równe Losowanie",
+    "modeWeighted": "Plusy i Minusy",
+    "modeKnockout": "Turniej Pucharowy",
+    "modeEqualDesc": "Dokładne równe szanse 1/N",
+    "modeWeightedDesc": "Punktacja z paskami szans na żywo",
+    "modeKnockoutDesc": "Pojedynki A vs B z głosem lub monetą",
+    "templatesLabel": "Szybkie szablony",
+    "templateFood": "Co zjeść",
+    "templateWeekend": "Plan na weekend",
+    "templateTask": "Następne zadanie",
+    "templateTeam": "Wyjście zespołu",
+    "templateFoodItems": "Bar Ramen\nPizza z Pieca\nZestaw Sushi\nMiska Śródziemnomorska\nTacos na Ciepło",
+    "templateWeekendItems": "Szlak Nadmorski\nMuzeum Sztuki Nowoczesnej\nKawiarnia z Planszówkami\nOgród Botaniczny\nDomowy Maraton Filmowy",
+    "templateTaskItems": "Dokończ Propozycję Sprintu\nWyczyść Skrzynkę E-mail\nRefaktoryzuj Moduł Główny\nNapisz Notatki do Wydania\nSprawdź Pull Requesty",
+    "templateTeamItems": "Wyzwanie Escape Room\nWieczór Kręgli i Arcade\nWarsztaty Kulinarne\nPiknik w Parku\nWieczór Quizowy",
+    "bulkPasteToggle": "Wklej hurtowo",
+    "bulkPasteClose": "Ukryj wklejanie",
+    "bulkPasteLabel": "Wklej po jednej opcji w wierszu (do 32 pozycji)",
+    "bulkPastePlaceholder": "Opcja A\nOpcja B\nOpcja C\nOpcja D",
+    "bulkReplaceButton": "Zastąp listę",
+    "bulkAppendButton": "Dopisz na końcu",
+    "withoutReplacementLabel": "Wyklucz wylosowaną opcję (bez zwracania)",
+    "withoutReplacementHint": "Każdy wylosowany element zostaje skreślony, więc kolejne losowania obejmują tylko pozostałe opcje.",
+    "optionsHeading": "Lista kandydatów",
+    "restoreAllButton": "Przywróć {count} wykluczonych",
+    "optionNameAria": "Nazwa opcji {index}",
+    "optionPlaceholder": "Opcja {index}",
+    "eliminateOption": "Wyklucz",
+    "restoreOption": "Przywróć",
+    "removeOptionAria": "Usuń opcję {index}",
+    "prosLabel": "Plusy (1–10)",
+    "consLabel": "Minusy (0–9)",
+    "customWeightLabel": "Waga",
+    "autoWeightPlaceholder": "Auto",
+    "addOptionButton": "+ Dodaj opcję",
+    "shareLinkButton": "Kopiuj prywatny link",
+    "shareCopiedButton": "Link skopiowany!",
+    "actionEqualPick": "Wylosuj z Równą Szansą",
+    "actionWeightedPick": "Losuj z Wagami",
+    "actionStartBracket": "Rozpocznij Turniej",
+    "actionRestartBracket": "Przetasuj Drabinkę",
+    "rollingButton": "Losowanie…",
+    "rollingLabel": "Ocenianie opcji…",
+    "resultsHeading": "Wynik decyzji",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "winnerLabel": "Wybrana opcja",
+    "championLabel": "Zwycięzca turnieju",
+    "equalPickMeta": "1/{pool} · szansa {share}",
+    "weightedPickMeta": "waga {weight} / {total} · {share}",
+    "knockoutChampionMeta": "{entrants} opcji · {rounds} rund",
+    "knockoutRoundProgress": "Runda {round}/{totalRounds} · Mecz {match}/{matches}",
+    "knockoutContenderA": "Kandydat A",
+    "knockoutContenderB": "Kandydat B",
+    "knockoutVoteButton": "Kliknij, aby awansować →",
+    "knockoutCoinFlipButton": "Rzuć Monetą w Tym Pojedynku",
+    "coinDecidedNote": "Rzut monetą wskazał: {winner}",
+    "knockoutCompletedHeading": "Zakończone rundy",
+    "knockoutRoundBadge": "Runda {round}",
+    "knockoutByeLabel": "Wolny los",
+    "gutCheckTitle": "Test intuicji",
+    "gutCheckPrompt": "Jak reagujesz na ten wynik? Jeśli czujesz lekkie wahanie, wyklucz opcję i wylosuj ponownie, by odkryć swoją prawdziwą preferencję.",
+    "gutAcceptButton": "Zadowolony, akceptuję",
+    "gutEliminateRedrawButton": "Wahanie? Wyklucz i losuj znów",
+    "gutStatusPending": "Oczekuje",
+    "gutStatusAccepted": "Zaakceptowano",
+    "gutStatusEliminated": "Wykluczono",
+    "gutAcceptedNotice": "Zatwierdzono \"{winner}\" jako ostateczną decyzję.",
+    "gutEliminatedNotice": "Wykluczono \"{eliminated}\" po teście intuicji i wylosowano nową opcję.",
+    "gutBracketRestartNotice": "Wykluczono \"{eliminated}\" i przetasowano nową drabinkę z pozostałych opcji.",
+    "gutNoRemainingNotice": "Wykluczono \"{eliminated}\". Przywróć wykluczone opcje, aby losować dalej.",
+    "gutLastStandingMeta": "Ostatnia aktywna opcja",
+    "emptyState": "Dodaj od 2 do 32 opcji po lewej, wybierz tryb decyzji i kliknij przycisk, by rozstrzygnąć lokalnie.",
+    "historyTitle": "Dziennik decyzji",
+    "clearHistoryButton": "Wyczyść dziennik",
+    "historyEmpty": "Twoje ostatnie losowania i zwycięzcy turniejów pojawią się tutaj do podglądu lub eksportu CSV.",
+    "sharedLoadedNotice": "Wczytano opcje z prywatnego linku lokalnego.",
+    "shareCopiedNotice": "Prywatny link skopiowany! Opcje pozostają wyłącznie w fragmencie # adresu URL i nie są wysyłane.",
+    "errorBulkEmpty": "Wpisz przynajmniej jeden niepusty wiersz do importu.",
+    "errorNoActiveOptions": "Najpierw dodaj co najmniej jedną nazwaną aktywną opcję.",
+    "errorMinTwoActive": "Zostaw przynajmniej 2 nazwane aktywne opcje przed uruchomieniem tego trybu.",
+    "errorAllEliminated": "Wszystkie opcje są wykluczone. Przywróć je, aby losować ponownie.",
+    "errorShareInvalid": "Dodaj co najmniej 2 nazwane opcje, aby utworzyć link do udostępnienia.",
+    "exportCurrentWinner": "Bieżąca Decyzja",
+    "csvStep": "Lp.",
+    "csvTime": "Czas",
+    "csvMode": "Tryb",
+    "csvWinner": "Wybrana Opcja",
+    "csvDetail": "Szczegóły",
+    "csvGutCheck": "Test Intuicji"
+  }
+}

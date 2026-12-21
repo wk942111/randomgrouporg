@@ -1,0 +1,251 @@
+{
+  "name": "ランダム決定機",
+  "summary": "均等1/N安全抽選・メリットデメリット重み付け抽選・1対1トーナメント決定の3モードと直感チェックを搭載し、ブラウザ内完結で迷いを解消します。",
+  "seoKeywords": {
+    "primary": "ランダム決定機",
+    "secondary": [
+      "ランダム選択",
+      "重み付け抽選",
+      "トーナメント決定",
+      "メリットデメリット比較"
+    ]
+  },
+  "meta": {
+    "title": "ランダム決定機 — 重み付け抽選・トーナメント選択ツール",
+    "description": "無料のランダム決定機で均等1/N抽選、重み付け抽選、1対1勝ち抜き対戦をブラウザ内で実行。長所・短所の配点や直感チェック、CSV出力もすべてローカル完結でサーバー送信ゼロです。"
+  },
+  "title": "ランダム決定機",
+  "subtitle": "正確な1/N均等抽選、メリット・デメリット配点による重み付け抽選、1対1トーナメント方式で、日常の迷いからチーム合意まで数秒で決断できます。",
+  "sectionTitles": {
+    "quickFacts": "ランダム決定機の基本仕様",
+    "howTo": "ランダム選択と決断の進め方",
+    "useCases": "重み付け抽選・トーナメント決定の活用例",
+    "faq": "ランダム決定機のよくある質問"
+  },
+  "directAnswer": "ランダム決定機は均等1/N抽選、メリット・デメリット重み付け抽選、Fisher-Yatesトーナメントの3モードをブラウザ内で実行します。2〜32件の候補と4種の定番テンプレートに対応し、Web Crypto棄却サンプリングと直感チェック、CSV出力をサーバー送信ゼロで利用できます。",
+  "features": [
+    "3つの意思決定エンジンを統合：正確な1/N均等抽選、メリット・デメリット重み付け抽選、1対1トーナメント方式",
+    "2〜32件の自由な候補入力に加え、食事・週末の予定・優先タスク・チームイベントの4テンプレートを即座に読込",
+    "長所（1–10）と短所（0–9）から当選確率バーを自動算出し、累積和二分探索と53ビット乱数で公正抽選",
+    "結果直後に納得して確定するか、迷いを感じた候補を除外して即座に再抽選する直感チェック（Gut-Check）機能",
+    "ブラウザ内完結の決定履歴ログ、TXT・CSVエクスポート、サーバー未送信のURLハッシュ共有リンクに対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "決定モード",
+      "value": "3モード（均等・重み付け・トーナメント）"
+    },
+    {
+      "label": "候補数の上限",
+      "value": "2〜32件のカスタム候補 + 4種テンプレート"
+    },
+    {
+      "label": "抽選アルゴリズム",
+      "value": "Web Crypto棄却サンプリング・累積和二分探索・Fisher-Yates"
+    },
+    {
+      "label": "プライバシー・出力",
+      "value": "100%ブラウザ完結・URLハッシュ共有・TXT/CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "2〜32件の候補入力またはテンプレート読込",
+      "description": "候補を1件ずつ入力・一括貼り付けするか、食事・週末・タスク・チーム企画の4テンプレートを即座に読み込みます。"
+    },
+    {
+      "title": "均等・重み付け・トーナメントを選択",
+      "description": "均等1/N（非復元対応）、長所（1–10）・短所（0–9）で確率バーを表示する重み付け、1対1トーナメントから選びます。"
+    },
+    {
+      "title": "抽選・直感チェック・履歴保存",
+      "description": "納得すれば確定、迷えば除外して即再抽選。履歴はTXT・CSV出力やURLハッシュ共有に対応します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "ランチや日常のランダム選択",
+      "description": "飲食店やメニューを並べて均等1/N抽選（非復元）を使えば、迷いを数秒で解消できます。"
+    },
+    {
+      "title": "優先タスクの重み付け抽選",
+      "description": "効果と負担を採点して優先度の高い作業ほど当選確率を高め、先延ばしを素早く打開します。"
+    },
+    {
+      "title": "チーム企画のトーナメント決定",
+      "description": "4〜32件の候補をFisher-Yatesシャッフルで対戦表にし、手動投票とコイントスで優勝案を決めます。"
+    },
+    {
+      "title": "週末予定のメリットデメリット比較",
+      "description": "長所（1–10）と短所（0–9）で採点して抽選し、直感チェックで本音の満足度を確かめられます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム決定機はどうやって公平性を保証しますか？",
+      "answer": "均等モードはwindow.crypto.getRandomValues()の棄却サンプリングで正確な1/N確率を実現し、重み付けモードは53ビットWeb Crypto乱数と累積和二分探索を使います。"
+    },
+    {
+      "question": "長所・短所のスコアは確率にどう変換されますか？",
+      "answer": "カスタム重み未入力時は長所（1–10）と短所（0–9）からmax(1, 長所 - 短所 + 1)を自動計算し、各候補の重みを総重みで割って確率を算出します。"
+    },
+    {
+      "question": "トーナメント方式で手動投票とコイントスは併用できますか？",
+      "answer": "トーナメント方式はFisher-Yatesで対戦表を作り、各試合で手動クリックまたは暗号学的コイントスを自由に組み合わせて優勝まで進められます。"
+    },
+    {
+      "question": "直感チェック機能の役割は何ですか？",
+      "answer": "直感チェックは結果表示直後の反応を確認する機能です。納得すれば確定、違和感があれば除外して再抽選を押すことで本当に望む選択が見えてきます。"
+    },
+    {
+      "question": "候補リストや共有リンクはサーバーへ送信されますか？",
+      "answer": "乱数計算・localStorage保存・決定ログ・TXT/CSV出力はすべてブラウザ内のみで完結し送信ゼロです。共有リンクもURLハッシュ部分だけにデータを保持します。"
+    },
+    {
+      "question": "最大何件の候補を同時に比較できますか？",
+      "answer": "全モードで2〜32件の候補を扱え、ラベルを消さずに個別除外・復元や一括復元がワンクリックで行えます。"
+    }
+  ],
+  "guide": {
+    "title": "均等抽選・重み付け・トーナメント方式の選び方ガイド",
+    "intro": "決断の重要度や候補数に応じて最適なアルゴリズムは異なります。本ランダム決定機に搭載された3つの数理モデルを下の比較表で見比べ、目的に合う方式を選びましょう。",
+    "tableTitle": "3つのランダム・半ランダム意思決定モード比較表",
+    "colMode": "決定モード",
+    "colMechanism": "中核となる数理メカニズム",
+    "colOptionRange": "推奨候補数",
+    "colPreferenceInput": "主観的好みの反映度",
+    "colBestFor": "最適な利用シーン",
+    "modes": {
+      "equal": {
+        "name": "均等クイック抽選",
+        "mechanism": "Web Crypto棄却サンプリングによる厳密な1/N一様分布（非復元対応）",
+        "preferenceInput": "なし（完全中立）",
+        "bestFor": "低リスクな日常の選択、ランチ決め、公平な順番抽選"
+      },
+      "weighted": {
+        "name": "多軸スコア重み付け抽選",
+        "mechanism": "累積分布の累積和配列とO(log n)二分探索・53ビット安全乱数",
+        "preferenceInput": "中程度（長所1–10・短所0–9・カスタム重み）",
+        "bestFor": "タスク優先度付け、旅行先候補、傾きのある抽選"
+      },
+      "knockout": {
+        "name": "1対1トーナメント方式",
+        "mechanism": "Fisher-Yates無作為シード配置＋手動投票またはコイントス決着",
+        "preferenceInput": "高い（各試合でA/B直接比較）",
+        "bestFor": "チームイベント投票、映画・ゲーム選定、多数候補の絞り込み"
+      }
+    },
+    "comparisonTitle": "日常の小さな迷い vs. 重要なチーム合意での使い分け",
+    "lowStakesTitle": "日常の低コストな選択（均等抽選＋直感チェック）",
+    "lowStakesBody": "昼食や最初に読む本など、どの候補を選んでも失敗コストが小さい場面では、細かい配点に時間をかけるほど決断疲れが増します。均等1/N抽選で即座に1案を出し、直感チェックで気が進まない候補だけ除外するのが最も効率的です。",
+    "highStakesTitle": "重要なチーム方針と多角的比較（重み付け＆トーナメント）",
+    "highStakesBody": "予算や工数、メンバーの納得感が関わる場面では完全な運任せに抵抗が生まれます。重み付け抽選は長所・短所で合意を定量化しつつ膠着を崩せ、Fisher-Yatesトーナメントは膨大な候補を明快な2択対決へ分解して透明な合意形成を支えます。",
+    "algorithmPrivacyTitle": "暗号学的アルゴリズムとブラウザ完結・ゼロ送信プライバシー",
+    "algorithmPrivacyBody": "本ツールは予測可能なMath.random()や外部APIを一切使いません。均等抽選はcrypto.getRandomValues()の棄却サンプリングで正確な1/N確率を守り、重み付け抽選は累積和配列の二分探索を実行し、トーナメント対戦表はFisher-Yatesシャッフルでローカル生成します。候補リストや共有用URLハッシュも端末外へ送信されません。",
+    "formulaEqualLabel": "Web Crypto棄却サンプリング均等抽選",
+    "formulaWeightedLabel": "累積分布の累積和二分探索",
+    "formulaKnockoutLabel": "Fisher-Yates偏りなし対戦シャッフル",
+    "relatedToolsPrompt": "ルーレット演出、はい/いいえ判定、本格的な大会トーナメント表が必要ですか？",
+    "linkWeightedPicker": "重み付けランダム抽選",
+    "linkSpinWheel": "ルーレットメーカー",
+    "linkYesNoWheel": "はい/いいえルーレット",
+    "linkCoinFlip": "オンラインコイントス",
+    "linkBracketGenerator": "トーナメント表メーカー"
+  },
+  "ui": {
+    "modeSelectorLabel": "決定モードを選択",
+    "activeCountSummary": "有効 {active}/{total} 件（最大 {max}）",
+    "modeEqual": "均等クイック抽選",
+    "modeWeighted": "重み付け抽選",
+    "modeKnockout": "1対1トーナメント",
+    "modeEqualDesc": "正確な1/N一様ランダム抽選",
+    "modeWeightedDesc": "長所・短所スコアで確率を自動計算",
+    "modeKnockoutDesc": "1対1投票とコイントスで優勝決定",
+    "templatesLabel": "定番テンプレート",
+    "templateFood": "何を食べるか",
+    "templateWeekend": "週末の予定",
+    "templateTask": "優先タスク",
+    "templateTeam": "チーム企画",
+    "templateFoodItems": "本格ラーメン店\n薪窯ピッツァ\n寿司ランチ\n地中海ボウル\nスパイスカレー",
+    "templateWeekendItems": "海沿いハイキング\n現代美術館めぐり\nボードゲームカフェ\n植物園ピクニック\nおうち映画マラソン",
+    "templateTaskItems": "スプリント提案書を仕上げる\n未読メールを整理する\n中核モジュールをリファクタ\nリリースノートを作成する\nプルリクエストをレビューする",
+    "templateTeamItems": "リアル脱出ゲーム\nボウリング＆アーケード\n料理ワークショップ\n公園ピクニック会\nクイズナイトパーティー",
+    "bulkPasteToggle": "一括貼り付け",
+    "bulkPasteClose": "一括貼り付けを閉じる",
+    "bulkPasteLabel": "1行に1候補ずつ入力してください（最大32件）",
+    "bulkPastePlaceholder": "候補 A\n候補 B\n候補 C\n候補 D",
+    "bulkReplaceButton": "リストを置換",
+    "bulkAppendButton": "末尾に追加",
+    "withoutReplacementLabel": "非復元モード（当選候補を自動除外）",
+    "withoutReplacementHint": "一度選ばれた候補は自動で除外され、次回以降は残りの有効候補のみから抽選します。",
+    "optionsHeading": "候補リスト",
+    "restoreAllButton": "除外済みの {count} 件をすべて復元",
+    "optionNameAria": "{index}番目の候補名",
+    "optionPlaceholder": "候補 {index}",
+    "eliminateOption": "除外",
+    "restoreOption": "復元",
+    "removeOptionAria": "{index}番目の候補を削除",
+    "prosLabel": "長所 (1–10)",
+    "consLabel": "短所 (0–9)",
+    "customWeightLabel": "重み",
+    "autoWeightPlaceholder": "自動",
+    "addOptionButton": "+ 候補を追加",
+    "shareLinkButton": "プライベートリンクをコピー",
+    "shareCopiedButton": "リンクをコピーしました！",
+    "actionEqualPick": "均等ランダム抽選を実行",
+    "actionWeightedPick": "重み付け確率で抽選",
+    "actionStartBracket": "トーナメント対戦を開始",
+    "actionRestartBracket": "対戦表を再シャッフル",
+    "rollingButton": "抽選中…",
+    "rollingLabel": "候補を評価しています…",
+    "resultsHeading": "決定結果",
+    "copyButton": "コピー",
+    "copied": "コピー完了！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "winnerLabel": "選ばれた候補",
+    "championLabel": "トーナメント優勝",
+    "equalPickMeta": "1/{pool} ・確率 {share}",
+    "weightedPickMeta": "重み {weight} / {total} ・ {share}",
+    "knockoutChampionMeta": "{entrants} 件参加 ・ 全 {rounds} ラウンド",
+    "knockoutRoundProgress": "第 {round}/{totalRounds} ラウンド ・ 第 {match}/{matches} 試合",
+    "knockoutContenderA": "対戦候補 A",
+    "knockoutContenderB": "対戦候補 B",
+    "knockoutVoteButton": "クリックして勝ち抜け →",
+    "knockoutCoinFlipButton": "迷ったらコイントスでこの試合を決定",
+    "coinDecidedNote": "コイントスで勝ち抜け：{winner}",
+    "knockoutCompletedHeading": "完了したラウンド記録",
+    "knockoutRoundBadge": "第 {round} ラウンド",
+    "knockoutByeLabel": "不戦勝",
+    "gutCheckTitle": "直感チェック",
+    "gutCheckPrompt": "この結果を見てどう感じましたか？少しでも迷いや違和感があれば、この候補を除外して再抽選し、本当に望む選択を確かめましょう。",
+    "gutAcceptButton": "納得して確定",
+    "gutEliminateRedrawButton": "少し迷う → 除外して再抽選",
+    "gutStatusPending": "確認待ち",
+    "gutStatusAccepted": "確定済み",
+    "gutStatusEliminated": "除外して再抽選",
+    "gutAcceptedNotice": "「{winner}」を最終決定として確定しました。",
+    "gutEliminatedNotice": "直感チェックで「{eliminated}」を除外し、新しい候補を抽選しました。",
+    "gutBracketRestartNotice": "「{eliminated}」を除外し、残りの候補で新しい対戦表を作成しました。",
+    "gutNoRemainingNotice": "「{eliminated}」を除外しました。再抽選するには除外項目を復元してください。",
+    "gutLastStandingMeta": "最後に残った有効候補",
+    "emptyState": "左側に2〜32件の候補を入力して決定モードを選び、ボタンを押すとブラウザ内で即座に決断できます。",
+    "historyTitle": "決定履歴ログ",
+    "clearHistoryButton": "履歴をクリア",
+    "historyEmpty": "直近の抽選結果やトーナメント優勝者がここに記録され、振り返りやCSV出力に使えます。",
+    "sharedLoadedNotice": "ブラウザ専用のプライベート共有リンクから候補を読み込みました。",
+    "shareCopiedNotice": "プライベートリンクをコピーしました！候補はURLの#部分にのみ保持されサーバーへ送信されません。",
+    "errorBulkEmpty": "取り込む候補を1行以上入力してください。",
+    "errorNoActiveOptions": "名前のある有効候補を1件以上残してください。",
+    "errorMinTwoActive": "このモードを実行するには名前のある有効候補が2件以上必要です。",
+    "errorAllEliminated": "すべての候補が除外されています。再抽選するには復元してください。",
+    "errorShareInvalid": "共有リンクを作成するには名前のある候補が2件以上必要です。",
+    "exportCurrentWinner": "現在の決定結果",
+    "csvStep": "番号",
+    "csvTime": "時刻",
+    "csvMode": "モード",
+    "csvWinner": "決定候補",
+    "csvDetail": "詳細",
+    "csvGutCheck": "直感フィードバック"
+  }
+}

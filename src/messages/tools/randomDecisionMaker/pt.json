@@ -1,0 +1,251 @@
+{
+  "name": "Decisor Aleatório",
+  "summary": "Vença a indecisão com 3 modos locais no navegador: sorteio igualitário 1/N com Web Crypto, pontuação ponderada de prós e contras e chave eliminatória com teste de intuição.",
+  "seoKeywords": {
+    "primary": "decisor aleatório",
+    "secondary": [
+      "sorteador de escolhas",
+      "decisão ponderada",
+      "chave eliminatória",
+      "prós e contras"
+    ]
+  },
+  "meta": {
+    "title": "Decisor Aleatório — Decisão Ponderada e Chave Eliminatória",
+    "description": "Decisor aleatório gratuito com sorteio igualitário 1/N, pontuações ponderadas e chave eliminatória. Compare de 2 a 32 opções com teste de intuição."
+  },
+  "title": "Decisor Aleatório",
+  "subtitle": "Resolva dilemas do dia a dia ou votações em equipe com sorteios 1/N exatos, probabilidades ponderadas por prós e contras ou torneios eliminatórios no navegador.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Decisor Aleatório",
+    "howTo": "Como Usar o Sorteador de Escolhas",
+    "useCases": "Cenários de Decisão Ponderada e Chave Eliminatória",
+    "faq": "Perguntas Frequentes sobre o Decisor Aleatório"
+  },
+  "directAnswer": "Um decisor aleatório elimina a indecisão usando 3 modos locais no navegador: sorteio igualitário 1/N via Web Crypto, decisão ponderada por prós e contras e chave eliminatória Fisher-Yates. Insira de 2 a 32 opções, teste sua intuição eliminando resultados hesitantes e exporte logs em TXT ou CSV sem envio a servidores.",
+  "features": [
+    "Três motores de decisão integrados: sorteio igualitário 1/N, pontuação ponderada de prós e contras e chave eliminatória um contra um",
+    "Suporte para 2 a 32 opções personalizadas mais 4 modelos prontos para refeições, fim de semana, tarefas e eventos de equipe",
+    "Barras de probabilidade em tempo real calculadas por soma de prefixos cumulativa com busca binária e entropia Web Crypto de 53 bits",
+    "Teste de intuição imediato para aceitar o vencedor ou eliminar uma escolha hesitante e sortear novamente na hora",
+    "Histórico local de decisões, exportação TXT/CSV e compartilhamento por link privado no fragmento hash da URL sem servidor"
+  ],
+  "quickFacts": [
+    {
+      "label": "Modos de Decisão",
+      "value": "3 modos (Igualitário, Ponderado, Eliminatório)"
+    },
+    {
+      "label": "Capacidade de Opções",
+      "value": "2 a 32 opções personalizadas + 4 modelos"
+    },
+    {
+      "label": "Motor Aleatório",
+      "value": "Amostragem por rejeição Web Crypto e Fisher-Yates"
+    },
+    {
+      "label": "Privacidade e Exportação",
+      "value": "100% local no navegador · Link hash, TXT e CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Adicione 2 a 32 opções ou carregue um modelo",
+      "description": "Digite cada alternativa, cole uma lista em lote ou carregue um dos 4 modelos para refeições, fim de semana, tarefas ou eventos."
+    },
+    {
+      "title": "Escolha sorteio igualitário, ponderado ou eliminatório",
+      "description": "Use o modo Igualitário 1/N (com ou sem reposição), dê notas de prós (1–10) e contras (0–9) no Ponderado, ou abra uma chave eliminatória."
+    },
+    {
+      "title": "Sorteie, teste a intuição e exporte",
+      "description": "Confirme se gostar do resultado ou clique em Excluir e sortear de novo para revelar sua preferência real. Copie o link hash privado ou exporte TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Refeições diárias com sorteador de escolhas",
+      "description": "Liste restaurantes ou receitas e rode um sorteio 1/N sem reposição para encerrar a dúvida em segundos."
+    },
+    {
+      "title": "Priorização de tarefas via decisão ponderada",
+      "description": "Pontue tarefas por benefício e esforço para que prioridades ganhem maiores chances enquanto o sorteio vence a procrastinação."
+    },
+    {
+      "title": "Votações de equipe em chave eliminatória",
+      "description": "Embaralhe 4 a 32 ideias com Fisher-Yates e decida cada duelo por voto manual ou cara ou coroa criptográfico."
+    },
+    {
+      "title": "Planos de fim de semana por prós e contras",
+      "description": "Equilibre custo e diversão com prós (1–10) e contras (0–9) e confirme o vencedor pelo teste de intuição."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o decisor aleatório garante resultados sem viés?",
+      "answer": "Cada sorteio igualitário chama window.crypto.getRandomValues() com amostragem por rejeição para assegurar probabilidade exata de 1/N sem viés de módulo, enquanto o modo ponderado utiliza entropia Web Crypto de 53 bits com busca binária sobre soma de prefixos."
+    },
+    {
+      "question": "Como as notas de prós e contras viram probabilidades ponderadas?",
+      "answer": "Quando o peso personalizado fica em branco, cada opção recebe peso automático igual a max(1, Prós - Contras + 1) com Prós de 1 a 10 e Contras de 0 a 9. A probabilidade exata de cada item corresponde ao seu peso dividido pela soma dos pesos ativos."
+    },
+    {
+      "question": "Como funciona o modo de chave eliminatória um contra um?",
+      "answer": "A chave eliminatória embaralha todas as opções ativas pelo algoritmo Fisher-Yates, organiza confrontos diretos A contra B e permite avançar vencedores por clique manual ou por cara ou coroa criptográfico até definir o campeão final."
+    },
+    {
+      "question": "Para que serve o teste de intuição após o sorteio?",
+      "answer": "O teste de intuição aparece logo após o resultado para capturar sua reação emocional imediata. Aceitar confirma a escolha definitiva, enquanto clicar em Excluir e sortear de novo remove a opção desconfortável e revela o que você realmente prefere."
+    },
+    {
+      "question": "Minhas opções ou links compartilhados são enviados para algum servidor?",
+      "answer": "Todos os cálculos, rascunhos no localStorage, registros de decisão e exportações TXT ou CSV executam apenas no seu navegador sem nenhum envio a servidores. Os links compartilháveis gravam os dados somente no fragmento hash privado da URL, que navegadores nunca enviam ao servidor."
+    },
+    {
+      "question": "Quantas opções posso comparar ao mesmo tempo nesta ferramenta?",
+      "answer": "Qualquer modo aceita entre 2 e 32 opções simultâneas, permitindo excluir ou restaurar alternativas individuais sem apagar o texto e reabrir todas as opções excluídas em um clique para novas rodadas."
+    }
+  ],
+  "guide": {
+    "title": "Guia de Escolha: Sorteio Igualitário, Ponderado e Chave Eliminatória",
+    "intro": "Cada dilema pede um nível diferente de estrutura. Compare os três modelos matemáticos deste decisor aleatório para combinar a quantidade de candidatos com o grau de preferência envolvido.",
+    "tableTitle": "Comparativo dos 3 Modos Aleatórios e Semialeatórios de Decisão",
+    "colMode": "Modo de Decisão",
+    "colMechanism": "Mecanismo Matemático Central",
+    "colOptionRange": "Opções Ideais",
+    "colPreferenceInput": "Peso da Preferência",
+    "colBestFor": "Melhores Cenários",
+    "modes": {
+      "equal": {
+        "name": "Sorteio Igualitário",
+        "mechanism": "Amostragem por rejeição Web Crypto com probabilidade uniforme 1/N",
+        "preferenceInput": "Nenhuma (totalmente neutro)",
+        "bestFor": "Desempates rápidos, almoço e ordem justa de turnos"
+      },
+      "weighted": {
+        "name": "Ponderado Prós e Contras",
+        "mechanism": "Soma de prefixos cumulativa com busca binária O(log n) em 53 bits",
+        "preferenceInput": "Média (Prós 1–10, Contras 0–9 ou peso próprio)",
+        "bestFor": "Prioridades de trabalho, viagens e sorteios com tendências"
+      },
+      "knockout": {
+        "name": "Chave Eliminatória",
+        "mechanism": "Chaveamento Fisher-Yates com votação manual ou cara ou coroa",
+        "preferenceInput": "Alta (híbrido humano e aleatório por duelo)",
+        "bestFor": "Passeios de equipe, noites de filme e listas extensas"
+      }
+    },
+    "comparisonTitle": "Escolhas Cotidianas Simples vs. Decisões Importantes em Grupo",
+    "lowStakesTitle": "Dilemas Cotidianos de Baixo Risco (Igualitário + Intuição)",
+    "lowStakesBody": "Quando todas as alternativas são aceitáveis — como decidir onde almoçar, qual treino fazer ou qual série começar — a aleatoriedade 1/N corta o excesso de análise em segundos. Somar o sorteio imediato ao teste de intuição expõe rejeições ocultas sem perder tempo com planilhas complexas.",
+    "highStakesTitle": "Propostas de Equipe e Escolhas Estratégicas (Ponderado e Eliminatório)",
+    "highStakesBody": "Quando há diferenças reais de custo, esforço ou consenso, o puro acaso parece arbitrário. O sorteio ponderado respeita prioridades reais sem travar o grupo, enquanto a chave eliminatória Fisher-Yates divide listas grandes em duelos A contra B fáceis de votar com transparência.",
+    "algorithmPrivacyTitle": "Algoritmos Criptográficos e Privacidade Local Sem Envio ao Servidor",
+    "algorithmPrivacyBody": "Esta ferramenta nunca usa Math.random() previsível nem APIs remotas. O modo igualitário usa amostragem por rejeição com crypto.getRandomValues(), o modo ponderado consulta uma soma de prefixos por busca binária e o torneio usa embaralhamento Fisher-Yates totalmente na memória local. Até os links compartilhados mantêm as opções apenas no fragmento hash da URL, garantindo zero upload.",
+    "formulaEqualLabel": "Sorteio uniforme Web Crypto sem viés",
+    "formulaWeightedLabel": "Busca binária em soma de prefixos",
+    "formulaKnockoutLabel": "Embaralhamento uniforme da chave",
+    "relatedToolsPrompt": "Precisa de roleta visual, cara ou coroa ou tabela completa de torneio?",
+    "linkWeightedPicker": "Sorteador Ponderado",
+    "linkSpinWheel": "Roleta Aleatória",
+    "linkYesNoWheel": "Roleta Sim ou Não",
+    "linkCoinFlip": "Cara ou Coroa",
+    "linkBracketGenerator": "Gerador de Chaveamento"
+  },
+  "ui": {
+    "modeSelectorLabel": "Modo de decisão",
+    "activeCountSummary": "{active}/{total} ativas (máx. {max})",
+    "modeEqual": "Sorteio Igualitário",
+    "modeWeighted": "Prós e Contras",
+    "modeKnockout": "Chave Eliminatória",
+    "modeEqualDesc": "Chance exata 1/N sem viés",
+    "modeWeightedDesc": "Pontue prós e contras com odds ao vivo",
+    "modeKnockoutDesc": "Duelos manuais e cara ou coroa",
+    "templatesLabel": "Modelos rápidos",
+    "templateFood": "O que comer",
+    "templateWeekend": "Fim de semana",
+    "templateTask": "Próxima tarefa",
+    "templateTeam": "Evento de equipe",
+    "templateFoodItems": "Lámen Artesanal\nPizza no Forno a Lenha\nCombinado de Sushi\nBowl Mediterrâneo\nHambúrguer na Brasa",
+    "templateWeekendItems": "Trilha Costeira\nMuseu de Arte Moderna\nCafé de Jogos de Tabuleiro\nJardim Botânico\nMaratona de Filmes em Casa",
+    "templateTaskItems": "Finalizar Proposta da Sprint\nZerar Caixa de Entrada\nRefatorar Módulo Principal\nEscrever Notas de Versão\nRevisar Pull Requests",
+    "templateTeamItems": "Desafio de Escape Room\nNoite de Boliche e Arcade\nOficina de Culinária\nPiquenique no Parque\nNoite de Quiz em Equipe",
+    "bulkPasteToggle": "Colar em lote",
+    "bulkPasteClose": "Fechar colagem",
+    "bulkPasteLabel": "Cole uma opção por linha (até 32 escolhas)",
+    "bulkPastePlaceholder": "Opção A\nOpção B\nOpção C\nOpção D",
+    "bulkReplaceButton": "Substituir lista",
+    "bulkAppendButton": "Adicionar ao fim",
+    "withoutReplacementLabel": "Eliminar opção sorteada (sem reposição)",
+    "withoutReplacementHint": "Cada opção sorteada é riscada automaticamente para que os próximos sorteios usem apenas as restantes.",
+    "optionsHeading": "Opções candidatas",
+    "restoreAllButton": "Restaurar {count} excluídas",
+    "optionNameAria": "Nome da opção {index}",
+    "optionPlaceholder": "Opção {index}",
+    "eliminateOption": "Excluir",
+    "restoreOption": "Restaurar",
+    "removeOptionAria": "Remover opção {index}",
+    "prosLabel": "Prós (1–10)",
+    "consLabel": "Contras (0–9)",
+    "customWeightLabel": "Peso",
+    "autoWeightPlaceholder": "Auto",
+    "addOptionButton": "+ Adicionar opção",
+    "shareLinkButton": "Copiar link privado",
+    "shareCopiedButton": "Link privado copiado!",
+    "actionEqualPick": "Sortear com Chance Igual",
+    "actionWeightedPick": "Sortear por Peso",
+    "actionStartBracket": "Iniciar Chave Eliminatória",
+    "actionRestartBracket": "Reembaralhar Chave",
+    "rollingButton": "Decidindo…",
+    "rollingLabel": "Avaliando opções…",
+    "resultsHeading": "Resultado da decisão",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "winnerLabel": "Escolha selecionada",
+    "championLabel": "Campeã da chave",
+    "equalPickMeta": "1/{pool} · {share} de chance",
+    "weightedPickMeta": "peso {weight} / {total} · {share}",
+    "knockoutChampionMeta": "{entrants} opções · {rounds} rodadas",
+    "knockoutRoundProgress": "Rodada {round}/{totalRounds} · Duelo {match}/{matches}",
+    "knockoutContenderA": "Candidata A",
+    "knockoutContenderB": "Candidata B",
+    "knockoutVoteButton": "Clique para avançar →",
+    "knockoutCoinFlipButton": "Jogar Cara ou Coroa Neste Duelo",
+    "coinDecidedNote": "Cara ou coroa avançou: {winner}",
+    "knockoutCompletedHeading": "Rodadas concluídas",
+    "knockoutRoundBadge": "Rodada {round}",
+    "knockoutByeLabel": "Avanço direto",
+    "gutCheckTitle": "Teste de intuição",
+    "gutCheckPrompt": "Como você se sentiu com esse resultado? Se bateu uma leve hesitação, exclua a opção e sorteie de novo para descobrir sua preferência real.",
+    "gutAcceptButton": "Satisfeito, aceitar",
+    "gutEliminateRedrawButton": "Hesitante? Excluir e sortear de novo",
+    "gutStatusPending": "Pendente",
+    "gutStatusAccepted": "Aceita",
+    "gutStatusEliminated": "Excluída",
+    "gutAcceptedNotice": "\"{winner}\" foi confirmada como decisão final.",
+    "gutEliminatedNotice": "\"{eliminated}\" foi excluída pelo teste de intuição e uma nova opção foi sorteada.",
+    "gutBracketRestartNotice": "\"{eliminated}\" foi excluída e a chave foi reembaralhada com as opções restantes.",
+    "gutNoRemainingNotice": "\"{eliminated}\" foi excluída. Restaure opções excluídas para sortear novamente.",
+    "gutLastStandingMeta": "Última opção ativa restante",
+    "emptyState": "Adicione de 2 a 32 opções à esquerda, escolha o modo de decisão e clique no botão para decidir localmente.",
+    "historyTitle": "Histórico de decisões",
+    "clearHistoryButton": "Limpar histórico",
+    "historyEmpty": "Seus sorteios recentes e campeãs de torneio aparecerão aqui para revisão rápida ou exportação CSV.",
+    "sharedLoadedNotice": "Opções carregadas a partir de um link privado local.",
+    "shareCopiedNotice": "Link privado copiado! As opções ficam apenas no fragmento # da URL e nunca são enviadas ao servidor.",
+    "errorBulkEmpty": "Digite pelo menos uma linha não vazia para importar.",
+    "errorNoActiveOptions": "Adicione ao menos uma opção ativa com nome primeiro.",
+    "errorMinTwoActive": "Mantenha pelo menos 2 opções ativas nomeadas para usar este modo.",
+    "errorAllEliminated": "Todas as opções estão excluídas. Restaure-as para sortear novamente.",
+    "errorShareInvalid": "Adicione pelo menos 2 opções nomeadas para gerar um link compartilhável.",
+    "exportCurrentWinner": "Decisão Atual",
+    "csvStep": "Registro",
+    "csvTime": "Hora",
+    "csvMode": "Modo",
+    "csvWinner": "Opção Escolhida",
+    "csvDetail": "Detalhes",
+    "csvGutCheck": "Intuição"
+  }
+}

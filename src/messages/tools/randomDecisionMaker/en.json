@@ -1,0 +1,251 @@
+{
+  "name": "Random Decision Maker",
+  "summary": "Break choice overload with 3 browser-local modes: equal 1/N Web Crypto picks, weighted pros-and-cons scoring, and pairwise knockout brackets with a gut-check prompt.",
+  "seoKeywords": {
+    "primary": "random decision maker",
+    "secondary": [
+      "random choice picker",
+      "weighted decision maker",
+      "knockout bracket decision",
+      "pros and cons picker"
+    ]
+  },
+  "meta": {
+    "title": "Random Decision Maker — Weighted & Bracket Choice Picker",
+    "description": "Free random decision maker with equal 1/N Web Crypto draws, custom scores, and knockout bracket decision rounds. Test gut feelings locally in your browser."
+  },
+  "title": "Random Decision Maker",
+  "subtitle": "Resolve everyday dilemmas or team votes using exact 1/N equal draws, pros-and-cons weighted odds, or head-to-head knockout brackets directly in your browser.",
+  "sectionTitles": {
+    "quickFacts": "Random Decision Maker Specifications",
+    "howTo": "How to Use the Random Choice Picker",
+    "useCases": "Weighted Decision Maker & Bracket Scenarios",
+    "faq": "Random Decision Maker Frequently Asked Questions"
+  },
+  "directAnswer": "A random decision maker breaks choice paralysis using 3 browser-local modes: equal 1/N Web Crypto picks, weighted pros and cons scoring, and Fisher-Yates knockout brackets. Enter 2 to 32 options, test gut feelings by eliminating hesitant picks, and export decision logs locally with zero server uploads.",
+  "features": [
+    "Three decision engines in one tool: equal 1/N quick pick, weighted pros-and-cons scoring, and pairwise knockout brackets",
+    "Support for 2 to 32 custom options plus 4 instant templates for meals, weekend plans, tasks, and team outings",
+    "Real-time probability bars powered by cumulative prefix-sum binary search and 53-bit Web Crypto entropy",
+    "Interactive gut-check prompt to accept a winner or eliminate hesitant picks and redraw immediately",
+    "Browser-local decision history log, TXT and CSV export, and private URL hash sharing without server storage"
+  ],
+  "quickFacts": [
+    {
+      "label": "Decision Modes",
+      "value": "3 modes (Equal, Weighted, Knockout)"
+    },
+    {
+      "label": "Option Capacity",
+      "value": "2 to 32 custom choices + 4 templates"
+    },
+    {
+      "label": "Random Engine",
+      "value": "Web Crypto rejection sampling & Fisher-Yates"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · Hash link, TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Add 2 to 32 options or load a template",
+      "description": "Type your candidate choices one by one, paste a multi-line list in bulk, or load one of the 4 built-in presets for meals, weekend trips, daily tasks, or team activities."
+    },
+    {
+      "title": "Select equal, weighted, or knockout mode",
+      "description": "Use Equal Pick for pure 1/N fairness with optional elimination, switch to Weighted Mode to rate pros (1–10) and cons (0–9) with live share bars, or launch a pairwise knockout bracket."
+    },
+    {
+      "title": "Draw, run the gut-check prompt, and save",
+      "description": "Accept the picked option if it feels right, or click Eliminate & Redraw when hesitation reveals hidden preferences. Copy a private hash share link or export your decision log as TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daily meals & random choice picker",
+      "description": "List nearby lunch spots, takeout cuisines, or dinner recipes and run an equal 1/N draw with optional elimination so friends stop debating for twenty minutes and eat on time."
+    },
+    {
+      "title": "Task triage with a weighted decision maker",
+      "description": "Score competing projects or errands by pros and cons so high-impact tasks earn larger probability bars while still letting a fair weighted draw break deadlocks quickly."
+    },
+    {
+      "title": "Group outings via knockout bracket decision",
+      "description": "Seed 4 to 32 movie nights, offsite venues, or game titles with Fisher-Yates shuffling, then vote head-to-head or flip a cryptographic coin whenever the room splits evenly."
+    },
+    {
+      "title": "Weekend plans with a pros and cons picker",
+      "description": "Balance budget, travel time, and excitement by entering pros (1–10) and cons (0–9) for every trip idea, then use the gut-check prompt to verify whether the winning pick truly excites you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random decision maker guarantee unbiased results?",
+      "answer": "Every equal pick calls window.crypto.getRandomValues() with rejection sampling to guarantee exact 1/N odds without modulo bias, while weighted picks use 53-bit Web Crypto entropy over a cumulative prefix-sum binary search."
+    },
+    {
+      "question": "How do pros and cons scores convert into weighted probabilities?",
+      "answer": "Each option's automatic weight equals max(1, Pros - Cons + 1) using Pros from 1 to 10 and Cons from 0 to 9, unless you type a custom weight. Its selection share equals its weight divided by the sum of all active weights."
+    },
+    {
+      "question": "How does the pairwise knockout bracket decision mode work?",
+      "answer": "Knockout mode shuffles all active choices with the Fisher-Yates algorithm, pairs contenders into head-to-head matchups, and lets you advance winners manually or via a cryptographic coin flip until one champion remains."
+    },
+    {
+      "question": "What is the gut-check prompt and why is it useful?",
+      "answer": "The gut-check prompt appears right after a winner is revealed so you can notice your immediate emotional reaction. Accepting confirms satisfaction, while clicking Eliminate & Redraw removes a disappointing pick and surfaces what you truly prefer."
+    },
+    {
+      "question": "Are my options or shared links sent to a server?",
+      "answer": "All calculations, localStorage drafts, decision logs, and TXT or CSV exports run exclusively inside your browser with zero server uploads. Shared links store encoded options only in the private URL hash fragment, which browsers never send to servers."
+    },
+    {
+      "question": "How many options can I compare at once in this tool?",
+      "answer": "You can enter between 2 and 32 options in any mode, toggle individual exclusions without deleting labels, and restore eliminated choices at any time to rerun fresh rounds."
+    }
+  ],
+  "guide": {
+    "title": "Equal Pick, Weighted & Knockout Bracket Decision Guide",
+    "intro": "Different choices call for different levels of structure. Compare the three mathematical models inside this random decision maker to match your candidate count and preference depth.",
+    "tableTitle": "3 Random & Semi-Random Decision Modes Comparison",
+    "colMode": "Decision Mode",
+    "colMechanism": "Core Mathematical Mechanism",
+    "colOptionRange": "Ideal Options",
+    "colPreferenceInput": "Preference Weighting",
+    "colBestFor": "Best Scenarios",
+    "modes": {
+      "equal": {
+        "name": "Equal Random Pick",
+        "mechanism": "Web Crypto rejection sampling with exact 1/N uniform probability",
+        "preferenceInput": "None (purely neutral)",
+        "bestFor": "Fast low-stakes ties, lunch spots, and fair turn order"
+      },
+      "weighted": {
+        "name": "Weighted Pros & Cons",
+        "mechanism": "Cumulative distribution prefix sum with O(log n) binary search",
+        "preferenceInput": "Medium (Pros 1–10, Cons 0–9, or custom weight)",
+        "bestFor": "Task priorities, travel options, and skewed preference draws"
+      },
+      "knockout": {
+        "name": "Pairwise Knockout Bracket",
+        "mechanism": "Fisher-Yates seeded bracket with manual votes or coin-flip tiebreakers",
+        "preferenceInput": "High (head-to-head human & random hybrid)",
+        "bestFor": "Team outings, movie nights, and narrowing large shortlists"
+      }
+    },
+    "comparisonTitle": "Low-Stakes Daily Choices vs. High-Stakes Group Decisions",
+    "lowStakesTitle": "Everyday Trivial Choices (Equal Pick + Gut Check)",
+    "lowStakesBody": "When every candidate is acceptable—such as picking lunch, a workout routine, or which chapter to read first—equal 1/N randomness eliminates overthinking in seconds. Pairing an instant draw with the gut-check prompt quickly exposes hidden reluctance without wasting effort on complex scoring sheets.",
+    "highStakesTitle": "Team Proposals & Important Trade-Offs (Weighted & Knockout)",
+    "highStakesBody": "When options differ in cost, effort, or group buy-in, pure chance can feel arbitrary. Weighted pros-and-cons draws preserve serendipity while honoring real priorities, whereas a Fisher-Yates knockout bracket breaks overwhelming lists into simple A-versus-B comparisons that teams can vote on transparently.",
+    "algorithmPrivacyTitle": "Cryptographic Algorithms & Zero-Upload Browser Privacy",
+    "algorithmPrivacyBody": "This tool never relies on predictable Math.random() calls or remote APIs. Equal draws use crypto.getRandomValues() rejection sampling, weighted draws evaluate a cumulative prefix-sum array via binary search, and knockout seeding runs an unbiased Fisher-Yates shuffle entirely in local memory. Even shareable links keep encoded options inside the client-side URL hash fragment so personal dilemmas never leave your device.",
+    "formulaEqualLabel": "Unbiased Web Crypto uniform draw",
+    "formulaWeightedLabel": "Prefix-sum binary search lookup",
+    "formulaKnockoutLabel": "Uniform random bracket seeding",
+    "relatedToolsPrompt": "Need a spinning wheel, coin flip, or full tournament tree?",
+    "linkWeightedPicker": "Weighted Random Picker",
+    "linkSpinWheel": "Spin the Wheel",
+    "linkYesNoWheel": "Yes or No Wheel",
+    "linkCoinFlip": "Flip a Coin",
+    "linkBracketGenerator": "Bracket Generator"
+  },
+  "ui": {
+    "modeSelectorLabel": "Decision mode",
+    "activeCountSummary": "{active}/{total} active (max {max})",
+    "modeEqual": "Equal Pick",
+    "modeWeighted": "Weighted Pros & Cons",
+    "modeKnockout": "Knockout Bracket",
+    "modeEqualDesc": "Exact 1/N unbiased draw",
+    "modeWeightedDesc": "Score pros & cons for live odds",
+    "modeKnockoutDesc": "Head-to-head voting & coin flips",
+    "templatesLabel": "Quick templates",
+    "templateFood": "What to eat",
+    "templateWeekend": "Weekend plans",
+    "templateTask": "Next task",
+    "templateTeam": "Team outing",
+    "templateFoodItems": "Ramen Bar\nWood-Fired Pizza\nSushi Bento\nMediterranean Bowl\nTaco Truck",
+    "templateWeekendItems": "Coastal Hiking Trail\nModern Art Museum\nBoard Game Cafe\nBotanical Garden\nHome Movie Marathon",
+    "templateTaskItems": "Finish Sprint Proposal\nClear Inbox Zero\nRefactor Core Module\nWrite Release Notes\nReview Pull Requests",
+    "templateTeamItems": "Escape Room Challenge\nBowling & Arcade Night\nCooking Class Workshop\nOutdoor Park Picnic\nTrivia Night Lounge",
+    "bulkPasteToggle": "Bulk paste",
+    "bulkPasteClose": "Hide bulk paste",
+    "bulkPasteLabel": "Paste one option per line (up to 32 choices)",
+    "bulkPastePlaceholder": "Option A\nOption B\nOption C\nOption D",
+    "bulkReplaceButton": "Replace list",
+    "bulkAppendButton": "Append options",
+    "withoutReplacementLabel": "Eliminate picked option (without replacement)",
+    "withoutReplacementHint": "Each drawn option is automatically crossed out so subsequent draws pick only from remaining choices.",
+    "optionsHeading": "Candidate options",
+    "restoreAllButton": "Restore {count} excluded",
+    "optionNameAria": "Option {index} name",
+    "optionPlaceholder": "Option {index}",
+    "eliminateOption": "Exclude",
+    "restoreOption": "Restore",
+    "removeOptionAria": "Remove option {index}",
+    "prosLabel": "Pros (1–10)",
+    "consLabel": "Cons (0–9)",
+    "customWeightLabel": "Weight",
+    "autoWeightPlaceholder": "Auto",
+    "addOptionButton": "+ Add option",
+    "shareLinkButton": "Copy private link",
+    "shareCopiedButton": "Private link copied!",
+    "actionEqualPick": "Pick Equal Random Winner",
+    "actionWeightedPick": "Draw Weighted Winner",
+    "actionStartBracket": "Start Knockout Bracket",
+    "actionRestartBracket": "Reshuffle Knockout Bracket",
+    "rollingButton": "Deciding…",
+    "rollingLabel": "Evaluating options…",
+    "resultsHeading": "Decision result",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "winnerLabel": "Selected choice",
+    "championLabel": "Knockout champion",
+    "equalPickMeta": "1/{pool} · {share} odds",
+    "weightedPickMeta": "w={weight} / {total} · {share} odds",
+    "knockoutChampionMeta": "{entrants} entrants · {rounds} rounds",
+    "knockoutRoundProgress": "Round {round}/{totalRounds} · Match {match}/{matches}",
+    "knockoutContenderA": "Contender A",
+    "knockoutContenderB": "Contender B",
+    "knockoutVoteButton": "Click to advance →",
+    "knockoutCoinFlipButton": "Flip Coin to Decide This Match",
+    "coinDecidedNote": "Coin flip advanced: {winner}",
+    "knockoutCompletedHeading": "Completed rounds",
+    "knockoutRoundBadge": "Round {round}",
+    "knockoutByeLabel": "Bye",
+    "gutCheckTitle": "Gut-check prompt",
+    "gutCheckPrompt": "How do you feel about this pick? If you feel a slight hesitation, exclude it and redraw to uncover your true preference.",
+    "gutAcceptButton": "Happy with this pick",
+    "gutEliminateRedrawButton": "Hesitant? Exclude & redraw",
+    "gutStatusPending": "Pending",
+    "gutStatusAccepted": "Accepted",
+    "gutStatusEliminated": "Excluded",
+    "gutAcceptedNotice": "Confirmed \"{winner}\" as your final decision.",
+    "gutEliminatedNotice": "Excluded \"{eliminated}\" based on your gut check and drew a fresh option.",
+    "gutBracketRestartNotice": "Excluded \"{eliminated}\" and reshuffled a new bracket with the remaining choices.",
+    "gutNoRemainingNotice": "Excluded \"{eliminated}\". Restore excluded options to draw again.",
+    "gutLastStandingMeta": "Last active option remaining",
+    "emptyState": "Add 2 to 32 options on the left, pick your decision mode, and click the button to break choice paralysis locally.",
+    "historyTitle": "Decision log",
+    "clearHistoryButton": "Clear log",
+    "historyEmpty": "Your recent draws and knockout champions will appear here for quick review or CSV export.",
+    "sharedLoadedNotice": "Loaded options from a private browser-only link.",
+    "shareCopiedNotice": "Private link copied! Options stay inside the URL # fragment and are never uploaded.",
+    "errorBulkEmpty": "Enter at least one non-empty line to import.",
+    "errorNoActiveOptions": "Add at least one active option with a name first.",
+    "errorMinTwoActive": "Keep at least 2 named active options before running this mode.",
+    "errorAllEliminated": "All options are currently excluded. Restore them to draw again.",
+    "errorShareInvalid": "Add at least 2 named options to generate a shareable link.",
+    "exportCurrentWinner": "Current Decision",
+    "csvStep": "Entry",
+    "csvTime": "Time",
+    "csvMode": "Mode",
+    "csvWinner": "Selected Option",
+    "csvDetail": "Details",
+    "csvGutCheck": "Gut Check"
+  }
+}
