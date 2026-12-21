@@ -1,0 +1,253 @@
+{
+  "name": "Generador de Acordes Aleatorios",
+  "summary": "Genera acordes aleatorios en 12 raíces, 12 tipos y 3 inversiones con diagrama de piano de 24 teclas, mástil de guitarra, audio Web Audio, metrónomo y quiz auditivo.",
+  "seoKeywords": {
+    "primary": "generador de acordes",
+    "secondary": [
+      "acordes de piano",
+      "acordes de guitarra",
+      "entrenamiento auditivo",
+      "inversiones de acordes"
+    ]
+  },
+  "meta": {
+    "title": "Generador de Acordes — Piano, Guitarra y Oído Musical",
+    "description": "Generador de acordes gratis con teclado de 24 teclas, mástil de 6 cuerdas, Web Audio, metrónomo y entrenamiento auditivo para 12 raíces en tu navegador."
+  },
+  "title": "Generador de Acordes Aleatorios",
+  "subtitle": "Practica la memoria instantánea en piano y guitarra con 12 raíces cromáticas, 12 cualidades, inversiones, síntesis Web Audio, metrónomo programable y entrenamiento auditivo.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Generador de Acordes",
+    "howTo": "Cómo Practicar Acordes de Piano y Acordes de Guitarra",
+    "useCases": "Usos en Piano, Guitarra y Entrenamiento Auditivo",
+    "faq": "Preguntas sobre Inversiones de Acordes y Oído"
+  },
+  "directAnswer": "Un generador de acordes sortea tarjetas únicas sin repetición consecutiva entre 12 raíces cromáticas, 12 cualidades y 3 inversiones para estudiar piano, guitarra y oído musical. Mediante fórmulas MIDI 12-TET, aleatoriedad Web Crypto y síntesis Web Audio locales, muestra teclados SVG de 24 teclas, diagramas EADGBE y un metrónomo de 40–160 BPM sin conexión.",
+  "features": [
+    "Filtra 12 raíces cromáticas con notación en sostenidos (#) o bemoles (b) y 12 cualidades desde Mayor y Menor hasta m7b5, Dim7 y Add9",
+    "Alterna entre estado fundamental, primera inversión, segunda inversión o mezcla aleatoria con cifrado de bajo automático",
+    "Diagramas SVG sincronizados de piano de 24 teclas (2 octavas) y mástil de guitarra en afinación estándar EADGBE",
+    "Sintetizador Web Audio API sin muestras externas con reproducción simultánea en bloque y arpegio ascendente",
+    "Metrónomo integrado de 40 a 160 BPM que cambia automáticamente de acorde cada 2, 4 u 8 pulsos sin repetir",
+    "Modo quiz de entrenamiento auditivo que oculta gráficos, reproduce el sonido primero y registra tu racha"
+  ],
+  "quickFacts": [
+    {
+      "label": "Banco de acordes",
+      "value": "12 raíces × 12 cualidades × 3 inversiones"
+    },
+    {
+      "label": "Gráficos en vivo",
+      "value": "Piano SVG de 24 teclas y guitarra EADGBE"
+    },
+    {
+      "label": "Metrónomo temporizado",
+      "value": "40–160 BPM · cambio cada 2, 4 u 8 pulsos"
+    },
+    {
+      "label": "Motor y privacidad",
+      "value": "MIDI 12-TET + Web Crypto + Web Audio · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Elige raíces, cualidades e inversiones",
+      "description": "Elige sostenidos (#) o bemoles (b), filtra raíces y cualidades entre las 12 opciones y fija fundamental, 1ª, 2ª o todas las inversiones."
+    },
+    {
+      "title": "Saca una tarjeta y revisa ambos instrumentos",
+      "description": "Pulsa Nuevo acorde para sortear sin repetir con Web Crypto. Consulta notas, intervalos, piano de 24 teclas y postura en guitarra, y escucha bloque o arpegio."
+    },
+    {
+      "title": "Activa el metrónomo o el quiz auditivo",
+      "description": "Usa el metrónomo de 40–160 BPM para cambiar cada 2, 4 u 8 pulsos, o pasa al quiz auditivo para reconocer acordes ocultos solo de oído."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Calentamiento diario de acordes de piano en las 12 tonalidades",
+      "description": "Supera el hábito de tocar solo en Do o Sol ejercitando tonalidades con sostenidos y bemoles en tríadas, suspendidos y tétradas sobre el teclado visual de 24 teclas."
+    },
+    {
+      "title": "Cambios rápidos de acordes de guitarra en todo el mástil",
+      "description": "Combina el diagrama estándar EADGBE con el metrónomo para alternar limpiamente entre posiciones abiertas y cejillas móviles tipo E y tipo A manteniendo el pulso."
+    },
+    {
+      "title": "Entrenamiento auditivo y reconocimiento de color armónico",
+      "description": "Oculta los gráficos y escucha bloques o arpegios sintetizados para distinguir al instante el timbre de acordes mayores, menores, disminuidos, aumentados, Maj7, Dom7 y semidisminuidos."
+    },
+    {
+      "title": "Lectura a primera vista e inversiones de acordes",
+      "description": "Activa todas las inversiones para practicar cifrados con bajo alterado como Gmaj7/B o Dm7/A y dominar primera y segunda inversión en acompañamiento de jazz o exámenes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo evita este generador de acordes repetir el mismo acorde seguido?",
+      "answer": "El motor construye la lista activa con tus raíces, cualidades e inversiones elegidas, descarta la clave del acorde anterior cuando existen al menos dos combinaciones y sortea el siguiente con window.crypto.getRandomValues()."
+    },
+    {
+      "question": "¿Cómo se calculan las alturas del piano y las frecuencias de audio?",
+      "answer": "Cada nota se obtiene sumando semitonos bajo temperamento igual de 12 tonos (12-TET), convirtiendo el número MIDI a hercios con 440 × 2^((midi − 69) / 12) y sintetizando el sonido directamente con Web Audio API."
+    },
+    {
+      "question": "¿Sirve el diagrama de acordes de piano para practicar inversiones de acordes?",
+      "answer": "El filtro de inversión permite bloquear estado fundamental, primera inversión, segunda inversión o mezclar las tres. El teclado de 24 teclas, el cifrado con barra y el audio Web Audio colocan al instante la nota del bajo correcta."
+    },
+    {
+      "question": "¿Cómo determina la herramienta las posturas de acordes de guitarra?",
+      "answer": "El motor de guitarra prioriza posturas abiertas naturales en tonalidades frecuentes como C, D, E, G y A, y calcula automáticamente formas móviles tocables con raíz en sexta o quinta cuerda en afinación EADGBE para el resto."
+    },
+    {
+      "question": "¿Cómo funciona el entrenamiento auditivo en el modo quiz?",
+      "answer": "El modo quiz reproduce cada acorde recién sorteado mediante Web Audio mientras oculta su símbolo, notas, piano y guitarra. Puedes repetir bloque o arpegio, elegir la cualidad o revelar la respuesta y llevar control de tu racha."
+    },
+    {
+      "question": "¿La herramienta sube datos de práctica o descarga archivos de audio externos?",
+      "answer": "Todos los cálculos de intervalos, diagramas SVG, pulsos del metrónomo y síntesis Web Audio se ejecutan localmente en tu navegador sin descargar muestras ni enviar historial a ningún servidor."
+    }
+  ],
+  "guide": {
+    "title": "Fórmulas de Intervalos de 12 Cualidades y Guía de Práctica",
+    "intro": "Detrás de este generador de acordes hay aritmética exacta de semitonos 12-TET MIDI combinada con aleatoriedad Web Crypto y síntesis local. Consulta las 12 fórmulas armónicas y compara los ejercicios de acorde único con progresiones.",
+    "tableTitle": "Tabla de Estructura Interválica (Semitonos) y Nivel de las 12 Cualidades",
+    "colQuality": "Cualidad del acorde",
+    "colSymbol": "Símbolo",
+    "colIntervals": "Intervalos",
+    "colSemitones": "Semitonos",
+    "colLevel": "Nivel recomendado",
+    "qualities": {
+      "major": "Tríada Mayor",
+      "minor": "Tríada Menor",
+      "dim": "Tríada Disminuida",
+      "aug": "Tríada Aumentada",
+      "sus2": "Suspendido 2 (Sus2)",
+      "sus4": "Suspendido 4 (Sus4)",
+      "maj7": "Séptima Mayor (Maj7)",
+      "min7": "Séptima Menor (m7)",
+      "dom7": "Séptima Dominante (7)",
+      "m7b5": "Semidisminuido (m7b5)",
+      "dim7": "Disminuido 7 (Dim7)",
+      "add9": "Mayor Add9"
+    },
+    "levels": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "compareTitle": "Acordes Únicos Aleatorios vs. Progresiones Armónicas Funcionales",
+    "compareIntro": "Practicar acordes aislados al azar y estudiar progresiones de varios compases entrenan reflejos musicales complementarios en tu rutina diaria.",
+    "compareColAspect": "Criterio",
+    "compareColSingle": "Acordes únicos al azar (Esta herramienta)",
+    "compareColProgression": "Progresiones de varios compases",
+    "compareRows": {
+      "goal": {
+        "label": "Objetivo principal",
+        "single": "Respuesta inmediata, inversiones en 12 tonos y reconocimiento auditivo aislado",
+        "progression": "Tensión y resolución funcional, conducción de voces y forma musical"
+      },
+      "scope": {
+        "label": "Alcance tonal",
+        "single": "Saltos impredecibles por los 12 semitonos sin contexto tonal previo",
+        "progression": "Secuencias diatónicas o modales centradas en una tonalidad"
+      },
+      "skills": {
+        "label": "Memoria muscular",
+        "single": "Cambios rápidos de cejilla en guitarra y posiciones frías en piano",
+        "progression": "Línea de bajo fluida, enlace de notas guía y acompañamiento rítmico"
+      },
+      "whenToUse": {
+        "label": "Mejor momento",
+        "single": "Primeros 5–10 minutos de calentamiento con metrónomo y quiz auditivo",
+        "progression": "Composición de canciones, improvisación y práctica sobre bases"
+      }
+    },
+    "algorithmTitle": "Fórmula MIDI 12-TET y Motor Web Crypto",
+    "algorithmBody": "Cada tarjeta aplica su vector exacto de semitonos a la raíz elegida, rota las notas en primera o segunda inversión y convierte los valores MIDI a hercios bajo 12-TET. Los sorteos sin repetición emplean window.crypto.getRandomValues().",
+    "privacyTitle": "Ejecución Local Sin Subidas ni Muestras Externas",
+    "privacyBody": "El audio se sintetiza en vivo con dos osciladores y un filtro pasa bajos de Web Audio API sin descargas externas. Tus filtros, tempo BPM y rachas del quiz permanecen siempre en la memoria de tu dispositivo.",
+    "relatedToolsPrompt": "Completa tu rutina musical diaria con herramientas relacionadas:",
+    "linkChordProgression": "Generador de Progresiones",
+    "linkMelodyGenerator": "Generador de Melodías",
+    "linkRhythmGenerator": "Generador de Ritmos",
+    "linkMusicGenre": "Generador de Géneros Musicales"
+  },
+  "ui": {
+    "modeLabel": "Modo de práctica",
+    "modePractice": "Tarjetas y Metrónomo",
+    "modeQuiz": "Quiz Auditivo",
+    "accidentalLabel": "Alteraciones",
+    "sharpLabel": "Sostenidos",
+    "flatLabel": "Bemoles",
+    "quizMaskedBadge": "Acorde oculto · Escucha e identifica",
+    "notesLabel": "Notas",
+    "formulaLabel": "Fórmula",
+    "quizListenPrompt": "Escucha el acorde en bloque o arpegio y elige su cualidad abajo o revela la respuesta.",
+    "generateButton": "Nuevo acorde",
+    "nextQuizButton": "Siguiente acorde",
+    "playBlockButton": "Tocar bloque",
+    "playArpeggioButton": "Tocar arpegio",
+    "copyButton": "Copiar",
+    "copiedLabel": "¡Copiado!",
+    "quizGuessPrompt": "Identifica la cualidad de oído:",
+    "quizStats": "Aciertos {correct}/{total} · Racha {streak} (Máx {best})",
+    "revealButton": "Revelar respuesta",
+    "selfCorrectButton": "Acerté",
+    "selfMissedButton": "Fallé",
+    "quizFeedbackCorrect": "¡Correcto! Buen oído.",
+    "quizFeedbackWrong": "Casi — el acorde era {symbol}.",
+    "quizFeedbackRecorded": "Resultado guardado. ¡Listo para el siguiente acorde!",
+    "pianoHeading": "Piano de 24 Teclas (C4–B5)",
+    "pianoLegend": "Oscuro = Raíz · Claro = Notas del acorde",
+    "pianoAria": "Diagrama de piano de 24 teclas y dos octavas destacando el acorde actual",
+    "guitarHeading": "Mástil de Guitarra",
+    "guitarAria": "Diagrama de guitarra en afinación estándar EADGBE para el acorde actual",
+    "drillHeading": "Práctica Temporizada con Metrónomo",
+    "drillSummary": "{bpm} BPM · Cambio automático sin repetir cada {beats} pulsos",
+    "drillStartButton": "Iniciar práctica",
+    "drillStopButton": "Detener",
+    "bpmLabel": "Tempo: {bpm} BPM",
+    "beatsLabel": "Pulsos por acorde",
+    "autoAudioLabel": "Audio automático",
+    "autoAudioOptions": {
+      "off": "No",
+      "block": "Bloque",
+      "arpeggio": "Arpegio"
+    },
+    "clickSoundLabel": "Clic del metrónomo",
+    "clickOn": "Clic activo",
+    "clickOff": "Silenciado",
+    "filtersHeading": "Filtros del Banco de Acordes",
+    "poolCount": "{count} combinaciones activas",
+    "rootsLabel": "Notas raíz (12 cromáticas)",
+    "presetAll12": "Las 12",
+    "presetNaturals": "Solo naturales",
+    "qualitiesLabel": "Cualidades de acorde (12 tipos)",
+    "presetAllQualities": "Las 12",
+    "presetTriads": "Tríadas y Sus",
+    "presetSevenths": "7ª y Add9",
+    "inversionLabel": "Filtro de inversión",
+    "historyHeading": "Acordes recientes (pulsa para oír)",
+    "clearHistoryButton": "Limpiar",
+    "qualities": {
+      "major": "Mayor",
+      "minor": "Menor",
+      "dim": "Dim",
+      "aug": "Aug",
+      "sus2": "Sus2",
+      "sus4": "Sus4",
+      "maj7": "Maj7",
+      "min7": "m7",
+      "dom7": "7",
+      "m7b5": "m7b5",
+      "dim7": "Dim7",
+      "add9": "Add9"
+    },
+    "inversions": {
+      "root": "Fundamental",
+      "first": "1ª Inversión",
+      "second": "2ª Inversión",
+      "all": "Todas"
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "name": "Générateur d'Accords Aléatoires",
+  "summary": "Tirez des accords parmi 12 fondamentales, 12 natures et 3 renversements avec clavier piano 24 touches, manche guitare, synthèse Web Audio, métronome et quiz auditif.",
+  "seoKeywords": {
+    "primary": "générateur d'accords",
+    "secondary": [
+      "accords de piano",
+      "accords de guitare",
+      "entraînement auditif",
+      "renversements d'accords"
+    ]
+  },
+  "meta": {
+    "title": "Générateur d'Accords — Piano, Guitare et Oreille",
+    "description": "Générateur d'accords gratuit avec clavier 24 touches, manche 6 cordes, synthèse Web Audio, métronome et entraînement auditif pour 12 racines et 12 types."
+  },
+  "title": "Générateur d'Accords Aléatoires",
+  "subtitle": "Travaillez vos réflexes au piano et à la guitare avec 12 fondamentales, 12 natures d'accords, renversements, synthèse Web Audio, métronome cadencé et quiz d'oreille.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur d'Accords",
+    "howTo": "Pratiquer les Accords de Piano et Accords de Guitare",
+    "useCases": "Usages Piano, Guitare et Entraînement Auditif",
+    "faq": "Questions sur les Renversements d'Accords et l'Oreille"
+  },
+  "directAnswer": "Un générateur d'accords tire sans répétition consécutive des cartes uniques parmi 12 fondamentales chromatiques, 12 natures et 3 renversements pour travailler piano, guitare et solfège. Grâce aux formules MIDI 12-TET, à Web Crypto et à la synthèse Web Audio locales, il affiche un clavier SVG de 24 touches, un manche EADGBE et un métronome 40–160 BPM hors ligne.",
+  "features": [
+    "Filtrez 12 fondamentales en dièses (#) ou bémols (b) et 12 natures d'accords, de Majeur et Mineur à m7b5, Dim7 et Add9",
+    "Basculez entre position fondamentale, 1er renversement, 2e renversement ou tirage mixte avec chiffrage de basse automatique",
+    "Diagrammes SVG synchronisés de piano 24 touches (2 octaves) et manche de guitare en accordage standard EADGBE",
+    "Synthétiseur Web Audio API sans fichiers externes avec lecture en bloc simultané ou arpège ascendant",
+    "Métronome intégré de 40 à 160 BPM changeant automatiquement d'accord tous les 2, 4 ou 8 temps sans doublon",
+    "Mode quiz d'entraînement auditif qui masque les schémas, joue le son d'abord et suit votre série de réussites"
+  ],
+  "quickFacts": [
+    {
+      "label": "Banque d'accords",
+      "value": "12 racines × 12 natures × 3 renversements"
+    },
+    {
+      "label": "Schémas en direct",
+      "value": "Piano SVG 24 touches et guitare EADGBE"
+    },
+    {
+      "label": "Métronome cadencé",
+      "value": "40–160 BPM · changement tous les 2, 4 ou 8 temps"
+    },
+    {
+      "label": "Moteur et vie privée",
+      "value": "MIDI 12-TET + Web Crypto + Web Audio · 100% local"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Sélectionnez racines, natures et renversements",
+      "description": "Choisissez les dièses (#) ou bémols (b), filtrez librement parmi les 12 fondamentales et 12 natures d'accords, puis verrouillez la position fondamentale, un renversement précis ou le mode mixte."
+    },
+    {
+      "title": "Tirez une carte et vérifiez les deux diagrammes",
+      "description": "Cliquez sur Nouvel accord pour obtenir un tirage sans doublon consécutif via Web Crypto. Consultez les notes, la formule d'intervalles, le clavier 24 touches et la position guitare, puis écoutez en bloc ou arpège."
+    },
+    {
+      "title": "Lancez le métronome ou le quiz auditif",
+      "description": "Démarrez la cadence entre 40 et 160 BPM pour enchaîner les positions tous les 2, 4 ou 8 temps, ou passez au quiz auditif pour reconnaître les accords masqués à l'oreille."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Échauffement quotidien d'accords de piano dans les 12 tons",
+      "description": "Sortez des tonalités faciles comme Do ou Sol en révisant chaque jour triades, accords suspendus et septièmes dans toutes les armures sur le clavier de 24 touches."
+    },
+    {
+      "title": "Transitions rapides d'accords de guitare sur le manche",
+      "description": "Associez le diagramme standard EADGBE au métronome pour alterner avec fluidité entre positions ouvertes et barrés mobiles en formes de Mi et de La."
+    },
+    {
+      "title": "Entraînement auditif et reconnaissance des couleurs",
+      "description": "Masquez les visuels et écoutez des accords plaqués ou arpégés pour distinguer instantanément Majeur, Mineur, Diminué, Augmenté, Maj7, Dom7 et demi-diminué."
+    },
+    {
+      "title": "Déchiffrage et renversements d'accords pour examens",
+      "description": "Activez tous les renversements pour travailler les basses chiffrées comme Gmaj7/B ou Dm7/A et placer premier et deuxième renversements sans hésiter en jazz ou solfège."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce générateur d'accords évite-t-il de tirer deux fois le même accord ?",
+      "answer": "Le moteur construit la liste active selon vos filtres de racines, natures et renversements, exclut la carte précédente dès que deux options existent et tire la suivante via window.crypto.getRandomValues()."
+    },
+    {
+      "question": "Comment les hauteurs du piano et fréquences Web Audio sont-elles calculées ?",
+      "answer": "Chaque note résulte des demi-tons du tempérament égal à 12 degrés (12-TET), convertissant le numéro MIDI en Hertz par 440 × 2^((midi − 69) / 12) avant synthèse directe dans la Web Audio API."
+    },
+    {
+      "question": "Le diagramme d'accords de piano convient-il aux renversements d'accords ?",
+      "answer": "Le sélecteur de renversement permet de fixer fondamental, 1er renversement, 2e renversement ou de tout mélanger. Le clavier 24 touches, le chiffrage avec barre et l'audio placent immédiatement la bonne note à la basse."
+    },
+    {
+      "question": "Comment les positions d'accords de guitare sont-elles choisies ?",
+      "answer": "Le moteur de manche privilégie les accords ouverts usuels pour C, D, E, G et A, puis calcule automatiquement des formes mobiles confortables sur la 6e ou 5e corde en accordage EADGBE pour les autres tonalités."
+    },
+    {
+      "question": "Comment fonctionne l'entraînement auditif dans le mode quiz ?",
+      "answer": "Le mode quiz joue chaque accord tiré via Web Audio tout en masquant son symbole, ses notes, le piano et la guitare. Vous pouvez réécouter en bloc ou arpège, deviner la nature ou révéler la réponse et suivre votre série."
+    },
+    {
+      "question": "L'outil envoie-t-il des données ou télécharge-t-il des échantillons audio ?",
+      "answer": "Tous les calculs d'intervalles, diagrammes SVG, battements du métronome et synthèses Web Audio tournent à 100% dans votre navigateur sans télécharger de samples ni transmettre d'historique à un serveur."
+    }
+  ],
+  "guide": {
+    "title": "Formules d'Intervalles des 12 Natures et Guide de Pratique",
+    "intro": "Derrière ce générateur d'accords se trouve un calcul exact en demi-tons 12-TET MIDI associé à Web Crypto et à la synthèse locale. Consultez les 12 formules ci-dessous et comparez l'exercice isolé aux progressions.",
+    "tableTitle": "Structure Intervallique (Demi-tons) et Niveau des 12 Natures d'Accords",
+    "colQuality": "Nature de l'accord",
+    "colSymbol": "Chiffrage",
+    "colIntervals": "Intervalles",
+    "colSemitones": "Demi-tons",
+    "colLevel": "Niveau conseillé",
+    "qualities": {
+      "major": "Triade Majeure",
+      "minor": "Triade Mineure",
+      "dim": "Triade Diminuée",
+      "aug": "Triade Augmentée",
+      "sus2": "Suspendu 2 (Sus2)",
+      "sus4": "Suspendu 4 (Sus4)",
+      "maj7": "Septième Majeure (Maj7)",
+      "min7": "Septième Mineure (m7)",
+      "dom7": "Septième de Dominante (7)",
+      "m7b5": "Demi-diminué (m7b5)",
+      "dim7": "Septième Diminuée (Dim7)",
+      "add9": "Majeur Add9"
+    },
+    "levels": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé"
+    },
+    "compareTitle": "Accords Isolés Aléatoires vs. Progressions Harmoniques Fonctionnelles",
+    "compareIntro": "Les tirages d'accords isolés et les suites d'accords sur plusieurs mesures développent des réflexes complémentaires pendant votre échauffement quotidien.",
+    "compareColAspect": "Critère",
+    "compareColSingle": "Accords isolés aléatoires (Cet outil)",
+    "compareColProgression": "Progressions sur plusieurs mesures",
+    "compareRows": {
+      "goal": {
+        "label": "Objectif clé",
+        "single": "Réflexe instantané, renversements en 12 tons et reconnaissance auditive isolée",
+        "progression": "Fonctions harmoniques, conduite des voix, cadences et forme musicale"
+      },
+      "scope": {
+        "label": "Cadre tonal",
+        "single": "Sauts imprévisibles sur les 12 demi-tons sans repère de tonalité",
+        "progression": "Enchaînements diatoniques ou modaux autour d'un centre tonal"
+      },
+      "skills": {
+        "label": "Mémoire musculaire",
+        "single": "Déplacements rapides de barrés guitare et placements à froid au piano",
+        "progression": "Ligne de basse fluide, notes guides et groove d'accompagnement"
+      },
+      "whenToUse": {
+        "label": "Créneau idéal",
+        "single": "Les 5–10 premières minutes de pratique au métronome et en quiz auditif",
+        "progression": "Composition, improvisation et jeu sur pistes d'accompagnement"
+      }
+    },
+    "algorithmTitle": "Formule MIDI 12-TET et Moteur Web Crypto",
+    "algorithmBody": "Chaque accord applique ses écarts exacts en demi-tons à la fondamentale, effectue la rotation de 1er ou 2e renversement et convertit les notes MIDI en fréquences 12-TET. Le tirage sans répétition repose sur window.crypto.getRandomValues().",
+    "privacyTitle": "Exécution Locale Zéro Envoi et Sans Fichiers Audio",
+    "privacyBody": "Le son est synthétisé en direct via deux oscillateurs et un filtre passe-bas dans la Web Audio API sans aucun téléchargement externe. Vos filtres, tempos BPM et séries de quiz restent strictement sur votre appareil.",
+    "relatedToolsPrompt": "Poursuivez votre entraînement musical avec nos outils associés :",
+    "linkChordProgression": "Générateur de Progressions",
+    "linkMelodyGenerator": "Générateur de Mélodies",
+    "linkRhythmGenerator": "Générateur de Rythmes",
+    "linkMusicGenre": "Générateur de Genres Musicaux"
+  },
+  "ui": {
+    "modeLabel": "Mode de pratique",
+    "modePractice": "Cartes & Métronome",
+    "modeQuiz": "Quiz Auditif",
+    "accidentalLabel": "Altérations",
+    "sharpLabel": "Dièses",
+    "flatLabel": "Bémols",
+    "quizMaskedBadge": "Accord mystère · Écoutez et identifiez",
+    "notesLabel": "Notes",
+    "formulaLabel": "Formule",
+    "quizListenPrompt": "Écoutez l'accord plaqué ou arpégé, puis choisissez sa nature ci-dessous ou révélez la réponse.",
+    "generateButton": "Nouvel accord",
+    "nextQuizButton": "Accord suivant",
+    "playBlockButton": "Jouer plaqué",
+    "playArpeggioButton": "Jouer arpège",
+    "copyButton": "Copier",
+    "copiedLabel": "Copié !",
+    "quizGuessPrompt": "Identifiez la nature à l'oreille :",
+    "quizStats": "Score {correct}/{total} · Série {streak} (Record {best})",
+    "revealButton": "Révéler la réponse",
+    "selfCorrectButton": "J'ai trouvé",
+    "selfMissedButton": "Raté",
+    "quizFeedbackCorrect": "Bravo ! Excellente oreille.",
+    "quizFeedbackWrong": "Pas tout à fait — c'était {symbol}.",
+    "quizFeedbackRecorded": "Résultat enregistré. Prêt pour l'accord suivant !",
+    "pianoHeading": "Clavier Piano 24 Touches (C4–B5)",
+    "pianoLegend": "Foncé = Fondamentale · Clair = Notes de l'accord",
+    "pianoAria": "Diagramme de piano 24 touches sur deux octaves affichant l'accord actuel",
+    "guitarHeading": "Manche de Guitare",
+    "guitarAria": "Diagramme de guitare en accordage standard EADGBE pour l'accord actuel",
+    "drillHeading": "Exercice Cadencé au Métronome",
+    "drillSummary": "{bpm} BPM · Changement automatique sans doublon tous les {beats} temps",
+    "drillStartButton": "Démarrer",
+    "drillStopButton": "Arrêter",
+    "bpmLabel": "Tempo : {bpm} BPM",
+    "beatsLabel": "Temps par accord",
+    "autoAudioLabel": "Audio automatique",
+    "autoAudioOptions": {
+      "off": "Non",
+      "block": "Plaqué",
+      "arpeggio": "Arpège"
+    },
+    "clickSoundLabel": "Clic du métronome",
+    "clickOn": "Clic actif",
+    "clickOff": "Muet",
+    "filtersHeading": "Filtres du Pool d'Accords",
+    "poolCount": "{count} combinaisons actives",
+    "rootsLabel": "Fondamentales (12 chromatiques)",
+    "presetAll12": "Les 12",
+    "presetNaturals": "Naturelles seules",
+    "qualitiesLabel": "Natures d'accords (12 types)",
+    "presetAllQualities": "Les 12",
+    "presetTriads": "Triades & Sus",
+    "presetSevenths": "7e & Add9",
+    "inversionLabel": "Filtre de renversement",
+    "historyHeading": "Accords récents (cliquer pour réécouter)",
+    "clearHistoryButton": "Effacer",
+    "qualities": {
+      "major": "Majeur",
+      "minor": "Mineur",
+      "dim": "Dim",
+      "aug": "Aug",
+      "sus2": "Sus2",
+      "sus4": "Sus4",
+      "maj7": "Maj7",
+      "min7": "m7",
+      "dom7": "7",
+      "m7b5": "m7b5",
+      "dim7": "Dim7",
+      "add9": "Add9"
+    },
+    "inversions": {
+      "root": "Fondamental",
+      "first": "1er Renversement",
+      "second": "2e Renversement",
+      "all": "Tous"
+    }
+  }
+}

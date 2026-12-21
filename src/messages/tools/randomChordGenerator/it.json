@@ -1,0 +1,253 @@
+{
+  "name": "Generatore di Accordi Casuali",
+  "summary": "Estrai accordi casuali fra 12 toniche, 12 qualità e 3 rivolti con tastiera piano a 24 tasti, manico chitarra, sintesi Web Audio, metronomo e quiz d'orecchio.",
+  "seoKeywords": {
+    "primary": "generatore di accordi",
+    "secondary": [
+      "accordi di pianoforte",
+      "accordi di chitarra",
+      "allenamento uditivo",
+      "rivolti degli accordi"
+    ]
+  },
+  "meta": {
+    "title": "Generatore di Accordi — Pianoforte, Chitarra e Orecchio",
+    "description": "Generatore di accordi gratis con tastiera 24 tasti, manico 6 corde, Web Audio, metronomo e allenamento uditivo per 12 toniche e 12 qualità nel browser."
+  },
+  "title": "Generatore di Accordi Casuali",
+  "subtitle": "Allena la memoria immediata su pianoforte e chitarra con 12 toniche cromatiche, 12 qualità, rivolti, sintesi Web Audio, metronomo temporizzato e quiz d'ascolto.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Generatore di Accordi",
+    "howTo": "Come Studiare Accordi di Pianoforte e Chitarra",
+    "useCases": "Usi per Pianoforte, Chitarra e Allenamento Uditivo",
+    "faq": "Domande su Rivolti degli Accordi e Orecchio"
+  },
+  "directAnswer": "Un generatore di accordi estrae carte singole senza ripetizioni consecutive tra 12 toniche cromatiche, 12 qualità e 3 rivolti per studiare pianoforte, chitarra e solfeggio. Grazie a formule MIDI 12-TET, casualità Web Crypto e sintesi Web Audio locali, mostra una tastiera SVG a 24 tasti, posizioni EADGBE e un metronomo 40–160 BPM offline.",
+  "features": [
+    "Filtra 12 toniche cromatiche con diesis (#) o bemolli (b) e 12 qualità da Maggiore e Minore fino a m7b5, Dim7 e Add9",
+    "Alterna stato fondamentale, primo rivolto, secondo rivolto o estrazione mista con notazione del basso automatica",
+    "Diagrammi SVG sincronizzati di pianoforte a 24 tasti (2 ottave) e tastiera chitarra in accordatura standard EADGBE",
+    "Sintetizzatore Web Audio API senza campioni esterni con riproduzione in blocco simultaneo e arpeggio ascendente",
+    "Metronomo integrato da 40 a 160 BPM con cambio automatico senza ripetizioni ogni 2, 4 o 8 battiti",
+    "Modalità quiz di allenamento uditivo che nasconde i diagrammi, suona prima l'accordo e registra la tua serie"
+  ],
+  "quickFacts": [
+    {
+      "label": "Archivio accordi",
+      "value": "12 toniche × 12 qualità × 3 rivolti"
+    },
+    {
+      "label": "Diagrammi live",
+      "value": "Pianoforte SVG 24 tasti e chitarra EADGBE"
+    },
+    {
+      "label": "Metronomo a tempo",
+      "value": "40–160 BPM · cambio ogni 2, 4 o 8 battiti"
+    },
+    {
+      "label": "Motore e privacy",
+      "value": "MIDI 12-TET + Web Crypto + Web Audio · 100% locale"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Imposta toniche, qualità e rivolti",
+      "description": "Scegli diesis (#) o bemolli (b), attiva qualsiasi sottoinsieme delle 12 toniche e 12 qualità, quindi blocca stato fondamentale, primo, secondo o tutti i rivolti secondo il tuo studio."
+    },
+    {
+      "title": "Estrai la carta e controlla i due strumenti",
+      "description": "Premi Nuovo accordo per un'estrazione senza duplicati consecutivi via Web Crypto. Verifica note, formula d'intervalli, tasti del pianoforte e diteggiatura chitarristica, poi ascolta blocco o arpeggio."
+    },
+    {
+      "title": "Avvia il metronomo o il quiz uditivo",
+      "description": "Attiva il drill tra 40 e 160 BPM per cambiare posizione ogni 2, 4 o 8 battiti, oppure passa al quiz per riconoscere accordi nascosti solo a orecchio e monitorare la tua serie."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Riscaldamento quotidiano con accordi di pianoforte nelle 12 tonalità",
+      "description": "Supera l'abitudine di suonare solo in Do o Sol esercitando tonalità con diesis e bemolli fra triadi, sospesi e settime sulla tastiera visiva a 24 tasti."
+    },
+    {
+      "title": "Cambi rapidi di accordi di chitarra lungo il manico",
+      "description": "Abbina il diagramma standard EADGBE al metronomo per passare con pulizia tra accordi aperti e barré mobili in forma di Mi e La restando sempre a tempo."
+    },
+    {
+      "title": "Allenamento uditivo e riconoscimento timbrico",
+      "description": "Nascondi i grafici e ascolta blocchi o arpeggi sintetizzati per distinguere al volo Maggiore, Minore, Diminuito, Aumentato, Maj7, Dom7 e semidiminuito."
+    },
+    {
+      "title": "Lettura a prima vista e rivolti degli accordi per esami",
+      "description": "Attiva tutti i rivolti per esercitare sigle con basso indicato come Gmaj7/B o Dm7/A e suonare primo e secondo rivolto senza esitazione nel jazz o agli esami."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come evita questo generatore di accordi di ripetere lo stesso accordo di seguito?",
+      "answer": "Il motore crea il pool attivo dalle toniche, qualità e rivolti scelti, esclude la chiave dell'accordo precedente quando esistono almeno due opzioni ed estrae la carta successiva con window.crypto.getRandomValues()."
+    },
+    {
+      "question": "Come vengono calcolate le altezze del pianoforte e le frequenze audio?",
+      "answer": "Ogni nota deriva dagli intervalli in semitoni del temperamento equabile a 12 toni (12-TET), convertendo il numero MIDI in Hertz tramite 440 × 2^((midi − 69) / 12) con sintesi diretta Web Audio API."
+    },
+    {
+      "question": "Il diagramma degli accordi di pianoforte supporta i rivolti degli accordi?",
+      "answer": "Il filtro dei rivolti permette di bloccare stato fondamentale, primo rivolto, secondo rivolto o mescolarli tutti. La tastiera a 24 tasti, la sigla con barra e l'audio posizionano subito il basso corretto."
+    },
+    {
+      "question": "Come sceglie lo strumento le posizioni degli accordi di chitarra?",
+      "answer": "Il motore per chitarra predilige diteggiature aperte naturali in tonalità comuni come C, D, E, G e A, calcolando automaticamente forme mobili comode sulla sesta o quinta corda in accordatura EADGBE per tutte le altre."
+    },
+    {
+      "question": "Come funziona l'allenamento uditivo nella modalità quiz?",
+      "answer": "La modalità quiz riproduce ogni nuovo accordo via Web Audio nascondendo simbolo, note, pianoforte e chitarra. Puoi riascoltare blocco o arpeggio, scegliere la qualità o svelare la risposta tenendo traccia della serie."
+    },
+    {
+      "question": "Lo strumento invia dati di studio o scarica file audio esterni?",
+      "answer": "Tutti i calcoli degli intervalli, i diagrammi SVG, i battiti del metronomo e la sintesi Web Audio girano al 100% localmente nel browser senza scaricare campioni esterni né trasmettere dati a server."
+    }
+  ],
+  "guide": {
+    "title": "Formule Intervallari delle 12 Qualità e Guida allo Studio",
+    "intro": "Alla base di questo generatore di accordi c'è la matematica esatta dei semitoni 12-TET MIDI unita a Web Crypto e sintesi locale. Esamina le 12 formule armoniche e confronta l'esercizio singolo con le progressioni.",
+    "tableTitle": "Struttura Intervallare (Semitoni) e Livello delle 12 Qualità Principali",
+    "colQuality": "Qualità dell'accordo",
+    "colSymbol": "Sigla",
+    "colIntervals": "Intervalli",
+    "colSemitones": "Semitoni",
+    "colLevel": "Livello consigliato",
+    "qualities": {
+      "major": "Triade Maggiore",
+      "minor": "Triade Minore",
+      "dim": "Triade Diminuita",
+      "aug": "Triade Aumentata",
+      "sus2": "Sospeso 2 (Sus2)",
+      "sus4": "Sospeso 4 (Sus4)",
+      "maj7": "Settima Maggiore (Maj7)",
+      "min7": "Settima Minore (m7)",
+      "dom7": "Settima di Dominante (7)",
+      "m7b5": "Semidiminuito (m7b5)",
+      "dim7": "Settima Diminuita (Dim7)",
+      "add9": "Maggiore Add9"
+    },
+    "levels": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzato"
+    },
+    "compareTitle": "Accordi Singoli Casuali vs. Progressioni Armoniche Funzionali",
+    "compareIntro": "Gli accordi isolati estratti a caso e le progressioni su più battute allenano riflessi complementari durante il riscaldamento quotidiano.",
+    "compareColAspect": "Aspetto",
+    "compareColSingle": "Accordi singoli casuali (Questo strumento)",
+    "compareColProgression": "Progressioni su più battute",
+    "compareRows": {
+      "goal": {
+        "label": "Obiettivo chiave",
+        "single": "Prontezza di diteggiatura, rivolti in 12 toni e riconoscimento uditivo isolato",
+        "progression": "Funzioni armoniche, condotta delle parti, cadenze e forma del brano"
+      },
+      "scope": {
+        "label": "Ambito tonale",
+        "single": "Salti imprevedibili sui 12 semitoni senza riferimenti di tonalità",
+        "progression": "Sequenze diatoniche o modali ancorate a un centro tonale"
+      },
+      "skills": {
+        "label": "Memoria muscolare",
+        "single": "Cambi rapidi di barré su chitarra e attacchi a freddo al pianoforte",
+        "progression": "Linea di basso fluida, note guida e groove d'accompagnamento"
+      },
+      "whenToUse": {
+        "label": "Momento ideale",
+        "single": "Primi 5–10 minuti di riscaldamento con metronomo e quiz d'orecchio",
+        "progression": "Composizione, improvvisazione e studio su basi musicali"
+      }
+    },
+    "algorithmTitle": "Formula MIDI 12-TET e Motore Web Crypto",
+    "algorithmBody": "Ogni accordo somma il proprio vettore di semitoni alla tonica scelta, ruota le voci per il 1° o 2° rivolto e trasforma i numeri MIDI in frequenze 12-TET. Le estrazioni senza duplicati usano window.crypto.getRandomValues().",
+    "privacyTitle": "Esecuzione Locale Senza Upload né Campioni Esterni",
+    "privacyBody": "L'audio viene sintetizzato in diretta con due oscillatori e un filtro passa-basso tramite Web Audio API senza scaricare file audio. Filtri, BPM del metronomo e serie del quiz restano esclusivamente sul tuo dispositivo.",
+    "relatedToolsPrompt": "Completa il tuo allenamento musicale quotidiano con strumenti correlati:",
+    "linkChordProgression": "Generatore di Progressioni",
+    "linkMelodyGenerator": "Generatore di Melodie",
+    "linkRhythmGenerator": "Generatore di Ritmi",
+    "linkMusicGenre": "Generatore di Generi Musicali"
+  },
+  "ui": {
+    "modeLabel": "Modalità di pratica",
+    "modePractice": "Carte e Metronomo",
+    "modeQuiz": "Quiz Uditivo",
+    "accidentalLabel": "Alterazioni",
+    "sharpLabel": "Diesis",
+    "flatLabel": "Bemolli",
+    "quizMaskedBadge": "Accordo nascosto · Ascolta e riconosci",
+    "notesLabel": "Note",
+    "formulaLabel": "Formula",
+    "quizListenPrompt": "Ascolta il blocco o l'arpeggio, quindi scegli la qualità sotto oppure rivela la risposta.",
+    "generateButton": "Nuovo accordo",
+    "nextQuizButton": "Prossimo accordo",
+    "playBlockButton": "Suona blocco",
+    "playArpeggioButton": "Suona arpeggio",
+    "copyButton": "Copia",
+    "copiedLabel": "Copiato!",
+    "quizGuessPrompt": "Identifica la qualità a orecchio:",
+    "quizStats": "Punti {correct}/{total} · Serie {streak} (Record {best})",
+    "revealButton": "Rivela risposta",
+    "selfCorrectButton": "Indovinato",
+    "selfMissedButton": "Sbagliato",
+    "quizFeedbackCorrect": "Esatto! Ottimo orecchio.",
+    "quizFeedbackWrong": "Quasi — l'accordo era {symbol}.",
+    "quizFeedbackRecorded": "Risultato salvato. Pronto per il prossimo accordo!",
+    "pianoHeading": "Pianoforte 24 Tasti (C4–B5)",
+    "pianoLegend": "Scuro = Tonica · Chiaro = Note dell'accordo",
+    "pianoAria": "Diagramma di pianoforte a 24 tasti su due ottave per l'accordo corrente",
+    "guitarHeading": "Tastiera Chitarra",
+    "guitarAria": "Diagramma della chitarra in accordatura standard EADGBE per l'accordo corrente",
+    "drillHeading": "Esercizio a Tempo con Metronomo",
+    "drillSummary": "{bpm} BPM · Cambio automatico senza ripetere ogni {beats} battiti",
+    "drillStartButton": "Avvia esercizio",
+    "drillStopButton": "Ferma",
+    "bpmLabel": "Tempo: {bpm} BPM",
+    "beatsLabel": "Battiti per accordo",
+    "autoAudioLabel": "Audio automatico",
+    "autoAudioOptions": {
+      "off": "Spento",
+      "block": "Blocco",
+      "arpeggio": "Arpeggio"
+    },
+    "clickSoundLabel": "Clic metronomo",
+    "clickOn": "Clic attivo",
+    "clickOff": "Muto",
+    "filtersHeading": "Filtri Archivio Accordi",
+    "poolCount": "{count} combinazioni attive",
+    "rootsLabel": "Toniche (12 cromatiche)",
+    "presetAll12": "Tutte e 12",
+    "presetNaturals": "Solo naturali",
+    "qualitiesLabel": "Qualità di accordo (12 tipi)",
+    "presetAllQualities": "Tutte e 12",
+    "presetTriads": "Triadi e Sus",
+    "presetSevenths": "7ª e Add9",
+    "inversionLabel": "Filtro rivolti",
+    "historyHeading": "Accordi recenti (clicca per riascoltare)",
+    "clearHistoryButton": "Pulisci",
+    "qualities": {
+      "major": "Maggiore",
+      "minor": "Minore",
+      "dim": "Dim",
+      "aug": "Aug",
+      "sus2": "Sus2",
+      "sus4": "Sus4",
+      "maj7": "Maj7",
+      "min7": "m7",
+      "dom7": "7",
+      "m7b5": "m7b5",
+      "dim7": "Dim7",
+      "add9": "Add9"
+    },
+    "inversions": {
+      "root": "Fondamentale",
+      "first": "1° Rivolto",
+      "second": "2° Rivolto",
+      "all": "Tutti"
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "name": "Slumpmässig Ackordgenerator",
+  "summary": "Slumpa ackord bland 12 grundtoner, 12 ackordtyper och 3 omvändningar med 24-tangenters pianodiagram, gitarrgrepp, Web Audio-ljud, metronom och gehörsquiz.",
+  "seoKeywords": {
+    "primary": "ackordgenerator",
+    "secondary": [
+      "pianoackord",
+      "gitarrackord",
+      "gehörsträning ackord",
+      "ackordomvändningar"
+    ]
+  },
+  "meta": {
+    "title": "Ackordgenerator — Pianoackord, Gitarrackord & Gehör",
+    "description": "Gratis ackordgenerator med 24-tangenters klaviatur, 6-strängars greppbräda, Web Audio, metronom och gehörsträning ackord för 12 grundtoner helt lokalt."
+  },
+  "title": "Slumpmässig Ackordgenerator",
+  "subtitle": "Träna blixtsnabbt ackordgrepp på piano och gitarr med 12 grundtoner, 12 ackordtyper, omvändningar, Web Audio-syntes, metronom-drill och gehörsquiz.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för vår Ackordgenerator",
+    "howTo": "Öva Pianoackord och Gitarrackord Steg för Steg",
+    "useCases": "Piano, Gitarr & Gehörsträning Ackord i Vardagen",
+    "faq": "Vanliga Frågor om Ackordomvändningar & Gehör"
+  },
+  "directAnswer": "En ackordgenerator drar enskilda ackord utan direkt upprepning från 12 kromatiska grundtoner, 12 ackordtyper och 3 omvändningar för piano-, gitarr- och gehörsövning. Med lokal Web Crypto-slump, 12-TET MIDI-tonhöjdsformler och Web Audio-syntes visar denna ackordgenerator 24-tangenters pianodiagram, EADGBE-gitarrgrepp och en 40–160 BPM metronom helt offline.",
+  "features": [
+    "Filtrera 12 kromatiska grundtoner med kors (#) eller b-förtecken (b) samt 12 ackordtyper från Dur och Moll till m7b5, Dim7 och Add9",
+    "Växla mellan grundläge, 1:a omvändning, 2:a omvändning eller blandade omvändningar med automatisk snedstrecksnotation",
+    "Realtidssynkade SVG-diagram för 24 pianotangenter (2 oktaver) och standardstämd EADGBE-gitarrhals med rotmarkering",
+    "Web Audio API-synt utan externa ljudfiler för både samtidiga blockackord och uppåtgående arpeggio",
+    "Inbyggd metronom (40–160 BPM) som byter till ett nytt ackord var 2:a, 4:e eller 8:e slag utan upprepning",
+    "Gehörsquizläge som döljer diagram, spelar upp klangen först och mäter din svit av rätta svar"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ackordpool",
+      "value": "12 grundtoner × 12 typer × 3 omvändningar"
+    },
+    {
+      "label": "Instrumentdiagram",
+      "value": "24-tangenters piano SVG & EADGBE-gitarr"
+    },
+    {
+      "label": "Metronom-drill",
+      "value": "40–160 BPM · byte var 2, 4 eller 8 slag"
+    },
+    {
+      "label": "Motor & integritet",
+      "value": "12-TET MIDI + Web Crypto + Web Audio · 100% lokalt"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj grundtoner, ackordtyper och omvändningar",
+      "description": "Ställ in kors (#) eller b-förtecken (b), markera önskade toner bland 12 grundtoner och 12 ackordtyper samt lås grundläge, 1:a, 2:a eller alla omvändningar."
+    },
+    {
+      "title": "Dra kort och granska båda instrumentdiagrammen",
+      "description": "Klicka på Nytt ackord för en upprepningsfri dragning via Web Crypto. Granska toner, intervallformel, 24 pianotangenter och gitarrgrepp och spela upp blockackord eller arpeggio."
+    },
+    {
+      "title": "Starta metronom-drill eller gehörsquiz",
+      "description": "Kör tidsstyrd träning mellan 40 och 160 BPM för säkra greppbyten var 2, 4 eller 8 slag, eller byt till gehörsquiz för att känna igen dolda ackord enbart på örat."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daglig uppvärmning med pianoackord i alla 12 tonarter",
+      "description": "Bryt vanan att bara spela i C eller G genom att öva kors- och b-tonarter för treklanger, sus-ackord och fyrklanger direkt på 24-tangentersklaviaturen."
+    },
+    {
+      "title": "Snabba greppbyten med gitarrackord längs greppbrädan",
+      "description": "Kombinera standard-EADGBE-diagrammet med metronomen för att växla rent i takt mellan öppna ackord och flyttbara E- och A-barréformer."
+    },
+    {
+      "title": "Gehörsträning ackord och klangfärgsquiz",
+      "description": "Dölj grafiken och lyssna på syntetiserade blockackord eller arpeggion för att direkt skilja på Dur, Moll, Dim, Aug, Maj7, Dom7 och halvförminskade klanger."
+    },
+    {
+      "title": "A vista-spel och ackordomvändningar för prov och jazz",
+      "description": "Aktivera alla omvändningar för bastonsackord som Gmaj7/B eller Dm7/A så att första och andra omvändningen sitter reflexmässigt vid komp och teoriprov."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur undviker denna ackordgenerator att samma ackord dras två gånger i rad?",
+      "answer": "Slumpmotorn bygger den aktiva listan från valda grundtoner, typer och omvändningar, filtrerar bort föregående ackordnyckel när minst två val finns och drar nästa via window.crypto.getRandomValues()."
+    },
+    {
+      "question": "Hur beräknas pianotoner och ljudfrekvenser i Web Audio?",
+      "answer": "Varje ackordton härleds från halvtonssteg i liksvävande 12-tonstemperatur (12-TET), där MIDI-numret omvandlas till Hertz via 440 × 2^((midi − 69) / 12) och syntetiseras lokalt med Web Audio API."
+    },
+    {
+      "question": "Fungerar vår ackordgenerator för pianoackord och ackordomvändningar?",
+      "answer": "Omvändningsfiltret låter dig låsa grundläge, 1:a omvändning, 2:a omvändning eller blanda alla tre. Både 24-tangentersdiagrammet, snedstrecksnotationen och ljudet placerar direkt rätt baston längst ned."
+    },
+    {
+      "question": "Hur väljer verktyget spelbara grepp för gitarrackord?",
+      "answer": "Gitarrmotorn prioriterar bekväma öppna grepp i vanliga tonarter som C, D, E, G och A, och beräknar automatiskt flyttbara E- och A-strängsformer i standardstämning EADGBE för övriga grundtoner."
+    },
+    {
+      "question": "Hur fungerar gehörsträning ackord i quizläget?",
+      "answer": "Quizläget spelar upp varje slumpat ackord via Web Audio medan symbol, toner, piano och gitarr döljs. Du kan spela upp block eller arpeggio igen, gissa ackordtyp eller visa facit och följa din svit."
+    },
+    {
+      "question": "Laddar denna ackordgenerator upp övningsdata eller externa ljudfiler?",
+      "answer": "Alla intervallberäkningar, SVG-diagram, metronomslag och Web Audio-ljud körs till 100% lokalt i din webbläsare utan externa ljudsamplingar och utan att någon historik skickas till en server."
+    }
+  ],
+  "guide": {
+    "title": "Intervallformler för 12 Ackordtyper & Övningsguide",
+    "intro": "Bakom denna ackordgenerator finns exakt 12-TET MIDI-halvtonsmatematik i kombination med Web Crypto-slump och inbyggd ljudsyntes. Studera alla 12 formler nedan och jämför enskilda ackordövningar med ackordföljder.",
+    "tableTitle": "Intervallstruktur (Halvtoner) och Övningsnivå för 12 Ackordtyper",
+    "colQuality": "Ackordtyp",
+    "colSymbol": "Symbol",
+    "colIntervals": "Intervall",
+    "colSemitones": "Halvtoner",
+    "colLevel": "Övningsnivå",
+    "qualities": {
+      "major": "Durtreklang",
+      "minor": "Molltreklang",
+      "dim": "Förminskad treklang",
+      "aug": "Överstigande treklang",
+      "sus2": "Förhållning Sus2",
+      "sus4": "Förhållning Sus4",
+      "maj7": "Stor septimackord (Maj7)",
+      "min7": "Liten mollseptim (m7)",
+      "dom7": "Dominantseptim (7)",
+      "m7b5": "Halvförminskad (m7b5)",
+      "dim7": "Förminskad septim",
+      "add9": "Dur Add9"
+    },
+    "levels": {
+      "beginner": "Nybörjare",
+      "intermediate": "Medel",
+      "advanced": "Avancerad"
+    },
+    "compareTitle": "Enskilda Slumpade Ackord vs. Funktionella Ackordföljder",
+    "compareIntro": "Isolerade slumpackord och flertakters ackordföljder tränar olika musikaliska reflexer och kompletterar varandra utmärkt under den dagliga uppvärmningen.",
+    "compareColAspect": "Övningsaspekt",
+    "compareColSingle": "Enskild ackorddrill (Detta verktyg)",
+    "compareColProgression": "Flertakters ackordföljder",
+    "compareRows": {
+      "goal": {
+        "label": "Huvudmål",
+        "single": "Snabb greppreflex, omvändningar i 12 tonarter och isolerad gehörsträning",
+        "progression": "Funktionsharmonik, stämföring, kadenser och låtstruktur"
+      },
+      "scope": {
+        "label": "Tonal bredd",
+        "single": "Oförutsägbara hopp över alla 12 halvtoner utan tonartshjälp",
+        "progression": "Diatoniska eller modala kedjor knutna till en huvudtonart"
+      },
+      "skills": {
+        "label": "Muskelminne",
+        "single": "Snabba barrébyten på gitarr och kalla grepp på piano i ovana tonarter",
+        "progression": "Smidig basgång, ledtonskopplingar och rytmiskt kompgroove"
+      },
+      "whenToUse": {
+        "label": "Bästa passet",
+        "single": "Första 5–10 minuterna som snabb uppvärmning med metronom och quiz",
+        "progression": "Låtskrivande, improvisation och spel till kompbackning"
+      }
+    },
+    "algorithmTitle": "12-TET MIDI-formel & Web Crypto-motor",
+    "algorithmBody": "Varje ackord adderar sin exakta halvtonsvektor till vald grundton, roterar tonerna för 1:a eller 2:a omvändning och omvandlar MIDI-nummer till 12-TET-frekvenser. Dragningar använder window.crypto.getRandomValues().",
+    "privacyTitle": "Lokal Körning Utan Uppladdning eller Samplingar",
+    "privacyBody": "Ljudet skapas direkt i Web Audio API med dubbla oscillatorer och lågpassfilter helt utan externa ljudfiler. Dina filter, BPM-inställningar och quizsviter stannar enbart på din enhet.",
+    "relatedToolsPrompt": "Utöka din dagliga musikträning med relaterade verktyg:",
+    "linkChordProgression": "Ackordföljd-generator",
+    "linkMelodyGenerator": "Melodigenerator",
+    "linkRhythmGenerator": "Rytmgenerator",
+    "linkMusicGenre": "Musikgenre-generator"
+  },
+  "ui": {
+    "modeLabel": "Övningsläge",
+    "modePractice": "Kort & Metronom",
+    "modeQuiz": "Gehörsquiz",
+    "accidentalLabel": "Förtecken",
+    "sharpLabel": "Kors",
+    "flatLabel": "B-tecken",
+    "quizMaskedBadge": "Dolt ackord · Lyssna & identifiera",
+    "notesLabel": "Toner",
+    "formulaLabel": "Formel",
+    "quizListenPrompt": "Lyssna på blockackordet eller arpeggiot och välj ackordtyp nedan eller visa facit.",
+    "generateButton": "Nytt ackord",
+    "nextQuizButton": "Nästa quizackord",
+    "playBlockButton": "Spela block",
+    "playArpeggioButton": "Spela arpeggio",
+    "copyButton": "Kopiera",
+    "copiedLabel": "Kopierad!",
+    "quizGuessPrompt": "Identifiera ackordtypen på gehör:",
+    "quizStats": "Poäng {correct}/{total} · Svit {streak} (Bäst {best})",
+    "revealButton": "Visa facit",
+    "selfCorrectButton": "Jag hade rätt",
+    "selfMissedButton": "Missade",
+    "quizFeedbackCorrect": "Rätt! Skarpt gehör.",
+    "quizFeedbackWrong": "Nästan — ackordet var {symbol}.",
+    "quizFeedbackRecorded": "Resultat sparat. Redo för nästa ackord!",
+    "pianoHeading": "Piano Voicing (24 Tangenter · C4–B5)",
+    "pianoLegend": "Mörk = Grundton · Ljus = Ackordtoner",
+    "pianoAria": "24-tangenters pianodiagram över två oktaver för aktuellt ackord",
+    "guitarHeading": "Gitarrgreppbräda",
+    "guitarAria": "Gitarrgreppbräda i standardstämning EADGBE för aktuellt ackord",
+    "drillHeading": "Tidsstyrd Metronom-Drill",
+    "drillSummary": "{bpm} BPM · Automatiskt byte utan upprepning var {beats} slag",
+    "drillStartButton": "Starta drill",
+    "drillStopButton": "Stoppa",
+    "bpmLabel": "Tempo: {bpm} BPM",
+    "beatsLabel": "Slag per ackord",
+    "autoAudioLabel": "Autoljud",
+    "autoAudioOptions": {
+      "off": "Av",
+      "block": "Block",
+      "arpeggio": "Arpeggio"
+    },
+    "clickSoundLabel": "Metronomklick",
+    "clickOn": "Klick på",
+    "clickOff": "Tyst",
+    "filtersHeading": "Filter för Ackordpool",
+    "poolCount": "{count} aktiva kombinationer",
+    "rootsLabel": "Grundtoner (12 kromatiska)",
+    "presetAll12": "Alla 12",
+    "presetNaturals": "Bara stamtoner",
+    "qualitiesLabel": "Ackordtyper (12 typer)",
+    "presetAllQualities": "Alla 12",
+    "presetTriads": "Treklanger & Sus",
+    "presetSevenths": "7:or & Add9",
+    "inversionLabel": "Omvändningsfilter",
+    "historyHeading": "Senaste ackord (klicka för att spela)",
+    "clearHistoryButton": "Rensa",
+    "qualities": {
+      "major": "Dur",
+      "minor": "Moll",
+      "dim": "Dim",
+      "aug": "Aug",
+      "sus2": "Sus2",
+      "sus4": "Sus4",
+      "maj7": "Maj7",
+      "min7": "m7",
+      "dom7": "7",
+      "m7b5": "m7b5",
+      "dim7": "Dim7",
+      "add9": "Add9"
+    },
+    "inversions": {
+      "root": "Grundläge",
+      "first": "1:a Omvändning",
+      "second": "2:a Omvändning",
+      "all": "Alla"
+    }
+  }
+}
