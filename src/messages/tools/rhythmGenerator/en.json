@@ -1,0 +1,220 @@
+{
+  "name": "Rhythm Generator",
+  "summary": "Generate sight-reading rhythm notation cards and 4-track Euclidean drum beats across 5 time signatures with Web Audio playback and JSON/ASCII export.",
+  "seoKeywords": {
+    "primary": "rhythm generator",
+    "secondary": [
+      "euclidean rhythm",
+      "sight reading rhythm",
+      "drum beat generator",
+      "polyrhythm sequencer"
+    ]
+  },
+  "meta": {
+    "title": "Rhythm Generator — Euclidean & Sight Reading Beat Maker",
+    "description": "Free rhythm generator with a Euclidean rhythm sequencer, sight reading rhythm cards, 5 time signatures, and Web Audio playback locally in your browser."
+  },
+  "title": "Rhythm Generator",
+  "subtitle": "Switch between sight-reading notation cards and a 4-track Euclidean drum sequencer across 4/4, 3/4, 6/8, 5/4, and 7/8 time signatures with live Web Audio playback.",
+  "sectionTitles": {
+    "quickFacts": "Rhythm Generator Specifications",
+    "howTo": "How to Use the Drum Beat Generator",
+    "useCases": "Sight Reading Rhythm & Polyrhythm Uses",
+    "faq": "Euclidean Rhythm & Beat FAQ"
+  },
+  "directAnswer": "A rhythm generator builds playable drum loops and notation drills locally in your browser using the Bjorklund Euclidean algorithm and Web Crypto randomness. Switch between 1 to 4 sight-reading bars and a 4-track drum sequencer across 5 time signatures (4/4, 3/4, 6/8, 5/4, 7/8) at 40 to 220 BPM with zero server uploads.",
+  "features": [
+    "Dual-engine studio combining an SVG sight-reading rhythm card generator with a 4-track Bjorklund Euclidean sequencer",
+    "Five standard and odd time signatures (4/4, 3/4, 6/8, 5/4, 7/8) plus continuous 40 to 220 BPM tempo control",
+    "Per-track step count (n), pulse count (k), cyclic rotation, manual accent editing, and track locking for partial rerolls",
+    "Zero-jitter Web Audio API lookahead scheduler synthesizing kick, snare, hi-hat, woodblock, and metronome clicks locally",
+    "One-click copy and download for ASCII step notation and structured JSON drum machine configurations"
+  ],
+  "quickFacts": [
+    {
+      "label": "Time Signatures",
+      "value": "5 meters (4/4, 3/4, 6/8, 5/4, 7/8)"
+    },
+    {
+      "label": "Tempo & Length",
+      "value": "40–220 BPM · 1–4 bars · 4–24 steps"
+    },
+    {
+      "label": "Core Engines",
+      "value": "Bjorklund E(k,n) + Web Crypto + Web Audio"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · ASCII TXT & JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose a rhythm mode, meter, and tempo",
+      "description": "Select Euclidean Sequencer for multi-track percussion grooves or Sight-Reading Card for SVG music notation. Pick 4/4, 3/4, 6/8, 5/4, or 7/8 and set tempo from 40 to 220 BPM."
+    },
+    {
+      "title": "Shape steps, accents, or notation difficulty",
+      "description": "In Euclidean mode, tune n steps, k hits, and rotation per track, lock favorite grooves, or click cells to toggle accents. In Sight-Reading mode, choose difficulty and 1 to 4 bars."
+    },
+    {
+      "title": "Audition live and export patterns",
+      "description": "Press Play to loop synthesized drums with real-time step highlighting and optional metronome clicks, then copy ASCII charts or download TXT and JSON presets locally."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daily sight reading rhythm drills for musicians",
+      "description": "Students and music teachers generate fresh 1 to 4 bar notation cards with counting syllables (1 e & a) to practice quarters, sixteenths, rests, dotted figures, and triplets."
+    },
+    {
+      "title": "Euclidean rhythm grooves for producers",
+      "description": "Beatmakers start from classic E(3,8) tresillo or E(5,16) bossa pulses, lock the kick track, and reroll snare and hi-hat layers until an inspiring pocket emerges."
+    },
+    {
+      "title": "Odd-meter polyrhythm sequencer training",
+      "description": "Drummers assign independent step lengths such as 12 against 16 or switch to 5/4 and 7/8 meters to internalize cross-rhythms with steady Web Audio lookahead timing."
+    },
+    {
+      "title": "Fast songwriting with a drum beat generator",
+      "description": "Guitarists and songwriters jam over instant synthesized percussion loops, then export JSON step configurations or ASCII grids directly into session notes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this rhythm generator create Euclidean rhythm patterns?",
+      "answer": "The rhythm generator runs the Bjorklund algorithm to distribute k hits as evenly as possible across n total steps. Rotating the resulting binary cycle shifts the starting pulse without breaking the mathematical spacing."
+    },
+    {
+      "question": "How can I practice effectively with the sight reading rhythm cards?",
+      "answer": "Sight-reading rhythm cards render standard note stems, beams, rests, triplets, and counting syllables across 1 to 4 bars. Start at 60 to 80 BPM with the metronome enabled, clap along, and raise difficulty once accurate."
+    },
+    {
+      "question": "Can I build odd meters and polyrhythms in the polyrhythm sequencer?",
+      "answer": "The polyrhythm sequencer lets each of the four tracks use an independent step length from 4 to 24 alongside 5/4 and 7/8 meters. Unequal track lengths loop asynchronously to create evolving polymetric grooves."
+    },
+    {
+      "question": "How does the drum beat generator keep audio playback tightly in time?",
+      "answer": "This drum beat generator uses a Web Audio API lookahead scheduler that queues synthesized kick, snare, hi-hat, and woodblock voices directly onto the hardware audio clock instead of relying on jittery JavaScript timers."
+    },
+    {
+      "question": "Why does random syncopation use Web Crypto instead of Math.random()?",
+      "answer": "Random measure generation and unlocked track rerolls draw unbiased integers from window.crypto.getRandomValues() with rejection sampling, ensuring fresh rhythm combinations without pseudo-random repetition."
+    },
+    {
+      "question": "Are my rhythm patterns or exported JSON files uploaded to a server?",
+      "answer": "This rhythm generator executes Bjorklund math, Web Crypto shuffling, Web Audio synthesis, and file exports entirely inside your browser. Zero patterns, audio buffers, or custom edits leave your device."
+    }
+  ],
+  "guide": {
+    "title": "Euclidean Rhythm Reference & Bjorklund Algorithm Guide",
+    "intro": "Behind this rhythm generator sit two complementary engines: deterministic Bjorklund spacing for balanced percussion grooves and Web Crypto weighted selection for sight-reading drills. Compare classic world rhythms and methods below.",
+    "tableTitle": "5 Classic World Music Euclidean Rhythm Patterns E(k, n)",
+    "colNotation": "Euclidean Notation",
+    "colParams": "Steps (n) & Hits (k)",
+    "colPattern": "Step Distribution",
+    "colRhythmName": "Classic Rhythm Name",
+    "colGenres": "Common Music Styles",
+    "patterns": {
+      "tresillo": {
+        "name": "Cuban Tresillo",
+        "genres": "Reggaeton, Dancehall, Afro-Cuban Pop"
+      },
+      "cinquillo": {
+        "name": "Cuban Cinquillo",
+        "genres": "Danzón, Mambo, Early Jazz"
+      },
+      "venda": {
+        "name": "Southern African Clapping Pattern",
+        "genres": "Venda Traditional, 12/8 Afro-Groove"
+      },
+      "bossa": {
+        "name": "Bossa Nova Necklace",
+        "genres": "Brazilian Bossa Nova, Lounge, Lo-Fi"
+      },
+      "samba": {
+        "name": "Brazilian Samba Pattern",
+        "genres": "Samba, Batucada, House Percussion"
+      }
+    },
+    "compareTitle": "Bjorklund Euclidean Algorithm vs. Weighted Random Syncopation",
+    "compareIntro": "Use Euclidean spacing when you want danceable groove stability, and weighted random syncopation when you want unpredictable phrasing for sight reading or creative fills.",
+    "compareColFactor": "Comparison Dimension",
+    "compareColEuclidean": "Bjorklund Euclidean E(k, n)",
+    "compareColSyncopated": "Weighted Random Syncopation",
+    "compareRows": {
+      "mechanism": {
+        "label": "Core Mechanism",
+        "euclidean": "Iteratively pairs k active pulses with n − k rests until intervals differ by at most 1 step",
+        "syncopated": "Draws meter-valid note cells via Web Crypto weighted probability tables"
+      },
+      "groove": {
+        "label": "Groove Stability",
+        "euclidean": "High symmetry and natural forward momentum across looping bars",
+        "syncopated": "Variable density with off-beat accents, rests, and surprise phrasing"
+      },
+      "surprise": {
+        "label": "Improvisational Surprise",
+        "euclidean": "Controlled via rotation shifts and polymetric track lengths",
+        "syncopated": "High novelty on every reroll for honest sight-reading challenges"
+      },
+      "bestFor": {
+        "label": "Best Musical Use",
+        "euclidean": "Drum programming, electronic loops, and world percussion grooves",
+        "syncopated": "Music classroom drills, snare etudes, and syncopation training"
+      }
+    },
+    "algorithmTitle": "Bjorklund Distribution & Meter Constraints",
+    "algorithmBody": "Bjorklund's algorithm mirrors Euclid's greatest common divisor steps, evenly spacing k onsets across n subdivisions. Sight-reading cards complement this by fitting valid note cells into exact 4/4, 3/4, 6/8, 5/4, or 7/8 measure totals.",
+    "privacyTitle": "Browser-Local Web Crypto & Zero-Upload Audio",
+    "privacyBody": "All random draws use window.crypto.getRandomValues() and all percussion voices synthesize live via Web Audio API oscillators and noise buffers. Nothing is uploaded, stored remotely, or streamed from external servers.",
+    "relatedToolsPrompt": "Pair your beat with chords, song ideas, or practice timers:",
+    "linkChordProgression": "Chord Progression Generator",
+    "linkSongGenerator": "Random Song Generator",
+    "linkClassroomTimer": "Classroom Timer",
+    "linkDiceRoller": "Dice Roller"
+  },
+  "ui": {
+    "modeEuclidean": "Euclidean Sequencer",
+    "modeSightReading": "Sight-Reading Card",
+    "timeSignatureLabel": "Time Signature",
+    "bpmLabel": "Tempo (BPM)",
+    "difficultyLabel": "Difficulty",
+    "difficultyBeginner": "Beginner",
+    "difficultyIntermediate": "Intermediate",
+    "difficultySyncopated": "Syncopated",
+    "barsLabel": "Measures",
+    "showCountsLabel": "Counting syllables",
+    "presetsLabel": "Classic Euclidean Presets",
+    "preset_tresillo": "Tresillo",
+    "preset_bossa": "Bossa Nova",
+    "preset_samba": "Samba",
+    "preset_afro12": "Afro 12/8",
+    "preset_odd7": "Odd 7/8",
+    "playButton": "Play Loop",
+    "stopButton": "Stop",
+    "generateCardButton": "New Rhythm Card",
+    "randomizeUnlockedButton": "Reroll Unlocked",
+    "metronomeLabel": "Metronome",
+    "audioUnsupported": "Web Audio API is unavailable in this browser; visual rhythm generation still works.",
+    "sequencerHeading": "4-Track Euclidean Drum Sequencer",
+    "sequencerHint": "Adjust steps (n), hits (k), and rotation, or click any step cell to cycle normal hit, accent (X), and rest.",
+    "cardHeading": "Sight-Reading Rhythm Card",
+    "cardHint": "Read and clap the generated notation with counting syllables, or press Play to hear the rhythm.",
+    "copyAscii": "Copy ASCII",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportJson": "Export JSON",
+    "trackKick": "Kick",
+    "trackSnare": "Snare",
+    "trackHiHat": "Hi-Hat",
+    "trackWoodblock": "Woodblock",
+    "lockLabel": "Lock",
+    "lockedLabel": "Locked",
+    "muteLabel": "Mute",
+    "mutedLabel": "Muted",
+    "stepLegend": "Click any step to cycle: Off → Normal Hit (●) → Accent (X). Lock tracks to keep them during rerolls.",
+    "cardSummary": "{meter} · {bars} bars · {bpm} BPM",
+    "localAudioBadge": "100% Local Web Audio"
+  }
+}
