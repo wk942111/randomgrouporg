@@ -1,0 +1,237 @@
+{
+  "name": "数独生成器",
+  "summary": "在浏览器本地实时生成保证数学唯一解的 9×9、6×6 与 4×4 数独题目，支持 5 档难度、候选数草稿、提示与 A4 可打印 PNG/SVG 导出。",
+  "seoKeywords": {
+    "primary": "数独生成器",
+    "secondary": [
+      "可打印数独",
+      "在线数独",
+      "唯一解数独",
+      "数独出题器"
+    ]
+  },
+  "meta": {
+    "title": "数独生成器 — 免费可打印数独与唯一解数独出题工具",
+    "description": "免费数独生成器在浏览器本地实时生成保证唯一解的 9×9、6×6 与 4×4 数独题，提供 5 档难度、候选数笔记、智能提示与 A4 可打印数独 PNG/SVG 导出。"
+  },
+  "title": "数独生成器",
+  "subtitle": "在浏览器本地即时生成数学验证唯一解的 9×9、6×6 与 4×4 谜题，支持候选数草稿、冲突高亮与高清 A4 可打印导出。",
+  "sectionTitles": {
+    "quickFacts": "数独生成器核心规格",
+    "howTo": "如何使用本数独出题器",
+    "useCases": "可打印数独与日常在线数独场景",
+    "faq": "唯一解数独常见问题解答"
+  },
+  "directAnswer": "本数独生成器在浏览器本地实时构建具备数学唯一解的 9×9、6×6 与 4×4 谜题。工具提供入门至专家 5 档难度（9×9 覆盖 22 至 52 个初始提示数），支持候选数草稿、冲突检测、智能提示、复制 81 位题目串，并可一键导出单页 1 题或 4 题的 A4 可打印数独 PNG 与 SVG。",
+  "features": [
+    "位掩码 MRV 回溯约束传播配合双解检测器，严格保证每道题目仅有 1 个数学唯一解",
+    "支持 9×9 标准棋盘及 6×6、4×4 入门迷你版，提供 5 档难度分级与精确初始提示数显示",
+    "完整互动棋盘支持鼠标与键盘操作、候选数笔记、同行同列同宫与同数字高亮、错误提示、智能提示、撤销栈与计时器",
+    "一键显示或隐藏完整解答，支持复制标准 81 位、36 位或 16 位题目串与答案串（0 代表空格）",
+    "纯本地 Canvas 与 SVG 渲染高清 A4 比例单页 1 题或 4 题可打印 PNG/SVG，并可选附带独立答案页"
+  ],
+  "quickFacts": [
+    {
+      "label": "棋盘规格",
+      "value": "9×9 标准版、6×6 与 4×4 迷你版"
+    },
+    {
+      "label": "难度梯度",
+      "value": "5 档难度（9×9 含 22–52 个提示数）"
+    },
+    {
+      "label": "核心引擎",
+      "value": "位掩码 MRV 回溯 + 双解检测唯一解"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · A4 PNG/SVG 与 81 位串"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择棋盘尺寸与难度档位",
+      "description": "切换 9×9 标准棋盘或 6×6、4×4 迷你版，选定入门至专家 5 档难度，即刻生成带精确提示数的谜题。"
+    },
+    {
+      "title": "在线互动答题并善用辅助工具",
+      "description": "用鼠标或方向键填数，开启候选数笔记与实时冲突提示，需要时点击提示与撤销并记录用时。"
+    },
+    {
+      "title": "复制题目串或导出可打印题页",
+      "description": "随时切换完整解答、复制 0 代表空格的 81 位字符串，或本地导出单页 1 题与 4 题 A4 PNG/SVG。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "课堂练习与旅途专用的可打印数独",
+      "description": "教师与家长数秒即可生成单页 1 题或 4 题 A4 高清题页与答案页，免去翻找旧题册。"
+    },
+    {
+      "title": "每日逻辑训练与免费在线数独挑战",
+      "description": "支持从入门到专家难度，结合自动清理冲突的候选数笔记、同数字高亮与计时器开展训练。"
+    },
+    {
+      "title": "社团活动与刊物定制的数独出题器",
+      "description": "益智社团或校园通讯按需产出全新公平棋盘，涵盖 4×4 迷你题与 9×9 专家终局。"
+    },
+    {
+      "title": "面向算法与解题器测试的唯一解数独串",
+      "description": "开发者可一键复制 81 位零空位数字串，快速验证自研求解器与约束传播效率。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "数独生成器如何从数学上保证每道题都是唯一解？",
+      "answer": "系统每次按 180 度对称挖洞移除数字后，都会调用位掩码 MRV 双解检测器重新求解。一旦搜索发现第 2 个可行解便立即剪枝并回退该次挖洞，确保最终留存的棋盘严格满足解数等于 1。"
+    },
+    {
+      "question": "9×9 棋盘的 5 档难度分别对应多少个初始提示数？",
+      "answer": "标准 9×9 谜题的初始提示数范围依次为：入门 46–52 个、简单 38–44 个、中等 32–36 个、困难 27–31 个、专家 22–26 个。6×6 与 4×4 迷你模式则按总格数等比例缩放并同样保证唯一解。"
+    },
+    {
+      "question": "互动棋盘中的候选数笔记、错误高亮与提示如何工作？",
+      "answer": "开启候选数模式后，可在空格内标记多个候选数字；填入正式数字时系统会自动清除同行、同列与同宫格内冲突的旧笔记。错误高亮会即时标红违反规则或偏离唯一解的输入，智能提示则填入当前格的唯一正解。"
+    },
+    {
+      "question": "可打印导出是否支持一页多题以及附带答案页？",
+      "answer": "可打印导出提供单页 1 题与单页 4 题两种 A4 比例排版，同时支持 150 DPI 高清 PNG 与无损矢量 SVG 两种格式。勾选附带答案页后，系统会在本地直接生成包含完整对照解答的第二页。"
+    },
+    {
+      "question": "每次点击新题目时的随机盘面是如何产生的？",
+      "answer": "终盘候选数字排序与对称挖洞顺序全部通过浏览器 Web Crypto 的 crypto.getRandomValues() 驱动 Fisher–Yates 洗牌，避免可预测伪随机序列，保证每次生成的棋盘分布均匀。"
+    },
+    {
+      "question": "生成的棋盘、解题进度或导出的图片会上传服务器吗？",
+      "answer": "数独生成器的全部终盘生成、双解校验、交互答题以及 Canvas 与 SVG 打印渲染均 100% 在用户浏览器内存中离线执行，零数据上传、零外部图片请求。"
+    }
+  ],
+  "guide": {
+    "title": "数独难度分级标准与唯一解生成算法参考",
+    "intro": "本数独生成器底层结合位掩码 MRV 回溯约束传播、Web Crypto 安全随机源与双解剪枝校验。下文对照 9×9 五档难度指标与两种常见出题架构差异。",
+    "diffTableTitle": "9×9 标准数独 5 档难度初始提示数（Clues）与核心解题技巧对照表",
+    "colLevel": "难度等级",
+    "colClues": "典型提示数范围",
+    "colTechniques": "所需核心逻辑技巧",
+    "colSolveTime": "预计解题耗时",
+    "colAudience": "适合人群",
+    "levels": {
+      "beginner": {
+        "name": "入门 Beginner",
+        "techniques": "宫内余数扫描与直观唯余法（Naked Singles）",
+        "solveTime": "3–6 分钟",
+        "audience": "初次接触数独的新手与热身练习"
+      },
+      "easy": {
+        "name": "简单 Easy",
+        "techniques": "唯余法结合基础隐性唯一数（Hidden Singles）",
+        "solveTime": "6–10 分钟",
+        "audience": "日常休闲玩家与课堂基础教学"
+      },
+      "medium": {
+        "name": "中等 Medium",
+        "techniques": "隐性唯一数、区块摒除（Pointing Pairs）与行列联动",
+        "solveTime": "10–18 分钟",
+        "audience": "开始使用候选数笔记的进阶玩家"
+      },
+      "hard": {
+        "name": "困难 Hard",
+        "techniques": "显性与隐性数对/三数组（Pairs/Triples）与锁定候选数",
+        "solveTime": "18–30 分钟",
+        "audience": "熟悉系统化草稿推理的资深解题者"
+      },
+      "expert": {
+        "name": "专家 Expert",
+        "techniques": "X-Wing、XY-Wing 与多步候选数链式排除",
+        "solveTime": "30 分钟以上",
+        "audience": "追求低提示数稀疏盘面的核心逻辑爱好者"
+      }
+    },
+    "compareTitle": "唯一解严格校验生成 vs 静态题库随机轮换选型对比",
+    "compareIntro": "逐格挖洞并实时验证唯一解能按需产出无限新题，而静态题库轮换仅在预设样本内循环。",
+    "compareColDimension": "对比维度",
+    "compareColUniqueGen": "唯一解严格校验生成（本站方案）",
+    "compareColStaticBank": "静态题库随机轮换",
+    "compareRows": {
+      "poolSize": {
+        "label": "题量与新鲜度",
+        "uniqueGen": "基于 Web Crypto 随机终盘与洗牌挖洞，几乎无限不重复",
+        "staticBank": "受限于内置题库体积，反复刷题后必然遭遇重题"
+      },
+      "uniqueness": {
+        "label": "唯一解保障",
+        "uniqueGen": "每次挖洞即时跑双解检测，数学确保解数严格为 1",
+        "staticBank": "完全依赖外部题源历史校验质量，无法现场复核"
+      },
+      "difficultyStability": {
+        "label": "难度与规格弹性",
+        "uniqueGen": "统一引擎支持 9×9/6×6/4×4 与即时单页 4 题打印包",
+        "staticBank": "通常锁死 9×9 固定模板，扩展尺寸或批量出题成本高"
+      },
+      "privacy": {
+        "label": "本地速度与隐私",
+        "uniqueGen": "浏览器毫秒级本地计算与渲染，零外网请求零上传",
+        "staticBank": "往往需要拉取大体积题库文件或请求远程接口"
+      }
+    },
+    "algorithmTitle": "位掩码 MRV 回溯约束传播与双解剪枝",
+    "algorithmBody": "引擎以整数位掩码维护行、列、宫已用数字，采用最小剩余值（MRV）启发式优先搜索候选数最少的空格；双解检测器发现第 2 个可行解即刻剪枝回退，兼顾数学严密性与毫秒响应。",
+    "privacyTitle": "Web Crypto 安全随机与零上传隐私边界",
+    "privacyBody": "对角宫预填、候选数洗牌与 180 度对称挖洞均调用原生 crypto.getRandomValues()。出题、笔记、计时与 A4 PNG/SVG 导出全在本地内存闭环完成，零数据上传。",
+    "relatedToolsPrompt": "继续探索更多随机数字、逻辑与桌面游戏工具：",
+    "linkNumberGenerator": "随机数生成器",
+    "linkBingoCard": "宾果卡生成器",
+    "linkChess960": "Chess960 国际象棋生成器",
+    "linkMathProblem": "随机数学题生成器"
+  },
+  "ui": {
+    "gridSizeLabel": "棋盘规格",
+    "difficultyLabel": "难度等级",
+    "diff_beginner": "入门",
+    "diff_easy": "简单",
+    "diff_medium": "中等",
+    "diff_hard": "困难",
+    "diff_expert": "专家",
+    "newPuzzleButton": "生成新题",
+    "cluesBadgeLabel": "初始提示数",
+    "progressLabel": "已填进度",
+    "uniqueBadge": "唯一解已验证",
+    "timerLabel": "用时",
+    "boardHeading": "互动数独棋盘",
+    "solutionViewHeading": "完整唯一解答",
+    "showSolutionButton": "显示解答",
+    "hideSolutionButton": "隐藏解答",
+    "solvedBanner": "恭喜通关！用时 {time}（使用提示 {hints} 次）",
+    "playAnotherButton": "再来一题",
+    "boardAriaLabel": "{size} 互动数独棋盘",
+    "keyboardHint": "点击格子或用方向键移动，按数字键填数，按 N 切换笔记，Backspace 擦除，Ctrl/Cmd+Z 撤销。",
+    "padHeading": "数字键盘与辅助功能",
+    "eraseButton": "擦除",
+    "notesOnButton": "候选数笔记：开",
+    "notesOffButton": "候选数笔记：关",
+    "errorsOnButton": "冲突提示：开",
+    "errorsOffButton": "冲突提示：关",
+    "hintButton": "智能提示（{count}）",
+    "undoButton": "撤销",
+    "resetBoardButton": "重置当前棋盘",
+    "printExportHeading": "可打印 A4 题页导出",
+    "printLayoutLabel": "A4 排版模式",
+    "layout1Up": "单页 1 题 A4",
+    "layout4Up": "单页 4 题 A4",
+    "includeAnswersLabel": "附带独立 A4 答案页",
+    "downloadPngButton": "导出 PNG",
+    "downloadSvgButton": "导出 SVG",
+    "stringHeading": "{length} 位标准数独字符串",
+    "copyPuzzleString": "复制题目串",
+    "copySolutionString": "复制答案串",
+    "copiedLabel": "已复制！",
+    "statusNewPuzzle": "已生成新的 {size} {difficulty}数独，包含 {clues} 个初始提示数。",
+    "statusSolved": "已完成答题，用时 {time}，使用提示 {hints} 次。",
+    "statusHintApplied": "提示已填入第 {row} 行第 {col} 列：{value}。",
+    "statusReset": "棋盘已重置为初始提示状态。",
+    "printSheetTitle": "可打印数独练习页",
+    "printAnswerKeyTitle": "数独参考答案页",
+    "printPuzzlePrefix": "题目",
+    "printCluesLabel": "提示数"
+  }
+}
