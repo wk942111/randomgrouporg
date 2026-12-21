@@ -1,0 +1,275 @@
+{
+  "name": "DnD Map Generator",
+  "summary": "Generate procedural 5-foot tactical battlemaps and 6-mile hexcrawl region maps on HTML5 Canvas with custom seeds, terrain sliders, and PNG/JSON export.",
+  "seoKeywords": {
+    "primary": "dnd map generator",
+    "secondary": [
+      "dnd battlemap",
+      "hexcrawl map",
+      "vtt map maker",
+      "tactical rpg map"
+    ]
+  },
+  "meta": {
+    "title": "DnD Map Generator — Free DnD Battlemap & Hexcrawl Map",
+    "description": "Free DnD map generator for 5 ft DnD battlemap grids and 6-mile hexcrawl map regions. Tune terrain sliders, replay seeds, and export PNG locally."
+  },
+  "title": "DnD Map Generator",
+  "subtitle": "Generate procedural 5-foot wilderness battlemaps and 6-mile regional hexcrawl maps with deterministic seeds, Poisson-disc landmarks, and watermark-free PNG export.",
+  "sectionTitles": {
+    "quickFacts": "DnD Map Generator Specifications",
+    "howTo": "How to Create a Tactical RPG Map or Hexcrawl Map",
+    "useCases": "Popular DnD Battlemap & VTT Map Maker Uses",
+    "faq": "Procedural Map & VTT Frequently Asked Questions"
+  },
+  "directAnswer": "A DnD map generator builds deterministic 5-foot square battlemaps and 6-mile hexcrawl maps directly in your browser using multi-octave fBm value noise and Poisson-disc sampling. Choose 5 wilderness encounter biomes or 7 hex ecosystems, replay Web Crypto seeds, and export watermark-free PNG and JSON files locally with zero uploads.",
+  "features": [
+    "Dual view modes switching between 5-foot tactical encounter battlemaps and 6-mile regional hexcrawl exploration maps",
+    "Five wilderness tactical presets (Forest, Camp, Ruins, River Crossing, Cavern Mouth) plus seven multi-biome hexcrawl ecosystems",
+    "Real-time terrain sliders for vegetation density, water level, and road curviness with toggleable grid and landmark pins",
+    "Deterministic Mulberry32 seed engine initialized via Web Crypto getRandomValues for reproducible map sharing",
+    "Automatic tactical landmark callouts with coordinates, scale legend, watermark-free PNG download, and JSON seed export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Map Scales",
+      "value": "5 ft square battlemap & 6 mi hexcrawl"
+    },
+    {
+      "label": "Grid Dimensions",
+      "value": "16×12 to 32×24 sq · 10×8 to 18×13 hex"
+    },
+    {
+      "label": "Procedural Engine",
+      "value": "4-octave fBm + Poisson-disc + Web Crypto seed"
+    },
+    {
+      "label": "Export & Privacy",
+      "value": "100% browser-local · PNG & JSON export"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select tactical battlemap or hexcrawl view",
+      "description": "Switch between 5-foot wilderness encounter grids and 6-mile hex region maps. Pick a biome preset such as Forest, Camp, Ruins, River Crossing, or Cavern Mouth, and choose small, medium, or large dimensions."
+    },
+    {
+      "title": "Tune terrain sliders and deterministic seed",
+      "description": "Adjust vegetation density, water level, and road curviness to reshape elevation contours, rivers, tree cover, and trade paths. Enter any custom seed string or roll a fresh Web Crypto seed to regenerate."
+    },
+    {
+      "title": "Inspect landmarks and export for VTT play",
+      "description": "Toggle grid lines or landmark pins, review auto-placed cover, high ground, and ambush coordinates, then download a watermark-free PNG for your virtual tabletop or save the JSON seed config."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Wilderness encounters on a 5 ft DnD battlemap",
+      "description": "Spin up a forest ambush, camp perimeter, or river bridge skirmish in seconds with natural elevation contours, boulder cover, and clear 5-foot movement squares."
+    },
+    {
+      "title": "Overland exploration with a 6-mile hexcrawl map",
+      "description": "Chart coastlines, mountains, swamps, forests, and winding trade roads across an unexplored frontier with numbered hex coordinates and spaced points of interest."
+    },
+    {
+      "title": "Zero-prep tabletop sessions via a browser VTT map maker",
+      "description": "Export crisp high-resolution PNG maps with matching grid dimensions so you can drop scenes straight into Roll20, Foundry VTT, or Owlbear Rodeo without resizing friction."
+    },
+    {
+      "title": "Balanced cover and elevation for any tactical rpg map",
+      "description": "Use Poisson-disc spaced boulders, tree canopies, and highlighted high-ground ridges to reward flanking, line-of-sight positioning, and ranged ambush tactics."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the DnD map generator build deterministic terrain?",
+      "answer": "The procedural engine hashes your seed into a Mulberry32 stream, layers 4-octave fBm value noise for elevation and moisture, and runs Poisson-disc sampling so trees, boulders, and landmarks stay evenly spaced."
+    },
+    {
+      "question": "When should a GM choose a DnD battlemap instead of a hexcrawl map?",
+      "answer": "A DnD battlemap works best for turn-by-turn combat measured in 5-foot squares where cover, bridges, and high ground matter, whereas a hexcrawl map governs multi-day overland travel at 6 miles per hex."
+    },
+    {
+      "question": "Are exported PNG files compatible with VTT map maker grids like Roll20 or Foundry?",
+      "answer": "Exported PNG files use exact grid ratios such as 16×12, 24×18, or 32×24 squares at 1280×960 resolution, allowing GMs to align virtual tabletop grids cleanly or disable the overlay for native VTT grids."
+    },
+    {
+      "question": "How do vegetation, water, and road sliders reshape a tactical rpg map?",
+      "answer": "Vegetation density controls Poisson-disc spacing for tree canopies and forest moisture thresholds, water level shifts shoreline contours and sea coverage, and road curviness bends encounter trails and hex trade routes."
+    },
+    {
+      "question": "How are random seeds created and replayed across devices?",
+      "answer": "Clicking New Map draws a fresh 8-character seed via browser Web Crypto window.crypto.getRandomValues. Sharing that seed string with identical slider settings reproduces the exact same terrain and landmark layout."
+    },
+    {
+      "question": "Are custom map seeds, landmarks, or exported PNG files uploaded to a server?",
+      "answer": "Every fBm noise sample, HTML5 Canvas stroke, PNG blob download, and JSON configuration export executes completely inside local browser memory with zero network uploads or account tracking."
+    }
+  ],
+  "guide": {
+    "title": "Tabletop RPG Map Scales, VTT Fit & Procedural Terrain Guide",
+    "intro": "Behind this DnD map generator is a deterministic 4-octave fBm heightfield paired with Poisson-disc obstacle placement and Web Crypto seed generation. Compare the five tabletop map scales and pick the right view for your campaign.",
+    "scaleTableTitle": "5 Tabletop RPG Map Scales & VTT Compatibility Reference",
+    "colScaleType": "Map Scale Type",
+    "colGridType": "Grid Geometry",
+    "colCellScale": "Cell Scale",
+    "colTerrain": "Core Terrain Elements",
+    "colUseCase": "Typical TTRPG Use",
+    "scales": {
+      "skirmish": {
+        "name": "Close-Quarters Skirmish",
+        "grid": "Square grid",
+        "terrain": "Walls, doorways, pillars, furniture cover",
+        "useCase": "Tavern brawls, boss rooms, narrow corridors"
+      },
+      "outdoorBattle": {
+        "name": "Outdoor Tactical Battlemap (Included)",
+        "grid": "Square grid (16×12 to 32×24)",
+        "terrain": "Elevation contours, canopies, rivers, roads, rocks",
+        "useCase": "Road ambushes, camp raids, river crossing battles"
+      },
+      "localSite": {
+        "name": "Local Site / Settlement",
+        "grid": "Square or gridless",
+        "terrain": "Outpost walls, ruins perimeter, market squares",
+        "useCase": "Stealth infiltration, siege defense, town hubs"
+      },
+      "hexcrawl": {
+        "name": "Regional Hexcrawl Map (Included)",
+        "grid": "Flat-top hex (10×8 to 18×13)",
+        "terrain": "7 biomes, trade roads, settlements, ruins, lairs",
+        "useCase": "Wilderness survival, travel pace, sandbox frontiers"
+      },
+      "kingdom": {
+        "name": "Kingdom / Continent Atlas",
+        "grid": "Large hex or scale bar",
+        "terrain": "Mountain ranges, borders, capitals, sea lanes",
+        "useCase": "Faction politics, war campaigns, worldbuilding"
+      }
+    },
+    "compareTitle": "Outdoor Battlemap vs. Regional Hexcrawl vs. Indoor Dungeon Maze",
+    "compareIntro": "Each map format solves a distinct layer of game master prep. Combining all three keeps travel pacing, exploration tension, and tactical combat aligned.",
+    "compareColFactor": "Selection Factor",
+    "compareColBattlemap": "Outdoor Tactical Battlemap",
+    "compareColHexcrawl": "Regional Hexcrawl Map",
+    "compareColDungeon": "Indoor Dungeon / Maze",
+    "compareRows": {
+      "gridScale": {
+        "label": "Scale & Movement",
+        "battlemap": "5 ft squares for weapon range, spells, and flanking",
+        "hexcrawl": "6-mile hexes tracking daily marches and navigation",
+        "dungeon": "5–10 ft corridors controlling chokepoints and traps"
+      },
+      "prepFocus": {
+        "label": "GM Prep Focus",
+        "battlemap": "Cover density, high ground, water hazards, sightlines",
+        "hexcrawl": "Biome transitions, travel routes, spaced adventure hooks",
+        "dungeon": "Room connectivity, secret doors, resource attrition"
+      },
+      "vttRole": {
+        "label": "VTT Session Role",
+        "battlemap": "Active combat token board with grid alignment",
+        "hexcrawl": "Fog-of-war party tracker between campaign locations",
+        "dungeon": "Dynamic lighting crawl with room-by-room reveals"
+      }
+    },
+    "engineTitle": "Deterministic fBm Noise & Poisson-Disc Architecture",
+    "engineBody": "Initial map seeds are sampled from window.crypto.getRandomValues for unbiased entropy, then hashed into a Mulberry32 deterministic stream. Multi-octave value noise (fBm) sculpts continuous height and moisture fields, while Bridson Poisson-disc sampling places trees, rocks, and landmarks without artificial clumping.",
+    "privacyTitle": "100% Browser-Local Rendering & Zero-Upload Boundary",
+    "privacyBody": "All terrain pixel synthesis, Canvas drawing, landmark extraction, PNG image blobs, and JSON seed exports run strictly inside your browser tab. No campaign seeds, custom maps, or files are ever transmitted to external servers.",
+    "relatedToolsPrompt": "Build a complete session toolkit with related generators:",
+    "linkEncounter": "DnD Encounter Generator",
+    "linkMaze": "Maze Generator",
+    "linkKingdom": "Kingdom Name Generator",
+    "linkDice": "DnD Dice Roller",
+    "linkShop": "DnD Shop Generator"
+  },
+  "ui": {
+    "modeLabel": "Map perspective",
+    "modeBattlemap": "Tactical Battlemap",
+    "modeBattlemapHint": "5 ft square grid · 5 wilderness biomes",
+    "modeHexcrawl": "Hexcrawl Region Map",
+    "modeHexcrawlHint": "6 mi hex grid · 7 ecosystems & roads",
+    "biomeLabel": "Encounter biome",
+    "biomes": {
+      "forest": "Forest",
+      "camp": "Camp",
+      "ruins": "Ruins",
+      "riverCrossing": "River Crossing",
+      "cavernMouth": "Cavern Mouth"
+    },
+    "hexcrawlBiomeNote": "Hexcrawl mode procedurally blends 7 regional ecosystems (ocean, coast, plains, forest, hills, mountains, swamp) with trade roads and spaced POIs.",
+    "sizeLabel": "Grid size",
+    "sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "seedLabel": "Reproducible seed",
+    "copySeed": "Copy seed",
+    "seedCopied": "Copied!",
+    "seedPlaceholder": "Enter seed…",
+    "randomSeedButton": "New Seed",
+    "vegetationLabel": "Vegetation density",
+    "waterLevelLabel": "Water level",
+    "roadCurvinessLabel": "Road curviness",
+    "showGridLabel": "Show grid overlay & coords",
+    "showLabelsLabel": "Show landmark pins",
+    "generateButton": "Generate New Map",
+    "resetButton": "Reset",
+    "previewHeading": "Procedural map canvas",
+    "mapMetaSummary": "{cols}×{rows} · 1 cell = {scale} {unit} · Seed {seed}",
+    "downloadPngButton": "Download PNG",
+    "exportJsonButton": "Export JSON",
+    "canvasAriaLabel": "Generated procedural tabletop RPG map preview",
+    "legendHeading": "Terrain legend",
+    "statWater": "Water {pct}%",
+    "statCover": "{count} terrain objects",
+    "statLandHexes": "{count} land hexes",
+    "statLandmarks": "{count} landmarks",
+    "legend": {
+      "water": "Water",
+      "lowland": "Low ground",
+      "highland": "High ground",
+      "road": "Road / trail",
+      "canopy": "Tree canopy",
+      "coverRock": "Boulder cover",
+      "ocean": "Ocean",
+      "coast": "Coast",
+      "plains": "Plains",
+      "forest": "Forest",
+      "hills": "Hills",
+      "mountains": "Mountains",
+      "swamp": "Swamp"
+    },
+    "landmarksHeading": "Key tactical landmarks & coordinates",
+    "landmarks": {
+      "cover": "Boulder Cover Cluster",
+      "highGround": "Elevated Ridge",
+      "ambush": "Roadside Ambush Spot",
+      "camp": "Campfire & Tents",
+      "ruin": "Ancient Stone Ruins",
+      "crossing": "River Bridge Crossing",
+      "cavern": "Cavern Mouth Entrance",
+      "settlement": "Frontier Settlement",
+      "fortress": "Highland Watchkeep",
+      "sanctuary": "Woodland Sanctuary",
+      "lair": "Monster Lair",
+      "harbor": "Coastal Harbor"
+    },
+    "landmarkNotes": {
+      "cover": "Provides half to three-quarters cover against ranged fire.",
+      "highGround": "Dominant elevation granting clear sightlines across the field.",
+      "ambush": "Concealed flank beside the trail for surprise attacks.",
+      "camp": "Illuminated central clearing surrounded by canvas tents.",
+      "ruin": "Broken masonry walls and stone pillars creating chokepoints.",
+      "crossing": "Narrow timber bridge spanning the river channel.",
+      "cavern": "Shadowed cliff archway leading into subterranean tunnels.",
+      "settlement": "Safe resupply hub connected to regional trade routes.",
+      "fortress": "Fortified stone keep overlooking surrounding highland hexes.",
+      "sanctuary": "Secluded grove or shrine tucked deep inside forest hexes.",
+      "lair": "Hazardous den rumored to guard ancient treasure.",
+      "harbor": "Port hex linking overland caravan trails to sea lanes."
+    }
+  }
+}

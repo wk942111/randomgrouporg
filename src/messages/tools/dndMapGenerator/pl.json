@@ -1,0 +1,275 @@
+{
+  "name": "Generator Map DnD",
+  "summary": "Twórz proceduralne mapy taktyczne 5 stóp i regionalne mapy heksagonalne 6 mil na HTML5 Canvas z powtarzalnym ziarnem, suwakami terenu i eksportem PNG/JSON bez znaku wodnego.",
+  "seoKeywords": {
+    "primary": "generator map DnD",
+    "secondary": [
+      "mapa taktyczna",
+      "mapa heksagonalna",
+      "mapa VTT",
+      "mapa RPG"
+    ]
+  },
+  "meta": {
+    "title": "Generator Map DnD — Darmowa Mapa Taktyczna i Heksagonalna",
+    "description": "Darmowy generator map DnD: mapa taktyczna 5 stóp i mapa heksagonalna 6 mil. Dostosuj teren, powtarzaj ziarna i eksportuj czyste PNG lokalnie bez znaku wodnego."
+  },
+  "title": "Generator Map DnD",
+  "subtitle": "Generuj proceduralne plenerowe mapy bitewne 5 stóp i regionalne mapy heksagonalne 6 mil z deterministycznym ziarnem, punktami taktycznymi oraz eksportem PNG bez znaku wodnego.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja narzędzia Generator Map DnD",
+    "howTo": "Jak stworzyć mapa taktyczna lub mapa heksagonalna",
+    "useCases": "Popularne zastosowania: mapa VTT i mapa RPG",
+    "faq": "Najczęstsze pytania o mapy proceduralne i VTT"
+  },
+  "directAnswer": "Generator map DnD tworzy lokalnie w przeglądarce deterministyczne kwadratowe mapy taktyczne 5 stóp i regionalne mapy heksagonalne 6 mil z użyciem 4-oktawowego szumu wartości fBm oraz próbkowania dyskiem Poissona. Wybierz 5 biomów starć lub 7 ekosystemów, odtwarzaj ziarna Web Crypto i eksportuj PNG oraz JSON bez wysyłania danych na serwer.",
+  "features": [
+    "Błyskawiczne przełączanie między plenerową mapą bitewną 5 stóp a regionalną mapą heksagonalną 6 mil",
+    "Pięć biomów taktycznych (Las, Obóz, Ruiny, Przeprawa rzeczna, Wejście do jaskini) oraz siedem ekosystemów heksowych",
+    "Suwaki na żywo dla gęstości roślinności, poziomu wody i krętości dróg z przełącznikiem siatki oraz znaczników",
+    "Deterministyczny silnik Mulberry32 inicjowany przez Web Crypto getRandomValues dla 100% powtarzalności ziarna",
+    "Automatyczna lista punktów taktycznych ze współrzędnymi, legenda skali, czysty PNG bez znaku wodnego i eksport JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Skale map",
+      "value": "Kwadrat 5 stóp i heks regionalny 6 mil"
+    },
+    {
+      "label": "Rozmiary siatki",
+      "value": "16×12 do 32×24 pól · 10×8 do 18×13 heksów"
+    },
+    {
+      "label": "Silnik proceduralny",
+      "value": "4-oktawowy fBm + dysk Poissona + ziarno Web Crypto"
+    },
+    {
+      "label": "Prywatność i eksport",
+      "value": "100% lokalnie w przeglądarce · PNG i JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz widok bitewny lub heksagonalny",
+      "description": "Przełącz między siatką 5 stóp a mapą heksagonalną 6 mil. Wybierz biom (Las, Obóz, Ruiny, Przeprawa lub Jaskinia) oraz rozmiar."
+    },
+    {
+      "title": "Dostosuj suwaki terenu i ziarno",
+      "description": "Zmieniaj roślinność, poziom wody i krętość dróg, aby formować poziomice, rzeki i szlaki. Wpisz własne ziarno lub wylosuj nowe przez Web Crypto."
+    },
+    {
+      "title": "Sprawdź punkty i wyeksportuj do VTT",
+      "description": "Włącz lub ukryj siatkę i pinezki, sprawdź współrzędne osłon i wzniesień, a potem pobierz czysty PNG lub konfigurację JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Starcia w dziczy — gotowa mapa taktyczna 5 stóp",
+      "description": "Przygotuj w kilka sekund zasadzkę w lesie, nocny napad na obóz lub potyczkę na drewnianym moście z wyraźnymi poziomicami, głazami osłonowymi i przejrzystą siatką ruchu."
+    },
+    {
+      "title": "Eksploracja sandboksowa jako mapa heksagonalna 6 mil",
+      "description": "Rozrysuj wybrzeża, góry, bagna, lasy i trakty kupieckie na nieznanym pograniczu z czterocyfrowymi współrzędnymi oraz równomiernie rozłożonymi miejscami przygód."
+    },
+    {
+      "title": "Szybka mapa VTT pod Roll20 i Foundry VTT",
+      "description": "Eksportuj ostre pliki PNG o dokładnych proporcjach siatki (16×12, 24×18 lub 32×24), dzięki czemu od razu wyrównasz scenę w Roll20, Foundry VTT albo Owlbear Rodeo."
+    },
+    {
+      "title": "Wyważone osłony i wysokość dla każdej mapa RPG",
+      "description": "Próbkowanie dyskiem Poissona rozmieszcza głazy, korony drzew i wzniesienia w naturalnych odstępach, nagradzając oskrzydlanie, linie wzroku i walkę dystansową."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator map DnD tworzy deterministyczny teren?",
+      "answer": "Silnik oblicza 32-bitowy skrót ziarna dla strumienia Mulberry32, nakłada 4 oktawy szumu wartości fBm dla wysokości i wilgotności oraz stosuje próbkowanie dyskiem Poissona, zapewniając powtarzalny układ drzew, skał i punktów."
+    },
+    {
+      "question": "Kiedy Mistrz Gry powinien wybrać mapa taktyczna zamiast mapa heksagonalna?",
+      "answer": "Mapa taktyczna w skali 5 stóp sprawdza się podczas walki turowej, gdzie liczą się osłony, mosty i przewaga wysokości, natomiast mapa heksagonalna 6 mil służy do wielodniowych podróży i eksploracji regionu."
+    },
+    {
+      "question": "Czy eksportowane PNG nadają się jako mapa VTT do Roll20 lub Foundry?",
+      "answer": "Wyeksportowane pliki PNG w trybie bitewnym mają dokładnie 1280×960 pikseli przy pełnych proporcjach 16×12, 24×18 lub 32×24 pól, więc idealnie pasują do Roll20, Foundry VTT i Owlbear Rodeo, także po wyłączeniu siatki."
+    },
+    {
+      "question": "Jak suwaki roślinności, wody i dróg zmieniają mapa RPG?",
+      "answer": "Gęstość roślinności steruje minimalnym dystansem dysku Poissona dla drzew i progiem lasów, poziom wody przesuwa linie brzegowe i rzeki, a krętość dróg wygina leśne ścieżki oraz heksagonalne szlaki handlowe."
+    },
+    {
+      "question": "W jaki sposób powstają losowe ziarna i jak odtworzyć je na innym urządzeniu?",
+      "answer": "Kliknięcie Nowa mapa pobiera bezstronny 8-znakowy kod z przeglądarkowego API Web Crypto window.crypto.getRandomValues. Udostępnienie tego ziarna wraz z ustawieniami suwaków odtwarza identyczny teren i punkty."
+    },
+    {
+      "question": "Czy własne ziarna, punkty lub pliki PNG są wysyłane na zewnętrzny serwer?",
+      "answer": "Wszystkie obliczenia szumu fBm, rysowanie na HTML5 Canvas, wykrywanie punktów, generowanie plików PNG i eksport JSON odbywają się wyłącznie w lokalnej pamięci przeglądarki bez przesyłania danych na serwer."
+    }
+  ],
+  "guide": {
+    "title": "Skale map RPG, dopasowanie VTT i architektura terenu proceduralnego",
+    "intro": "Za tym narzędziem generator map DnD stoi deterministyczne pole wysokości fBm z 4 oktawami, rozmieszczanie przeszkód dyskiem Poissona i ziarna Web Crypto. Porównaj pięć skal stołowych, aby świadomie dobrać widok do sesji.",
+    "scaleTableTitle": "Tabela 5 skal map RPG na stół oraz zgodności z platformami VTT",
+    "colScaleType": "Rodzaj skali mapy",
+    "colGridType": "Typ siatki",
+    "colCellScale": "Skala pola",
+    "colTerrain": "Kluczowe elementy terenu",
+    "colUseCase": "Typowe zastosowanie RPG",
+    "scales": {
+      "skirmish": {
+        "name": "Potyczka w zamkniętych wnętrzach",
+        "grid": "Siatka kwadratowa",
+        "terrain": "Ściany, drzwi, kolumny, osłony z mebli, podesty",
+        "useCase": "Bójki w karczmie, komnaty bossów, wąskie korytarze"
+      },
+      "outdoorBattle": {
+        "name": "Plenerowa mapa taktyczna (w narzędziu)",
+        "grid": "Siatka kwadratowa (16×12 do 32×24)",
+        "terrain": "Poziomice, korony drzew, rzeki, drogi, głazy",
+        "useCase": "Zasadzki na trakcie, ataki na obóz, walki o most"
+      },
+      "localSite": {
+        "name": "Plan obozu / lokalnej osady",
+        "grid": "Kwadratowa lub bez siatki",
+        "terrain": "Palisady, obrys ruin, place targowe, strażnice",
+        "useCase": "Skryta infiltracja, obrona obozu, bazy wypadowe"
+      },
+      "hexcrawl": {
+        "name": "Regionalna mapa heksagonalna (w narzędziu)",
+        "grid": "Heksy płaskie (10×8 do 18×13)",
+        "terrain": "7 biomów, szlaki handlowe, osady, ruiny, leża",
+        "useCase": "Przetrwanie w dziczy, tempo marszu, eksploracja granic"
+      },
+      "kingdom": {
+        "name": "Atlas królestwa / kontynentu",
+        "grid": "Duże heksy lub podziałka",
+        "terrain": "Pasma górskie, wybrzeża, granice, stolice, szlaki morskie",
+        "useCase": "Polityka frakcji, kampanie wojenne, budowa świata"
+      }
+    },
+    "compareTitle": "Plenerowa mapa taktyczna vs Regionalna mapa heksagonalna vs Labirynt podziemi",
+    "compareIntro": "Każdy format wspiera inny etap przygotowania sesji, a ich połączenie spójnie łączy podróże, eksplorację i walkę taktyczną w VTT.",
+    "compareColFactor": "Kryterium wyboru",
+    "compareColBattlemap": "Plenerowa mapa taktyczna",
+    "compareColHexcrawl": "Regionalna mapa heksagonalna",
+    "compareColDungeon": "Wewnętrzne podziemia / labirynt",
+    "compareRows": {
+      "gridScale": {
+        "label": "Skala i ruch",
+        "battlemap": "Pola 5 stóp do zasięgu broni, zaklęć i oskrzydlania",
+        "hexcrawl": "Heksy 6 mil do dziennego marszu, nawigacji i obozowania",
+        "dungeon": "Zamknięte korytarze 5–10 stóp do wąskich gardeł i pułapek"
+      },
+      "prepFocus": {
+        "label": "Cel przygotowań MG",
+        "battlemap": "Gęstość osłon, przewaga wysokości, woda i linie wzroku",
+        "hexcrawl": "Przejścia biomów, trakty i rozstawienie zaczepów fabularnych",
+        "dungeon": "Pętle korytarzy, tajne przejścia i zużycie zasobów drużyny"
+      },
+      "vttRole": {
+        "label": "Rola w sesji VTT",
+        "battlemap": "Aktywna plansza bojowa dopasowana do żetonów i linijki",
+        "hexcrawl": "Mapa postępu z mgłą wojny między lokacjami kampanii",
+        "dungeon": "Odkrywanie komnata po komnacie z dynamicznym oświetleniem"
+      }
+    },
+    "engineTitle": "Deterministyczny szum fBm i próbkowanie dyskiem Poissona",
+    "engineBody": "Ziarna startowe pochodzą z window.crypto.getRandomValues i zasilają deterministyczny strumień Mulberry32. 4-oktawowy szum fBm tworzy wysokość i wilgotność, a dysk Poissona rozkłada drzewa, skały i punkty.",
+    "privacyTitle": "100% lokalne renderowanie Canvas",
+    "privacyBody": "Synteza pikseli, poziomice, punkty, eksport PNG bez znaku wodnego i zapis JSON działają lokalnie w przeglądarce bez wysyłania danych na serwer.",
+    "relatedToolsPrompt": "Zbuduj pełny zestaw narzędzi Mistrza Gry dzięki powiązanym generatorom:",
+    "linkEncounter": "Generator starć DnD",
+    "linkMaze": "Generator labiryntów",
+    "linkKingdom": "Generator nazw królestw",
+    "linkDice": "Rzut kośćmi DnD",
+    "linkShop": "Generator sklepów DnD"
+  },
+  "ui": {
+    "modeLabel": "Perspektywa mapy",
+    "modeBattlemap": "Mapa taktyczna",
+    "modeBattlemapHint": "Siatka 5 stóp · 5 biomów plenerowych",
+    "modeHexcrawl": "Regionalna mapa heksagonalna",
+    "modeHexcrawlHint": "Heksy 6 mil · 7 ekosystemów i trakty",
+    "biomeLabel": "Biom starcia",
+    "biomes": {
+      "forest": "Las",
+      "camp": "Obóz",
+      "ruins": "Ruiny",
+      "riverCrossing": "Przeprawa rzeczna",
+      "cavernMouth": "Wejście do jaskini"
+    },
+    "hexcrawlBiomeNote": "Tryb heksagonalny łączy 7 ekosystemów regionalnych (ocean, wybrzeże, równiny, las, wzgórza, góry, bagna) z siecią dróg i punktami kluczowymi.",
+    "sizeLabel": "Rozmiar siatki",
+    "sizes": {
+      "small": "Mały",
+      "medium": "Średni",
+      "large": "Duży"
+    },
+    "seedLabel": "Powtarzalne ziarno",
+    "copySeed": "Kopiuj ziarno",
+    "seedCopied": "Skopiowano!",
+    "seedPlaceholder": "Wpisz ziarno…",
+    "randomSeedButton": "Nowe ziarno",
+    "vegetationLabel": "Gęstość roślinności",
+    "waterLevelLabel": "Poziom wody",
+    "roadCurvinessLabel": "Krętość dróg",
+    "showGridLabel": "Pokaż siatkę i współrzędne",
+    "showLabelsLabel": "Pokaż znaczniki punktów",
+    "generateButton": "Generuj nową mapę",
+    "resetButton": "Resetuj",
+    "previewHeading": "Płótno mapy proceduralnej",
+    "mapMetaSummary": "{cols}×{rows} · 1 pole = {scale} {unit} · Ziarno {seed}",
+    "downloadPngButton": "Pobierz PNG",
+    "exportJsonButton": "Eksportuj JSON",
+    "canvasAriaLabel": "Podgląd wygenerowanej proceduralnej mapy RPG",
+    "legendHeading": "Legenda terenu",
+    "statWater": "Woda {pct}%",
+    "statCover": "{count} obiektów terenu",
+    "statLandHexes": "{count} heksów lądowych",
+    "statLandmarks": "{count} punktów",
+    "legend": {
+      "water": "Woda",
+      "lowland": "Nizina",
+      "highland": "Wzniesienie",
+      "road": "Droga / trakt",
+      "canopy": "Korony drzew",
+      "coverRock": "Głazy osłonowe",
+      "ocean": "Ocean",
+      "coast": "Wybrzeże",
+      "plains": "Równiny",
+      "forest": "Las",
+      "hills": "Wzgórza",
+      "mountains": "Góry śnieżne",
+      "swamp": "Bagna"
+    },
+    "landmarksHeading": "Kluczowe punkty taktyczne i współrzędne",
+    "landmarks": {
+      "cover": "Skupisko głazów osłonowych",
+      "highGround": "Wyniosły grzbiet",
+      "ambush": "Punkt zasadzki przy trakcie",
+      "camp": "Ognisko i namioty",
+      "ruin": "Starożytne kamienne ruiny",
+      "crossing": "Drewniany most rzeczny",
+      "cavern": "Skalne wejście do jaskini",
+      "settlement": "Osada pograniczna",
+      "fortress": "Strażnica wyżynna",
+      "sanctuary": "Leśne sanktuarium",
+      "lair": "Leże potwora",
+      "harbor": "Port nadmorski"
+    },
+    "landmarkNotes": {
+      "cover": "Zapewnia połowiczną lub trzyczwarte osłonę przed ostrzałem.",
+      "highGround": "Dominujące wzniesienie dające czyste linie wzroku nad polem.",
+      "ambush": "Ukryta flanka obok ścieżki idealna na niespodziewany atak.",
+      "camp": "Rozświetlona ogniskiem polana otoczona płóciennymi namiotami.",
+      "ruin": "Zniszczone mury i kolumny tworzące wąskie gardła taktyczne.",
+      "crossing": "Wąski drewniany most przerzucony przez koryto rzeki.",
+      "cavern": "Zacieniony skalny łuk prowadzący do podziemnych korytarzy.",
+      "settlement": "Bezpieczny punkt zaopatrzenia połączony ze szlakami regionu.",
+      "fortress": "Ufortyfikowana wieża kontrolująca okoliczne wyżynne heksy.",
+      "sanctuary": "Odosobniony gaj lub kaplica ukryta głęboko wśród lasów.",
+      "lair": "Groźna kryjówka, w której według pogłosek kryje się skarb.",
+      "harbor": "Heks portowy łączący karawany lądowe ze szlakami morskimi."
+    }
+  }
+}

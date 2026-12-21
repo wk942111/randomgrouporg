@@ -1,0 +1,275 @@
+{
+  "name": "跑团地图生成器",
+  "summary": "纯浏览器 Canvas 程序化生成 5 英尺野外战术战棋图与 6 英里六边形区域探索图，支持随机种子复现、地形滑块微调与无水印 PNG/JSON 导出。",
+  "seoKeywords": {
+    "primary": "跑团地图生成器",
+    "secondary": [
+      "DND战术地图",
+      "六边形探索地图",
+      "VTT战棋地图",
+      "龙与地下城地图"
+    ]
+  },
+  "meta": {
+    "title": "跑团地图生成器 — 免费DND战术地图与六边形探索地图制作",
+    "description": "免费在线跑团地图生成器，支持 5 英尺 DND战术地图 与 6 英里六边形探索地图双视角。实时调节植被、水位与道路弯曲度，输入随机种子复现，本地导出无水印 PNG 与 JSON。"
+  },
+  "title": "跑团地图生成器",
+  "subtitle": "在浏览器中一键生成 5 英尺野外遭遇战棋图与 6 英里区域六边形探索图，支持确定性随机种子重放、泊松盘地标标注与高清无水印 PNG 直出。",
+  "sectionTitles": {
+    "quickFacts": "跑团地图生成器核心规格",
+    "howTo": "如何制作 DND战术地图 与六边形探索地图",
+    "useCases": "龙与地下城地图与 VTT战棋地图 常见用途",
+    "faq": "桌面跑团地图与 VTT 适配常见问题"
+  },
+  "directAnswer": "跑团地图生成器基于 4 层分形值噪声（fBm）与泊松盘采样，在浏览器本地确定性绘制 5 英尺方格战术战棋图与 6 英里六边形区域探索图。工具内置 5 种野外遭遇生态预设与 7 种区域群系，支持自定义种子重放、地形滑块实时调节与无水印 PNG 及 JSON 零上传导出。",
+  "features": [
+    "双视角无缝切换：覆盖 5 英尺方格野外遭遇战术地图与 6 英里单格区域六边形探索地图",
+    "内置 5 种野外战术生态（森林、营地、遗迹废墟、河谷渡口、洞穴入口）与 7 种区域群系",
+    "实时调节植被密度、水域水位与道路弯曲度，自由开关方格/六边形网格与地标图钉",
+    "初始种子由浏览器 Web Crypto 安全随机生成，配合 Mulberry32 确定性流实现 100% 种子重放",
+    "自动提取掩体、高地、伏击点与聚落坐标清单，支持高清无水印 PNG 直出与 JSON 种子配置导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "双模式比例尺",
+      "value": "5 英尺战术方格与 6 英里六边形区域"
+    },
+    {
+      "label": "画布网格规格",
+      "value": "16×12 至 32×24 方格 · 10×8 至 18×13 六边形"
+    },
+    {
+      "label": "底层程序引擎",
+      "value": "4 层 fBm 高度场 + 泊松盘采样 + Web Crypto 种子"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地渲染 · PNG 与 JSON 零上传"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择战术战棋或区域探索视角",
+      "description": "顶部切换 5 英尺野外遭遇战棋图或 6 英里六边形探索地图，挑选生态预设与小、中、大网格尺寸。"
+    },
+    {
+      "title": "微调地形滑块与随机种子",
+      "description": "调节植被密度、水域水位与道路弯曲度，实时重塑等高线、河道与道路；点击抽取 Web Crypto 新种子或输入已有种子复现。"
+    },
+    {
+      "title": "核对地标并导出 VTT 素材",
+      "description": "按需开关网格与地标图钉，查看高地、掩体与伏击坐标，下载无水印高清 PNG 或保存 JSON 种子配置。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "野外遭遇战 5 英尺 DND战术地图",
+      "description": "几秒生成森林伏击、营地夜袭或木桥战场，自带清晰 5 英尺网格、等高线高地与巨石掩体。"
+    },
+    {
+      "title": "沙盒开荒 6 英里六边形探索地图",
+      "description": "程序化融合 7 种生态群系、商路网与 4 位标准编号坐标，轻松推进多日荒野行军与探索。"
+    },
+    {
+      "title": "Roll20 与 Foundry 用 VTT战棋地图",
+      "description": "导出严格整数网格比例的无水印 PNG，直接拖入虚拟桌面精准对齐，也可关闭网格导出纯净底图。"
+    },
+    {
+      "title": "龙与地下城地图 快速即兴救场",
+      "description": "玩家偏离主线时即刻生成带地标坐标与图例的完整地图，并用种子号留存以便后续回访。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "跑团地图生成器如何保证地图地形可复现？",
+      "answer": "程序引擎将种子哈希为 Mulberry32 流，叠加 4 层 fBm 值噪声与泊松盘采样分布地物，同种子与同参数在任意设备均完全一致。"
+    },
+    {
+      "question": "如何区分 DND战术地图 与六边形探索地图？",
+      "answer": "DND战术地图以 5 英尺方格服务回合制战斗的掩体、高地与射程；六边形探索地图以 6 英里单格规划多日行军与区域群系。"
+    },
+    {
+      "question": "导出的 PNG 能否直接用于 VTT战棋地图？",
+      "answer": "战术图导出 1280×960 无水印 PNG，严格对应 16×12、24×18 或 32×24 网格比例，可直接上传 Roll20、Foundry 或 Owlbear 对齐。"
+    },
+    {
+      "question": "地形滑块对龙与地下城地图有何影响？",
+      "answer": "植被密度控制泊松盘树冠间距与森林阈值，水域水位调整河海占比，道路弯曲度决定野外土路与六边形商路的蜿蜒程度。"
+    },
+    {
+      "question": "随机新种子使用什么随机源？",
+      "answer": "新种子调用浏览器 Web Crypto 接口 window.crypto.getRandomValues 生成 8 位高熵随机码，再由确定性伪随机流完成地形绘制。"
+    },
+    {
+      "question": "种子、地标或导出的 PNG 会上传服务器吗？",
+      "answer": "所有 fBm 采样、Canvas 绘制、PNG 生成与 JSON 下载都在浏览器本地内存完成，绝不向外部服务器上传任何数据。"
+    }
+  ],
+  "guide": {
+    "title": "桌面跑团地图尺度规范、VTT 适配与程序化地形指南",
+    "intro": "这款跑团地图生成器底层采用 4 层 fBm 值噪声高度场、泊松盘障碍采样与 Web Crypto 安全初始种子。下表系统梳理 5 种桌面跑团常见地图尺度，帮助主持人合理分配备团工具。",
+    "scaleTableTitle": "5 种桌面跑团地图尺度（战术方格至区域六边形）规格与 VTT 适配表",
+    "colScaleType": "地图尺度类型",
+    "colGridType": "网格形态",
+    "colCellScale": "标准单格比例尺",
+    "colTerrain": "核心地形要素",
+    "colUseCase": "典型跑团用途",
+    "scales": {
+      "skirmish": {
+        "name": "室内遭遇战小图",
+        "grid": "方形网格",
+        "terrain": "墙体、门洞、石柱、家具掩体与高低台",
+        "useCase": "酒馆乱斗、首领密室战与狭长走廊遭遇"
+      },
+      "outdoorBattle": {
+        "name": "野外战术遭遇战图（本工具支持）",
+        "grid": "方形网格（16×12 至 32×24）",
+        "terrain": "等高线、树冠植被、河道渡口、土路与巨石掩体",
+        "useCase": "商道伏击、营地夜袭、桥梁争夺与野外遭遇战"
+      },
+      "localSite": {
+        "name": "据点与聚落平面图",
+        "grid": "方格或无网格",
+        "terrain": "营寨围墙、废墟外围、广场街巷与桥头哨所",
+        "useCase": "潜入侦察、营地守卫战与城镇据点探索"
+      },
+      "hexcrawl": {
+        "name": "区域探索六边形图（本工具支持）",
+        "grid": "平顶六边形（10×8 至 18×13）",
+        "terrain": "7 种生态群系、跨区商路网、聚落、废墟与巢穴",
+        "useCase": "多日野外行军、荒野求生与沙盒区域探索"
+      },
+      "kingdom": {
+        "name": "王国与大陆战略图",
+        "grid": "大尺度六边形或比例尺",
+        "terrain": "山脉走势、海岸线、国境边界、王都与航线",
+        "useCase": "阵营博弈、战争推演与战役世界观总览"
+      }
+    },
+    "compareTitle": "户外战术遭遇战图 vs 区域六边形地图 vs 室内地牢迷宫选型对比",
+    "compareIntro": "三种地图形态在备课与虚拟桌面实战中各司其职，搭配使用可完整衔接长途行军、探索解谜与战术战斗。",
+    "compareColFactor": "对比维度",
+    "compareColBattlemap": "户外战术遭遇战图",
+    "compareColHexcrawl": "区域探索六边形图",
+    "compareColDungeon": "室内纯地牢 / 迷宫",
+    "compareRows": {
+      "gridScale": {
+        "label": "网格尺度与移动",
+        "battlemap": "5 英尺方格，精确结算武器射程、法术半径与夹击",
+        "hexcrawl": "6 英里六边形，以天/半天为单位结算行军与迷路检定",
+        "dungeon": "5–10 英尺封闭通道，强调门廊卡位、岔路与陷阱"
+      },
+      "prepFocus": {
+        "label": "带团备课重点",
+        "battlemap": "掩体密度、高地视野、水域阻隔与伏击点坐标",
+        "hexcrawl": "群系过渡、商路连通性、地标间距与随机遭遇表",
+        "dungeon": "房间连通回路、暗门线索与长短休资源消耗"
+      },
+      "vttRole": {
+        "label": "VTT 实战分工",
+        "battlemap": "直接对齐棋子与测距工具的实时战斗棋盘",
+        "hexcrawl": "配合战争迷雾逐格揭示的战役进度大地图",
+        "dungeon": "配合动态光照与视野墙推进的逐室探索场景"
+      }
+    },
+    "engineTitle": "程序化分形噪声与泊松盘采样原理",
+    "engineBody": "初始种子由 window.crypto.getRandomValues 抽取并哈希为 Mulberry32 确定性流；4 层 fBm 值噪声刻画高度与湿度，泊松盘采样（Poisson-Disc）让树木、掩体与地标有机分散不扎堆。",
+    "privacyTitle": "本地 Canvas 渲染与零上传边界",
+    "privacyBody": "所有像素合成、等高线绘制、无水印 PNG 生成与 JSON 导出均在本地浏览器内存完成，零服务器上传，不留存战役数据。",
+    "relatedToolsPrompt": "搭配其他跑团工具一站式完成整场备团：",
+    "linkEncounter": "DND 遭遇生成器",
+    "linkMaze": "迷宫生成器",
+    "linkKingdom": "王国名称生成器",
+    "linkDice": "DND 掷骰器",
+    "linkShop": "DND 商店生成器"
+  },
+  "ui": {
+    "modeLabel": "地图视角",
+    "modeBattlemap": "野外战术战棋图",
+    "modeBattlemapHint": "5 英尺方格 · 5 种遭遇生态",
+    "modeHexcrawl": "六边形区域探索图",
+    "modeHexcrawlHint": "6 英里六边形 · 7 种生态与商路",
+    "biomeLabel": "生态地形预设",
+    "biomes": {
+      "forest": "森林林地",
+      "camp": "野外营地",
+      "ruins": "遗迹废墟",
+      "riverCrossing": "河谷渡口",
+      "cavernMouth": "洞穴入口"
+    },
+    "hexcrawlBiomeNote": "六边形区域模式自动融合海洋、海岸、平原、森林、丘陵、雪山与沼泽 7 种群系，并沿低阻力地形生成商路网与地标节点。",
+    "sizeLabel": "画布网格尺寸",
+    "sizes": {
+      "small": "紧凑",
+      "medium": "标准",
+      "large": "宏大"
+    },
+    "seedLabel": "可复现随机种子",
+    "copySeed": "复制种子",
+    "seedCopied": "已复制！",
+    "seedPlaceholder": "输入任意种子…",
+    "randomSeedButton": "随机种子",
+    "vegetationLabel": "植被密度",
+    "waterLevelLabel": "水域水位",
+    "roadCurvinessLabel": "道路弯曲度",
+    "showGridLabel": "显示网格叠加与坐标",
+    "showLabelsLabel": "显示地标图钉标注",
+    "generateButton": "生成新地图",
+    "resetButton": "重置默认",
+    "previewHeading": "程序化地图画布",
+    "mapMetaSummary": "{cols}×{rows} · 单格 {scale} {unit} · 种子 {seed}",
+    "downloadPngButton": "下载高清 PNG",
+    "exportJsonButton": "导出 JSON 配置",
+    "canvasAriaLabel": "生成的桌面跑团程序化地图预览",
+    "legendHeading": "地形图例与统计",
+    "statWater": "水域 {pct}%",
+    "statCover": "{count} 处植被/掩体",
+    "statLandHexes": "{count} 块陆地格",
+    "statLandmarks": "{count} 处关键地标",
+    "legend": {
+      "water": "水域",
+      "lowland": "低地草坡",
+      "highland": "高地台地",
+      "road": "道路 / 商道",
+      "canopy": "林木树冠",
+      "coverRock": "巨石掩体",
+      "ocean": "深海",
+      "coast": "浅海海岸",
+      "plains": "平原",
+      "forest": "森林",
+      "hills": "丘陵",
+      "mountains": "雪山",
+      "swamp": "沼泽"
+    },
+    "landmarksHeading": "关键战术地标与坐标清单",
+    "landmarks": {
+      "cover": "巨石掩体群",
+      "highGround": "制高点山脊",
+      "ambush": "路侧伏击点",
+      "camp": "营地篝火与帐篷",
+      "ruin": "古代石质废墟",
+      "crossing": "河谷木桥渡口",
+      "cavern": "峭壁洞穴入口",
+      "settlement": "边境聚落",
+      "fortress": "高地哨堡",
+      "sanctuary": "密林圣所",
+      "lair": "怪物巢穴",
+      "harbor": "海岸港口"
+    },
+    "landmarkNotes": {
+      "cover": "可提供半身至四分之三掩护，有效抵御远程射击。",
+      "highGround": "视野开阔的制高台地，适合远程狙击与战场侦察。",
+      "ambush": "紧邻道路的隐蔽侧翼，适合埋伏突袭或反伏击。",
+      "camp": "篝火照亮的中央空地，周围分布可供遮挡的帐篷。",
+      "ruin": "断壁残垣与石柱形成天然卡位通道与视野盲区。",
+      "crossing": "横跨河道的狭窄木桥，极易爆发桥头争夺战。",
+      "cavern": "阴影笼罩的崖壁洞口，通往未知的地下迷宫。",
+      "settlement": "连接区域商路的补给枢纽，适合休整与接取委托。",
+      "fortress": "俯瞰周边高地格的石砌要塞，具有极强战略价值。",
+      "sanctuary": "隐藏在森林深处的隐秘林地神殿或德鲁伊圣地。",
+      "lair": "盘踞危险生物的巢穴，传闻埋藏古代宝藏。",
+      "harbor": "衔接陆上商队路线与海上航线的沿海港湾。"
+    }
+  }
+}

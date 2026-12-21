@@ -1,0 +1,275 @@
+{
+  "name": "Gerador Mapas DnD",
+  "summary": "Crie mapas táticos de 5 pés e mapas hexagonais regionais de 6 milhas em Canvas HTML5 com semente reproduzível, controles de terreno e exportação PNG/JSON sem marca d'água.",
+  "seoKeywords": {
+    "primary": "gerador mapas DnD",
+    "secondary": [
+      "mapa tático",
+      "mapa hexagonal",
+      "mapa VTT",
+      "mapa RPG"
+    ]
+  },
+  "meta": {
+    "title": "Gerador Mapas DnD — Mapa Tático e Mapa Hexagonal Grátis",
+    "description": "Gerador mapas DnD grátis para criar seu mapa tático de 5 pés ou mapa hexagonal de 6 milhas. Ajuste terreno, repita sementes e baixe PNG sem marca localmente."
+  },
+  "title": "Gerador Mapas DnD",
+  "subtitle": "Gere mapas táticos de encontros ao ar livre em grade de 5 pés e mapas hexagonais de 6 milhas com sementes determinísticas, marcos automáticos e exportação PNG sem marca d'água.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Gerador Mapas DnD",
+    "howTo": "Como criar um mapa tático ou mapa hexagonal",
+    "useCases": "Usos populares para mapa VTT e mapa RPG de mesa",
+    "faq": "Perguntas frequentes sobre mapas procedurais e VTT"
+  },
+  "directAnswer": "Um gerador mapas DnD constrói diretamente no navegador mapas táticos quadrados de 5 pés e mapas hexagonais regionais de 6 milhas usando ruído de valor fBm de 4 oitavas e amostragem de disco de Poisson. Escolha 5 biomas de encontro ou 7 ecossistemas, repita sementes Web Crypto e exporte arquivos PNG e JSON localmente sem uploads.",
+  "features": [
+    "Alternância imediata entre batalha tática ao ar livre em grade de 5 pés e exploração regional hexagonal de 6 milhas",
+    "Cinco biomas táticos (Floresta, Acampamento, Ruínas, Travessia de Rio e Entrada de Caverna) mais sete biomas hexagonais",
+    "Controles em tempo real para densidade vegetal, nível de água e curvatura de estradas com grade e pinos opcionais",
+    "Motor determinístico Mulberry32 iniciado via Web Crypto getRandomValues garantindo reprodução exata por semente",
+    "Lista automática de marcos táticos com coordenadas, legenda de escala, download PNG sem marca d'água e JSON de semente"
+  ],
+  "quickFacts": [
+    {
+      "label": "Escalas suportadas",
+      "value": "Grade tática 5 pés e hexágono 6 milhas"
+    },
+    {
+      "label": "Dimensões da grade",
+      "value": "16×12 a 32×24 quadros · 10×8 a 18×13 hexágonos"
+    },
+    {
+      "label": "Motor procedural",
+      "value": "fBm 4 oitavas + disco de Poisson + semente Web Crypto"
+    },
+    {
+      "label": "Privacidade e exportação",
+      "value": "100% local no navegador · PNG e JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha vista tática ou hexagonal",
+      "description": "Alterne entre grade de 5 pés e hexágonos de 6 milhas, escolhendo bioma e tamanho da grade."
+    },
+    {
+      "title": "Ajuste terreno e semente",
+      "description": "Mova vegetação, água e curvatura para moldar rios e trilhas, ou gere uma semente Web Crypto nova."
+    },
+    {
+      "title": "Revise marcos e exporte VTT",
+      "description": "Exiba ou oculte grade e pinos, confira coberturas e baixe PNG sem marca ou JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Encontros em mapa tático de 5 pés",
+      "description": "Prepare emboscadas, acampamentos ou pontes em segundos com curvas de nível, rochas e quadros claros."
+    },
+    {
+      "title": "Exploração com mapa hexagonal de 6 milhas",
+      "description": "Mapeie 7 biomas e rotas comerciais com coordenadas de quatro dígitos e pontos bem espaçados."
+    },
+    {
+      "title": "Mapa VTT pronto para Roll20 e Foundry",
+      "description": "Exporte PNG em proporções exatas (16×12 a 32×24) para alinhar cenas direto no mesa virtual."
+    },
+    {
+      "title": "Cobertura equilibrada em todo mapa RPG",
+      "description": "O disco de Poisson distribui pedras, árvores e cristas para valorizar flanqueamento e linhas de visão."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como o gerador mapas DnD cria terrenos determinísticos?",
+      "answer": "O motor transforma a semente em um fluxo Mulberry32, aplica 4 oitavas de ruído fBm e distribui árvores, rochas e marcos com disco de Poisson."
+    },
+    {
+      "question": "Quando usar um mapa tático em vez de um mapa hexagonal?",
+      "answer": "Um mapa tático de 5 pés serve para combates por turno com cobertura e altura; um mapa hexagonal de 6 milhas guia viagens de vários dias."
+    },
+    {
+      "question": "Os PNGs exportados funcionam como mapa VTT no Roll20 ou Foundry?",
+      "answer": "Os PNGs táticos têm 1280×960 pixels com grades exatas (16×12, 24×18 ou 32×24) e permitem ocultar a grade para usar a do VTT."
+    },
+    {
+      "question": "Como vegetação, água e estradas mudam um mapa RPG?",
+      "answer": "Vegetação ajusta o espaçamento arbóreo, água desloca margens e rios, e curvatura dobra trilhas táticas e rotas comerciais."
+    },
+    {
+      "question": "Como as sementes aleatórias são geradas e reproduzidas?",
+      "answer": "Cada nova semente de 8 caracteres vem de Web Crypto window.crypto.getRandomValues e recria exatamente o mesmo terreno com ajustes iguais."
+    },
+    {
+      "question": "Sementes ou PNGs exportados são enviados a algum servidor?",
+      "answer": "Todo cálculo fBm, desenho em Canvas, download PNG e exportação JSON acontece na memória local do navegador sem enviar dados."
+    }
+  ],
+  "guide": {
+    "title": "Escalas de mapas de RPG de mesa, compatibilidade VTT e arquitetura procedural",
+    "intro": "Por trás deste gerador mapas DnD atua um campo de altura fBm de 4 oitavas combinado à distribuição por disco de Poisson e sementes Web Crypto. Compare as cinco escalas cartográficas para planejar melhor cada sessão.",
+    "scaleTableTitle": "Tabela das 5 escalas de mapas de RPG de mesa e adaptação VTT",
+    "colScaleType": "Tipo de escala",
+    "colGridType": "Geometria da grade",
+    "colCellScale": "Escala por célula",
+    "colTerrain": "Elementos centrais",
+    "colUseCase": "Uso típico em mesa",
+    "scales": {
+      "skirmish": {
+        "name": "Escaramuça em interiores",
+        "grid": "Grade quadrada",
+        "terrain": "Paredes, portas, pilares, móveis de cobertura, desníveis",
+        "useCase": "Brigas de taverna, salas de chefe, corredores estreitos"
+      },
+      "outdoorBattle": {
+        "name": "Mapa tático externo (incluído)",
+        "grid": "Grade quadrada (16×12 a 32×24)",
+        "terrain": "Curvas de nível, copas, rios, estradas, rochas",
+        "useCase": "Emboscadas na estrada, ataques a acampamentos, pontes"
+      },
+      "localSite": {
+        "name": "Assentamento / local específico",
+        "grid": "Quadrada ou sem grade",
+        "terrain": "Paliçadas, perímetros de ruínas, praças, postos",
+        "useCase": "Infiltração furtiva, defesa de acampamento, vilarejos"
+      },
+      "hexcrawl": {
+        "name": "Mapa hexagonal regional (incluído)",
+        "grid": "Hexágonos planos (10×8 a 18×13)",
+        "terrain": "7 biomas, estradas comerciais, vilas, ruínas, covis",
+        "useCase": "Sobrevivência selvagem, ritmo de viagem, fronteiras"
+      },
+      "kingdom": {
+        "name": "Atlas de reino / continente",
+        "grid": "Hexágonos grandes ou barra",
+        "terrain": "Cordilheiras, litorais, fronteiras, capitais, rotas",
+        "useCase": "Política de facções, guerras, construção de mundos"
+      }
+    },
+    "compareTitle": "Mapa tático externo vs. Mapa hexagonal regional vs. Masmorra interior",
+    "compareIntro": "Cada formato resolve uma camada distinta do preparo do mestre. Combinar os três mantém viagens longas, exploração e combate tático em sintonia.",
+    "compareColFactor": "Critério de escolha",
+    "compareColBattlemap": "Mapa tático externo",
+    "compareColHexcrawl": "Mapa hexagonal regional",
+    "compareColDungeon": "Masmorra / labirinto interior",
+    "compareRows": {
+      "gridScale": {
+        "label": "Escala e movimento",
+        "battlemap": "Quadrados de 5 pés para alcances de armas, magias e flancos",
+        "hexcrawl": "Hexágonos de 6 milhas para marchas diárias e navegação",
+        "dungeon": "Corredores fechados de 5–10 pés para gargalos e armadilhas"
+      },
+      "prepFocus": {
+        "label": "Foco de preparo",
+        "battlemap": "Densidade de cobertura, terreno alto, água e linhas de visão",
+        "hexcrawl": "Transições de biomas, rotas mercantes e ganchos espaçados",
+        "dungeon": "Conexões entre salas, portas secretas e gestão de recursos"
+      },
+      "vttRole": {
+        "label": "Papel na sessão VTT",
+        "battlemap": "Tabuleiro ativo de combate alinhado a tokens e réguas",
+        "hexcrawl": "Mapa de campanha com névoa de guerra entre destinos",
+        "dungeon": "Exploração sala a sala com iluminação dinâmica"
+      }
+    },
+    "engineTitle": "Ruído fBm determinístico e amostragem de disco de Poisson",
+    "engineBody": "Sementes iniciais vêm de window.crypto.getRandomValues para um fluxo Mulberry32. O ruído fBm de 4 oitavas molda relevo e umidade, enquanto o disco de Poisson distribui árvores, rochas e marcos.",
+    "privacyTitle": "Renderização 100% local sem uploads",
+    "privacyBody": "Síntese de pixels, Canvas, PNG sem marca d'água e exportação JSON rodam localmente no navegador sem enviar dados a servidores externos.",
+    "relatedToolsPrompt": "Monte seu kit completo de mestre com geradores relacionados:",
+    "linkEncounter": "Gerador de Encontros DnD",
+    "linkMaze": "Gerador de Labirintos",
+    "linkKingdom": "Gerador de Nomes de Reinos",
+    "linkDice": "Rolador de Dados DnD",
+    "linkShop": "Gerador de Lojas DnD"
+  },
+  "ui": {
+    "modeLabel": "Perspectiva do mapa",
+    "modeBattlemap": "Mapa tático",
+    "modeBattlemapHint": "Grade 5 pés · 5 biomas externos",
+    "modeHexcrawl": "Mapa hexagonal regional",
+    "modeHexcrawlHint": "Hexágonos 6 milhas · 7 biomas e rotas",
+    "biomeLabel": "Bioma de encontro",
+    "biomes": {
+      "forest": "Floresta",
+      "camp": "Acampamento",
+      "ruins": "Ruínas",
+      "riverCrossing": "Travessia de rio",
+      "cavernMouth": "Entrada de caverna"
+    },
+    "hexcrawlBiomeNote": "O modo hexagonal mescla 7 ecossistemas regionais (oceano, costa, planícies, floresta, colinas, montanhas e pântano) com rotas comerciais e pontos de interesse.",
+    "sizeLabel": "Tamanho da grade",
+    "sizes": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande"
+    },
+    "seedLabel": "Semente reproduzível",
+    "copySeed": "Copiar semente",
+    "seedCopied": "Copiada!",
+    "seedPlaceholder": "Digite a semente…",
+    "randomSeedButton": "Nova semente",
+    "vegetationLabel": "Densidade vegetal",
+    "waterLevelLabel": "Nível de água",
+    "roadCurvinessLabel": "Curvatura das estradas",
+    "showGridLabel": "Exibir grade e coordenadas",
+    "showLabelsLabel": "Exibir pinos de marcos",
+    "generateButton": "Gerar novo mapa",
+    "resetButton": "Redefinir",
+    "previewHeading": "Tela de mapa procedural",
+    "mapMetaSummary": "{cols}×{rows} · 1 célula = {scale} {unit} · Semente {seed}",
+    "downloadPngButton": "Baixar PNG",
+    "exportJsonButton": "Exportar JSON",
+    "canvasAriaLabel": "Prévia do mapa procedural de RPG de mesa gerado",
+    "legendHeading": "Legenda do terreno",
+    "statWater": "Água {pct}%",
+    "statCover": "{count} objetos de terreno",
+    "statLandHexes": "{count} hexágonos de terra",
+    "statLandmarks": "{count} marcos",
+    "legend": {
+      "water": "Água",
+      "lowland": "Terras baixas",
+      "highland": "Terreno elevado",
+      "road": "Estrada / trilha",
+      "canopy": "Copa de árvore",
+      "coverRock": "Rocha de cobertura",
+      "ocean": "Oceano",
+      "coast": "Costa",
+      "plains": "Planícies",
+      "forest": "Floresta",
+      "hills": "Colinas",
+      "mountains": "Montanhas",
+      "swamp": "Pântano"
+    },
+    "landmarksHeading": "Principais marcos táticos e coordenadas",
+    "landmarks": {
+      "cover": "Grupo de rochas de cobertura",
+      "highGround": "Crista elevada",
+      "ambush": "Ponto de emboscada na trilha",
+      "camp": "Fogueira e tendas",
+      "ruin": "Ruínas de pedra antigas",
+      "crossing": "Ponte de madeira no rio",
+      "cavern": "Entrada de caverna rochosa",
+      "settlement": "Assentamento fronteiriço",
+      "fortress": "Torre de vigia nas alturas",
+      "sanctuary": "Santuário da floresta",
+      "lair": "Covil de monstro",
+      "harbor": "Porto costeiro"
+    },
+    "landmarkNotes": {
+      "cover": "Oferece cobertura parcial ou três quartos contra ataques à distância.",
+      "highGround": "Elevação dominante com linhas de visão limpas pelo campo.",
+      "ambush": "Flanco oculto junto à trilha ideal para ataques surpresa.",
+      "camp": "Clareira iluminada pela fogueira cercada por tendas de lona.",
+      "ruin": "Muros quebrados e pilares criando gargalos táticos.",
+      "crossing": "Ponte estreita de madeira cruzando o canal do rio.",
+      "cavern": "Arco rochoso sombreado levando a túneis subterrâneos.",
+      "settlement": "Base segura de suprimentos ligada às rotas comerciais.",
+      "fortress": "Torre fortificada vigiando os hexágonos elevados vizinhos.",
+      "sanctuary": "Bosque ou altar isolado escondido no fundo da floresta.",
+      "lair": "Refúgio perigoso onde rumores indicam tesouros antigos.",
+      "harbor": "Hexágono portuário ligando caravanas terrestres a rotas marítimas."
+    }
+  }
+}

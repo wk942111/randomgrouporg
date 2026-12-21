@@ -1,0 +1,275 @@
+{
+  "name": "Générateur Carte DnD",
+  "summary": "Créez des battlemaps tactiques 5 pieds et des cartes hexagonales 6 miles sur Canvas HTML5 avec graine reproductible, curseurs de terrain et export PNG/JSON sans filigrane.",
+  "seoKeywords": {
+    "primary": "générateur carte DnD",
+    "secondary": [
+      "battlemap tactique",
+      "carte hexagonale",
+      "carte VTT",
+      "carte jeu de rôle"
+    ]
+  },
+  "meta": {
+    "title": "Générateur Carte DnD — Battlemap Tactique & Carte Hexagonale",
+    "description": "Générateur carte DnD gratuit pour créer une battlemap tactique 5 pieds ou une carte hexagonale 6 miles. Réglez relief, graines et exportez en PNG localement."
+  },
+  "title": "Générateur Carte DnD",
+  "subtitle": "Générez des battlemaps de rencontre extérieure en cases de 5 pieds et des cartes régionales hexagonales de 6 miles avec graines déterministes et export PNG sans filigrane.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur Carte DnD",
+    "howTo": "Comment créer une battlemap tactique ou une carte hexagonale",
+    "useCases": "Usages courants en carte VTT et carte jeu de rôle",
+    "faq": "Questions fréquentes sur les cartes procédurales et VTT"
+  },
+  "directAnswer": "Un générateur carte DnD crée localement dans votre navigateur des battlemaps carrées de 5 pieds et des cartes hexagonales régionales de 6 miles via un bruit de valeur fBm à 4 octaves et un échantillonnage par disque de Poisson. Choisissez 5 biomes tactiques ou 7 écosystèmes, rejouez vos graines Web Crypto et exportez PNG et JSON sans téléversement.",
+  "features": [
+    "Double vue instantanée entre battlemap tactique extérieure (cases 5 pieds) et carte hexagonale d'exploration régionale (6 miles)",
+    "Cinq biomes de rencontre (Forêt, Campement, Ruines, Passage de rivière, Entrée de caverne) et sept biomes régionaux",
+    "Curseurs temps réel pour densité végétale, niveau d'eau et sinuosité des routes avec affichage modulable de la grille et des repères",
+    "Moteur déterministe Mulberry32 initialisé par Web Crypto getRandomValues garantissant la reproduction exacte par graine",
+    "Liste automatique des repères tactiques avec coordonnées, légende d'échelle, téléchargement PNG sans filigrane et export JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Échelles prises en charge",
+      "value": "Battlemap 5 pieds & hexagones 6 miles"
+    },
+    {
+      "label": "Tailles de grille",
+      "value": "16×12 à 32×24 cases · 10×8 à 18×13 hexagones"
+    },
+    {
+      "label": "Moteur procédural",
+      "value": "fBm 4 octaves + disque de Poisson + graine Web Crypto"
+    },
+    {
+      "label": "Confidentialité & export",
+      "value": "100 % local navigateur · PNG & JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir la vue tactique ou régionale",
+      "description": "Basculez entre grille 5 pieds et hexagones 6 miles, puis choisissez biome et taille de grille."
+    },
+    {
+      "title": "Ajuster curseurs et graine",
+      "description": "Réglez végétation, niveau d'eau et sinuosité des routes pour remodeler rivières et forêts, ou tirez une graine Web Crypto."
+    },
+    {
+      "title": "Vérifier les repères et exporter VTT",
+      "description": "Affichez ou masquez grille et épingles, lisez abris et hauteurs puis téléchargez PNG sans filigrane ou JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rencontres sur battlemap tactique 5 pieds",
+      "description": "Préparez embuscades, campements ou ponts en quelques secondes avec relief, rochers d'abri et cases lisibles."
+    },
+    {
+      "title": "Exploration sur carte hexagonale 6 miles",
+      "description": "Cartographiez 7 biomes et routes marchandes avec coordonnées à quatre chiffres et sites espacés."
+    },
+    {
+      "title": "Carte VTT prête pour Roll20 et Foundry",
+      "description": "Exportez des PNG aux ratios exacts (16×12 à 32×24) pour aligner immédiatement chaque scène sans recadrage."
+    },
+    {
+      "title": "Abri équilibré pour toute carte jeu de rôle",
+      "description": "Le disque de Poisson répartit rochers, arbres et crêtes pour valoriser contournements et lignes de vue."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur carte DnD produit-il un terrain déterministe ?",
+      "answer": "Le moteur hache la graine vers un flux Mulberry32, applique 4 octaves de bruit fBm et répartit arbres, rochers et repères par disque de Poisson."
+    },
+    {
+      "question": "Quand préférer une battlemap tactique à une carte hexagonale ?",
+      "answer": "Une battlemap tactique 5 pieds gère les combats tour par tour avec abris et hauteurs ; une carte hexagonale 6 miles suit les voyages régionaux."
+    },
+    {
+      "question": "Les PNG exportés servent-ils de carte VTT sur Roll20 ou Foundry ?",
+      "answer": "Les PNG tactiques mesurent 1280×960 pixels sur grilles exactes (16×12, 24×18 ou 32×24) et autorisent le masquage de la grille intégrée."
+    },
+    {
+      "question": "Quel effet ont végétation, eau et route sur une carte jeu de rôle ?",
+      "answer": "La végétation règle l'espacement arboré, le niveau d'eau déplace rivages et rivières, et la sinuosité courbe sentiers et routes marchandes."
+    },
+    {
+      "question": "Comment créer et partager une graine aléatoire entre appareils ?",
+      "answer": "Nouvelle carte tire une graine de 8 caractères via Web Crypto window.crypto.getRandomValues ; partagée avec les mêmes réglages, elle recrée la carte exacte."
+    },
+    {
+      "question": "Les graines ou PNG exportés sont-ils envoyés à un serveur ?",
+      "answer": "Tout le calcul fBm, le rendu Canvas, le téléchargement PNG et l'export JSON tournent localement dans le navigateur sans aucun téléversement."
+    }
+  ],
+  "guide": {
+    "title": "Échelles de cartes de jeu de rôle, compatibilité VTT et moteur procédural",
+    "intro": "Derrière ce générateur carte DnD se trouve un champ d'altitude fBm à 4 octaves couplé au placement par disque de Poisson et à l'entropie Web Crypto. Comparez les cinq échelles cartographiques de table pour structurer votre campagne.",
+    "scaleTableTitle": "Tableau des 5 échelles de cartes RPG sur table et compatibilité VTT",
+    "colScaleType": "Type d'échelle",
+    "colGridType": "Forme de grille",
+    "colCellScale": "Échelle par case",
+    "colTerrain": "Éléments de terrain clés",
+    "colUseCase": "Usage typique en jeu de rôle",
+    "scales": {
+      "skirmish": {
+        "name": "Escarmouche en intérieur",
+        "grid": "Grille carrée",
+        "terrain": "Murs, portes, piliers, mobilier d'abri, estrades",
+        "useCase": "Bagarre de taverne, salle de boss, couloirs étroits"
+      },
+      "outdoorBattle": {
+        "name": "Battlemap tactique extérieure (inclus)",
+        "grid": "Grille carrée (16×12 à 32×24)",
+        "terrain": "Courbes de niveau, canopées, rivières, routes, rochers",
+        "useCase": "Embuscades routières, raids de camp, ponts disputés"
+      },
+      "localSite": {
+        "name": "Site local / campement",
+        "grid": "Carrée ou sans grille",
+        "terrain": "Palissades, enceintes de ruines, places, tours",
+        "useCase": "Infiltration furtive, défense d'avant-poste, villages"
+      },
+      "hexcrawl": {
+        "name": "Carte hexagonale régionale (inclus)",
+        "grid": "Hexagones plats (10×8 à 18×13)",
+        "terrain": "7 biomes, routes marchandes, bourgs, ruines, antres",
+        "useCase": "Survie sauvage, cadence de marche, exploration libre"
+      },
+      "kingdom": {
+        "name": "Atlas de royaume / continent",
+        "grid": "Grands hexagones ou échelle",
+        "terrain": "Chaînes montagneuses, côtes, frontières, capitales",
+        "useCase": "Politique de factions, campagnes militaires, univers"
+      }
+    },
+    "compareTitle": "Battlemap extérieure vs Carte hexagonale régionale vs Donjon labyrinthe intérieur",
+    "compareIntro": "Chaque format couvre un niveau distinct de la préparation du meneur. Les combiner assure une continuité fluide entre voyage, exploration et combat tactique.",
+    "compareColFactor": "Critère de choix",
+    "compareColBattlemap": "Battlemap tactique extérieure",
+    "compareColHexcrawl": "Carte hexagonale régionale",
+    "compareColDungeon": "Donjon / Labyrinthe intérieur",
+    "compareRows": {
+      "gridScale": {
+        "label": "Échelle & mouvement",
+        "battlemap": "Cases de 5 pieds pour portées d'armes, sorts et contournements",
+        "hexcrawl": "Hexagones de 6 miles pour marches quotidiennes et orientation",
+        "dungeon": "Couloirs clos de 5 à 10 pieds pour goulots, portes et pièges"
+      },
+      "prepFocus": {
+        "label": "Priorité de préparation",
+        "battlemap": "Densité d'abris, points hauts, obstacles d'eau et lignes de vue",
+        "hexcrawl": "Transitions de biomes, axes commerciaux et amorces espacées",
+        "dungeon": "Boucles de salles, passages secrets et gestion des ressources"
+      },
+      "vttRole": {
+        "label": "Rôle en séance VTT",
+        "battlemap": "Plateau de combat actif aligné sur les pions et mesures",
+        "hexcrawl": "Carte de progression sous brouillard de guerre entre lieux",
+        "dungeon": "Exploration salle par salle avec éclairage dynamique"
+      }
+    },
+    "engineTitle": "Bruit fBm déterministe et échantillonnage par disque de Poisson",
+    "engineBody": "Les graines initiales viennent de window.crypto.getRandomValues vers un flux Mulberry32. Le bruit fBm 4 octaves sculpte altitude et humidité, et le disque de Poisson espace arbres, rochers et repères.",
+    "privacyTitle": "Rendu Canvas 100 % local sans envoi",
+    "privacyBody": "Synthèse de pixels, Canvas, PNG sans filigrane et export JSON s'exécutent dans votre onglet navigateur sans aucun transfert serveur.",
+    "relatedToolsPrompt": "Complétez votre trousse de meneur avec nos générateurs associés :",
+    "linkEncounter": "Générateur de rencontres DnD",
+    "linkMaze": "Générateur de labyrinthes",
+    "linkKingdom": "Générateur de noms de royaumes",
+    "linkDice": "Lanceur de dés DnD",
+    "linkShop": "Générateur de boutiques DnD"
+  },
+  "ui": {
+    "modeLabel": "Perspective de carte",
+    "modeBattlemap": "Battlemap tactique",
+    "modeBattlemapHint": "Grille 5 pieds · 5 biomes sauvages",
+    "modeHexcrawl": "Carte hexagonale régionale",
+    "modeHexcrawlHint": "Hexagones 6 miles · 7 biomes & routes",
+    "biomeLabel": "Biome de rencontre",
+    "biomes": {
+      "forest": "Forêt",
+      "camp": "Campement",
+      "ruins": "Ruines",
+      "riverCrossing": "Passage de rivière",
+      "cavernMouth": "Entrée de caverne"
+    },
+    "hexcrawlBiomeNote": "Le mode hexagonal combine 7 écosystèmes régionaux (océan, côte, plaines, forêt, collines, montagnes, marais) avec routes commerciales et points d'intérêt.",
+    "sizeLabel": "Taille de grille",
+    "sizes": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande"
+    },
+    "seedLabel": "Graine reproductible",
+    "copySeed": "Copier",
+    "seedCopied": "Copié !",
+    "seedPlaceholder": "Saisir une graine…",
+    "randomSeedButton": "Nouvelle graine",
+    "vegetationLabel": "Densité végétale",
+    "waterLevelLabel": "Niveau d'eau",
+    "roadCurvinessLabel": "Sinuosité des routes",
+    "showGridLabel": "Afficher la grille et coordonnées",
+    "showLabelsLabel": "Afficher les repères",
+    "generateButton": "Générer une carte",
+    "resetButton": "Réinitialiser",
+    "previewHeading": "Canevas cartographique procédural",
+    "mapMetaSummary": "{cols}×{rows} · 1 case = {scale} {unit} · Graine {seed}",
+    "downloadPngButton": "Télécharger PNG",
+    "exportJsonButton": "Exporter JSON",
+    "canvasAriaLabel": "Aperçu de la carte procédurale de jeu de rôle générée",
+    "legendHeading": "Légende du terrain",
+    "statWater": "Eau {pct} %",
+    "statCover": "{count} éléments de décor",
+    "statLandHexes": "{count} hexagones terrestres",
+    "statLandmarks": "{count} repères",
+    "legend": {
+      "water": "Eau",
+      "lowland": "Terres basses",
+      "highland": "Hauteurs",
+      "road": "Route / sentier",
+      "canopy": "Canopée",
+      "coverRock": "Rocher d'abri",
+      "ocean": "Océan",
+      "coast": "Côte",
+      "plains": "Plaines",
+      "forest": "Forêt",
+      "hills": "Collines",
+      "mountains": "Montagnes",
+      "swamp": "Marais"
+    },
+    "landmarksHeading": "Repères tactiques clés et coordonnées",
+    "landmarks": {
+      "cover": "Amas de rochers d'abri",
+      "highGround": "Crête surélevée",
+      "ambush": "Point d'embuscade routier",
+      "camp": "Feu de camp et tentes",
+      "ruin": "Ruines de pierre antiques",
+      "crossing": "Pont de bois sur rivière",
+      "cavern": "Entrée de caverne rocheuse",
+      "settlement": "Bourgade frontalière",
+      "fortress": "Donjon de guet des hauteurs",
+      "sanctuary": "Sanctuaire forestier",
+      "lair": "Antre de monstre",
+      "harbor": "Port côtier"
+    },
+    "landmarkNotes": {
+      "cover": "Offre un abri partiel à trois-quarts face aux tirs à distance.",
+      "highGround": "Position dominante assurant des lignes de vue dégagées.",
+      "ambush": "Flanc dissimulé le long du chemin idéal pour une surprise.",
+      "camp": "Clairière éclairée entourée de tentes servant d'obstacles.",
+      "ruin": "Murs brisés et colonnes formant des goulots d'étranglement.",
+      "crossing": "Étroit pont en bois franchissant le lit de la rivière.",
+      "cavern": "Arche rocheuse ombragée ouvrant sur des galeries souterraines.",
+      "settlement": "Halte de ravitaillement reliée aux axes marchands régionaux.",
+      "fortress": "Tour fortifiée surplombant les hexagones élevés voisins.",
+      "sanctuary": "Bosquet ou autel isolé caché au cœur des forêts.",
+      "lair": "Repaire périlleux réputé abriter d'anciens trésors.",
+      "harbor": "Hexagone portuaire reliant caravanes terrestres et routes maritimes."
+    }
+  }
+}

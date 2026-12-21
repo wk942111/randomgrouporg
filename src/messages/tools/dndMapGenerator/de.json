@@ -1,0 +1,275 @@
+{
+  "name": "DnD Kartengenerator",
+  "summary": "Erstelle prozedurale 5-Fuß-Battlemaps und 6-Meilen-Hexkarten direkt im Browser-Canvas mit reproduzierbarem Seed, Gelände-Reglern und wasserzeichenfreiem PNG/JSON-Export.",
+  "seoKeywords": {
+    "primary": "DnD Kartengenerator",
+    "secondary": [
+      "Battlemap erstellen",
+      "Hexkarte",
+      "VTT Karte",
+      "Rollenspiel Karte"
+    ]
+  },
+  "meta": {
+    "title": "DnD Kartengenerator — Battlemap erstellen & Hexkarte",
+    "description": "Kostenloser DnD Kartengenerator zum Battlemap erstellen im 5-Fuß-Raster und für 6-Meilen-Hexkarte Regionen. Terrain anpassen, Seeds teilen und PNG speichern."
+  },
+  "title": "DnD Kartengenerator",
+  "subtitle": "Erzeuge prozedurale 5-Fuß-Wildnis-Battlemaps und 6-Meilen-Hexkarten im Browser mit deterministischen Seeds, Poisson-Disc-Landmarken und wasserzeichenfreiem PNG-Export.",
+  "sectionTitles": {
+    "quickFacts": "DnD Kartengenerator Spezifikationen",
+    "howTo": "So kannst du eine Battlemap erstellen oder eine Hexkarte bauen",
+    "useCases": "Beliebte Einsätze für VTT Karte & Rollenspiel Karte",
+    "faq": "Häufige Fragen zu Prozeduralen Karten & VTT-Export"
+  },
+  "directAnswer": "Ein DnD Kartengenerator erzeugt deterministische 5-Fuß-Battlemaps und 6-Meilen-Hexkarten lokal im Browser mithilfe von 4-Oktaven-fBm-Wertrauschen und Poisson-Disc-Sampling. Wähle aus 5 Wildnis-Biomen oder 7 regionalen Hex-Ökosystemen, reproduziere Web-Crypto-Seeds exakt und exportiere wasserzeichenfreie PNG- sowie JSON-Dateien ohne Server-Upload.",
+  "features": [
+    "Zwei Perspektiven per Klick: 5-Fuß-Quadratraster für taktische Wildnis-Begegnungen und 6-Meilen-Hexkarte für Überlandreisen",
+    "Fünf taktische Wildnis-Presets (Wald, Lager, Ruinen, Flussübergang, Höhleneingang) plus sieben regionale Hex-Biome",
+    "Echtzeit-Regler für Vegetationsdichte, Wasserstand und Straßenkrümmung sowie schaltbare Raster- und Landmarken-Overlays",
+    "Deterministische Mulberry32-Engine mit Web-Crypto-Startseed (getRandomValues) für 100 % reproduzierbare Karten",
+    "Automatische taktische Landmarken-Liste mit Koordinaten, Maßstabslegende, PNG-Download ohne Wasserzeichen und JSON-Seed-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Kartenmaßstäbe",
+      "value": "5-Fuß-Battlemap & 6-Meilen-Hexkarte"
+    },
+    {
+      "label": "Rastergrößen",
+      "value": "16×12 bis 32×24 Felder · 10×8 bis 18×13 Hexe"
+    },
+    {
+      "label": "Prozedurale Engine",
+      "value": "4-Oktaven-fBm + Poisson-Disc + Web-Crypto-Seed"
+    },
+    {
+      "label": "Export & Datenschutz",
+      "value": "100 % lokal im Browser · PNG & JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Taktische Battlemap oder Hexkarte wählen",
+      "description": "Wechsle oben zwischen 5-Fuß-Wildnis-Begegnungskarten und 6-Meilen-Hexkarten. Wähle im Kampfmodus ein Biom wie Wald, Lager, Ruinen, Flussübergang oder Höhleneingang sowie eine kleine, mittlere oder große Rastergröße."
+    },
+    {
+      "title": "Gelände-Regler und Seed feinabstimmen",
+      "description": "Passe Vegetationsdichte, Wasserstand und Straßenkrümmung an, um Höhenlinien, Flussläufe, Baumkronen und Handelswege neu zu formen. Nutze einen eigenen Seed oder würfle per Web Crypto einen neuen Seed aus."
+    },
+    {
+      "title": "Landmarken prüfen und für VTT exportieren",
+      "description": "Schalte Rasterkoordinaten oder Landmarken-Pins nach Bedarf ein, prüfe automatisch erkannte Deckung, Anhöhen und Hinterhalte und lade eine wasserzeichenfreie PNG-Datei oder die JSON-Seed-Konfiguration lokal herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Wildnis-Begegnungen schnell als Battlemap erstellen",
+      "description": "Bereite Wald-Hinterhalte, Lagerüberfälle oder Gefechte an einer Holzbrücke in Sekunden vor – mit klaren 5-Fuß-Feldern, Höhenlinien und natürlich verteilter Felsdeckung."
+    },
+    {
+      "title": "Sandbox-Überlandreisen auf einer 6-Meilen-Hexkarte",
+      "description": "Kartiere Küsten, Gebirge, Sümpfe, Wälder und Handelsrouten über unerforschte Grenzlande hinweg mit 4-stelligen Hex-Koordinaten und sinnvoll verteilten Orten."
+    },
+    {
+      "title": "Sofort einsatzbereite VTT Karte für Roll20 & Foundry",
+      "description": "Exportiere scharfe PNG-Karten mit exakten Rasterverhältnissen wie 24×18 Feldern, sodass sich jede Szene direkt und ohne Skalierungsfehler auf virtuellen Spieltischen ausrichten lässt."
+    },
+    {
+      "title": "Ausgewogene Deckung für jede Rollenspiel Karte",
+      "description": "Poisson-Disc-verteilte Felsen, Baumkronen und markierte Anhöhen belohnen Flankieren, Sichtlinien-Planung und taktische Positionierung bei spontanen Begegnungen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie erzeugt der DnD Kartengenerator deterministisches Gelände?",
+      "answer": "Die Engine hasht den Seed-Text in einen Mulberry32-Zufallsstrom, schichtet 4-Oktaven-fBm-Wertrauschen für Höhe und Feuchtigkeit und nutzt Poisson-Disc-Sampling, damit Bäume, Felsen und Landmarken gleichmäßig und jederzeit reproduzierbar platziert werden."
+    },
+    {
+      "question": "Wann sollte man eine Battlemap erstellen und wann eine Hexkarte nutzen?",
+      "answer": "Eine Battlemap im 5-Fuß-Raster eignet sich für rundenbasierte Kämpfe mit Deckung, Brücken und Höhenvorteil, während eine Hexkarte im 6-Meilen-Maßstab mehrtägige Überlandreisen, Biomwechsel und regionale Routen abbildet."
+    },
+    {
+      "question": "Passt jede exportierte PNG-Datei als VTT Karte in Roll20, Foundry oder Owlbear Rodeo?",
+      "answer": "Exportierte PNG-Dateien besitzen im Kampfmodus exakt 1280×960 Pixel bei ganzzahligen Rastern wie 16×12, 24×18 oder 32×24 Feldern. So richten Spielleiter das VTT-Raster nahtlos aus oder schalten das Raster-Overlay für native VTT-Gitter einfach ab."
+    },
+    {
+      "question": "Wie verändern Vegetations-, Wasser- und Straßenregler eine Rollenspiel Karte?",
+      "answer": "Die Vegetationsdichte steuert den Mindestabstand beim Poisson-Disc-Sampling von Baumkronen und Wald-Schwellenwerten, der Wasserstand verschiebt Uferlinien und Meereshöhe, und die Straßenkrümmung biegt Pfade, Flüsse und Hex-Handelswege."
+    },
+    {
+      "question": "Wie werden Zufalls-Seeds erstellt und auf anderen Geräten wiederhergestellt?",
+      "answer": "Ein Klick auf Neue Karte zieht über window.crypto.getRandomValues der Web-Crypto-API einen unverzerrten 8-stelligen Seed. Wer diesen Seed samt identischen Reglerwerten teilt, erhält auf jedem Gerät exakt dieselbe Karte."
+    },
+    {
+      "question": "Werden eigene Seeds, Landmarken oder PNG-Dateien auf einen Server hochgeladen?",
+      "answer": "Sämtliche fBm-Rauschberechnungen, Canvas-Zeichenschritte, Landmarken-Auswertungen, PNG-Downloads und JSON-Exporte laufen vollständig im lokalen Arbeitsspeicher deines Browsers ohne Server-Upload oder Tracking."
+    }
+  ],
+  "guide": {
+    "title": "Tabletop-RPG-Kartenmaßstäbe, VTT-Kompatibilität & Prozedurale Gelände-Architektur",
+    "intro": "Hinter diesem DnD Kartengenerator arbeitet ein deterministisches 4-Oktaven-fBm-Höhenfeld mit Poisson-Disc-Platzierung und Web-Crypto-Seed-Erzeugung. Vergleiche die fünf typischen Kartenmaßstäbe für eine reibungslose Kampagnenvorbereitung.",
+    "scaleTableTitle": "5 Tabletop-RPG-Kartenmaßstäbe & VTT-Anpassungstabelle",
+    "colScaleType": "Kartenmaßstab",
+    "colGridType": "Rasterform",
+    "colCellScale": "Standard-Zellmaßstab",
+    "colTerrain": "Kerngeländeelemente",
+    "colUseCase": "Typischer RPG-Einsatz",
+    "scales": {
+      "skirmish": {
+        "name": "Nahkampf-Innenraumkarte",
+        "grid": "Quadratraster",
+        "terrain": "Wände, Türen, Säulen, Möbeldeckung, Podeste",
+        "useCase": "Tavernenschlägerei, Bossräume, enge Korridore"
+      },
+      "outdoorBattle": {
+        "name": "Taktische Wildnis-Battlemap (enthalten)",
+        "grid": "Quadratraster (16×12 bis 32×24)",
+        "terrain": "Höhenlinien, Baumkronen, Flüsse, Straßen, Felsen",
+        "useCase": "Straßenhinterhalte, Lagerüberfälle, Flussübergänge"
+      },
+      "localSite": {
+        "name": "Orts- / Siedlungskarte",
+        "grid": "Quadratraster oder rasterlos",
+        "terrain": "Außenposten, Ruinenmauern, Marktplätze, Brücken",
+        "useCase": "Infiltration, Lagerverteidigung, Stadtknotenpunkte"
+      },
+      "hexcrawl": {
+        "name": "Regionale Hexkarte (enthalten)",
+        "grid": "Flachkopf-Hex (10×8 bis 18×13)",
+        "terrain": "7 Biome, Handelswege, Siedlungen, Ruinen, Verstecke",
+        "useCase": "Wildnis-Überleben, Reisetempo, Sandbox-Grenzlande"
+      },
+      "kingdom": {
+        "name": "Königreich- / Kontinentatlas",
+        "grid": "Groß-Hex oder Maßstabsbalken",
+        "terrain": "Gebirgsketten, Küstenlinien, Grenzen, Hauptstädte",
+        "useCase": "Fraktionspolitik, Feldzüge, Weltbau-Übersicht"
+      }
+    },
+    "compareTitle": "Wildnis-Battlemap vs. Regionale Hexkarte vs. Innen-Dungeon-Labyrinth",
+    "compareIntro": "Jedes Kartenformat übernimmt eine eigene Aufgabe in der Spielleiter-Vorbereitung und sorgt im VTT für fließende Übergänge zwischen Reise, Erkundung und Gefecht.",
+    "compareColFactor": "Auswahlkriterium",
+    "compareColBattlemap": "Taktische Wildnis-Battlemap",
+    "compareColHexcrawl": "Regionale Hexkarte",
+    "compareColDungeon": "Innen-Dungeon / Labyrinth",
+    "compareRows": {
+      "gridScale": {
+        "label": "Maßstab & Bewegung",
+        "battlemap": "5-Fuß-Felder für Waffenreichweite, Zauberradien und Flankieren",
+        "hexcrawl": "6-Meilen-Hexe für Tagesmärsche, Navigation und Rastplanung",
+        "dungeon": "5–10-Fuß-Gänge für Engstellen, Türen und Fallenkontrolle"
+      },
+      "prepFocus": {
+        "label": "Schwerpunkt der Vorbereitung",
+        "battlemap": "Deckungsdichte, Anhöhen, Wasserhindernisse und Sichtlinien",
+        "hexcrawl": "Biomübergänge, Handelsrouten und verteilte Abenteuerhaken",
+        "dungeon": "Raumverbindungen, Geheimtüren und Ressourcenmanagement"
+      },
+      "vttRole": {
+        "label": "Rolle in der VTT-Sitzung",
+        "battlemap": "Aktives Taktikbrett mit präziser Token-Rasterausrichtung",
+        "hexcrawl": "Kampagnenkarte mit Kriegsnebel zwischen Zielorten",
+        "dungeon": "Dynamische Beleuchtung für raumweise Erkundung"
+      }
+    },
+    "engineTitle": "Deterministisches fBm-Rauschen & Poisson-Disc-Architektur",
+    "engineBody": "Start-Seeds werden über window.crypto.getRandomValues unverzerrt gezogen und in einen Mulberry32-Zufallsstrom gehasht. 4-Oktaven-Wertrauschen (fBm) formt zusammenhängende Höhen- und Feuchtigkeitsfelder, während Bridson-Poisson-Disc-Sampling Bäume, Felsen und Landmarken ohne künstliche Klumpenbildung verteilt.",
+    "privacyTitle": "100 % lokales Canvas-Rendering & Null-Upload-Garantie",
+    "privacyBody": "Alle Pixel-Synthesen, Höhenlinien, Landmarken-Berechnungen, wasserzeichenfreien PNG-Blobs und JSON-Seed-Exporte erfolgen ausschließlich lokal im Browser-Tab. Kampagnen-Seeds oder Kartendateien verlassen niemals dein Gerät.",
+    "relatedToolsPrompt": "Ergänze dein Spielleiter-Toolkit mit passenden Generatoren:",
+    "linkEncounter": "DnD Begegnungsgenerator",
+    "linkMaze": "Labyrinth-Generator",
+    "linkKingdom": "Königreich-Namensgenerator",
+    "linkDice": "DnD Würfel-Roller",
+    "linkShop": "DnD Laden-Generator"
+  },
+  "ui": {
+    "modeLabel": "Kartenperspektive",
+    "modeBattlemap": "Taktische Battlemap",
+    "modeBattlemapHint": "5-Fuß-Raster · 5 Wildnis-Biome",
+    "modeHexcrawl": "Regionale Hexkarte",
+    "modeHexcrawlHint": "6-Meilen-Hex · 7 Ökosysteme & Wege",
+    "biomeLabel": "Begegnungs-Biom",
+    "biomes": {
+      "forest": "Wald",
+      "camp": "Lager",
+      "ruins": "Ruinen",
+      "riverCrossing": "Flussübergang",
+      "cavernMouth": "Höhleneingang"
+    },
+    "hexcrawlBiomeNote": "Der Hexkarten-Modus kombiniert 7 regionale Ökosysteme (Ozean, Küste, Ebene, Wald, Hügel, Gebirge, Sumpf) samt Handelswegen und verteilten Orten.",
+    "sizeLabel": "Rastergröße",
+    "sizes": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß"
+    },
+    "seedLabel": "Reproduzierbarer Seed",
+    "copySeed": "Seed kopieren",
+    "seedCopied": "Kopiert!",
+    "seedPlaceholder": "Seed eingeben…",
+    "randomSeedButton": "Neuer Seed",
+    "vegetationLabel": "Vegetationsdichte",
+    "waterLevelLabel": "Wasserstand",
+    "roadCurvinessLabel": "Straßenkrümmung",
+    "showGridLabel": "Raster & Koordinaten anzeigen",
+    "showLabelsLabel": "Landmarken-Pins anzeigen",
+    "generateButton": "Neue Karte erzeugen",
+    "resetButton": "Zurücksetzen",
+    "previewHeading": "Prozedurale Karten-Leinwand",
+    "mapMetaSummary": "{cols}×{rows} · 1 Feld = {scale} {unit} · Seed {seed}",
+    "downloadPngButton": "PNG herunterladen",
+    "exportJsonButton": "JSON exportieren",
+    "canvasAriaLabel": "Vorschau der generierten prozeduralen Tabletop-RPG-Karte",
+    "legendHeading": "Geländelegende",
+    "statWater": "Wasser {pct} %",
+    "statCover": "{count} Geländeobjekte",
+    "statLandHexes": "{count} Land-Hexe",
+    "statLandmarks": "{count} Landmarken",
+    "legend": {
+      "water": "Wasser",
+      "lowland": "Tiefland",
+      "highland": "Hochland",
+      "road": "Straße / Pfad",
+      "canopy": "Baumkronen",
+      "coverRock": "Felsdeckung",
+      "ocean": "Ozean",
+      "coast": "Küste",
+      "plains": "Ebene",
+      "forest": "Wald",
+      "hills": "Hügel",
+      "mountains": "Schneegebirge",
+      "swamp": "Sumpf"
+    },
+    "landmarksHeading": "Wichtige taktische Landmarken & Koordinaten",
+    "landmarks": {
+      "cover": "Felsdeckungs-Gruppe",
+      "highGround": "Erhöhter Grat",
+      "ambush": "Hinterhalt am Wegrand",
+      "camp": "Lagerfeuer & Zelte",
+      "ruin": "Alte Steinruinen",
+      "crossing": "Holzbrücke am Fluss",
+      "cavern": "Felsiger Höhleneingang",
+      "settlement": "Grenzsiedlung",
+      "fortress": "Hochland-Wachturm",
+      "sanctuary": "Waldheiligtum",
+      "lair": "Monsterversteck",
+      "harbor": "Küstenhafen"
+    },
+    "landmarkNotes": {
+      "cover": "Bietet halbe bis Dreiviertel-Deckung gegen Fernkampfangriffe.",
+      "highGround": "Dominante Anhöhe mit klaren Sichtlinien über das Schlachtfeld.",
+      "ambush": "Verdeckte Flanke neben dem Weg für Überraschungsangriffe.",
+      "camp": "Erleuchtete Lichtung im Zentrum, umgeben von Stoffzelten.",
+      "ruin": "Zerfallene Mauern und Steinsäulen bilden taktische Engstellen.",
+      "crossing": "Schmale Holzbrücke über das Flussbett als Schlüsselposition.",
+      "cavern": "Schattiger Felsbogen, der in unterirdische Tunnel führt.",
+      "settlement": "Sicherer Versorgungspunkt mit Anschluss an regionale Handelswege.",
+      "fortress": "Befestigte Warte mit Überblick über umliegende Hochland-Hexe.",
+      "sanctuary": "Abgelegener Hain oder Schrein tief im Waldgebiet.",
+      "lair": "Gefährlicher Unterschlupf mit Gerüchten über alte Schätze.",
+      "harbor": "Hafen-Hex, das Karawanenwege mit Seehandelsrouten verbindet."
+    }
+  }
+}
