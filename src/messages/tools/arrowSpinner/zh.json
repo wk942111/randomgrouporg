@@ -1,0 +1,231 @@
+{
+  "name": "指针转盘",
+  "summary": "在固定 2 至 12 等分或自定义权重扇区上旋转中心指针，支持 Web Crypto 加密随机、全屏桌面平放、压线重转判定与多轮频率直方图。",
+  "seoKeywords": {
+    "primary": "指针转盘",
+    "secondary": [
+      "桌游指针",
+      "在线转盘",
+      "旋转箭头",
+      "课堂概率转盘"
+    ]
+  },
+  "meta": {
+    "title": "指针转盘 — 免费在线桌游指针与课堂概率转盘",
+    "description": "免费在线指针转盘，支持2至12等分或自定义权重扇区、压线重转判定、全屏桌面平放模式与多轮频率直方图。将这款在线转盘当作桌游指针使用，本地加密随机零上传。"
+  },
+  "title": "指针转盘",
+  "subtitle": "在固定不动的 2 至 12 个扇区圆盘上拨动中心指针，支持顺逆时针真实减速、全屏桌面平放指人与实时概率频率直方图。",
+  "sectionTitles": {
+    "quickFacts": "指针转盘核心规格",
+    "howTo": "在线转盘三步使用指南",
+    "useCases": "桌游指针与课堂常见场景",
+    "faq": "旋转箭头常见问题解答"
+  },
+  "directAnswer": "指针转盘是一种扇区固定、由中心指针平滑旋转停驻的在线随机工具，支持 2 至 12 个等分或自定义权重扇区。工具在浏览器本地调用 Web Crypto getRandomValues() 生成 0° 至 360° 均匀停驻角，并内置压线重转判定、全屏桌面平放模式与多轮频率直方图，全程零数据上传。",
+  "features": [
+    "固定扇区圆盘支持 2 至 12 个等分或自定义权重扇区，内置数字 1–8、颜色盘、方位座位 N/E/S/W 与桌游动作 4 套一键预设",
+    "基于 requestAnimationFrame 四次方缓出角动量减速动画，严格收敛至 Web Crypto 生成的 0–360° 加密随机停驻角",
+    "支持点击启动与触控/鼠标顺逆时针拨动旋转，落点扇区高对比高亮并同步通过 aria-live 语音播报",
+    "内置 ±2.5° 指针压线判定开关，可自由切换自动重转、弹窗提示或严格半开区间判定",
+    "提供全屏桌面平放模式与多轮频率分布直方图，一键批量模拟 10 轮并与理论概率刻度线实时对照"
+  ],
+  "quickFacts": [
+    {
+      "label": "扇区容量",
+      "value": "2 至 12 个等分或权重扇区"
+    },
+    {
+      "label": "角度随机精度",
+      "value": "0°–360° 53-bit Web Crypto"
+    },
+    {
+      "label": "压线判定规则",
+      "value": "±2.5° 自动重转或人工确认"
+    },
+    {
+      "label": "隐私与运行方式",
+      "value": "100% 浏览器本地 · 零上传"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选用预设或配置 2 至 12 个扇区",
+      "description": "可一键切换数字 1–8、六色盘、N/E/S/W 座位方向或桌游动作指令，也可切换为自定义权重模式编辑每个扇区的文案与权重数值。"
+    },
+    {
+      "title": "设置旋转方向与压线重转规则",
+      "description": "按需选择顺时针或逆时针旋转，并配置指针落在分割线 ±2.5° 容差内时的处理方式：自动重转、提示确认或严格区间归属。"
+    },
+    {
+      "title": "拨动指针并查看频率直方图",
+      "description": "点击开始按钮、直接在圆盘上滑动拨针，或开启全屏桌面平放模式与好友围坐开玩，同时在下方的多轮频率直方图中对比实测与理论占比。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "实体桌游配件与桌游指针替代",
+      "description": "忘记带塑料转盘或纸板拨针丢失时，将手机或平板平放在桌中央即可还原真实桌游体验，所有扇区文字始终正向朝上清晰易读。"
+    },
+    {
+      "title": "数学统计与课堂概率转盘实验",
+      "description": "教师可为不同扇区设定不等权重并连续点击 +10 轮批量模拟，让学生直观观察实测频次条如何逐步逼近理论概率刻度线。"
+    },
+    {
+      "title": "聚会破冰与旋转箭头指人抽签",
+      "description": "载入 N/E/S/W 方位预设并开启全屏桌面平放模式，中心箭头停下时直接指向围坐在桌子四周的玩家，决定先手顺序或真心话对象。"
+    },
+    {
+      "title": "日常分工与自定义在线转盘决策",
+      "description": "最多配置 12 个自定义扇区，用于家务分工、运动组数、课堂小组轮换或每日学习任务抽选，避免传统旋转文字盘造成的晕眩感。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "指针转盘如何保证每次停驻角度公平随机？",
+      "answer": "指针转盘在动画开始前先通过浏览器内置的 window.crypto.getRandomValues() 生成 53 位均匀随机浮点数，乘以 360° 确定加密随机停驻角，再按自定义权重累积分布反演映射到对应扇区，减速动画严格收敛至该目标角，不依赖伪随机 Math.random。"
+    },
+    {
+      "question": "在线转盘的压线重转判定是如何工作的？",
+      "answer": "压线重转判定会实时计算最终停驻角与最近扇区分割线的夹角；当夹角落入 ±2.5° 容差范围时，自动重转模式会短暂播报压线角度并立即重新抽取加密随机角，提示模式则列出相邻两个扇区供玩家决定重转或保留。"
+    },
+    {
+      "question": "桌游指针支持为不同扇区设置不等权重吗？",
+      "answer": "自定义权重模式支持为 2 至 12 个扇区分别输入 1 到 100 的整数权重。系统按各扇区权重占总权重之和的比例实时重绘圆弧夹角与中奖概率，并同步更新下方直方图中的理论概率参考线。"
+    },
+    {
+      "question": "旋转箭头为什么固定圆盘而只转动中心指针？",
+      "answer": "固定扇区搭配旋转中心指针能让圆盘上的数字、颜色和文字在旋转全程保持静止正向，方便低龄儿童与教室后排学生远距离辨认，也使设备平放桌面时箭头能准确指向实际方位与玩家座位。"
+    },
+    {
+      "question": "课堂概率转盘的频率分布直方图有什么教学价值？",
+      "answer": "多轮频率分布直方图会将每个扇区的累计命中次数、实测百分比与深色理论概率刻度线并排呈现，配合一键 +10 轮功能，非常适合中小学数学课演示随机波动与大数定律。"
+    },
+    {
+      "question": "自定义扇区文案与旋转历史记录会上传服务器吗？",
+      "answer": "全部加密随机采样、角度物理减速渲染、压线判定与频率统计均在你的设备浏览器内存中离线完成，不会向任何外部服务器上传扇区名称、权重配置或历史结果。"
+    }
+  ],
+  "guide": {
+    "title": "指针转盘与大转盘及骰子选型参考",
+    "intro": "固定圆盘与旋转中心指针的组合在空间指向、视觉聚焦和桌游替代上与传统旋转文字大转盘及多面骰子存在本质差异，下表提供直观选型依据。",
+    "compareTableTitle": "指针转盘（Arrow Spinner）与文字大转盘及骰子选型对比表",
+    "colTool": "随机器具",
+    "colSpatial": "空间/方向指向",
+    "colMaxSectors": "自定义扇区上限",
+    "colVisualFocus": "视觉聚焦方式",
+    "colUseCase": "典型适用场景",
+    "tools": {
+      "arrowSpinner": {
+        "name": "中心指针圆盘（固定盘面转箭头）",
+        "spatial": "360° 实景方位指向桌面各座位",
+        "maxSectors": "2–12 个等分或自定义权重扇区",
+        "visualFocus": "扇区文案静止正向，视线追随中心箭头",
+        "useCase": "桌面平放指人、低龄儿童课堂、桌游配件替代"
+      },
+      "spinWheel": {
+        "name": "文字大转盘（旋转盘体定指针）",
+        "spatial": "仅固定顶部单点指针指示",
+        "maxSectors": "2–100+ 条长文字与大名单",
+        "visualFocus": "盘体边缘文字高速掠过顶部固定指针",
+        "useCase": "大型抽奖、长名单随机点名、活动福利转盘"
+      },
+      "dice": {
+        "name": "标准与多面骰子（d6–d20）",
+        "spatial": "无方向指向（离散点数结果）",
+        "maxSectors": "固定面数（d4 至 d20 / d100）",
+        "visualFocus": "离散面点数或双骰求和分布",
+        "useCase": "跑团检定、多骰步数移动、求和概率统计"
+      }
+    },
+    "interactionTitle": "固定扇区转箭头 vs 旋转圆盘定指针交互差异",
+    "interactionIntro": "当屏幕平放在现实桌面或投影到教室白板时，中心指针结构带来三项明显优势。",
+    "interactionCards": {
+      "tabletop": {
+        "title": "平放桌面自然指人",
+        "body": "手机或平板平放于餐桌中央时，旋转箭头停下即可直接指向东南西北任意座位的玩家，无需额外记忆谁对应顶部刻度。"
+      },
+      "classroom": {
+        "title": "低龄儿童课堂清晰可读",
+        "body": "扇区颜色与数字全程静止不倒置、不拖影，学龄前与小学低年级学生从教室远处也能轻松读出所有选项与落点。"
+      },
+      "boardgame": {
+        "title": "忠实还原实体桌游配件",
+        "body": "传统桌面游戏自带中心拨片指针和压线重转家规，本工具直接复刻物理手感与压线判定规则，免带配件即可开局。"
+      }
+    },
+    "algorithmTitle": "Web Crypto 0–360° 加密采样与 CDF 反演",
+    "algorithmBody": "每次旋转均调用 window.crypto.getRandomValues() 构造 53 位均匀随机数，生成 0–360° 精确停驻角并按累积分布函数（CDF）反演映射到等分或加权扇区；requestAnimationFrame 减速动效严格收敛至该目标角，零偏差不可预测。",
+    "privacyTitle": "100% 浏览器本地零上传隐私边界",
+    "privacyBody": "所有随机角度生成、压线容差判断、全屏平放渲染与频率直方图统计全部在本地浏览器内存中完成，零网络上报、零账号绑定、零内容追踪。",
+    "relatedToolsPrompt": "需要大名单转盘、扭扭乐转盘、是非决策盘或在线掷骰子？",
+    "linkSpinWheel": "在线大转盘",
+    "linkTwisterSpinner": "扭扭乐转盘",
+    "linkYesNoWheel": "是非决策转盘",
+    "linkDiceRoller": "在线掷骰子"
+  },
+  "ui": {
+    "presetsHeading": "快捷预设盘面",
+    "presetNumbers": "数字 1–8",
+    "presetColors": "六色圆盘",
+    "presetCompass": "方位 N/E/S/W",
+    "presetBoardGame": "桌游指令 (8)",
+    "colorRed": "红",
+    "colorBlue": "蓝",
+    "colorGreen": "绿",
+    "colorYellow": "黄",
+    "colorPurple": "紫",
+    "colorOrange": "橙",
+    "dirNorth": "北 N",
+    "dirEast": "东 E",
+    "dirSouth": "南 S",
+    "dirWest": "西 W",
+    "actionForward2": "前进 2 步",
+    "actionSkip": "暂停一轮",
+    "actionReverse": "反转顺序",
+    "actionBonus": "再转一次",
+    "actionSwap": "互换位置",
+    "actionBack1": "后退 1 步",
+    "actionWild": "万能机会",
+    "actionDouble": "点数翻倍",
+    "boardAriaLabel": "可交互中心指针转盘",
+    "swipeHint": "点击按钮，或直接在圆盘上顺/逆时针滑动拨动指针。",
+    "spinButton": "旋转指针",
+    "spinningButton": "旋转中…",
+    "tabletopModeButton": "全屏桌面平放",
+    "batchSpin10Button": "连转 10 次",
+    "onLineAutoRespin": "指针压线（{angle}°）— 正在自动重转！",
+    "onLinePromptTitle": "指针压线于 {angle}°（介于 {first} 与 {second} 之间）",
+    "respinNowButton": "立即重转",
+    "keepSectorButton": "保留 {label}",
+    "resultHeading": "当前落点扇区",
+    "resultMeta": "停驻角 {angle}° · 占比 {share} · 第 {count} 轮",
+    "emptyResultHint": "点击「旋转指针」或在圆盘上滑动拨针即可开始。",
+    "directionLabel": "旋转方向",
+    "directionCw": "顺时针",
+    "directionCcw": "逆时针",
+    "lineRuleLabel": "指针压线判定（±2.5°）",
+    "lineRuleOff": "严格区间",
+    "lineRuleRespin": "自动重转",
+    "lineRulePrompt": "压线提示",
+    "sectorModeLabel": "扇区分配方式",
+    "modeEqual": "等分 (2–12)",
+    "modeWeighted": "自定义权重",
+    "sectorCountLabel": "等分扇区数量",
+    "sectorCountHint": "支持 2 至 12 个等分扇区。",
+    "sectorsHeading": "扇区列表（{count} 个）",
+    "addSectorButton": "+ 添加扇区",
+    "sectorDefaultLabel": "扇区 {index}",
+    "sectorNameAria": "第 {index} 个扇区名称",
+    "sectorWeightAria": "第 {index} 个扇区权重",
+    "removeSectorAria": "删除第 {index} 个扇区",
+    "histogramHeading": "多轮频率分布直方图",
+    "histogramSummary": "已记录 {total} 轮 · 深色竖线为理论概率刻度",
+    "clearHistoryButton": "清空记录",
+    "histogramRowStats": "{hits} 次（实测 {observed} / 理论 {expected}）",
+    "recentSpinsLabel": "最近落点记录",
+    "tabletopDialogAria": "全屏桌面平放指针转盘",
+    "tabletopHeader": "桌面平放模式 — 点击盘面或按钮即可旋转",
+    "exitTabletopButton": "退出全屏"
+  }
+}

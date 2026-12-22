@@ -1,0 +1,231 @@
+{
+  "name": "Strzałka Losująca",
+  "summary": "Zakręć centralną wskazówką na nieruchomej tarczy 2–12 równych lub ważonych sektorów z losowością Web Crypto, trybem stołowym, regułą linii i histogramem.",
+  "seoKeywords": {
+    "primary": "strzałka losująca",
+    "secondary": [
+      "tarcza do gier",
+      "wirtualna tarcza",
+      "obrotowa strzałka",
+      "tarcza szkolna"
+    ]
+  },
+  "meta": {
+    "title": "Strzałka Losująca — Darmowa Tarcza do Gier",
+    "description": "Darmowa strzałka losująca z 2–12 sektorami ważonymi, regułą linii, trybem stołowym i histogramem. Używaj tej wirtualnej tarczy jako tarcza do gier lokalnie."
+  },
+  "title": "Strzałka Losująca",
+  "subtitle": "Wpraw w ruch realistyczną wskazówkę nad 2 do 12 nieruchomymi polami w prawo lub w lewo, korzystając z trybu stołowego i wykresu częstotliwości na żywo.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Strzałki Losującej",
+    "howTo": "Jak Działa Wirtualna Tarcza",
+    "useCases": "Popularne Zastosowania Tarczy do Gier",
+    "faq": "Pytania o Obrotową Strzałkę"
+  },
+  "directAnswer": "Strzałka losująca to narzędzie losowe z nieruchomą tarczą, na której centralna wskazówka płynnie zwalnia nad 2 do 12 równymi lub ważonymi polami. Wykorzystuje lokalne Web Crypto getRandomValues() w zakresie 0–360 stopni, oferuje regułę linii, pełnoekranowy tryb stołowy oraz histogram częstotliwości bez wysyłania danych.",
+  "features": [
+    "Nieruchoma tarcza z 2 do 12 równymi lub ważonymi sektorami oraz czterema szybkimi szablonami (Liczby 1–8, Kolory, Kierunki N/E/S/W, Akcje planszowe)",
+    "Płynne hamowanie momentu pędu przez requestAnimationFrame zatrzymujące się dokładnie na kryptograficznym kącie 0–360°",
+    "Obsługa kliknięć i gestów przesunięcia w prawo lub w lewo wraz z kontrastowym podświetleniem wyniku i komunikatem aria-live",
+    "Konfigurowalna reguła zatrzymania na linii (±2,5°) z automatycznym powtórzeniem, pytaniem dla graczy lub ścisłym przedziałem",
+    "Pełnoekranowy tryb stołowy do położenia na stole oraz wielorundowy histogram porównujący trafienia z prawdopodobieństwem teoretycznym"
+  ],
+  "quickFacts": [
+    {
+      "label": "Liczba sektorów",
+      "value": "2 do 12 pól równych lub ważonych"
+    },
+    {
+      "label": "Precyzja kąta",
+      "value": "0°–360° 53-bit Web Crypto"
+    },
+    {
+      "label": "Reguła linii",
+      "value": "±2,5° auto-powtórka lub zapytanie"
+    },
+    {
+      "label": "Prywatność",
+      "value": "100% lokalnie · zero wysyłania"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz szablon lub skonfiguruj 2 do 12 pól",
+      "description": "Rozpocznij od Liczb 1–8, Tarczy kolorów, Kierunków N/E/S/W lub Akcji planszowych, albo przełącz na Własne wagi, aby edytować nazwy i udziały."
+    },
+    {
+      "title": "Ustaw kierunek obrotu i regułę linii",
+      "description": "Wybierz ruch zgodnie lub przeciwnie do wskazówek zegara oraz zachowanie w strefie ±2,5° przy linii podziału: Auto-powtórka, Zapytanie lub Ścisły."
+    },
+    {
+      "title": "Zakręć wskazówką i analizuj histogram",
+      "description": "Kliknij Zakręć, przesuń palcem po tarczy albo włącz Tryb stołowy na pełnym ekranie, a następnie porównaj wyniki z liniami teoretycznymi poniżej."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Natychmiastowy zamiennik zgubionej tarczy do gier",
+      "description": "Zastąp zagubioną tekturową planszę, kładąc telefon lub tablet płasko na środku stołu — napisy zawsze pozostają wyprostowane i czytelne."
+    },
+    {
+      "title": "Doświadczenia losowe na tarczy szkolnej",
+      "description": "Ustaw różne wagi dla sektorów, uruchom serię +10 obrotów i pokaż uczniom na lekcji matematyki, jak słupki empiryczne dążą do wartości teoretycznej."
+    },
+    {
+      "title": "Wskazywanie graczy przy stole przez obrotową strzałkę",
+      "description": "Załaduj szablon N/E/S/W w pełnoekranowym trybie stołowym, aby centralna wskazówka bezpośrednio wskazywała uczestników siedzących wokół stołu."
+    },
+    {
+      "title": "Szybkie losowanie na własnej wirtualnej tarczy",
+      "description": "Stwórz do 12 własnych pól do podziału obowiązków, ćwiczeń, zadań w grupach lub szybkich decyzji bez odwracania tekstu do góry nogami."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak strzałka losująca zapewnia uczciwe kąty zatrzymania?",
+      "answer": "Strzałka losująca generuje jednostajną 53-bitową liczbę zmiennoprzecinkową z window.crypto.getRandomValues() i mnoży ją przez 360 stopni przed startem animacji. Krzywa hamowania zatrzymuje się dokładnie na tym kryptograficznym kącie, a sektor wyznaczany jest przez odwrócenie dystrybuanty (CDF)."
+    },
+    {
+      "question": "Jak działa reguła linii na tej wirtualnej tarczy?",
+      "answer": "Detektor granicy sprawdza, czy kąt zatrzymania leży w promieniu ±2,5 stopnia od linii dzielącej sektory. W trybie Auto-powtórka narzędzie ogłasza trafienie w linię i samo uruchamia nowy losowy obrót; w trybie Zapytanie decyzję podejmują gracze."
+    },
+    {
+      "question": "Czy można ustawić nierówne szanse na tej tarczy do gier?",
+      "answer": "Tryb Własne wagi pozwala przypisać całkowite wagi od 1 do 100 każdemu z 2 do 12 sektorów. Szerokość łuku i prawdopodobieństwo wygranej równają się wadze pola podzielonej przez sumę wszystkich wag, aktualizując na żywo tarczę oraz histogram."
+    },
+    {
+      "question": "Dlaczego obrotowa strzałka kręci się nad nieruchomym dyskiem?",
+      "answer": "Nieruchomy dysk utrzymuje wszystkie kolory, cyfry i opisy w pionie bez rozmycia przez cały czas trwania ruchu, dokładnie jak w klasycznych grach planszowych. Stała orientacja pozwala też wskazówce kierować się w stronę realnych miejsc przy stole."
+    },
+    {
+      "question": "W jaki sposób histogram tarczy szkolnej pomaga uczyć prawdopodobieństwa?",
+      "answer": "Wielorundowy histogram rozkładu częstotliwości zestawia procent trafień z ciemną kreską wyznaczającą dokładny udział teoretyczny każdego sektora. Nauczyciel może jednym kliknięciem wykonać +10 losowań, aby zilustrować prawo wielkich liczb."
+    },
+    {
+      "question": "Czy własne etykiety lub historia losowań trafiają na serwer?",
+      "answer": "Wszystkie losowania Web Crypto, animacje kątowe, kontrola linii oraz wykresy częstotliwości działają w 100% lokalnie w pamięci przeglądarki. Żadne nazwy sektorów, wagi ani wyniki nie są wysyłane na zewnętrzne serwery."
+    }
+  ],
+  "guide": {
+    "title": "Porównanie: Strzałka Losująca, Koło Fortuny i Kości",
+    "intro": "Nieruchoma tarcza z centralną wskazówką sprawdza się inaczej niż obracające się koło tekstowe czy wielościenne kości. Poniższa tabela ułatwia dobór narzędzia.",
+    "compareTableTitle": "Tabela Porównawcza: Strzałka Losująca, Koło Fortuny i Kości",
+    "colTool": "Narzędzie losowe",
+    "colSpatial": "Wskazywanie kierunkowe",
+    "colMaxSectors": "Limit własnych pól",
+    "colVisualFocus": "Sposób odczytu",
+    "colUseCase": "Typowe zastosowania",
+    "tools": {
+      "arrowSpinner": {
+        "name": "Strzałka losująca (Nieruchoma tarcza)",
+        "spatial": "Wskazywanie 360° na graczy wokół stołu",
+        "maxSectors": "2–12 pól równych lub ważonych",
+        "visualFocus": "Nieruchome pionowe napisy; ruchoma wskazówka",
+        "useCase": "Gra płasko na stole, młodsze klasy, zamiennik planszówki"
+      },
+      "spinWheel": {
+        "name": "Koło fortuny (Obrotowy dysk)",
+        "spatial": "Tylko jeden górny znacznik",
+        "maxSectors": "2–100+ długich pozycji tekstowych",
+        "visualFocus": "Obracające się etykiety pod stałym wskaźnikiem",
+        "useCase": "Duże losowania, długie listy imion, konkursy"
+      },
+      "dice": {
+        "name": "Kości klasyczne i wielościenne (k6–k20)",
+        "spatial": "Brak kierunku (dyskretny wynik liczbowy)",
+        "maxSectors": "Stała liczba ścianek (k4 do k20 / k100)",
+        "visualFocus": "Oczka na ściankach lub suma kilku kości",
+        "useCase": "Gry fabularne, ruch pionków, rozkłady sum"
+      }
+    },
+    "interactionTitle": "Nieruchomy Dysk ze Wskazówką vs. Obrotowe Koło",
+    "interactionIntro": "Pozostawienie tarczy w bezruchu i obracanie samej strzałki daje trzy praktyczne korzyści przy wspólnym stole i w szkole.",
+    "interactionCards": {
+      "tabletop": {
+        "title": "Naturalne wskazywanie osób przy stole",
+        "body": "Gdy tablet leży płasko na środku stołu, grot strzałki bezpośrednio pokazuje gracza siedzącego w danym kierunku zamiast górnej krawędzi ekranu."
+      },
+      "classroom": {
+        "title": "Czytelność w klasach wczesnoszkolnych",
+        "body": "Kolory i cyfry nigdy nie odwracają się do góry nogami ani nie rozmazują, dzięki czemu młodsze dzieci łatwo odczytują wynik z ławki."
+      },
+      "boardgame": {
+        "title": "Wierne odwzorowanie akcesorium planszowego",
+        "body": "Klasyczne gry używają plastikowej wskazówki i zasady powtórki przy trafieniu w linię — tutaj oba elementy działają od razu."
+      }
+    },
+    "algorithmTitle": "Losowanie Web Crypto 0–360° i Inwersja CDF",
+    "algorithmBody": "Każdy obrót pobiera jednostajną wartość 53-bitową z window.crypto.getRandomValues(), wyznacza dokładny kąt spoczynkowy 0–360° i mapuje go na ważone łuki poprzez inwersję dystrybuanty (CDF). Animacja hamowania czwartego stopnia w requestAnimationFrame zbiega ściśle do tego kąta.",
+    "privacyTitle": "100% Lokalnie w Przeglądarce — Zero Wysyłania",
+    "privacyBody": "Losowanie kątów, sprawdzanie linii, pełnoekranowy tryb stołowy oraz histogram częstotliwości działają całkowicie offline w pamięci urządzenia bez śledzenia.",
+    "relatedToolsPrompt": "Potrzebujesz dużego koła imion, tarczy Twister, koła Tak/Nie albo rzutu kośćmi?",
+    "linkSpinWheel": "Koło Fortuny",
+    "linkTwisterSpinner": "Tarcza Twister",
+    "linkYesNoWheel": "Koło Tak lub Nie",
+    "linkDiceRoller": "Rzut Kośćmi"
+  },
+  "ui": {
+    "presetsHeading": "Szybkie szablony",
+    "presetNumbers": "Liczby 1–8",
+    "presetColors": "Kolory (6)",
+    "presetCompass": "Miejsca N/E/S/W",
+    "presetBoardGame": "Akcje gry (8)",
+    "colorRed": "Czerwony",
+    "colorBlue": "Niebieski",
+    "colorGreen": "Zielony",
+    "colorYellow": "Żółty",
+    "colorPurple": "Fioletowy",
+    "colorOrange": "Pomarańczowy",
+    "dirNorth": "Północ N",
+    "dirEast": "Wschód E",
+    "dirSouth": "Południe S",
+    "dirWest": "Zachód W",
+    "actionForward2": "+2 pola",
+    "actionSkip": "Tracisz turę",
+    "actionReverse": "Zmień kierunek",
+    "actionBonus": "Dodatkowy ruch",
+    "actionSwap": "Zamiana miejsc",
+    "actionBack1": "Cofnij o 1",
+    "actionWild": "Dzika karta",
+    "actionDouble": "Podwój ×2",
+    "boardAriaLabel": "Interaktywna tarcza ze strzałką losującą",
+    "swipeHint": "Kliknij przycisk lub przesuń wskazówkę w prawo albo w lewo, aby zakręcić.",
+    "spinButton": "Zakręć strzałką",
+    "spinningButton": "Kręci się…",
+    "tabletopModeButton": "Pełny ekran stołowy",
+    "batchSpin10Button": "+10 obrotów",
+    "onLineAutoRespin": "Strzałka na linii ({angle}°) — automatyczna powtórka!",
+    "onLinePromptTitle": "Na linii przy {angle}° między {first} a {second}",
+    "respinNowButton": "Zakręć ponownie",
+    "keepSectorButton": "Zostaw {label}",
+    "resultHeading": "Wylosowany sektor",
+    "resultMeta": "Kąt {angle}° · Udział {share} · Runda #{count}",
+    "emptyResultHint": "Kliknij Zakręć lub przesuń strzałkę, aby rozpocząć.",
+    "directionLabel": "Kierunek obrotu",
+    "directionCw": "Zgodnie z zegarem",
+    "directionCcw": "Przeciwnie",
+    "lineRuleLabel": "Reguła linii (±2,5°)",
+    "lineRuleOff": "Ścisły",
+    "lineRuleRespin": "Auto-powtórka",
+    "lineRulePrompt": "Zapytaj",
+    "sectorModeLabel": "Podział sektorów",
+    "modeEqual": "Równe (2–12)",
+    "modeWeighted": "Własne wagi",
+    "sectorCountLabel": "Liczba sektorów",
+    "sectorCountHint": "Wybierz od 2 do 12 równych pól.",
+    "sectorsHeading": "Sektory ({count})",
+    "addSectorButton": "+ Dodaj sektor",
+    "sectorDefaultLabel": "Sektor {index}",
+    "sectorNameAria": "Nazwa sektora {index}",
+    "sectorWeightAria": "Waga sektora {index}",
+    "removeSectorAria": "Usuń sektor {index}",
+    "histogramHeading": "Rozkład częstotliwości",
+    "histogramSummary": "Zapisano {total} obrotów · ciemna kreska oznacza udział teoretyczny",
+    "clearHistoryButton": "Wyczyść historię",
+    "histogramRowStats": "{hits} ({observed} vs {expected})",
+    "recentSpinsLabel": "Ostatnie wyniki",
+    "tabletopDialogAria": "Pełnoekranowy tryb stołowy strzałki losującej",
+    "tabletopHeader": "Tryb stołowy — Dotknij tarczy lub przycisku",
+    "exitTabletopButton": "Zamknij pełny ekran"
+  }
+}

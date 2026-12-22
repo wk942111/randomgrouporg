@@ -1,0 +1,231 @@
+{
+  "name": "Roleta de Seta",
+  "summary": "Gire uma seta central sobre 2 a 12 setores fixos iguais ou ponderados com aleatoriedade Web Crypto, modo mesa, regra de linha e histograma ao vivo.",
+  "seoKeywords": {
+    "primary": "roleta de seta",
+    "secondary": [
+      "seta giratória",
+      "roleta de tabuleiro",
+      "roleta virtual",
+      "roleta escolar"
+    ]
+  },
+  "meta": {
+    "title": "Roleta de Seta — Roleta de Tabuleiro Grátis",
+    "description": "Roleta de seta grátis com 2 a 12 setores ponderados, regra de linha, modo mesa e histogramas. Use esta roleta virtual como roleta de tabuleiro no navegador."
+  },
+  "title": "Roleta de Seta",
+  "subtitle": "Gire um ponteiro central realista sobre 2 a 12 setores fixos no sentido horário ou anti-horário, com modo mesa em tela cheia e histograma de probabilidade ao vivo.",
+  "sectionTitles": {
+    "quickFacts": "Especificações da Roleta de Seta",
+    "howTo": "Como Usar a Roleta Virtual",
+    "useCases": "Usos Populares de Roleta de Tabuleiro",
+    "faq": "Perguntas Frequentes sobre Seta Giratória"
+  },
+  "directAnswer": "Uma roleta de seta é um sorteador de disco fixo onde um ponteiro central gira suavemente para parar em 2 a 12 setores iguais ou ponderados. Movida por Web Crypto getRandomValues() local entre 0 e 360 graus, traz regra de linha, modo mesa em tela cheia e histogramas ao vivo sem enviar dados.",
+  "features": [
+    "Disco circular fixo com 2 a 12 setores iguais ou ponderados e quatro modelos rápidos (Números 1–8, Cores, Assentos N/L/S/O e Ações de jogo)",
+    "Desaceleração física suave via requestAnimationFrame convergindo exatamente ao ângulo criptográfico de 0–360°",
+    "Suporte a clique e arraste no sentido horário ou anti-horário com destaque de alto contraste e anúncio acessível aria-live",
+    "Regra configurável para parada sobre a linha (±2,5°) com Novo giro automático, Pergunta ao jogador ou Intervalo estrito",
+    "Modo mesa plano em tela cheia para grupos e histograma de frequências acumuladas comparando acertos reais à teoria"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacidade de setores",
+      "value": "2 a 12 fatias iguais ou ponderadas"
+    },
+    {
+      "label": "Precisão angular",
+      "value": "0° a 360° com Web Crypto 53 bits"
+    },
+    {
+      "label": "Regra sobre a linha",
+      "value": "±2,5° giro automático ou aviso"
+    },
+    {
+      "label": "Privacidade local",
+      "value": "100% no navegador · zero envios"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha um modelo ou configure 2 a 12 setores",
+      "description": "Inicie com Números 1–8, Disco de cores, Assentos N/L/S/O ou Ações de tabuleiro, ou ative Pesos personalizados para editar nomes e proporções."
+    },
+    {
+      "title": "Defina a direção de giro e a regra de linha",
+      "description": "Selecione sentido horário ou anti-horário e escolha a reação quando o ponteiro parar a ±2,5° da divisória: Giro automático, Aviso ou Estrito."
+    },
+    {
+      "title": "Impulsione a seta e analise o histograma",
+      "description": "Clique em Girar, deslize o dedo sobre o disco ou abra o Modo mesa em tela cheia para grupos e confira abaixo as barras observadas frente à teoria."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Substituto rápido de roleta de tabuleiro perdida",
+      "description": "Troque discos de papelão perdidos colocando celular ou tablet plano no centro da mesa para que todos leiam os setores na posição vertical."
+    },
+    {
+      "title": "Aulas de estatística com roleta escolar",
+      "description": "Configure pesos diferentes por setor, dispare lotes de +10 giros e mostre aos alunos como as barras reais se aproximam da marca teórica."
+    },
+    {
+      "title": "Indicação de jogadores na mesa com seta giratória",
+      "description": "Carregue o modelo N/L/S/O e ative o Modo mesa em tela cheia para a seta central apontar diretamente para quem está sentado em cada lado."
+    },
+    {
+      "title": "Escolhas rápidas com uma roleta virtual personalizada",
+      "description": "Nomeie até 12 setores para tarefas domésticas, estudos, exercícios ou rodízios de grupo sem que o texto fique de cabeça para baixo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como a roleta de seta garante ângulos de parada justos?",
+      "answer": "A roleta de seta gera um ponto flutuante uniforme de 53 bits usando window.crypto.getRandomValues() e o multiplica por 360 graus antes da animação. A curva de desaceleração converge exatamente para esse ângulo criptográfico e o mapeia ao setor por inversão da distribuição acumulada (CDF)."
+    },
+    {
+      "question": "Como funciona a regra de linha nesta roleta virtual?",
+      "answer": "O verificador de fronteira confere se o ângulo final fica a menos de ±2,5 graus de uma linha divisória. No modo Giro automático, o sistema anuncia o toque na linha e executa um novo giro criptográfico; no modo Aviso, o grupo escolhe entre girar de novo ou manter."
+    },
+    {
+      "question": "É possível definir chances desiguais nesta roleta de tabuleiro?",
+      "answer": "O modo Pesos personalizados permite atribuir pesos inteiros de 1 a 100 a cada fatia entre 2 e 12 setores. O arco e a probabilidade de vitória de cada setor correspondem ao seu peso dividido pela soma total, atualizando o disco e o histograma na hora."
+    },
+    {
+      "question": "Por que a seta giratória roda enquanto o disco fica parado?",
+      "answer": "Um disco estacionário mantém números, cores e rótulos sempre eretos e legíveis durante todo o giro, reproduzindo os tabuleiros físicos. Essa orientação fixa também permite que a seta aponte fisicamente para jogadores sentados ao redor do aparelho."
+    },
+    {
+      "question": "Como o histograma da roleta escolar ajuda no ensino de probabilidade?",
+      "answer": "O histograma de distribuição de frequências exibe o percentual observado de cada setor ao lado de um traço escuro indicando a chance teórica exata. Professores podem usar +10 giros para demonstrar a lei dos grandes números em sala."
+    },
+    {
+      "question": "Meus rótulos personalizados ou histórico são enviados a algum servidor?",
+      "answer": "Todo o sorteio via Web Crypto, animação angular, detecção de linha e gráfico de frequências roda 100% offline na memória local do navegador. Nenhum rótulo, peso ou resultado de giro é enviado a servidores externos."
+    }
+  ],
+  "guide": {
+    "title": "Guia Comparativo: Disco de Seta, Roda e Dados",
+    "intro": "Um disco fixo com ponteiro central difere de uma roda giratória de texto ou dados poliédricos.",
+    "compareTableTitle": "Comparação: Disco de Seta, Roda e Dados",
+    "colTool": "Sorteador",
+    "colSpatial": "Direção espacial",
+    "colMaxSectors": "Setores",
+    "colVisualFocus": "Foco visual",
+    "colUseCase": "Usos típicos",
+    "tools": {
+      "arrowSpinner": {
+        "name": "Disco de seta (Disco fixo)",
+        "spatial": "Aponta 360° para assentos",
+        "maxSectors": "2–12 iguais ou ponderados",
+        "visualFocus": "Rótulos em pé; seta móvel",
+        "useCase": "Mesa plana, aula infantil, tabuleiro"
+      },
+      "spinWheel": {
+        "name": "Roda da sorte (Disco giratório)",
+        "spatial": "Apenas pino fixo no topo",
+        "maxSectors": "2–100+ textos longos",
+        "visualFocus": "Borda móvel sob marcador fixo",
+        "useCase": "Grandes rifas, listas longas"
+      },
+      "dice": {
+        "name": "Dados poliédricos (d6–d20)",
+        "spatial": "Nenhuma direção espacial",
+        "maxSectors": "Faces fixas (d4–d20 / d100)",
+        "visualFocus": "Faces discretas ou somas",
+        "useCase": "RPG, casas de tabuleiro, somas"
+      }
+    },
+    "interactionTitle": "Disco Fixo com Seta vs. Roda Giratória",
+    "interactionIntro": "Girar apenas a seta central oferece três vantagens práticas em mesas reais e escolas.",
+    "interactionCards": {
+      "tabletop": {
+        "title": "Apontamento direto na mesa",
+        "body": "Com o tablet plano no centro, a ponta da seta aponta fisicamente para quem está nessa direção."
+      },
+      "classroom": {
+        "title": "Leitura clara para crianças",
+        "body": "Cores e números nunca ficam invertidos nem borrados, facilitando a leitura de qualquer carteira."
+      },
+      "boardgame": {
+        "title": "Substituto fiel de tabuleiro",
+        "body": "Reproduz o ponteiro central e a regra de repetir na linha sem carregar peças físicas."
+      }
+    },
+    "algorithmTitle": "Web Crypto 0–360° e Inversão CDF",
+    "algorithmBody": "Cada giro sorteia um float de 53 bits via window.crypto.getRandomValues() para o ângulo 0–360° e aplica inversão CDF nos arcos ponderados. A desaceleração requestAnimationFrame converge a esse ângulo exato.",
+    "privacyTitle": "Privacidade 100% Local sem Envios",
+    "privacyBody": "Cálculo angular, regra de linha, modo mesa e histograma rodam offline no navegador sem requisições nem rastreamento.",
+    "relatedToolsPrompt": "Precisa de uma roda para listas grandes, roleta Twister, roda Sim/Não ou dados?",
+    "linkSpinWheel": "Roda da Sorte",
+    "linkTwisterSpinner": "Roleta Twister",
+    "linkYesNoWheel": "Roda Sim ou Não",
+    "linkDiceRoller": "Lançador de Dados"
+  },
+  "ui": {
+    "presetsHeading": "Modelos rápidos",
+    "presetNumbers": "Números 1–8",
+    "presetColors": "Disco cores (6)",
+    "presetCompass": "Assentos N/L/S/O",
+    "presetBoardGame": "Ações jogo (8)",
+    "colorRed": "Vermelho",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorYellow": "Amarelo",
+    "colorPurple": "Roxo",
+    "colorOrange": "Laranja",
+    "dirNorth": "Norte N",
+    "dirEast": "Leste L",
+    "dirSouth": "Sul S",
+    "dirWest": "Oeste O",
+    "actionForward2": "+2 casas",
+    "actionSkip": "Pula a vez",
+    "actionReverse": "Inverter",
+    "actionBonus": "Giro extra",
+    "actionSwap": "Trocar lugar",
+    "actionBack1": "Volta 1",
+    "actionWild": "Curinga",
+    "actionDouble": "Dobro ×2",
+    "boardAriaLabel": "Disco interativo de roleta de seta",
+    "swipeHint": "Clique no botão ou deslize o ponteiro no sentido horário ou anti-horário.",
+    "spinButton": "Girar seta",
+    "spinningButton": "Girando…",
+    "tabletopModeButton": "Tela cheia mesa",
+    "batchSpin10Button": "+10 giros",
+    "onLineAutoRespin": "Seta sobre a linha ({angle}°) — girando novamente!",
+    "onLinePromptTitle": "Na linha em {angle}° entre {first} e {second}",
+    "respinNowButton": "Girar de novo",
+    "keepSectorButton": "Manter {label}",
+    "resultHeading": "Setor sorteado",
+    "resultMeta": "Ângulo {angle}° · Chance {share} · Rodada #{count}",
+    "emptyResultHint": "Clique em Girar ou deslize a seta para começar.",
+    "directionLabel": "Sentido do giro",
+    "directionCw": "Horário",
+    "directionCcw": "Anti-horário",
+    "lineRuleLabel": "Regra de linha (±2,5°)",
+    "lineRuleOff": "Estrito",
+    "lineRuleRespin": "Giro auto",
+    "lineRulePrompt": "Avisar",
+    "sectorModeLabel": "Tamanho dos setores",
+    "modeEqual": "Iguais (2–12)",
+    "modeWeighted": "Pesos próprios",
+    "sectorCountLabel": "Número de setores",
+    "sectorCountHint": "Escolha entre 2 e 12 setores iguais.",
+    "sectorsHeading": "Setores ({count})",
+    "addSectorButton": "+ Adicionar setor",
+    "sectorDefaultLabel": "Setor {index}",
+    "sectorNameAria": "Nome do setor {index}",
+    "sectorWeightAria": "Peso do setor {index}",
+    "removeSectorAria": "Remover setor {index}",
+    "histogramHeading": "Distribuição de frequências",
+    "histogramSummary": "{total} giros registrados · traço escuro marca a chance teórica",
+    "clearHistoryButton": "Limpar histórico",
+    "histogramRowStats": "{hits} ({observed} vs {expected})",
+    "recentSpinsLabel": "Giros recentes",
+    "tabletopDialogAria": "Roleta de seta em modo mesa tela cheia",
+    "tabletopHeader": "Modo mesa plano — Toque no disco ou em Girar",
+    "exitTabletopButton": "Sair da tela cheia"
+  }
+}

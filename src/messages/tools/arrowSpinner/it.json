@@ -1,0 +1,231 @@
+{
+  "name": "Freccia Girevole",
+  "summary": "Ruota una freccia centrale su 2–12 settori fissi uguali o pesati con casualità Web Crypto, modalità tavolo, regola linea e istogramma delle frequenze.",
+  "seoKeywords": {
+    "primary": "freccia girevole",
+    "secondary": [
+      "ruota da tavolo",
+      "ruota virtuale",
+      "puntatore rotante",
+      "ruota didattica"
+    ]
+  },
+  "meta": {
+    "title": "Freccia Girevole — Ruota da Tavolo Gratuita",
+    "description": "Freccia girevole gratuita con 2–12 settori pesati, regola sulla linea, modalità tavolo e istogrammi. Usa questa ruota virtuale come ruota da tavolo locale."
+  },
+  "title": "Freccia Girevole",
+  "subtitle": "Fai girare un puntatore centrale realistico su 2 fino a 12 settori fissi in senso orario o antiorario, con modalità tavolo a schermo intero e istogramma dal vivo.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche della Freccia Girevole",
+    "howTo": "Come Usare la Ruota Virtuale",
+    "useCases": "Usi Comuni della Ruota da Tavolo",
+    "faq": "Domande Frequenti sul Puntatore Rotante"
+  },
+  "directAnswer": "Una freccia girevole è un selettore casuale a disco fisso in cui un puntatore centrale ruota fluidamente fino a fermarsi su 2 fino a 12 settori uguali o pesati. Basata su Web Crypto getRandomValues() locale tra 0 e 360 gradi, include regola linea, modalità tavolo a schermo intero e istogrammi senza invio di dati.",
+  "features": [
+    "Disco circolare fisso con 2–12 settori uguali o pesati e quattro preset immediati (Numeri 1–8, Colori, Posti N/E/S/O e Azioni da gioco)",
+    "Decelerazione realistica del momento angolare con requestAnimationFrame che converge esattamente all'angolo crittografico 0–360°",
+    "Supporto a clic e trascinamento in senso orario o antiorario con evidenziazione ad alto contrasto e annuncio accessibile aria-live",
+    "Rilevamento configurabile di arresto sulla linea (±2,5°) con Rigiro automatico, Richiesta di conferma o Intervallo rigido",
+    "Modalità tavolo piatta a schermo intero per gruppi e istogramma multi-turno che confronta le uscite reali con la teoria"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacità settori",
+      "value": "2 a 12 spicchi uguali o pesati"
+    },
+    {
+      "label": "Precisione angolare",
+      "value": "0° a 360° con Web Crypto 53 bit"
+    },
+    {
+      "label": "Regola sulla linea",
+      "value": "±2,5° rigiro automatico o avviso"
+    },
+    {
+      "label": "Privacy locale",
+      "value": "100% nel browser · zero caricamenti"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegli un preset o personalizza 2–12 settori",
+      "description": "Avvia subito con Numeri 1–8, Disco colori, Direzioni N/E/S/O o Azioni da tavolo, oppure passa a Pesi personalizzati per modificare etichette e quote."
+    },
+    {
+      "title": "Imposta direzione di rotazione e regola linea",
+      "description": "Seleziona senso orario o antiorario e scegli l'azione quando l'ago cade entro ±2,5° da una linea divisoria: Rigiro automatico, Avviso o Rigido."
+    },
+    {
+      "title": "Ruota la freccia e controlla l'istogramma",
+      "description": "Premi Gira, trascina sul disco o apri la Modalità tavolo a schermo intero per giocare in compagnia, poi verifica le frequenze nell'istogramma sottostante."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sostituto istantaneo per ruota da tavolo persa",
+      "description": "Rimpiazza i quadranti di cartone smarriti appoggiando telefono o tablet piatto al centro del tavolo: ogni scritta resta dritta e leggibile per tutti."
+    },
+    {
+      "title": "Laboratori di probabilità con ruota didattica",
+      "description": "Imposta pesi diversi sui settori, lancia serie da +10 giri e mostra alla classe come le barre empiriche convergono verso i riferimenti teorici."
+    },
+    {
+      "title": "Turni intorno al tavolo con puntatore rotante",
+      "description": "Carica il preset N/E/S/O in Modalità tavolo a schermo intero affinché l'ago centrale indichi fisicamente chi siede attorno al dispositivo."
+    },
+    {
+      "title": "Scelte rapide con una ruota virtuale su misura",
+      "description": "Configura fino a 12 spicchi per faccende, esercizi scolastici, allenamenti o attività di gruppo senza testi capovolti."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce la freccia girevole angoli di arresto equi?",
+      "answer": "La freccia girevole genera un numero decimale uniforme a 53 bit tramite window.crypto.getRandomValues() e lo moltiplica per 360 gradi prima del movimento. La curva di frenata converge esattamente a quell'angolo crittografico e individua il settore tramite inversione della distribuzione cumulata (CDF)."
+    },
+    {
+      "question": "Come funziona la regola sulla linea in questa ruota virtuale?",
+      "answer": "Il controllo di confine verifica se l'angolo di arresto dista al massimo ±2,5 gradi da una linea di separazione. In modalità Rigiro automatico segnala brevemente la linea e avvia un nuovo giro crittografico; in modalità Avviso lascia decidere ai giocatori."
+    },
+    {
+      "question": "Posso assegnare probabilità diverse su questa ruota da tavolo?",
+      "answer": "La modalità Pesi personalizzati consente di inserire pesi interi da 1 a 100 per ogni spicchio tra 2 e 12 settori. Ampiezza dell'arco e probabilità di uscita corrispondono al peso diviso per la somma totale, aggiornando live disco e istogramma."
+    },
+    {
+      "question": "Perché il puntatore rotante gira mentre il disco rimane immobile?",
+      "answer": "Un disco fisso mantiene colori, numeri ed etichette sempre dritti e nitidi per tutta la durata del giro, replicando i giochi fisici. Inoltre, l'orientamento stabile permette alla freccia di puntare davvero verso i giocatori seduti attorno al tavolo."
+    },
+    {
+      "question": "In che modo l'istogramma della ruota didattica aiuta a insegnare probabilità?",
+      "answer": "L'istogramma multi-turno affianca le percentuali osservate a un tratto scuro che segna l'esatta quota teorica di ogni settore. Gli insegnanti possono eseguire +10 giri con un clic per mostrare dal vivo la legge dei grandi numeri."
+    },
+    {
+      "question": "Le etichette personalizzate o la cronologia vengono caricate su un server?",
+      "answer": "Ogni campionamento Web Crypto, animazione angolare, controllo della linea e grafico delle frequenze avviene interamente offline nella memoria locale del browser. Nessuna etichetta, peso o risultato lascia mai il tuo dispositivo."
+    }
+  ],
+  "guide": {
+    "title": "Guida Comparativa: Freccia Girevole, Ruota e Dadi",
+    "intro": "Un disco fisso con ago centrale risponde a esigenze diverse rispetto a una ruota di testo rotante o ai dadi poliedrici. Confronta nella tabella direzione spaziale, capienza e leggibilità.",
+    "compareTableTitle": "Confronto: Disco con Ago, Ruota della Fortuna e Dadi",
+    "colTool": "Strumento casuale",
+    "colSpatial": "Direzione spaziale",
+    "colMaxSectors": "Settori personalizzati",
+    "colVisualFocus": "Focus visivo",
+    "colUseCase": "Scenari tipici",
+    "tools": {
+      "arrowSpinner": {
+        "name": "Freccia girevole (Disco fisso)",
+        "spatial": "Puntamento a 360° verso i posti al tavolo",
+        "maxSectors": "2–12 spicchi uguali o pesati",
+        "visualFocus": "Etichette ferme dritte; ago centrale mobile",
+        "useCase": "Gioco piatto sul tavolo, classi primarie, ricambio da tavolo"
+      },
+      "spinWheel": {
+        "name": "Ruota della fortuna (Disco rotante)",
+        "spatial": "Solo un indicatore fisso in alto",
+        "maxSectors": "2–100+ voci testuali lunghe",
+        "visualFocus": "Testi sul bordo che scorrono sotto un perno",
+        "useCase": "Estrazioni numerose, lunghe liste di nomi, lotterie"
+      },
+      "dice": {
+        "name": "Dadi classici e poliedrici (d6–d20)",
+        "spatial": "Nessuna direzione (esito numerico discreto)",
+        "maxSectors": "Facce fisse (d4 fino a d20 / d100)",
+        "visualFocus": "Valori discreti o somma di più dadi",
+        "useCase": "Giochi di ruolo, avanzamento pedine, somme di probabilità"
+      }
+    },
+    "interactionTitle": "Disco Fisso con Freccia vs. Ruota Rotante Tradizionale",
+    "interactionIntro": "Tenere fermo il disco ruotando solo l'ago centrale offre tre vantaggi immediati nelle partite reali e in classe.",
+    "interactionCards": {
+      "tabletop": {
+        "title": "Indicazione naturale dei giocatori al tavolo",
+        "body": "Appoggiando un tablet piatto al centro del tavolo, la punta indica fisicamente la persona seduta in quella direzione senza interpretare un perno superiore."
+      },
+      "classroom": {
+        "title": "Leggibilità immediata per bambini piccoli",
+        "body": "Colori e cifre non si capovolgono mai né sfocano durante il giro, aiutando gli alunni più giovani a leggere il risultato anche dai banchi in fondo."
+      },
+      "boardgame": {
+        "title": "Accessorio da tavolo riprodotto fedelmente",
+        "body": "I giochi da tavolo classici combinano una freccia centrale e la regola di ripetere se cade sulla linea, qui riprodotti con fedeltà."
+      }
+    },
+    "algorithmTitle": "Campionamento Web Crypto 0–360° e Inversione CDF",
+    "algorithmBody": "Ogni giro estrae un decimale uniforme a 53 bit da window.crypto.getRandomValues() per stabilire l'angolo finale 0–360° e lo associa agli archi pesati tramite inversione della distribuzione cumulata (CDF). La decelerazione quartica con requestAnimationFrame converge esattamente a quell'angolo.",
+    "privacyTitle": "Privacy 100% Locale Senza Invio di Dati",
+    "privacyBody": "Estrazione dell'angolo, verifica della linea, modalità tavolo a schermo intero e istogramma girano offline nella memoria del browser senza traffico di rete né tracciamento.",
+    "relatedToolsPrompt": "Cerchi una grande ruota dei nomi, lo spinner Twister, la ruota Sì/No o i dadi?",
+    "linkSpinWheel": "Ruota della Fortuna",
+    "linkTwisterSpinner": "Spinner Twister",
+    "linkYesNoWheel": "Ruota Sì o No",
+    "linkDiceRoller": "Lancia Dadi"
+  },
+  "ui": {
+    "presetsHeading": "Preset rapidi",
+    "presetNumbers": "Numeri 1–8",
+    "presetColors": "Disco colori (6)",
+    "presetCompass": "Posti N/E/S/O",
+    "presetBoardGame": "Azioni gioco (8)",
+    "colorRed": "Rosso",
+    "colorBlue": "Blu",
+    "colorGreen": "Verde",
+    "colorYellow": "Giallo",
+    "colorPurple": "Viola",
+    "colorOrange": "Arancio",
+    "dirNorth": "Nord N",
+    "dirEast": "Est E",
+    "dirSouth": "Sud S",
+    "dirWest": "Ovest O",
+    "actionForward2": "+2 caselle",
+    "actionSkip": "Salta turno",
+    "actionReverse": "Inverti giro",
+    "actionBonus": "Giro extra",
+    "actionSwap": "Scambia posto",
+    "actionBack1": "Indietro 1",
+    "actionWild": "Jolly",
+    "actionDouble": "Doppio ×2",
+    "boardAriaLabel": "Disco interattivo con freccia girevole",
+    "swipeHint": "Clicca il pulsante o trascina la freccia in senso orario o antiorario per girare.",
+    "spinButton": "Gira freccia",
+    "spinningButton": "In rotazione…",
+    "tabletopModeButton": "Schermo intero tavolo",
+    "batchSpin10Button": "+10 giri",
+    "onLineAutoRespin": "Freccia sulla linea ({angle}°) — nuovo giro automatico!",
+    "onLinePromptTitle": "Sulla linea a {angle}° tra {first} e {second}",
+    "respinNowButton": "Gira di nuovo",
+    "keepSectorButton": "Tieni {label}",
+    "resultHeading": "Settore estratto",
+    "resultMeta": "Angolo {angle}° · Quota {share} · Giro #{count}",
+    "emptyResultHint": "Premi Gira o trascina la freccia per iniziare.",
+    "directionLabel": "Senso di rotazione",
+    "directionCw": "Orario",
+    "directionCcw": "Antiorario",
+    "lineRuleLabel": "Regola linea (±2,5°)",
+    "lineRuleOff": "Rigido",
+    "lineRuleRespin": "Rigiro auto",
+    "lineRulePrompt": "Chiedi",
+    "sectorModeLabel": "Ampiezza settori",
+    "modeEqual": "Uguali (2–12)",
+    "modeWeighted": "Pesi liberi",
+    "sectorCountLabel": "Numero di settori",
+    "sectorCountHint": "Scegli tra 2 e 12 settori uguali.",
+    "sectorsHeading": "Settori ({count})",
+    "addSectorButton": "+ Aggiungi settore",
+    "sectorDefaultLabel": "Settore {index}",
+    "sectorNameAria": "Etichetta settore {index}",
+    "sectorWeightAria": "Peso settore {index}",
+    "removeSectorAria": "Rimuovi settore {index}",
+    "histogramHeading": "Distribuzione delle frequenze",
+    "histogramSummary": "{total} giri registrati · la tacca scura segna la quota teorica",
+    "clearHistoryButton": "Cancella cronologia",
+    "histogramRowStats": "{hits} ({observed} vs {expected})",
+    "recentSpinsLabel": "Giri recenti",
+    "tabletopDialogAria": "Freccia girevole in modalità tavolo a schermo intero",
+    "tabletopHeader": "Modalità tavolo piatta — Tocca il disco o Gira",
+    "exitTabletopButton": "Esci da schermo intero"
+  }
+}

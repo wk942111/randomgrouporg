@@ -1,0 +1,231 @@
+{
+  "name": "Pfeil-Drehscheibe",
+  "summary": "Drehe einen zentralen Zeiger über 2–12 gleich große oder gewichtete feste Felder mit Web-Crypto-Zufall, Tischmodus, Linien-Neudreh und Häufigkeitsdiagramm.",
+  "seoKeywords": {
+    "primary": "Pfeil-Drehscheibe",
+    "secondary": [
+      "Brettspiel-Drehscheibe",
+      "virtuelle Drehscheibe",
+      "Drehpfeil",
+      "Klassen-Drehscheibe"
+    ]
+  },
+  "meta": {
+    "title": "Pfeil-Drehscheibe — Online Brettspiel-Drehscheibe",
+    "description": "Kostenlose Pfeil-Drehscheibe mit 2–12 gewichteten Feldern, Linien-Neudreh, Tischmodus und Häufigkeitsdiagramm als virtuelle Drehscheibe für Brettspiele."
+  },
+  "title": "Pfeil-Drehscheibe",
+  "subtitle": "Drehe einen realistischen Zentralzeiger über 2 bis 12 feste Sektoren im oder gegen den Uhrzeigersinn, mit flachem Tischmodus und Live-Wahrscheinlichkeitsdiagramm.",
+  "sectionTitles": {
+    "quickFacts": "Technische Daten der Pfeil-Drehscheibe",
+    "howTo": "So nutzt du die virtuelle Drehscheibe",
+    "useCases": "Beliebte Einsätze als Brettspiel-Drehscheibe",
+    "faq": "Häufige Fragen zum Drehpfeil"
+  },
+  "directAnswer": "Eine Pfeil-Drehscheibe ist ein Zufallsgenerator mit fester Scheibe, bei dem ein zentraler Zeiger sanft über 2 bis 12 gleich große oder gewichtete Sektoren ausläuft. Angetrieben von lokalem Web Crypto getRandomValues() über 0 bis 360 Grad bietet sie Linien-Neudreh, Vollbild-Tischmodus und Live-Häufigkeitsdiagramme ohne Datenübertragung.",
+  "features": [
+    "Feste Rundscheibe mit 2 bis 12 gleichen oder gewichteten Sektoren sowie vier Sofort-Vorlagen (Zahlen 1–8, Farbscheibe, Sitzrichtungen N/O/S/W, Spielaktionen)",
+    "Realistische Drehimpuls-Abbremsung per requestAnimationFrame, die exakt am kryptografischen 0–360°-Zielwinkel stoppt",
+    "Klick- und Wischgesten im oder gegen den Uhrzeigersinn sowie kontrastreiche Gewinner-Hervorhebung mit aria-live-Ansage",
+    "Konfigurierbare Linien-Erkennung (±2,5°) mit Auto-Neudreh, Rückfrage-Hinweis oder strenger Intervallzuordnung",
+    "Vollbild-Tischmodus zum flachen Hinlegen in Spielrunden plus Mehrrunden-Häufigkeitsdiagramm mit theoretischen Sollmarkierungen"
+  ],
+  "quickFacts": [
+    {
+      "label": "Sektor-Kapazität",
+      "value": "2 bis 12 gleiche oder gewichtete Felder"
+    },
+    {
+      "label": "Winkel-Präzision",
+      "value": "0° bis 360° 53-Bit Web Crypto"
+    },
+    {
+      "label": "Linien-Regel",
+      "value": "±2,5° Auto-Neudreh oder Hinweis"
+    },
+    {
+      "label": "Datenschutz",
+      "value": "100% lokal im Browser · null Uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Vorlage wählen oder 2 bis 12 Felder anpassen",
+      "description": "Starte mit Zahlen 1–8, Farbscheibe, Richtungen N/O/S/W oder Spielaktionen, oder wechsle zu Eigenen Gewichten, um Beschriftung und Anteil jedes Sektors zu ändern."
+    },
+    {
+      "title": "Drehrichtung und Linien-Regel festlegen",
+      "description": "Wähle Uhrzeigersinn oder Gegenuhrzeigersinn und bestimme das Verhalten bei Treffern innerhalb von ±2,5° um eine Trennlinie: Auto-Neudreh, Rückfrage oder Streng."
+    },
+    {
+      "title": "Zeiger anschubsen und Häufigkeiten vergleichen",
+      "description": "Klicke auf Drehen, wische direkt über die Scheibe oder öffne den Vollbild-Tischmodus und prüfe anschließend das Histogramm gegen die theoretischen Anteile."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Ersatz für verlorene Brettspiel-Drehscheibe",
+      "description": "Lege Smartphone oder Tablet flach in die Tischmitte, wenn der Original-Pappzeiger fehlt; alle Felder bleiben für jede Sitzposition aufrecht lesbar."
+    },
+    {
+      "title": "Mathematik-Stochastik mit der Klassen-Drehscheibe",
+      "description": "Vergib ungleiche Sektorgewichte, starte Serien mit +10 Drehungen und lass Lernende empirische Balken mit theoretischen Sollstrichen vergleichen."
+    },
+    {
+      "title": "Richtungswahl am Gruppentisch per Drehpfeil",
+      "description": "Nutze die Kompass-Vorlage N/O/S/W im Vollbild-Tischmodus, damit der zentrale Zeiger physisch auf die jeweils nächste Person rund um den Tisch zeigt."
+    },
+    {
+      "title": "Schnelle Alltagsentscheidungen per virtuelle Drehscheibe",
+      "description": "Lege bis zu 12 eigene Felder für Aufgaben, Übungsstationen, Trainingsintervalle oder Quizrunden an, ohne dass Schrift auf dem Kopf steht."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie garantiert die Pfeil-Drehscheibe faire Stoppwinkel?",
+      "answer": "Die Pfeil-Drehscheibe erzeugt vor dem Start eine gleichverteilte 53-Bit-Gleitkommazahl über window.crypto.getRandomValues() und skaliert sie auf 0 bis 360 Grad. Die Abbremskurve läuft strikt auf diesen kryptografischen Winkel zu und ordnet den Sektor über kumulative Verteilungs-Inversion (CDF) zu."
+    },
+    {
+      "question": "Wie funktioniert der Linien-Neudreh bei einer virtuelle Drehscheibe?",
+      "answer": "Die Grenzerkennung prüft, ob der Zielwinkel innerhalb von ±2,5 Grad an einer Sektor-Trennlinie liegt. Im Modus Auto-Neudreh meldet das Tool den Linientreffer kurz und startet sofort einen frischen Zufallsdreh; im Hinweis-Modus entscheiden die Spielenden selbst."
+    },
+    {
+      "question": "Kann ich auf dieser Brettspiel-Drehscheibe ungleiche Wahrscheinlichkeiten vergeben?",
+      "answer": "Im Modus Eigene Gewichte lässt sich für jeden der 2 bis 12 Sektoren ein ganzzahliges Gewicht zwischen 1 und 100 eintragen. Bogenbreite und Gewinnchance jedes Felds entsprechen seinem Anteil an der Gewichtssumme und aktualisieren Scheibe sowie Histogramm sofort."
+    },
+    {
+      "question": "Warum dreht sich beim Drehpfeil nur der Zeiger statt der ganzen Scheibe?",
+      "answer": "Eine unbewegliche Scheibe hält alle Farben, Zahlen und Begriffe während des gesamten Drehs aufrecht und scharf lesbar. Dadurch erkennen Grundschulkinder das Ergebnis leichter und der Zeiger kann auf einem flach liegenden Gerät direkt auf Mitspielende zeigen."
+    },
+    {
+      "question": "Wie hilft das Diagramm der Klassen-Drehscheibe im Stochastik-Unterricht?",
+      "answer": "Das Mehrrunden-Häufigkeitsdiagramm stellt die beobachteten Trefferprozente neben dunklen Markierungen für die exakte theoretische Wahrscheinlichkeit dar. Mit der Taste +10 Drehungen lässt sich das Gesetz der großen Zahlen live demonstrieren."
+    },
+    {
+      "question": "Werden eigene Beschriftungen oder Drehverläufe an einen Server gesendet?",
+      "answer": "Sämtliche Web-Crypto-Zufallszahlen, Winkelanimationen, Linienprüfungen und Häufigkeitsauswertungen laufen vollständig lokal im Speicher deines Browsers. Keine Feldnamen, Gewichte oder Ergebnisse verlassen jemals dein Gerät."
+    }
+  ],
+  "guide": {
+    "title": "Vergleichsleitfaden: Pfeil-Drehscheibe, Glücksrad und Würfel",
+    "intro": "Eine feste Scheibe mit beweglichem Zentralzeiger verhält sich im Raum anders als ein rotierendes Text-Glücksrad oder mehrseitige Würfel. Die Tabelle zeigt die wichtigsten Unterschiede.",
+    "compareTableTitle": "Auswahlvergleich: Pfeil-Drehscheibe, Glücksrad & Würfel",
+    "colTool": "Zufallswerkzeug",
+    "colSpatial": "Räumliche Richtung",
+    "colMaxSectors": "Eigene Felder",
+    "colVisualFocus": "Visueller Fokus",
+    "colUseCase": "Typische Einsätze",
+    "tools": {
+      "arrowSpinner": {
+        "name": "Pfeil-Drehscheibe (Feste Scheibe)",
+        "spatial": "360°-Richtungszeiger auf Sitzplätze",
+        "maxSectors": "2–12 gleiche oder gewichtete Sektoren",
+        "visualFocus": "Ruhige aufrechte Schrift; bewegter Zentralpfeil",
+        "useCase": "Flacher Spieltisch, Grundschule, Brettspiel-Ersatz"
+      },
+      "spinWheel": {
+        "name": "Glücksrad (Drehende Scheibe)",
+        "spatial": "Nur fester oberer Einzelzeiger",
+        "maxSectors": "2–100+ lange Textlisten",
+        "visualFocus": "Rotierende Randtexte passieren festen Zeiger",
+        "useCase": "Große Verlosungen, lange Namenslisten, Gewinnspiele"
+      },
+      "dice": {
+        "name": "Standard- & Polyederwürfel (W6–W20)",
+        "spatial": "Keine Richtung (diskrete Augenzahl)",
+        "maxSectors": "Feste Seitenzahl (W4 bis W20 / W100)",
+        "visualFocus": "Einzelwerte oder Summenverteilung",
+        "useCase": "Rollenspiel-Proben, Zugweiten, Summenstatistik"
+      }
+    },
+    "interactionTitle": "Feste Scheibe mit Zeiger vs. Drehendes Glücksrad",
+    "interactionIntro": "Das Fixieren der Scheibe bei rotierendem Mittelzeiger schafft drei praxisnahe Vorteile in echten Spiel- und Klassenräumen.",
+    "interactionCards": {
+      "tabletop": {
+        "title": "Direktes Zeigen auf Spielende am Tisch",
+        "body": "Liegt ein Tablet flach in der Tischmitte, deutet die Pfeilspitze direkt auf die Person in dieser Richtung statt nur auf einen festen oberen Randpunkt."
+      },
+      "classroom": {
+        "title": "Klare Lesbarkeit für jüngere Klassen",
+        "body": "Farben und Ziffern stehen niemals auf dem Kopf und verwischen nicht, sodass Kinder das Ergebnis auch aus der letzten Reihe sicher ablesen."
+      },
+      "boardgame": {
+        "title": "Authentischer Brettspiel-Ersatz",
+        "body": "Klassische Spiele nutzen einen eingerasteten Plastikzeiger samt Hausregel für Linientreffer — genau diese Mechanik wird hier digital abgebildet."
+      }
+    },
+    "algorithmTitle": "Web Crypto 0–360° & CDF-Inversion",
+    "algorithmBody": "Jeder Dreh zieht eine 53-Bit-Gleichverteilung aus window.crypto.getRandomValues(), berechnet daraus den exakten 0–360°-Stoppwinkel und ordnet ihn per kumulativer Verteilungs-Inversion (CDF) den gewichteten Bögen zu. Die quartische requestAnimationFrame-Abbremsung konvergiert streng auf diesen Winkel.",
+    "privacyTitle": "100% Lokal im Browser ohne Daten-Upload",
+    "privacyBody": "Winkelziehung, Linienprüfung, Vollbild-Tischansicht und Häufigkeitsdiagramm arbeiten vollständig offline im Browserspeicher — ohne Serveranfragen oder Tracking.",
+    "relatedToolsPrompt": "Du brauchst ein großes Namens-Glücksrad, einen Twister-Dreher, Ja/Nein-Rad oder Würfel?",
+    "linkSpinWheel": "Glücksrad drehen",
+    "linkTwisterSpinner": "Twister-Drehscheibe",
+    "linkYesNoWheel": "Ja-oder-Nein-Rad",
+    "linkDiceRoller": "Würfel-Simulator"
+  },
+  "ui": {
+    "presetsHeading": "Schnellvorlagen",
+    "presetNumbers": "Zahlen 1–8",
+    "presetColors": "Farbscheibe (6)",
+    "presetCompass": "Plätze N/O/S/W",
+    "presetBoardGame": "Spielaktionen (8)",
+    "colorRed": "Rot",
+    "colorBlue": "Blau",
+    "colorGreen": "Grün",
+    "colorYellow": "Gelb",
+    "colorPurple": "Lila",
+    "colorOrange": "Orange",
+    "dirNorth": "Nord N",
+    "dirEast": "Ost O",
+    "dirSouth": "Süd S",
+    "dirWest": "West W",
+    "actionForward2": "+2 Felder",
+    "actionSkip": "Aussetzen",
+    "actionReverse": "Richtungswechsel",
+    "actionBonus": "Nochmal drehen",
+    "actionSwap": "Platz tauschen",
+    "actionBack1": "1 zurück",
+    "actionWild": "Joker",
+    "actionDouble": "Doppelt ×2",
+    "boardAriaLabel": "Interaktive Pfeil-Drehscheibe",
+    "swipeHint": "Klicke auf Drehen oder wische im bzw. gegen den Uhrzeigersinn über die Scheibe.",
+    "spinButton": "Pfeil drehen",
+    "spinningButton": "Dreht…",
+    "tabletopModeButton": "Tisch-Vollbild",
+    "batchSpin10Button": "+10 Drehungen",
+    "onLineAutoRespin": "Zeiger auf der Trennlinie ({angle}°) — automatischer Neudreh!",
+    "onLinePromptTitle": "Auf der Linie bei {angle}° zwischen {first} und {second}",
+    "respinNowButton": "Jetzt neu drehen",
+    "keepSectorButton": "{label} behalten",
+    "resultHeading": "Gewählter Sektor",
+    "resultMeta": "Winkel {angle}° · Anteil {share} · Runde #{count}",
+    "emptyResultHint": "Klicke auf Drehen oder wische den Zeiger an, um zu starten.",
+    "directionLabel": "Drehrichtung",
+    "directionCw": "Uhrzeigersinn",
+    "directionCcw": "Gegenuhrzeigersinn",
+    "lineRuleLabel": "Linien-Regel (±2,5°)",
+    "lineRuleOff": "Streng",
+    "lineRuleRespin": "Auto-Neudreh",
+    "lineRulePrompt": "Hinweis",
+    "sectorModeLabel": "Sektor-Aufteilung",
+    "modeEqual": "Gleich (2–12)",
+    "modeWeighted": "Eigene Gewichte",
+    "sectorCountLabel": "Anzahl der Sektoren",
+    "sectorCountHint": "Wähle zwischen 2 und 12 gleich großen Feldern.",
+    "sectorsHeading": "Sektoren ({count})",
+    "addSectorButton": "+ Sektor hinzufügen",
+    "sectorDefaultLabel": "Sektor {index}",
+    "sectorNameAria": "Name von Sektor {index}",
+    "sectorWeightAria": "Gewicht von Sektor {index}",
+    "removeSectorAria": "Sektor {index} entfernen",
+    "histogramHeading": "Mehrrunden-Häufigkeitsverteilung",
+    "histogramSummary": "{total} Drehungen erfasst · dunkler Strich zeigt Soll-Anteil",
+    "clearHistoryButton": "Verlauf löschen",
+    "histogramRowStats": "{hits} ({observed} vs. {expected})",
+    "recentSpinsLabel": "Letzte Ergebnisse",
+    "tabletopDialogAria": "Vollbild-Tischmodus Pfeil-Drehscheibe",
+    "tabletopHeader": "Tischmodus — Tippe auf die Scheibe oder Drehen",
+    "exitTabletopButton": "Vollbild schließen"
+  }
+}

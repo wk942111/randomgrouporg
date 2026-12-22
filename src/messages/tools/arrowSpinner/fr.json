@@ -1,0 +1,231 @@
+{
+  "name": "Flèche Tournante",
+  "summary": "Faites pivoter une aiguille centrale sur 2 à 12 secteurs fixes égaux ou pondérés avec aléa Web Crypto, mode table, règle de ligne et histogramme.",
+  "seoKeywords": {
+    "primary": "flèche tournante",
+    "secondary": [
+      "roulette de jeu",
+      "roue virtuelle",
+      "aiguille tournante",
+      "roulette scolaire"
+    ]
+  },
+  "meta": {
+    "title": "Flèche Tournante — Roulette de Jeu Gratuite",
+    "description": "Flèche tournante gratuite avec 2 à 12 secteurs pondérés, règle de ligne, mode table et histogrammes. Utilisez cette roue virtuelle comme roulette de jeu."
+  },
+  "title": "Flèche Tournante",
+  "subtitle": "Faites tourner une aiguille centrale réaliste sur 2 à 12 secteurs fixes dans le sens horaire ou antihoraire, avec mode table plein écran et histogramme en direct.",
+  "sectionTitles": {
+    "quickFacts": "Caractéristiques de la Flèche Tournante",
+    "howTo": "Comment Utiliser la Roue Virtuelle",
+    "useCases": "Usages Courants de la Roulette de Jeu",
+    "faq": "Questions Fréquentes sur l'Aiguille Tournante"
+  },
+  "directAnswer": "Une flèche tournante est un outil aléatoire à disque fixe dont le pointeur central pivote avec fluidité pour s'arrêter sur 2 à 12 secteurs égaux ou pondérés. Pilotée par Web Crypto getRandomValues() local de 0 à 360 degrés, elle intègre relance sur ligne, mode table plein écran et histogrammes sans envoi de données.",
+  "features": [
+    "Disque fixe de 2 à 12 secteurs égaux ou pondérés avec quatre modèles instantanés (Chiffres 1–8, Couleurs, Points cardinaux N/E/S/O, Actions de jeu)",
+    "Décélération réaliste par moment cinétique via requestAnimationFrame convergeant exactement vers l'angle Web Crypto 0–360°",
+    "Lancement au clic ou par glissement horaire/antihoraire avec mise en évidence contrastée et annonce accessible aria-live",
+    "Détection configurable d'arrêt sur ligne (±2,5°) avec Relance auto, Confirmation joueur ou Intervalle strict",
+    "Mode table plein écran pour jouer à plat en groupe et histogramme multi-tours comparant fréquence observée et probabilité théorique"
+  ],
+  "quickFacts": [
+    {
+      "label": "Capacité de secteurs",
+      "value": "2 à 12 parts égales ou pondérées"
+    },
+    {
+      "label": "Précision angulaire",
+      "value": "0° à 360° Web Crypto 53 bits"
+    },
+    {
+      "label": "Règle sur ligne",
+      "value": "±2,5° relance auto ou confirmation"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100% local navigateur · zéro envoi"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez un modèle ou configurez 2 à 12 secteurs",
+      "description": "Chargez Chiffres 1–8, Disque couleurs, Sièges N/E/S/O ou Actions de jeu, ou passez en Poids personnalisés pour éditer libellés et parts."
+    },
+    {
+      "title": "Réglez le sens de rotation et la règle de ligne",
+      "description": "Sélectionnez le sens horaire ou antihoraire et choisissez le comportement si l'aiguille s'arrête à ±2,5° d'une séparation : Relance auto, Confirmation ou Strict."
+    },
+    {
+      "title": "Lancez l'aiguille et suivez l'histogramme",
+      "description": "Cliquez sur Lancer, faites glisser le doigt sur le disque ou ouvrez le Mode table plein écran, puis comparez les barres observées aux repères théoriques."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Remplacement immédiat de roulette de jeu égarée",
+      "description": "Remplacez un cadran en carton perdu en posant un téléphone ou une tablette à plat au centre de la table afin que chaque texte reste parfaitement droit."
+    },
+    {
+      "title": "Ateliers de probabilités avec roulette scolaire",
+      "description": "Attribuez des poids inégaux aux parts, lancez des séries de +10 tours et laissez les élèves observer la convergence vers les repères théoriques."
+    },
+    {
+      "title": "Désignation autour de la table par aiguille tournante",
+      "description": "Activez le modèle N/E/S/O en Mode table plein écran pour que le pointeur central désigne physiquement les participants assis autour de la table."
+    },
+    {
+      "title": "Tirages rapides avec une roue virtuelle sur mesure",
+      "description": "Créez jusqu'à 12 secteurs personnalisés pour tâches ménagères, révisions, exercices sportifs ou ateliers sans jamais retourner les textes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment la flèche tournante garantit-elle des angles équitables ?",
+      "answer": "La flèche tournante génère un flottant uniforme de 53 bits via window.crypto.getRandomValues() puis le multiplie par 360 degrés avant l'animation. La courbe de freinage converge strictement vers cet angle cryptographique et détermine le secteur par inversion de la distribution cumulée (CDF)."
+    },
+    {
+      "question": "Comment fonctionne la relance sur ligne sur cette roue virtuelle ?",
+      "answer": "Le contrôle de frontière vérifie si l'angle final tombe à ±2,5 degrés d'une ligne séparatrice. En mode Relance auto, le pointeur signale brièvement l'arrêt sur ligne puis relance un tirage cryptographique ; en mode Confirmation, les joueurs choisissent de relancer ou garder."
+    },
+    {
+      "question": "Peut-on définir des probabilités inégales sur cette roulette de jeu ?",
+      "answer": "Le mode Poids personnalisés autorise des poids entiers de 1 à 100 pour chaque secteur entre 2 et 12 parts. L'ouverture angulaire et la probabilité de chaque part égalent son poids divisé par le total, actualisées en temps réel sur le disque et l'histogramme."
+    },
+    {
+      "question": "Pourquoi l'aiguille tournante pivote-t-elle sur un disque immobile ?",
+      "answer": "Un disque immobile garde chaque couleur, chiffre et libellé parfaitement droit et lisible pendant toute la rotation, reproduisant les plateaux physiques. Cette stabilité permet aussi au pointeur central de désigner concrètement les sièges autour d'un appareil posé à plat."
+    },
+    {
+      "question": "Comment l'histogramme de la roulette scolaire aide-t-il en mathématiques ?",
+      "answer": "L'histogramme de distribution multi-tours affiche la fréquence empirique de chaque secteur face à un repère sombre indiquant sa part théorique exacte. Les enseignants peuvent déclencher +10 lancers d'un clic pour illustrer la loi des grands nombres."
+    },
+    {
+      "question": "Mes libellés personnalisés ou historiques sont-ils transmis à un serveur ?",
+      "answer": "Chaque tirage Web Crypto, animation de décélération, détection de ligne et graphique de fréquences s'exécute intégralement hors ligne dans la mémoire de votre navigateur. Aucun texte, poids ni résultat n'est jamais transmis à un serveur externe."
+    }
+  ],
+  "guide": {
+    "title": "Comparatif : Cadran à Aiguille, Roue et Dés",
+    "intro": "Un cadran fixe avec pointeur central répond à d'autres usages qu'une roue rotative ou des dés polyédriques.",
+    "compareTableTitle": "Tableau Comparatif : Cadran à Aiguille, Roue et Dés",
+    "colTool": "Outil",
+    "colSpatial": "Orientation spatiale",
+    "colMaxSectors": "Secteurs",
+    "colVisualFocus": "Focus visuel",
+    "colUseCase": "Usages typiques",
+    "tools": {
+      "arrowSpinner": {
+        "name": "Flèche tournante (Disque fixe)",
+        "spatial": "Pointage 360° vers les sièges",
+        "maxSectors": "2–12 parts égales ou pondérées",
+        "visualFocus": "Textes droits ; aiguille mobile",
+        "useCase": "Table en groupe, jeunes élèves, plateau"
+      },
+      "spinWheel": {
+        "name": "Roue de la chance (Disque rotatif)",
+        "spatial": "Pointeur fixe en haut uniquement",
+        "maxSectors": "2–100+ textes longs",
+        "visualFocus": "Libellés défilant sous un repère",
+        "useCase": "Grands tirages, longues listes de noms"
+      },
+      "dice": {
+        "name": "Dés polyédriques (d6–d20)",
+        "spatial": "Aucune direction spatiale",
+        "maxSectors": "Faces fixes (d4 à d20 / d100)",
+        "visualFocus": "Faces discrètes ou sommes",
+        "useCase": "Jeux de rôle, cases, lois de sommes"
+      }
+    },
+    "interactionTitle": "Disque Fixe à Aiguille vs. Roue Rotative",
+    "interactionIntro": "Garder le disque immobile offre trois avantages concrets en classe ou autour d'une table.",
+    "interactionCards": {
+      "tabletop": {
+        "title": "Désignation directe sur la table",
+        "body": "Sur une tablette posée à plat, la pointe indique directement la personne assise dans cette direction."
+      },
+      "classroom": {
+        "title": "Lisibilité idéale en primaire",
+        "body": "Couleurs et chiffres restent droits et nets sans jamais tourner à l'envers, même vus du fond de la salle."
+      },
+      "boardgame": {
+        "title": "Fidèle aux jeux de société",
+        "body": "Reproduit l'aiguille centrale et la règle de relance sur le trait sans accessoires physiques."
+      }
+    },
+    "algorithmTitle": "Web Crypto 0–360° & Inversion CDF",
+    "algorithmBody": "Chaque lancer tire un flottant 53 bits via window.crypto.getRandomValues() pour fixer l'angle 0–360° puis applique l'inversion CDF. L'animation quartique requestAnimationFrame converge exactement vers cet angle.",
+    "privacyTitle": "Confidentialité 100% Locale",
+    "privacyBody": "Tirage angulaire, règle de ligne, mode table et histogramme s'exécutent hors ligne dans le navigateur sans requête réseau ni suivi.",
+    "relatedToolsPrompt": "Besoin d'une grande roue de noms, d'un cadran Twister, d'une roue Oui/Non ou de dés ?",
+    "linkSpinWheel": "Roue de la Chance",
+    "linkTwisterSpinner": "Roulette Twister",
+    "linkYesNoWheel": "Roue Oui ou Non",
+    "linkDiceRoller": "Lanceur de Dés"
+  },
+  "ui": {
+    "presetsHeading": "Modèles rapides",
+    "presetNumbers": "Chiffres 1–8",
+    "presetColors": "Couleurs (6)",
+    "presetCompass": "Sièges N/E/S/O",
+    "presetBoardGame": "Actions jeu (8)",
+    "colorRed": "Rouge",
+    "colorBlue": "Bleu",
+    "colorGreen": "Vert",
+    "colorYellow": "Jaune",
+    "colorPurple": "Violet",
+    "colorOrange": "Orange",
+    "dirNorth": "Nord N",
+    "dirEast": "Est E",
+    "dirSouth": "Sud S",
+    "dirWest": "Ouest O",
+    "actionForward2": "+2 cases",
+    "actionSkip": "Passe tour",
+    "actionReverse": "Inverser",
+    "actionBonus": "Rejouer",
+    "actionSwap": "Échanger",
+    "actionBack1": "Recule 1",
+    "actionWild": "Joker",
+    "actionDouble": "Double ×2",
+    "boardAriaLabel": "Disque interactif à flèche tournante",
+    "swipeHint": "Cliquez sur Lancer ou glissez sur le disque dans le sens horaire ou antihoraire.",
+    "spinButton": "Lancer la flèche",
+    "spinningButton": "Rotation…",
+    "tabletopModeButton": "Plein écran table",
+    "batchSpin10Button": "+10 tours",
+    "onLineAutoRespin": "Aiguille sur la ligne ({angle}°) — relance automatique !",
+    "onLinePromptTitle": "Sur la ligne à {angle}° entre {first} et {second}",
+    "respinNowButton": "Relancer",
+    "keepSectorButton": "Garder {label}",
+    "resultHeading": "Secteur sélectionné",
+    "resultMeta": "Angle {angle}° · Part {share} · Tour #{count}",
+    "emptyResultHint": "Cliquez sur Lancer ou faites glisser l'aiguille pour commencer.",
+    "directionLabel": "Sens de rotation",
+    "directionCw": "Horaire",
+    "directionCcw": "Antihoraire",
+    "lineRuleLabel": "Règle sur ligne (±2,5°)",
+    "lineRuleOff": "Strict",
+    "lineRuleRespin": "Relance auto",
+    "lineRulePrompt": "Demander",
+    "sectorModeLabel": "Répartition des parts",
+    "modeEqual": "Égales (2–12)",
+    "modeWeighted": "Poids libres",
+    "sectorCountLabel": "Nombre de secteurs",
+    "sectorCountHint": "Choisissez entre 2 et 12 secteurs égaux.",
+    "sectorsHeading": "Secteurs ({count})",
+    "addSectorButton": "+ Ajouter un secteur",
+    "sectorDefaultLabel": "Secteur {index}",
+    "sectorNameAria": "Libellé du secteur {index}",
+    "sectorWeightAria": "Poids du secteur {index}",
+    "removeSectorAria": "Supprimer le secteur {index}",
+    "histogramHeading": "Distribution des fréquences",
+    "histogramSummary": "{total} tours enregistrés · le trait sombre marque la part théorique",
+    "clearHistoryButton": "Effacer l'historique",
+    "histogramRowStats": "{hits} ({observed} vs {expected})",
+    "recentSpinsLabel": "Derniers résultats",
+    "tabletopDialogAria": "Flèche tournante en mode table plein écran",
+    "tabletopHeader": "Mode table à plat — Touchez le disque ou Lancer",
+    "exitTabletopButton": "Quitter plein écran"
+  }
+}
