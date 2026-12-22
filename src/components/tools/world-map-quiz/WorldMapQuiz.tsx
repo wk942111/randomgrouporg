@@ -75,7 +75,8 @@ export function WorldMapQuiz() {
   const [showSmallPins, setShowSmallPins] = useState<boolean>(true);
   const [projectorMode, setProjectorMode] = useState<boolean>(false);
 
-  const [queue, setQueue] = useState<WorldMapCountry[]>(() => buildQuizQueue('world', 10));
+  // Start with a deterministic slice for SSR hydration safety, then shuffle on mount.
+  const [queue, setQueue] = useState<WorldMapCountry[]>(() => WORLD_MAP_COUNTRIES.slice(0, 10));
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [currentTries, setCurrentTries] = useState<number>(0);
   const [statusByCode, setStatusByCode] = useState<Record<string, HeatStatus>>({});
@@ -119,6 +120,11 @@ export function WorldMapQuiz() {
       clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = null;
     }
+  }, []);
+
+  useEffect(() => {
+    setQueue(buildQuizQueue('world', 10));
+    questionStartRef.current = Date.now();
   }, []);
 
   useEffect(() => {

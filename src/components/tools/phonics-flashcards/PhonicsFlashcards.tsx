@@ -46,9 +46,8 @@ export function PhonicsFlashcards() {
   const [practiceAgainIds, setPracticeAgainIds] = useState<Set<string>>(() => new Set());
   const [practiceOnly, setPracticeOnly] = useState(false);
 
-  const [deck, setDeck] = useState<PhonicsCard[]>(() =>
-    buildWeightedStudyDeck(PHONICS_CARDS, new Set(), new Set(), false)
-  );
+  // Start with deterministic deck order for SSR hydration safety, then shuffle on mount.
+  const [deck, setDeck] = useState<PhonicsCard[]>(() => [...PHONICS_CARDS]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -96,6 +95,10 @@ export function PhonicsFlashcards() {
   );
 
   const currentCard: PhonicsCard | undefined = deck[currentIndex];
+
+  useEffect(() => {
+    setDeck(buildWeightedStudyDeck(PHONICS_CARDS, new Set(), new Set(), false));
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
