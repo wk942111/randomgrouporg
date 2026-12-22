@@ -493,13 +493,12 @@ export function ArrowSpinner() {
     !isSpinning && lastResult && !pendingLinePrompt ? lastResult.sector.id : null;
 
   const renderSpinnerBoard = (large: boolean) => (
-    <div className={`relative mx-auto flex flex-col items-center ${large ? 'w-full max-w-[460px]' : 'w-full max-w-[340px]'}`}>
+    <div dir="ltr" className={`relative mx-auto flex flex-col items-center ${large ? 'w-full max-w-[460px]' : 'w-full max-w-[340px]'}`}>
       <svg
         ref={large ? undefined : svgRef}
         viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}
         role="img"
         aria-label={t('boardAriaLabel')}
-        dir="ltr"
         onPointerDown={large ? undefined : handlePointerDown}
         onPointerMove={large ? undefined : handlePointerMove}
         onPointerUp={large ? undefined : handlePointerUp}
