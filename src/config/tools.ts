@@ -221,7 +221,19 @@ export type ToolIconName =
   | 'personaCard'
   | 'treasureChest'
   | 'sudokuGrid'
-  | 'dungeonMap';
+  | 'dungeonMap'
+  | 'restaurantPlate'
+  | 'spinnerArrow'
+  | 'mapPinQuiz'
+  | 'globeQuiz'
+  | 'hangmanGallows'
+  | 'orbitQuiz'
+  | 'sportsMedal'
+  | 'animalOwl'
+  | 'heightRuler'
+  | 'truthLieCards'
+  | 'phonicsCards'
+  | 'musicQuiz';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1810,6 +1822,91 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'dungeonMap',
     related: ['mazeGenerator', 'dndEncounterGenerator', 'kingdomNameGenerator', 'dndDiceRoller', 'dndShopGenerator'],
+  },
+  {
+    id: 'randomRestaurantGenerator',
+    slug: 'random-restaurant-generator',
+    category: 'random',
+    icon: 'restaurantPlate',
+    related: ['foodGenerator', 'randomMealGenerator', 'randomDecisionMaker', 'spinWheel'],
+  },
+  {
+    id: 'arrowSpinner',
+    slug: 'arrow-spinner',
+    category: 'games',
+    icon: 'spinnerArrow',
+    related: ['spinWheel', 'twisterSpinner', 'yesNoWheel', 'diceRoller'],
+  },
+  {
+    id: 'worldMapQuiz',
+    slug: 'world-map-quiz',
+    category: 'classroom',
+    icon: 'mapPinQuiz',
+    related: ['countryGenerator', 'randomFlagGenerator', 'geographyTrivia', 'triviaGenerator'],
+  },
+  {
+    id: 'geographyTrivia',
+    slug: 'geography-trivia',
+    category: 'classroom',
+    icon: 'globeQuiz',
+    related: ['worldMapQuiz', 'triviaGenerator', 'countryGenerator', 'randomFlagGenerator'],
+  },
+  {
+    id: 'hangmanGameOnline',
+    slug: 'hangman-game-online',
+    category: 'games',
+    icon: 'hangmanGallows',
+    related: ['wordScrambleGenerator', 'wordGenerator', 'fiveLetterWord', 'pictionaryWords'],
+  },
+  {
+    id: 'planetQuiz',
+    slug: 'planet-quiz',
+    category: 'classroom',
+    icon: 'orbitQuiz',
+    related: ['planetGenerator', 'triviaGenerator', 'worldMapQuiz', 'geographyTrivia'],
+  },
+  {
+    id: 'sportsTrivia',
+    slug: 'sports-trivia',
+    category: 'games',
+    icon: 'sportsMedal',
+    related: ['triviaGenerator', 'soccerTeamGenerator', 'randomNbaPlayerGenerator', 'nbaTeamGenerator'],
+  },
+  {
+    id: 'animalTrivia',
+    slug: 'animal-trivia',
+    category: 'classroom',
+    icon: 'animalOwl',
+    related: ['animalGenerator', 'randomBirdGenerator', 'randomFishGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'randomHeightGenerator',
+    slug: 'random-height-generator',
+    category: 'random',
+    icon: 'heightRuler',
+    related: ['fakeIdentityGenerator', 'characterGenerator', 'decimalGenerator', 'numberGenerator'],
+  },
+  {
+    id: 'twoTruthsAndALie',
+    slug: 'two-truths-and-a-lie',
+    category: 'games',
+    icon: 'truthLieCards',
+    related: ['icebreakerQuestions', 'neverHaveIEver', 'wouldYouRather', 'paranoiaQuestions'],
+  },
+  {
+    id: 'phonicsFlashcards',
+    slug: 'phonics-flashcards',
+    category: 'classroom',
+    icon: 'phonicsCards',
+    childDirected: true,
+    related: ['spellingTestGenerator', 'letterGenerator', 'wordGenerator', 'fiveLetterWord'],
+  },
+  {
+    id: 'musicTrivia',
+    slug: 'music-trivia',
+    category: 'games',
+    icon: 'musicQuiz',
+    related: ['triviaGenerator', 'randomMusicGenreGenerator', 'songGenerator', 'randomAlbumGenerator'],
   },
 ];
 

@@ -89,6 +89,7 @@ ALLOWED_PROPER_TOKENS = {
     'sudoku', 'scattergories', 'base64', 'base64url', 'base58', 'base32', 'rfc', 'jwt',
     'oauth', 'rest', 'sdk', 'hexcrawl', 'bsp', 'qa', 'pii', 'gdpr', 'ccpa', 'lp', 'ep',
     'cd', 'r&b', 'edm', 'gp',
+    'nasa', 'iau', 'cvc', 'cvce', 'fifa', 'uefa', 'ioc', 'f1', 'cm', 'ft',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
