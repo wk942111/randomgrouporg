@@ -1,0 +1,320 @@
+{
+  "name": "ランダム飲食店選び",
+  "summary": "16ジャンル・3価格帯・4利用形態・5食事制限で絞り込み、ルーレット、1対1トーナメント、5-2-1拒否権モードで公正に飲食店を抽選します。",
+  "seoKeywords": {
+    "primary": "ランダム飲食店選び",
+    "secondary": [
+      "今日のご飯ルーレット",
+      "外食決めツール",
+      "お店選びトーナメント",
+      "5-2-1飲食店ルール"
+    ]
+  },
+  "meta": {
+    "title": "ランダム飲食店選び — 今日のご飯ルーレット＆外食決めツール",
+    "description": "無料のランダム飲食店選び。16ジャンル・予算・食事制限で絞り込み、今日のご飯ルーレットと1対1対戦で即決。位置情報不要でブラウザ完結する外食決めツールです。"
+  },
+  "title": "ランダム飲食店選び",
+  "subtitle": "16ジャンル・3予算帯・4利用形態・5食事制限の複合フィルタに自分の行きつけ店を追加し、ルーレット・1対1トーナメント・5-2-1拒否権で今夜のお店を公正に決定します。",
+  "sectionTitles": {
+    "quickFacts": "ランダム飲食店選びの仕様一覧",
+    "howTo": "今日のご飯ルーレットの使い方 3ステップ",
+    "useCases": "外食決めツールとお店選びトーナメント活用例",
+    "faq": "5-2-1飲食店ルールとランダム抽選のよくある質問"
+  },
+  "directAnswer": "ランダム飲食店選びは、ブラウザ内の Web Crypto 棄却サンプリングと Fisher-Yates シャッフルを用いて、16ジャンル・3予算帯・4利用形態・5食事制限から外食先を無作為抽選する無料ツールです。ルーレット、8店舗トーナメント、5-2-1拒否権の3モードを備え、位置情報収集やサーバー送信は一切行いません。",
+  "features": [
+    "16ジャンル・3予算帯（$〜$$$）・4利用形態・5食事制限（グルテンフリー・ヴィーガン等）のリアルタイム積集合フィルタ",
+    "アニメーション付きSVGルーレット、最大8店舗の1対1トーナメント対戦、協調型5-2-1拒否権の3決定モードを搭載",
+    "近所の行きつけ店を1件ずつまたは複数行一括で最大40件登録でき、ブラウザの localStorage にローカル保存",
+    "直近20件の当選履歴を自動記録し、前回当選したお店を自動で除外する履歴重複防止スイッチを標準装備",
+    "解析スクリプト実行前に抽出される #restaurant= プライバシーハッシュURLで、カスタム店リストを安全に共有"
+  ],
+  "quickFacts": [
+    {
+      "label": "フィルタ構成",
+      "value": "16ジャンル・3予算・4形態・5食事制限"
+    },
+    {
+      "label": "決定モード数",
+      "value": "3種類（ルーレット / 1対1対戦 / 5-2-1）"
+    },
+    {
+      "label": "乱数アルゴリズム",
+      "value": "Web Crypto 棄却サンプリング + Fisher-Yates"
+    },
+    {
+      "label": "プライバシー境界",
+      "value": "送信0件・GPS不要・#restaurant= 共有"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "ジャンル・予算・利用形態・食事制限を指定",
+      "description": "16ジャンル、$〜$$$予算、店内・テイクアウト、ヴィーガンやグルテンフリー等を組み合わせ、行きつけ店も登録できます。"
+    },
+    {
+      "title": "ルーレット・1対1対戦・5-2-1から選択",
+      "description": "即決ならルーレット、仲間との投票なら8店舗トーナメント、合意重視なら5店から3店拒否する5-2-1を使います。"
+    },
+    {
+      "title": "履歴除外を保ちプライバシーリンク共有",
+      "description": "前回当選店の除外で連日重複を防ぎ、共有リンク機能でカスタム店リストをハッシュURLとして仲間へ送れます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "今日のご飯ルーレットで平日ランチ即決",
+      "description": "$価格帯とテイクアウトを選び前日履歴を除外して回せば、数秒で偏りのないランチが決まります。"
+    },
+    {
+      "title": "外食決めツールで食事制限の会食を調整",
+      "description": "ベジタリアンやグルテンフリー等を同時適用し、全員が安心して楽しめる飲食店だけを公平抽出します。"
+    },
+    {
+      "title": "お店選びトーナメントで週末ディナーを楽しく",
+      "description": "地元のお気に入り10〜20件を登録し、8店舗勝ち抜き2択対決で盛り上がりながら優勝店を決めます。"
+    },
+    {
+      "title": "5-2-1飲食店ルールでカップルのデート先合意",
+      "description": "無作為に配った5店から3店を拒否し、残る2店から最終決定または抽選することで不満なく決まります。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム飲食店選びはどう公平な抽選を保証しますか？",
+      "answer": "window.crypto.getRandomValues() の棄却サンプリングが全抽選とシャッフルを制御し、Math.random() の剰余偏りを除いてn店舗すべてに1/n確率を保ちます。"
+    },
+    {
+      "question": "5-2-1飲食店ルールが膠着を防ぐ理由は何ですか？",
+      "answer": "5-2-1飲食店ルールは5店提示、苦手な3店拒否、残り2店から最終決定の3段階で進むため、誰か1人に負担をかけず素早く合意できます。"
+    },
+    {
+      "question": "地元の行きつけ店を登録して共有できますか？",
+      "answer": "カスタム編集は1件入力と一括貼り付けで最大40店を localStorage に保存し、共有時は #restaurant= ハッシュへ符号化してサーバー不要で復元します。"
+    },
+    {
+      "question": "複数タグ選択時のフィルタ規則はどうなりますか？",
+      "answer": "リアルタイム積集合フィルタはジャンル・予算・形態内をOR条件、項目間をAND条件とし、食事制限は選択した全条件を同時充足する店のみ抽出します。"
+    },
+    {
+      "question": "履歴重複防止は何件まで記憶されますか？",
+      "answer": "ローカル履歴は直近20回の当選店を端末内に記憶して次回抽選から自動除外します。解除またはリセットで即座に全店が戻ります。"
+    },
+    {
+      "question": "GPS位置情報や個人リストは送信されますか？",
+      "answer": "位置情報の要求や外部送信は一切なく、全フィルタ処理・Fisher-Yatesシャッフル・ハッシュ復号はブラウザメモリ内で100%完結します。"
+    }
+  ],
+  "guide": {
+    "title": "3つの飲食店決定モード＆予算ジャンル比較ガイド",
+    "intro": "ランダム飲食店選びは多次元積集合フィルタと Web Crypto 棄却サンプリング・Fisher-Yates シャッフルで動作します。3モードの違いを比較しましょう。",
+    "matrixTitle": "3つの外食決定モードとジャンル・予算マトリクス比較表",
+    "colMode": "決定モード",
+    "colGroupSize": "適正人数",
+    "colFilters": "フィルタ範囲",
+    "colAntiDeadlock": "膠着防止",
+    "colBestFor": "最適シーン",
+    "matrixRows": {
+      "wheel": {
+        "mode": "ルーレット（純ランダム）",
+        "groupSize": "1〜4人",
+        "filters": "16ジャンル × 3予算 × 4形態 × 5制限",
+        "antiDeadlock": "1/nスピン＋履歴除外",
+        "bestFor": "ソロランチ、テイクアウト、同票決着"
+      },
+      "veto": {
+        "mode": "5-2-1 拒否権モード",
+        "groupSize": "2〜6人",
+        "filters": "厳選プールまたは地元リスト",
+        "antiDeadlock": "5店配布 → 3店拒否 → 2択決定",
+        "bestFor": "カップルデート、好みが分かれる会食"
+      },
+      "bracket": {
+        "mode": "1対1 トーナメント",
+        "groupSize": "2〜12人",
+        "filters": "最大8店シャッフル＋行きつけ店",
+        "antiDeadlock": "2択勝ち抜き＋ランダム決着",
+        "bestFor": "チーム懇親会、誕生日、週末グループ"
+      }
+    },
+    "compareTitle": "カップル・友人・チーム別の3方式比較",
+    "compareIntro": "人数構成に応じた純ランダム、5-2-1拒否権、カスタムルーレットの効率と満足度を比較しました。",
+    "compareColScenario": "構成",
+    "compareColPureRandom": "純ランダム",
+    "compareColVeto": "5-2-1 拒否権",
+    "compareColCustomWheel": "地元ルーレット",
+    "compareRows": {
+      "couples": {
+        "label": "カップル（2人）",
+        "pureRandom": "10秒未満で最速だが引き直しが起きやすい",
+        "veto": "満足度トップ：Aが5→2に絞りBが最終決定",
+        "customWheel": "定番6〜10店を履歴除外付きで巡回に最適"
+      },
+      "friends": {
+        "label": "友人（3〜6人）",
+        "pureRandom": "気軽な場面向き、食事制限競合時は再調整",
+        "veto": "全員がNG候補を消してから2択で合意形成",
+        "customWheel": "#restaurant= 共有で同じ画面を回せる"
+      },
+      "teams": {
+        "label": "チーム（6人+）",
+        "pureRandom": "団体・予算・食事制限の事前固定が前提",
+        "veto": "幹事が5候補提示し投票で3店除外する流れ",
+        "customWheel": "会社周辺の定番リストで毎週回すのが実用的"
+      }
+    },
+    "algorithmTitle": "無偏抽出と多次元積集合パイプライン",
+    "algorithmBody": "抽選前にジャンル・予算・形態・食事制限の積集合から直近当選店を除外し、ルーレットは棄却サンプリング、5-2-1と8店対戦はFisher-Yatesで厳密な1/n確率を保ちます。",
+    "stepLabelDeal": "拒否権フロー",
+    "stepLabelUniform": "完全等確率",
+    "stepLabelCuisines": "基本マトリクス",
+    "privacyTitle": "Web Crypto ＆ ゼロ送信プライバシー",
+    "privacyBody": "乱数はすべてブラウザ内の window.crypto.getRandomValues() のみで生成され、GPS不要・サーバー送信ゼロで #restaurant= も解析前に分離されます。",
+    "relatedToolsPrompt": "関連する食事・意思決定ツール：",
+    "linkFoodGenerator": "ランダム食べ物ジェネレーター",
+    "linkMealGenerator": "ランダム献立ジェネレーター",
+    "linkDecisionMaker": "ランダム意思決定ツール",
+    "linkSpinWheel": "オンラインルーレット"
+  },
+  "ui": {
+    "modeTabsAria": "飲食店決定モード",
+    "modes": {
+      "wheel": "ルーレット決定",
+      "bracket": "1対1トーナメント",
+      "veto": "5-2-1拒否権"
+    },
+    "sources": {
+      "all": "すべて",
+      "builtin": "標準リスト",
+      "custom": "マイリスト"
+    },
+    "shareButton": "プライバシー共有リンク",
+    "shareCopied": "リンクをコピーしました！",
+    "shareRestoredBanner": "共有された飲食店リストとフィルタ条件をブラウザ内で安全に復元しました。",
+    "poolCount": "抽選対象 {active} 件（条件一致 {total} 件）",
+    "resetFilters": "条件をリセット",
+    "excludeHistoryLabel": "前回当選店を除外（重複防止）",
+    "budgetLabel": "1人あたり予算",
+    "budgets": {
+      "low": "お手頃",
+      "mid": "標準",
+      "high": "ご褒美"
+    },
+    "styleLabel": "利用形態",
+    "styles": {
+      "dineIn": "店内飲食",
+      "takeout": "テイクアウト",
+      "fastCasual": "ファストカジュアル",
+      "groupDining": "グループ会食"
+    },
+    "dietaryLabel": "食事制限・配慮",
+    "dietary": {
+      "glutenFree": "グルテンフリー",
+      "vegan": "ヴィーガン",
+      "vegetarian": "ベジタリアン",
+      "halalFriendly": "ハラル対応",
+      "lowFat": "低脂質"
+    },
+    "cuisineLabel": "ジャンル（16種類）",
+    "allCuisinesButton": "ジャンル解除",
+    "cuisines": {
+      "chinese": "中華",
+      "japanese": "和食",
+      "italian": "イタリアン",
+      "mexican": "メキシカン",
+      "thai": "タイ料理",
+      "american": "アメリカン",
+      "mediterranean": "地中海料理",
+      "vegetarian": "ベジタリアン",
+      "korean": "韓国料理",
+      "indian": "インド料理",
+      "french": "フレンチ",
+      "bbq": "BBQ・焼肉",
+      "burgers": "ハンバーガー",
+      "seafood": "シーフード",
+      "vietnamese": "ベトナム料理",
+      "brunch": "ブランチ"
+    },
+    "customSpotsHeading": "行きつけの地元レストラン（{count}）",
+    "hideCustomButton": "閉じる",
+    "addCustomToggle": "+ 地元店を追加",
+    "customNamePlaceholder": "お店の名前を入力…",
+    "addSpotButton": "追加",
+    "bulkToggleButton": "複数行で一括追加",
+    "bulkCloseButton": "一括追加を閉じる",
+    "clearCustomButton": "すべて削除",
+    "bulkPlaceholder": "駅前ラーメン\nサクラ寿司\nグリーンサラダカフェ",
+    "bulkImportButton": "一括取り込み",
+    "removeSpotAria": "{name}を削除",
+    "emptyWheel": "条件に一致する飲食店がありません。フィルタを緩めるか履歴をリセットしてください。",
+    "spinButton": "レストランルーレットを回す",
+    "spinningButton": "回転中…",
+    "instantPickButton": "即ランダム抽選",
+    "bracketHeading": "1対1トーナメント対戦（最大8店舗）",
+    "bracketStartButton": "トーナメント開始",
+    "bracketRestartButton": "新しく対戦を作る",
+    "bracketEmptyHint": "一致した最大8店舗を2択で対戦させ、食べたい方を選んで優勝店を決めます。",
+    "bracketChampionBadge": "トーナメント優勝店",
+    "bracketRoundProgress": "第 {round} 回戦 · 残り {remaining} 店舗",
+    "bracketTiebreakerButton": "迷ったらランダム決定",
+    "bracketChooseThis": "こちらを選ぶ →",
+    "vetoHeading": "5-2-1 グループ拒否権モード",
+    "vetoStartButton": "5候補を配る",
+    "vetoRedealButton": "5候補を配り直す",
+    "vetoEmptyHint": "無作為に5店舗を配布し、行きたくない3店舗を拒否した後、残り2店舗から最終決定します。",
+    "vetoPhaseTrim": "ステップ2：残り2店舗になるまで拒否してください（現在 {remaining} 店舗）",
+    "vetoPhaseFinal": "ステップ3：最後の2店舗から1店を決定！",
+    "vetoPhaseDone": "最終決定が完了しました！",
+    "vetoAutoDropButton": "ランダムで1店除外",
+    "vetoRandomFinalButton": "2択をランダム決定",
+    "vetoButton": "拒否",
+    "vetoUndoButton": "戻す",
+    "vetoSelectFinalButton": "ここに決定",
+    "resultLabel": "今回の決定レストラン",
+    "copyButton": "コピー",
+    "copiedButton": "コピー済み！",
+    "emptyResultHint": "ルーレットを回すか、トーナメントまたは5-2-1拒否権を完了してお店を確定してください。",
+    "historyHeading": "最近の当選履歴（{count}）",
+    "clearHistoryButton": "履歴をリセット",
+    "errorEmptySpot": "飲食店名を1件以上入力してください。",
+    "errorMaxSpots": "カスタム飲食店は最大 {max} 件まで保存できます。",
+    "errorNoMatches": "現在の条件に一致するお店がありません。フィルタか履歴除外を調整してください。",
+    "errorNeedTwoForDuel": "1対1トーナメントには2件以上の候補が必要です。",
+    "errorNeedTwoForVeto": "5-2-1拒否権モードには2件以上の候補が必要です。",
+    "spots": {
+      "chineseNoodle": "手打ち拉麺・小籠包ダイニング",
+      "chineseHotpot": "四川火鍋＆本格飲茶",
+      "japaneseRamen": "濃厚豚骨ラーメン専門店",
+      "japaneseSushi": "おまかせ握り寿司カウンター",
+      "italianPizza": "薪窯ナポリピッツェリア",
+      "italianTrattoria": "生パスタの隠れ家トラットリア",
+      "mexicanTaqueria": "本格ストリートタコス専門店",
+      "mexicanCantina": "オアハカ風メキシカンカンティーナ",
+      "thaiStreet": "バンコク屋台ヌードル食堂",
+      "thaiKitchen": "本格タイカレー＆トムヤム食堂",
+      "americanDiner": "クラシック・オールデイダイナー",
+      "americanSteakhouse": "熟成肉グリルステーキハウス",
+      "mediterraneanFalafel": "ファラフェル＆シャワルマ専門店",
+      "mediterraneanGrill": "エーゲ海メゼ＆炭火グリル",
+      "veggieBowl": "彩りグレイン＆サラダボウル",
+      "veggieBistro": "旬野菜のプラントベースビストロ",
+      "koreanBibimbap": "石焼ビビンバ＆スンドゥブ食堂",
+      "koreanBbq": "本格テーブル焼肉コリアンBBQ",
+      "indianCurry": "北インドカレー＆焼きたてナン",
+      "indianTandoori": "窯焼きタンドリーチキン専門店",
+      "frenchCreperie": "ブルターニュ風ガレット＆クレープ",
+      "frenchBistro": "街角のパリ風クラシックビストロ",
+      "bbqSmokehouse": "ヒッコリー燻製スモークBBQ",
+      "bbqSkewer": "炭火焼き鳥＆串焼きバル",
+      "burgerJoint": "スマッシュチーズバーガー店",
+      "craftBurger": "クラフトブリオッシュバーガー",
+      "seafoodPoke": "ハワイアン新鮮ポキボウルバー",
+      "seafoodOyster": "シーサイドオイスター＆グリル",
+      "vietPho": "じっくり煮込んだ本格フォー専門店",
+      "vietBanhMi": "サクサクバインミー＆生春巻きカフェ",
+      "brunchCafe": "週末サンシャイン・ブランチカフェ",
+      "brunchBakery": "自家製サワードウベーカリーカフェ"
+    }
+  }
+}

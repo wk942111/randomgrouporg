@@ -1,0 +1,320 @@
+{
+  "name": "Losowy Wybór Restauracji",
+  "summary": "Filtruj 16 kuchni, 3 budżety, 4 style i 5 diet, a potem zdecyduj gdzie zjeść przez koło fortuny, turniej 1v1 lub grupowe weto 5-2-1.",
+  "seoKeywords": {
+    "primary": "losowy wybór restauracji",
+    "secondary": [
+      "koło fortuny restauracje",
+      "gdzie zjeść dzisiaj",
+      "wybór kolacji",
+      "zasada 5-2-1 restauracje"
+    ]
+  },
+  "meta": {
+    "title": "Losowy Wybór Restauracji — Koło Fortuny Restauracje",
+    "description": "Darmowy losowy wybór restauracji z 16 kuchniami, 3 budżetami, turniejem 1v1 i prywatnymi linkami lokalnymi. Rozstrzygnij gdzie zjeść dzisiaj bez śledzenia."
+  },
+  "title": "Losowy Wybór Restauracji",
+  "subtitle": "Połącz 16 kuchni świata, progi cenowe, styl wizyty i wymagania dietetyczne z ulubionymi lokalami z okolicy, a następnie rozstrzygnij kołem, pojedynkiem 1v1 lub wetem 5-2-1.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia Losowy Wybór Restauracji",
+    "howTo": "Jak Działa Koło Fortuny Restauracje",
+    "useCases": "Gdzie Zjeść Dzisiaj i Pomysły na Wybór Kolacji",
+    "faq": "Pytania o Zasadę 5-2-1 Restauracje i Losowanie"
+  },
+  "directAnswer": "Losowy wybór restauracji wskazuje miejsce na posiłek spośród 16 kuchni, 3 progów cenowych, 4 stylów i 5 filtrów dietetycznych dzięki lokalnemu Web Crypto w przeglądarce. Zakręć kołem, rozegraj turniej pucharowy dla 8 lokali albo użyj trybu weto 5-2-1 bez śledzenia GPS i wysyłania danych na serwer.",
+  "features": [
+    "Filtrowanie części wspólnej w czasie rzeczywistym dla 16 kuchni, 3 budżetów ($–$$$), 4 stylów i 5 diet",
+    "Trzy tryby decyzji: animowane koło SVG, turniej pucharowy 1v1 do 8 lokali oraz zespołowe weto 5-2-1",
+    "Edytor własnych lokalnych restauracji z dodawaniem pojedynczym i wklejaniem listy do 40 miejsc w localStorage",
+    "Automatyczne wykluczanie ostatnich 20 wygranych, aby uniknąć powtarzania wczorajszego lokalu",
+    "Prywatny link hash #restaurant= przechwytywany przed skryptami analitycznymi i działający w 100% lokalnie"
+  ],
+  "quickFacts": [
+    {
+      "label": "Matryca Filtrów",
+      "value": "16 kuchni · 3 budżety · 4 style · 5 diet"
+    },
+    {
+      "label": "Tryby Decyzji",
+      "value": "3 tryby (Koło, Turniej 1v1, Weto 5-2-1)"
+    },
+    {
+      "label": "Silnik Losowy",
+      "value": "Web Crypto próbkowanie odrzuceniowe + Fisher-Yates"
+    },
+    {
+      "label": "Prywatność",
+      "value": "0 wysyłek na serwer · linki #restaurant="
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Ustaw kuchnię, budżet, styl i preferencje dietetyczne",
+      "description": "Wybierz dowolny zestaw z 16 kuchni, budżetów od $ do $$$, jedzenia na miejscu lub na wynos oraz diet jak wegańska czy bezglutenowa. Dodaj też swoje ulubione lokale z okolicy."
+    },
+    {
+      "title": "Wybierz Koło, Turniej 1v1 lub Weto 5-2-1",
+      "description": "Zakręć kołem dla błyskawicznego losowania bez stronniczości, uruchom turniej pucharowy 8 lokali do wspólnej zabawy lub rozdaj 5 opcji do grupowego zawężania 5-2-1."
+    },
+    {
+      "title": "Wyklucz ostatnie trafienia i udostępnij listę prywatnie",
+      "description": "Pozostaw aktywne wykluczanie historii, by urozmaicać posiłki. Przycisk Udostępnij link kopiuje lokalny adres hash, który automatycznie odtwarza Twoją listę u znajomych."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Własne koło fortuny restauracje dla paczki znajomych",
+      "description": "Wklej ulubione miejscówki swojej grupy do lokalnego edytora, przełącz źródło na Moje Lokale i zakręć kołem, aby nikt nie brał winy za wybór na siebie."
+    },
+    {
+      "title": "Szybka odpowiedź gdzie zjeść dzisiaj w przerwie w pracy",
+      "description": "Przefiltruj budżet $, szybki lokal lub wynos oraz opcje wegetariańskie czy niskotłuszczowe, wykluczając wczorajsze miejsce dla natychmiastowej decyzji."
+    },
+    {
+      "title": "Sprawny wybór kolacji na randkę dla niezdecydowanych par",
+      "description": "Oszczędź pół godziny przeglądania menu, filtrując lokale na miejscu z półki $$ lub $$$ i rozgrywając krótki turniej 1v1 aż do wyłonienia zwycięzcy."
+    },
+    {
+      "title": "Wyjścia grupowe według zasady 5-2-1 restauracje",
+      "description": "Rozdaj 5 bezstronnych lokali z przefiltrowanej puli, pozwól grupie zawetować 3 niechciane miejsca i wskaż zwycięzcę z finałowej dwójki głosowaniem lub rzutem monetą."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak losowy wybór restauracji gwarantuje brak stronniczości?",
+      "answer": "Próbkowanie odrzuceniowe oparte na window.crypto.getRandomValues() obsługuje każdy obrót koła, tasowanie turnieju i rozdanie 5-2-1. W przeciwieństwie do Math.random() usuwa błąd modulo, dając wszystkim n pasującym lokalom dokładnie 1/n szans."
+    },
+    {
+      "question": "W jaki sposób zasada 5-2-1 restauracje zapobiega impasowi w grupie?",
+      "answer": "Zasada 5-2-1 restauracje dzieli wybór na trzy proste etapy: losowe rozdanie 5 kandydatów, wykreślenie 3 odrzuconych lokali do 2 finalistów oraz wskazanie 1 zwycięzcy bez przedłużających się sporów."
+    },
+    {
+      "question": "Czy mogę dodać własne lokalne restauracje i wysłać listę znajomym?",
+      "answer": "Lokalny edytor obsługuje pojedyncze wpisy oraz masowe wklejanie do 40 restauracji zapisywanych w localStorage. Link udostępniania koduje listę i filtry w fragmencie #restaurant= odtwarzanym bez serwera."
+    },
+    {
+      "question": "Jak działa filtrowanie przy zaznaczeniu wielu kategorii naraz?",
+      "answer": "Silnik części wspólnej łączy opcje wewnątrz kuchni, budżetu i stylu jako alternatywę, a jednocześnie wymaga spełnienia wszystkich wybranych ograniczeń dietetycznych przez każdy kwalifikowany lokal."
+    },
+    {
+      "question": "Ile ostatnich losowań pamięta funkcja wykluczania historii?",
+      "answer": "Lokalna deduplikacja zapisuje do 20 ostatnich zwycięzców w pamięci przeglądarki i automatycznie pomija ich przy kolejnym losowaniu. Odznaczenie opcji lub wyczyszczenie historii natychmiast przywraca całą pulę."
+    },
+    {
+      "question": "Czy strona pobiera moją lokalizację GPS lub prywatną listę lokali?",
+      "answer": "Żadne współrzędne GPS, zapytania IP ani nazwy własnych restauracji nie opuszczają przeglądarki. Całe filtrowanie, tasowanie Fisher-Yates i dekodowanie linków działa wyłącznie lokalnie w pamięci urządzenia."
+    }
+  ],
+  "guide": {
+    "title": "Przewodnik po 3 Trybach Decyzji i Zasadzie 5-2-1 Restauracje",
+    "intro": "Pod spodem narzędzia losowy wybór restauracji działa filtr części wspólnej w czasie rzeczywistym połączony z próbkowaniem Web Crypto i tasowaniem Fisher-Yates. Porównaj trzy tryby według wielkości grupy.",
+    "matrixTitle": "Matryca 3 Trybów Decyzji oraz Filtrów Kuchni i Budżetu",
+    "colMode": "Tryb Decyzji",
+    "colGroupSize": "Wielkość Grupy",
+    "colFilters": "Wymiary Filtrów",
+    "colAntiDeadlock": "Ochrona przed Impasem",
+    "colBestFor": "Najlepszy Scenariusz",
+    "matrixRows": {
+      "wheel": {
+        "mode": "Koło Fortuny (Czysty Los)",
+        "groupSize": "1–4 osoby",
+        "filters": "16 kuchni × 3 budżety × 4 style × 5 diet",
+        "antiDeadlock": "Błyskawiczny obrót 1/n + wykluczenie historii",
+        "bestFor": "Szybki lunch solo, jedzenie na wynos i dogrywki"
+      },
+      "veto": {
+        "mode": "Tryb Weto 5-2-1",
+        "groupSize": "2–6 osób",
+        "filters": "Przefiltrowana baza lub własna lista lokalna",
+        "antiDeadlock": "Rozdaj 5 → odrzuć 3 → wybierz 1 z 2",
+        "bestFor": "Randki we dwoje i wybredne paczki znajomych"
+      },
+      "bracket": {
+        "mode": "Turniej Pucharowy 1v1",
+        "groupSize": "2–12 osób",
+        "filters": "Do 8 przetasowanych kandydatów + ulubione",
+        "antiDeadlock": "Pojedynki bezpośrednie z kryptograficzną monetą",
+        "bestFor": "Wyjścia zespołowe, urodziny i większe grupy"
+      }
+    },
+    "compareTitle": "Czysty Los vs. Weto 5-2-1 vs. Własne Koło według Grupy",
+    "compareIntro": "Różne składy inaczej balansują szybkość i konsensus. Porównaj skuteczność trzech metod w parach, gronie znajomych oraz zespołach biurowych.",
+    "compareColScenario": "Rodzaj Grupy",
+    "compareColPureRandom": "Pojedyncze Losowanie",
+    "compareColVeto": "Losowanie Weto 5-2-1",
+    "compareColCustomWheel": "Własne Lokalne Koło",
+    "compareRows": {
+      "couples": {
+        "label": "Pary (2 osoby)",
+        "pureRandom": "Najszybsze poniżej 10 sekund, choć czasem wymaga powtórki przy braku zgody",
+        "veto": "Najwyższa satysfakcja: osoba A zawęża 5 do 2, a osoba B wybiera zwycięzcę",
+        "customWheel": "Świetne do rotowania 6–10 ulubionych lokali z okolicy bez powtórek"
+      },
+      "friends": {
+        "label": "Znajomi (3–6 osób)",
+        "pureRandom": "Dobre w food hallach, słabsze przy rozbieżnych wymaganiach dietetycznych",
+        "veto": "Zrównoważony kompromis: każdy skreśla niechciane miejsca przed finałową dwójką",
+        "customWheel": "Angażujące po wysłaniu linku #restaurant=, by wszyscy widzieli to samo koło"
+      },
+      "teams": {
+        "label": "Zespoły i Biuro (6+ osób)",
+        "pureRandom": "Wymaga wcześniejszego ustawienia budżetu, opcji grupowych i diet",
+        "veto": "Płynne, gdy organizator losuje 5 sprawdzonych lokali, a zespół odrzuca 3",
+        "customWheel": "Najpraktyczniejsze na piątkowe lunche ze stałą listą biurowych miejscówek"
+      }
+    },
+    "algorithmTitle": "Bezstronny Wybór i Potok Części Wspólnej 5-2-1",
+    "algorithmBody": "Przed każdym losowaniem silnik wyznacza część wspólną filtrów kuchni, budżetu, stylu i diet oraz odrzuca ostatnich wygranych. Koło wybiera 1 indeks próbkowaniem odrzuceniowym, a 5-2-1 i turniej 8 lokali stosują Fisher-Yates gwarantujące równą szansę 1/n.",
+    "stepLabelDeal": "Lejek Weto",
+    "stepLabelUniform": "Równe Szanse",
+    "stepLabelCuisines": "Matryca Bazowa",
+    "privacyTitle": "Web Crypto i 100% Lokalna Prywatność bez Wysyłania",
+    "privacyBody": "Cała losowość wykorzystuje window.crypto.getRandomValues() lokalnie w pamięci przeglądarki. Własna lista restauracji nie trafia na żaden serwer, GPS nie jest wymagany, a fragment #restaurant= znika przed uruchomieniem skryptów statystyk.",
+    "relatedToolsPrompt": "Sprawdź więcej narzędzi kulinarnych i decyzyjnych:",
+    "linkFoodGenerator": "Generator Losowego Jedzenia",
+    "linkMealGenerator": "Generator Posiłków",
+    "linkDecisionMaker": "Losowy Pomocnik Decyzji",
+    "linkSpinWheel": "Koło Fortuny Online"
+  },
+  "ui": {
+    "modeTabsAria": "Tryby wyboru restauracji",
+    "modes": {
+      "wheel": "Koło Fortuny",
+      "bracket": "Turniej 1v1",
+      "veto": "Weto 5-2-1"
+    },
+    "sources": {
+      "all": "Wszystkie",
+      "builtin": "Katalog",
+      "custom": "Moje Lokale"
+    },
+    "shareButton": "Udostępnij link",
+    "shareCopied": "Link skopiowany!",
+    "shareRestoredBanner": "Udostępniona lista restauracji i filtry zostały prywatnie odtworzone w przeglądarce.",
+    "poolCount": "{active} aktywnych lokali ({total} pasuje do filtrów)",
+    "resetFilters": "Resetuj filtry",
+    "excludeHistoryLabel": "Wyklucz ostatnie wyniki (bez powtórek)",
+    "budgetLabel": "Budżet na osobę",
+    "budgets": {
+      "low": "Budżetowy",
+      "mid": "Średni",
+      "high": "Elegancki"
+    },
+    "styleLabel": "Styl wizyty",
+    "styles": {
+      "dineIn": "Na miejscu",
+      "takeout": "Na wynos",
+      "fastCasual": "Szybko",
+      "groupDining": "Dla grup"
+    },
+    "dietaryLabel": "Preferencje dietetyczne",
+    "dietary": {
+      "glutenFree": "Bez glutenu",
+      "vegan": "Wegańska",
+      "vegetarian": "Wegetariańska",
+      "halalFriendly": "Halal",
+      "lowFat": "Niskotłuszczowa"
+    },
+    "cuisineLabel": "Kuchnie (16)",
+    "allCuisinesButton": "Wyczyść kuchnie",
+    "cuisines": {
+      "chinese": "Chińska",
+      "japanese": "Japońska",
+      "italian": "Włoska",
+      "mexican": "Meksykańska",
+      "thai": "Tajska",
+      "american": "Amerykańska",
+      "mediterranean": "Śródziemnomorska",
+      "vegetarian": "Wegetariańska",
+      "korean": "Koreańska",
+      "indian": "Indyjska",
+      "french": "Francuska",
+      "bbq": "BBQ i Grill",
+      "burgers": "Burgery",
+      "seafood": "Owoce morza",
+      "vietnamese": "Wietnamska",
+      "brunch": "Brunch"
+    },
+    "customSpotsHeading": "Moje lokalne restauracje ({count})",
+    "hideCustomButton": "Ukryj",
+    "addCustomToggle": "+ Dodaj lokale",
+    "customNamePlaceholder": "Wpisz nazwę lokalnej restauracji…",
+    "addSpotButton": "Dodaj",
+    "bulkToggleButton": "Wklej listę",
+    "bulkCloseButton": "Zamknij wklejanie",
+    "clearCustomButton": "Wyczyść wszystko",
+    "bulkPlaceholder": "Pizzeria za Rogiem\nSakura Sushi\nZielona Miska Bistro",
+    "bulkImportButton": "Importuj linie",
+    "removeSpotAria": "Usuń {name}",
+    "emptyWheel": "Brak pasujących lokali. Poluzuj filtry lub wyczyść historię.",
+    "spinButton": "Zakręć Kołem Restauracji",
+    "spinningButton": "Kręcenie…",
+    "instantPickButton": "Szybkie losowanie",
+    "bracketHeading": "Turniej 1v1 (do 8 lokali)",
+    "bracketStartButton": "Rozpocznij Turniej",
+    "bracketRestartButton": "Nowa drabinka",
+    "bracketEmptyHint": "Zestaw do 8 przefiltrowanych restauracji w parach i klikaj faworyta w każdej rundzie aż do wygranej.",
+    "bracketChampionBadge": "Zwycięzca Turnieju",
+    "bracketRoundProgress": "Runda {round} · Pozostało {remaining} lokali",
+    "bracketTiebreakerButton": "Losowy rzut monetą",
+    "bracketChooseThis": "Wybierz ten lokal →",
+    "vetoHeading": "Tryb Grupowego Weta 5-2-1",
+    "vetoStartButton": "Rozdaj 5 Opcji",
+    "vetoRedealButton": "Rozdaj nowe 5",
+    "vetoEmptyHint": "Rozdaj 5 bezstronnych restauracji, zawetuj 3 niechciane miejsca i wybierz finałowego zwycięzcę z ostatnich 2.",
+    "vetoPhaseTrim": "Krok 2: Zawetuj aż zostaną 2 finałowe (zostało {remaining})",
+    "vetoPhaseFinal": "Krok 3: Wybierz jednego zwycięzcę z ostatnich 2!",
+    "vetoPhaseDone": "Wybrano finałową restaurację!",
+    "vetoAutoDropButton": "Losowo zawetuj 1",
+    "vetoRandomFinalButton": "Wylosuj z 2",
+    "vetoButton": "Weto",
+    "vetoUndoButton": "Cofnij",
+    "vetoSelectFinalButton": "Wybierz",
+    "resultLabel": "Dzisiejszy Wybór",
+    "copyButton": "Kopiuj",
+    "copiedButton": "Skopiowano!",
+    "emptyResultHint": "Zakręć kołem, ukończ turniej 1v1 albo zamknij weto 5-2-1, aby zatwierdzić restaurację.",
+    "historyHeading": "Ostatnie wybory ({count})",
+    "clearHistoryButton": "Wyczyść historię",
+    "errorEmptySpot": "Najpierw wpisz co najmniej jedną nazwę restauracji.",
+    "errorMaxSpots": "Możesz zapisać maksymalnie {max} własnych lokali.",
+    "errorNoMatches": "Żadna restauracja nie pasuje do obecnych filtrów. Zmień filtry lub wyczyść historię.",
+    "errorNeedTwoForDuel": "Do rozpoczęcia Turnieju 1v1 potrzebne są co najmniej 2 pasujące lokale.",
+    "errorNeedTwoForVeto": "Do rozpoczęcia trybu Weto 5-2-1 potrzebne są co najmniej 2 pasujące lokale.",
+    "spots": {
+      "chineseNoodle": "Dom Ręcznie Ciągniętego Makaronu i Dim Sum",
+      "chineseHotpot": "Syczuański Hotpot i Herbaciarnia",
+      "japaneseRamen": "Bar z Ramenem Tonkotsu",
+      "japaneseSushi": "Lada Sushi Omakase",
+      "italianPizza": "Neapolitańska Pizzeria z Pieca na Drewno",
+      "italianTrattoria": "Trattoria z Ręcznym Makaronem",
+      "mexicanTaqueria": "Uliczna Taqueria z Tacos",
+      "mexicanCantina": "Cantina Oaxaca i Grill",
+      "thaiStreet": "Tajska Makaroniarnia Uliczna",
+      "thaiKitchen": "Kuchnia Tajskiego Curry",
+      "americanDiner": "Klasyczny Amerykański Diner",
+      "americanSteakhouse": "Steakhouse Wołowiny Sezonowanej",
+      "mediterraneanFalafel": "Bar Falafel i Shawarma",
+      "mediterraneanGrill": "Egejskie Mezze i Grill Węglowy",
+      "veggieBowl": "Bar Bowl ze Zbożami i Sałatkami",
+      "veggieBistro": "Sezonowe Bistro Roślinne",
+      "koreanBibimbap": "Kuchnia Bibimbap z Kamiennej Misy",
+      "koreanBbq": "Koreański Grill Stołowy BBQ",
+      "indianCurry": "Północnoindyjskie Curry i Naan",
+      "indianTandoori": "Grill Tandoori z Pieca Glinianego",
+      "frenchCreperie": "Bretońska Naleśnikarnia Galette",
+      "frenchBistro": "Osiedlowe Paryskie Bistro",
+      "bbqSmokehouse": "Wędzarnia BBQ na Drewnie Hikorowym",
+      "bbqSkewer": "Bar Szaszłyków z Węgla Drzewnego",
+      "burgerJoint": "Burgerownia Smash Cheeseburger",
+      "craftBurger": "Gastropub z Burgerami Brioche",
+      "seafoodPoke": "Bar Świeżego Poke Hawajskiego",
+      "seafoodOyster": "Ostrygi i Nadmorski Grill Rybny",
+      "vietPho": "Bar z Długo Gotowanym Pho",
+      "vietBanhMi": "Chrupiące Banh Mi i Sajgonki",
+      "brunchCafe": "Słoneczna Kawiarnia Brunchowa",
+      "brunchBakery": "Rzemieślnicza Piekarnia na Zakwasie"
+    }
+  }
+}

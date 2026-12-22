@@ -1,0 +1,320 @@
+{
+  "name": "Random Restaurant Generator",
+  "summary": "Filter 16 cuisines, 3 budget tiers, 4 dining styles, and 5 dietary needs, then decide where to eat via spin wheel, knockout bracket, or 5-2-1 group veto.",
+  "seoKeywords": {
+    "primary": "random restaurant generator",
+    "secondary": [
+      "restaurant picker wheel",
+      "where to eat picker",
+      "dinner decision maker",
+      "5-2-1 restaurant rule"
+    ]
+  },
+  "meta": {
+    "title": "Random Restaurant Generator — Restaurant Picker Wheel",
+    "description": "Free random restaurant generator with 16 cuisines, a restaurant picker wheel, 1v1 duels, and local privacy hash links. Your instant where to eat picker."
+  },
+  "title": "Random Restaurant Generator",
+  "subtitle": "Combine 16 cuisines, budget tiers, dining styles, and dietary tags with your own local favorites, then decide fairly by spin wheel, 1v1 bracket duel, or 5-2-1 group veto.",
+  "sectionTitles": {
+    "quickFacts": "Random Restaurant Generator Specifications",
+    "howTo": "How to Use the Restaurant Picker Wheel",
+    "useCases": "Where to Eat Picker & Dinner Decision Maker Uses",
+    "faq": "Restaurant Decision & 5-2-1 Rule FAQ"
+  },
+  "directAnswer": "A random restaurant generator chooses where to eat across 16 cuisines, 3 budget tiers, 4 dining styles, and 5 dietary filters using browser-local Web Crypto randomness. Spin the visual wheel, run an 8-spot knockout bracket duel, or apply the 5-2-1 group veto mode with zero GPS tracking or server uploads.",
+  "features": [
+    "Multi-dimensional intersection filtering across 16 cuisines, 3 budget tiers ($ to $$$), 4 dining styles, and 5 dietary tags",
+    "Three interactive decision modes: animated SVG Wheel Pick, 8-spot 1v1 Bracket Duel, and collaborative 5-2-1 Group Veto",
+    "Custom local restaurant list editor with single-add, bulk paste, localStorage persistence, and source switching",
+    "Automatic recent-pick history exclusion so you never land on yesterday's restaurant twice in a row",
+    "Privacy-first URL hash sharing (#restaurant=) captured before analytics scripts with 100% browser-local execution"
+  ],
+  "quickFacts": [
+    {
+      "label": "Filter Matrix",
+      "value": "16 cuisines · 3 budgets · 4 styles · 5 diets"
+    },
+    {
+      "label": "Decision Modes",
+      "value": "3 modes (Wheel, 1v1 Bracket, 5-2-1 Veto)"
+    },
+    {
+      "label": "Randomness Engine",
+      "value": "Web Crypto rejection sampling + Fisher-Yates"
+    },
+    {
+      "label": "Privacy & Sharing",
+      "value": "0 server uploads · #restaurant= hash links"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Set cuisine, budget, style, and dietary filters",
+      "description": "Pick from 16 cuisines, $ to $$$ budgets, dine-in or takeout, and vegan or gluten-free tags, or add local neighborhood spots."
+    },
+    {
+      "title": "Choose Wheel Pick, Bracket Duel, or 5-2-1 Veto",
+      "description": "Spin the wheel for fast unbiased picks, run an 8-spot knockout bracket for group votes, or deal 5 options for 5-2-1 elimination."
+    },
+    {
+      "title": "Exclude past picks and share your menu privately",
+      "description": "Enable history exclusion to avoid repeats, then click Share Menu Link to copy a browser-only hash URL for friends."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Custom local restaurant picker wheel for friend groups",
+      "description": "Paste your group's favorite spots, switch to My Spots, and spin the wheel so nobody takes the blame for choosing."
+    },
+    {
+      "title": "Fast where to eat picker for weekday office lunches",
+      "description": "Filter by $ budget, takeout or fast casual, and dietary tags while excluding yesterday's spot to decide in seconds."
+    },
+    {
+      "title": "Date night dinner decision maker for indecisive couples",
+      "description": "Filter dine-in $$ or $$$ cuisines and play a quick 1v1 bracket duel until one winning restaurant stands out."
+    },
+    {
+      "title": "Group outings using the 5-2-1 restaurant rule",
+      "description": "Deal 5 unbiased spots, veto 3 unwanted places, and pick the final winner from the remaining 2 finalists."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the random restaurant generator ensure unbiased picks?",
+      "answer": "Web Crypto rejection sampling via window.crypto.getRandomValues powers every spin, bracket shuffle, and 5-2-1 deal. Unlike Math.random(), rejection sampling eliminates modulo bias so all n matching restaurants hold an exact 1/n probability."
+    },
+    {
+      "question": "How does the 5-2-1 restaurant rule prevent group deadlocks?",
+      "answer": "The 5-2-1 restaurant rule narrows choices in three structured steps: deal 5 random candidates, let participants veto 3 unwanted places down to 2 finalists, and let the last chooser or random coin flip pick 1 winner."
+    },
+    {
+      "question": "Can I add my own local restaurants and share the list with friends?",
+      "answer": "Custom local restaurant entries support both single-line additions and multi-line bulk paste up to 40 spots. Clicking Share Menu Link encodes your list and filters into a client-side #restaurant= hash URL that restores automatically without server storage."
+    },
+    {
+      "question": "How does multi-dimensional filtering work when I select multiple tags?",
+      "answer": "Intersection filtering matches restaurants that fit at least one selected cuisine, budget tier, and dining style while satisfying every chosen dietary restriction simultaneously. Clearing any category immediately widens the active candidate pool."
+    },
+    {
+      "question": "How does Exclude Recent Picks avoid repeating yesterday's meal?",
+      "answer": "History deduplication records up to 20 recent winning restaurants in browser localStorage and filters them out before spinning or dealing. Clearing history or unchecking the toggle restores every restaurant right away."
+    },
+    {
+      "question": "Does the restaurant picker collect my GPS location or personal dining list?",
+      "answer": "Zero GPS coordinates, IP lookups, or custom restaurant names ever leave your browser. All filtering, Fisher-Yates shuffling, localStorage saves, and privacy hash decoding execute completely locally with no external requests."
+    }
+  ],
+  "guide": {
+    "title": "Restaurant Decision Modes & 5-2-1 Restaurant Rule Guide",
+    "intro": "Behind this random restaurant generator is a real-time intersection filter paired with Web Crypto rejection sampling and Fisher-Yates shuffling. Compare the three decision modes and group workflows below.",
+    "matrixTitle": "3 Dining Decision Modes & Cuisine-Budget Matrix",
+    "colMode": "Decision Mode",
+    "colGroupSize": "Group Size",
+    "colFilters": "Filter Dimensions",
+    "colAntiDeadlock": "Deadlock Prevention",
+    "colBestFor": "Best Dining Scenario",
+    "matrixRows": {
+      "wheel": {
+        "mode": "Wheel Pick (Pure Random)",
+        "groupSize": "1–4 diners",
+        "filters": "16 cuisines × 3 budgets × 4 styles × 5 diets",
+        "antiDeadlock": "Instant unbiased 1/n spin + recent-pick exclusion",
+        "bestFor": "Solo lunches, quick takeout, and breaking tie votes"
+      },
+      "veto": {
+        "mode": "5-2-1 Group Veto Mode",
+        "groupSize": "2–6 diners",
+        "filters": "Filtered curated pool or custom local list",
+        "antiDeadlock": "Deal 5 → veto 3 unwanted spots → pick 1 of 2",
+        "bestFor": "Couples date nights and picky-eater friend groups"
+      },
+      "bracket": {
+        "mode": "1v1 Bracket Duel",
+        "groupSize": "2–12 diners",
+        "filters": "Up to 8 shuffled contenders + custom favorites",
+        "antiDeadlock": "Head-to-head elimination with random tiebreaker",
+        "bestFor": "Team outings, birthday dinners, and weekend groups"
+      }
+    },
+    "compareTitle": "Pure Random vs. 5-2-1 Veto vs. Custom Local Wheel by Group Type",
+    "compareIntro": "Compare speed and consensus of pure random picks, 5-2-1 veto draws, and custom local wheels across couples, friends, and teams.",
+    "compareColScenario": "Dining Group",
+    "compareColPureRandom": "Pure Random Pick",
+    "compareColVeto": "5-2-1 Veto Draw",
+    "compareColCustomWheel": "Custom Local Wheel",
+    "compareRows": {
+      "couples": {
+        "label": "Couples (2)",
+        "pureRandom": "Fastest under 10s, occasional re-spins if disliked",
+        "veto": "Highest satisfaction: A trims 5 to 2, B picks 1",
+        "customWheel": "Ideal for rotating 6–10 favorite local spots"
+      },
+      "friends": {
+        "label": "Friends (3–6)",
+        "pureRandom": "Good for food courts, weaker with strict diets",
+        "veto": "Balanced consensus after removing deal-breakers",
+        "customWheel": "Fun when shared via #restaurant= hash link"
+      },
+      "teams": {
+        "label": "Teams (6+)",
+        "pureRandom": "Needs strict budget and dietary pre-filters",
+        "veto": "Lead deals 5 vetted spots; team vetoes 3",
+        "customWheel": "Best for recurring Friday office lunch lists"
+      }
+    },
+    "algorithmTitle": "Unbiased Selection & 5-2-1 Intersection Pipeline",
+    "algorithmBody": "Every draw intersects active cuisine, budget, dining style, and dietary filters before removing recent winners. Wheel spins sample 1 index uniformly via rejection sampling, while 5-2-1 deals and 8-spot brackets apply Fisher-Yates shuffling so every matching spot has equal 1/n odds.",
+    "stepLabelDeal": "Veto Funnel",
+    "stepLabelUniform": "Equal Odds",
+    "stepLabelCuisines": "Core Matrix",
+    "privacyTitle": "Web Crypto & Browser-Local Zero-Upload Privacy",
+    "privacyBody": "All randomness uses window.crypto.getRandomValues() locally in browser memory. Your custom neighborhood restaurant list never touches a backend server, no GPS location is requested, and shared #restaurant= fragments are stripped before analytics scripts run.",
+    "relatedToolsPrompt": "Explore more food, meal, and decision pickers:",
+    "linkFoodGenerator": "Random Food Generator",
+    "linkMealGenerator": "Random Meal Generator",
+    "linkDecisionMaker": "Random Decision Maker",
+    "linkSpinWheel": "Spin the Wheel"
+  },
+  "ui": {
+    "modeTabsAria": "Restaurant decision modes",
+    "modes": {
+      "wheel": "Wheel Pick",
+      "bracket": "Bracket Duel",
+      "veto": "5-2-1 Veto"
+    },
+    "sources": {
+      "all": "All",
+      "builtin": "Curated",
+      "custom": "My Spots"
+    },
+    "shareButton": "Share Menu Link",
+    "shareCopied": "Link Copied!",
+    "shareRestoredBanner": "Shared restaurant menu and filters restored privately in your browser.",
+    "poolCount": "{active} active spots ({total} matching filters)",
+    "resetFilters": "Reset filters",
+    "excludeHistoryLabel": "Exclude recent picks (avoid repeats)",
+    "budgetLabel": "Budget per person",
+    "budgets": {
+      "low": "Budget",
+      "mid": "Mid",
+      "high": "Upscale"
+    },
+    "styleLabel": "Dining style",
+    "styles": {
+      "dineIn": "Dine-in",
+      "takeout": "Takeout",
+      "fastCasual": "Fast casual",
+      "groupDining": "Group dining"
+    },
+    "dietaryLabel": "Dietary preferences",
+    "dietary": {
+      "glutenFree": "Gluten-free",
+      "vegan": "Vegan",
+      "vegetarian": "Vegetarian",
+      "halalFriendly": "Halal-friendly",
+      "lowFat": "Low-fat"
+    },
+    "cuisineLabel": "Cuisines (16)",
+    "allCuisinesButton": "Clear cuisines",
+    "cuisines": {
+      "chinese": "Chinese",
+      "japanese": "Japanese",
+      "italian": "Italian",
+      "mexican": "Mexican",
+      "thai": "Thai",
+      "american": "American",
+      "mediterranean": "Mediterranean",
+      "vegetarian": "Vegetarian",
+      "korean": "Korean",
+      "indian": "Indian",
+      "french": "French",
+      "bbq": "BBQ",
+      "burgers": "Burgers",
+      "seafood": "Seafood",
+      "vietnamese": "Vietnamese",
+      "brunch": "Brunch"
+    },
+    "customSpotsHeading": "My local restaurants ({count})",
+    "hideCustomButton": "Hide",
+    "addCustomToggle": "+ Add local spots",
+    "customNamePlaceholder": "Enter a local restaurant name…",
+    "addSpotButton": "Add",
+    "bulkToggleButton": "Bulk paste list",
+    "bulkCloseButton": "Hide bulk paste",
+    "clearCustomButton": "Clear all",
+    "bulkPlaceholder": "Joe's Pizza\nSakura Sushi\nGreen Bowl Cafe",
+    "bulkImportButton": "Import lines",
+    "removeSpotAria": "Remove {name}",
+    "emptyWheel": "No matching restaurants. Loosen filters or clear recent history.",
+    "spinButton": "Spin Restaurant Wheel",
+    "spinningButton": "Spinning…",
+    "instantPickButton": "Instant Pick",
+    "bracketHeading": "1v1 Bracket Duel (up to 8 spots)",
+    "bracketStartButton": "Start Bracket Duel",
+    "bracketRestartButton": "New Bracket",
+    "bracketEmptyHint": "Pit up to 8 filtered restaurants head-to-head and click your favorite each round until one winner remains.",
+    "bracketChampionBadge": "Bracket Champion",
+    "bracketRoundProgress": "Round {round} · {remaining} spots remaining",
+    "bracketTiebreakerButton": "Random coin flip",
+    "bracketChooseThis": "Choose this spot →",
+    "vetoHeading": "5-2-1 Group Veto Mode",
+    "vetoStartButton": "Deal 5 Options",
+    "vetoRedealButton": "Redeal 5",
+    "vetoEmptyHint": "Deal 5 unbiased restaurants, veto 3 spots the group dislikes, then pick the final winner from the last 2.",
+    "vetoPhaseTrim": "Step 2: Veto down to 2 finalists ({remaining} left)",
+    "vetoPhaseFinal": "Step 3: Pick 1 final winner from the last 2!",
+    "vetoPhaseDone": "Final restaurant selected!",
+    "vetoAutoDropButton": "Randomly veto 1",
+    "vetoRandomFinalButton": "Random final pick",
+    "vetoButton": "Veto",
+    "vetoUndoButton": "Undo",
+    "vetoSelectFinalButton": "Pick Winner",
+    "resultLabel": "Tonight's Pick",
+    "copyButton": "Copy",
+    "copiedButton": "Copied!",
+    "emptyResultHint": "Spin the wheel, finish a bracket duel, or complete a 5-2-1 veto to lock in your restaurant.",
+    "historyHeading": "Recent picks ({count})",
+    "clearHistoryButton": "Reset history",
+    "errorEmptySpot": "Enter at least one restaurant name first.",
+    "errorMaxSpots": "You can save up to {max} custom local restaurants.",
+    "errorNoMatches": "No restaurants match your current filters. Clear a filter or reset recent history.",
+    "errorNeedTwoForDuel": "At least 2 matching restaurants are required to start a Bracket Duel.",
+    "errorNeedTwoForVeto": "At least 2 matching restaurants are required to start 5-2-1 Veto mode.",
+    "spots": {
+      "chineseNoodle": "Hand-Pulled Noodle House",
+      "chineseHotpot": "Sichuan Hotpot & Dim Sum",
+      "japaneseRamen": "Tonkotsu Ramen Bar",
+      "japaneseSushi": "Omakase Sushi Counter",
+      "italianPizza": "Wood-Fired Neapolitan Pizzeria",
+      "italianTrattoria": "Handmade Pasta Trattoria",
+      "mexicanTaqueria": "Street Taco Taqueria",
+      "mexicanCantina": "Oaxacan Cantina & Grill",
+      "thaiStreet": "Bangkok Street Noodle Shop",
+      "thaiKitchen": "Royal Thai Curry Kitchen",
+      "americanDiner": "Classic All-Day Diner",
+      "americanSteakhouse": "Dry-Aged Steakhouse",
+      "mediterraneanFalafel": "Falafel & Shawarma Wrap Bar",
+      "mediterraneanGrill": "Aegean Mezze & Charcoal Grill",
+      "veggieBowl": "Harvest Grain & Salad Bowl",
+      "veggieBistro": "Seasonal Plant-Based Bistro",
+      "koreanBibimbap": "Stone-Pot Bibimbap Kitchen",
+      "koreanBbq": "Tabletop Korean BBQ House",
+      "indianCurry": "North Indian Curry & Naan",
+      "indianTandoori": "Clay-Oven Tandoori Grill",
+      "frenchCreperie": "Breton Galette & Creperie",
+      "frenchBistro": "Neighborhood Parisian Bistro",
+      "bbqSmokehouse": "Hickory Pit Smokehouse",
+      "bbqSkewer": "Charcoal Skewer BBQ Bar",
+      "burgerJoint": "Smashed Cheeseburger Joint",
+      "craftBurger": "Craft Brioche Burger Gastropub",
+      "seafoodPoke": "Fresh Island Poke Bar",
+      "seafoodOyster": "Coastal Oyster & Grill House",
+      "vietPho": "Slow-Simmered Pho Noodle Bar",
+      "vietBanhMi": "Crispy Banh Mi & Roll Cafe",
+      "brunchCafe": "Sunny Weekend Brunch Cafe",
+      "brunchBakery": "Artisan Sourdough Bakery Cafe"
+    }
+  }
+}

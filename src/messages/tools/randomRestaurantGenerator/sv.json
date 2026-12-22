@@ -1,0 +1,320 @@
+{
+  "name": "Slumpmässig Restaurangväljare",
+  "summary": "Filtrera 16 kök, 3 prisklasser, 4 matstilar och 5 kostval och välj matställe via lyckohjul, 1-mot-1-turnering eller 5-2-1-veto.",
+  "seoKeywords": {
+    "primary": "slumpmässig restaurangväljare",
+    "secondary": [
+      "restaurang lyckohjul",
+      "var ska vi äta",
+      "middagsbeslutare",
+      "5-2-1 restaurangregel"
+    ]
+  },
+  "meta": {
+    "title": "Slumpmässig Restaurangväljare — Restaurang Lyckohjul",
+    "description": "Gratis slumpmässig restaurangväljare med 16 kök, 3 budgetnivåer, 1v1-duell och privata lokala länkar. Svara direkt på var ska vi äta helt utan GPS-spårning."
+  },
+  "title": "Slumpmässig Restaurangväljare",
+  "subtitle": "Kombinera 16 kök, budgetnivåer, serveringssätt och kostval med dina lokala favoritställen och avgör rättvist med lyckohjul, 1v1-duell eller 5-2-1-gruppveto.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Slumpmässig Restaurangväljare",
+    "howTo": "Så Använder du Restaurang Lyckohjul",
+    "useCases": "Var Ska Vi Äta & Middagsbeslutare i Vardagen",
+    "faq": "Vanliga Frågor om 5-2-1 Restaurangregel och Slump"
+  },
+  "directAnswer": "En slumpmässig restaurangväljare utser matställe bland 16 kök, 3 budgetnivåer, 4 matstilar och 5 kostfilter med webbläsarlokal Web Crypto-slump. Lägg in upp till 40 egna lokala favoriter, snurra det visuella hjulet, kör en utslagsturnering med 8 ställen eller använd 5-2-1-gruppveto helt utan GPS-insamling eller serveruppladdning.",
+  "features": [
+    "Realtidsfiltrering med snitt över 16 kök, 3 budgetnivåer ($ till $$$), 4 matstilar och 5 kostpreferenser",
+    "Tre interaktiva lägen: animerat SVG-lyckohjul, 1-mot-1-turnering med upp till 8 ställen och 5-2-1-gruppveto",
+    "Egen lokal restauranglista med enkel inmatning och massinklistring upp till 40 ställen sparade i localStorage",
+    "Automatisk uteslutning av de 20 senaste vinnarna så du slipper hamna på gårdagens restaurang igen",
+    "Privat #restaurant=-hashlänk som fångas före analysskript och körs till 100 % lokalt i webbläsaren"
+  ],
+  "quickFacts": [
+    {
+      "label": "Filtermatris",
+      "value": "16 kök · 3 budgetar · 4 stilar · 5 kostval"
+    },
+    {
+      "label": "Beslutslägen",
+      "value": "3 lägen (Hjul, 1v1-Duell, 5-2-1-Veto)"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto rejection sampling + Fisher-Yates"
+    },
+    {
+      "label": "Integritet",
+      "value": "0 serveruppladdningar · #restaurant=-länkar"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj kök, budget, matstil och kostfilter",
+      "description": "Kombinera valfritt bland 16 kök, budget $ till $$$, äta på plats eller hämtmat samt taggar som veganskt eller glutenfritt. Öppna Mina Ställen för att lägga in lokala favoriter."
+    },
+    {
+      "title": "Välj Lyckohjul, 1v1-Duell eller 5-2-1-Veto",
+      "description": "Snurra hjulet för snabba opartiska val, starta en utslagsturnering med 8 kandidater för roliga gruppval eller dela ut 5 alternativ för samarbetande 5-2-1-gallring."
+    },
+    {
+      "title": "Uteslut historik och dela menyn privat",
+      "description": "Behåll historikuteslutning aktiverad för att undvika upprepningar. Klicka på Dela Menylänk för att kopiera en lokal hash-URL som återställer din lista hos vänner."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Eget restaurang lyckohjul för kompisgäng",
+      "description": "Klistra in gängets lokala favoritkrogar i listan, byt källa till Mina Ställen och snurra hjulet så ingen behöver ta skulden för kvällens val."
+    },
+    {
+      "title": "Snabbt svar på var ska vi äta under lunchrasten",
+      "description": "Filtrera på $-budget, snabbservering eller hämtmat och vegetariska eller fettsnåla val samt uteslut gårdagens lunchställe för ett beslut på sekunder."
+    },
+    {
+      "title": "Middagsbeslutare för veliga par på dejtkvällen",
+      "description": "Slipp en halvtimme av menybläddrande genom att filtrera $$- eller $$$-restauranger på plats och spela en snabb 1v1-duell tills en tydlig vinnare återstår."
+    },
+    {
+      "title": "Gruppmiddagar med 5-2-1 restaurangregel",
+      "description": "Dela ut 5 opartiska kandidater från din filtrerade lista, låt sällskapet lägga veto på 3 oönskade ställen och utse vinnaren bland de 2 finalisterna."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer en slumpmässig restaurangväljare helt opartiska val?",
+      "answer": "Rejection sampling via window.crypto.getRandomValues() styr varje hjulsnurr, turneringsblandning och 5-2-1-utdelning. Till skillnad från Math.random() tas modulobias bort så alla n matchande ställen får exakt 1/n sannolikhet."
+    },
+    {
+      "question": "Hur löser 5-2-1 restaurangregel låsningar i matgrupper?",
+      "answer": "En 5-2-1 restaurangregel delar upp beslutet i tre steg: lotta fram 5 kandidater, stryk 3 oönskade ställen med veto ner till 2 finalister och välj slutligen 1 vinnare utan långdragna diskussioner."
+    },
+    {
+      "question": "Kan jag lägga till egna lokala restauranger och dela listan?",
+      "answer": "Listredigeraren stöder både enskild inmatning och radvis inklistring av upp till 40 ställen i localStorage. Delningsknappen kodar lista och filter i en #restaurant=-hashlänk som återställs lokalt utan server."
+    },
+    {
+      "question": "Hur fungerar filtreringen när flera taggar markeras samtidigt?",
+      "answer": "Realtidsfiltret matchar restauranger som uppfyller minst ett valt kök, budget och matstil samtidigt som varje markerat kostkrav måste vara uppfyllt parallellt."
+    },
+    {
+      "question": "Hur undviker historikuteslutning att gårdagens restaurang kommer upp igen?",
+      "answer": "Lokal dubblettkontroll sparar upp till 20 senaste vinnare i localStorage och filtrerar bort dem före nästa snurr. Avmarkera rutan eller rensa historiken för att ta tillbaka alla ställen direkt."
+    },
+    {
+      "question": "Samlar sidan in min GPS-position eller privata restauranglista?",
+      "answer": "Inga GPS-koordinater, IP-uppslag eller egna restaurangnamn lämnar någonsin din webbläsare. All filtrering, Fisher-Yates-blandning och avkodning av delningslänkar körs helt lokalt i minnet."
+    }
+  ],
+  "guide": {
+    "title": "Guide till 3 Beslutslägen och 5-2-1 Restaurangregel",
+    "intro": "Bakom denna slumpmässig restaurangväljare finns ett realtidsfilter kombinerat med Web Crypto rejection sampling och Fisher-Yates-blandning. Jämför de tre lägena efter gruppstorlek nedan.",
+    "matrixTitle": "Matris för 3 Matbeslutslägen samt Kök- och Budgetfilter",
+    "colMode": "Beslutsläge",
+    "colGroupSize": "Gruppstorlek",
+    "colFilters": "Filterdimensioner",
+    "colAntiDeadlock": "Låsningsförebyggande",
+    "colBestFor": "Bästa Scenario",
+    "matrixRows": {
+      "wheel": {
+        "mode": "Lyckohjul (Ren Slump)",
+        "groupSize": "1–4 personer",
+        "filters": "16 kök × 3 budgetar × 4 stilar × 5 kostval",
+        "antiDeadlock": "Direkt 1/n-snurr + historikuteslutning",
+        "bestFor": "Sololuncher, snabb hämtmat och utslagsröst"
+      },
+      "veto": {
+        "mode": "5-2-1 Gruppveto",
+        "groupSize": "2–6 personer",
+        "filters": "Filtrerat urval eller egen lokal lista",
+        "antiDeadlock": "Dela ut 5 → stryk 3 med veto → välj 1 av 2",
+        "bestFor": "Dejtkvällar och kompisgäng med olika smak"
+      },
+      "bracket": {
+        "mode": "1v1-Utslagsduell",
+        "groupSize": "2–12 personer",
+        "filters": "Upp till 8 blandade utmanare + favoriter",
+        "antiDeadlock": "Direktdueller med kryptografisk slantsingling",
+        "bestFor": "Teammiddagar, födelsedagar och större sällskap"
+      }
+    },
+    "compareTitle": "Ren Slump vs 5-2-1-Veto vs Lokalt Hjul per Grupptyp",
+    "compareIntro": "Olika sällskap prioriterar hastighet och samsyn olika. Jämför effektivitet och nöjdhet mellan ren slump, 5-2-1-veto och eget lokalt hjul för par, vänner och team.",
+    "compareColScenario": "Matgrupp",
+    "compareColPureRandom": "Rent Enkelval",
+    "compareColVeto": "5-2-1-Vetoval",
+    "compareColCustomWheel": "Eget Lokalt Hjul",
+    "compareRows": {
+      "couples": {
+        "label": "Par (2 personer)",
+        "pureRandom": "Snabbast under 10 sekunder, men omval kan ske om ena parten säger nej",
+        "veto": "Högst nöjdhet: partner A bantar 5 till 2 och partner B väljer slutdestinationen",
+        "customWheel": "Utmärkt för att rotera 6–10 favoritkrogar i området med historikskydd"
+      },
+      "friends": {
+        "label": "Vängrupper (3–6 personer)",
+        "pureRandom": "Smidigt i food courts, svagare när kostrestriktioner krockar",
+        "veto": "Balanserad samsyn: alla rensar bort nej-alternativ före de 2 finalisterna",
+        "customWheel": "Engagerande när #restaurant=-länken visar exakt samma hjul för alla"
+      },
+      "teams": {
+        "label": "Kontor & Team (6+ personer)",
+        "pureRandom": "Kräver tydliga förfilter för budget, gruppservering och kostkrav",
+        "veto": "Smidigt när arrangören drar 5 godkända ställen och gruppen röstar bort 3",
+        "customWheel": "Mest praktiskt för fredagsluncher med en delad företagslista"
+      }
+    },
+    "algorithmTitle": "Opartiskt Urval och 5-2-1-Snittpipeline",
+    "algorithmBody": "Varje dragning skär aktiva filter för kök, budget, matstil och kostval samt tar bort senaste vinnare. Hjulet drar 1 index med rejection sampling medan 5-2-1 och 8-ställesturneringar använder Fisher-Yates för exakt 1/n-chans.",
+    "stepLabelDeal": "Vetotratt",
+    "stepLabelUniform": "Lika Chans",
+    "stepLabelCuisines": "Kärnmatris",
+    "privacyTitle": "Web Crypto & 100 % Lokal Integritet utan Uppladdning",
+    "privacyBody": "All slumpgenerering sker lokalt med window.crypto.getRandomValues() i webbläsarens minne. Din lokala restauranglista når aldrig en server, ingen GPS begärs och #restaurant=-fragmentet rensas innan analysskript körs.",
+    "relatedToolsPrompt": "Utforska fler mat- och beslutsverktyg:",
+    "linkFoodGenerator": "Slumpmässig Matgenerator",
+    "linkMealGenerator": "Slumpmässig Måltidsgenerator",
+    "linkDecisionMaker": "Slumpmässig Beslutsfattare",
+    "linkSpinWheel": "Online Lyckohjul"
+  },
+  "ui": {
+    "modeTabsAria": "Beslutslägen för restaurang",
+    "modes": {
+      "wheel": "Lyckohjul",
+      "bracket": "1v1-Duell",
+      "veto": "5-2-1-Veto"
+    },
+    "sources": {
+      "all": "Alla",
+      "builtin": "Urval",
+      "custom": "Mina Ställen"
+    },
+    "shareButton": "Dela Menylänk",
+    "shareCopied": "Länk Kopierad!",
+    "shareRestoredBanner": "Delad restauranglista och filter återställdes privat i din webbläsare.",
+    "poolCount": "{active} aktiva ställen ({total} matchar filter)",
+    "resetFilters": "Nollställ filter",
+    "excludeHistoryLabel": "Uteslut senaste valen (undvik upprepning)",
+    "budgetLabel": "Budget per person",
+    "budgets": {
+      "low": "Budget",
+      "mid": "Mellan",
+      "high": "Lyx"
+    },
+    "styleLabel": "Serveringssätt",
+    "styles": {
+      "dineIn": "På plats",
+      "takeout": "Hämtmat",
+      "fastCasual": "Snabbt",
+      "groupDining": "För grupper"
+    },
+    "dietaryLabel": "Kostpreferenser",
+    "dietary": {
+      "glutenFree": "Glutenfritt",
+      "vegan": "Veganskt",
+      "vegetarian": "Vegetariskt",
+      "halalFriendly": "Halalvänligt",
+      "lowFat": "Fettsnålt"
+    },
+    "cuisineLabel": "Kök (16)",
+    "allCuisinesButton": "Rensa kök",
+    "cuisines": {
+      "chinese": "Kinesiskt",
+      "japanese": "Japanskt",
+      "italian": "Italienskt",
+      "mexican": "Mexikanskt",
+      "thai": "Thailändskt",
+      "american": "Amerikanskt",
+      "mediterranean": "Medelhavet",
+      "vegetarian": "Vegetariskt",
+      "korean": "Koreanskt",
+      "indian": "Indiskt",
+      "french": "Franskt",
+      "bbq": "BBQ & Grill",
+      "burgers": "Burgare",
+      "seafood": "Skaldjur & Fisk",
+      "vietnamese": "Vietnamesiskt",
+      "brunch": "Brunch"
+    },
+    "customSpotsHeading": "Mina lokala restauranger ({count})",
+    "hideCustomButton": "Dölj",
+    "addCustomToggle": "+ Lägg till ställen",
+    "customNamePlaceholder": "Ange ett restaurangnamn…",
+    "addSpotButton": "Lägg till",
+    "bulkToggleButton": "Klistra in lista",
+    "bulkCloseButton": "Stäng inklistring",
+    "clearCustomButton": "Rensa allt",
+    "bulkPlaceholder": "Hörnpizzerian\nSakura Sushi\nGröna Skålen Café",
+    "bulkImportButton": "Importera rader",
+    "removeSpotAria": "Ta bort {name}",
+    "emptyWheel": "Inga matchande restauranger. Lätta på filtren eller rensa historiken.",
+    "spinButton": "Snurra Restauranghjulet",
+    "spinningButton": "Snurrar…",
+    "instantPickButton": "Snabbval",
+    "bracketHeading": "1v1-Duell (upp till 8 ställen)",
+    "bracketStartButton": "Starta 1v1-Duell",
+    "bracketRestartButton": "Ny Turnering",
+    "bracketEmptyHint": "Ställ upp till 8 filtrerade restauranger mot varandra och klicka på din favorit varje runda tills en vinnare står kvar.",
+    "bracketChampionBadge": "Turneringsvinnare",
+    "bracketRoundProgress": "Runda {round} · {remaining} ställen kvar",
+    "bracketTiebreakerButton": "Slumpmässig slantsingling",
+    "bracketChooseThis": "Välj detta ställe →",
+    "vetoHeading": "5-2-1 Gruppveto",
+    "vetoStartButton": "Dela ut 5 Alternativ",
+    "vetoRedealButton": "Dela ut 5 Nya",
+    "vetoEmptyHint": "Dela ut 5 opartiska restauranger, lägg veto på 3 ställen gruppen inte vill ha och välj vinnaren bland de sista 2.",
+    "vetoPhaseTrim": "Steg 2: Lägg veto tills 2 finalister återstår ({remaining} kvar)",
+    "vetoPhaseFinal": "Steg 3: Välj 1 slutvinnare bland de sista 2!",
+    "vetoPhaseDone": "Slutlig restaurang vald!",
+    "vetoAutoDropButton": "Slumpa 1 veto",
+    "vetoRandomFinalButton": "Slumpa vinnare",
+    "vetoButton": "Veto",
+    "vetoUndoButton": "Ångra",
+    "vetoSelectFinalButton": "Välj Vinnare",
+    "resultLabel": "Kvällens Val",
+    "copyButton": "Kopiera",
+    "copiedButton": "Kopierat!",
+    "emptyResultHint": "Snurra hjulet, avsluta en 1v1-duell eller slutför 5-2-1-vetot för att spika din restaurang.",
+    "historyHeading": "Senaste valen ({count})",
+    "clearHistoryButton": "Rensa historik",
+    "errorEmptySpot": "Ange minst ett restaurangnamn först.",
+    "errorMaxSpots": "Du kan spara upp till {max} egna lokala restauranger.",
+    "errorNoMatches": "Inga restauranger matchar dina nuvarande filter. Justera filtren eller rensa historiken.",
+    "errorNeedTwoForDuel": "Minst 2 matchande restauranger krävs för att starta en 1v1-duell.",
+    "errorNeedTwoForVeto": "Minst 2 matchande restauranger krävs för att starta 5-2-1-veto.",
+    "spots": {
+      "chineseNoodle": "Handdragna Nudlar & Dim Sum",
+      "chineseHotpot": "Sichuan Hotpot & Tehus",
+      "japaneseRamen": "Tonkotsu Ramenbar",
+      "japaneseSushi": "Omakase Sushibar",
+      "italianPizza": "Vedugnsbakad Napolitansk Pizzeria",
+      "italianTrattoria": "Handgjord Pasta Trattoria",
+      "mexicanTaqueria": "Street Taco Taqueria",
+      "mexicanCantina": "Oaxaca Cantina & Grill",
+      "thaiStreet": "Bangkok Street Nudelhak",
+      "thaiKitchen": "Thailändskt Currykök",
+      "americanDiner": "Klassisk All-Day Diner",
+      "americanSteakhouse": "Hängmörat Steakhouse",
+      "mediterraneanFalafel": "Falafel & Shawarmabar",
+      "mediterraneanGrill": "Egeisk Mezze & Kolgrill",
+      "veggieBowl": "Gryn- & Salladsbowlbar",
+      "veggieBistro": "Säsongsbetonad Växtbaserad Bistro",
+      "koreanBibimbap": "Stengryta Bibimbap-kök",
+      "koreanBbq": "Koreansk Bordsgrill BBQ",
+      "indianCurry": "Nordindisk Curry & Naan",
+      "indianTandoori": "Lerugns-Tandoorigrill",
+      "frenchCreperie": "Bretonsk Galette & Crêperie",
+      "frenchBistro": "Kvartersbistro i Parisstil",
+      "bbqSmokehouse": "Hickory BBQ Smokehouse",
+      "bbqSkewer": "Kolgrillad Spettbar",
+      "burgerJoint": "Smashed Cheeseburger-hak",
+      "craftBurger": "Hantverksburgare på Brioche",
+      "seafoodPoke": "Fräsch Ö-Pokebar",
+      "seafoodOyster": "Kustnära Ostron- & Fiskgrill",
+      "vietPho": "Långkokt Pho-nudelbar",
+      "vietBanhMi": "Krispigt Banh Mi-kafé",
+      "brunchCafe": "Soligt Helgbrunchkafé",
+      "brunchBakery": "Surdegsbageri & Kafé"
+    }
+  }
+}

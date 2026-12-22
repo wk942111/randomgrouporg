@@ -1,0 +1,320 @@
+{
+  "name": "Générateur de Restaurant",
+  "summary": "Filtrez 16 cuisines, 3 budgets, 4 styles et 5 régimes, puis décidez où manger via la roue, un tournoi 1v1 ou le veto collaboratif 5-2-1.",
+  "seoKeywords": {
+    "primary": "générateur de restaurant",
+    "secondary": [
+      "roue des restaurants",
+      "où manger ce soir",
+      "choix de dîner",
+      "règle 5-2-1 restaurant"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Restaurant — Roue des Restaurants en Ligne",
+    "description": "Générateur de restaurant gratuit avec 16 cuisines, 3 budgets, roue des restaurants, duel 1v1 et liens locaux privés. Trouvez où manger ce soir sans suivi GPS."
+  },
+  "title": "Générateur de Restaurant",
+  "subtitle": "Combinez 16 cuisines, gammes de prix, styles de repas et régimes alimentaires avec vos adresses locales, puis tranchez équitablement par roue, duel 1v1 ou veto 5-2-1.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de Restaurant",
+    "howTo": "Comment Utiliser la Roue des Restaurants",
+    "useCases": "Où Manger ce Soir et Usages de Choix de Dîner",
+    "faq": "Questions sur la Règle 5-2-1 Restaurant et le Tirage"
+  },
+  "directAnswer": "Un générateur de restaurant choisit où manger parmi 16 cuisines, 3 tranches de budget, 4 styles de repas et 5 filtres alimentaires grâce à l'aléatoire Web Crypto local du navigateur. Lancez la roue visuelle, jouez un tournoi éliminatoire à 8 adresses ou appliquez le mode veto 5-2-1 sans suivi GPS ni envoi serveur.",
+  "features": [
+    "Filtrage par intersection en temps réel sur 16 cuisines, 3 budgets ($ à $$$), 4 styles et 5 régimes alimentaires",
+    "Trois modes interactifs : Roue SVG animée, Tournoi 1v1 jusqu'à 8 candidats et Veto collaboratif 5-2-1",
+    "Éditeur d'adresses locales personnalisées avec ajout unitaire, collage groupé jusqu'à 40 lieux et sauvegarde localStorage",
+    "Exclusion automatique des 20 derniers gagnants pour ne jamais retomber sur le restaurant de la veille",
+    "Partage privé par fragment d'URL #restaurant= capturé avant les scripts analytiques et exécuté 100 % en local"
+  ],
+  "quickFacts": [
+    {
+      "label": "Matrice de Filtres",
+      "value": "16 cuisines · 3 budgets · 4 styles · 5 régimes"
+    },
+    {
+      "label": "Modes de Décision",
+      "value": "3 modes (Roue, Tournoi 1v1, Veto 5-2-1)"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Web Crypto échantillonnage par rejet + Fisher-Yates"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "0 envoi serveur · liens hash #restaurant="
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Réglez cuisine, budget, style et régimes",
+      "description": "Sélectionnez parmi 16 cuisines, budgets $ à $$$, sur place ou à emporter et options véganes ou sans gluten, ou ajoutez vos adresses locales."
+    },
+    {
+      "title": "Choisissez Roue, Tournoi 1v1 ou Veto 5-2-1",
+      "description": "Tournez la roue pour décider vite, lancez un tournoi à 8 adresses entre amis ou distribuez 5 choix pour le filtre 5-2-1."
+    },
+    {
+      "title": "Excluez l'historique et partagez en privé",
+      "description": "Gardez l'exclusion des tirages récents active pour varier et copiez le lien hash local afin de partager votre liste."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Roue des restaurants locale pour groupes d'amis",
+      "description": "Collez les adresses favorites de la bande, passez sur Mes Adresses et lancez la roue sans faire porter le choix à une seule personne."
+    },
+    {
+      "title": "Trouver où manger ce soir ou le midi en secondes",
+      "description": "Filtrez par budget $, rapide ou à emporter et régimes, tout en excluant le lieu d'hier pour trancher immédiatement."
+    },
+    {
+      "title": "Aide au choix de dîner pour couples indécis",
+      "description": "Filtrez des tables $$ ou $$$ sur place et jouez un tournoi 1v1 rapide jusqu'au restaurant vainqueur."
+    },
+    {
+      "title": "Sorties en groupe grâce à la règle 5-2-1 restaurant",
+      "description": "Distribuez 5 candidats impartiaux, posez 3 vetos sur les lieux écartés et choisissez parmi les 2 finalistes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment le générateur de restaurant garantit-il un tirage sans biais ?",
+      "answer": "L'échantillonnage par rejet basé sur window.crypto.getRandomValues() pilote chaque rotation de roue, mélange de tournoi et tirage 5-2-1. Contrairement à Math.random(), il supprime le biais modulo et assure une probabilité exacte de 1/n aux n adresses."
+    },
+    {
+      "question": "Comment la règle 5-2-1 restaurant évite-t-elle les blocages en groupe ?",
+      "answer": "La règle 5-2-1 restaurant réduit les options en trois étapes structurées : tirer 5 adresses au hasard, poser 3 vetos pour ne garder que 2 finalistes, puis laisser le dernier décideur ou le hasard désigner le gagnant."
+    },
+    {
+      "question": "Puis-je enregistrer mes restaurants de quartier et partager ma liste ?",
+      "answer": "L'éditeur local accepte l'ajout ligne par ligne ou en bloc jusqu'à 40 restaurants enregistrés dans localStorage. Le bouton de partage encode votre liste et vos filtres dans un hash #restaurant= restauré sans serveur."
+    },
+    {
+      "question": "Comment fonctionne le filtre multicritère avec plusieurs tags actifs ?",
+      "answer": "Le filtrage par intersection retient les restaurants correspondant au moins à une cuisine, un budget et un style cochés, tout en exigeant que chaque restriction alimentaire sélectionnée soit respectée simultanément."
+    },
+    {
+      "question": "Comment l'exclusion d'historique empêche-t-elle de répéter le repas d'hier ?",
+      "answer": "La déduplication locale conserve les 20 derniers restaurants sélectionnés dans localStorage et les retire automatiquement avant chaque tirage. Réinitialiser l'historique ou décocher l'option réintègre aussitôt toutes les adresses."
+    },
+    {
+      "question": "Mes coordonnées GPS ou ma liste privée de restaurants sont-elles collectées ?",
+      "answer": "Aucune position GPS, requête IP ou adresse personnelle ne quitte votre navigateur. L'ensemble du filtrage, du mélange Fisher-Yates et du décodage de lien privé s'exécute uniquement en mémoire locale."
+    }
+  ],
+  "guide": {
+    "title": "Guide des 3 Modes de Décision et Règle 5-2-1 Restaurant",
+    "intro": "Derrière ce générateur de restaurant fonctionne un filtre d'intersection en temps réel associé à l'échantillonnage par rejet Web Crypto et au mélange Fisher-Yates. Comparez les trois méthodes selon votre tablée.",
+    "matrixTitle": "Matrice des 3 Modes de Décision et Filtres Cuisine-Budget",
+    "colMode": "Mode de Décision",
+    "colGroupSize": "Taille du Groupe",
+    "colFilters": "Dimensions de Filtre",
+    "colAntiDeadlock": "Mécanisme Anti-Blocage",
+    "colBestFor": "Meilleur Contexte",
+    "matrixRows": {
+      "wheel": {
+        "mode": "Roue (Hasard Pur)",
+        "groupSize": "1–4 personnes",
+        "filters": "16 cuisines × 3 budgets × 4 styles × 5 régimes",
+        "antiDeadlock": "Tirage instantané 1/n + exclusion d'historique",
+        "bestFor": "Déjeuners solo, vente à emporter et départages"
+      },
+      "veto": {
+        "mode": "Mode Veto 5-2-1",
+        "groupSize": "2–6 personnes",
+        "filters": "Base filtrée ou liste locale personnalisée",
+        "antiDeadlock": "Tirer 5 → vetoter 3 lieux → choisir 1 sur 2",
+        "bestFor": "Soirées en couple et amis aux goûts exigeants"
+      },
+      "bracket": {
+        "mode": "Tournoi 1v1 Éliminatoire",
+        "groupSize": "2–12 personnes",
+        "filters": "Jusqu'à 8 candidats mélangés + favoris",
+        "antiDeadlock": "Duels directs avec pile ou face cryptographique",
+        "bestFor": "Sorties d'équipe, anniversaires et grands groupes"
+      }
+    },
+    "compareTitle": "Hasard Pur vs Veto 5-2-1 vs Roue Locale selon le Groupe",
+    "compareIntro": "Comparez rapidité et satisfaction du tirage pur, du veto 5-2-1 et de la roue locale pour couples, amis et collègues.",
+    "compareColScenario": "Groupe",
+    "compareColPureRandom": "Tirage Pur",
+    "compareColVeto": "Veto 5-2-1",
+    "compareColCustomWheel": "Roue Locale",
+    "compareRows": {
+      "couples": {
+        "label": "Couples (2)",
+        "pureRandom": "Rapide sous 10s, parfois un second tour nécessaire",
+        "veto": "Satisfaction maximale : A réduit 5 à 2 et B tranche",
+        "customWheel": "Idéal pour alterner 6–10 adresses sans doublons"
+      },
+      "friends": {
+        "label": "Amis (3–6)",
+        "pureRandom": "Pratique en food-court, moins adapté aux régimes stricts",
+        "veto": "Consensus équilibré en retirant d'abord les refus",
+        "customWheel": "Convivial via le lien #restaurant= partagé"
+      },
+      "teams": {
+        "label": "Équipes (6+)",
+        "pureRandom": "Demande de fixer budget, groupes et régimes avant",
+        "veto": "L'organisateur tire 5 adresses et l'équipe en élimine 3",
+        "customWheel": "Idéal pour les déjeuners du vendredi au bureau"
+      }
+    },
+    "algorithmTitle": "Sélection Impartiale et Pipeline d'Intersection 5-2-1",
+    "algorithmBody": "Avant chaque tirage, le moteur croise cuisine, budget, style et régimes puis retire les gagnants récents. La roue tire 1 indice par échantillonnage par rejet, tandis que le 5-2-1 et le tournoi à 8 places utilisent Fisher-Yates pour garantir une cote exacte de 1/n.",
+    "stepLabelDeal": "Entonnoir Veto",
+    "stepLabelUniform": "Équiprobabilité",
+    "stepLabelCuisines": "Matrice Clé",
+    "privacyTitle": "Web Crypto et Confidentialité Locale Zéro Envoi",
+    "privacyBody": "Tout tirage s'appuie localement sur window.crypto.getRandomValues() en mémoire navigateur. Votre carnet d'adresses ne touche jamais de serveur, aucune géolocalisation GPS n'est demandée et le hash #restaurant= est isolé avant les scripts analytiques.",
+    "relatedToolsPrompt": "Découvrez d'autres outils repas et décision :",
+    "linkFoodGenerator": "Générateur de Plats Aléatoires",
+    "linkMealGenerator": "Générateur de Repas",
+    "linkDecisionMaker": "Décideur Aléatoire",
+    "linkSpinWheel": "Roue de la Chance"
+  },
+  "ui": {
+    "modeTabsAria": "Modes de décision restaurant",
+    "modes": {
+      "wheel": "Roue",
+      "bracket": "Tournoi 1v1",
+      "veto": "Veto 5-2-1"
+    },
+    "sources": {
+      "all": "Tous",
+      "builtin": "Catalogue",
+      "custom": "Mes Adresses"
+    },
+    "shareButton": "Partager le Lien",
+    "shareCopied": "Lien Copié !",
+    "shareRestoredBanner": "Liste partagée et filtres restaurés en privé dans votre navigateur.",
+    "poolCount": "{active} adresses actives ({total} filtrées)",
+    "resetFilters": "Réinitialiser",
+    "excludeHistoryLabel": "Exclure les tirages récents (éviter doublons)",
+    "budgetLabel": "Budget par personne",
+    "budgets": {
+      "low": "Petit prix",
+      "mid": "Moyen",
+      "high": "Gastronomique"
+    },
+    "styleLabel": "Style de repas",
+    "styles": {
+      "dineIn": "Sur place",
+      "takeout": "À emporter",
+      "fastCasual": "Rapide",
+      "groupDining": "En groupe"
+    },
+    "dietaryLabel": "Préférences alimentaires",
+    "dietary": {
+      "glutenFree": "Sans gluten",
+      "vegan": "Végan",
+      "vegetarian": "Végétarien",
+      "halalFriendly": "Halal",
+      "lowFat": "Léger"
+    },
+    "cuisineLabel": "Cuisines (16)",
+    "allCuisinesButton": "Effacer cuisines",
+    "cuisines": {
+      "chinese": "Chinoise",
+      "japanese": "Japonaise",
+      "italian": "Italienne",
+      "mexican": "Mexicaine",
+      "thai": "Thaïlandaise",
+      "american": "Américaine",
+      "mediterranean": "Méditerranéenne",
+      "vegetarian": "Végétarienne",
+      "korean": "Coréenne",
+      "indian": "Indienne",
+      "french": "Française",
+      "bbq": "Barbecue",
+      "burgers": "Burgers",
+      "seafood": "Fruits de mer",
+      "vietnamese": "Vietnamienne",
+      "brunch": "Brunch"
+    },
+    "customSpotsHeading": "Mes restaurants locaux ({count})",
+    "hideCustomButton": "Masquer",
+    "addCustomToggle": "+ Ajouter des adresses",
+    "customNamePlaceholder": "Saisissez un nom de restaurant…",
+    "addSpotButton": "Ajouter",
+    "bulkToggleButton": "Coller une liste",
+    "bulkCloseButton": "Fermer le collage",
+    "clearCustomButton": "Tout effacer",
+    "bulkPlaceholder": "Pizzeria du Coin\nSakura Sushi\nBistrot Vert",
+    "bulkImportButton": "Importer",
+    "removeSpotAria": "Supprimer {name}",
+    "emptyWheel": "Aucun restaurant ne correspond. Élargissez les filtres ou videz l'historique.",
+    "spinButton": "Lancer la Roue",
+    "spinningButton": "Rotation…",
+    "instantPickButton": "Tirage Direct",
+    "bracketHeading": "Tournoi 1v1 (jusqu'à 8 adresses)",
+    "bracketStartButton": "Lancer le Tournoi",
+    "bracketRestartButton": "Nouveau Tournoi",
+    "bracketEmptyHint": "Opposez jusqu'à 8 restaurants filtrés en duel direct et cliquez sur votre préféré à chaque tour jusqu'au vainqueur.",
+    "bracketChampionBadge": "Vainqueur du Tournoi",
+    "bracketRoundProgress": "Tour {round} · {remaining} adresses restantes",
+    "bracketTiebreakerButton": "Pile ou face aléatoire",
+    "bracketChooseThis": "Choisir cette adresse →",
+    "vetoHeading": "Mode Veto Collaboratif 5-2-1",
+    "vetoStartButton": "Tirer 5 Options",
+    "vetoRedealButton": "Retirer 5 Options",
+    "vetoEmptyHint": "Tirez 5 restaurants au hasard, posez 3 vetos sur les lieux écartés puis choisissez le gagnant parmi les 2 derniers.",
+    "vetoPhaseTrim": "Étape 2 : Posez des vetos jusqu'à 2 finalistes ({remaining} restants)",
+    "vetoPhaseFinal": "Étape 3 : Choisissez le gagnant final parmi les 2 derniers !",
+    "vetoPhaseDone": "Restaurant final sélectionné !",
+    "vetoAutoDropButton": "Veto aléatoire (1)",
+    "vetoRandomFinalButton": "Trancher au hasard",
+    "vetoButton": "Veto",
+    "vetoUndoButton": "Annuler",
+    "vetoSelectFinalButton": "Valider",
+    "resultLabel": "Choix du Soir",
+    "copyButton": "Copier",
+    "copiedButton": "Copié !",
+    "emptyResultHint": "Lancez la roue, terminez un tournoi 1v1 ou validez un veto 5-2-1 pour arrêter votre choix.",
+    "historyHeading": "Tirages récents ({count})",
+    "clearHistoryButton": "Vider l'historique",
+    "errorEmptySpot": "Saisissez au moins un nom de restaurant.",
+    "errorMaxSpots": "Vous pouvez enregistrer jusqu'à {max} restaurants locaux.",
+    "errorNoMatches": "Aucun restaurant ne correspond aux filtres actuels. Ajustez les filtres ou videz l'historique.",
+    "errorNeedTwoForDuel": "Il faut au moins 2 restaurants correspondants pour lancer un tournoi 1v1.",
+    "errorNeedTwoForVeto": "Il faut au moins 2 restaurants correspondants pour lancer le mode Veto 5-2-1.",
+    "spots": {
+      "chineseNoodle": "Maison de Nouilles Tirées & Dim Sum",
+      "chineseHotpot": "Fondue Sichuan & Cuisine Chinoise",
+      "japaneseRamen": "Bar à Ramen Tonkotsu",
+      "japaneseSushi": "Comptoir Sushi Omakase",
+      "italianPizza": "Pizzeria Napolitaine au Feu de Bois",
+      "italianTrattoria": "Trattoria de Pâtes Fraîches",
+      "mexicanTaqueria": "Taqueria Tacos de Rue",
+      "mexicanCantina": "Cantina Mexicaine & Grill",
+      "thaiStreet": "Échoppe de Nouilles de Bangkok",
+      "thaiKitchen": "Cuisine Thaï au Curry",
+      "americanDiner": "Diner Américain Classique",
+      "americanSteakhouse": "Steakhouse Viandes Maturées",
+      "mediterraneanFalafel": "Comptoir Falafel & Shawarma",
+      "mediterraneanGrill": "Mezzé Égéen & Grill au Charbon",
+      "veggieBowl": "Bar à Bowls Céréales & Salades",
+      "veggieBistro": "Bistrot Végétal de Saison",
+      "koreanBibimbap": "Cuisine Bibimbap en Bol de Pierre",
+      "koreanBbq": "Barbecue Coréen sur Table",
+      "indianCurry": "Curry du Nord de l'Inde & Naan",
+      "indianTandoori": "Grill Tandoori au Four d'Argile",
+      "frenchCreperie": "Crêperie Bretonne & Galettes",
+      "frenchBistro": "Bistrot Parisien de Quartier",
+      "bbqSmokehouse": "Smokehouse Barbecue Fumé",
+      "bbqSkewer": "Bar à Brochettes au Charbon",
+      "burgerJoint": "Comptoir Smash Cheeseburger",
+      "craftBurger": "Gastropub Burger Brioché",
+      "seafoodPoke": "Poke Bar Poisson Frais",
+      "seafoodOyster": "Bar à Huîtres & Grillades Marines",
+      "vietPho": "Bar à Pho Mijoté",
+      "vietBanhMi": "Café Banh Mi Croustillant",
+      "brunchCafe": "Café Brunch du Week-End",
+      "brunchBakery": "Boulangerie Café au Levain"
+    }
+  }
+}
