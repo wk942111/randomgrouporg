@@ -1,0 +1,232 @@
+{
+  "name": "Pendu en ligne",
+  "summary": "Jouez au pendu en anglais avec 6 banques de mots thématiques, 6, 8 ou 10 erreurs autorisées, indices de fréquence et défis personnalisés encodés localement.",
+  "seoKeywords": {
+    "primary": "pendu en ligne",
+    "secondary": [
+      "jeu du pendu gratuit",
+      "créer un pendu",
+      "deviner un mot anglais",
+      "pendu en classe"
+    ]
+  },
+  "meta": {
+    "title": "Pendu en ligne — Jeu du pendu gratuit & Créer un pendu",
+    "description": "Testez ce pendu en ligne sur 6 banques thématiques avec 6 à 10 essais, indices de fréquence et mode créer un pendu codé localement dans votre navigateur."
+  },
+  "title": "Pendu en ligne",
+  "subtitle": "Devinez des mots anglais répartis en 6 catégories thématiques avec 6, 8 ou 10 erreurs autorisées, ou créez un défi privé encodé localement dans l'URL.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du pendu en ligne",
+    "howTo": "Comment jouer à ce jeu du pendu gratuit",
+    "useCases": "Deviner un mot anglais & pendu en classe",
+    "faq": "Créer un pendu & questions fréquentes"
+  },
+  "directAnswer": "Pendu en ligne vous permet de résoudre 156 mots anglais classés en 6 catégories avec 6, 8 ou 10 essais directement dans votre navigateur. Chaque tirage sans remise utilise window.crypto.getRandomValues(), tandis que le défi personnalisé encode le mot secret localement dans le fragment d'URL via privateHash sans aucun envoi serveur.",
+  "features": [
+    "Six banques de mots anglais (Animaux, Pays, Science, Cuisine, Quotidien et Académique) totalisant 156 entrées avec indices activables",
+    "Mélange Fisher-Yates sans remise alimenté par Web Crypto pour éviter toute répétition avant la fin d'une catégorie",
+    "Choix de 6, 8 ou 10 erreurs autorisées associé à un dessin SVG progressif qui s'adapte au palier choisi",
+    "Créateur de défi personnalisé encodant mot secret, indice et essais dans le fragment URL via privateHash sans serveur",
+    "Prise en charge du clavier physique A–Z, clavier tactile compact, indice de fréquence et suivi local des séries de victoires"
+  ],
+  "quickFacts": [
+    {
+      "label": "Banques de mots",
+      "value": "6 catégories · 156 mots anglais"
+    },
+    {
+      "label": "Paliers d'erreur",
+      "value": "6, 8 ou 10 essais autorisés"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Web Crypto Fisher-Yates + privateHash"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100 % local navigateur · 0 Ko envoyé"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisir une catégorie et le nombre d'essais",
+      "description": "Sélectionnez une des 6 catégories ou mélangez les 156 mots, puis réglez 6, 8 ou 10 erreurs."
+    },
+    {
+      "title": "Proposer des lettres au clavier ou à l'écran",
+      "description": "Tapez A–Z ou appuyez sur les touches tactiles. Affichez l'indice ou activez l'indice de fréquence."
+    },
+    {
+      "title": "Générer et partager un défi personnalisé",
+      "description": "Ouvrez Défi personnalisé, saisissez un mot secret avec indice facultatif et copiez le lien local sans serveur."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Jeu du pendu gratuit pour réviser son vocabulaire solo",
+      "description": "Entraînez votre orthographe anglaise sur des mots courants, scientifiques et académiques avec suivi local."
+    },
+    {
+      "title": "Pendu en classe pour les cours d'anglais et d'ESL",
+      "description": "Projetez la grille avec 8 ou 10 essais et l'indice afin d'analyser voyelles, digrammes et racines en groupe."
+    },
+    {
+      "title": "Créer un pendu personnalisé à partager entre amis",
+      "description": "Transformez révisions ou références privées en lien autonome masquant la réponse dans le fragment URL."
+    },
+    {
+      "title": "Deviner un mot anglais en brise-glace d'équipe à distance",
+      "description": "Animez des manches de 5 minutes en visio avec des liens personnalisés, sans inscription jusqu'à 320px."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce pendu en ligne évite-t-il les mots en double durant une partie ?",
+      "answer": "Les banques intégrées sont mélangées sans remise via Fisher-Yates et window.crypto.getRandomValues(). Aucun mot ne réapparaît avant la fin de la catégorie."
+    },
+    {
+      "question": "Comment les liens pour créer un pendu masquent-ils le mot sans serveur ?",
+      "answer": "Les liens encodent mot, indice et essais en base64url dans le fragment # de l'URL. À l'ouverture, privateHash capture et nettoie l'adresse avec zéro envoi."
+    },
+    {
+      "question": "Comment l'indice de fréquence choisit-il la lettre à révéler ?",
+      "answer": "L'indice de fréquence inspecte les lettres manquantes du mot et révèle la mieux classée du corpus anglais (E, T, A, O, I, N, S, H, R), au coût optionnel d'1 essai."
+    },
+    {
+      "question": "Que change le passage entre 6, 8 et 10 erreurs autorisées sur le dessin SVG ?",
+      "answer": "Le dessin SVG répartit ses étapes selon le palier : 6 trace six parties du corps, 8 ajoute traverse et visage, et 10 construit tout pas à pas."
+    },
+    {
+      "question": "Le jeu fonctionne-t-il au clavier physique ainsi que sur petit écran mobile ?",
+      "answer": "L'écouteur clavier capte A–Z automatiquement pendant le jeu et s'interrompt dans les formulaires. Sur mobile, le clavier à trois lignes tient jusqu'à 320px."
+    },
+    {
+      "question": "Mes mots personnalisés ou mes statistiques de victoires sont-ils envoyés à un serveur ?",
+      "answer": "Tout le mélange cryptographique, le décodage privateHash et les statistiques localStorage tournent à 100 % en local sans jamais quitter votre appareil."
+    }
+  ],
+  "guide": {
+    "title": "Fréquence des lettres anglaises & guide stratégique du pendu",
+    "intro": "Gagner régulièrement au pendu en ligne repose sur l'équilibre entre fréquence des lettres anglaises et longueur du mot. Consultez ci-dessous la matrice sur 3 paliers de longueur, la comparaison des ouvertures et la garantie de confidentialité locale.",
+    "tableTitle": "Fréquence des lettres anglaises et stratégie sur 3 paliers de longueur",
+    "colLength": "Longueur du mot",
+    "colTries": "Essais conseillés",
+    "colProbes": "Premières lettres",
+    "colAvgMoves": "Coups moyens",
+    "colAudience": "Public idéal",
+    "rows": {
+      "short": {
+        "length": "Court (4–5 lettres)",
+        "tries": "8–10 essais",
+        "probes": "A, E, O, S, R, T",
+        "avgMoves": "7 à 9 lettres proposées",
+        "audience": "Débutants ESL, enfants, échauffement rapide"
+      },
+      "medium": {
+        "length": "Standard (6–7 lettres)",
+        "tries": "6–8 essais",
+        "probes": "E, T, A, O, I, N",
+        "avgMoves": "6 à 8 lettres proposées",
+        "audience": "Jeu solo classique et soirées détendues"
+      },
+      "long": {
+        "length": "Long (8+ lettres)",
+        "tries": "6 essais",
+        "probes": "E, I, N, T, R, S",
+        "avgMoves": "5 à 7 lettres proposées",
+        "audience": "Vocabulaire académique et amateurs aguerris"
+      }
+    },
+    "strategyTitle": "Stratégie par fréquence de corpus (E/T/A/O/I/N) vs voyelles d'abord",
+    "strategyIntro": "Les mots courts cachent de nombreux pièges rimés partageant les mêmes voyelles (comme _A_E ou _O_E), tandis que les mots de 8 lettres et plus offrent des consonnes distinctives et affixes qui filtrent vite les candidats.",
+    "stratColDimension": "Critère comparé",
+    "stratColCorpus": "Fréquence corpus (E/T/A/O/I/N)",
+    "stratColVowel": "Voyelles d'abord (A/E/I/O/U)",
+    "stratRows": {
+      "order": {
+        "label": "Séquence d'ouverture",
+        "corpus": "Alterne voyelles majeures (E, A, O) et consonnes rentables (T, N, R, S)",
+        "vowel": "Teste les cinq voyelles A, E, I, O, U avant toute consonne"
+      },
+      "shortWords": {
+        "label": "Mots courts (4–5 lettres)",
+        "corpus": "Nettement supérieur : verrouille tôt la charpente consonantique sans gaspiller d'essais sur U ou I",
+        "vowel": "Perd souvent 2 à 3 essais sur des voyelles absentes, laissant trop peu de marge face aux rimes"
+      },
+      "longWords": {
+        "label": "Mots longs (8+ lettres)",
+        "corpus": "Révèle vite préfixes, suffixes (-TION, -MENT, -ING) et structure globale en peu de coups",
+        "vowel": "Se rapproche de l'ordre de corpus car un mot long contient généralement 3 à 4 voyelles distinctes"
+      },
+      "risk": {
+        "label": "Risque principal",
+        "corpus": "Les mots rares sans E/T/A (comme LYNX ou RHYTHM) demandent de basculer tôt vers Y",
+        "vowel": "Taux d'échec élevé sur les mots à voyelle unique ou très riches en consonnes"
+      }
+    },
+    "algoTitle": "Tirage sans remise Web Crypto",
+    "algoBody": "Les 6 banques intégrées piochent dans un paquet mélangé par Fisher-Yates via window.crypto.getRandomValues() avec échantillonnage par rejet, garantissant une équiprobabilité réelle sans répétition intra-cycle.",
+    "privacyTitle": "Encodage local privateHash & zéro upload",
+    "privacyBody": "Les défis personnalisés sérialisent mot, indice et essais dans le fragment # de l'URL. Les navigateurs ne transmettant jamais le fragment en HTTP et privateHash nettoyant l'adresse dès le chargement, tout reste 100 % local.",
+    "relatedToolsPrompt": "Découvrez d'autres jeux de mots et générateurs locaux pour la classe :",
+    "linkWordScramble": "Générateur d'anagrammes",
+    "linkRandomWord": "Générateur de mots aléatoires",
+    "linkFiveLetter": "Générateur de mots de 5 lettres",
+    "linkPictionary": "Générateur de mots Pictionary"
+  },
+  "ui": {
+    "tabPlay": "Jouer",
+    "tabCustom": "Défi personnalisé",
+    "categoryLabel": "Catégorie de mots",
+    "catAll": "Toutes les catégories (156)",
+    "catAnimals": "Animaux",
+    "catCountries": "Pays",
+    "catScience": "Science",
+    "catFood": "Nourriture & boissons",
+    "catEveryday": "Mots du quotidien",
+    "catAcademic": "Académique & difficile",
+    "difficultyLabel": "Limite d'erreurs",
+    "triesOption": "{count} essais",
+    "remainingLabel": "Essais restants",
+    "remainingValue": "{left} / {max}",
+    "deckProgress": "Paquet : {used}/{total}",
+    "customBannerTitle": "Défi personnalisé d'un ami",
+    "customBannerExit": "Retour aux banques",
+    "clueToggleShow": "Afficher l'indice",
+    "clueToggleHide": "Masquer l'indice",
+    "cluePrefix": "Indice :",
+    "noClueText": "Aucun indice n'a été fourni pour ce mot personnalisé.",
+    "hintButton": "Indice fréquence",
+    "hintCostToggle": "L'indice coûte 1 essai",
+    "hintDisabledLastTry": "Plus qu'1 essai — désactivez le coût ou devinez directement",
+    "topFreqLabel": "Lettres fréquentes restantes :",
+    "svgAriaLabel": "Dessin du pendu affichant {wrong} erreurs sur {max}",
+    "statusPlaying": "Proposez des lettres avec le clavier tactile ou physique.",
+    "statusWon": "Bravo ! Le mot secret était {word}.",
+    "statusLost": "Plus d'essais ! Le mot secret était {word}.",
+    "newWordButton": "Nouveau mot",
+    "playAgainButton": "Rejouer",
+    "keyboardHint": "Astuce : tapez A–Z sur votre clavier physique pour jouer plus vite.",
+    "statsHeading": "Statistiques de session",
+    "statPlayed": "Parties",
+    "statWinRate": "Victoires",
+    "statStreak": "Série",
+    "statBest": "Record",
+    "resetStatsButton": "Réinitialiser",
+    "customHeading": "Créer un défi du pendu personnalisé",
+    "customIntro": "Saisissez un mot ou une courte expression anglaise ainsi qu'un indice facultatif. Le puzzle est encodé localement dans le fragment # de l'URL pour que votre ami joue sans aucun envoi serveur.",
+    "customWordLabel": "Mot ou expression secrète (A–Z, espaces, tirets)",
+    "customWordPlaceholder": "ex. QUANTUM LEAP",
+    "customHintLabel": "Indice facultatif",
+    "customHintPlaceholder": "ex. Un bond soudain en physique ou en progrès",
+    "customTriesLabel": "Erreurs autorisées",
+    "customCreateButton": "Générer le lien partageable",
+    "customPreviewButton": "Jouer ce mot maintenant",
+    "customCopyButton": "Copier le lien du défi",
+    "customCopied": "Copié !",
+    "customLinkLabel": "Lien privé de défi à partager",
+    "customErrorInvalid": "Saisissez de 2 à 36 caractères contenant au moins 2 lettres anglaises (A–Z).",
+    "customPrivacyNote": "Encodé localement dans le fragment # de votre navigateur via privateHash. Le mot secret n'est jamais envoyé à un serveur."
+  }
+}

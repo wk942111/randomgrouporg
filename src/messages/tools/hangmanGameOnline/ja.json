@@ -1,0 +1,232 @@
+{
+  "name": "ハングマン",
+  "summary": "6つのテーマ別英単語バンクと6/8/10回のミス上限を選べるオンラインハングマン。頻度ヒントやブラウザローカルのカスタム出題リンク作成に対応。",
+  "seoKeywords": {
+    "primary": "ハングマン",
+    "secondary": [
+      "オンラインハングマン",
+      "英単語当てゲーム",
+      "カスタム出題",
+      "授業用単語ゲーム"
+    ]
+  },
+  "meta": {
+    "title": "ハングマン — オンラインハングマン＆英単語当てゲーム",
+    "description": "無料のハングマンをブラウザで即プレイ。動物・国・科学・食べ物・日常・学術の6分野156語を収録し、6〜10回の難易度調整、頻度ヒント、URL共有のカスタム出題に対応した英単語当てゲームです。"
+  },
+  "title": "ハングマン",
+  "subtitle": "6つの厳選英単語カテゴリを6・8・10回のミス許容数で挑戦でき、URLフラグメントに答えを隠したカスタム出題リンクもローカルで作成できます。",
+  "sectionTitles": {
+    "quickFacts": "ハングマンの主な仕様",
+    "howTo": "オンラインハングマンの遊び方",
+    "useCases": "英単語当てゲーム・授業用単語ゲームの活用例",
+    "faq": "カスタム出題とルールのよくある質問"
+  },
+  "directAnswer": "ハングマンは6つのテーマ別英単語バンク（全156語）を6回・8回・10回のミス上限で遊べるブラウザ完結型の単語推理ゲームです。内蔵語彙はwindow.crypto.getRandomValues()によるFisher-Yates非復元抽出で重複を防ぎ、カスタム出題はprivateHashでURLフラグメント内にローカル符号化するためサーバー送信ゼロです。",
+  "features": [
+    "動物・国名・科学・食べ物・日常語・学術難語の6カテゴリ合計156語をヒント付きで収録",
+    "Web Crypto駆動のFisher-Yates非復元シャッフルによりカテゴリ一周まで同じ単語が重複しない設計",
+    "6回・8回・10回の3段階ミス上限に連動して段階描写が変わるプログレッシブSVGボード",
+    "privateHashで秘密の英単語とヒントをURLの#フラグメントにローカル符号化するカスタム出題機能",
+    "物理キーボードA–Z入力・スマホ用仮想キーボード・英語頻度ヒント・ローカル連勝記録を標準装備"
+  ],
+  "quickFacts": [
+    {
+      "label": "収録単語バンク",
+      "value": "6カテゴリ・全156語（ヒント付）"
+    },
+    {
+      "label": "ミス許容モード",
+      "value": "6回 / 8回 / 10回の3段階"
+    },
+    {
+      "label": "抽選と共有方式",
+      "value": "Web Crypto非復元 + privateHash"
+    },
+    {
+      "label": "プライバシー境界",
+      "value": "100%ブラウザローカル・送信0 KB"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "カテゴリとミス許容回数を選ぶ",
+      "description": "6つの英単語バンクまたは全分野を選び、6・8・10回のミス上限を難易度に合わせます。"
+    },
+    {
+      "title": "キーボードや画面盤で文字を推測する",
+      "description": "PCのA–Zキーまたは画面ボタンで入力し、必要に応じヒントや頻度ヒントを活用します。"
+    },
+    {
+      "title": "カスタム出題リンクを作成して共有する",
+      "description": "カスタム出題タブで英単語と任意ヒントを入力し、サーバー不要のローカル共有リンクを送ります。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "英単語当てゲームで毎日のスペル練習",
+      "description": "空き時間に日常語・科学語・学術語を解いて綴り感覚を鍛え、連勝記録をローカル保存します。"
+    },
+    {
+      "title": "授業用単語ゲームとして英語クラスで投影",
+      "description": "電子黒板で8回・10回設定とヒントを出し、クラス全員で母音や接辞を話し合って解きます。"
+    },
+    {
+      "title": "カスタム出題でテスト範囲の単語を共有",
+      "description": "重要語やフレーズをURLフラグメントに隠し、登録不要で友達へ即クイズを出せます。"
+    },
+    {
+      "title": "オンラインハングマンでリモート会議アイスブレイク",
+      "description": "5分間の交代制クイズで盛り上がり、320pxの小型スマホからPCまで快適に動作します。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このハングマンは同じセッションでの単語重複をどう防ぎますか？",
+      "answer": "内蔵バンクはwindow.crypto.getRandomValues()によるFisher-Yates非復元デッキで管理され、カテゴリ一周まで重複しません。"
+    },
+    {
+      "question": "カスタム出題リンクはサーバーなしでどう答えを隠しますか？",
+      "answer": "カスタムリンクは英単語・ヒント・回数をbase64urlでURLの#フラグメントに符号化し、privateHashが読み込み直後に消去して送信ゼロを保ちます。"
+    },
+    {
+      "question": "頻度ヒントボタンはどの基準で文字を開示しますか？",
+      "answer": "頻度ヒントは未解答の正解文字から英語コーパス頻度（E・T・A・O・I・N・S・H・R順）の最上位を開きます。1回消費の有無は切替可能です。"
+    },
+    {
+      "question": "6回・8回・10回のミス上限切替でSVGはどう変わりますか？",
+      "answer": "SVGボードは上限回数に応じ描画段階を再配分します。6回は体6部位、8回は梁と表情を追加、10回は土台から10段階で描きます。"
+    },
+    {
+      "question": "物理キーボードと小型スマホ画面の両方に対応していますか？",
+      "answer": "物理キーボードのA–Z入力を自動検知し入力欄では一時停止します。スマホでは320px幅でも横溢れしない3段盤面を表示します。"
+    },
+    {
+      "question": "自作問題や連勝・勝率データは外部サーバーへ送信されますか？",
+      "answer": "単語抽選、判定、privateHash復号、localStorage統計はすべてブラウザ内で100%完結し、外部へ送信されることはありません。"
+    }
+  ],
+  "guide": {
+    "title": "英語文字頻度統計とハングマン攻略ガイド",
+    "intro": "ハングマンで勝率を上げるには語長に応じて英語文字頻度とミス上限を調整します。以下に3段階戦略表と序盤戦略比較、ローカル設計をまとめます。",
+    "tableTitle": "英語文字頻度統計と3段階の語長別戦略比較表",
+    "colLength": "語長区分",
+    "colTries": "推奨ミス上限",
+    "colProbes": "優先探索文字",
+    "colAvgMoves": "平均手数",
+    "colAudience": "最適な対象",
+    "rows": {
+      "short": {
+        "length": "短語（4〜5文字）",
+        "tries": "8〜10回",
+        "probes": "A, E, O, S, R, T",
+        "avgMoves": "7〜9文字",
+        "audience": "ESL初学者・子ども"
+      },
+      "medium": {
+        "length": "標準語（6〜7文字）",
+        "tries": "6〜8回",
+        "probes": "E, T, A, O, I, N",
+        "avgMoves": "6〜8文字",
+        "audience": "定番ソロ・友人対戦"
+      },
+      "long": {
+        "length": "長語（8文字以上）",
+        "tries": "6回",
+        "probes": "E, I, N, T, R, S",
+        "avgMoves": "5〜7文字",
+        "audience": "学術語彙・上級者"
+      }
+    },
+    "strategyTitle": "コーパス頻度戦略（E/T/A/O/I/N）vs 母音優先戦略",
+    "strategyIntro": "短語は_A_Eや_O_Eのような韻の罠が多く、8文字以上の長語は子音骨格と接辞で候補を素早く絞れます。",
+    "stratColDimension": "比較項目",
+    "stratColCorpus": "コーパス頻度（E/T/A/O/I/N）",
+    "stratColVowel": "母音優先（A/E/I/O/U）",
+    "stratRows": {
+      "order": {
+        "label": "序盤順序",
+        "corpus": "主要母音（E・A・O）と高頻出子音（T・N・R・S）を併用",
+        "vowel": "子音前に5母音A・E・I・O・Uをすべて消化"
+      },
+      "shortWords": {
+        "label": "短語（4〜5文字）",
+        "corpus": "優勢：UやIの空振りを避け早期に子音骨格を特定",
+        "vowel": "不在母音で2〜3ミス消費し韻の罠で詰みやすい"
+      },
+      "longWords": {
+        "label": "長語（8+文字）",
+        "corpus": "最速：-TION・-MENT・-ING等の接尾辞と語幹を早期可視化",
+        "vowel": "長語は母音3〜4種を含むため頻度戦略との差が縮小"
+      },
+      "risk": {
+        "label": "主なリスク",
+        "corpus": "LYNXやRHYTHM等の例外短語では早めのY移行が必要",
+        "vowel": "単母音語や子音密集語で序盤ミスが急増"
+      }
+    },
+    "algoTitle": "Web Crypto非復元ランダム抽出",
+    "algoBody": "6分野バンクはwindow.crypto.getRandomValues()の棄却サンプリングとFisher-Yatesで非復元抽出し、偏りと重複を防ぎます。",
+    "privacyTitle": "privateHashローカル符号化とゼロ送信",
+    "privacyBody": "カスタム出題はURLの#フラグメントに格納されHTTP送信されません。privateHashが即座にアドレス欄を消去し100%ローカル完結です。",
+    "relatedToolsPrompt": "他のブラウザ完結型ワードゲームも活用できます：",
+    "linkWordScramble": "アナグラム並べ替え",
+    "linkRandomWord": "ランダム英単語生成",
+    "linkFiveLetter": "5文字英単語生成",
+    "linkPictionary": "ピクショナリーお題"
+  },
+  "ui": {
+    "tabPlay": "ゲームを遊ぶ",
+    "tabCustom": "カスタム出題",
+    "categoryLabel": "単語カテゴリ",
+    "catAll": "全カテゴリ (156)",
+    "catAnimals": "動物",
+    "catCountries": "国名",
+    "catScience": "科学",
+    "catFood": "食べ物・飲み物",
+    "catEveryday": "日常頻出語",
+    "catAcademic": "上級・学術語",
+    "difficultyLabel": "ミス許容回数",
+    "triesOption": "{count}回ミスまで",
+    "remainingLabel": "残り回数",
+    "remainingValue": "{left} / {max}",
+    "deckProgress": "出題済：{used}/{total}",
+    "customBannerTitle": "カスタム友達チャレンジ",
+    "customBannerExit": "内蔵バンクへ戻る",
+    "clueToggleShow": "ヒントを見る",
+    "clueToggleHide": "ヒントを隠す",
+    "cluePrefix": "ヒント：",
+    "noClueText": "このカスタム問題にはヒントが設定されていません。",
+    "hintButton": "頻度ヒント",
+    "hintCostToggle": "ヒントで1回消費",
+    "hintDisabledLastTry": "残り1回のため消費オフにするか直接回答してください",
+    "topFreqLabel": "未入力の高頻度文字：",
+    "svgAriaLabel": "ハングマン描画：ミス {wrong} / {max} 回",
+    "statusPlaying": "仮想キーまたはキーボードのA–Zで文字を当ててください。",
+    "statusWon": "クリア！正解は {word} でした。",
+    "statusLost": "回数終了！正解の単語は {word} でした。",
+    "newWordButton": "次の単語へ",
+    "playAgainButton": "もう一度遊ぶ",
+    "keyboardHint": "ヒント：PCでは物理キーボードのA–Zキーで素早く入力できます。",
+    "statsHeading": "プレイ統計",
+    "statPlayed": "プレイ数",
+    "statWinRate": "勝率",
+    "statStreak": "連勝中",
+    "statBest": "最高連勝",
+    "resetStatsButton": "リセット",
+    "customHeading": "カスタムハングマン問題を作成",
+    "customIntro": "秘密の英単語または短いフレーズと任意ヒントを入力すると、ブラウザ内のURL #フラグメントにローカル符号化した共有リンクを作成します。サーバーへの送信はゼロです。",
+    "customWordLabel": "秘密の英単語・フレーズ（A–Z・スペース・ハイフン）",
+    "customWordPlaceholder": "例：QUANTUM LEAP",
+    "customHintLabel": "ヒント（任意）",
+    "customHintPlaceholder": "例：物理学や技術の劇的な飛躍",
+    "customTriesLabel": "許容ミス回数",
+    "customCreateButton": "共有リンクを生成",
+    "customPreviewButton": "今すぐこの問題で遊ぶ",
+    "customCopyButton": "リンクをコピー",
+    "customCopied": "コピー完了！",
+    "customLinkLabel": "共有用プライベートリンク",
+    "customErrorInvalid": "英字（A–Z）を2文字以上含む2〜36文字で入力してください。",
+    "customPrivacyNote": "privateHashによりブラウザのURL #フラグメント内だけでローカル符号化され、サーバーには一切送信されません。"
+  }
+}
