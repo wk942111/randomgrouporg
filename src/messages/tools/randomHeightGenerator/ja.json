@@ -1,0 +1,241 @@
+{
+  "name": "ランダム身長生成",
+  "summary": "Box-Muller正規分布と一様区間サンプリングで実在人間やファンタジー種族の身長を生成。cm/m/フィート換算、パーセンタイル、シルエット比較、CSV/JSON出力に対応。",
+  "seoKeywords": {
+    "primary": "ランダム身長生成",
+    "secondary": [
+      "キャラ身長設定",
+      "ファンタジー種族身長",
+      "正規分布身長",
+      "cmフィート換算"
+    ]
+  },
+  "meta": {
+    "title": "ランダム身長生成 — キャラ身長設定・正規分布身長ツール",
+    "description": "無料のランダム身長生成ツール。リアルなキャラ身長設定をガウス鐘形サンプリングや一様区間で即時生成し、パーセンタイル・シルエット比較・CSV/JSON出力をブラウザ内で完結できます。"
+  },
+  "title": "ランダム身長生成",
+  "subtitle": "実在人間の人口モデル、ファンタジー種族、カスタム範囲からランダムな身長をローカル生成。センチ・フィート同時換算、パーセンタイル、シルエット比較と分布ヒストグラムを即座に表示します。",
+  "sectionTitles": {
+    "quickFacts": "ランダム身長生成ツールの主要仕様",
+    "howTo": "キャラ身長設定と一括サンプリングの手順",
+    "useCases": "ファンタジー種族身長・正規分布身長の活用例",
+    "faq": "正規分布身長とcmフィート換算のよくある質問"
+  },
+  "directAnswer": "ランダム身長生成ツールは、ブラウザ内蔵のWeb Crypto乱数とBox-Muller正規分布変換・一様区間リジェクションサンプリングを用い、30〜600cmの人間およびファンタジー種族の身長をローカルで生成します。1〜100件を一括作成し、cm・m・フィートインチ同時換算、パーセンタイル表示、シルエット身長比較とCSV/JSON出力をサーバー送信ゼロで完結できます。",
+  "features": [
+    "実在人間プリセット（成人男性・成人女性・混合成人・ティーン）と自由な平均値・標準偏差・上下限設定",
+    "6種のファンタジー種族モデル（人間・エルフ・ドワーフ・ハーフリング・オーク・巨人）と一様区間エンジン",
+    "メートル法（cm / m）とヤード・ポンド法（ft'in\"）の同時換算および集団パーセンタイル（P78等）表示",
+    "平均値や同バッチの人物と並べて比べられる比例シルエット身長定規と1〜100件の分布ヒストグラム",
+    "完全ブラウザ内実行のWeb Cryptoエンジンと、小説設定・QAテストに使えるワンクリックCSV/JSON出力"
+  ],
+  "quickFacts": [
+    {
+      "label": "一括生成件数",
+      "value": "1回あたり 1〜100 件の身長サンプル"
+    },
+    {
+      "label": "対応身長レンジ",
+      "value": "30〜600 cm（1'0\"〜19'8\"）"
+    },
+    {
+      "label": "サンプリング方式",
+      "value": "Web Crypto Box-Muller 正規 + 一様"
+    },
+    {
+      "label": "単位・エクスポート",
+      "value": "cm・m・ft'in\"・P値 / CSV・JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "分布エンジンとプリセットを選択",
+      "description": "鐘形カーブの正規分布か一様区間を選び、人間・種族プリセットまたは独自の平均・標準偏差・上下限を指定します。"
+    },
+    {
+      "title": "生成数と優先表示単位を指定",
+      "description": "1〜100件のサンプル数を選び、cmとフィートの主表示を切り替えます（両単位は常時表示）。"
+    },
+    {
+      "title": "シルエット・ヒストグラム確認と出力",
+      "description": "生成ボタンを押してパーセンタイルやシルエット比較を確認し、CSV・JSONでローカル保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "小説・漫画のキャラ身長設定",
+      "description": "正規分布プリセットで登場人物の多くを自然な平均付近に収めつつ、高身長や小柄キャラをリアルに配置できます。"
+    },
+    {
+      "title": "TRPGのファンタジー種族身長比較",
+      "description": "エルフ、ドワーフ、ハーフリング、オーク、巨人の身長をロールし、共通スケール上のシルエットで体格差を確認します。"
+    },
+    {
+      "title": "統計授業の正規分布身長デモ",
+      "description": "25〜100件を一括抽出し、標本平均・中央値・標準偏差・パーセンタイル・ヒストグラムを授業で即座に示せます。"
+    },
+    {
+      "title": "QA検証とcmフィート換算データ",
+      "description": "一様区間モードで上下限エッジケースを生成し、CSV・JSON出力で入力検証や単位換算ロジックをテストできます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダム身長生成はどのようにリアルな身長を計算しますか？",
+      "answer": "ランダム身長生成エンジンはWeb Cryptoの53ビット乱数をBox-Muller法で標準正規変数へ変換し、平均・標準偏差でスケーリングして範囲外を棄却サンプリングします。"
+    },
+    {
+      "question": "P78などのパーセンタイル表示の意味は？",
+      "answer": "P78は基準分布内でおよそ78%より高い位置を示し、正規モードは累積分布関数、一様モードは線形比率で算出します。"
+    },
+    {
+      "question": "cmフィート換算の精度基準は？",
+      "answer": "国際規格 1 インチ = 2.54 cm・1 フィート = 12 インチで計算し、cmは小数第1位、インチは最寄り整数に丸めます。"
+    },
+    {
+      "question": "正規分布と一様区間はどう使い分けますか？",
+      "answer": "正規分布は小説キャラや統計授業に、一様区間は全0.1cm刻みを均等に試すQA境界値テストに適しています。"
+    },
+    {
+      "question": "入力値や出力データは外部送信されますか？",
+      "answer": "Box-Muller計算、パーセンタイル算出、シルエット描画、CSV/JSON生成はすべてブラウザ内で完結し、サーバー送信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "正規分布 vs 一様分布 サンプリング技術リファレンス",
+    "intro": "本ランダム身長生成ツールは、Web Crypto駆動の切断Box-Muller正規分布と無偏リジェクション一様サンプリングの2モデルを備えます。",
+    "modelTableTitle": "正規分布（ガウス）と一様分布のパラメータ比較表",
+    "colModel": "モデル",
+    "colRange": "既定平均 / 範囲",
+    "colDispersion": "ばらつき特性",
+    "colExtremes": "極端値の確率",
+    "colUseCases": "主な用途",
+    "models": {
+      "normalAdultMale": {
+        "name": "正規分布 — 成人男性",
+        "dispersion": "175.5 cm 中心の対称鐘形カーブ",
+        "extremes": "極めて低い（±2σ超 5%未満）",
+        "useCases": "現代小説キャラ、人口モック"
+      },
+      "normalAdultFemale": {
+        "name": "正規分布 — 成人女性",
+        "dispersion": "162.5 cm 中心の対称鐘形カーブ",
+        "extremes": "極めて低い（±2σ超 5%未満）",
+        "useCases": "キャラシート、サイズ検証"
+      },
+      "normalFantasy": {
+        "name": "正規分布 — ファンタジー種族",
+        "dispersion": "ハーフリングから巨人までの種族別鐘形分布",
+        "extremes": "種族別の上下限範囲に収束",
+        "useCases": "TRPGパーティ、異世界設定"
+      },
+      "uniformRange": {
+        "name": "一様区間",
+        "dispersion": "[最小値, 最大値] で一定の平坦密度",
+        "extremes": "両端も中央と同じ確率",
+        "useCases": "QA境界値テスト、フォーム検証"
+      }
+    },
+    "compareTitle": "Box-Muller正規分布と一様区間の選び方",
+    "compareIntro": "自然な平均集中か境界網羅かに応じてエンジンを選びます。",
+    "compareColScenario": "利用場面",
+    "compareColNormal": "Box-Muller 正規分布",
+    "compareColUniform": "一様区間サンプリング",
+    "compareRows": {
+      "characterCast": {
+        "label": "キャラ群像設計",
+        "normal": "大半が平均付近に集まり、長身・小柄キャラが自然に際立ちます。",
+        "uniform": "極端な身長が平均と同頻度で出現し誇張されやすくなります。"
+      },
+      "classroomStats": {
+        "label": "統計学の授業",
+        "normal": "ガウスヒストグラム、68-95法則、Zパーセンタイルを視覚化できます。",
+        "uniform": "平坦な長方形分布と正規カーブの分散差を比較できます。"
+      },
+      "qaTesting": {
+        "label": "QA境界値テスト",
+        "normal": "本番ユーザーの典型的な日常入力を再現できます。",
+        "uniform": "最小・最大バリデーション境界を確実に網羅できます。"
+      }
+    },
+    "algoTitle": "Box-Muller変換と無偏棄却サンプリング",
+    "algoBody": "正規モードは53ビットWeb Crypto乱数をBox-Muller変換し範囲外を棄却します。一様モードは0.1cm刻みで無偏棄却サンプリングを行います。",
+    "privacyTitle": "Web Cryptoローカル実行とゼロ送信",
+    "privacyBody": "すべての処理は window.crypto.getRandomValues() によりブラウザ内で完結し、設定値やCSV・JSONは外部送信されません。",
+    "relatedToolsPrompt": "関連する人物設定・数値ランダムツール：",
+    "linkFakeIdentity": "架空プロフィール生成",
+    "linkCharacter": "ランダムキャラ生成",
+    "linkDecimal": "ランダム小数生成",
+    "linkNumber": "ランダム数値生成"
+  },
+  "ui": {
+    "engineLabel": "サンプリングエンジン",
+    "engineNormal": "正規分布（鐘形）",
+    "engineUniform": "一様区間",
+    "profileGroupLabel": "プリセット種別",
+    "groupHuman": "実在人間",
+    "groupFantasy": "ファンタジー種族",
+    "groupCustom": "カスタム",
+    "presetLabel": "人口・種族プリセット",
+    "presets": {
+      "adultMale": "成人男性",
+      "adultFemale": "成人女性",
+      "adultMixed": "混合成人",
+      "teenager": "ティーン",
+      "fantasyHuman": "人間（RPG）",
+      "elf": "エルフ",
+      "dwarf": "ドワーフ",
+      "halfling": "ハーフリング",
+      "orc": "オーク",
+      "giant": "巨人",
+      "custom": "カスタム"
+    },
+    "paramsNormalTitle": "正規分布パラメータ（cm）",
+    "paramsUniformTitle": "一様区間レンジ（cm）",
+    "meanLabel": "平均値（μ, cm）",
+    "sdLabel": "標準偏差（σ, cm）",
+    "minLabel": "下限（cm）",
+    "maxLabel": "上限（cm）",
+    "countLabel": "生成サンプル数",
+    "countHint": "1〜100件の身長を一括生成し、統計とヒストグラムを即時表示します。",
+    "primaryUnitLabel": "メイン表示単位",
+    "unitMetric": "メートル法（cm / m）",
+    "unitImperial": "ヤード・ポンド法（ft'in\"）",
+    "errorRangeBounds": "身長の範囲は {min} cm から {max} cm の間で指定してください。",
+    "errorMinMax": "下限値は上限値より小さく設定してください。",
+    "errorMeanInsideRange": "平均値は下限値と上限値の間に収めてください。",
+    "errorSdInvalid": "標準偏差は 0 より大きく 200 cm 以下で指定してください。",
+    "generateOneButton": "身長を生成",
+    "generateBatchButton": "{count}件の身長を生成",
+    "clearButton": "クリア",
+    "resultsHeading": "生成結果",
+    "copyButton": "コピー",
+    "copied": "コピー完了！",
+    "exportCsv": "CSV出力",
+    "exportJson": "JSON出力",
+    "emptyState": "左側のパネルで人間・種族プリセットまたはカスタム範囲を選び、生成ボタンを押してください。",
+    "spotlightLabel": "サンプル #{index}",
+    "percentileSummary": "基準分布の中でおよそ上位側 {percentile}% の位置です（基準平均 {mean}）。",
+    "rulerAvgLabel": "平均",
+    "rulerTitle": "シルエット身長比較定規",
+    "rulerSubtitle": "基準平均と生成キャラを同一スケール（cm・ft'in\"）で並べて比較します。",
+    "statMean": "標本平均",
+    "statMin": "最小値",
+    "statMax": "最大値",
+    "statSd": "標準偏差",
+    "histogramTitle": "身長分布ヒストグラム（cm）",
+    "samplesTableTitle": "生成サンプル一覧（全 {count} 件）",
+    "samplesClickHint": "行クリックで詳細表示",
+    "colMetric": "メートル法",
+    "colImperial": "フィート",
+    "colPercentile": "パーセンタイル",
+    "colDelta": "平均差",
+    "csvIndex": "番号",
+    "csvCm": "身長 (cm)",
+    "csvMeters": "身長 (m)",
+    "csvImperial": "身長 (ft'in\")",
+    "csvPercentile": "パーセンタイル",
+    "csvDelta": "平均差 (cm)"
+  }
+}

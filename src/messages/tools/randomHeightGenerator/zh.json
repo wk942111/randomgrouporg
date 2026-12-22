@@ -1,0 +1,241 @@
+{
+  "name": "随机身高生成器",
+  "summary": "基于 Box-Muller 正态分布与均匀区间抽样生成真实人类或奇幻种族身高，支持厘米/米/英尺英寸双单位换算、百分位标签、人物剪影对比及 CSV/JSON 导出。",
+  "seoKeywords": {
+    "primary": "随机身高生成器",
+    "secondary": [
+      "角色身高设定",
+      "奇幻种族身高",
+      "正态分布身高",
+      "厘米英尺换算"
+    ]
+  },
+  "meta": {
+    "title": "随机身高生成器 — 角色身高设定与正态分布身高工具",
+    "description": "免费随机身高生成器，专用于角色身高设定与高斯钟形抽样，同步显示公英制单位、人群百分位与人物剪影对比标尺，支持批量生成1–100条并本地导出CSV与JSON。"
+  },
+  "title": "随机身高生成器",
+  "subtitle": "在浏览器本地生成真实人类群体、奇幻角色种族或自定义区间的随机身高，同步输出公英制双单位、人群百分位、可视化剪影标尺与分布直方图。",
+  "sectionTitles": {
+    "quickFacts": "随机身高生成器核心规格",
+    "howTo": "三步完成角色身高设定与抽样",
+    "useCases": "奇幻种族身高与正态分布身高常见场景",
+    "faq": "正态分布身高与厘米英尺换算常见问题"
+  },
+  "directAnswer": "随机身高生成器是一款在浏览器本地运行的身高抽样工具，通过 Web Crypto 安全随机数驱动 Box-Muller 正态分布变换与均匀区间无偏抽样，覆盖 30 至 600 厘米范围。单次可生成 1 至 100 条真实人类或奇幻种族身高，同步展示厘米、米、英尺英寸、人群百分位标签与人物剪影对比标尺，支持一键导出 CSV 与 JSON，全程零数据上传。",
+  "features": [
+    "内置真实人类预设（成年男性、成年女性、混合成人、青少年）及自定义均值、标准差与上下限控制",
+    "内置六大奇幻角色种族身高模型（人类、精灵、矮人、半身人、兽人、巨人）与均匀区间抽样引擎",
+    "精确同步显示公制（cm / m）与英制（ft'in\"）双单位换算及当前分布百分位标签（如 P78）",
+    "提供可视化人物剪影身高对比标尺与 1–100 条批量样本实时分布直方图及均值、极值统计",
+    "纯前端浏览器本地运行，支持一键复制或导出 CSV 与 JSON 文件用于小说人设与表单测试"
+  ],
+  "quickFacts": [
+    {
+      "label": "单批生成上限",
+      "value": "每次 1 至 100 条身高样本"
+    },
+    {
+      "label": "支持身高范围",
+      "value": "30 至 600 cm（1'0\" 至 19'8\"）"
+    },
+    {
+      "label": "核心抽样引擎",
+      "value": "Web Crypto Box-Muller 正态 + 均匀"
+    },
+    {
+      "label": "单位与导出格式",
+      "value": "cm、m、ft'in\"、百分位 · CSV 与 JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择抽样引擎与预设",
+      "description": "选择贴合人口钟形曲线的正态分布或等概率均匀区间，点选真实人类、奇幻种族预设或自定义均值、标准差与上下限。"
+    },
+    {
+      "title": "设定数量与主显示单位",
+      "description": "设置 1 至 100 条生成数量，切换以公制厘米或英制英尺英寸为主读数，两种单位同步显示。"
+    },
+    {
+      "title": "查看剪影、直方图并导出",
+      "description": "点击生成查看百分位、人物剪影标尺与批量直方图，点击行即可聚焦对比并一键导出 CSV 或 JSON。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "小说人设与角色身高设定",
+      "description": "作家和漫画创作者可借助真实人类正态分布为群像角色赋予自然协调的身高差，大多数配角落在常见区间，同时保留少量高挑或娇小的醒目人物。"
+    },
+    {
+      "title": "跑团 RPG 与奇幻种族身高对比",
+      "description": "为精灵、矮人、半身人、兽人与巨人小队快速抽取符合种族设定的身高数据，并在统一公英制刻度标尺下直观对比角色剪影高度差。"
+    },
+    {
+      "title": "统计教学与正态分布身高演示",
+      "description": "教师和学生可一次生成 25 至 100 条身高样本，现场观察样本均值、中位数、标准差、百分位排名与直方图钟形拟合变化。"
+    },
+    {
+      "title": "软件 QA 测试与厘米英尺换算数据集",
+      "description": "测试工程师可用均匀区间模式快速覆盖表单边界值，并一键导出结构化 CSV 或 JSON 样本，校验身高输入校验逻辑与公英制换算精度。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "随机身高生成器如何模拟贴近真实人口的身高分布？",
+      "answer": "随机身高生成器调用浏览器内置 Web Crypto 安全随机源生成 53 位高精度均匀小数，经由 Box-Muller 变换映射为标准正态随机变量，再按设定均值与标准差缩放并剔除越界值，从而还原真实的钟形身高分布。"
+    },
+    {
+      "question": "结果中的百分位标签（如 P78）代表什么含义？",
+      "answer": "百分位标签 P78 表示该条身高样本在当前所选分布模型中高于约 78% 的参考群体。正态模式下依据误差函数精确计算正态累积分布概率，均匀模式下则按区间线性位置换算。"
+    },
+    {
+      "question": "厘米英尺换算遵循怎样的精度标准？",
+      "answer": "厘米与英尺英寸之间的换算严格依据国际标准 1 英寸等于 2.54 厘米、1 英尺等于 12 英寸执行。厘米保留 0.1 cm 精度，米保留两位小数，英制英寸四舍五入至最接近的整英寸。"
+    },
+    {
+      "question": "正态分布与均匀区间两种抽样引擎该如何选择？",
+      "answer": "正态分布适合小说群像、RPG 角色扮演与课堂统计演示，因为样本自然集中在平均值附近；均匀区间适合软件表单边界值测试或桌游等权随机表，确保区间内每个 0.1 cm 刻度都有完全相等的抽取概率。"
+    },
+    {
+      "question": "自定义身高参数或导出的样本文件会上传服务器吗？",
+      "answer": "所有随机数生成、Box-Muller 变换、百分位计算、剪影渲染以及 CSV 和 JSON 文件导出均完全在您的浏览器内存中本地完成，绝不向任何外部服务器发送参数或样本数据。"
+    }
+  ],
+  "guide": {
+    "title": "正态分布与均匀分布身高抽样技术参考",
+    "intro": "本随机身高生成器内置两套互补的统计抽样引擎：基于 Web Crypto 驱动的截断 Box-Muller 高斯正态分布，以及无取模偏差的均匀区间拒绝采样，下表列出核心参数与适用边界。",
+    "modelTableTitle": "正态分布（高斯）与均匀分布身高抽样模型参数对照表",
+    "colModel": "抽样模型",
+    "colRange": "默认均值 / 区间",
+    "colDispersion": "离散特征",
+    "colExtremes": "极端值概率",
+    "colUseCases": "典型使用场景",
+    "models": {
+      "normalAdultMale": {
+        "name": "正态分布 — 成年男性",
+        "dispersion": "以 175.5 cm 为中心的对称钟形分布",
+        "extremes": "极低（超出 ±2σ 合计不足 5%）",
+        "useCases": "现代小说角色群像、人口模拟样本"
+      },
+      "normalAdultFemale": {
+        "name": "正态分布 — 成年女性",
+        "dispersion": "以 162.5 cm 为中心的对称钟形分布",
+        "extremes": "极低（超出 ±2σ 合计不足 5%）",
+        "useCases": "人物档案卡、服装尺码抽样模拟"
+      },
+      "normalFantasy": {
+        "name": "正态分布 — 奇幻种族",
+        "dispersion": "从半身人到巨人按种族比例缩放的钟形曲线",
+        "extremes": "受各种族上下限截断区间约束",
+        "useCases": "桌游跑团小队、奇幻世界观设定"
+      },
+      "uniformRange": {
+        "name": "均匀区间抽样",
+        "dispersion": "在 [最小值, 最大值] 内呈平坦等概率密度",
+        "extremes": "端点与中段具备完全相同的命中概率",
+        "useCases": "QA 表单边界测试、压力校验数据"
+      }
+    },
+    "compareTitle": "Box-Muller 正态抽样与均匀区间抽样选型对比",
+    "compareIntro": "根据您更看重真实人口聚集效应还是边界均匀覆盖，选择对应的抽样模型可显著提升设定可信度与测试效率。",
+    "compareColScenario": "应用场景",
+    "compareColNormal": "Box-Muller 正态分布抽样",
+    "compareColUniform": "均匀区间抽样",
+    "compareRows": {
+      "characterCast": {
+        "label": "角色群像设定",
+        "normal": "多数人物自然贴近人群均值，偶现高挑或娇小个体更具真实感。",
+        "uniform": "极端身高与普通身高频率相同，易使人群比例失真。"
+      },
+      "classroomStats": {
+        "label": "统计课堂教学",
+        "normal": "展示高斯直方图、68-95 经验法则、Z 分数及均值收敛。",
+        "uniform": "演示平坦矩形分布，对比正态曲线的方差与极值差异。"
+      },
+      "qaTesting": {
+        "label": "QA 边界值测试",
+        "normal": "贴合真实用户的日常输入分布，适合常规表单回放。",
+        "uniform": "稳定触发最小与最大校验边界，无需等待小概率尾部抽样。"
+      }
+    },
+    "algoTitle": "Box-Muller 变换与无偏拒绝采样",
+    "algoBody": "正态模式以 53 位 Web Crypto 随机数执行 Box-Muller 变换并截断越界值；均匀模式按 0.1 cm 步长执行无取模偏差拒绝采样。",
+    "privacyTitle": "Web Crypto 本地引擎与零上传隐私",
+    "privacyBody": "所有抽样直接调用 window.crypto.getRandomValues() 在浏览器内存完成，参数、身高样本及 CSV/JSON 导出均零上传。",
+    "relatedToolsPrompt": "探索更多人物设定与数值随机工具：",
+    "linkFakeIdentity": "虚拟身份生成器",
+    "linkCharacter": "随机角色生成器",
+    "linkDecimal": "随机小数生成器",
+    "linkNumber": "随机数生成器"
+  },
+  "ui": {
+    "engineLabel": "抽样引擎",
+    "engineNormal": "正态分布（钟形）",
+    "engineUniform": "均匀区间",
+    "profileGroupLabel": "预设分组",
+    "groupHuman": "真实人类",
+    "groupFantasy": "奇幻种族",
+    "groupCustom": "自定义",
+    "presetLabel": "人群或种族预设",
+    "presets": {
+      "adultMale": "成年男性",
+      "adultFemale": "成年女性",
+      "adultMixed": "混合成人",
+      "teenager": "青少年",
+      "fantasyHuman": "人类（奇幻）",
+      "elf": "精灵",
+      "dwarf": "矮人",
+      "halfling": "半身人",
+      "orc": "兽人",
+      "giant": "巨人",
+      "custom": "自定义"
+    },
+    "paramsNormalTitle": "正态分布参数（cm）",
+    "paramsUniformTitle": "均匀区间边界（cm）",
+    "meanLabel": "均值（μ，cm）",
+    "sdLabel": "标准差（σ，cm）",
+    "minLabel": "下限（cm）",
+    "maxLabel": "上限（cm）",
+    "countLabel": "生成样本数量",
+    "countHint": "单次生成 1 至 100 条身高样本，自动展示统计摘要与分布直方图。",
+    "primaryUnitLabel": "主显示单位",
+    "unitMetric": "公制（cm / m）",
+    "unitImperial": "英制（ft'in\"）",
+    "errorRangeBounds": "身高上下限必须介于 {min} cm 与 {max} cm 之间。",
+    "errorMinMax": "最小身高必须严格小于最大身高。",
+    "errorMeanInsideRange": "均值必须落在当前最小与最大身高边界之间。",
+    "errorSdInvalid": "标准差必须大于 0 且不超过 200 cm。",
+    "generateOneButton": "生成随机身高",
+    "generateBatchButton": "批量生成 {count} 条身高",
+    "clearButton": "清空",
+    "resultsHeading": "生成结果",
+    "copyButton": "复制",
+    "copied": "已复制！",
+    "exportCsv": "导出 CSV",
+    "exportJson": "导出 JSON",
+    "emptyState": "请在左侧选择真实人群、奇幻种族或自定义区间，然后点击生成按钮开始本地抽样。",
+    "spotlightLabel": "样本 #{index}",
+    "percentileSummary": "高于参考分布中约 {percentile}% 的个体（参考均值 {mean}）。",
+    "rulerAvgLabel": "均值",
+    "rulerTitle": "可视化剪影身高对比标尺",
+    "rulerSubtitle": "按真实比例并排对比参考平均值与同批人物（cm 与 ft'in\"）。",
+    "statMean": "样本均值",
+    "statMin": "最矮值",
+    "statMax": "最高值",
+    "statSd": "标准差",
+    "histogramTitle": "样本身高分布直方图（cm）",
+    "samplesTableTitle": "全部生成样本（共 {count} 条）",
+    "samplesClickHint": "点击行可聚焦对比",
+    "colMetric": "公制",
+    "colImperial": "英制",
+    "colPercentile": "百分位",
+    "colDelta": "较均值差",
+    "csvIndex": "序号",
+    "csvCm": "身高 (cm)",
+    "csvMeters": "身高 (m)",
+    "csvImperial": "身高 (ft'in\")",
+    "csvPercentile": "百分位",
+    "csvDelta": "均值偏差 (cm)"
+  }
+}

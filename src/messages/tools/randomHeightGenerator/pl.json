@@ -1,0 +1,241 @@
+{
+  "name": "Generator losowego wzrostu",
+  "summary": "Generuj realistyczny wzrost ludzi i ras fantasy metodą rozkładu normalnego Boxa-Mullera lub przedziału jednostajnego z przelicznikiem cm/stopy, percentylami, sylwetkami i eksportem CSV/JSON.",
+  "seoKeywords": {
+    "primary": "generator losowego wzrostu",
+    "secondary": [
+      "wzrost postaci",
+      "wzrost ras fantasy",
+      "rozkład normalny wzrostu",
+      "przelicznik cm na stopy"
+    ]
+  },
+  "meta": {
+    "title": "Generator losowego wzrostu — Wzrost postaci i rozkład",
+    "description": "Darmowy generator losowego wzrostu do tworzenia wzrost postaci metodą Gaussa z percentylami, porównaniem sylwetek, histogramem i lokalnym eksportem CSV/JSON."
+  },
+  "title": "Generator losowego wzrostu",
+  "subtitle": "Losuj realistyczny wzrost populacji ludzkich, ras RPG fantasy lub własnych przedziałów z jednoczesnym widokiem cm i stóp, percentylami, linijką sylwetek i histogramem.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja — generator losowego wzrostu",
+    "howTo": "Jak wygenerować realistyczny wzrost postaci",
+    "useCases": "Zastosowania: wzrost ras fantasy i rozkład normalny wzrostu",
+    "faq": "Pytania o rozkład normalny wzrostu i przelicznik cm na stopy"
+  },
+  "directAnswer": "Generator losowego wzrostu tworzy wiarygodny wzrost ludzi i bohaterów fantasy w centymetrach, metrach oraz stopach i calach przy użyciu lokalnej entropii Web Crypto w przeglądarce. Wybierz rozkład normalny Boxa-Mullera lub przedział jednostajny od 30 do 600 cm, wylosuj od 1 do 100 próbek z percentylami, porównaj proporcjonalne sylwetki i wyeksportuj CSV lub JSON bez wysyłania danych.",
+  "features": [
+    "Realistyczne profile ludzkie (dorosły mężczyzna, dorosła kobieta, mieszany, nastolatek) oraz własna średnia, odchylenie standardowe i granice",
+    "Sześć ras fantasy RPG (człowiek, elf, krasnolud, niziołek, ork, gigant) oraz silnik przedziału jednostajnego",
+    "Jednoczesny odczyt metryczny (cm / m) i imperialny (ft'in\") wraz z etykietą percentyla populacji (np. P78)",
+    "Proporcjonalna wizualna linijka porównawcza sylwetek oraz histogram ze średnią i ekstremami dla serii 1–100 próbek",
+    "W 100% lokalny silnik Web Crypto Boxa-Mullera bez przesyłania danych, z szybkim kopiowaniem i eksportem CSV oraz JSON"
+  ],
+  "quickFacts": [
+    {
+      "label": "Wielkość serii",
+      "value": "Od 1 do 100 próbek wzrostu naraz"
+    },
+    {
+      "label": "Zakres wzrostu",
+      "value": "30 do 600 cm (1'0\" do 19'8\")"
+    },
+    {
+      "label": "Silnik losowania",
+      "value": "Web Crypto Box-Muller normalny + jednostajny"
+    },
+    {
+      "label": "Jednostki i eksport",
+      "value": "cm, m, ft'in\", percentyl · CSV i JSON"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz silnik rozkładu i profil startowy",
+      "description": "Zaznacz Rozkład normalny, aby uzyskać realistyczną krzywą dzwonową, albo Przedział jednostajny dla równego prawdopodobieństwa w całym zakresie. Wybierz profil ludzki, rasę fantasy lub wpisz własne parametry."
+    },
+    {
+      "title": "Ustaw liczbę próbek i jednostkę główną",
+      "description": "Wybierz od 1 do 100 wyników przyciskami lub szybkim wyborem i zdecyduj, czy na górnej karcie dominują centymetry czy stopy i cale — oba systemy pozostają stale widoczne."
+    },
+    {
+      "title": "Sprawdź sylwetki, histogram i pobierz plik",
+      "description": "Kliknij Generuj, aby obejrzeć percentyle, linijkę sylwetek, średnią i rozkład na histogramie. Kliknij dowolny wiersz, aby go wyróżnić, a następnie skopiuj lub pobierz CSV i JSON."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Pisanie powieści i wiarygodny wzrost postaci",
+      "description": "Nadaj całej obsadzie książki naturalne różnice wzrostu dzięki profilom normalnym: większość postaci mieści się blisko średniej, a nieliczni bardzo wysocy lub niscy bohaterowie wyglądają realistycznie."
+    },
+    {
+      "title": "Gry fabularne RPG i tabele: wzrost ras fantasy",
+      "description": "Losuj spójny wzrost dla elfów, krasnoludów, niziołków, orków i gigantów, a potem porównuj ich sylwetki obok siebie na wspólnej podziałce w centymetrach i stopach."
+    },
+    {
+      "title": "Lekcje statystyki i rozkład normalny wzrostu",
+      "description": "Wygeneruj 25–100 pomiarów jednym kliknięciem, aby pokazać w klasie średnią z próby, medianę, odchylenie standardowe, percentyle Z oraz dzwonowy kształt histogramu."
+    },
+    {
+      "title": "Testy QA i dane do przelicznik cm na stopy",
+      "description": "Twórz czyste zestawy CSV i JSON w obu systemach miar, korzystając z przedziału jednostajnego do testowania granic formularzy, walidatorów i konwersji jednostek."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak generator losowego wzrostu oblicza realistyczne wyniki?",
+      "answer": "Generator losowego wzrostu przekształca 53-bitowe liczby jednostajne z Web Crypto w standardowe zmienne normalne metodą Boxa-Mullera, skaluje je zadaną średnią i odchyleniem standardowym oraz odrzuca wartości spoza wyznaczonych granic."
+    },
+    {
+      "question": "Co oznacza etykieta percentyla, na przykład P78?",
+      "answer": "Etykieta percentyla P78 oznacza, że wylosowany wzrost przewyższa około 78% populacji odniesienia według aktywnej krzywej rozkładu. W trybie normalnym wyznacza ją dystrybuanta Gaussa, a w jednostajnym proporcja liniowa."
+    },
+    {
+      "question": "Jak dokładnie działa przelicznik cm na stopy i cale?",
+      "answer": "Przelicznik centymetrów na stopy i cale stosuje dokładny standard międzynarodowy 2,54 cm na cal i 12 cali na stopę. Centymetry zachowują dokładność 0,1 cm, a wyświetlane cale są zaokrąglane do najbliższej liczby całkowitej."
+    },
+    {
+      "question": "Kiedy lepiej użyć rozkładu normalnego, a kiedy przedziału jednostajnego?",
+      "answer": "Rozkład normalny sprawdza się w obsadach powieści, tłumach NPC i na zajęciach ze statystyki, gdzie wartości średnie powinny dominować. Przedział jednostajny pasuje do testów brzegowych QA wymagających równej szansy dla każdego 0,1 cm."
+    },
+    {
+      "question": "Czy własne parametry lub pobrane pliki są przesyłane na serwer?",
+      "answer": "Wszystkie obliczenia Boxa-Mullera, próbkowanie metodą odrzucania, wyliczanie percentyli, rysowanie sylwetek oraz eksport CSV i JSON działają wyłącznie lokalnie w pamięci przeglądarki bez przesyłania jakichkolwiek danych przez sieć."
+    }
+  ],
+  "guide": {
+    "title": "Dokumentacja techniczna: próbkowanie normalne i jednostajne",
+    "intro": "Ten generator losowego wzrostu łączy dwa uzupełniające się modele statystyczne zasilane entropią Web Crypto: obcięty rozkład Gaussa Boxa-Mullera dla populacji naturalnych oraz bezstronne próbkowanie jednostajne metodą odrzucania.",
+    "modelTableTitle": "Tabela porównawcza parametrów rozkładu normalnego (Gaussa) i jednostajnego",
+    "colModel": "Model próbkowania",
+    "colRange": "Domyślna średnia / Zakres",
+    "colDispersion": "Kształt rozproszenia",
+    "colExtremes": "Szansa skrajnych wartości",
+    "colUseCases": "Typowe zastosowania",
+    "models": {
+      "normalAdultMale": {
+        "name": "Normalny — Dorosły mężczyzna",
+        "dispersion": "Symetryczna krzywa dzwonowa wokół 175,5 cm",
+        "extremes": "Bardzo rzadkie (poniżej 5% poza ±2σ łącznie)",
+        "useCases": "Realistyczne obsady powieści, makiety demograficzne"
+      },
+      "normalAdultFemale": {
+        "name": "Normalny — Dorosła kobieta",
+        "dispersion": "Symetryczna krzywa dzwonowa wokół 162,5 cm",
+        "extremes": "Bardzo rzadkie (poniżej 5% poza ±2σ łącznie)",
+        "useCases": "Karty postaci, symulacje rozmiarówki odzieży"
+      },
+      "normalFantasy": {
+        "name": "Normalny — Rasy fantasy",
+        "dispersion": "Krzywa skalowana gatunkowo od niziołka po giganta",
+        "extremes": "Kontrolowana przez granice min/max każdej rasy",
+        "useCases": "Drużyny RPG stołowego, opisy światów fantasy"
+      },
+      "uniformRange": {
+        "name": "Przedział jednostajny",
+        "dispersion": "Płaska stała gęstość w całym [Min, Max]",
+        "extremes": "Identyczne prawdopodobieństwo na krańcach i w środku",
+        "useCases": "Testy brzegowe QA, testy obciążeniowe formularzy"
+      }
+    },
+    "compareTitle": "Wybór między rozkładem normalnym Boxa-Mullera a jednostajnym",
+    "compareIntro": "Dobierz silnik rozkładu do tego, czy zależy Ci na naturalnym skupieniu wokół średniej, czy na równomiernym pokryciu wszystkich wartości brzegowych.",
+    "compareColScenario": "Scenariusz",
+    "compareColNormal": "Rozkład normalny Boxa-Mullera",
+    "compareColUniform": "Próbkowanie jednostajne",
+    "compareRows": {
+      "characterCast": {
+        "label": "Obsada postaci i budowa świata",
+        "normal": "Skupia większość bohaterów w typowym przedziale, dzięki czemu nieliczne bardzo wysokie lub niskie postacie wypadają przekonująco.",
+        "uniform": "Tworzy przerysowaną różnorodność, w której skrajny wzrost pojawia się równie często jak przeciętny."
+      },
+      "classroomStats": {
+        "label": "Nauczanie statystyki",
+        "normal": "Obrazuje histogramy Gaussa, regułę empiryczną 68-95, wyniki Z i zbieżność średniej z próby.",
+        "uniform": "Prezentuje płaski rozkład prostokątny, ułatwiając porównanie wariancji i ogonów z krzywą dzwonową."
+      },
+      "qaTesting": {
+        "label": "Formularze QA i testy brzegowe",
+        "normal": "Naśladuje realny ruch użytkowników skupiony na typowych codziennych wartościach wzrostu.",
+        "uniform": "Niezawodnie trafia w dolną i górną granicę walidacji bez czekania na rzadkie losowania z ogona."
+      }
+    },
+    "algoTitle": "Transformacja Boxa-Mullera i bezstronne odrzucanie",
+    "algoBody": "Tryb normalny łączy dwie 53-bitowe liczby jednostajne z Web Crypto w transformacji Boxa-Mullera, uzyskując dokładne zmienne Gaussa i utrzymując je w granicach przez odrzucanie. Tryb jednostajny losuje co 0,1 cm bez błędu modulo.",
+    "privacyTitle": "Silnik Web Crypto i prywatność bez wysyłania danych",
+    "privacyBody": "Każda próbka powstaje lokalnie poprzez window.crypto.getRandomValues() bezpośrednio w pamięci przeglądarki. Żadne parametry, wylosowane wartości ani eksportowane pliki CSV i JSON nigdy nie opuszczają Twojego urządzenia.",
+    "relatedToolsPrompt": "Poznaj powiązane generatory postaci, tożsamości i liczb:",
+    "linkFakeIdentity": "Generator fałszywej tożsamości",
+    "linkCharacter": "Generator losowych postaci",
+    "linkDecimal": "Generator losowych ułamków",
+    "linkNumber": "Generator liczb losowych"
+  },
+  "ui": {
+    "engineLabel": "Silnik losowania",
+    "engineNormal": "Normalny (dzwonowy)",
+    "engineUniform": "Przedział jednostajny",
+    "profileGroupLabel": "Grupa profili",
+    "groupHuman": "Człowiek",
+    "groupFantasy": "Rasy fantasy",
+    "groupCustom": "Własny",
+    "presetLabel": "Profil populacji lub rasy",
+    "presets": {
+      "adultMale": "Dorosły mężczyzna",
+      "adultFemale": "Dorosła kobieta",
+      "adultMixed": "Dorośli (mieszany)",
+      "teenager": "Nastolatek",
+      "fantasyHuman": "Człowiek (RPG)",
+      "elf": "Elf",
+      "dwarf": "Krasnolud",
+      "halfling": "Niziołek",
+      "orc": "Ork",
+      "giant": "Gigant",
+      "custom": "Własny"
+    },
+    "paramsNormalTitle": "Parametry rozkładu normalnego (cm)",
+    "paramsUniformTitle": "Granice przedziału jednostajnego (cm)",
+    "meanLabel": "Średnia (μ, cm)",
+    "sdLabel": "Odch. stand. (σ, cm)",
+    "minLabel": "Min (cm)",
+    "maxLabel": "Max (cm)",
+    "countLabel": "Liczba próbek",
+    "countHint": "Wylosuj od 1 do 100 wyników ze statystykami i histogramem na żywo.",
+    "primaryUnitLabel": "Jednostka główna",
+    "unitMetric": "Metryczne (cm / m)",
+    "unitImperial": "Imperialne (ft'in\")",
+    "errorRangeBounds": "Granice wzrostu muszą mieścić się między {min} cm a {max} cm.",
+    "errorMinMax": "Minimalny wzrost musi być mniejszy niż maksymalny.",
+    "errorMeanInsideRange": "Średnia musi znajdować się pomiędzy granicą minimalną a maksymalną.",
+    "errorSdInvalid": "Odchylenie standardowe musi być większe od 0 i nie przekraczać 200 cm.",
+    "generateOneButton": "Generuj wzrost",
+    "generateBatchButton": "Generuj {count} wyników",
+    "clearButton": "Wyczyść",
+    "resultsHeading": "Wylosowane wyniki",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportCsv": "Eksportuj CSV",
+    "exportJson": "Eksportuj JSON",
+    "emptyState": "Wybierz po lewej profil ludzki, rasę fantasy lub własny zakres, a następnie kliknij Generuj.",
+    "spotlightLabel": "Próbka #{index}",
+    "percentileSummary": "Wyższy niż około {percentile}% rozkładu odniesienia (średnia {mean}).",
+    "rulerAvgLabel": "Śr.",
+    "rulerTitle": "Wizualne porównanie sylwetek",
+    "rulerSubtitle": "Proporcjonalna skala obok średniej odniesienia (cm i ft'in\").",
+    "statMean": "Średnia serii",
+    "statMin": "Najniższy",
+    "statMax": "Najwyższy",
+    "statSd": "Odch. std.",
+    "histogramTitle": "Histogram rozkładu wzrostu (cm)",
+    "samplesTableTitle": "Wszystkie wygenerowane próbki ({count})",
+    "samplesClickHint": "Kliknij wiersz, aby wyróżnić",
+    "colMetric": "Metryczne",
+    "colImperial": "Imperialne",
+    "colPercentile": "Percentyl",
+    "colDelta": "Do średniej",
+    "csvIndex": "Lp.",
+    "csvCm": "Wzrost (cm)",
+    "csvMeters": "Wzrost (m)",
+    "csvImperial": "Wzrost (ft'in\")",
+    "csvPercentile": "Percentyl",
+    "csvDelta": "Różnica do średniej (cm)"
+  }
+}
