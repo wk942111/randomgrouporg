@@ -1,0 +1,223 @@
+{
+  "name": "Échelle de mots",
+  "summary": "Générez des puzzles d'échelle de mots anglais de 3 à 5 lettres garantis solubles via Web Crypto et BFS, jouez au défi UTC du jour ou résolvez vos paires en local.",
+  "seoKeywords": {
+    "primary": "échelle de mots",
+    "secondary": [
+      "jeu lexical anglais",
+      "solveur chemin minimal",
+      "défi quotidien",
+      "atelier orthographe classe"
+    ]
+  },
+  "meta": {
+    "title": "Échelle de mots & Solveur BFS — Défi quotidien orthographe",
+    "description": "Jouez gratuitement à l'échelle de mots en anglais (3 à 5 lettres) avec indices instantanés, graine UTC et solveur chemin minimal BFS local sans upload."
+  },
+  "title": "Échelle de mots en ligne & Solveur BFS",
+  "subtitle": "Transformez un mot anglais de départ en mot cible en changeant une seule lettre par étape grâce aux lexiques 3, 4 et 5 lettres, aux graines quotidiennes UTC, aux indices progressifs et au solveur BFS intégré.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications techniques & lexique",
+    "howTo": "Comment jouer à l'échelle de mots",
+    "useCases": "Défi quotidien & ateliers d'orthographe en classe",
+    "faq": "Questions fréquentes sur le solveur BFS"
+  },
+  "directAnswer": "Une échelle de mots relie un mot anglais initial à un mot cible en changeant une lettre par étape vers un autre mot valide. Ce générateur local combine Web Crypto et parcours en largeur (BFS) sur 7 050 mots de 3 à 5 lettres pour garantir des énigmes de 3 à 7 étapes sans envoi serveur.",
+  "features": [
+    "Lexiques anglais sélectionnés de 3, 4 et 5 lettres (475 / 1 975 / 4 600 mots) pré-indexés en graphe d'adjacence rapide",
+    "Parties aléatoires illimitées garanties solubles à la distance BFS exacte de 3 à 7 étapes via Web Crypto",
+    "Mode défi quotidien synchronisé sur la date UTC pour proposer la même énigme à toute une classe sans compte",
+    "Validation instantanée d'une seule lettre, surlignage vert des lettres bien placées, annulation et indice BFS",
+    "Solveur personnalisé de chemin le plus court permettant de vérifier n'importe quelle paire et de la lancer en jeu"
+  ],
+  "quickFacts": [
+    {
+      "label": "Longueurs & lexique",
+      "value": "3, 4 et 5 lettres (7 050 mots anglais)"
+    },
+    {
+      "label": "Par optimal ciblé",
+      "value": "3 à 7 étapes BFS exactes"
+    },
+    {
+      "label": "Moteur algorithmique",
+      "value": "Web Crypto + Parcours en largeur (BFS)"
+    },
+    {
+      "label": "Confidentialité & modes",
+      "value": "100 % navigateur local · Aléatoire, UTC & Solveur"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez le mode, la longueur et le nombre d'étapes",
+      "description": "Choisissez Partie aléatoire, Défi UTC ou Solveur BFS, puis sélectionnez 3 à 5 lettres et un par de 3 à 7 étapes."
+    },
+    {
+      "title": "Modifiez exactement une lettre par échelon",
+      "description": "Saisissez un mot anglais valide qui change une seule lettre. Les lettres alignées sur la cible s'illuminent en vert."
+    },
+    {
+      "title": "Utilisez les indices, l'annulation et le chemin minimal",
+      "description": "Cliquez sur Indice en cas de blocage, sur Annuler pour reculer ou affichez le chemin BFS minimal pour comparer votre par."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Défi quotidien pour lancer un atelier orthographe en classe",
+      "description": "Affichez l'énigme UTC du jour au tableau afin que toute la classe résolve le même parcours de 4 lettres en cinq minutes au début d'un cours d'anglais."
+    },
+    {
+      "title": "Sprints chronométrés et tournois de jeu lexical anglais",
+      "description": "Passez aux grilles de 5 lettres en 5 à 7 étapes pour les clubs de langues du collège et du lycée, en valorisant les élèves qui égalent le par sans indice."
+    },
+    {
+      "title": "Vérification de devoirs avec le solveur chemin minimal BFS",
+      "description": "Les enseignants et créateurs d'énigmes testent deux mots anglais de 3 à 5 lettres pour confirmer la connexité, mesurer la distance minimale exacte et ouvrir immédiatement la partie."
+    },
+    {
+      "title": "Exercices phoniques et familles CVC sur 3 lettres",
+      "description": "Les chaînes de 3 lettres très connectées aident les débutants à pratiquer les substitutions consonne-voyelle-consonne une position après l'autre."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment cette échelle de mots garantit-elle qu'une énigme est toujours soluble ?",
+      "answer": "Le générateur indexe la plus grande composante connexe du lexique, tire le mot de départ avec window.crypto.getRandomValues() puis lance un parcours en largeur (BFS) pour retenir uniquement une cible située à la distance exacte k, garantissant une solution prouvée à 100 %."
+    },
+    {
+      "question": "Comment le solveur chemin minimal trouve-t-il le trajet le plus court ?",
+      "answer": "Le parcours en largeur explore couche par couche tous les voisins distants d'une seule lettre dans un graphe non pondéré, de sorte que la première atteinte du mot cible assure mathématiquement un nombre minimal d'étapes."
+    },
+    {
+      "question": "Pourquoi le défi quotidien propose-t-il la même paire sur tous les appareils ?",
+      "answer": "Le mode quotidien applique un hachage déterministe à la date UTC, à la longueur et au par pour créer la même grille partout sans compte."
+    },
+    {
+      "question": "Qu'est-ce qui rend les grilles de 5 lettres plus ardues que celles de 4 lettres ?",
+      "answer": "Les lexiques de 5 lettres offrent en moyenne moins de voisins directs par mot que ceux de 4 lettres, créant des goulets d'étranglement où raisonner à rebours depuis le mot cible devient bien plus efficace."
+    },
+    {
+      "question": "Peut-on corriger une impasse sans recommencer toute la partie ?",
+      "answer": "Le bouton Annuler supprime uniquement le dernier échelon validé tout en préservant l'historique, tandis que l'indice recalcule instantanément le prochain mot optimal BFS depuis votre position actuelle."
+    },
+    {
+      "question": "Les mots saisis ou les statistiques locales sont-ils envoyés vers un serveur ?",
+      "answer": "L'indexation du dictionnaire, le BFS, Web Crypto et vos statistiques tournent offline dans votre navigateur sans aucune transmission réseau."
+    }
+  ],
+  "guide": {
+    "title": "Connexité du dictionnaire, difficulté & repères BFS",
+    "intro": "Chaque grille de cette échelle de mots s'appuie sur un graphe pré-construit reliant les mots anglais séparés par une seule lettre. Consultez ci-dessous les mesures réelles du lexique et les choix stratégiques.",
+    "dictTableTitle": "Référence de connexité et de difficulté des lexiques 3, 4 et 5 lettres",
+    "colLength": "Longueur",
+    "colVocabSize": "Taille du lexique",
+    "colOptimalSteps": "Étapes optimales types",
+    "colAvgNeighbors": "Voisins moy. / mot",
+    "colAudience": "Public et niveau recommandés",
+    "tiers": {
+      "len3": {
+        "label": "3 lettres",
+        "audience": "Primaire, phonique CVC et échauffements rapides d'une minute"
+      },
+      "len4": {
+        "label": "4 lettres (Classique)",
+        "audience": "CM1 à 3e, vocabulaire ESL et format historique de Lewis Carroll"
+      },
+      "len5": {
+        "label": "5 lettres (Avancé)",
+        "audience": "Lycée, passionnés de lettres et tournois chronométrés"
+      }
+    },
+    "compareTitle": "Chaînes fréquentes à 4 lettres vs défis avancés à 5 lettres",
+    "compareIntro": "Le passage de 4 à 5 lettres modifie profondément la liberté de branchement et la tactique gagnante lors des séances chronométrées en classe.",
+    "compareColFactor": "Critère de comparaison",
+    "compareColFour": "Chaînes 4 lettres haute fréquence",
+    "compareColFive": "Chaînes 5 lettres avancées",
+    "compareRows": {
+      "connectivity": {
+        "label": "Connexité du graphe",
+        "four": "Ramification dense (~8,1 voisins/mot) offrant souvent plusieurs trajets optimaux.",
+        "five": "Graphe plus clairsemé (~5,1 voisins/mot) imposant des couloirs étroits."
+      },
+      "bottlenecks": {
+        "label": "Nœuds goulets",
+        "four": "Impasses rares ; il est facile de pivoter via une voyelle ou une terminaison.",
+        "five": "Goulets consonantiques fréquents exigeant de repérer tôt les mots passerelles."
+      },
+      "strategy": {
+        "label": "Stratégie recommandée",
+        "four": "Approche progressive vers l'avant en alignant les lettres cibles une par une.",
+        "five": "Raisonnement bidirectionnel en remontant depuis la cible pour identifier l'entrée."
+      },
+      "classroomFit": {
+        "label": "Tours chronométrés en classe",
+        "four": "Parfait pour un échauffement collectif de 3 à 5 minutes à fort taux de réussite.",
+        "five": "Idéal en défi bonus, en binôme ou pour des concours de club d'anglais."
+      }
+    },
+    "exampleTitle": "Exemple classique en 4 étapes : COLD vers WARM",
+    "exampleBody": "Lewis Carroll popularisa ces doublets en 1877. Depuis COLD, passer par CORD, WORD et WORM mène à WARM en 4 étapes optimales.",
+    "privacyTitle": "Algorithme Web Crypto + BFS & zéro upload",
+    "privacyBody": "Le mot initial est tiré via window.crypto.getRandomValues() puis le BFS filtre les cibles à distance k pour 100 % de solubilité, entièrement en local sans upload.",
+    "relatedToolsPrompt": "Complétez votre séance de jeux lexicaux avec ces outils complémentaires :",
+    "linkHangman": "Jeu du pendu en ligne",
+    "linkWordScramble": "Générateur d'anagrammes",
+    "linkFiveLetter": "Générateur de mots 5 lettres",
+    "linkSpellingTest": "Générateur de dictée"
+  },
+  "ui": {
+    "modeLabel": "Mode de jeu",
+    "modeRandom": "Aléatoire",
+    "modeDaily": "Défi UTC",
+    "modeSolver": "Solveur BFS",
+    "lengthLabel": "Lettres",
+    "stepsLabel": "Par optimal",
+    "highlightMatchesLabel": "Surligner les lettres alignées sur la cible",
+    "newPuzzleButton": "Nouvelle grille",
+    "resetButton": "Réinitialiser",
+    "dailyBadge": "Défi quotidien UTC",
+    "goalHeading": "Transformez le mot initial vers la cible",
+    "optimalParLabel": "Par optimal",
+    "yourStepsLabel": "Vos étapes",
+    "matchesLabel": "Alignées",
+    "localStatsSummary": "Statistiques locales : {solved} résolues · {optimal} au par optimal sans indice",
+    "startTag": "DÉBUT",
+    "goalTag": "CIBLE",
+    "nextWordLabel": "Mot suivant de {length} lettres (1 lettre différente de {prev})",
+    "submitButton": "Valider",
+    "errorChars": "Utilisez uniquement les lettres anglaises A–Z.",
+    "errorLength": "Saisissez un mot de {length} lettres exactement.",
+    "errorSameWord": "Modifiez une lettre par rapport au mot précédent.",
+    "errorDuplicate": "Ce mot figure déjà dans votre chaîne.",
+    "errorNotOneDiff": "Ne changez qu'une seule lettre à la fois.",
+    "errorNotInDict": "« {word} » ne figure pas dans le lexique anglais intégré.",
+    "errorNoHint": "Aucun indice de chemin minimal n'est disponible depuis ce mot.",
+    "hintBanner": "Indice : changez la lettre n°{position} pour former {word}, puis cliquez sur Valider.",
+    "winOptimalTitle": "Par optimal atteint !",
+    "winTitle": "Chaîne réussie !",
+    "winSummary": "Résolu en {steps} étapes (par BFS : {optimal}) · Indices utilisés : {hints}.",
+    "copyPathButton": "Copier le trajet",
+    "copiedButton": "Copié !",
+    "playNextButton": "Grille suivante",
+    "hintButton": "Indice suivant",
+    "undoButton": "Annuler",
+    "showSolutionButton": "Voir le chemin BFS",
+    "hideSolutionButton": "Masquer la solution",
+    "bfsSolutionHeading": "Chemin minimal de référence BFS ({steps} étapes)",
+    "solverHeading": "Solveur BFS personnalisé",
+    "solverSubtitle": "Saisissez deux mots anglais de 3, 4 ou 5 lettres issus du lexique intégré pour vérifier la connexité et trouver la route minimale.",
+    "solverStartLabel": "Mot de départ",
+    "solverEndLabel": "Mot cible",
+    "solverSwapAria": "Inverser les mots de départ et cible",
+    "solverPresetsLabel": "Essayer :",
+    "solverButton": "Trouver le plus court chemin",
+    "solverFoundHeading": "Chemin BFS minimal trouvé ({steps} étapes)",
+    "solverPlayButton": "Jouer cette paire",
+    "solverErrorMismatch": "Les deux mots doivent contenir le même nombre de lettres.",
+    "solverErrorLength": "Entrez des mots anglais valides de 3, 4 ou 5 lettres (A–Z).",
+    "solverErrorUnknown": "« {word} » est absent du lexique intégré de 3 à 5 lettres.",
+    "solverErrorSame": "Le mot de départ et le mot cible sont identiques (0 étape).",
+    "solverErrorNoPath": "Aucun chemin à une lettre d'écart ne relie ces deux mots dans ce lexique."
+  }
+}

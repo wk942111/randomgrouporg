@@ -1,0 +1,223 @@
+{
+  "name": "Escada de palavras",
+  "summary": "Gere desafios de escada de palavras em inglês de 3 a 5 letras com solução garantida por Web Crypto e BFS, jogue o desafio diário UTC ou resolva pares locais.",
+  "seoKeywords": {
+    "primary": "escada de palavras",
+    "secondary": [
+      "jogo vocabulário inglês",
+      "resolvedor caminho mínimo",
+      "desafio diário",
+      "atividade ortografia aula"
+    ]
+  },
+  "meta": {
+    "title": "Escada de palavras & Resolvedor BFS — Desafio diário inglês",
+    "description": "Jogue grátis a escada de palavras em inglês (3 a 5 letras) com desafio diário UTC, dicas passo a passo e resolvedor caminho mínimo BFS local no navegador."
+  },
+  "title": "Escada de palavras online e Resolvedor BFS",
+  "subtitle": "Transforme uma palavra inglesa inicial na palavra alvo trocando apenas uma letra por passo com léxicos de 3, 4 e 5 letras, sementes diárias UTC, dicas instantâneas e buscador BFS local.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do léxico e motor",
+    "howTo": "Como jogar a escada de palavras",
+    "useCases": "Desafio diário e atividade de ortografia em aula",
+    "faq": "Perguntas frequentes sobre o resolvedor BFS"
+  },
+  "directAnswer": "Uma escada de palavras transforma uma palavra inglesa inicial em um alvo trocando exatamente uma letra por etapa para formar outra palavra válida. Este gerador local combina aleatoriedade Web Crypto e busca em largura (BFS) sobre 7.050 palavras de 3 a 5 letras para garantir desafios de 3 a 7 passos sem nenhum envio ao servidor.",
+  "features": [
+    "Léxicos ingleses curados de 3, 4 e 5 letras (475 / 1.975 / 4.600 palavras) pré-indexados em grafo de adjacência",
+    "Rodadas aleatórias ilimitadas com solução garantida na distância BFS exata de 3 a 7 passos via Web Crypto",
+    "Modo desafio diário sincronizado pela data UTC para toda a turma resolver o mesmo par sem criar conta",
+    "Validação em tempo real de uma letra por passo, destaque verde de acertos na posição alvo, desfazer e dica BFS",
+    "Resolvedor personalizado de caminho mais curto que testa qualquer par e inicia a partida com um clique"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tamanhos e léxico",
+      "value": "3, 4 e 5 letras (7.050 palavras em inglês)"
+    },
+    {
+      "label": "Faixa ótima",
+      "value": "3 a 7 passos BFS exatos"
+    },
+    {
+      "label": "Motor algorítmico",
+      "value": "Web Crypto + Busca em largura (BFS)"
+    },
+    {
+      "label": "Privacidade e modos",
+      "value": "100% local no navegador · Aleatório, UTC e Resolvedor"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha o modo, o tamanho e o par ótimo",
+      "description": "Escolha Jogo aleatório, Desafio UTC ou Resolvedor BFS, definindo de 3 a 5 letras e 3 a 7 passos ótimos."
+    },
+    {
+      "title": "Troque exatamente uma letra em cada degrau",
+      "description": "Digite uma palavra inglesa válida alterando só uma letra. As coincidências com o alvo ficam destacadas em verde."
+    },
+    {
+      "title": "Use dicas BFS, desfazer e compare o par",
+      "description": "Use Dica se travar, Desfazer para voltar um degrau ou abra o caminho mínimo BFS para comparar seu par."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Desafio diário como atividade de ortografia em aula",
+      "description": "Projete o modo diário UTC na lousa para que todos os alunos encarem o mesmo quebra-cabeça de 4 letras em cinco minutos no início da aula de inglês."
+    },
+    {
+      "title": "Torneios cronometrados de jogo vocabulário inglês",
+      "description": "Mude para rodadas aleatórias de 5 letras e 5 a 7 passos em clubes escolares de idiomas, premiando estudantes que igualam o par ótimo sem dicas."
+    },
+    {
+      "title": "Conferência de tarefas com o resolvedor caminho mínimo BFS",
+      "description": "Professores e autores de jogos inserem qualquer dupla de 3 a 5 letras para validar a conectividade, medir os passos mínimos exatos e abrir o desafio na hora."
+    },
+    {
+      "title": "Treino fônico e padrões CVC com palavras de 3 letras",
+      "description": "Dicionários curtos altamente conectados ajudam iniciantes a praticar substituições de consoante inicial, vogal central e consoante final degrau a degrau."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como a escada de palavras garante que toda rodada tenha solução?",
+      "answer": "O gerador constrói um grafo de vizinhança sobre a maior componente conexa, sorteia a palavra inicial com window.crypto.getRandomValues() e executa busca em largura (BFS) para filtrar destinos na distância exata k, garantindo 100% de solucionabilidade."
+    },
+    {
+      "question": "Como o resolvedor caminho mínimo calcula o trajeto mais curto?",
+      "answer": "A busca em largura explora camada por camada todos os vizinhos válidos a uma letra de distância em um grafo não ponderado, assegurando matematicamente que o primeiro encontro do alvo corresponda ao menor número de passos."
+    },
+    {
+      "question": "Por que o desafio diário exibe o mesmo par em todos os dispositivos?",
+      "answer": "O modo diário aplica um hash determinístico à data calendário UTC atual combinada ao tamanho e aos passos escolhidos, produzindo o mesmo quebra-cabeça globalmente sem login nem sincronização em servidor."
+    },
+    {
+      "question": "Por que desafios de 5 letras são mais difíceis que os de 4 letras?",
+      "answer": "O grafo de 5 letras possui menos vizinhos médios por palavra do que o de 4 letras, formando gargalos consonantais estreitos onde raciocinar de trás para frente a partir do alvo faz grande diferença."
+    },
+    {
+      "question": "Posso corrigir um caminho errado sem reiniciar o jogo inteiro?",
+      "answer": "O botão Desfazer remove apenas o degrau mais recente preservando o progresso anterior, enquanto a dica recalcula instantaneamente o próximo passo ótimo BFS a partir da sua palavra atual."
+    },
+    {
+      "question": "As palavras digitadas ou estatísticas locais são enviadas a algum servidor?",
+      "answer": "Toda a indexação do dicionário, a busca BFS, os sorteios Web Crypto e os contadores locais executam integralmente na memória do seu navegador com zero envios externos."
+    }
+  ],
+  "guide": {
+    "title": "Conectividade do dicionário, dificuldade e referência BFS",
+    "intro": "Cada partida desta escada de palavras utiliza um grafo pré-construído onde arestas ligam palavras inglesas que diferem por apenas uma letra. Veja abaixo os dados reais de conectividade e táticas.",
+    "dictTableTitle": "Tabela de conectividade e dificuldade para léxicos de 3, 4 e 5 letras",
+    "colLength": "Comprimento",
+    "colVocabSize": "Léxico base",
+    "colOptimalSteps": "Passos ótimos típicos",
+    "colAvgNeighbors": "Vizinhos méd. / palavra",
+    "colAudience": "Jogadores e série recomendados",
+    "tiers": {
+      "len3": {
+        "label": "3 letras",
+        "audience": "Ensino fundamental inicial, fônica CVC e aquecimentos de 1 minuto"
+      },
+      "len4": {
+        "label": "4 letras (Clássico)",
+        "audience": "4º ao 9º ano, prática de inglês ESL e estilo clássico de Lewis Carroll"
+      },
+      "len5": {
+        "label": "5 letras (Avançado)",
+        "audience": "Ensino médio, entusiastas adultos e torneios cronometrados"
+      }
+    },
+    "compareTitle": "Escadas frequentes de 4 letras vs. nível avançado de 5 letras",
+    "compareIntro": "Alternar entre 4 e 5 letras altera profundamente o grau de ramificação e a melhor estratégia em rodadas cronometradas na sala de aula.",
+    "compareColFactor": "Critério",
+    "compareColFour": "Escadas 4 letras frequentes",
+    "compareColFive": "Escadas 5 letras avançadas",
+    "compareRows": {
+      "connectivity": {
+        "label": "Conectividade do grafo",
+        "four": "Ramificação densa (~8,1 vizinhos/palavra) gera vários caminhos ótimos paralelos.",
+        "five": "Grafo mais esparso (~5,1 vizinhos/palavra) com corredores bem mais estreitos."
+      },
+      "bottlenecks": {
+        "label": "Nós de gargalo",
+        "four": "Poucos becos sem saída; é simples trocar vogais ou finais para contornar.",
+        "five": "Gargalos consonantais frequentes exigem identificar palavras-ponte cedo."
+      },
+      "strategy": {
+        "label": "Melhor estratégia",
+        "four": "Avanço progressivo alinhando letra por letra na direção do alvo.",
+        "five": "Busca bidirecional recuando a partir do alvo para descobrir a entrada."
+      },
+      "classroomFit": {
+        "label": "Rodadas cronometradas",
+        "four": "Excelente para aquecimentos de 3 a 5 minutos com alta taxa de conclusão.",
+        "five": "Ideal para desafios extras, duplas e competições de clubes de inglês."
+      }
+    },
+    "exampleTitle": "Exemplo clássico em 4 passos: COLD até WARM",
+    "exampleBody": "Lewis Carroll popularizou este quebra-cabeça em 1877. Partindo de COLD, trocar uma letra por etapa passando por CORD, WORD e WORM alcança WARM em exatos 4 passos ótimos.",
+    "privacyTitle": "Web Crypto + BFS e fronteira zero upload",
+    "privacyBody": "A palavra inicial é sorteada na componente conexa principal via window.crypto.getRandomValues() e o BFS filtra destinos na distância exata k para garantir 100% de solução. Tudo roda offline no navegador sem uploads.",
+    "relatedToolsPrompt": "Complete sua sessão de jogos de palavras em aula com estas ferramentas:",
+    "linkHangman": "Jogo da forca online",
+    "linkWordScramble": "Gerador de palavras embaralhadas",
+    "linkFiveLetter": "Gerador de palavras de 5 letras",
+    "linkSpellingTest": "Gerador de ditado e ortografia"
+  },
+  "ui": {
+    "modeLabel": "Modo de jogo",
+    "modeRandom": "Aleatório",
+    "modeDaily": "Diário UTC",
+    "modeSolver": "Resolvedor BFS",
+    "lengthLabel": "Letras",
+    "stepsLabel": "Passos ótimos",
+    "highlightMatchesLabel": "Destacar letras alinhadas com o alvo",
+    "newPuzzleButton": "Novo desafio",
+    "resetButton": "Reiniciar",
+    "dailyBadge": "Desafio diário UTC",
+    "goalHeading": "Transforme a palavra inicial no alvo",
+    "optimalParLabel": "Par ótimo",
+    "yourStepsLabel": "Seus passos",
+    "matchesLabel": "Acertos",
+    "localStatsSummary": "Estatísticas locais: {solved} resolvidos · {optimal} no par ótimo sem dicas",
+    "startTag": "INÍCIO",
+    "goalTag": "ALVO",
+    "nextWordLabel": "Próxima palavra de {length} letras (1 letra diferente de {prev})",
+    "submitButton": "Enviar",
+    "errorChars": "Use apenas letras inglesas de A a Z.",
+    "errorLength": "Digite uma palavra com exatamente {length} letras.",
+    "errorSameWord": "Altere uma letra em relação à palavra anterior.",
+    "errorDuplicate": "Essa palavra já foi usada na sua escada.",
+    "errorNotOneDiff": "Mude apenas uma letra por vez.",
+    "errorNotInDict": "“{word}” não consta no léxico inglês integrado.",
+    "errorNoHint": "Não há dica de caminho mínimo disponível para esta palavra.",
+    "hintBanner": "Dica: mude a letra nº {position} para formar {word} e clique em Enviar.",
+    "winOptimalTitle": "Par ótimo alcançado!",
+    "winTitle": "Escada concluída!",
+    "winSummary": "Resolvido em {steps} passos (par BFS: {optimal}) · Dicas usadas: {hints}.",
+    "copyPathButton": "Copiar caminho",
+    "copiedButton": "Copiado!",
+    "playNextButton": "Próximo desafio",
+    "hintButton": "Dica do próximo passo",
+    "undoButton": "Desfazer",
+    "showSolutionButton": "Ver caminho mínimo BFS",
+    "hideSolutionButton": "Ocultar caminho BFS",
+    "bfsSolutionHeading": "Caminho mínimo de referência BFS ({steps} passos)",
+    "solverHeading": "Resolvedor BFS personalizado",
+    "solverSubtitle": "Informe duas palavras inglesas de 3, 4 ou 5 letras do léxico integrado para validar a conexão e achar o menor caminho.",
+    "solverStartLabel": "Palavra inicial",
+    "solverEndLabel": "Palavra alvo",
+    "solverSwapAria": "Inverter palavra inicial e alvo",
+    "solverPresetsLabel": "Testar:",
+    "solverButton": "Encontrar menor caminho",
+    "solverFoundHeading": "Menor caminho BFS encontrado ({steps} passos)",
+    "solverPlayButton": "Jogar este par",
+    "solverErrorMismatch": "As duas palavras precisam ter o mesmo número de letras.",
+    "solverErrorLength": "Digite palavras inglesas válidas de 3, 4 ou 5 letras (A–Z).",
+    "solverErrorUnknown": "“{word}” não está no léxico integrado de 3 a 5 letras.",
+    "solverErrorSame": "A palavra inicial e o alvo já são iguais (0 passos).",
+    "solverErrorNoPath": "Nenhum caminho de uma letra por passo conecta essas duas palavras neste léxico."
+  }
+}

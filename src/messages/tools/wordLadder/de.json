@@ -1,0 +1,223 @@
+{
+  "name": "Wortleiter",
+  "summary": "Erzeuge garantiert lösbare englische Wortleiter-Rätsel mit 3 bis 5 Buchstaben per Web Crypto und BFS, spiele tägliche UTC-Challenges oder finde kürzeste Pfade lokal.",
+  "seoKeywords": {
+    "primary": "Wortleiter",
+    "secondary": [
+      "Wortleiter Spiel",
+      "Wortleiter Löser",
+      "tägliches Worträtsel",
+      "Englisch Unterricht Rätsel"
+    ]
+  },
+  "meta": {
+    "title": "Wortleiter Spiel & BFS-Löser — Kostenloses Englisch-Rätsel",
+    "description": "Kostenloses Wortleiter Spiel mit 3- bis 5-Buchstaben-Wörtern, Web-Crypto-Zufall und BFS-Löser. Probiere endlose Runden und Schritt-Hinweise lokal im Browser."
+  },
+  "title": "Wortleiter Spiel & BFS-Löser",
+  "subtitle": "Verwandle ein englisches Startwort Schritt für Schritt in das Zielwort, indem du jeweils genau einen Buchstaben änderst. Mit 3-, 4- und 5-Buchstaben-Wortschatz, täglichem UTC-Seed, Schritt-Hinweisen und eigenem BFS-Löser.",
+  "sectionTitles": {
+    "quickFacts": "Wortleiter-Spezifikationen",
+    "howTo": "So spielst du das Buchstabenrätsel",
+    "useCases": "Tägliches Worträtsel & Englisch-Unterricht",
+    "faq": "BFS-Löser & Spielregeln — Häufige Fragen"
+  },
+  "directAnswer": "Eine Wortleiter verwandelt ein englisches Startwort in ein Zielwort, indem pro Schritt genau ein Buchstabe zu einem neuen gültigen Wort geändert wird. Dieser browserlokale Generator kombiniert Web-Crypto-Zufall mit Breitensuche (BFS) über 7.050 kuratierte Wörter mit 3 bis 5 Buchstaben für garantiert lösbare 3- bis 7-Schritt-Rätsel ohne Server-Upload.",
+  "features": [
+    "Kuratierte englische 3-, 4- und 5-Buchstaben-Wortschätze (475 / 1.975 / 4.600 Wörter) als schneller Nachbarschaftsgraph",
+    "Unendlich viele garantiert lösbare Zufallsrunden mit exakter BFS-Schrittzahl von 3 bis 7 per Web Crypto",
+    "Weltweit identischer täglicher UTC-Seed für synchrone Klassen-Warm-ups und Gruppen-Challenges ohne Login",
+    "Echtzeit-Prüfung auf 1-Buchstaben-Differenz, Zieltreffer-Markierung, Rückgängig, BFS-Hinweis und Lösungsansicht",
+    "Eigener BFS-Löser für beliebige Start- und Zielwörter mit Direktstart als spielbare Runde"
+  ],
+  "quickFacts": [
+    {
+      "label": "Wortlängen & Lexikon",
+      "value": "3, 4 und 5 Buchstaben (7.050 kuratierte Wörter)"
+    },
+    {
+      "label": "Optimaler Schrittbereich",
+      "value": "3 bis 7 exakte BFS-Schritte"
+    },
+    {
+      "label": "Algorithmus-Engine",
+      "value": "Web Crypto + Breitensuche (BFS)"
+    },
+    {
+      "label": "Datenschutz & Modi",
+      "value": "100% lokal im Browser · Zufall, UTC-Tag & Löser"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Modus, Wortlänge und Ziel-Schrittzahl wählen",
+      "description": "Wähle zwischen Zufallsspiel, täglicher UTC-Aufgabe oder eigenem BFS-Löser. Stelle 3, 4 oder 5 Buchstaben sowie die gewünschte optimale Schrittlänge zwischen 3 und 7 ein."
+    },
+    {
+      "title": "Pro Stufe genau einen Buchstaben ändern",
+      "description": "Gib ein gültiges englisches Wort ein, das sich nur an einer Position vom vorherigen Wort unterscheidet. Buchstaben, die bereits mit der Zielposition übereinstimmen, leuchten automatisch grün auf."
+    },
+    {
+      "title": "Hinweise, Rückgängig und BFS-Referenz nutzen",
+      "description": "Fordere bei Bedarf den optimalen nächsten BFS-Schritt als Tipp an, mache einen Schritt rückgängig oder vergleiche deinen fertigen Pfad mit dem garantierten kürzesten Weg."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Tägliches Worträtsel als Rätsel-Warm-up im Englisch Unterricht",
+      "description": "Projiziere die tägliche UTC-Runde an die Tafel, damit die ganze Klasse in fünf Minuten ohne Anmeldung dasselbe 4-Buchstaben-Rätsel löst und ihren Wortschatz aktiviert."
+    },
+    {
+      "title": "Zeitrunden & Wortleiter Spiel für Sprach-AGs",
+      "description": "Wechsle für Sekundarstufe oder Englisch-Clubs auf 5-Buchstaben-Runden mit 5 bis 7 Schritten und prämiere Teams, die das optimale Par ohne Tipps treffen."
+    },
+    {
+      "title": "Aufgabenprüfung mit dem eigenen Wortleiter Löser",
+      "description": "Lehrkräfte und Rätselautoren prüfen zwei beliebige 3- bis 5-Buchstaben-Wörter per BFS auf Lösbarkeit, ermitteln die Mindestschritte und starten das Paar sofort als Übung."
+    },
+    {
+      "title": "Phonics-Muster & Lautwechsel mit 3-Buchstaben-Ketten",
+      "description": "Dicht vernetzte 3-Buchstaben-Wörter unterstützen Englisch-Anfänger beim gezielten Tauschen von Anfangs-, Vokal- und Endbuchstaben in klassischen CVC-Wortfamilien."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie garantiert der Generator, dass jede Wortleiter tatsächlich lösbar ist?",
+      "answer": "Die Engine erstellt einen Nachbarschaftsgraphen auf der größten zusammenhängenden Komponente, zieht das Startwort über window.crypto.getRandomValues() und filtert per Breitensuche (BFS) gezielt Endwörter im exakten Abstand k, sodass jede Runde zu 100% lösbar bleibt."
+    },
+    {
+      "question": "Wie berechnet der eigene Wortleiter Löser den kürzesten Pfad?",
+      "answer": "Die Breitensuche durchläuft alle gültigen Ein-Buchstaben-Nachbarn schichtweise im ungewichteten Graphen, weshalb der erste Treffer am Zielwort mathematisch garantiert eine minimale Schrittfolge liefert."
+    },
+    {
+      "question": "Warum zeigt das tägliche Worträtsel auf allen Geräten dasselbe Paar?",
+      "answer": "Der Tagesmodus hasht das aktuelle UTC-Kalenderdatum zusammen mit Wortlänge und Schrittzahl zu einem deterministischen Seed, sodass Lehrkräfte und Lernende weltweit ohne Benutzerkonto identische Aufgaben erhalten."
+    },
+    {
+      "question": "Was macht 5-Buchstaben-Rätsel schwerer als 4-Buchstaben-Ketten?",
+      "answer": "Wörter mit fünf Buchstaben besitzen im Durchschnitt deutlich weniger Ein-Buchstaben-Nachbarn als vierbuchstabige Wörter, wodurch schmalere Engpässe entstehen und Rückwärtsdenken vom Zielwort entscheidend wird."
+    },
+    {
+      "question": "Lässt sich ein falscher Abzweig korrigieren, ohne neu zu starten?",
+      "answer": "Die Rückgängig-Funktion entfernt gezielt nur die letzte Stufe, während der nächste Hinweis direkt ab deinem aktuellen Wort einen frischen BFS-Kürzestweg zum Ziel berechnet."
+    },
+    {
+      "question": "Werden eingegebene Wörter oder Spielstatistiken an einen Server gesendet?",
+      "answer": "Sämtliche Wörterbuch-Indizes, BFS-Suchen, Web-Crypto-Ziehungen und lokalen Zähler laufen vollständig offline im Arbeitsspeicher deines Browsers ohne jegliche Server-Uploads."
+    }
+  ],
+  "guide": {
+    "title": "Wörterbuch-Vernetzung, Schwierigkeitsstufen & BFS-Referenz",
+    "intro": "Jede Runde dieser Wortleiter basiert auf einem vorindizierten englischen Wortgraphen, in dem Kanten exakt eine Buchstabenänderung verbinden. Vergleiche unten gemessene Dichte und Strategien.",
+    "dictTableTitle": "3-, 4- und 5-Buchstaben-Lexikon: Vernetzung & optimale Schritte",
+    "colLength": "Wortlänge",
+    "colVocabSize": "Kernwortschatz",
+    "colOptimalSteps": "Typische Schritte",
+    "colAvgNeighbors": "Ø Nachbarn / Wort",
+    "colAudience": "Empfohlene Zielgruppe & Klassenstufe",
+    "tiers": {
+      "len3": {
+        "label": "3 Buchstaben",
+        "audience": "Grundschule, Phonics/CVC-Übungen und 1-Minuten-Warm-ups"
+      },
+      "len4": {
+        "label": "4 Buchstaben (Klassik)",
+        "audience": "Klassen 4–9, Englisch als Fremdsprache und klassischer Lewis-Carroll-Stil"
+      },
+      "len5": {
+        "label": "5 Buchstaben (Fortgeschritten)",
+        "audience": "Oberstufe, geübte Rätselfans und Zeitwettbewerbe"
+      }
+    },
+    "compareTitle": "4-Buchstaben-Frequenzketten vs. 5-Buchstaben-Profi-Modus",
+    "compareIntro": "Der Wechsel zwischen 4 und 5 Buchstaben verändert Verzweigungsfreiheit, Engpässe und die beste Taktik im zeitbegrenzten Unterrichtsduell.",
+    "compareColFactor": "Vergleichskriterium",
+    "compareColFour": "4-Buchstaben-Standardketten",
+    "compareColFive": "5-Buchstaben-Fortgeschritten",
+    "compareRows": {
+      "connectivity": {
+        "label": "Graph-Vernetzung",
+        "four": "Hohe Dichte (~8,1 Nachbarn/Wort) bietet oft mehrere gleich kurze Lösungswege.",
+        "five": "Dünner vernetzt (~5,1 Nachbarn/Wort) mit schmaleren Pfaden und weniger Spielraum."
+      },
+      "bottlenecks": {
+        "label": "Engpass-Knoten",
+        "four": "Kaum Sackgassen; Vokal- oder Endungswechsel führen rasch auf neue Spuren.",
+        "five": "Häufige Konsonanten-Engpässe erfordern frühes Erkennen von Brückenwörtern."
+      },
+      "strategy": {
+        "label": "Beste Lösungsstrategie",
+        "four": "Vorwärts orientiert Buchstabe für Buchstabe an das Zielwort angleichen.",
+        "five": "Bidirektional denken und vom Zielwort rückwärts nach Einstiegswörtern suchen."
+      },
+      "classroomFit": {
+        "label": "Zeitrunden im Unterricht",
+        "four": "Optimal für 3–5-Minuten-Warm-ups mit hoher Erfolgsquote in der gesamten Klasse.",
+        "five": "Ideal für Zusatzaufgaben, Partnerduelle und Englisch-AG-Turniere."
+      }
+    },
+    "exampleTitle": "Klassisches 4-Schritt-Beispiel: COLD zu WARM",
+    "exampleBody": "Lewis Carroll prägte 1877 die Ein-Buchstaben-Umwandlung. Von COLD über CORD, WORD und WORM gelangst du in exakt 4 optimalen Schritten zu WARM.",
+    "privacyTitle": "Web Crypto + BFS & Zero-Upload-Grenze",
+    "privacyBody": "Startwörter werden per window.crypto.getRandomValues() aus der Hauptkomponente gezogen; anschließend filtert BFS Endwörter im genauen Abstand k für 100% Lösbarkeit. Alle Berechnungen laufen lokal im Browser ohne Datenübertragung.",
+    "relatedToolsPrompt": "Ergänze deine Englisch-Rätselrunde mit diesen verwandten Tools:",
+    "linkHangman": "Galgenmännchen Online",
+    "linkWordScramble": "Buchstabensalat-Generator",
+    "linkFiveLetter": "5-Buchstaben-Wortgenerator",
+    "linkSpellingTest": "Rechtschreibtest-Generator"
+  },
+  "ui": {
+    "modeLabel": "Wortleiter-Modus",
+    "modeRandom": "Zufallsspiel",
+    "modeDaily": "Täglich UTC",
+    "modeSolver": "BFS-Löser",
+    "lengthLabel": "Buchstaben",
+    "stepsLabel": "Zielschritte",
+    "highlightMatchesLabel": "Übereinstimmende Zielbuchstaben hervorheben",
+    "newPuzzleButton": "Neues Rätsel",
+    "resetButton": "Zurücksetzen",
+    "dailyBadge": "Tägliche UTC-Challenge",
+    "goalHeading": "Startwort zum Zielwort verwandeln",
+    "optimalParLabel": "Optimal-Par",
+    "yourStepsLabel": "Deine Schritte",
+    "matchesLabel": "Treffer",
+    "localStatsSummary": "Lokale Statistik: {solved} gelöst · {optimal} im Optimal-Par ohne Tipps",
+    "startTag": "START",
+    "goalTag": "ZIEL",
+    "nextWordLabel": "Nächstes {length}-Buchstaben-Wort (1 Buchstabe anders als {prev})",
+    "submitButton": "Prüfen",
+    "errorChars": "Bitte nur englische Buchstaben A–Z verwenden.",
+    "errorLength": "Bitte ein Wort mit genau {length} Buchstaben eingeben.",
+    "errorSameWord": "Ändere mindestens einen Buchstaben des vorherigen Wortes.",
+    "errorDuplicate": "Dieses Wort steht bereits in deiner Leiter.",
+    "errorNotOneDiff": "Es darf jeweils nur genau ein Buchstabe geändert werden.",
+    "errorNotInDict": "„{word}“ ist nicht im integrierten englischen Wörterbuch enthalten.",
+    "errorNoHint": "Für dieses Wort ist kein kürzester Hinweis verfügbar.",
+    "hintBanner": "Tipp: Ändere Buchstabe Nr. {position} zu {word}. Klicke auf Prüfen zum Übernehmen.",
+    "winOptimalTitle": "Optimal-Par erreicht!",
+    "winTitle": "Leiter komplett!",
+    "winSummary": "In {steps} Schritten gelöst (BFS-Par: {optimal}) · Genutzte Tipps: {hints}.",
+    "copyPathButton": "Pfad kopieren",
+    "copiedButton": "Kopiert!",
+    "playNextButton": "Nächstes Rätsel",
+    "hintButton": "Nächster Tipp",
+    "undoButton": "Rückgängig",
+    "showSolutionButton": "BFS-Kürzestweg zeigen",
+    "hideSolutionButton": "Lösung ausblenden",
+    "bfsSolutionHeading": "Kürzester BFS-Referenzpfad ({steps} Schritte)",
+    "solverHeading": "Eigener Wortleiter-BFS-Löser",
+    "solverSubtitle": "Gib zwei englische Wörter mit 3, 4 oder 5 Buchstaben aus dem Lexikon ein, um Lösbarkeit und kürzesten Pfad zu berechnen.",
+    "solverStartLabel": "Startwort",
+    "solverEndLabel": "Zielwort",
+    "solverSwapAria": "Start- und Zielwort tauschen",
+    "solverPresetsLabel": "Beispiele:",
+    "solverButton": "Kürzesten Weg finden",
+    "solverFoundHeading": "Kürzester BFS-Pfad gefunden ({steps} Schritte)",
+    "solverPlayButton": "Dieses Paar spielen",
+    "solverErrorMismatch": "Start- und Zielwort müssen dieselbe Buchstabenzahl haben.",
+    "solverErrorLength": "Bitte gültige englische Wörter mit 3, 4 oder 5 Buchstaben (A–Z) eingeben.",
+    "solverErrorUnknown": "„{word}“ befindet sich nicht im integrierten 3- bis 5-Buchstaben-Lexikon.",
+    "solverErrorSame": "Start- und Zielwort sind bereits identisch (0 Schritte).",
+    "solverErrorNoPath": "In diesem Lexikon verbindet kein Ein-Buchstaben-Pfad diese beiden Wörter."
+  }
+}

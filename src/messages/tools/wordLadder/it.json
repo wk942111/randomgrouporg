@@ -1,0 +1,223 @@
+{
+  "name": "Scala di parole",
+  "summary": "Genera enigmi di scala di parole in inglese da 3 a 5 lettere garantiti risolvibili con Web Crypto e BFS, gioca la sfida giornaliera UTC o risolvi coppie in locale.",
+  "seoKeywords": {
+    "primary": "scala di parole",
+    "secondary": [
+      "gioco lessicale inglese",
+      "risolutore percorso breve",
+      "sfida quotidiana",
+      "esercizio ortografia classe"
+    ]
+  },
+  "meta": {
+    "title": "Scala di parole & Risolutore BFS — Sfida quotidiana inglese",
+    "description": "Gioca gratis alla scala di parole in inglese (3–5 lettere) con semi UTC, indizi passo passo e risolutore percorso breve BFS locale nel tuo browser."
+  },
+  "title": "Scala di parole online e Risolutore BFS",
+  "subtitle": "Trasforma una parola inglese iniziale nella parola obiettivo cambiando una sola lettera per turno con dizionari da 3, 4 e 5 lettere, semi giornalieri UTC, indizi istantanei e risolutore BFS locale.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del dizionario e motore",
+    "howTo": "Come giocare alla scala di parole",
+    "useCases": "Sfida quotidiana ed esercizio di ortografia in classe",
+    "faq": "Domande frequenti sul risolutore BFS"
+  },
+  "directAnswer": "Una scala di parole trasforma una parola inglese iniziale in un obiettivo cambiando esattamente una lettera per passo fino a formare un'altra parola valida. Questo generatore locale unisce casualità Web Crypto e ricerca in ampiezza (BFS) su 7.050 parole da 3 a 5 lettere garantendo sfide da 3 a 7 passi senza inviare dati al server.",
+  "features": [
+    "Lessici inglesi selezionati da 3, 4 e 5 lettere (475 / 1.975 / 4.600 parole) pre-indicizzati in un grafo rapido",
+    "Partite casuali illimitate garantite risolvibili alla distanza BFS esatta da 3 a 7 passi tramite Web Crypto",
+    "Sfida quotidiana sincronizzata sulla data UTC per far giocare tutta la classe sulla stessa coppia senza account",
+    "Validazione in tempo reale di una sola lettera, evidenziazione verde delle lettere corrette, annulla e indizio BFS",
+    "Risolutore personalizzato del percorso più breve che verifica qualsiasi coppia e avvia subito la partita"
+  ],
+  "quickFacts": [
+    {
+      "label": "Lunghezze e lessico",
+      "value": "3, 4 e 5 lettere (7.050 parole inglesi)"
+    },
+    {
+      "label": "Intervallo ottimale",
+      "value": "3–7 passi BFS esatti"
+    },
+    {
+      "label": "Motore algoritmico",
+      "value": "Web Crypto + Ricerca in ampiezza (BFS)"
+    },
+    {
+      "label": "Privacy e modalità",
+      "value": "100% locale nel browser · Casuale, UTC e Risolutore"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegli modalità, lunghezza e numero di passi",
+      "description": "Passa tra Gioco casuale Web Crypto, Sfida quotidiana UTC o Risolutore BFS personalizzato. Seleziona 3, 4 o 5 lettere e imposta il par ottimale tra 3 e 7 passi."
+    },
+    {
+      "title": "Cambia esattamente una lettera a ogni gradino",
+      "description": "Digita una parola inglese valida che differisca dalla precedente in una sola posizione e conferma. Le lettere già allineate alla parola obiettivo si colorano automaticamente di verde."
+    },
+    {
+      "title": "Usa indizi BFS, annulla e confronta il par",
+      "description": "Premi Indizio se rimani bloccato, Annulla per tornare indietro di un passo oppure mostra il percorso minimo BFS al termine per confrontare la tua soluzione con il par ottimale."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Sfida quotidiana come esercizio di ortografia in classe",
+      "description": "Proietta la modalità UTC del giorno sulla lavagna affinché tutti gli studenti affrontino la stessa sfida da 4 lettere in cinque minuti all'inizio della lezione d'inglese."
+    },
+    {
+      "title": "Round a tempo di gioco lessicale inglese nei club scolastici",
+      "description": "Attiva le partite casuali da 5 lettere e 5–7 passi per scuole medie e superiori, premiando chi eguaglia il par ottimale senza chiedere suggerimenti."
+    },
+    {
+      "title": "Verifica dei compiti con il risolutore percorso breve BFS",
+      "description": "Insegnanti e autori di giochi inseriscono due parole inglesi da 3 a 5 lettere per confermare la connessione, misurare i passi minimi esatti e lanciare subito la sfida."
+    },
+    {
+      "title": "Esercizi fonici e schemi CVC con parole di 3 lettere",
+      "description": "I dizionari brevi altamente connessi aiutano i principianti a esercitare sostituzioni di consonante iniziale, vocale centrale e consonante finale un gradino alla volta."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come garantisce la scala di parole che ogni partita sia risolvibile?",
+      "answer": "Il generatore costruisce un grafo di adiacenza sulla componente connessa principale, estrae la parola iniziale con window.crypto.getRandomValues() ed esegue la ricerca in ampiezza (BFS) filtrando obiettivi a distanza esatta k per garantire il 100% di risolvibilità."
+    },
+    {
+      "question": "Come calcola il risolutore percorso breve il tragitto minimo?",
+      "answer": "La ricerca in ampiezza esplora livello per livello tutti i vicini validi distanti una sola lettera in un grafo non pesato, garantendo matematicamente che il primo arrivo all'obiettivo sia il percorso più corto."
+    },
+    {
+      "question": "Perché la sfida quotidiana mostra esattamente la stessa coppia su tutti i dispositivi?",
+      "answer": "La modalità giornaliera applica un hash deterministico alla data UTC corrente insieme a lunghezza e passi scelti, generando lo stesso enigma in tutto il mondo senza account né server."
+    },
+    {
+      "question": "Perché gli enigmi da 5 lettere sono più difficili rispetto a quelli da 4 lettere?",
+      "answer": "Il grafo da 5 lettere ha in media meno vicini diretti per parola rispetto a quello da 4 lettere, creando colli di bottiglia consonantici dove ragionare a ritroso dall'obiettivo è molto efficace."
+    },
+    {
+      "question": "È possibile correggere un passo errato senza ricominciare tutta la partita?",
+      "answer": "Il pulsante Annulla rimuove solo l'ultimo gradino conservando il percorso precedente, mentre l'indizio ricalcola sul momento il prossimo passo ottimale BFS direttamente dalla tua parola attuale."
+    },
+    {
+      "question": "Le parole inserite o le statistiche locali vengono inviate a un server?",
+      "answer": "Tutta l'indicizzazione del dizionario, la ricerca BFS, i sorteggi Web Crypto e i contatori locali girano interamente offline nella memoria del browser con zero caricamenti esterni."
+    }
+  ],
+  "guide": {
+    "title": "Connettività del dizionario, difficoltà e riferimento BFS",
+    "intro": "Ogni sfida di questa scala di parole opera su un grafo pre-indicizzato in cui gli archi collegano parole inglesi diverse per una sola lettera. Esamina le metriche reali e le strategie qui sotto.",
+    "dictTableTitle": "Tabella di connettività e difficoltà per lessici da 3, 4 e 5 lettere",
+    "colLength": "Lunghezza",
+    "colVocabSize": "Lessico base",
+    "colOptimalSteps": "Passi ottimali tipici",
+    "colAvgNeighbors": "Vicini medi / parola",
+    "colAudience": "Giocatori e grado consigliati",
+    "tiers": {
+      "len3": {
+        "label": "3 lettere",
+        "audience": "Primaria, esercizi CVC e riscaldamenti rapidi da 1 minuto"
+      },
+      "len4": {
+        "label": "4 lettere (Classico)",
+        "audience": "Classi 4–9, pratica inglese ESL e formato storico di Lewis Carroll"
+      },
+      "len5": {
+        "label": "5 lettere (Avanzato)",
+        "audience": "Superiori, appassionati adulti e tornei a tempo"
+      }
+    },
+    "compareTitle": "Catene frequenti a 4 lettere vs. livello avanzato a 5 lettere",
+    "compareIntro": "Scegliere fra 4 e 5 lettere modifica profondamente la libertà di ramificazione e la tattica migliore nelle sfide a tempo in classe.",
+    "compareColFactor": "Criterio",
+    "compareColFour": "Catene 4 lettere frequenti",
+    "compareColFive": "Catene 5 lettere avanzate",
+    "compareRows": {
+      "connectivity": {
+        "label": "Connettività del grafo",
+        "four": "Ramificazione densa (~8,1 vicini/parola) con spesso più percorsi minimi equivalenti.",
+        "five": "Grafo più sparso (~5,1 vicini/parola) con corridoi stretti e meno margine."
+      },
+      "bottlenecks": {
+        "label": "Nodi collo di bottiglia",
+        "four": "Pochi vicoli ciechi; è semplice cambiare vocali o finali per sbloccarsi.",
+        "five": "Frequenti colli consonantici che richiedono di individuare presto parole ponte."
+      },
+      "strategy": {
+        "label": "Tattica consigliata",
+        "four": "Avanzamento diretto allineando lettera per lettera verso l'obiettivo.",
+        "five": "Pensiero bidirezionale risalendo di 1–2 passi dall'obiettivo per trovare l'ingresso."
+      },
+      "classroomFit": {
+        "label": "Sfide a tempo in classe",
+        "four": "Ideale per riscaldamenti collettivi di 3–5 minuti con alta percentuale di successo.",
+        "five": "Perfetto per sfide extra, lavoro a coppie e tornei di club di inglese."
+      }
+    },
+    "exampleTitle": "Esempio classico in 4 passi: COLD a WARM",
+    "exampleBody": "Lewis Carroll rese celebre questo gioco nel 1877. Partendo da COLD, cambiando una lettera per gradino attraverso CORD, WORD e WORM si raggiunge WARM in 4 passi ottimali.",
+    "privacyTitle": "Web Crypto + BFS e confine zero upload",
+    "privacyBody": "La parola iniziale viene estratta nella componente connessa principale con window.crypto.getRandomValues() e BFS filtra obiettivi a distanza esatta k garantendo il 100% di risolvibilità. Tutto gira offline nel browser senza upload.",
+    "relatedToolsPrompt": "Completa la sessione di giochi linguistici in classe con questi strumenti:",
+    "linkHangman": "Gioco dell'impiccato online",
+    "linkWordScramble": "Generatore di parole mescolate",
+    "linkFiveLetter": "Generatore di parole da 5 lettere",
+    "linkSpellingTest": "Generatore di dettati e ortografia"
+  },
+  "ui": {
+    "modeLabel": "Modalità di gioco",
+    "modeRandom": "Casuale",
+    "modeDaily": "Giornaliero UTC",
+    "modeSolver": "Risolutore BFS",
+    "lengthLabel": "Lettere",
+    "stepsLabel": "Passi ottimali",
+    "highlightMatchesLabel": "Evidenzia lettere allineate all'obiettivo",
+    "newPuzzleButton": "Nuova sfida",
+    "resetButton": "Reimposta",
+    "dailyBadge": "Sfida giornaliera UTC",
+    "goalHeading": "Trasforma la parola iniziale nell'obiettivo",
+    "optimalParLabel": "Par ottimale",
+    "yourStepsLabel": "Tuoi passi",
+    "matchesLabel": "Corrette",
+    "localStatsSummary": "Statistiche locali: {solved} risolte · {optimal} a par ottimale senza indizi",
+    "startTag": "INIZIO",
+    "goalTag": "META",
+    "nextWordLabel": "Prossima parola di {length} lettere (1 lettera diversa da {prev})",
+    "submitButton": "Invia",
+    "errorChars": "Usa solo lettere inglesi A–Z.",
+    "errorLength": "Inserisci una parola di esattamente {length} lettere.",
+    "errorSameWord": "Cambia una lettera rispetto alla parola precedente.",
+    "errorDuplicate": "Questa parola è già presente nella tua scala.",
+    "errorNotOneDiff": "Puoi cambiare esattamente una sola lettera alla volta.",
+    "errorNotInDict": "«{word}» non è presente nel lessico inglese integrato.",
+    "errorNoHint": "Nessun suggerimento di percorso minimo disponibile da questa parola.",
+    "hintBanner": "Indizio: cambia la lettera n. {position} per formare {word}, poi premi Invia.",
+    "winOptimalTitle": "Par ottimale raggiunto!",
+    "winTitle": "Scala completata!",
+    "winSummary": "Risolto in {steps} passi (par BFS: {optimal}) · Indizi usati: {hints}.",
+    "copyPathButton": "Copia percorso",
+    "copiedButton": "Copiato!",
+    "playNextButton": "Prossima sfida",
+    "hintButton": "Indizio passo successivo",
+    "undoButton": "Annulla",
+    "showSolutionButton": "Mostra percorso minimo BFS",
+    "hideSolutionButton": "Nascondi percorso BFS",
+    "bfsSolutionHeading": "Percorso minimo di riferimento BFS ({steps} passi)",
+    "solverHeading": "Risolutore BFS personalizzato",
+    "solverSubtitle": "Inserisci due parole inglesi di 3, 4 o 5 lettere presenti nel lessico integrato per verificare la connessione e trovare il percorso minimo.",
+    "solverStartLabel": "Parola iniziale",
+    "solverEndLabel": "Parola obiettivo",
+    "solverSwapAria": "Scambia parola iniziale e obiettivo",
+    "solverPresetsLabel": "Prova:",
+    "solverButton": "Trova percorso minimo",
+    "solverFoundHeading": "Percorso BFS più breve trovato ({steps} passi)",
+    "solverPlayButton": "Gioca questa coppia",
+    "solverErrorMismatch": "Le due parole devono avere lo stesso numero di lettere.",
+    "solverErrorLength": "Inserisci parole inglesi valide di 3, 4 o 5 lettere (A–Z).",
+    "solverErrorUnknown": "«{word}» non figura nel lessico integrato da 3 a 5 lettere.",
+    "solverErrorSame": "Parola iniziale e obiettivo sono già identiche (0 passi).",
+    "solverErrorNoPath": "Nessun percorso a una lettera per volta collega queste due parole nel lessico."
+  }
+}

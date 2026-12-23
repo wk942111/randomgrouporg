@@ -1,0 +1,223 @@
+{
+  "name": "詞梯遊戲",
+  "summary": "免費線上產生必解的3至5字母英語詞梯謎題，支援Web Crypto隨機出題、每日UTC挑戰、即時單字母驗證與BFS最短路徑求解。",
+  "seoKeywords": {
+    "primary": "詞梯遊戲",
+    "secondary": [
+      "英語詞梯",
+      "詞梯求解器",
+      "每日詞梯",
+      "課堂拼寫謎題"
+    ]
+  },
+  "meta": {
+    "title": "詞梯遊戲與BFS最短路徑求解器 — 免費英語拼寫謎題",
+    "description": "免費線上詞梯遊戲，內建3至5字母高頻英文詞表，支援Web Crypto隨機出題、單字母即時驗證、逐步提示與BFS詞梯求解器，瀏覽器本地離線零上傳執行。"
+  },
+  "title": "線上詞梯遊戲與最短路徑求解器",
+  "subtitle": "每次僅替換一個字母，將起始英文單字逐步變成目標單字；內建3、4、5字母精選高連通詞表，支援無限隨機新局、每日UTC同題挑戰、逐步提示與自訂BFS求解驗證。",
+  "sectionTitles": {
+    "quickFacts": "核心規格與詞典參數",
+    "howTo": "如何上手詞梯遊戲",
+    "useCases": "每日詞梯與課堂拼寫謎題場景",
+    "faq": "詞梯求解器與規則常見問題"
+  },
+  "directAnswer": "詞梯遊戲要求玩家每次只改動一個字母，將起始英文單字經由合法中間詞變換為目標單字。本工具在瀏覽器本地預先建構7,050個3至5字母精選英文詞鄰接圖，結合Web Crypto亂數與廣度優先搜尋（BFS）篩選3至7步精確最優解，確保每局100%有解且零資料上傳。",
+  "features": [
+    "內建3、4、5字母高連通精選英文詞表（475 / 1,975 / 4,600詞），自動建構快速鄰接圖",
+    "基於Web Crypto與廣度優先搜尋（BFS）隨機產生指定3至7步精確最優步數的必解謎題",
+    "提供基於UTC日期確定性種子的每日固定謎題，全班學生與好友免登入即可同步挑戰同一題",
+    "即時驗證單字母變動與詞典合法性，支援目標同位字母綠框高亮、復原上一步、BFS提示與參考路徑",
+    "內建自訂起訖詞BFS最短路徑求解驗證器，一鍵核驗任意詞對步數並直接載入闖關"
+  ],
+  "quickFacts": [
+    {
+      "label": "支援詞長與詞庫",
+      "value": "3、4、5字母（共7,050精選英文詞）"
+    },
+    {
+      "label": "最優步數梯度",
+      "value": "3至7步精確BFS最優步數"
+    },
+    {
+      "label": "核心演算法引擎",
+      "value": "Web Crypto隨機 + BFS最短路徑搜尋"
+    },
+    {
+      "label": "隱私與模式",
+      "value": "100%瀏覽器本地 · 隨機/每日/求解"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇玩法模式、詞長與目標最優步數",
+      "description": "在頂部切換無限隨機新局、每日UTC固定局或自訂BFS求解器；自由設定3、4或5字母詞長，並依課堂時長選擇3至7步精確最優難度。"
+    },
+    {
+      "title": "每步只替換一個字母推進詞梯",
+      "description": "在輸入框鍵入與上一行僅相差一個字母的合法英文單字並提交。系統會即時驗證拼寫，並將與目標詞同位匹配的字母自動綠框高亮。"
+    },
+    {
+      "title": "善用提示、復原與BFS參考路徑複盤",
+      "description": "卡關時點擊提示下一步取得當前最優引導，或隨時復原重選分支；通關後可對比自己的步數與BFS最短標準步數，並一鍵複製解題路徑。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "每日詞梯課堂拼寫謎題熱身",
+      "description": "英語教師課前開啟每日UTC固定局投影至白板，全班在3至5分鐘內挑戰同一組4字母詞對，迅速啟動課堂拼寫與詞彙聯想狀態。"
+    },
+    {
+      "title": "英語詞梯分級詞彙競賽與社團打卡",
+      "description": "切換至5字母5至7步隨機模式，適合中學與大專英語社團開展限時挑戰，比拚無提示達成最優標準步數的準確率。"
+    },
+    {
+      "title": "自訂詞梯求解器備課與作業核驗",
+      "description": "教師與謎題設計者輸入任意兩個3至5字母英文單字，即可用BFS引擎瞬間驗證是否連通、查出精確最少步數並一鍵轉入互動闖關。"
+    },
+    {
+      "title": "自然發音CVC替換與拼字結構訓練",
+      "description": "3字母短詞表高度連通，幫助英語啟蒙學習者透過逐次替換首字母、母音或尾字母，直觀掌握詞族規律與拼讀對應關係。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "詞梯遊戲產生器如何確保每一局都一定有解且步數準確？",
+      "answer": "產生器先在各詞長最大連通分量上建構單字母鄰接圖，透過window.crypto.getRandomValues()無偏抽取起點詞，再執行廣度優先搜尋（BFS）篩選距離恰好等於目標步數的終點詞，從而在數學上保證100%有解且標準步數精確可證。"
+    },
+    {
+      "question": "自訂詞梯求解器怎樣找出兩個單字之間的最短路徑？",
+      "answer": "廣度優先搜尋（BFS）會在無權單字圖中按距離層級逐層展開所有單字母鄰居節點，因此首次觸達目標單字時還原出的序列必然是全局步數最少的變換路徑。"
+    },
+    {
+      "question": "每日詞梯模式為什麼能讓所有裝置看到完全相同的題目？",
+      "answer": "每日模式在瀏覽器端讀取目前UTC日曆日期，將其與所選詞長和步數拼接後經確定性雜湊產生固定種子，無需帳號登入或後端同步即可讓全球玩家取得一致題目。"
+    },
+    {
+      "question": "5字母進階拼寫謎題為何比4字母明顯更難？",
+      "answer": "5字母詞表的單步平均鄰居數顯著低於4字母詞表，詞圖中存在更多子音叢瓶頸節點，單靠從起點正向試探容易誤入死胡同，往往需要結合終點倒推尋找橋梁詞。"
+    },
+    {
+      "question": "中途走入彎路時可以不重開整局直接調整嗎？",
+      "answer": "復原功能會僅移除最近一步並保留先前所有合法台階，而提示下一步則會以你目前所在單字為新起點即時重算通往目標詞的BFS最短引導詞。"
+    },
+    {
+      "question": "我輸入的單字與本地通關紀錄會上傳到伺服器嗎？",
+      "answer": "全部詞表索引、BFS路徑運算、Web Crypto隨機抽題與本地統計資料均在瀏覽器記憶體中離線完成，零資料上傳，也不向外部伺服器傳送任何紀錄。"
+    }
+  ],
+  "guide": {
+    "title": "詞典連通度、難度梯度與BFS演算法參考",
+    "intro": "這款詞梯遊戲基於預索引英文單字鄰接圖運作，任意兩詞若僅差一個字母即連成一條無向邊。下方整理了本工具實測詞典規模、平均鄰居度與選型策略。",
+    "dictTableTitle": "3 / 4 / 5 字母詞梯謎題詞典連通度與最優步數難度表",
+    "colLength": "單字長度",
+    "colVocabSize": "核心詞表規模",
+    "colOptimalSteps": "典型最優步數",
+    "colAvgNeighbors": "單步平均鄰居數",
+    "colAudience": "推薦玩家與學段",
+    "tiers": {
+      "len3": {
+        "label": "3 字母基礎梯",
+        "audience": "小學英語啟蒙、自然發音CVC訓練與1分鐘快節奏熱身"
+      },
+      "len4": {
+        "label": "4 字母經典梯",
+        "audience": "小學高年級至國中、ESL詞彙拓展及經典劉易斯·卡羅爾玩法"
+      },
+      "len5": {
+        "label": "5 字母進階梯",
+        "audience": "高中生、成人解謎愛好者及社團限時淘汰賽"
+      }
+    },
+    "compareTitle": "4 字母高頻詞梯 vs 5 字母進階詞梯選型對比",
+    "compareIntro": "在詞彙量訓練與課堂限時賽中，4字母與5字母詞圖在分支自由度與解題思維上呈現截然不同的難度梯度。",
+    "compareColFactor": "對比維度",
+    "compareColFour": "4 字母高頻詞梯",
+    "compareColFive": "5 字母進階詞梯",
+    "compareRows": {
+      "connectivity": {
+        "label": "詞圖連通度",
+        "four": "高連通密集圖（單步約8.1個鄰居），同一題常有多條並列最優路徑。",
+        "five": "圖結構較稀疏（單步約5.1個鄰居），合法通道較窄，容錯率較低。"
+      },
+      "bottlenecks": {
+        "label": "瓶頸節點特徵",
+        "four": "極少出現死胡同，卡住時易透過替換母音或詞尾快速繞行。",
+        "five": "常見雙子音瓶頸節點，必須盡早辨識關鍵過渡橋詞才能脫困。"
+      },
+      "strategy": {
+        "label": "核心解題策略",
+        "four": "正向貪心推進為主，逐位對齊目標詞字母即可順利破局。",
+        "five": "雙向思維結合，需從目標詞倒推前驅詞以鎖定唯一入口通道。"
+      },
+      "classroomFit": {
+        "label": "課堂限時賽適配",
+        "four": "最適合3至5分鐘全班熱身，絕大多數學生都能在時限內通關。",
+        "five": "更適合作為進階加分題、雙人協作挑戰或詞彙社團競賽輪次。"
+      }
+    },
+    "exampleTitle": "經典 4 步示範：COLD → WARM",
+    "exampleBody": "1877年劉易斯·卡羅爾讓單字母詞梯風靡一時。從COLD出發，依序單步變換為CORD、WORD、WORM，僅用4步即可抵達WARM，每一步都將一位字母向目標精準推進。",
+    "privacyTitle": "Web Crypto + BFS 演算法與本地零上傳邊界",
+    "privacyBody": "系統在最大連通分量內呼叫window.crypto.getRandomValues()隨機選定起點詞，再以廣度優先搜尋（BFS）篩選恰好相距k步的終點詞，確保100%有解且最優步數可證。全部運算100%在瀏覽器本地完成，零資料上傳。",
+    "relatedToolsPrompt": "搭配以下課堂文字遊戲，輕鬆串起整節英語詞彙熱身課：",
+    "linkHangman": "線上猜詞遊戲",
+    "linkWordScramble": "單字亂序產生器",
+    "linkFiveLetter": "5字母單字產生器",
+    "linkSpellingTest": "拼寫測驗產生器"
+  },
+  "ui": {
+    "modeLabel": "詞梯模式切換",
+    "modeRandom": "無限隨機新局",
+    "modeDaily": "每日UTC挑戰",
+    "modeSolver": "自訂BFS求解",
+    "lengthLabel": "詞長",
+    "stepsLabel": "最優步數",
+    "highlightMatchesLabel": "高亮與目標詞同位相同字母",
+    "newPuzzleButton": "隨機新局",
+    "resetButton": "重設本局",
+    "dailyBadge": "每日UTC固定種子局",
+    "goalHeading": "將起始詞逐步變為目標詞",
+    "optimalParLabel": "最優步數",
+    "yourStepsLabel": "已走步數",
+    "matchesLabel": "同位匹配",
+    "localStatsSummary": "本地紀錄：已通關 {solved} 局 · 無提示達成最優步數 {optimal} 局",
+    "startTag": "起點",
+    "goalTag": "目標",
+    "nextWordLabel": "輸入下一步 {length} 字母單字（僅與 {prev} 相差 1 個字母）",
+    "submitButton": "確認一步",
+    "errorChars": "僅支援輸入英文字母 A–Z。",
+    "errorLength": "請輸入恰好 {length} 個字母的英文單字。",
+    "errorSameWord": "請至少改動上一行單字中的一個字母。",
+    "errorDuplicate": "該單字已經出現在目前詞梯中，請換一個詞。",
+    "errorNotOneDiff": "每一步只能改動恰好一個字母。",
+    "errorNotInDict": "內建精選英文詞表中未收錄「{word}」。",
+    "errorNoHint": "目前詞暫無可用的最短路徑提示。",
+    "hintBanner": "提示：將第 {position} 位字母改為組成 {word}，點擊「確認一步」即可套用。",
+    "winOptimalTitle": "達成最優標準步數！",
+    "winTitle": "詞梯通關成功！",
+    "winSummary": "共用 {steps} 步完成（BFS最優步數：{optimal} 步）· 使用提示：{hints} 次。",
+    "copyPathButton": "複製路徑",
+    "copiedButton": "已複製！",
+    "playNextButton": "下一局隨機題",
+    "hintButton": "提示下一步",
+    "undoButton": "復原上一步",
+    "showSolutionButton": "查看BFS最短路徑",
+    "hideSolutionButton": "收起參考路徑",
+    "bfsSolutionHeading": "BFS 最短參考路徑（共 {steps} 步）",
+    "solverHeading": "自訂起訖詞 BFS 最短路徑求解器",
+    "solverSubtitle": "輸入內建詞表中的任意兩個 3、4 或 5 字母英文單字，立即驗證連通性並計算最少變換步數。",
+    "solverStartLabel": "起始單字",
+    "solverEndLabel": "目標單字",
+    "solverSwapAria": "交換起始詞與目標詞",
+    "solverPresetsLabel": "範例：",
+    "solverButton": "尋找最短路徑",
+    "solverFoundHeading": "已找到最短 BFS 路徑（共 {steps} 步）",
+    "solverPlayButton": "直接挑戰這一組",
+    "solverErrorMismatch": "起始詞與目標詞的字母長度必須一致。",
+    "solverErrorLength": "請輸入 3、4 或 5 位純英文字母單字（A–Z）。",
+    "solverErrorUnknown": "內建 3 至 5 字母精選詞表未收錄「{word}」。",
+    "solverErrorSame": "起始詞與目標詞完全相同（需要 0 步）。",
+    "solverErrorNoPath": "目前詞表中這兩個單字之間不存在單字母連通路徑。"
+  }
+}

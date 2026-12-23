@@ -1,0 +1,223 @@
+{
+  "name": "Word Ladder",
+  "summary": "Generate provably solvable 3- to 5-letter word ladder puzzles with Web Crypto and BFS shortest paths, play daily UTC challenges, or solve custom word pairs locally.",
+  "seoKeywords": {
+    "primary": "word ladder",
+    "secondary": [
+      "word ladder game",
+      "word ladder solver",
+      "daily word ladder",
+      "classroom spelling puzzle"
+    ]
+  },
+  "meta": {
+    "title": "Word Ladder Game & BFS Solver — Free Daily Spelling Puzzle",
+    "description": "Play a free online word ladder game with 3- to 5-letter English lexicons, instant step hints, and a custom BFS solver. Runs 100% locally in your browser."
+  },
+  "title": "Word Ladder Game & Solver",
+  "subtitle": "Transform a start word into a target word one letter at a time using 3-, 4-, or 5-letter English vocabularies, instant step hints, daily UTC seeds, and a custom BFS shortest-path finder.",
+  "sectionTitles": {
+    "quickFacts": "Word Ladder Specifications",
+    "howTo": "How to Play This Spelling Game",
+    "useCases": "Daily & Classroom Spelling Puzzle Uses",
+    "faq": "BFS Solver & Gameplay FAQ"
+  },
+  "directAnswer": "A word ladder transforms a starting English word into a target word by changing one letter per step into another valid dictionary word. This browser-local generator pairs Web Crypto randomness with Breadth-First Search (BFS) across 7,050 curated 3- to 5-letter words to guarantee solvable 3- to 7-step puzzles with zero server uploads.",
+  "features": [
+    "Curated 3-, 4-, and 5-letter English lexicons (475 / 1,975 / 4,600 words) pre-indexed into fast adjacency graphs",
+    "Provably solvable infinite random puzzles tuned to exact BFS optimal distances from 3 to 7 steps via Web Crypto",
+    "Globally synchronized UTC daily seed challenges so an entire class or friend group solves the exact same pair",
+    "Real-time one-letter validation, position-match highlighting, undo history, next-step BFS hints, and shortest-path reveal",
+    "Built-in custom start-to-end BFS shortest-path solver that also launches any solvable pair into interactive play"
+  ],
+  "quickFacts": [
+    {
+      "label": "Word Lengths",
+      "value": "3, 4, and 5 letters (7,050 curated words)"
+    },
+    {
+      "label": "Optimal Par Range",
+      "value": "3 to 7 exact BFS steps"
+    },
+    {
+      "label": "Generation Engine",
+      "value": "Web Crypto + Breadth-First Search (BFS)"
+    },
+    {
+      "label": "Privacy & Modes",
+      "value": "100% browser-local · Random, Daily UTC & Solver"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Pick mode, length, and optimal step par",
+      "description": "Select Random Play for unlimited Web Crypto rounds, Daily UTC for today's shared seed, or Custom Solver to test your own start and end words. Choose 3, 4, or 5 letters and set the target optimal distance from 3 to 7 steps."
+    },
+    {
+      "title": "Change exactly one letter per rung",
+      "description": "Type a valid English word that differs from the previous rung in only one letter position and submit. Matching target-position tiles highlight automatically in green to guide your spelling path."
+    },
+    {
+      "title": "Use BFS hints, undo, or compare par",
+      "description": "Click Hint Next Step whenever you hit a dead end, Undo to step back, or reveal the guaranteed BFS shortest path after finishing to compare your route against optimal par."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daily word ladder classroom spelling puzzle warm-ups",
+      "description": "Project the UTC Daily mode on the classroom board so every student tackles the identical 4-letter challenge in five minutes before ELA or ESL lessons begin."
+    },
+    {
+      "title": "Timed vocabulary sprints & online ladder game leagues",
+      "description": "Switch to 5-letter 5-step random rounds for middle and high school literacy clubs, rewarding students who match optimal par without using hints."
+    },
+    {
+      "title": "Homework verification with the custom BFS path solver",
+      "description": "Teachers and puzzle authors enter any two 3- to 5-letter English words into the BFS solver to verify solvability, measure exact minimum steps, and launch custom classroom challenges."
+    },
+    {
+      "title": "Phonics pattern drills & orthographic neighborhood practice",
+      "description": "Three-letter ladders help emerging readers practice consonant-vowel-consonant (CVC) substitutions by swapping initial, medial, and final letters one rung at a time."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the word ladder generator guarantee every puzzle is solvable?",
+      "answer": "The generator builds a wildcard adjacency graph over the largest connected component of each dictionary, picks a start word with window.crypto.getRandomValues(), and runs Breadth-First Search (BFS) to select an endpoint at the exact requested optimal distance."
+    },
+    {
+      "question": "How does the custom BFS solver find the shortest path?",
+      "answer": "Breadth-First Search explores every valid one-letter neighbor layer by layer in an unweighted graph, so the first time the search reaches the target word it is mathematically guaranteed to yield a minimum-step route."
+    },
+    {
+      "question": "Why does the daily UTC challenge show the same puzzle on every device?",
+      "answer": "Daily mode hashes the current UTC calendar date together with the selected word length and step count into a deterministic seed, producing identical puzzles for teachers and students worldwide without needing user accounts."
+    },
+    {
+      "question": "What makes 5-letter ladders harder than 4-letter spelling puzzles?",
+      "answer": "Five-letter graphs have fewer average one-letter neighbors per word than 4-letter graphs, creating narrower bottleneck bridges where working backward from the target word is often faster than guessing forward."
+    },
+    {
+      "question": "Can players recover from a wrong turn without restarting the whole game?",
+      "answer": "Undo removes only the most recent rung while keeping earlier progress intact, and Hint Next Step recalculates a fresh BFS shortest path directly from your current word toward the target."
+    },
+    {
+      "question": "Are custom words or game statistics ever uploaded to a server?",
+      "answer": "All dictionary indexing, BFS pathfinding, Web Crypto draws, and local solve counters execute entirely inside your browser memory with zero network uploads or external tracking."
+    }
+  ],
+  "guide": {
+    "title": "Word Ladder Dictionary Connectivity & BFS Reference",
+    "intro": "Every puzzle in this generator runs on a pre-indexed English word graph where edges connect words differing by exactly one letter. Review the measured dictionary density and length strategy trade-offs below.",
+    "dictTableTitle": "3-, 4-, and 5-Letter Dictionary Connectivity & Difficulty Reference",
+    "colLength": "Word Length",
+    "colVocabSize": "Core Lexicon",
+    "colOptimalSteps": "Typical Optimal Steps",
+    "colAvgNeighbors": "Avg. Neighbors / Word",
+    "colAudience": "Recommended Players & Grade Level",
+    "tiers": {
+      "len3": {
+        "label": "3-Letter",
+        "audience": "Elementary phonics, CVC drills, and quick 1-minute warm-ups"
+      },
+      "len4": {
+        "label": "4-Letter (Classic)",
+        "audience": "Grades 4–9, ESL vocabulary practice, and classic Lewis Carroll play"
+      },
+      "len5": {
+        "label": "5-Letter (Advanced)",
+        "audience": "High school, adult puzzlers, and strategic tournament play"
+      }
+    },
+    "compareTitle": "4-Letter High-Frequency vs. 5-Letter Advanced Strategy",
+    "compareIntro": "Choosing between 4-letter and 5-letter grids changes both branching freedom and optimal solving tactics in classroom timed rounds.",
+    "compareColFactor": "Comparison Dimension",
+    "compareColFour": "4-Letter High-Frequency Ladders",
+    "compareColFive": "5-Letter Advanced Ladders",
+    "compareRows": {
+      "connectivity": {
+        "label": "Graph Connectivity",
+        "four": "Dense branching (~8.1 neighbors/word) yields multiple valid optimal paths.",
+        "five": "Sparser graph (~5.1 neighbors/word) funnels routes through narrower corridors."
+      },
+      "bottlenecks": {
+        "label": "Bottleneck Nodes",
+        "four": "Rare dead ends; easy to pivot vowels or endings when stuck.",
+        "five": "Frequent consonant-cluster bottlenecks require spotting bridge words early."
+      },
+      "strategy": {
+        "label": "Best Solving Tactic",
+        "four": "Forward greedy alignment—match target letters left to right.",
+        "five": "Bidirectional thinking—work backward from the target word to find entry bridges."
+      },
+      "classroomFit": {
+        "label": "Classroom Timed Rounds",
+        "four": "Ideal for 3–5 minute whole-class warm-ups with high completion rates.",
+        "five": "Best for extension challenges, partner play, and vocabulary club contests."
+      }
+    },
+    "exampleTitle": "Classic 4-Step Example: COLD to WARM",
+    "exampleBody": "Lewis Carroll popularized single-letter transformation puzzles in 1877. Starting from COLD, swapping one letter per rung through CORD, WORD, and WORM reaches WARM in 4 optimal steps—matching every position one change at a time.",
+    "privacyTitle": "Web Crypto + BFS & Zero-Upload Boundary",
+    "privacyBody": "Start words are sampled from the largest connected component using window.crypto.getRandomValues(), then BFS filters endpoints at exact distance k so every round is 100% solvable. All lookups run offline in your browser with zero uploads.",
+    "relatedToolsPrompt": "Build a full classroom word-game session with these companions:",
+    "linkHangman": "Hangman Game Online",
+    "linkWordScramble": "Word Scramble Generator",
+    "linkFiveLetter": "5-Letter Word Generator",
+    "linkSpellingTest": "Spelling Test Generator"
+  },
+  "ui": {
+    "modeLabel": "Word ladder mode",
+    "modeRandom": "Random Play",
+    "modeDaily": "Daily UTC",
+    "modeSolver": "Custom Solver",
+    "lengthLabel": "Letters",
+    "stepsLabel": "Optimal steps",
+    "highlightMatchesLabel": "Highlight target letter matches",
+    "newPuzzleButton": "New Random Puzzle",
+    "resetButton": "Reset",
+    "dailyBadge": "Daily UTC Challenge",
+    "goalHeading": "Transform start word to target",
+    "optimalParLabel": "Optimal par",
+    "yourStepsLabel": "Your steps",
+    "matchesLabel": "Matched",
+    "localStatsSummary": "Local stats: {solved} solved · {optimal} matched optimal par without hints",
+    "startTag": "START",
+    "goalTag": "GOAL",
+    "nextWordLabel": "Next {length}-letter word (1 letter different from {prev})",
+    "submitButton": "Step",
+    "errorChars": "Use English letters A–Z only.",
+    "errorLength": "Enter a word with exactly {length} letters.",
+    "errorSameWord": "Change one letter from the previous word.",
+    "errorDuplicate": "That word is already in your ladder.",
+    "errorNotOneDiff": "Change exactly one letter at a time.",
+    "errorNotInDict": "\"{word}\" is not in the built-in English word list.",
+    "errorNoHint": "No shortest-path hint is available from this word.",
+    "hintBanner": "Hint: change letter #{position} to form {word}. Press Step to apply.",
+    "winOptimalTitle": "Optimal Par Reached!",
+    "winTitle": "Ladder Complete!",
+    "winSummary": "Solved in {steps} steps (BFS optimal par: {optimal}) · Hints used: {hints}.",
+    "copyPathButton": "Copy Path",
+    "copiedButton": "Copied!",
+    "playNextButton": "Next Random Puzzle",
+    "hintButton": "Hint Next Step",
+    "undoButton": "Undo",
+    "showSolutionButton": "Show BFS Shortest Path",
+    "hideSolutionButton": "Hide BFS Path",
+    "bfsSolutionHeading": "BFS Shortest Reference Path ({steps} steps)",
+    "solverHeading": "Custom Word Ladder BFS Solver",
+    "solverSubtitle": "Enter any two 3-, 4-, or 5-letter English words from the built-in lexicon to verify solvability and compute the exact shortest path.",
+    "solverStartLabel": "Start word",
+    "solverEndLabel": "Target word",
+    "solverSwapAria": "Swap start and target words",
+    "solverPresetsLabel": "Try:",
+    "solverButton": "Find Shortest Path",
+    "solverFoundHeading": "Shortest BFS Path Found ({steps} steps)",
+    "solverPlayButton": "Play This Pair",
+    "solverErrorMismatch": "Start and target words must have the same number of letters.",
+    "solverErrorLength": "Enter valid 3-, 4-, or 5-letter English words (A–Z only).",
+    "solverErrorUnknown": "\"{word}\" is not in the built-in 3- to 5-letter lexicon.",
+    "solverErrorSame": "Start and target words are already identical (0 steps).",
+    "solverErrorNoPath": "No valid one-letter ladder path connects those two words in this lexicon."
+  }
+}
