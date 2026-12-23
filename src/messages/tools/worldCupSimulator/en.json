@@ -1,0 +1,270 @@
+{
+  "name": "World Cup Simulator",
+  "summary": "Simulate a complete 48-team, 12-group international football tournament with confederation draw constraints, Elo Poisson scores, 32-team knockout bracket, and 1,000 Monte Carlo championship odds.",
+  "seoKeywords": {
+    "primary": "world cup simulator",
+    "secondary": [
+      "world cup draw simulator",
+      "48 team tournament simulator",
+      "knockout bracket simulator",
+      "monte carlo championship odds"
+    ]
+  },
+  "meta": {
+    "title": "World Cup Simulator — 48-Team Draw & Knockout Bracket Tool",
+    "description": "Free online World Cup simulator with 12-group confederation draw rules, Elo Poisson scores, interactive score editing, and local TXT/CSV export."
+  },
+  "title": "World Cup Simulator",
+  "subtitle": "Draw 48 international teams into 12 confederation-compliant groups, tweak any match score through the Final, or run 1,000 Monte Carlo simulations locally.",
+  "sectionTitles": {
+    "quickFacts": "World Cup Simulator Specifications",
+    "howTo": "How to Run a 48-Team Draw & Bracket Simulation",
+    "useCases": "48-Team Tournament & Monte Carlo Simulation Uses",
+    "faq": "World Cup Simulator Frequently Asked Questions"
+  },
+  "directAnswer": "A World Cup simulator models a complete 48-team international football tournament across 12 four-team groups and 104 matches directly inside your browser. Using Web Crypto backtracking for confederation draw constraints and an Elo-weighted Poisson goal engine, it ranks 8 best third-place qualifiers, builds a 32-team knockout bracket, and computes 1,000 Monte Carlo championship odds locally.",
+  "features": [
+    "Backtracking 4-pot draw solver for 48 national teams across 12 groups enforcing max 2 UEFA teams and max 1 team per non-UEFA confederation",
+    "Elo-weighted Poisson goal simulation engine covering all 72 group matches plus 32 knockout matches including extra time and penalty shootouts",
+    "Automatic group standings (points, goal difference, goals scored, head-to-head) and live 8-of-12 best third-place qualification ranking",
+    "Interactive score editing on any group or knockout fixture with instant downstream bracket recalculation and penalty winner toggling",
+    "1,000-run browser-local Monte Carlo leaderboard comparing Round of 32, Quarterfinal, Semifinal, Final, and title odds with TXT/CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tournament Format",
+      "value": "48 teams · 12 groups · 104 matches"
+    },
+    {
+      "label": "Draw Constraints",
+      "value": "4 pots · UEFA ≤ 2 · Non-UEFA ≤ 1"
+    },
+    {
+      "label": "Simulation Engine",
+      "value": "Web Crypto + Elo Poisson + 1,000× Monte Carlo"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Generate a confederation-valid 12-group draw",
+      "description": "Click New Draw & Simulate to place 48 teams from four pots into Groups A–L via Web Crypto shuffling and backtracking validation."
+    },
+    {
+      "title": "Inspect standings or tweak individual scores",
+      "description": "Open any group or knockout tie to edit goals with minus and plus buttons. Tables, 8 best third-place qualifiers, and the bracket update live."
+    },
+    {
+      "title": "Run 1,000 Monte Carlo odds and export",
+      "description": "Open the Monte Carlo tab to simulate 1,000 tournaments on the current or fresh draws, filter by confederation, and export TXT or CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "World cup draw simulator for live group predictions",
+      "description": "Test realistic four-pot group draws under confederation rules to spot tough groups and favorable Round of 32 paths."
+    },
+    {
+      "title": "48 team tournament simulator for office & fan pools",
+      "description": "Simulate all 104 matches, enter your personal score picks, and export clean standings for friendly prediction pools."
+    },
+    {
+      "title": "Interactive knockout bracket simulator from R32 to Final",
+      "description": "See how one Round of 32 upset reshapes Quarterfinals, Semifinals, third-place playoffs, and championship outcomes."
+    },
+    {
+      "title": "Monte Carlo championship odds & upset variance study",
+      "description": "Run 1,000 iterations to measure how Elo gaps, group draws, and the extra Round of 32 affect favorite survival."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this World Cup simulator enforce confederation draw rules?",
+      "answer": "The solver assigns 12 teams per pot into Groups A–L via MRV backtracking powered by window.crypto.getRandomValues(). Every draw enforces max 2 UEFA teams and max 1 team from CONMEBOL, CONCACAF, CAF, AFC, or OFC per group."
+    },
+    {
+      "question": "How are the 8 best third-place teams selected in the 48-team format?",
+      "answer": "After 72 group matches, the 12 third-placed teams rank by points, goal difference, goals scored, wins, and Elo. The top 8 advance to the Round of 32 without facing their own group winner."
+    },
+    {
+      "question": "How does the Elo-weighted Poisson score engine simulate matches?",
+      "answer": "Each match maps the Elo gap into expected goal rates λ around 1.32 goals per team and samples goals via exact inverse-CDF Poisson draws. Drawn knockout ties proceed to extra time and penalties."
+    },
+    {
+      "question": "Can I manually edit scores inside the knockout bracket simulator?",
+      "answer": "Every group and knockout match includes minus and plus goal controls. Any edit recalculates standings, third-place cutoffs, and downstream ties immediately, including penalty winner toggles on draws."
+    },
+    {
+      "question": "What is the difference between fixed-draw and fresh-redraw Monte Carlo runs?",
+      "answer": "Fixed-draw runs 1,000 tournaments on your current 12 groups to test that exact draw. Fresh-redraw mode runs a new confederation draw before every iteration to estimate baseline odds."
+    },
+    {
+      "question": "Are my custom scores or Monte Carlo results uploaded to a server?",
+      "answer": "All Web Crypto randomness, backtracking draws, Poisson matches, 1,000 Monte Carlo runs, and TXT/CSV exports execute 100% locally in your browser with zero uploads and zero third-party trademarks."
+    }
+  ],
+  "guide": {
+    "title": "48-Team Format Rules, Draw Constraints & Probability Reference",
+    "intro": "This engine pairs a backtracking draw solver with Elo Poisson scoring and Web Crypto entropy. Compare all 104 matches and 32-team vs. 48-team formats below.",
+    "stageTableTitle": "48-Team, 12-Group International Cup Draw Constraints & Stage Reference",
+    "colStage": "Stage",
+    "colTeams": "Teams",
+    "colMatches": "Matches",
+    "colRule": "Random / Advancement Rule",
+    "colConstraint": "Key Constraint",
+    "stages": {
+      "potDraw": {
+        "name": "4-Pot Group Draw",
+        "rule": "Web Crypto Fisher–Yates shuffle + MRV backtracking across 4 pots",
+        "constraint": "1 per pot/group; max 2 UEFA, max 1 per other confederation"
+      },
+      "groupStage": {
+        "name": "Group Stage (12 Groups)",
+        "rule": "Single round-robin (6/group); top 2 + 8 best 3rd advance",
+        "constraint": "Points, goal difference, goals scored, head-to-head"
+      },
+      "roundOf32": {
+        "name": "Round of 32",
+        "rule": "Single elimination: 8 winners vs 3rd, 4 winners vs 2nd, 4 runner-up ties",
+        "constraint": "Backtracking avoids same-group rematches in R32"
+      },
+      "r16Qf": {
+        "name": "Round of 16 & QF",
+        "rule": "Fixed bracket single elimination with extra time and penalties",
+        "constraint": "8 Round of 16 ties followed by 4 Quarterfinals"
+      },
+      "semifinals": {
+        "name": "Semifinals",
+        "rule": "Winners reach the Final; losers play for third place",
+        "constraint": "30-min extra time plus 5-kick and sudden-death shootouts"
+      },
+      "finals": {
+        "name": "3rd Place & Final",
+        "rule": "Final two fixtures decide champion, runner-up, and 3rd place",
+        "constraint": "Completes 104 matches; finalists play 8 games"
+      }
+    },
+    "formatCompareTitle": "32-Team (8 Groups) vs. 48-Team (12 Groups + 8 Best Third) Comparison",
+    "formatCompareIntro": "Expanding to 48 teams lifts group survival odds while adding an extra knockout round that increases upset variance.",
+    "compareColFactor": "Factor",
+    "compareCol32": "32-Team (8 Groups)",
+    "compareCol48": "48-Team (12 Groups)",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "Group Qualification",
+        "format32": "16 of 32 advance (50.0%, top 2 only)",
+        "format48": "32 of 48 advance (66.7%, top 2 + 8 of 12 thirds)"
+      },
+      "thirdPlaceRule": {
+        "label": "Third-Place Safety Net",
+        "format32": "None; 3rd place is eliminated immediately",
+        "format48": "Cross-group table keeps 4-point and strong 3-point teams alive"
+      },
+      "upsetVariance": {
+        "label": "Knockout Upset Variance",
+        "format32": "4 knockout rounds (R16–Final); fewer elimination risks",
+        "format48": "5 knockout rounds (R32–Final); extra round raises variance"
+      },
+      "matchLoad": {
+        "label": "Matches & Champion Path",
+        "format32": "64 total matches; champion plays 7 games",
+        "format48": "104 total matches; champion plays 8 games"
+      }
+    },
+    "engineTitle": "Elo-Weighted Poisson & Monte Carlo Model",
+    "engineBody": "Expected goals scale exponentially with Elo gaps around 1.32 goals, and exact inverse-CDF Poisson draws power single runs and 1,000-run Monte Carlo batches.",
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Boundary",
+    "privacyBody": "All shuffles, backtracking draws, Poisson scores, and exports use window.crypto.getRandomValues() locally with zero uploads and generic rules free of third-party trademarks.",
+    "relatedToolsPrompt": "Need custom knockout trees, balanced team drafts, or league schedules?",
+    "linkBracketGenerator": "Tournament Bracket Generator",
+    "linkDoubleElimination": "Double Elimination Bracket",
+    "linkSoccerTeamGenerator": "Random Soccer Team Generator",
+    "linkRoundRobinGenerator": "Round Robin Generator"
+  },
+  "ui": {
+    "newDrawButton": "New Draw & Simulate",
+    "resimulateButton": "Re-simulate Matches",
+    "monteCarloButton": "Run 1,000× Monte Carlo",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "exportMcTitle": "48-Team Cup Simulator — 1,000 Monte Carlo Odds",
+    "mcModeFixed": "Fixed Current Draw",
+    "mcModeRedraw": "Fresh Draw Each Run",
+    "championLabel": "Champion",
+    "runnerUpLabel": "Runner-Up",
+    "thirdPlaceLabel": "Third Place",
+    "groupPrefix": "Group",
+    "tournamentSummaryHeading": "Simulated Podium & Draw Verification",
+    "drawValidBadge": "12/12 Groups Valid · UEFA ≤ 2 · Non-UEFA ≤ 1",
+    "drawInvalidBadge": "Draw Constraint Warning",
+    "tabGroups": "Groups & Scores (12)",
+    "tabThirdPlace": "Best 3rd Place (8/12)",
+    "tabKnockout": "Knockout Bracket (32)",
+    "tabMonteCarlo": "1,000× Monte Carlo Odds",
+    "groupsHint": "Click Edit matches on any group to tweak scores with - / + buttons and watch standings and the 32-team bracket update live.",
+    "expandAllMatches": "Expand all matches",
+    "collapseAllMatches": "Collapse all",
+    "groupHeading": "Group {letter}",
+    "editMatchesButton": "Edit 6 matches",
+    "hideMatchesButton": "Hide matches",
+    "colTeam": "Team",
+    "colW": "W",
+    "colD": "D",
+    "colL": "L",
+    "colGd": "GD",
+    "colPts": "Pts",
+    "colRank": "#",
+    "colGroup": "Grp",
+    "colGf": "GF",
+    "colStatus": "Status",
+    "statusQualified": "Qualified (R32)",
+    "statusEliminated": "Eliminated",
+    "thirdPlaceHint": "The top 8 of 12 third-placed teams advance to the Round of 32, ranked by points, goal difference, goals scored, and wins.",
+    "knockoutHint": "Adjust any knockout score below to test alternate tournament paths. Tied matches show a penalty winner toggle.",
+    "filterAllRounds": "All Rounds",
+    "roundR32": "Round of 32",
+    "roundR16": "Round of 16",
+    "roundQf": "Quarterfinals",
+    "roundFinals": "SF & Finals",
+    "roundSf": "Semifinals",
+    "roundThirdPlace": "Third-Place Playoff",
+    "roundFinal": "Championship Final",
+    "penBadge": "PEN",
+    "aetBadge": "AET",
+    "penWinnerPrompt": "Penalty shootout winner:",
+    "decreaseGoalsAria": "Decrease goals for {team}",
+    "increaseGoalsAria": "Increase goals for {team}",
+    "mcHeading": "1,000-Run Monte Carlo Championship Odds",
+    "mcDescription": "Simulates 1,000 full 104-match tournaments locally using Web Crypto and the Elo-weighted Poisson engine.",
+    "mcRunFixed": "1,000× Current Draw",
+    "mcRunRedraw": "1,000× Fresh Redraws",
+    "mcEmptyPrompt": "Click below to run 1,000 browser-local simulations and compare Round of 32, Quarterfinal, Semifinal, Final, and championship probabilities for all 48 teams.",
+    "filterAllConfeds": "All Confederations",
+    "colElo": "Elo",
+    "colR32Pct": "R32 %",
+    "colQfPct": "QF %",
+    "colSfPct": "SF %",
+    "colFinalPct": "Final %",
+    "colTitlePct": "Title %",
+    "csvRank": "Rank",
+    "csvTeam": "Team",
+    "csvCode": "Code",
+    "csvConfed": "Confederation",
+    "csvElo": "Elo",
+    "csvR32": "R32 (%)",
+    "csvQf": "QF (%)",
+    "csvSf": "SF (%)",
+    "csvFinal": "Final (%)",
+    "csvTitle": "Title (%)",
+    "csvGroup": "Group",
+    "csvPts": "Points",
+    "csvGd": "GD",
+    "csvGf": "GF",
+    "csvQualified": "Qualified"
+  }
+}

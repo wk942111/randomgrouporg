@@ -1,0 +1,270 @@
+{
+  "name": "W杯シミュレーター",
+  "summary": "48チーム12組の大陸制限付きポット抽選、Eloポアソン得点モデル、3位上位8チーム選出、32強トーナメント表、1,000回モンテカルロ優勝確率をブラウザ内で完結実行します。",
+  "seoKeywords": {
+    "primary": "W杯シミュレーター",
+    "secondary": [
+      "グループ抽選シミュレーター",
+      "48チーム大会形式",
+      "32強トーナメント表",
+      "モンテカルロ優勝確率"
+    ]
+  },
+  "meta": {
+    "title": "W杯シミュレーター — 48チーム抽選＆32強トーナメント表作成",
+    "description": "無料のW杯シミュレーターで48チーム12組の大陸制限付き抽選、Eloポアソン勝敗予測、32強トーナメント表編集、ローカルTXT/CSV出力を実行できます。"
+  },
+  "title": "W杯シミュレーター",
+  "subtitle": "48代表を4ポット大陸制限ルールで12組へ抽選し、全104試合のスコア微調整や1,000回モンテカルロ分析をブラウザ内で実行できます。",
+  "sectionTitles": {
+    "quickFacts": "W杯シミュレーター仕様",
+    "howTo": "48チーム抽選と32強トーナメント表の手順",
+    "useCases": "48チーム大会形式とモンテカルロ優勝確率の活用",
+    "faq": "W杯シミュレーターよくある質問"
+  },
+  "directAnswer": "W杯シミュレーターは48チーム12組・全104試合をブラウザ内で完結再現する無料ツールです。Web Crypto乱数とバックトラッキングで大陸回避抽選を検証し、Eloポアソン得点モデルで3位上位8チーム選出、32強トーナメント表、1,000回モンテカルロ優勝確率をゼロアップロードで算出します。",
+  "features": [
+    "48チーム4ポット構成に対し各組UEFA最大2チーム・他大陸最大1チームを厳格に保証するバックトラッキング抽選ソルバー",
+    "Elo実力差と逆累積ポアソン分布でグループ全72試合および延長戦・PK戦を含むノックアウト全32試合を精密シミュレーション",
+    "勝点・得失点差・総得点・直接対決によるグループ順位表と12組3位のうち上位8チームの32強進出を自動判定",
+    "全グループ戦およびノックアウト戦のスコアをマイナス・プラスボタンで手動調整でき、PK勝者切替や下位ラウンドも即時連動",
+    "現行グループ固定と毎回再抽選の2モードで1,000回モンテカルロ確率表を生成し、大陸フィルタやTXT/CSV出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "大会形式",
+      "value": "48チーム · 12組 · 104試合"
+    },
+    {
+      "label": "抽選制約",
+      "value": "4ポット · UEFA ≤ 2 · 非UEFA ≤ 1"
+    },
+    {
+      "label": "計算エンジン",
+      "value": "Web Crypto + Eloポアソン + 1,000×"
+    },
+    {
+      "label": "プライバシー",
+      "value": "100% ブラウザ処理 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "大陸制限を満たす12組抽選を実行",
+      "description": "新規抽選を押すとWeb Cryptoとバックトラッキングで48チームをA〜L組へ正当配置します。"
+    },
+    {
+      "title": "順位確認とスコア微調整",
+      "description": "各組や32強カードでマイナス・プラス操作すると順位表、3位上位8枠、決勝まで即更新されます。"
+    },
+    {
+      "title": "1,000回モンテカルロ実行と出力",
+      "description": "現行組または毎回再抽選で1,000大会を実行し、連盟フィルタ後にTXT/CSVで保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "組み合わせ予想用グループ抽選シミュレーター",
+      "description": "4ポット大陸回避ルールを満たす組分けを生成し、死の組や突破難度を事前検証できます。"
+    },
+    {
+      "title": "観戦企画向け48チーム大会形式検証",
+      "description": "全104試合の進行を作成し、予想スコアを手動入力して順位表を仲間と共有できます。"
+    },
+    {
+      "title": "番狂わせを試せる32強トーナメント表",
+      "description": "32強の波乱が準々決勝、準決勝、3位決定戦、決勝へどう波及するか即座に確認できます。"
+    },
+    {
+      "title": "モンテカルロ優勝確率と波乱分散分析",
+      "description": "1,000回実行で各国の到達率を比較し、Elo差と32強新設の影響を定量把握できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "W杯シミュレーターは大陸回避ルールをどう保証しますか？",
+      "answer": "抽選エンジンは window.crypto.getRandomValues() とMRVバックトラッキングで48チームをA〜L組へ配置し、各組UEFA最大2・他大陸各最大1を二重検証します。"
+    },
+    {
+      "question": "3位上位8チームはどう選出され32強へ進みますか？",
+      "answer": "72試合終了後に12組の3位を勝点・得失点差・総得点・勝利数・Eloで並べ、上位8チームを同組1位と初戦で当たらない枠へ配置します。"
+    },
+    {
+      "question": "Elo加重ポアソン得点モデルはどう計算しますか？",
+      "answer": "1チーム1.32点を基準にElo差で期待得点率 λ を指数調整し、逆累積ポアソン分布で整数スコアを抽出します。引き分け時は延長・PKへ進みます。"
+    },
+    {
+      "question": "32強トーナメント表やグループ戦のスコア編集は可能ですか？",
+      "answer": "全72グループ戦と32ノックアウト戦にマイナス・プラス調整を備え、順位や下位ラウンド、同点時のPK勝者切替まで即座に再計算されます。"
+    },
+    {
+      "question": "現行組固定と毎回再抽選のモンテカルロの違いは？",
+      "answer": "現行組固定は表示中の12組で1,000回実行して組運を測り、毎回再抽選は各回で新規抽選を行いバイアスのない基礎確率を算出します。"
+    },
+    {
+      "question": "スコア編集や1,000回集計はサーバーに送信されますか？",
+      "answer": "Web Crypto乱数、バックトラッキング抽選、ポアソン計算、1,000回集計、TXT/CSV出力は100%ブラウザ内で完結し、送信ゼロ・第三者商標ゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "48チーム制ルール・抽選制約・確率リファレンス",
+    "intro": "バックトラッキング抽選ソルバー、Eloポアソンモデル、Web Crypto乱数を統合。104試合の構造と32チーム制との比較を以下に示します。",
+    "stageTableTitle": "48チーム12組国際大会の抽選制約・ステージ対照表",
+    "colStage": "ステージ",
+    "colTeams": "チーム",
+    "colMatches": "試合数",
+    "colRule": "ランダム・進出ルール",
+    "colConstraint": "主な制約",
+    "stages": {
+      "potDraw": {
+        "name": "4ポット抽選",
+        "rule": "Web Cryptoシャッフル＋MRVバックトラッキング",
+        "constraint": "各組4ポット各1；UEFA ≤ 2、非UEFA ≤ 1"
+      },
+      "groupStage": {
+        "name": "グループ（12組）",
+        "rule": "各組6試合総当たり；上位2＋3位上位8進出",
+        "constraint": "勝点・得失点差・総得点・直接対決"
+      },
+      "roundOf32": {
+        "name": "ラウンド32",
+        "rule": "1位8vs3位8、1位4vs2位4、2位同士4試合",
+        "constraint": "バックトラッキングで初戦の同組再戦回避"
+      },
+      "r16Qf": {
+        "name": "16強・準々決勝",
+        "rule": "固定枠の一発勝負、同点は30分延長＋PK",
+        "constraint": "16強8試合に続き準々決勝4試合"
+      },
+      "semifinals": {
+        "name": "準決勝",
+        "rule": "勝者は決勝、敗者は3位決定戦へ",
+        "constraint": "同点時は延長と5本制＋サドンデスPK"
+      },
+      "finals": {
+        "name": "3位決定戦・決勝",
+        "rule": "最終2試合で優勝・準優勝・3位を決定",
+        "constraint": "全104試合完結、決勝進出国は計8試合"
+      }
+    },
+    "formatCompareTitle": "32チーム制（8組）vs 48チーム制（12組＋3位8枠）",
+    "formatCompareIntro": "48チーム拡大はグループ突破率を上げる一方、ノックアウト1増で累計番狂わせ分散を高めます。",
+    "compareColFactor": "比較項目",
+    "compareCol32": "32チーム（8組）",
+    "compareCol48": "48チーム（12組）",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "グループ突破率",
+        "format32": "16/32進出（50.0%、各組上位2のみ）",
+        "format48": "32/48進出（66.7%、上位2＋3位8枠）"
+      },
+      "thirdPlaceRule": {
+        "label": "3位救済枠",
+        "format32": "なし（3位は勝点に関わらず敗退）",
+        "format48": "12組比較表で勝点4や高得失3点が生存"
+      },
+      "upsetVariance": {
+        "label": "波乱分散",
+        "format32": "4連勝（16強〜決勝）で強豪が安定",
+        "format48": "5連勝（32強〜決勝）で波乱分散が拡大"
+      },
+      "matchLoad": {
+        "label": "総試合数と経路",
+        "format32": "全64試合、優勝国は7試合",
+        "format48": "全104試合、優勝国は8試合"
+      }
+    },
+    "engineTitle": "Eloポアソン＆モンテカルロモデル",
+    "engineBody": "Elo差で基準1.32点を指数調整し、逆累積ポアソン分布で現実的スコアと1,000回統計を生成します。",
+    "privacyTitle": "Web Crypto乱数とゼロアップロード",
+    "privacyBody": "抽選・ポアソン計算・TXT/CSV出力は window.crypto.getRandomValues() のみでブラウザ完結し、外部送信も商業商標もありません。",
+    "relatedToolsPrompt": "カスタム対戦表、チーム分け、総当たり日程表も必要ですか？",
+    "linkBracketGenerator": "トーナメント表ジェネレーター",
+    "linkDoubleElimination": "ダブルエリミネーション対戦表",
+    "linkSoccerTeamGenerator": "ランダムサッカーチーム分け",
+    "linkRoundRobinGenerator": "総当たりリーグ日程表"
+  },
+  "ui": {
+    "newDrawButton": "新規抽選してシミュレーション",
+    "resimulateButton": "試合結果のみ再計算",
+    "monteCarloButton": "1,000× モンテカルロ実行",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "exportMcTitle": "48チーム大会シミュレーション — 1,000回モンテカルロ確率表",
+    "mcModeFixed": "現行グループ固定",
+    "mcModeRedraw": "毎回新規抽選",
+    "championLabel": "優勝",
+    "runnerUpLabel": "準優勝",
+    "thirdPlaceLabel": "3位",
+    "groupPrefix": "グループ",
+    "tournamentSummaryHeading": "シミュレーション結果と抽選制約検証",
+    "drawValidBadge": "12/12組適合 · UEFA ≤ 2 · 非UEFA ≤ 1",
+    "drawInvalidBadge": "抽選制約警告",
+    "tabGroups": "グループ＆スコア (12組)",
+    "tabThirdPlace": "3位順位表 (8/12)",
+    "tabKnockout": "32強トーナメント",
+    "tabMonteCarlo": "1,000× モンテカルロ",
+    "groupsHint": "各グループの「6試合を編集」から - / + ボタンでスコアを調整すると、順位表・3位上位8枠・32強対戦表がリアルタイムで更新されます。",
+    "expandAllMatches": "全試合を展開",
+    "collapseAllMatches": "すべて折りたたむ",
+    "groupHeading": "グループ {letter}",
+    "editMatchesButton": "6試合を編集",
+    "hideMatchesButton": "試合を隠す",
+    "colTeam": "チーム",
+    "colW": "勝",
+    "colD": "分",
+    "colL": "敗",
+    "colGd": "得失",
+    "colPts": "勝点",
+    "colRank": "順位",
+    "colGroup": "組",
+    "colGf": "得点",
+    "colStatus": "判定",
+    "statusQualified": "32強進出",
+    "statusEliminated": "敗退",
+    "thirdPlaceHint": "12組の3位チームを勝点・得失点差・総得点・勝利数で順位付けし、上位8チームがラウンド32へ進出します。",
+    "knockoutHint": "各ノックアウト試合のスコアを直接編集して別ルートを試せます。同点時はPK勝者の切り替えボタンが表示されます。",
+    "filterAllRounds": "全ラウンド",
+    "roundR32": "ラウンド32",
+    "roundR16": "ラウンド16",
+    "roundQf": "準々決勝",
+    "roundFinals": "準決勝・決勝",
+    "roundSf": "準決勝",
+    "roundThirdPlace": "3位決定戦",
+    "roundFinal": "決勝戦",
+    "penBadge": "PK",
+    "aetBadge": "延長",
+    "penWinnerPrompt": "PK戦勝者：",
+    "decreaseGoalsAria": "{team} の得点を減らす",
+    "increaseGoalsAria": "{team} の得点を増やす",
+    "mcHeading": "1,000回モンテカルロ優勝確率ランキング",
+    "mcDescription": "Web CryptoとEloポアソンモデルにより、104試合のフル大会をブラウザ内で1,000回実行して各ステージ到達率を集計します。",
+    "mcRunFixed": "現行組で1,000回実行",
+    "mcRunRedraw": "毎回再抽選で1,000回",
+    "mcEmptyPrompt": "下のボタンを押すとブラウザ内で1,000大会を一括シミュレーションし、全48チームの32強・8強・4強・決勝・優勝確率を比較できます。",
+    "filterAllConfeds": "全大陸連盟",
+    "colElo": "Elo",
+    "colR32Pct": "32強 %",
+    "colQfPct": "8強 %",
+    "colSfPct": "4強 %",
+    "colFinalPct": "決勝 %",
+    "colTitlePct": "優勝 %",
+    "csvRank": "順位",
+    "csvTeam": "チーム",
+    "csvCode": "コード",
+    "csvConfed": "連盟",
+    "csvElo": "Elo",
+    "csvR32": "32強(%)",
+    "csvQf": "8強(%)",
+    "csvSf": "4強(%)",
+    "csvFinal": "決勝(%)",
+    "csvTitle": "優勝(%)",
+    "csvGroup": "グループ",
+    "csvPts": "勝点",
+    "csvGd": "得失点差",
+    "csvGf": "得点",
+    "csvQualified": "進出"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "name": "Simulador del Mundial",
+  "summary": "Simula un torneo internacional completo de 48 selecciones en 12 grupos con reglas de confederación, marcadores Elo Poisson, llave eliminatoria de 32 equipos y 1.000 corridas Monte Carlo.",
+  "seoKeywords": {
+    "primary": "simulador del mundial",
+    "secondary": [
+      "sorteo de grupos",
+      "torneo de 48 selecciones",
+      "llave eliminatoria",
+      "probabilidades monte carlo"
+    ]
+  },
+  "meta": {
+    "title": "Simulador del Mundial — Sorteo 48 Selecciones y Llaves",
+    "description": "Simulador del Mundial gratis con sorteo de grupos por confederación, motor Elo Poisson, edición interactiva de marcadores y exportación local TXT/CSV."
+  },
+  "title": "Simulador del Mundial",
+  "subtitle": "Sortea 48 selecciones en 12 grupos según confederación, edita cualquier marcador de los 104 partidos o corre 1.000 simulaciones Monte Carlo localmente.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Simulador del Mundial",
+    "howTo": "Cómo Hacer el Sorteo de Grupos y Llave Eliminatoria",
+    "useCases": "Usos del Torneo de 48 Selecciones y Monte Carlo",
+    "faq": "Preguntas Frecuentes del Simulador del Mundial"
+  },
+  "directAnswer": "El Simulador del Mundial modela un torneo internacional completo de 48 selecciones en 12 grupos y 104 partidos directamente en tu navegador. Mediante backtracking con Web Crypto para reglas de confederación y un motor Elo Poisson, ordena los 8 mejores terceros, construye la llave eliminatoria de 32 equipos y calcula 1.000 probabilidades Monte Carlo localmente.",
+  "features": [
+    "Solucionador de sorteo con backtracking en 4 bombos para 48 selecciones garantizando máximo 2 equipos UEFA y 1 por demás confederaciones por grupo",
+    "Motor Elo Poisson para los 72 partidos de grupos y los 32 cruces eliminatorios con tiempo extra y tanda de penales",
+    "Tablas automáticas por puntos, diferencia de goles, goles a favor y enfrentamiento directo, más tabla de los 8 mejores terceros",
+    "Edición interactiva de marcadores con botones de menos y más en cada partido con recálculo instantáneo del cuadro hasta la final",
+    "Ranking Monte Carlo de 1.000 simulaciones locales comparando opciones de dieciseisavos, cuartos, semifinales, final y título con exportación TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Formato",
+      "value": "48 selecciones · 12 grupos · 104 partidos"
+    },
+    {
+      "label": "Reglas de Sorteo",
+      "value": "4 bombos · UEFA ≤ 2 · Otras ≤ 1"
+    },
+    {
+      "label": "Motor",
+      "value": "Web Crypto + Elo Poisson + 1.000×"
+    },
+    {
+      "label": "Privacidad",
+      "value": "100% local en navegador · TXT y CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Genera un sorteo válido de 12 grupos",
+      "description": "Pulsa Nuevo Sorteo y Simular para asignar 48 selecciones de 4 bombos en los grupos A–L con Web Crypto y control de confederación."
+    },
+    {
+      "title": "Revisa tablas o ajusta marcadores",
+      "description": "Abre cualquier grupo o cruce eliminatorio y edita goles con - / +. Tablas, mejores terceros y llave se actualizan en vivo."
+    },
+    {
+      "title": "Corre 1.000 rondas Monte Carlo y exporta",
+      "description": "Ejecuta 1.000 torneos con sorteo fijo o renovado en la pestaña Monte Carlo, filtra por confederación y guarda TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Predicciones con sorteo de grupos realista",
+      "description": "Prueba combinaciones de cuatro bombos bajo separación geográfica para anticipar grupos difíciles y rutas favorables."
+    },
+    {
+      "title": "Quinielas en un torneo de 48 selecciones",
+      "description": "Simula los 104 partidos, ingresa tus pronósticos manuales y exporta tablas ordenadas para ligas de amigos."
+    },
+    {
+      "title": "Exploración de la llave eliminatoria de 32 equipos",
+      "description": "Observa cómo una sorpresa en dieciseisavos cambia cuartos, semifinales, tercer puesto y el campeón final."
+    },
+    {
+      "title": "Estudio de probabilidades Monte Carlo y varianza",
+      "description": "Ejecuta 1.000 iteraciones para medir cómo Elo, el sorteo y la ronda extra afectan a favoritos y tapados."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo aplica el Simulador del Mundial las reglas de confederación en el sorteo de grupos?",
+      "answer": "El algoritmo ubica 12 selecciones por bombo en los grupos A–L mediante backtracking MRV impulsado por window.crypto.getRandomValues(), asegurando máximo 2 equipos UEFA y 1 de cada otra confederación por grupo."
+    },
+    {
+      "question": "¿Cómo se eligen los 8 mejores terceros en el torneo de 48 selecciones?",
+      "answer": "Tras los 72 partidos de grupos, los 12 terceros se ordenan por puntos, diferencia de goles, goles a favor, victorias y Elo. Los 8 primeros avanzan a dieciseisavos sin repetir rival de su mismo grupo."
+    },
+    {
+      "question": "¿Cómo calcula marcadores el motor Elo Poisson?",
+      "answer": "Cada partido traduce la brecha Elo en tasas esperadas λ alrededor de 1,32 goles por equipo y muestrea goles por Poisson inverso exacto. Los empates eliminatorios definen por prórroga y penales."
+    },
+    {
+      "question": "¿Se pueden editar marcadores manualmente en la llave eliminatoria?",
+      "answer": "Los 72 juegos de grupos y 32 eliminatorios tienen botones - / + para cambiar goles. Cada cambio recalcula tablas, mejores terceros y cruces posteriores, incluido el ganador en penales."
+    },
+    {
+      "question": "¿Qué diferencia hay entre sorteo fijo y nuevo sorteo en las probabilidades Monte Carlo?",
+      "answer": "El sorteo fijo corre 1.000 torneos con los 12 grupos actuales para evaluar ese cuadro concreto; el nuevo sorteo rehace el sorteo por confederaciones cada vez para estimar probabilidades base."
+    },
+    {
+      "question": "¿Se suben mis pronósticos o resultados Monte Carlo a algún servidor?",
+      "answer": "Toda generación Web Crypto, sorteo backtracking, simulación Poisson, 1.000 corridas Monte Carlo y exportación TXT/CSV ocurre 100% en tu navegador sin envíos ni marcas comerciales terceras."
+    }
+  ],
+  "guide": {
+    "title": "Reglas del Formato de 48 Selecciones, Restricciones y Probabilidades",
+    "intro": "Esta herramienta combina un solver backtracking con motor Elo Poisson y entropía Web Crypto. Revisa los 104 partidos y compara los formatos de 32 y 48 equipos abajo.",
+    "stageTableTitle": "Tabla de Restricciones de Sorteo y Fases de la Copa de 48 Selecciones",
+    "colStage": "Fase",
+    "colTeams": "Equipos",
+    "colMatches": "Partidos",
+    "colRule": "Regla de Sorteo / Clasificación",
+    "colConstraint": "Restricción Clave",
+    "stages": {
+      "potDraw": {
+        "name": "Sorteo en 4 Bombos",
+        "rule": "Barajado Web Crypto + backtracking MRV en 4 bombos",
+        "constraint": "1 por bombo/grupo; UEFA ≤ 2 y demás ≤ 1"
+      },
+      "groupStage": {
+        "name": "Fase de Grupos (12)",
+        "rule": "6 juegos/grupo; avanzan top 2 y 8 mejores terceros",
+        "constraint": "Puntos, diferencia de goles, goles y duelo directo"
+      },
+      "roundOf32": {
+        "name": "Dieciseisavos (32)",
+        "rule": "8 líderes vs terceros, 4 líderes vs segundos, 4 cruces de segundos",
+        "constraint": "Backtracking evita revanchas del mismo grupo"
+      },
+      "r16Qf": {
+        "name": "Octavos y Cuartos",
+        "rule": "Eliminación directa fija con prórroga de 30 min y penales",
+        "constraint": "8 partidos en octavos seguidos de 4 cuartos"
+      },
+      "semifinals": {
+        "name": "Semifinales",
+        "rule": "Ganadores a la final; perdedores al tercer puesto",
+        "constraint": "Prórroga y tanda de 5 penales más muerte súbita"
+      },
+      "finals": {
+        "name": "Tercer Puesto y Final",
+        "rule": "Deciden campeón, subcampeón y podio final",
+        "constraint": "Completa 104 partidos; finalistas juegan 8 encuentros"
+      }
+    },
+    "formatCompareTitle": "Comparativa: 32 Selecciones (8 Grupos) vs. 48 Selecciones (12 Grupos)",
+    "formatCompareIntro": "Ampliar a 48 equipos sube la probabilidad de superar los grupos pero añade una ronda eliminatoria que eleva la varianza de sorpresas.",
+    "compareColFactor": "Criterio",
+    "compareCol32": "32 Equipos (8 Grupos)",
+    "compareCol48": "48 Equipos (12 Grupos)",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "Clasificación de Grupos",
+        "format32": "16 de 32 avanzan (50,0%, solo top 2)",
+        "format48": "32 de 48 avanzan (66,7%, top 2 + 8 terceros)"
+      },
+      "thirdPlaceRule": {
+        "label": "Red del 3.º Lugar",
+        "format32": "Ninguna; el tercero queda eliminado",
+        "format48": "Tabla cruzada salva a equipos con 4 o buenos 3 puntos"
+      },
+      "upsetVariance": {
+        "label": "Varianza de Sorpresas",
+        "format32": "4 rondas eliminatorias; menor riesgo acumulado",
+        "format48": "5 rondas eliminatorias; mayor riesgo de sorpresa"
+      },
+      "matchLoad": {
+        "label": "Partidos y Ruta",
+        "format32": "64 partidos totales; campeón juega 7",
+        "format48": "104 partidos totales; campeón juega 8"
+      }
+    },
+    "engineTitle": "Modelo Elo Poisson y Monte Carlo",
+    "engineBody": "Los goles esperados escalan exponencialmente según la brecha Elo sobre 1,32 goles y alimentan simulaciones únicas o de 1.000 rondas.",
+    "privacyTitle": "Web Crypto y Cero Envíos",
+    "privacyBody": "Todos los sorteos, cálculos Poisson y archivos TXT/CSV corren con window.crypto.getRandomValues() localmente sin envíos ni marcas comerciales.",
+    "relatedToolsPrompt": "¿Necesitas cuadros propios, equipos de fútbol al azar o ligas todos contra todos?",
+    "linkBracketGenerator": "Generador de Llaves de Torneo",
+    "linkDoubleElimination": "Cuadro de Doble Eliminación",
+    "linkSoccerTeamGenerator": "Generador de Equipos de Fútbol",
+    "linkRoundRobinGenerator": "Generador Todos contra Todos"
+  },
+  "ui": {
+    "newDrawButton": "Nuevo Sorteo y Simular",
+    "resimulateButton": "Resimular Partidos",
+    "monteCarloButton": "Correr 1.000× Monte Carlo",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "exportMcTitle": "Simulador Copa 48 Selecciones — 1.000 Probabilidades Monte Carlo",
+    "mcModeFixed": "Sorteo Actual Fijo",
+    "mcModeRedraw": "Nuevo Sorteo por Corrida",
+    "championLabel": "Campeón",
+    "runnerUpLabel": "Subcampeón",
+    "thirdPlaceLabel": "Tercer Puesto",
+    "groupPrefix": "Grupo",
+    "tournamentSummaryHeading": "Podio Simulado y Validación del Sorteo",
+    "drawValidBadge": "12/12 Grupos Válidos · UEFA ≤ 2 · Otras ≤ 1",
+    "drawInvalidBadge": "Alerta de Restricción",
+    "tabGroups": "Grupos y Marcadores (12)",
+    "tabThirdPlace": "Mejores 3.ºs (8/12)",
+    "tabKnockout": "Eliminatorias (32)",
+    "tabMonteCarlo": "1.000× Monte Carlo",
+    "groupsHint": "Pulsa Editar 6 partidos en cualquier grupo para ajustar goles con - / + y ver tablas y llave actualizarse en vivo.",
+    "expandAllMatches": "Expandir todos",
+    "collapseAllMatches": "Contraer todos",
+    "groupHeading": "Grupo {letter}",
+    "editMatchesButton": "Editar 6 partidos",
+    "hideMatchesButton": "Ocultar partidos",
+    "colTeam": "Equipo",
+    "colW": "G",
+    "colD": "E",
+    "colL": "P",
+    "colGd": "DG",
+    "colPts": "Pts",
+    "colRank": "#",
+    "colGroup": "Grp",
+    "colGf": "GF",
+    "colStatus": "Estado",
+    "statusQualified": "Clasificado (32)",
+    "statusEliminated": "Eliminado",
+    "thirdPlaceHint": "Los 8 mejores de los 12 terceros clasifican a dieciseisavos según puntos, diferencia de goles, goles a favor y victorias.",
+    "knockoutHint": "Ajusta cualquier marcador eliminatorio abajo para probar rutas alternativas. Los empates muestran selector de ganador por penales.",
+    "filterAllRounds": "Todas las Rondas",
+    "roundR32": "Dieciseisavos",
+    "roundR16": "Octavos",
+    "roundQf": "Cuartos",
+    "roundFinals": "Semis y Finales",
+    "roundSf": "Semifinales",
+    "roundThirdPlace": "Tercer Puesto",
+    "roundFinal": "Gran Final",
+    "penBadge": "PEN",
+    "aetBadge": "TE",
+    "penWinnerPrompt": "Ganador en penales:",
+    "decreaseGoalsAria": "Restar goles a {team}",
+    "increaseGoalsAria": "Sumar goles a {team}",
+    "mcHeading": "Ranking Monte Carlo de 1.000 Simulaciones",
+    "mcDescription": "Simula 1.000 torneos completos de 104 partidos localmente usando Web Crypto y el motor Elo Poisson.",
+    "mcRunFixed": "1.000× Sorteo Actual",
+    "mcRunRedraw": "1.000× Nuevos Sorteos",
+    "mcEmptyPrompt": "Haz clic abajo para ejecutar 1.000 simulaciones locales y comparar probabilidades de dieciseisavos, cuartos, semifinales, final y título para las 48 selecciones.",
+    "filterAllConfeds": "Todas las Confederaciones",
+    "colElo": "Elo",
+    "colR32Pct": "32 %",
+    "colQfPct": "CF %",
+    "colSfPct": "SF %",
+    "colFinalPct": "Final %",
+    "colTitlePct": "Título %",
+    "csvRank": "Puesto",
+    "csvTeam": "Selección",
+    "csvCode": "Código",
+    "csvConfed": "Confederación",
+    "csvElo": "Elo",
+    "csvR32": "32 (%)",
+    "csvQf": "Cuartos (%)",
+    "csvSf": "Semis (%)",
+    "csvFinal": "Final (%)",
+    "csvTitle": "Título (%)",
+    "csvGroup": "Grupo",
+    "csvPts": "Puntos",
+    "csvGd": "DG",
+    "csvGf": "GF",
+    "csvQualified": "Clasificado"
+  }
+}

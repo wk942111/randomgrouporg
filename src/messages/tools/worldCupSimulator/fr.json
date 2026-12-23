@@ -1,0 +1,270 @@
+{
+  "name": "Simulateur Mondial",
+  "summary": "Simulez un tournoi international complet de 48 équipes en 12 groupes avec tirage par confédération, scores Elo Poisson, tableau final à 32 équipes et 1 000 simulations Monte Carlo.",
+  "seoKeywords": {
+    "primary": "simulateur mondial",
+    "secondary": [
+      "tirage au sort mondial",
+      "tournoi 48 équipes",
+      "tableau phase finale",
+      "probabilités monte carlo"
+    ]
+  },
+  "meta": {
+    "title": "Simulateur Mondial — Tirage 48 Équipes & Phase Finale",
+    "description": "Simulateur mondial gratuit en 12 groupes avec tirage au sort par confédération, scores Elo Poisson, édition manuelle des buts et export local TXT/CSV."
+  },
+  "title": "Simulateur Mondial",
+  "subtitle": "Tirez 48 sélections en 12 groupes conformes aux confédérations, ajustez chaque score des 104 matchs ou lancez 1 000 simulations Monte Carlo localement.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Simulateur Mondial",
+    "howTo": "Comment Lancer un Tirage 48 Équipes et Tableau Final",
+    "useCases": "Usages du Tournoi 48 Équipes et Probabilités Monte Carlo",
+    "faq": "Questions Fréquentes sur le Simulateur Mondial"
+  },
+  "directAnswer": "Un simulateur mondial modélise un tournoi international complet de 48 équipes réparties en 12 groupes et 104 matchs directement dans votre navigateur. Grâce au backtracking Web Crypto pour les confédérations et au moteur Elo Poisson, il classe les 8 meilleurs troisièmes, génère le tableau phase finale à 32 équipes et calcule 1 000 probabilités Monte Carlo localement.",
+  "features": [
+    "Solveur de tirage par backtracking en 4 chapeaux pour 48 équipes garantissant 2 sélections UEFA maximum et 1 par autre confédération par groupe",
+    "Moteur de buts Elo Poisson simulant les 72 matchs de poules et les 32 rencontres à élimination directe avec prolongations et tirs au but",
+    "Classements automatiques par points, différence de buts, buts marqués et confrontation directe, plus classement des 8 meilleurs troisièmes",
+    "Édition interactive des scores par boutons moins et plus sur chaque affiche avec recalcul instantané du tableau jusqu'en finale",
+    "Classement Monte Carlo de 1 000 simulations locales comparant les chances en seizièmes, quarts, demi-finales, finale et titre avec export TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Format",
+      "value": "48 équipes · 12 groupes · 104 matchs"
+    },
+    {
+      "label": "Règles de Tirage",
+      "value": "4 chapeaux · UEFA ≤ 2 · Autres ≤ 1"
+    },
+    {
+      "label": "Moteur",
+      "value": "Web Crypto + Elo Poisson + 1 000×"
+    },
+    {
+      "label": "Confidentialité",
+      "value": "100% local navigateur · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Générez un tirage valide de 12 groupes",
+      "description": "Cliquez Nouveau tirage & simuler pour répartir 48 équipes de 4 chapeaux en groupes A–L avec Web Crypto et contrôle géographique."
+    },
+    {
+      "title": "Consultez classements ou ajustez scores",
+      "description": "Ouvrez un groupe ou match éliminatoire et modifiez les buts avec - / +. Classements, meilleurs troisièmes et tableau suivent en direct."
+    },
+    {
+      "title": "Lancez 1 000 simulations Monte Carlo",
+      "description": "Exécutez 1 000 tournois sur le tirage actuel ou renouvelé, filtrez par confédération et téléchargez en TXT ou CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Pronostics avec tirage au sort mondial",
+      "description": "Testez des tirages réalistes en quatre chapeaux sous séparation par confédération pour repérer groupes relevés et tableaux ouverts."
+    },
+    {
+      "title": "Concours sur un tournoi 48 équipes",
+      "description": "Simulez les 104 matchs, entrez vos scores personnels et exportez des tableaux propres pour vos ligues entre amis."
+    },
+    {
+      "title": "Exploration du tableau phase finale",
+      "description": "Observez comment une surprise en seizièmes redistribue quarts, demi-finales, petite finale et vainqueur final."
+    },
+    {
+      "title": "Étude des probabilités Monte Carlo",
+      "description": "Lancez 1 000 itérations pour mesurer l'impact des écarts Elo, du tirage et du tour supplémentaire sur les favoris."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce simulateur mondial applique-t-il les règles de confédération au tirage au sort mondial ?",
+      "answer": "Le solveur répartit 12 équipes par chapeau dans les groupes A–L via backtracking MRV alimenté par window.crypto.getRandomValues(), garantissant au plus 2 UEFA et 1 par autre confédération par groupe."
+    },
+    {
+      "question": "Comment les 8 meilleurs troisièmes avancent-ils dans le tournoi 48 équipes ?",
+      "answer": "Après les 72 matchs de poules, les 12 troisièmes sont classés par points, différence de buts, buts marqués, victoires et Elo. Les 8 meilleurs rejoignent les seizièmes sans retrouver leur leader de poule."
+    },
+    {
+      "question": "Comment fonctionne le moteur Elo Poisson ?",
+      "answer": "Chaque match convertit l'écart Elo en taux de buts attendus λ autour de 1,32 but par équipe et échantillonne par Poisson inverse exact. Les égalités éliminatoires se jouent en prolongations et tirs au but."
+    },
+    {
+      "question": "Puis-je modifier les scores dans le tableau phase finale ?",
+      "answer": "Tous les 72 matchs de poules et 32 matchs éliminatoires disposent de boutons - / +. Toute édition met aussitôt à jour classements, troisièmes et tours suivants, y compris le vainqueur aux tirs au but."
+    },
+    {
+      "question": "Quelle différence entre tirage fixe et nouveau tirage en probabilités Monte Carlo ?",
+      "answer": "Le tirage fixe simule 1 000 tournois sur vos 12 groupes actuels pour évaluer cet arbre précis ; le nouveau tirage relance un tirage géographique à chaque tour pour des probabilités neutres."
+    },
+    {
+      "question": "Mes scores ou 1 000 résultats Monte Carlo sont-ils envoyés à un serveur ?",
+      "answer": "Toute génération Web Crypto, backtracking, calcul Poisson, 1 000 itérations Monte Carlo et export TXT/CSV tournent à 100% dans le navigateur sans transfert serveur ni marque commerciale tierce."
+    }
+  ],
+  "guide": {
+    "title": "Règles du Format 48 Équipes, Contraintes et Référence Statistique",
+    "intro": "Ce simulateur mondial associe un solveur backtracking, un moteur Elo Poisson et l'entropie Web Crypto. Consultez ci-dessous les 104 matchs et la comparaison 32 vs 48 équipes.",
+    "stageTableTitle": "Tableau des Contraintes de Tirage et Phases d'un Tournoi à 48 Équipes",
+    "colStage": "Phase",
+    "colTeams": "Équipes",
+    "colMatches": "Matchs",
+    "colRule": "Règle Aléatoire / Qualification",
+    "colConstraint": "Contrainte Clé",
+    "stages": {
+      "potDraw": {
+        "name": "Tirage 4 Chapeaux",
+        "rule": "Mélange Web Crypto + backtracking MRV sur 4 chapeaux",
+        "constraint": "1 par chapeau/groupe ; UEFA ≤ 2, autres ≤ 1"
+      },
+      "groupStage": {
+        "name": "Poules (12 Groupes)",
+        "rule": "6 matchs/groupe ; top 2 + 8 meilleurs troisièmes",
+        "constraint": "Points, différence de buts, buts pour, face-à-face"
+      },
+      "roundOf32": {
+        "name": "Seizièmes (32)",
+        "rule": "8 premiers vs troisièmes, 4 vs deuxièmes, 4 duels deuxièmes",
+        "constraint": "Backtracking évite les revanches de poule"
+      },
+      "r16Qf": {
+        "name": "Huitièmes & Quarts",
+        "rule": "Élimination directe fixe avec prolongation 30 min et TAB",
+        "constraint": "8 huitièmes suivis de 4 quarts de finale"
+      },
+      "semifinals": {
+        "name": "Demi-finales",
+        "rule": "Vainqueurs en finale ; perdants en petite finale",
+        "constraint": "Prolongation puis 5 tirs au but et mort subite"
+      },
+      "finals": {
+        "name": "3e Place & Finale",
+        "rule": "Attribuent le titre, la 2e et la 3e place",
+        "constraint": "Clôture les 104 matchs ; finalistes jouent 8 matchs"
+      }
+    },
+    "formatCompareTitle": "Comparatif : 32 Équipes (8 Groupes) vs 48 Équipes (12 Groupes)",
+    "formatCompareIntro": "Passer à 48 équipes augmente les chances de sortir des poules mais ajoute un tour éliminatoire qui accroît la variance des surprises.",
+    "compareColFactor": "Critère",
+    "compareCol32": "32 Équipes (8 Groupes)",
+    "compareCol48": "48 Équipes (12 Groupes)",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "Qualification Poules",
+        "format32": "16/32 qualifiés (50,0%, top 2 uniquement)",
+        "format48": "32/48 qualifiés (66,7%, top 2 + 8 troisièmes)"
+      },
+      "thirdPlaceRule": {
+        "label": "Repêchage 3e Place",
+        "format32": "Aucun ; finir 3e élimine immédiatement",
+        "format48": "Classement transversal sauve la plupart des 4 points"
+      },
+      "upsetVariance": {
+        "label": "Variance Surprises",
+        "format32": "4 tours éliminatoires ; moins de risques cumulés",
+        "format48": "5 tours éliminatoires ; variance plus forte"
+      },
+      "matchLoad": {
+        "label": "Volume & Parcours",
+        "format32": "64 matchs ; le champion joue 7 matchs",
+        "format48": "104 matchs ; le champion joue 8 matchs"
+      }
+    },
+    "engineTitle": "Modèle Elo Poisson & Monte Carlo",
+    "engineBody": "Les buts attendus varient exponentiellement selon l'écart Elo autour de 1,32 but pour des scores réalistes en run unique ou 1 000 tirages.",
+    "privacyTitle": "Web Crypto & Zéro Transfert",
+    "privacyBody": "Tous les tirages, calculs Poisson et exports TXT/CSV utilisent window.crypto.getRandomValues() localement sans transfert ni marque tierce.",
+    "relatedToolsPrompt": "Besoin d'un arbre sur mesure, d'équipes de foot aléatoires ou d'un championnat ?",
+    "linkBracketGenerator": "Générateur de Tableau de Tournoi",
+    "linkDoubleElimination": "Tableau Double Élimination",
+    "linkSoccerTeamGenerator": "Générateur d'Équipes de Foot",
+    "linkRoundRobinGenerator": "Générateur de Championnat"
+  },
+  "ui": {
+    "newDrawButton": "Nouveau tirage & simuler",
+    "resimulateButton": "Resimuler les matchs",
+    "monteCarloButton": "Lancer 1 000× Monte Carlo",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "exportMcTitle": "Simulateur Coupe 48 Équipes — 1 000 Probabilités Monte Carlo",
+    "mcModeFixed": "Tirage Actuel Fixe",
+    "mcModeRedraw": "Nouveau Tirage à Chaque Tour",
+    "championLabel": "Champion",
+    "runnerUpLabel": "Finaliste",
+    "thirdPlaceLabel": "Troisième",
+    "groupPrefix": "Groupe",
+    "tournamentSummaryHeading": "Podium Simulé & Validation du Tirage",
+    "drawValidBadge": "12/12 Groupes Valides · UEFA ≤ 2 · Autres ≤ 1",
+    "drawInvalidBadge": "Alerte de Contrainte",
+    "tabGroups": "Groupes & Scores (12)",
+    "tabThirdPlace": "Meilleurs 3es (8/12)",
+    "tabKnockout": "Phase Finale (32)",
+    "tabMonteCarlo": "1 000× Monte Carlo",
+    "groupsHint": "Cliquez sur Modifier 6 matchs dans un groupe pour ajuster les scores avec - / + et mettre à jour classements et phase finale en direct.",
+    "expandAllMatches": "Tout déplier",
+    "collapseAllMatches": "Tout replier",
+    "groupHeading": "Groupe {letter}",
+    "editMatchesButton": "Modifier 6 matchs",
+    "hideMatchesButton": "Masquer les matchs",
+    "colTeam": "Équipe",
+    "colW": "G",
+    "colD": "N",
+    "colL": "P",
+    "colGd": "Diff",
+    "colPts": "Pts",
+    "colRank": "#",
+    "colGroup": "Grp",
+    "colGf": "BP",
+    "colStatus": "Statut",
+    "statusQualified": "Qualifié (32)",
+    "statusEliminated": "Éliminé",
+    "thirdPlaceHint": "Les 8 meilleurs parmi les 12 troisièmes accèdent aux seizièmes selon points, différence de buts, buts marqués et victoires.",
+    "knockoutHint": "Modifiez n'importe quel score éliminatoire ci-dessous pour explorer d'autres scénarios. En cas d'égalité, choisissez le vainqueur aux tirs au but.",
+    "filterAllRounds": "Tous les Tours",
+    "roundR32": "Seizièmes",
+    "roundR16": "Huitièmes",
+    "roundQf": "Quarts",
+    "roundFinals": "Demies & Finales",
+    "roundSf": "Demi-finales",
+    "roundThirdPlace": "Petite Finale",
+    "roundFinal": "Grande Finale",
+    "penBadge": "TAB",
+    "aetBadge": "a.p.",
+    "penWinnerPrompt": "Vainqueur aux tirs au but :",
+    "decreaseGoalsAria": "Diminuer les buts de {team}",
+    "increaseGoalsAria": "Augmenter les buts de {team}",
+    "mcHeading": "Classement Monte Carlo sur 1 000 Simulations",
+    "mcDescription": "Simule localement 1 000 tournois complets de 104 matchs grâce à Web Crypto et au moteur Elo Poisson.",
+    "mcRunFixed": "1 000× Tirage Actuel",
+    "mcRunRedraw": "1 000× Nouveaux Tirages",
+    "mcEmptyPrompt": "Cliquez ci-dessous pour lancer 1 000 simulations locales et comparer les probabilités de seizièmes, quarts, demies, finale et titre des 48 équipes.",
+    "filterAllConfeds": "Toutes Confédérations",
+    "colElo": "Elo",
+    "colR32Pct": "32 %",
+    "colQfPct": "QF %",
+    "colSfPct": "DF %",
+    "colFinalPct": "Finale %",
+    "colTitlePct": "Titre %",
+    "csvRank": "Rang",
+    "csvTeam": "Équipe",
+    "csvCode": "Code",
+    "csvConfed": "Confédération",
+    "csvElo": "Elo",
+    "csvR32": "32 (%)",
+    "csvQf": "Quarts (%)",
+    "csvSf": "Demies (%)",
+    "csvFinal": "Finale (%)",
+    "csvTitle": "Titre (%)",
+    "csvGroup": "Groupe",
+    "csvPts": "Points",
+    "csvGd": "Diff",
+    "csvGf": "BP",
+    "csvQualified": "Qualifié"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "name": "Fotbolls-VM Simulator",
+  "summary": "Simulera en komplett internationell turnering med 48 lag i 12 grupper, kontinentala lottningsregler, Elo Poisson-resultat, slutspelsträd för 32 lag och 1 000 Monte Carlo-körningar.",
+  "seoKeywords": {
+    "primary": "fotbolls-vm simulator",
+    "secondary": [
+      "grupplottning vm",
+      "48 lags turnering",
+      "slutspelsträd kalkylator",
+      "monte carlo vinstchanser"
+    ]
+  },
+  "meta": {
+    "title": "Fotbolls-VM Simulator — Grupplottning VM & Slutspelsträd",
+    "description": "Gratis fotbolls-VM simulator för 12 grupper med kontinental grupplottning, Elo Poisson-resultat, manuell resultatredigering och lokal TXT/CSV-export."
+  },
+  "title": "Fotbolls-VM Simulator",
+  "subtitle": "Lotta 48 landslag i 12 grupper enligt kontinentala regler, justera valfritt resultat bland 104 matcher eller kör 1 000 Monte Carlo-simuleringar direkt i webbläsaren.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Fotbolls-VM Simulator",
+    "howTo": "Så Kör Du Grupplottning och Slutspelsträd för 48 Lag",
+    "useCases": "Användning av 48 Lags Turnering och Monte Carlo",
+    "faq": "Vanliga Frågor om Fotbolls-VM Simulator"
+  },
+  "directAnswer": "En fotbolls-VM simulator modellerar en komplett internationell turnering med 48 lag i 12 grupper och 104 matcher direkt i webbläsaren. Med Web Crypto backtracking för kontinentala lottningsregler och en Elo-viktad Poisson-målmotor rangordnar verktyget de 8 bästa treorna, bygger slutspelsträd för 32 lag och räknar ut 1 000 Monte Carlo vinstchanser lokalt.",
+  "features": [
+    "Backtracking-lottning över 4 seedningsgrupper för 48 lag med högst 2 UEFA-lag och högst 1 lag per övrig konfederation per grupp",
+    "Elo-viktad Poisson-målmotor för alla 72 gruppspelsmatcher och 32 slutspelsmatcher inklusive förlängning och straffläggning",
+    "Automatiska grupptabeller efter poäng, målskillnad, gjorda mål och inbördes möte samt tabell för de 8 bästa grupptreorna",
+    "Interaktiv resultatredigering med minus- och plusknappar i varje match med omedelbar uppdatering av hela slutspelet",
+    "Lokal Monte Carlo-topplista från 1 000 körningar med procent för 16-delsfinal, kvartsfinal, semifinal, final och guld samt TXT/CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Turneringsformat",
+      "value": "48 lag · 12 grupper · 104 matcher"
+    },
+    {
+      "label": "Lottningsregler",
+      "value": "4 pottar · UEFA ≤ 2 · Övriga ≤ 1"
+    },
+    {
+      "label": "Simuleringsmotor",
+      "value": "Web Crypto + Elo Poisson + 1 000× Monte Carlo"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100% lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Skapa en giltig 12-gruppers lottning",
+      "description": "Klicka på Ny lottning & simulera för att fördela 48 lag från fyra seedningspottar i grupperna A–L med Web Crypto-blandning och kontinental kontroll."
+    },
+    {
+      "title": "Granska tabeller eller justera matchresultat",
+      "description": "Öppna valfri grupp eller slutspelsmatch och ändra mål med minus- och plusknapparna. Tabeller, bästa treor och slutspelsträdet uppdateras direkt."
+    },
+    {
+      "title": "Kör 1 000 Monte Carlo-simuleringar och exportera",
+      "description": "Byt till Monte Carlo-fliken för att simulera 1 000 kompletta turneringar på aktuell eller ny lottning, filtrera på konfederation och spara TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Förhandstesta scenarier med grupplottning VM",
+      "description": "Generera verklighetstrogna fyrpott-lottningar med kontinental separation för att upptäcka dödens grupper och gynnsamma slutspelsvägar."
+    },
+    {
+      "title": "Tipstävlingar inför en 48 lags turnering",
+      "description": "Skapa samtliga 104 matcher, mata in egna matchtips manuellt och exportera tydliga tabeller för kontors- eller kompisgängens mästerskapstips."
+    },
+    {
+      "title": "Interaktiv slutspelsträd kalkylator från 32-delsrundan till final",
+      "description": "Se direkt hur en enda skräll i sextondelsfinalen förändrar kvartsfinaler, semifinaler, bronsmatch och mästerskapsvinnare."
+    },
+    {
+      "title": "Studera Monte Carlo vinstchanser och skrällvarians",
+      "description": "Kör 1 000 fullständiga iterationer för att mäta hur Elo-styrka, lottningstur och en extra utslagsrunda påverkar favoriter och outsiders."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer fotbolls-VM simulator kontinentala regler vid grupplottning VM?",
+      "answer": "Lottningsmotorn placerar 12 lag per seedningspott i grupperna A–L med MRV-backtracking driven av window.crypto.getRandomValues(). Varje färdig lottning garanterar högst 2 UEFA-lag och högst 1 lag från CONMEBOL, CONCACAF, CAF, AFC eller OFC per grupp."
+    },
+    {
+      "question": "Hur tas de 8 bästa treorna ut i en 48 lags turnering?",
+      "answer": "När alla 72 gruppspelsmatcher spelats sorteras de 12 grupptreorna i en gemensam tabell efter poäng, målskillnad, gjorda mål, vinster och Elo. De 8 främsta når sextondelsfinal och paras genom backtracking så att inget lag möter sin egen gruppetta direkt."
+    },
+    {
+      "question": "Hur beräknar Elo-viktad Poisson-motor matchernas mål?",
+      "answer": "Varje match översätter Elo-skillnaden mellan lagen till förväntade måltakter λ via en exponentiell kurva kring 1,32 mål per lag och drar heltalsmål från exakt invers Poisson-fördelning. Oavgjorda slutspelsmatcher fortsätter till förlängning och straffläggning."
+    },
+    {
+      "question": "Kan jag redigera resultat manuellt i slutspelsträd kalkylator?",
+      "answer": "Alla 72 gruppspelsmatcher och 32 slutspelsmatcher fram till finalen har minus- och plusknappar för fri måljustering. Varje ändring uppdaterar direkt tabeller, tredjeplatsgräns och följande slutspelsrundor inklusive val av straffvinnare vid oavgjort."
+    },
+    {
+      "question": "Vad skiljer fast lottning från ny lottning i Monte Carlo vinstchanser?",
+      "answer": "Fast lottning kör 1 000 turneringar med dina nuvarande 12 grupper för att visa exakt hur den lottningen påverkar varje lags chanser. Ny lottning drar en färsk kontinental lottning inför varje körning för att skatta neutrala grundsannolikheter."
+    },
+    {
+      "question": "Skickas mina ändrade resultat eller 1 000 Monte Carlo-körningar till någon server?",
+      "answer": "All Web Crypto-slump, backtracking-lottning, Poisson-simulering, sammanställning av 1 000 Monte Carlo-körningar och TXT/CSV-export sker till 100% lokalt i webbläsaren utan serveruppladdning och enligt generella internationella regler fria från kommersiella varumärken."
+    }
+  ],
+  "guide": {
+    "title": "Regler för 48-Lagsformatet, Lottningskrav & Sannolikhetsreferens",
+    "intro": "Bakom denna simulator arbetar en backtracking-lösare tillsammans med Elo Poisson-motor och Web Crypto-entropi. Nedan ser du strukturen för 104 matcher samt jämförelsen mellan 32 och 48 lag.",
+    "stageTableTitle": "Översikt över Lottningsregler & Turneringsfaser för 48 Lag i 12 Grupper",
+    "colStage": "Turneringsfas",
+    "colTeams": "Lag",
+    "colMatches": "Matcher",
+    "colRule": "Slump- / Avancemangsregel",
+    "colConstraint": "Central Strukturbegränsning",
+    "stages": {
+      "potDraw": {
+        "name": "4-Potts Grupplottning",
+        "rule": "Web Crypto Fisher–Yates-blandning + MRV-backtracking över 4 pottar",
+        "constraint": "1 lag per pott och grupp; max 2 UEFA och max 1 per annan konfederation"
+      },
+      "groupStage": {
+        "name": "Gruppspel (12 Grupper)",
+        "rule": "Enkelserie (6 matcher/grupp); topp 2 plus 8 bästa treor går vidare",
+        "constraint": "Placering efter poäng, målskillnad, gjorda mål och inbördes möte"
+      },
+      "roundOf32": {
+        "name": "Sextondelsfinal (32 Lag)",
+        "rule": "Direktutslagning: 8 ettor mot treor, 4 ettor mot tvåor, 4 tvåamöten",
+        "constraint": "Backtracking hindrar omedelbara returmatcher från samma grupp"
+      },
+      "r16Qf": {
+        "name": "Åttondels- & Kvartsfinaler",
+        "rule": "Direktutslagning längs fast träd med 30 min förlängning och straffar",
+        "constraint": "8 åttondelsfinaler följt av 4 kvartsfinaler"
+      },
+      "semifinals": {
+        "name": "Semifinaler",
+        "rule": "Vinnarna går till final och förlorarna spelar bronsmatch",
+        "constraint": "Förlängning samt 5 straffar och sudden death vid lika resultat"
+      },
+      "finals": {
+        "name": "Bronsmatch & Final",
+        "rule": "Två avslutande matcher avgör mästare, silver och brons",
+        "constraint": "Avslutar 104 matcher; finalisterna spelar totalt 8 matcher"
+      }
+    },
+    "formatCompareTitle": "Jämförelse: 32 Lag (8 Grupper) vs. 48 Lag (12 Grupper + 8 Treor)",
+    "formatCompareIntro": "Utökningen från 32 till 48 landslag höjer chansen att ta sig vidare från gruppen men inför en extra utslagsrunda som ökar skrällvariansen.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareCol32": "32-Lagsformat (8 Grupper)",
+    "compareCol48": "48-Lagsformat (12 Grupper)",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "Vidaregång i Gruppspelet",
+        "format32": "16 av 32 lag går vidare (50,0%, strikt topp 2 per grupp)",
+        "format48": "32 av 48 lag går vidare (66,7%, topp 2 plus 8 av 12 treor)"
+      },
+      "thirdPlaceRule": {
+        "label": "Skyddsnät för Grupptreor",
+        "format32": "Inget; tredjeplats ger omedelbar utslagning oavsett poäng",
+        "format48": "Gemensam tredjeplatstabell räddar flertalet 4-poängare och starka 3-poängare"
+      },
+      "upsetVariance": {
+        "label": "Skrällvarians i Slutspelet",
+        "format32": "4 slutspelsrundor (åttondel till final); färre avgörande enkelmatcher",
+        "format48": "5 slutspelsrundor (sextondel till final); extra runda höjer utslagsrisken"
+      },
+      "matchLoad": {
+        "label": "Antal Matcher & Vägen till Guld",
+        "format32": "64 matcher totalt; mästaren spelar 7 matcher",
+        "format48": "104 matcher totalt; mästaren spelar 8 matcher"
+      }
+    },
+    "engineTitle": "Elo Poisson & Monte Carlo-Modell",
+    "engineBody": "Förväntade mål skalas exponentiellt med Elo-skillnaden kring 1,32 mål, och exakt invers Poisson-dragning ger realistiska resultat i både enstaka spel och 1 000 Monte Carlo-serier.",
+    "privacyTitle": "Web Crypto-Slump & Noll Uppladdning",
+    "privacyBody": "Alla blandningar, backtracking-lottningar, Poisson-dragningar och TXT/CSV-exporter körs via window.crypto.getRandomValues() helt lokalt utan uppladdning eller tredje parts varumärken.",
+    "relatedToolsPrompt": "Behöver du egna slutspelsträd, slumpade fotbollslag eller seriescheman alla mot alla?",
+    "linkBracketGenerator": "Turneringsträd Generator",
+    "linkDoubleElimination": "Dubbelutslagning Schema",
+    "linkSoccerTeamGenerator": "Slumpa Fotbollslag",
+    "linkRoundRobinGenerator": "Alla-mot-Alla Schema"
+  },
+  "ui": {
+    "newDrawButton": "Ny Lottning & Simulera",
+    "resimulateButton": "Simulera Matcher Igen",
+    "monteCarloButton": "Kör 1 000× Monte Carlo",
+    "copyButton": "Kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportMcTitle": "48-Lags Cup Simulator — 1 000 Monte Carlo Vinstchanser",
+    "mcModeFixed": "Fast Aktuell Lottning",
+    "mcModeRedraw": "Ny Lottning Varje Körning",
+    "championLabel": "Mästare",
+    "runnerUpLabel": "Tvåa",
+    "thirdPlaceLabel": "Trea",
+    "groupPrefix": "Grupp",
+    "tournamentSummaryHeading": "Simulerad Pall & Lottningskontroll",
+    "drawValidBadge": "12/12 Giltiga Grupper · UEFA ≤ 2 · Övriga ≤ 1",
+    "drawInvalidBadge": "Lottningsvarning",
+    "tabGroups": "Grupper & Resultat (12)",
+    "tabThirdPlace": "Bästa Treor (8/12)",
+    "tabKnockout": "Slutspelsträd (32)",
+    "tabMonteCarlo": "1 000× Monte Carlo",
+    "groupsHint": "Klicka på Redigera 6 matcher i valfri grupp för att ändra mål med - / + och se tabeller och slutspel uppdateras live.",
+    "expandAllMatches": "Visa alla matcher",
+    "collapseAllMatches": "Dölj alla",
+    "groupHeading": "Grupp {letter}",
+    "editMatchesButton": "Redigera 6 matcher",
+    "hideMatchesButton": "Dölj matcher",
+    "colTeam": "Lag",
+    "colW": "V",
+    "colD": "O",
+    "colL": "F",
+    "colGd": "MS",
+    "colPts": "P",
+    "colRank": "#",
+    "colGroup": "Grp",
+    "colGf": "GM",
+    "colStatus": "Status",
+    "statusQualified": "Vidare (32)",
+    "statusEliminated": "Utslagen",
+    "thirdPlaceHint": "De 8 bästa av 12 grupptreor avancerar till sextondelsfinal efter poäng, målskillnad, gjorda mål och vinster.",
+    "knockoutHint": "Ändra valfritt slutspelsresultat nedan för att testa andra vägar. Oavgjorda matcher visar väljare för straffvinnare.",
+    "filterAllRounds": "Alla Rundor",
+    "roundR32": "Sextondelsfinal",
+    "roundR16": "Åttondelsfinal",
+    "roundQf": "Kvartsfinal",
+    "roundFinals": "Semi & Finaler",
+    "roundSf": "Semifinal",
+    "roundThirdPlace": "Bronsmatch",
+    "roundFinal": "Final",
+    "penBadge": "STR",
+    "aetBadge": "FÖRL",
+    "penWinnerPrompt": "Straffläggningsvinnare:",
+    "decreaseGoalsAria": "Minska mål för {team}",
+    "increaseGoalsAria": "Öka mål för {team}",
+    "mcHeading": "1 000-Körningars Monte Carlo Vinstchanser",
+    "mcDescription": "Simulerar 1 000 kompletta turneringar med 104 matcher lokalt via Web Crypto och Elo Poisson-motor.",
+    "mcRunFixed": "1 000× Aktuell Lottning",
+    "mcRunRedraw": "1 000× Nya Lottningar",
+    "mcEmptyPrompt": "Klicka nedan för att köra 1 000 lokala simuleringar och jämföra chanser till sextondel, kvartsfinal, semifinal, final och guld för alla 48 lag.",
+    "filterAllConfeds": "Alla Konfederationer",
+    "colElo": "Elo",
+    "colR32Pct": "32 %",
+    "colQfPct": "KF %",
+    "colSfPct": "SF %",
+    "colFinalPct": "Final %",
+    "colTitlePct": "Guld %",
+    "csvRank": "Plac",
+    "csvTeam": "Lag",
+    "csvCode": "Kod",
+    "csvConfed": "Konfederation",
+    "csvElo": "Elo",
+    "csvR32": "32 (%)",
+    "csvQf": "KF (%)",
+    "csvSf": "SF (%)",
+    "csvFinal": "Final (%)",
+    "csvTitle": "Guld (%)",
+    "csvGroup": "Grupp",
+    "csvPts": "Poäng",
+    "csvGd": "MS",
+    "csvGf": "GM",
+    "csvQualified": "Vidare"
+  }
+}

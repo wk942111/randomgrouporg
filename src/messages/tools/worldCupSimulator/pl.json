@@ -1,0 +1,270 @@
+{
+  "name": "Symulator Mundialu",
+  "summary": "Zasymuluj pełny turniej 48 reprezentacji w 12 grupach z ograniczeniami konfederacji, wynikami Elo Poissona, drabinką pucharową 32 drużyn oraz 1000 losowaniami Monte Carlo.",
+  "seoKeywords": {
+    "primary": "symulator mundialu",
+    "secondary": [
+      "losowanie grup mundialu",
+      "turniej 48 drużyn",
+      "drabinka pucharowa",
+      "szanse monte carlo"
+    ]
+  },
+  "meta": {
+    "title": "Symulator Mundialu — Losowanie 48 Drużyn i Drabinka",
+    "description": "Darmowy symulator mundialu w 12 grupach z losowaniem grup według konfederacji, wynikami Elo Poissona, ręczną edycją goli i eksportem TXT/CSV."
+  },
+  "title": "Symulator Mundialu",
+  "subtitle": "Rozlosuj 48 reprezentacji do 12 grup zgodnie z zasadami konfederacji, edytuj dowolne wyniki spośród 104 meczów lub uruchom 1000 symulacji Monte Carlo w przeglądarce.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Symulatora Mundialu",
+    "howTo": "Jak Przeprowadzić Losowanie 48 Drużyn i Drabinkę",
+    "useCases": "Zastosowania Turnieju 48 Drużyn i Szans Monte Carlo",
+    "faq": "Symulator Mundialu — Najczęstsze Pytania"
+  },
+  "directAnswer": "Symulator mundialu odwzorowuje kompletny międzynarodowy turniej piłkarski z 48 drużynami w 12 grupach i 104 meczami bezpośrednio w przeglądarce. Wykorzystując nawrotowy solver Web Crypto dla zasad konfederacji oraz silnik goli Elo Poissona, wyłania 8 najlepszych trzecich miejsc, buduje drabinkę pucharową 32 drużyn i oblicza 1000 szans Monte Carlo lokalnie.",
+  "features": [
+    "Nawrotowy solver losowania z 4 koszyków dla 48 reprezentacji gwarantujący maksymalnie 2 zespoły UEFA i 1 z każdej innej konfederacji w grupie",
+    "Silnik goli Elo Poissona obejmujący 72 mecze grupowe oraz 32 spotkania fazy pucharowej wraz z dogrywkami i rzutami karnymi",
+    "Automatyczne tabele grupowe według punktów, bilansu bramek, goli strzelonych i bezpośrednich meczów oraz tabela 8 najlepszych drużyn z trzecich miejsc",
+    "Interaktywna edycja wyników przyciskami minus i plus dla każdego meczu z natychmiastowym przeliczeniem drabinki aż do finału",
+    "Lokalny ranking Monte Carlo z 1000 symulacji porównujący szanse na 1/16, ćwierćfinał, półfinał, finał i tytuł z eksportem TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Format Turnieju",
+      "value": "48 drużyn · 12 grup · 104 mecze"
+    },
+    {
+      "label": "Zasady Losowania",
+      "value": "4 koszyki · UEFA ≤ 2 · Inne ≤ 1"
+    },
+    {
+      "label": "Silnik Symulacji",
+      "value": "Web Crypto + Elo Poisson + 1000× Monte Carlo"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wygeneruj poprawne losowanie 12 grup",
+      "description": "Kliknij Nowe losowanie i symulacja, aby przydzielić 48 drużyn z czterech koszyków do grup A–L przy użyciu tasowania Web Crypto i walidacji konfederacji."
+    },
+    {
+      "title": "Sprawdź tabele lub skoryguj dowolne wyniki",
+      "description": "Otwórz dowolną grupę lub mecz pucharowy i zmień liczbę goli przyciskami minus i plus. Tabele, najlepsi trzeci i drabinka 32 drużyn odświeżą się od razu."
+    },
+    {
+      "title": "Uruchom 1000 symulacji Monte Carlo i eksportuj",
+      "description": "Przejdź na kartę Monte Carlo, wykonaj 1000 pełnych turniejów dla bieżącego lub nowego losowania, filtruj według konfederacji i pobierz TXT lub CSV lokalnie."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Testowanie koszyków z losowaniem grup mundialu",
+      "description": "Sprawdzaj przed oficjalną ceremonią realistyczne układy czterech koszyków zgodne z rozdziałem kontynentalnym, aby ocenić potencjalne grupy śmierci."
+    },
+    {
+      "title": "Typery ze znajomymi na turniej 48 drużyn",
+      "description": "Wygeneruj pełny harmonogram 104 meczów, wpisz własne typy wyników i wyeksportuj przejrzyste tabele oraz zestawienia do wspólnych zabaw."
+    },
+    {
+      "title": "Interaktywna drabinka pucharowa od 1/16 do finału",
+      "description": "Zobacz, jak jedna niespodzianka w 1/16 finału zmienia pary ćwierćfinałowe, półfinały, mecz o trzecie miejsce i końcowego triumfatora."
+    },
+    {
+      "title": "Analiza szans Monte Carlo i wariancji niespodzianek",
+      "description": "Uruchom 1000 pełnych powtórzeń, aby zmierzyć wpływ różnic Elo, układu grup oraz dodatkowej rundy pucharowej na szanse faworytów i czarnych koni."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak symulator mundialu pilnuje zasad konfederacji przy losowaniu grup mundialu?",
+      "answer": "Solver rozmieszcza po 12 zespołów z każdego koszyka w grupach A–L metodą nawrotów MRV napędzaną funkcją window.crypto.getRandomValues(). Każde zatwierdzone losowanie gwarantuje najwyżej 2 drużyny UEFA i najwyżej 1 zespół z CONMEBOL, CONCACAF, CAF, AFC lub OFC w jednej grupie."
+    },
+    {
+      "question": "Jak wyłanianych jest 8 najlepszych trzecich miejsc w formacie turnieju 48 drużyn?",
+      "answer": "Po zakończeniu wszystkich 72 spotkań grupowych 12 zespołów z trzecich miejsc trafia do wspólnej tabeli sortowanej według punktów, bilansu bramek, goli strzelonych, zwycięstw i rankingu Elo. Najlepsza ósemka awansuje do 1/16 finału bez natychmiastowego rewanżu ze zwycięzcą własnej grupy."
+    },
+    {
+      "question": "Jak silnik Elo Poissona wylicza realistyczne wyniki meczów?",
+      "answer": "Każdy mecz zamienia różnicę punktów Elo między rywalami na oczekiwane natężenie goli λ wokół bazowej wartości 1,32 gola na drużynę, a następnie losuje całkowitą liczbę bramek z dokładnego odwrotnego rozkładu Poissona. Remisy w fazie pucharowej rozstrzyga dogrywka i seria rzutów karnych."
+    },
+    {
+      "question": "Czy mogę ręcznie edytować wyniki w drabince pucharowej?",
+      "answer": "Wszystkie 72 mecze grupowe i 32 spotkania fazy pucharowej aż po finał mają przyciski minus i plus do ręcznej zmiany goli. Każda zmiana natychmiast aktualizuje tabele, próg awansu trzecich miejsc oraz kolejne rundy wraz z przełącznikiem zwycięzcy rzutów karnych przy remisie."
+    },
+    {
+      "question": "Czym różni się stałe losowanie od ponownego losowania w szansach Monte Carlo?",
+      "answer": "Tryb stałego losowania rozgrywa 1000 turniejów na bieżących 12 grupach, pokazując wpływ tej konkretnej drabinki na szanse każdej reprezentacji. Tryb ponownego losowania przeprowadza świeże losowanie konfederacyjne przed każdą iteracją, szacując bezstronne szanse bazowe."
+    },
+    {
+      "question": "Czy moje wyniki lub dane z 1000 symulacji są przesyłane na serwer?",
+      "answer": "Całe generowanie losowe Web Crypto, algorytm nawrotowy, losowania Poissona, agregacja 1000 przebiegów Monte Carlo oraz eksport TXT i CSV wykonują się w 100% lokalnie w przeglądarce bez wysyłania danych na serwery i według ogólnych zasad turniejowych bez znaków towarowych."
+    }
+  ],
+  "guide": {
+    "title": "Zasady Formatu 48 Drużyn, Ograniczenia Losowania i Statystyka",
+    "intro": "Narzędzie łączy nawrotowy solver z modelem Elo Poissona i entropią Web Crypto. Poniżej struktura 104 meczów oraz porównanie 32 i 48 drużyn.",
+    "stageTableTitle": "Tabela Zasad Losowania i Faz Pucharu 48 Drużyn w 12 Grupach",
+    "colStage": "Faza Turnieju",
+    "colTeams": "Drużyny",
+    "colMatches": "Mecze",
+    "colRule": "Zasada Losowania / Awansu",
+    "colConstraint": "Kluczowe Ograniczenie",
+    "stages": {
+      "potDraw": {
+        "name": "Losowanie z 4 Koszyków",
+        "rule": "Tasowanie Web Crypto Fisher–Yates + nawroty MRV dla 4 koszyków",
+        "constraint": "Po 1 drużynie z koszyka w grupie; UEFA ≤ 2, inne konfederacje ≤ 1"
+      },
+      "groupStage": {
+        "name": "Faza Grupowa (12 Grup)",
+        "rule": "Każdy z każdym (6 meczów/grupę); awansuje top 2 + 8 najlepszych trzecich",
+        "constraint": "Kolejność według punktów, bilansu bramek, goli strzelonych i meczu bezpośredniego"
+      },
+      "roundOf32": {
+        "name": "1/16 Finału (32 Drużyny)",
+        "rule": "System pucharowy: 8 zwycięzców vs trzeci, 4 zwycięzców vs drudzy, 4 pary drugich",
+        "constraint": "Dopasowanie nawrotowe zapobiega rewanżom z tej samej grupy w pierwszej rundzie"
+      },
+      "r16Qf": {
+        "name": "1/8 i Ćwierćfinały",
+        "rule": "Pojedyncze mecze na stałej drabince z 30-minutową dogrywką i karnymi",
+        "constraint": "8 spotkań w 1/8 finału oraz 4 mecze ćwierćfinałowe"
+      },
+      "semifinals": {
+        "name": "Półfinały",
+        "rule": "Zwycięzcy grają o puchar, przegrani o trzecie miejsce",
+        "constraint": "Dogrywka oraz 5 serii karnych i nagła śmierć przy remisie"
+      },
+      "finals": {
+        "name": "Mecz o 3. Miejsce i Finał",
+        "rule": "Dwa ostatnie mecze wyłaniają mistrza, wicemistrza i brązowego medalistę",
+        "constraint": "Zamyka pulę 104 spotkań; finaliści rozgrywają łącznie 8 meczów"
+      }
+    },
+    "formatCompareTitle": "Porównanie: 32 Drużyny (8 Grup) vs 48 Drużyn (12 Grup + 8 Trzecich)",
+    "formatCompareIntro": "Rozszerzenie do 48 drużyn ułatwia wyjście z grupy, lecz dodatkowa runda zwiększa wariancję niespodzianek.",
+    "compareColFactor": "Kryterium",
+    "compareCol32": "32 Drużyny (8 Grup)",
+    "compareCol48": "48 Drużyn (12 Grup)",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "Awans z Grup",
+        "format32": "16 z 32 drużyn (50,0%, tylko top 2)",
+        "format48": "32 z 48 drużyn (66,7%, top 2 + 8 trzecich)"
+      },
+      "thirdPlaceRule": {
+        "label": "Szansa 3. Miejsca",
+        "format32": "Brak; 3. miejsce oznacza odpadnięcie",
+        "format48": "Tabela trzecich ratuje zespoły z 4 i mocnymi 3 pkt"
+      },
+      "upsetVariance": {
+        "label": "Wariancja Niespodzianek",
+        "format32": "4 rundy pucharowe; mniej meczów o wszystko",
+        "format48": "5 rund pucharowych; większe ryzyko wpadek"
+      },
+      "matchLoad": {
+        "label": "Mecze i Droga Mistrza",
+        "format32": "64 mecze ogółem; mistrz gra 7 spotkań",
+        "format48": "104 mecze ogółem; mistrz gra 8 spotkań"
+      }
+    },
+    "engineTitle": "Model Elo Poissona i Monte Carlo",
+    "engineBody": "Oczekiwane bramki skalują się wykładniczo z różnicą Elo wokół 1,32 gola dla pojedynczych oraz 1000 symulacji.",
+    "privacyTitle": "Web Crypto i Zero Przesyłania",
+    "privacyBody": "Tasowania, nawroty, Poisson i eksport TXT/CSV działają na window.crypto.getRandomValues() lokalnie bez przesyłania danych i znaków towarowych.",
+    "relatedToolsPrompt": "Potrzebujesz własnej drabinki turniejowej, losowych drużyn piłkarskich lub terminarza każdy z każdym?",
+    "linkBracketGenerator": "Generator Drabinki Turniejowej",
+    "linkDoubleElimination": "Drabinka Podwójnej Eliminacji",
+    "linkSoccerTeamGenerator": "Losowy Generator Drużyn Piłkarskich",
+    "linkRoundRobinGenerator": "Generator Każdy z Każdym"
+  },
+  "ui": {
+    "newDrawButton": "Nowe Losowanie i Symulacja",
+    "resimulateButton": "Symuluj Mecze Ponownie",
+    "monteCarloButton": "Uruchom 1000× Monte Carlo",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "exportMcTitle": "Symulator Pucharu 48 Drużyn — 1000 Szans Monte Carlo",
+    "mcModeFixed": "Stałe Bieżące Losowanie",
+    "mcModeRedraw": "Nowe Losowanie co Przebieg",
+    "championLabel": "Mistrz",
+    "runnerUpLabel": "Wicemistrz",
+    "thirdPlaceLabel": "Trzecie Miejsce",
+    "groupPrefix": "Grupa",
+    "tournamentSummaryHeading": "Symulowane Podium i Walidacja Losowania",
+    "drawValidBadge": "12/12 Grup Poprawnych · UEFA ≤ 2 · Inne ≤ 1",
+    "drawInvalidBadge": "Ostrzeżenie Ograniczeń",
+    "tabGroups": "Grupy i Wyniki (12)",
+    "tabThirdPlace": "Najlepsi 3. (8/12)",
+    "tabKnockout": "Drabinka (32)",
+    "tabMonteCarlo": "1000× Monte Carlo",
+    "groupsHint": "Kliknij Edytuj 6 meczów w dowolnej grupie, aby zmieniać wyniki przyciskami - / + i obserwować aktualizację tabel oraz drabinki.",
+    "expandAllMatches": "Rozwiń wszystkie",
+    "collapseAllMatches": "Zwiń wszystkie",
+    "groupHeading": "Grupa {letter}",
+    "editMatchesButton": "Edytuj 6 meczów",
+    "hideMatchesButton": "Ukryj mecze",
+    "colTeam": "Drużyna",
+    "colW": "Z",
+    "colD": "R",
+    "colL": "P",
+    "colGd": "RB",
+    "colPts": "Pkt",
+    "colRank": "#",
+    "colGroup": "Grp",
+    "colGf": "GZ",
+    "colStatus": "Status",
+    "statusQualified": "Awans (32)",
+    "statusEliminated": "Odpadła",
+    "thirdPlaceHint": "8 najlepszych spośród 12 drużyn z trzecich miejsc awansuje do 1/16 finału według punktów, bilansu bramek, goli i zwycięstw.",
+    "knockoutHint": "Zmień dowolny wynik pucharowy poniżej, aby sprawdzić inne scenariusze. Remisy wyświetlają wybór zwycięzcy rzutów karnych.",
+    "filterAllRounds": "Wszystkie Rundy",
+    "roundR32": "1/16 Finału",
+    "roundR16": "1/8 Finału",
+    "roundQf": "Ćwierćfinały",
+    "roundFinals": "Półfinały i Finały",
+    "roundSf": "Półfinały",
+    "roundThirdPlace": "Mecz o 3. Miejsce",
+    "roundFinal": "Finał",
+    "penBadge": "KAR",
+    "aetBadge": "DOG",
+    "penWinnerPrompt": "Zwycięzca rzutów karnych:",
+    "decreaseGoalsAria": "Zmniejsz gole dla {team}",
+    "increaseGoalsAria": "Zwiększ gole dla {team}",
+    "mcHeading": "Ranking 1000 Symulacji Monte Carlo",
+    "mcDescription": "Symuluje lokalnie 1000 pełnych turniejów po 104 mecze z użyciem Web Crypto i silnika Elo Poissona.",
+    "mcRunFixed": "1000× Bieżące Grupy",
+    "mcRunRedraw": "1000× Nowe Losowania",
+    "mcEmptyPrompt": "Kliknij poniżej, aby uruchomić 1000 lokalnych symulacji i porównać szanse na 1/16, ćwierćfinał, półfinał, finał oraz tytuł dla wszystkich 48 drużyn.",
+    "filterAllConfeds": "Wszystkie Konfederacje",
+    "colElo": "Elo",
+    "colR32Pct": "32 %",
+    "colQfPct": "1/4 %",
+    "colSfPct": "1/2 %",
+    "colFinalPct": "Finał %",
+    "colTitlePct": "Tytuł %",
+    "csvRank": "Poz",
+    "csvTeam": "Drużyna",
+    "csvCode": "Kod",
+    "csvConfed": "Konfederacja",
+    "csvElo": "Elo",
+    "csvR32": "32 (%)",
+    "csvQf": "1/4 (%)",
+    "csvSf": "1/2 (%)",
+    "csvFinal": "Finał (%)",
+    "csvTitle": "Tytuł (%)",
+    "csvGroup": "Grupa",
+    "csvPts": "Punkty",
+    "csvGd": "RB",
+    "csvGf": "GZ",
+    "csvQualified": "Awans"
+  }
+}

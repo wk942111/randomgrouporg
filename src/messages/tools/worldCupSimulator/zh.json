@@ -1,0 +1,270 @@
+{
+  "name": "世界杯模拟器",
+  "summary": "在浏览器本地完整模拟 48 支国际足球代表队 12 组分档抽签、同大洲回避校验、Elo 泊松比分推演、32 强淘汰赛树及 1,000 次蒙特卡洛夺冠概率。",
+  "seoKeywords": {
+    "primary": "世界杯模拟器",
+    "secondary": [
+      "世界杯抽签模拟",
+      "48队赛制推演",
+      "淘汰赛对阵模拟",
+      "蒙特卡洛夺冠概率"
+    ]
+  },
+  "meta": {
+    "title": "世界杯模拟器 — 48队分档抽签与淘汰赛对阵模拟工具",
+    "description": "免费在线世界杯模拟器，支持48队12组分档大洲回避抽签、Elo泊松比分推演、8支最佳第三晋级与32强淘汰赛对阵模拟，以及1,000次蒙特卡洛夺冠概率分析，全程浏览器本地零上传运行。"
+  },
+  "title": "世界杯模拟器",
+  "subtitle": "将 48 支国际代表队按四档规则抽入 12 个小组并校验同大洲回避，支持微调任意比分或运行 1,000 次蒙特卡洛概率统计。",
+  "sectionTitles": {
+    "quickFacts": "世界杯模拟器核心规格",
+    "howTo": "如何完成 48 队抽签与淘汰赛对阵模拟",
+    "useCases": "48队赛制推演与蒙特卡洛夺冠概率场景",
+    "faq": "世界杯模拟器常见问题"
+  },
+  "directAnswer": "世界杯模拟器是一款 100% 浏览器本地运行的 48 队 12 组国际足球杯赛推演工具，覆盖全部 104 场比赛。程序以 Web Crypto 回溯求解器校验大洲回避抽签，搭配 Elo 泊松引擎筛选 8 支最佳小组第三、生成 32 强淘汰赛树，并支持 1,000 次蒙特卡洛概率榜与零上传导出。",
+  "features": [
+    "内置 48 支国际代表队四档配置与回溯约束抽签求解器，严格保证每组最多 2 支欧洲球队、其余各大洲最多 1 支",
+    "基于 Elo 实力差与逆累计分布泊松模型模拟全部 72 场小组赛及 32 场淘汰赛（含加时赛与点球大战）",
+    "实时计算 12 组积分、净胜球、进球数与直接交锋顺位，并自动排序 12 支小组第三名筛选前 8 晋级 32 强",
+    "支持任意小组赛与淘汰赛单场比分的加减微调及平局点球胜者切换，下游晋级树即时联动重算",
+    "提供固定当前分组与每轮重抽两种 1,000 次蒙特卡洛概率榜单，支持按大洲筛选并一键复制或导出 TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "赛事规模",
+      "value": "48 队 · 12 组 · 104 场"
+    },
+    {
+      "label": "抽签约束",
+      "value": "4 档 · 欧洲 ≤ 2 · 非欧 ≤ 1"
+    },
+    {
+      "label": "模拟引擎",
+      "value": "Web Crypto + Elo 泊松 + 1,000×"
+    },
+    {
+      "label": "隐私与导出",
+      "value": "100% 浏览器本地 · TXT / CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "执行大洲回避 12 组分档抽签",
+      "description": "点击重新抽签并模拟，通过 Web Crypto 洗牌与回溯求解将四档 48 队合法分配至 A–L 组并核验合规。"
+    },
+    {
+      "title": "核对积分或微调单场比分",
+      "description": "展开小组赛程或进入 32 强视图，用加减按钮微调进球与点球胜方，积分榜与淘汰赛树即时联动更新。"
+    },
+    {
+      "title": "运行 1,000 次蒙特卡洛并导出",
+      "description": "在蒙特卡洛页按当前分组或每轮重抽运行 1,000 届赛事，按大洲筛选夺冠率并本地导出 TXT 或 CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "赛前预测与世界杯抽签模拟",
+      "description": "快速生成多套遵守同大洲回避的四档分组，直观评估死亡之组与种子队半区走势。"
+    },
+    {
+      "title": "球迷竞猜与 48队赛制推演",
+      "description": "推演 104 场比赛走势，手工填入个人冷门预测并导出整洁榜单用于好友竞猜。"
+    },
+    {
+      "title": "32 强至决赛淘汰赛对阵模拟",
+      "description": "逐场调整比分与点球大战结果，观察单场冷门如何改写八强、半决赛及决赛归属。"
+    },
+    {
+      "title": "蒙特卡洛夺冠概率与方差研究",
+      "description": "用 1,000 次统计对比各队 32 强至夺冠概率，量化 Elo 差距与新增 32 强轮次的波动。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "世界杯模拟器如何保证 12 组抽签遵守大洲回避规则？",
+      "answer": "抽签引擎用 window.crypto.getRandomValues() 与最小剩余值回溯求解器分配四档 48 队至 A–L 组，并校验每组欧洲 ≤ 2 支、南美/中北美/非洲/亚洲/大洋洲各 ≤ 1 支。"
+    },
+    {
+      "question": "48 队赛制中 8 支最佳小组第三如何晋级 32 强？",
+      "answer": "72 场小组赛结束后，12 支小组第三按积分、净胜球、进球数、胜场与 Elo 统一排序，前 8 名晋级 32 强并经回溯配对避开同组头名。"
+    },
+    {
+      "question": "Elo 加权泊松引擎如何计算单场进球数？",
+      "answer": "引擎以每队 1.32 球为基准按 Elo 差值指数调整期望进球率 λ，再用精确逆累计泊松抽样生成比分；淘汰赛平局自动触发加时与点球。"
+    },
+    {
+      "question": "能否在单次推演中手动修改小组赛或淘汰赛比分？",
+      "answer": "全部 72 场小组赛与 32 场淘汰赛均提供加减按钮在 0–15 球内调整，积分榜、第三名门槛与后续淘汰赛树即时重算，平局还可切换点球胜方。"
+    },
+    {
+      "question": "固定分组与每轮重抽两种蒙特卡洛模式有何区别？",
+      "answer": "固定分组保持当前 12 组不变连跑 1,000 次，衡量该签位对各队的影响；每轮重抽每次都重新大洲回避抽签，用于估算全局基准夺冠率。"
+    },
+    {
+      "question": "自定义比分与 1,000 次模拟数据会上传服务器吗？",
+      "answer": "所有 Web Crypto 抽样、回溯抽签、泊松引擎、1,000 次蒙特卡洛与 TXT/CSV 导出均 100% 浏览器本地运行，零数据上传，采用通用规则零第三方商业商标。"
+    }
+  ],
+  "guide": {
+    "title": "48 队赛制抽签约束与概率参考",
+    "intro": "系统结合回溯求解器、Elo 泊松模型与 Web Crypto 熵源。下表汇总 104 场赛制阶段约束，并对比 32 队与 48 队出线概率与冷门方差。",
+    "stageTableTitle": "48 队 12 组国际足球杯赛抽签分档约束与赛制阶段对照表",
+    "colStage": "赛制阶段",
+    "colTeams": "队数",
+    "colMatches": "场次",
+    "colRule": "核心随机/晋级规则",
+    "colConstraint": "关键约束条件",
+    "stages": {
+      "potDraw": {
+        "name": "四档分组抽签",
+        "rule": "Web Crypto 洗牌 + MRV 回溯求解分配 4 档",
+        "constraint": "每组四档各 1 队；欧洲 ≤ 2，非欧各洲 ≤ 1"
+      },
+      "groupStage": {
+        "name": "小组赛（12 组）",
+        "rule": "单循环 6 场/组；前 2 名加 8 支最佳第三出线",
+        "constraint": "按积分、净胜球、进球数与直接交锋排序"
+      },
+      "roundOf32": {
+        "name": "32 强淘汰赛",
+        "rule": "8 头名对第三、4 头名对次名、4 组次名互战",
+        "constraint": "回溯配对避免首轮与同组球队重逢"
+      },
+      "r16Qf": {
+        "name": "16 强与八强",
+        "rule": "固定半区单败淘汰，平局加时 30 分钟并点球",
+        "constraint": "16 强 8 场接八强 4 场"
+      },
+      "semifinals": {
+        "name": "半决赛",
+        "rule": "胜者进决赛，负者进季军战",
+        "constraint": "常规平局执行加时与五轮加突然死亡点球"
+      },
+      "finals": {
+        "name": "季军战与决赛",
+        "rule": "决出冠亚季军领奖台席位",
+        "constraint": "全届 104 场，冠亚军各战 8 场"
+      }
+    },
+    "formatCompareTitle": "32 队 8 组 vs 48 队 12 组（含 8 支最佳第三）对比",
+    "formatCompareIntro": "扩军至 48 队提高了小组出线率，同时新增 32 强轮次放大了淘汰赛累计冷门方差。",
+    "compareColFactor": "对比维度",
+    "compareCol32": "32 队 8 组赛制",
+    "compareCol48": "48 队 12 组赛制",
+    "compareRows": {
+      "qualificationRate": {
+        "label": "小组出线率",
+        "format32": "32 进 16（50.0%，仅各组前二）",
+        "format48": "48 进 32（66.7%，前二加 8 支最佳第三）"
+      },
+      "thirdPlaceRule": {
+        "label": "第三名容错",
+        "format32": "无容错，第三名直接出局",
+        "format48": "跨组排行榜让多数 4 分及高净胜 3 分队晋级"
+      },
+      "upsetVariance": {
+        "label": "冷门方差",
+        "format32": "4 轮单败（16 强至决赛），强队波动较小",
+        "format48": "5 轮单败（32 强至决赛），冷门方差增大"
+      },
+      "matchLoad": {
+        "label": "总场次与赛程",
+        "format32": "64 场，冠军打 7 场",
+        "format48": "104 场，冠军打 8 场"
+      }
+    },
+    "engineTitle": "Elo 泊松与蒙特卡洛模型",
+    "engineBody": "期望进球随 Elo 差指数变化，逆累计泊松抽样同时支撑单场微调与 1,000 次蒙特卡洛概率收敛。",
+    "privacyTitle": "Web Crypto 与零上传边界",
+    "privacyBody": "所有洗牌、回溯抽签、泊松抽样与导出由浏览器 window.crypto.getRandomValues() 本地执行，零上传且无第三方商业商标。",
+    "relatedToolsPrompt": "还需要自定义对阵树、随机足球分队或单循环赛程？",
+    "linkBracketGenerator": "淘汰赛对阵图生成器",
+    "linkDoubleElimination": "双败淘汰赛对阵生成器",
+    "linkSoccerTeamGenerator": "随机足球分队生成器",
+    "linkRoundRobinGenerator": "单循环赛程生成器"
+  },
+  "ui": {
+    "newDrawButton": "重新抽签并模拟",
+    "resimulateButton": "仅重算全部比赛",
+    "monteCarloButton": "运行 1,000 次蒙特卡洛",
+    "copyButton": "复制结果",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "exportMcTitle": "48 队国际杯赛模拟 — 1,000 次蒙特卡洛夺冠概率榜",
+    "mcModeFixed": "固定当前分组",
+    "mcModeRedraw": "每轮重新抽签",
+    "championLabel": "模拟冠军",
+    "runnerUpLabel": "模拟亚军",
+    "thirdPlaceLabel": "模拟季军",
+    "groupPrefix": "小组",
+    "tournamentSummaryHeading": "单次推演领奖台与大洲回避核验",
+    "drawValidBadge": "12/12 组合法 · 欧洲 ≤ 2 · 非欧 ≤ 1",
+    "drawInvalidBadge": "分组约束告警",
+    "tabGroups": "小组赛与比分 (12 组)",
+    "tabThirdPlace": "最佳小组第三 (8/12)",
+    "tabKnockout": "32 强淘汰赛树",
+    "tabMonteCarlo": "1,000× 蒙特卡洛榜",
+    "groupsHint": "点击任意小组右上角“微调 6 场比分”即可用 - / + 修改进球数，积分榜、最佳第三与 32 强对阵将同步刷新。",
+    "expandAllMatches": "展开全部赛程",
+    "collapseAllMatches": "全部收起",
+    "groupHeading": "{letter} 组",
+    "editMatchesButton": "微调 6 场比分",
+    "hideMatchesButton": "收起赛程",
+    "colTeam": "球队",
+    "colW": "胜",
+    "colD": "平",
+    "colL": "负",
+    "colGd": "净胜",
+    "colPts": "积分",
+    "colRank": "名次",
+    "colGroup": "小组",
+    "colGf": "进球",
+    "colStatus": "晋级状态",
+    "statusQualified": "晋级 32 强",
+    "statusEliminated": "遗憾出局",
+    "thirdPlaceHint": "12 支小组第三名按积分、净胜球、进球数与胜场数统一排序，前 8 名晋级 32 强淘汰赛。",
+    "knockoutHint": "可直接在任意淘汰赛卡片上微调比分并测试不同晋级路径；平局时可手动切换点球获胜方。",
+    "filterAllRounds": "全部轮次",
+    "roundR32": "32 强",
+    "roundR16": "16 强",
+    "roundQf": "四分之一决赛",
+    "roundFinals": "半决赛与决赛",
+    "roundSf": "半决赛",
+    "roundThirdPlace": "三四名决赛",
+    "roundFinal": "冠军决赛",
+    "penBadge": "点球",
+    "aetBadge": "加时",
+    "penWinnerPrompt": "点球获胜方：",
+    "decreaseGoalsAria": "减少 {team} 进球数",
+    "increaseGoalsAria": "增加 {team} 进球数",
+    "mcHeading": "1,000 次蒙特卡洛夺冠概率模拟榜",
+    "mcDescription": "在浏览器本地使用 Web Crypto 与 Elo 泊松引擎连续运行 1,000 届完整 104 场赛事并统计各阶段晋级率。",
+    "mcRunFixed": "按当前分组跑 1,000 次",
+    "mcRunRedraw": "每轮重抽跑 1,000 次",
+    "mcEmptyPrompt": "点击下方按钮即可在浏览器本地完成 1,000 届全量模拟，查看 48 支代表队晋级 32 强、八强、四强、决赛与夺冠的精确概率分布。",
+    "filterAllConfeds": "全部大洲",
+    "colElo": "Elo",
+    "colR32Pct": "32 强 %",
+    "colQfPct": "八强 %",
+    "colSfPct": "四强 %",
+    "colFinalPct": "决赛 %",
+    "colTitlePct": "夺冠 %",
+    "csvRank": "排名",
+    "csvTeam": "球队",
+    "csvCode": "代码",
+    "csvConfed": "大洲",
+    "csvElo": "Elo",
+    "csvR32": "32强概率(%)",
+    "csvQf": "八强概率(%)",
+    "csvSf": "四强概率(%)",
+    "csvFinal": "决赛概率(%)",
+    "csvTitle": "夺冠概率(%)",
+    "csvGroup": "小组",
+    "csvPts": "积分",
+    "csvGd": "净胜球",
+    "csvGf": "进球数",
+    "csvQualified": "是否晋级"
+  }
+}
