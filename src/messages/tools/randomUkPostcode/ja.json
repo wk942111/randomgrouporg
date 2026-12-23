@@ -1,0 +1,233 @@
+{
+  "name": "イギリス郵便番号生成",
+  "summary": "BS 7666 公式 6 形式のイギリス郵便番号を 1〜500 件一括生成。地域絞り込み、即時正規表現検証、ローカル出力に対応。",
+  "seoKeywords": {
+    "primary": "イギリス郵便番号",
+    "secondary": [
+      "郵便番号生成ツール",
+      "英国ポストコード形式",
+      "テスト用郵便番号",
+      "郵便番号バリデーション"
+    ]
+  },
+  "meta": {
+    "title": "イギリス郵便番号生成ツール — BS 7666形式・CSV出力",
+    "description": "BS 7666準拠のイギリス郵便番号を1〜500件作成する無料郵便番号生成ツール。ロンドンやエディンバラ等の地域指定とCSV・JSON・SQL出力に対応。"
+  },
+  "title": "イギリス郵便番号ランダム生成ツール",
+  "subtitle": "BS 7666・Royal Mail 公式 6 形式に準拠した合成ポストコードを地域指定で生成し、即時正規表現検証と TXT・CSV・JSON・SQL 出力に対応します。",
+  "sectionTitles": {
+    "quickFacts": "イギリス郵便番号ツール仕様",
+    "howTo": "郵便番号生成ツールの使い方",
+    "useCases": "テスト用郵便番号と英国ポストコード形式の活用",
+    "faq": "郵便番号バリデーションと形式 FAQ"
+  },
+  "directAnswer": "イギリス郵便番号ランダム生成ツールは、BS 7666 と Royal Mail 公式 6 形式（A9 9AA〜AA9A 9AA）に準拠したテスト用コードを Web Crypto でローカル合成します。英国 4 地域の絞り込み、禁止文字検証、1〜500 件のオフライン出力に対応します。",
+  "features": [
+    "BS 7666 / Royal Mail 全 6 種類の公式英数字フォーマット（A9 9AA〜AA9A 9AA）に完全対応",
+    "位置別文字ホワイトリストを厳守：1 文字目 Q/V/X 除外、2 文字目 I/J/Z 除外、末尾 2 文字 C/I/K/M/O/V 除外",
+    "実在する英国エリアプレフィックス（ロンドン、マンチェスター、エディンバラ、カーディフ、ベルファスト等）と純粋合成の 2 モード",
+    "1〜500 件の一括生成、標準スペース切替、TXT・CSV・JSON・SQL INSERT の即時出力",
+    "厳格な BS 7666 ホワイトリストと緩い正規表現を比較する即時バリデーター内蔵",
+    "100% ブラウザローカル Web Crypto 処理、実在個人住所 PII ゼロ・外部送信ゼロ"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応形式",
+      "value": "BS 7666 全 6 形式（6〜8 文字）"
+    },
+    {
+      "label": "一括上限",
+      "value": "1 回あたり 1〜500 件"
+    },
+    {
+      "label": "乱数エンジン",
+      "value": "Web Crypto + 公式ホワイトリスト"
+    },
+    {
+      "label": "出力・プライバシー",
+      "value": "TXT/CSV/JSON/SQL · 完全ローカル"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "モード・地域・形式を選択",
+      "description": "実在エリアモードで英国 4 地域やロンドン（SW・EC・W）、マンチェスター（M）、エディンバラ（EH）、カーディフ（CF）、ベルファスト（BT）を選ぶか、純粋 BS 7666 合成を指定します。"
+    },
+    {
+      "title": "件数とスペースを設定",
+      "description": "1〜500 件の生成数を指定し、Outward と Inward 間の標準スペース有無を切り替えます。"
+    },
+    {
+      "title": "検証してデータ出力",
+      "description": "生成結果をクリックして内蔵バリデーターで確認し、TXT・CSV・JSON・SQL でコピーまたは保存できます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "EC 決済フォーム QA のテスト用郵便番号",
+      "description": "主要都市を網羅した 6〜8 文字の準拠データで配送・請求フォームをテストし、顧客 PII を一切扱いません。"
+    },
+    {
+      "title": "正規表現と郵便番号バリデーション比較",
+      "description": "BS 7666 禁止文字（先頭 Q/V/X、末尾 C/I/K/M/O/V）と緩い正規表現の差分を即座に検証できます。"
+    },
+    {
+      "title": "郵便番号生成ツールで DB 初期データ作成",
+      "description": "Outward・Inward 分離済みの最大 500 件を SQL INSERT・JSON・CSV で出力し、開発 DB や CRM に投入できます。"
+    },
+    {
+      "title": "英国ポストコード形式の地図モック作成",
+      "description": "地域整合性を保ちつつ実在世帯の PII を含まない安全な合成データで配送エリア分析を検証できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "イギリス郵便番号はどのように BS 7666 準拠を保証しますか？",
+      "answer": "各イギリス郵便番号は window.crypto.getRandomValues() で公式 BS 7666 位置別ホワイトリストから合成されます。1 文字目 Q/V/X、2 文字目 I/J/Z、末尾 2 文字 C/I/K/M/O/V を除外し、A9A・AA9A も Royal Mail 規定集合のみ使用します。"
+    },
+    {
+      "question": "テスト用郵便番号は実在の個人住所に紐づきますか？",
+      "answer": "出力されるテスト用郵便番号はすべてフォーム検証・QA 専用の合成データで、実在住所 PII は含みません。実在エリアモードでも公開プレフィックスのみ使い、区画以降はランダム合成します。"
+    },
+    {
+      "question": "公式の英国ポストコード形式 6 種は何ですか？",
+      "answer": "英国ポストコード形式は A9 9AA、A99 9AA、A9A 9AA、AA9 9AA、AA99 9AA、AA9A 9AA の 6 種（空白込み 6〜8 文字）で、Outward 2〜4 文字と Inward 3 文字で構成されます。"
+    },
+    {
+      "question": "郵便番号バリデーションで末尾 C・I・K・M・O・V を拒否する理由は？",
+      "answer": "Royal Mail と BS 7666 は光学仕分け時の数字 0・1 との誤認防止のため末尾 2 文字に C・I・K・M・O・V を禁止しています。厳格な郵便番号バリデーションでこれらを確実に弾けます。"
+    },
+    {
+      "question": "郵便番号生成ツールの出力上限と外部送信の有無は？",
+      "answer": "郵便番号生成ツールは 1〜500 件を TXT・CSV・JSON・SQL で出力でき、全処理がブラウザ内 Web Crypto で完結するため外部サーバーへの送信は一切ありません。"
+    }
+  ],
+  "guide": {
+    "title": "BS 7666 英国ポストコード形式と正規表現ガイド",
+    "intro": "英国の郵便番号は Outward Code と固定 3 文字の Inward Code で構成されます。公式 6 形式と厳格・緩い正規表現の違いを比較します。",
+    "formatTableTitle": "英国郵便番号（UK Postcode）公式 6 形式と正規表現一覧",
+    "colFormat": "形式",
+    "colExample": "例",
+    "colLength": "文字数",
+    "colAreas": "代表プレフィックス",
+    "colRegexNotes": "正規表現の注意点",
+    "formats": {
+      "a9": {
+        "notes": "1 文字エリア（Q/V/X 不可）＋数字 1 桁＋空白＋9AA（末尾 C/I/K/M/O/V 不可）。"
+      },
+      "a99": {
+        "notes": "1 文字エリア（Q/V/X 不可）＋数字 2 桁＋空白＋9AA。大都市で多用。"
+      },
+      "a9a": {
+        "notes": "ロンドン中心 1 文字エリア。3 文字目は A–H・J・K・P・S・T・U・W のみ。"
+      },
+      "aa9": {
+        "notes": "2 文字エリア（1 文字目 Q/V/X 不可、2 文字目 I/J/Z 不可）＋数字 1 桁＋9AA。"
+      },
+      "aa99": {
+        "notes": "2 文字エリア＋2 桁区画の最長 8 文字形式。英国全域で一般的。"
+      },
+      "aa9a": {
+        "notes": "ロンドン中心 2 文字エリア。4 文字目は A・B・E・H・M・N・P・R・V・W・X・Y。"
+      }
+    },
+    "compareTitle": "厳格な BS 7666 ホワイトリスト vs 緩い構造正規表現",
+    "compareIntro": "EC 決済フォームやジオコーディング QA での検証精度と誤通過率を比較します。",
+    "compareColDimension": "項目",
+    "compareColStrict": "厳格 BS 7666 ホワイトリスト",
+    "compareColLoose": "緩い構造正規表現",
+    "compareRows": {
+      "charRules": {
+        "label": "禁止文字ルール",
+        "strict": "1 文字目 !Q/V/X、2 文字目 !I/J/Z、A9A/AA9A 集合、末尾 !C/I/K/M/O/V を強制。",
+        "loose": "英字枠に A–Z すべてを許容し、存在しない無効コードも通過。"
+      },
+      "checkoutForms": {
+        "label": "EC 決済フォーム",
+        "strict": "0/O・1/I の誤入力を送信前に検知し有料住所 API の浪費を防止。",
+        "loose": "保守は簡単だが無効値がそのまま有料 API へ到達しやすい。"
+      },
+      "geocodingQa": {
+        "label": "ジオコーディング QA",
+        "strict": "PAF 準拠ゲートを通過する忠実な合成テストデータを生成。",
+        "loose": "禁止文字混入で厳格なバックエンド検証が失敗しやすい。"
+      },
+      "falsePositives": {
+        "label": "異常系テスト",
+        "strict": "有効構文と Q1 1CI のような不正コードを明確に分離。",
+        "loose": "Q1 1CI を有効と誤判定しパーサー欠陥を見逃す恐れ。"
+      }
+    },
+    "algorithmTitle": "Web Crypto + BS 7666 合成方式",
+    "algorithmBody": "各イギリス郵便番号は window.crypto.getRandomValues() で公式 BS 7666 文字集合から無偏抽出し、実在 PAF 住所 DB は参照しません。",
+    "privacyTitle": "ローカル完結のプライバシー境界",
+    "privacyBody": "生成・検証・TXT/CSV/JSON/SQL 出力はすべてブラウザ内メモリで完結し、外部通信および個人住所 PII はゼロです。",
+    "relatedToolsPrompt": "関連する国際テストデータツール：",
+    "linkZipCode": "アメリカ ZIP コード生成",
+    "linkFakeIdentity": "架空プロフィール生成",
+    "linkPhoneNumber": "ランダム電話番号生成",
+    "linkCountry": "ランダム国名生成"
+  },
+  "ui": {
+    "qaBadge": "フォーム検証・QA 専用の BS 7666 合成サンプル · 実在個人住所（PII）ゼロ · 100% ブラウザローカル Web Crypto 動作",
+    "modeLabel": "生成モード",
+    "modeRealAreas": "実在の英国エリアプレフィックス",
+    "modeSynthetic": "純粋 BS 7666 合成",
+    "modeRealAreasHint": "実在する英国エリアプレフィックス（SW・M・EH・CF・BT 等）にランダムな区画番号と準拠 Inward コードを組み合わせます。",
+    "modeSyntheticHint": "地域に限定せず、BS 7666 公式文字ホワイトリスト全体から純粋な形式準拠サンプルを合成します。",
+    "countLabel": "生成件数（1〜500）",
+    "includeSpaceLabel": "標準スペースを含める",
+    "nationLabel": "英国の構成国",
+    "allNations": "すべての地域",
+    "nations": {
+      "england": "イングランド",
+      "scotland": "スコットランド",
+      "wales": "ウェールズ",
+      "northernIreland": "北アイルランド"
+    },
+    "areaLabel": "都市 / エリアプレフィックス",
+    "allAreas": "一致する全エリア",
+    "formatLabel": "フォーマット形式",
+    "allFormats": "全 6 種類の公式形式",
+    "generateButton": "英国郵便番号を生成",
+    "resetFilters": "フィルターをリセット",
+    "noMatchTitle": "このフィルター条件に一致する実在エリアがありません",
+    "noMatchBody": "選択中の地域または都市プレフィックスでは {format} 形式が使用されていません。「全 6 種類の公式形式」に戻すか、「純粋 BS 7666 合成」モードへ切り替えてください。",
+    "switchToAllFormats": "全 6 形式に戻す",
+    "resultsHeading": "生成されたイギリス郵便番号",
+    "resultSummary": "BS 7666 準拠 {count} 件 · {mode}",
+    "copyAll": "すべてコピー",
+    "copiedAll": "コピー完了！",
+    "copyItem": "コピー",
+    "copiedItem": "コピー済",
+    "exportTxt": "TXT",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "exportSql": "SQL",
+    "showingPreviewHint": "一覧では先頭 {shown} 件（全 {total} 件中）をプレビュー表示しています。コピーまたは TXT / CSV / JSON / SQL 出力で全 {total} 件を取得できます。",
+    "showAllButton": "全 {total} 件を表示",
+    "showLessButton": "先頭 {shown} 件に戻す",
+    "syntheticAreaLabel": "純粋 BS 7666 合成",
+    "validBadge": "準拠",
+    "validatorHeading": "即時 BS 7666 フォーマット正規表現バリデーター",
+    "validatorSamplesLabel": "テスト例を試す：",
+    "validatorPlaceholder": "英国郵便番号を入力（例：SW1A 2AA、M1 1AE、Q1 1CI）",
+    "validatorButton": "検証",
+    "validatorStatusValid": "厳格な BS 7666 英国郵便番号として有効",
+    "validatorStatusLooseOnly": "緩い形式のみ通過 — 厳格な BS 7666 禁止文字ルール違反",
+    "validatorStatusInvalid": "無効な英国郵便番号構造",
+    "validatorDetailFormat": "形式：{format}",
+    "validatorDetailSplit": "Outward：{outward} · Inward：{inward}",
+    "validatorReasonEmpty": "上の入力欄に郵便番号を入力すると BS 7666 準拠状態を確認できます。",
+    "validatorReasonPass": "公式 BS 7666 構造およびすべての位置別文字ホワイトリストに完全適合しています。",
+    "validatorReasonLength": "スペースを除いた有効な英国郵便番号は 5〜7 文字の英数字である必要があります。",
+    "validatorReasonFirstChar": "BS 7666 規格により、1 文字目に Q・V・X は使用できません。",
+    "validatorReasonSecondChar": "2 文字エリアプレフィックスの 2 文字目に I・J・Z は使用できません。",
+    "validatorReasonThirdChar": "A9A 形式の 3 文字目は Royal Mail 許可集合（A, B, C, D, E, F, G, H, J, K, P, S, T, U, W）のみ有効です。",
+    "validatorReasonFourthChar": "AA9A 形式の 4 文字目は Royal Mail 許可集合（A, B, E, H, M, N, P, R, V, W, X, Y）のみ有効です。",
+    "validatorReasonInwardDigit": "Inward Code の先頭は 1 桁の数字（0〜9）である必要があります。",
+    "validatorReasonInwardLetters": "Inward 末尾 2 文字に C・I・K・M・O・V は使用できません。",
+    "validatorReasonStructure": "6 種類の公式英国郵便番号形式（A9 9AA, A99 9AA, A9A 9AA, AA9 9AA, AA99 9AA, AA9A 9AA）のいずれにも一致しません。"
+  }
+}
