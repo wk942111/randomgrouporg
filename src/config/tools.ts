@@ -233,7 +233,19 @@ export type ToolIconName =
   | 'heightRuler'
   | 'truthLieCards'
   | 'phonicsCards'
-  | 'musicQuiz';
+  | 'musicQuiz'
+  | 'worldCup'
+  | 'scroll'
+  | 'car'
+  | 'africaMap'
+  | 'colorWheel'
+  | 'linkNodes'
+  | 'flower'
+  | 'flashcard'
+  | 'mailPin'
+  | 'europeMap'
+  | 'storyScroll'
+  | 'ladder';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -1907,6 +1919,91 @@ export const TOOLS: ToolConfig[] = [
     category: 'games',
     icon: 'musicQuiz',
     related: ['triviaGenerator', 'randomMusicGenreGenerator', 'songGenerator', 'randomAlbumGenerator'],
+  },
+  {
+    id: 'worldCupSimulator',
+    slug: 'world-cup-simulator',
+    category: 'grouping',
+    icon: 'worldCup',
+    related: ['bracketGenerator', 'doubleEliminationBracket', 'soccerTeamGenerator', 'roundRobinGenerator'],
+  },
+  {
+    id: 'historyTrivia',
+    slug: 'history-trivia',
+    category: 'classroom',
+    icon: 'scroll',
+    related: ['triviaGenerator', 'geographyTrivia', 'worldMapQuiz', 'musicTrivia'],
+  },
+  {
+    id: 'randomCarGenerator',
+    slug: 'random-car-generator',
+    category: 'random',
+    icon: 'car',
+    related: ['vinGenerator', 'colorGenerator', 'drawingGenerator', 'randomGameGenerator'],
+  },
+  {
+    id: 'africanCountriesQuiz',
+    slug: 'african-countries-quiz',
+    category: 'classroom',
+    icon: 'africaMap',
+    related: ['worldMapQuiz', 'europeanCountriesQuiz', 'geographyTrivia', 'countryGenerator'],
+  },
+  {
+    id: 'colorWheelSpinner',
+    slug: 'color-wheel-spinner',
+    category: 'random',
+    icon: 'colorWheel',
+    related: ['colorGenerator', 'colorPaletteGenerator', 'spinWheel', 'drawingGenerator'],
+  },
+  {
+    id: 'wordAssociationGenerator',
+    slug: 'word-association-generator',
+    category: 'classroom',
+    icon: 'linkNodes',
+    related: ['wordGenerator', 'writingPromptGenerator', 'wordScrambleGenerator', 'wordLadder'],
+  },
+  {
+    id: 'flowerQuiz',
+    slug: 'flower-quiz',
+    category: 'classroom',
+    icon: 'flower',
+    related: ['randomFlowerGenerator', 'animalTrivia', 'planetQuiz', 'triviaGenerator'],
+  },
+  {
+    id: 'sightWordsFlashcards',
+    slug: 'sight-words-flashcards',
+    category: 'classroom',
+    icon: 'flashcard',
+    childDirected: true,
+    related: ['phonicsFlashcards', 'spellingTestGenerator', 'wordLadder', 'letterGenerator'],
+  },
+  {
+    id: 'randomUkPostcode',
+    slug: 'random-uk-postcode',
+    category: 'random',
+    icon: 'mailPin',
+    related: ['randomZipCodeGenerator', 'fakeIdentityGenerator', 'randomPhoneNumberGenerator', 'countryGenerator'],
+  },
+  {
+    id: 'europeanCountriesQuiz',
+    slug: 'european-countries-quiz',
+    category: 'classroom',
+    icon: 'europeMap',
+    related: ['worldMapQuiz', 'africanCountriesQuiz', 'geographyTrivia', 'randomFlagGenerator'],
+  },
+  {
+    id: 'characterBackstoryGenerator',
+    slug: 'character-backstory-generator',
+    category: 'games',
+    icon: 'storyScroll',
+    related: ['ocGenerator', 'dndBackstoryGenerator', 'randomPlotGenerator', 'characterGenerator'],
+  },
+  {
+    id: 'wordLadder',
+    slug: 'word-ladder',
+    category: 'classroom',
+    icon: 'ladder',
+    related: ['hangmanGameOnline', 'wordScrambleGenerator', 'fiveLetterWord', 'spellingTestGenerator'],
   },
 ];
 

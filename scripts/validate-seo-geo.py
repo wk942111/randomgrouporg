@@ -90,6 +90,7 @@ ALLOWED_PROPER_TOKENS = {
     'oauth', 'rest', 'sdk', 'hexcrawl', 'bsp', 'qa', 'pii', 'gdpr', 'ccpa', 'lp', 'ep',
     'cd', 'r&b', 'edm', 'gp',
     'nasa', 'iau', 'cvc', 'cvce', 'fifa', 'uefa', 'ioc', 'f1', 'cm', 'ft',
+    'elo', 'uk', 'bs7666', 'sql', 'suv', 'ev', 'awd', 'rwd', 'fwd', 'dolch', 'fry',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
