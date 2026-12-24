@@ -1,0 +1,249 @@
+{
+  "name": "プレーオフ予想",
+  "summary": "4・8・12・14・16チームのスポーツ・eスポーツのトーナメントを、独自Eloレート、ホーム補正、Bo1〜Bo7シリーズ、勝者固定、1,000回モンテカルロ優勝確率で完全再現します。",
+  "seoKeywords": {
+    "primary": "プレーオフ予想",
+    "secondary": [
+      "プレーオフシミュレーター",
+      "7戦4勝制シリーズ",
+      "モンテカルロ優勝確率",
+      "トーナメント表予測"
+    ]
+  },
+  "meta": {
+    "title": "プレーオフ予想 — 7戦4勝制シリーズ対応プレーオフシミュレーター",
+    "description": "無料のプレーオフ予想ツール。4〜16チームのEloレート、ホーム補正、7戦4勝制シリーズに対応し、勝者固定や1,000回モンテカルロ優勝確率をブラウザ内で完結計算します。"
+  },
+  "title": "プレーオフ予想",
+  "subtitle": "4〜16シードのスポーツ・eスポーツ大会をBo1・Bo3・Bo5・Bo7形式で再現し、Elo勝率モデルとホーム補正、1,000回モンテカルロ解析をブラウザだけで実行できます。",
+  "sectionTitles": {
+    "quickFacts": "プレーオフ予想ツールの基本仕様",
+    "howTo": "プレーオフシミュレーターの使い方",
+    "useCases": "7戦4勝制シリーズとモンテカルロ優勝確率の活用例",
+    "faq": "プレーオフ予想のよくある質問"
+  },
+  "directAnswer": "プレーオフ予想ツールは、4・8・12・14・16チーム構成のトーナメントをBo1単発戦からBo7の7戦4勝制シリーズまでブラウザ内で再現します。ロジスティックElo勝率モデルとwindow.crypto.getRandomValues()の暗号論的乱数を用いて1試合ごとのスコア、手動勝者固定、1,000回のモンテカルロ優勝確率を外部送信なしで算出します。",
+  "features": [
+    "4・8・12・14・16シードの標準トーナメントに対応し、12チーム時は上位4シード、14チーム時は上位2シードに1回戦シード免除（Bye）を自動付与",
+    "バスケットボール・フットボール・アイスホッケー・eスポーツのプリセット搭載に加え、チーム名・Eloレート（1200〜1900）・ホーム補正（+0〜+100）を自由編集",
+    "交互ホーム日程（2-2-1-1-1など）を反映したBo1・Bo3・Bo5・Bo7の1試合ごとの二項シリーズ計算と理論突破率の表示",
+    "対戦カード上の任意チームをクリックして勝者を手動固定し、後続ラウンドだけを瞬時に再計算",
+    "1,000回のWeb Cryptoモンテカルロ実行で準決勝・決勝・優勝確率の分布バーを生成し、コピーおよびTXT・CSV出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "対応チーム数",
+      "value": "4・8・12（4不戦勝）・14（2不戦勝）・16チーム"
+    },
+    {
+      "label": "シリーズ形式",
+      "value": "Bo1 / Bo3 / Bo5 / Bo7 · ホーム +0〜+100 Elo"
+    },
+    {
+      "label": "演算エンジン",
+      "value": "ロジスティックElo + Web Crypto · 1,000回モンテカルロ"
+    },
+    {
+      "label": "プライバシーと出力",
+      "value": "100% ブラウザ内処理 · TXT / CSV 出力"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "テンプレート・チーム数・シリーズを選択",
+      "description": "競技テンプレートを読み込み、4〜16チーム、Bo1〜Bo7方式、+0〜+100のホーム補正を設定します。"
+    },
+    {
+      "title": "Elo編集と勝者の手動固定",
+      "description": "チームタブで戦力を調整し、対戦表でチームをクリックすると勝者を固定して後続ラウンドを再計算します。"
+    },
+    {
+      "title": "1,000回モンテカルロ実行と出力",
+      "description": "1,000回実行で各シードの準決勝・決勝・優勝確率バーを確認し、TXTやCSVで保存します。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "4〜16チーム対応のプレーオフシミュレーター",
+      "description": "12チーム上位4シード・14チーム上位2シードの1回戦免除を含む均衡シード表を自動作成します。"
+    },
+    {
+      "title": "7戦4勝制シリーズと単発戦の比較",
+      "description": "同一EloのままBo1〜Bo7を切り替え、試合数が増えるほど強豪有利になる仕組みを検証できます。"
+    },
+    {
+      "title": "1,000回試行のモンテカルロ優勝確率分析",
+      "description": "シーズン展望や優勝議論に向けて、1,000回の安全乱数から各チームの突破確率を可視化します。"
+    },
+    {
+      "title": "勝者固定を備えたトーナメント表予測",
+      "description": "確定済みの1回戦結果や番狂わせを固定し、準決勝や決勝の展開変化を即座に確認できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "プレーオフ予想エンジンはシリーズ勝率をどう計算しますか？",
+      "answer": "単戦勝率はP(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400))で算出され、動的計画法がBo1〜Bo7の交互ホーム日程を含む全勝利パターンを合算します。"
+    },
+    {
+      "question": "12・14チーム制の1回戦不戦勝（Bye）は？",
+      "answer": "標準シード表は上位シードへ自動で免除を付与します。12チームでは第1〜4シード、14チームでは第1・2シードが準々決勝へ直行します。"
+    },
+    {
+      "question": "なぜ7戦4勝制シリーズはBo1より強豪に有利ですか？",
+      "answer": "長期シリーズは二項分布の増幅効果で偶然を抑えます。単戦60%の強豪はBo1で60.0%、Bo3で64.8%、Bo5で68.3%、Bo7で71.0%勝ち上がります。"
+    },
+    {
+      "question": "勝者を手動固定すると後続はどう変わりますか？",
+      "answer": "チームをクリックして固定すると前ラウンドや他カードの結果を保ったまま、影響を受ける後続ラウンドのみWeb Crypto乱数で再計算されます。"
+    },
+    {
+      "question": "1,000回モンテカルロの速度と誤差は？",
+      "answer": "事前計算した勝率行列とwindow.crypto.getRandomValues()により数ミリ秒で1,000回完了し、標準誤差は約±1.5ポイントです。"
+    },
+    {
+      "question": "チーム名やEloはサーバーへ送信されますか？",
+      "answer": "Elo計算、Web Crypto乱数、1,000回集計、TXT・CSV出力のすべてがブラウザ内で100%ローカル実行され、外部送信はありません。"
+    }
+  ],
+  "guide": {
+    "title": "Bo1〜Bo7シリーズ勝率増幅とElo数理リファレンス",
+    "intro": "本エンジンはロジスティックElo、二項分布による1試合抽選、Web Crypto乱数を組み合わせ、シリーズ長による強豪突破率の変化を示します。",
+    "seriesTableTitle": "Bo1対Bo3/Bo5/Bo7 強豪突破率増幅表",
+    "colFormat": "形式",
+    "colProb60": "単戦60%突破率",
+    "colProb65": "単戦65%突破率",
+    "colUpset": "波乱の特徴",
+    "colLeagues": "主なリーグ",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1（1発勝負）",
+        "upset": "分散最大。1試合の好不調で決着",
+        "leagues": "アメフト、大学大会、プレーイン"
+      },
+      "bo3": {
+        "name": "Bo3（2勝先取）",
+        "upset": "中程度の波乱。格下は3戦2勝が必要",
+        "leagues": "野球ワイルドカード、eスポーツ予選"
+      },
+      "bo5": {
+        "name": "Bo5（3勝先取）",
+        "upset": "強豪優位が明確。戦術修正が反映",
+        "leagues": "野球地区シリーズ、主要eスポーツ"
+      },
+      "bo7": {
+        "name": "Bo7（4勝先取）",
+        "upset": "上位へ強く収束。65%強豪が5回中4勝",
+        "leagues": "プロバスケ・アイスホッケー決勝"
+      }
+    },
+    "compareTitle": "1発勝負（Bo1）対 7戦4勝制（Bo7）比較",
+    "compareIntro": "Bo1とBo7では番狂わせ頻度と実力収束度が大きく異なります。",
+    "compareColFactor": "比較項目",
+    "compareColBo1": "1発勝負（Bo1）",
+    "compareColBo7": "7戦4勝制（Bo7）",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "番狂わせ頻度",
+        "bo1": "高分散。35%格下がそのまま35.0%突破",
+        "bo7": "低分散。同じ35%格下は20.0%に低下"
+      },
+      "convergence": {
+        "label": "数理的収束",
+        "bo1": "単一ベルヌーイ試行でばらつき最大",
+        "bo7": "二項累積確率が高Eloチームへ収束"
+      },
+      "homeCourt": {
+        "label": "ホーム配分",
+        "bo1": "上位シード本拠地または中立地で1戦",
+        "bo7": "2-2-1-1-1配分で第7戦を上位ホームに確保"
+      },
+      "bestFor": {
+        "label": "大会目的",
+        "bo1": "高いドラマ性と短期決戦の盛り上がり",
+        "bo7": "真に最強のチームを公平に選出"
+      }
+    },
+    "engineTitle": "ロジスティックEloと二項エンジン",
+    "engineBody": "400点尺度のロジスティックEloに交互ホーム補正（+0〜+100）を加え、53ビットWeb Crypto乱数で各試合を独立抽選します。",
+    "privacyTitle": "Web Crypto乱数とローカル完結",
+    "privacyBody": "単発予測、勝者固定、1,000回モンテカルロ、TXT・CSV出力はすべてローカルのwindow.crypto.getRandomValues()のみで動作し送信ゼロです。",
+    "relatedToolsPrompt": "関連するトーナメント表やスポーツ系ツールもあわせてご利用ください：",
+    "linkWorldCupSimulator": "ワールドカップシミュレーター",
+    "linkBracketGenerator": "トーナメント表作成ツール",
+    "linkDoubleElimination": "ダブルエリミネーション作成",
+    "linkNbaDraftSimulator": "NBAドラフト抽選シミュレーター"
+  },
+  "ui": {
+    "templateLabel": "リーグテンプレート",
+    "templateBasketball": "バスケ（16チーム · Bo7）",
+    "templateFootball": "フットボール（14チーム · Bo1）",
+    "templateHockey": "アイスホッケー（16チーム · Bo7）",
+    "templateEsports": "eスポーツ（8チーム · Bo5）",
+    "teamCountLabel": "シードチーム数",
+    "byeNote12": "第1〜第4シードは1回戦不戦勝（Bye）となります。",
+    "byeNote14": "第1〜第2シードは1回戦不戦勝（Bye）となります。",
+    "seriesFormatLabel": "シリーズ形式",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "ホーム補正",
+    "simulateButton": "トーナメントを予測",
+    "monteCarloButton": "1,000回モンテカルロ実行",
+    "mcRerunButton": "1,000回を再実行",
+    "clearLocksButton": "固定を解除（{count}）",
+    "copyButton": "コピー",
+    "copied": "コピーしました！",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "championLabel": "予想優勝チーム",
+    "runnerUpLabel": "準優勝",
+    "finalsScoreLabel": "決勝",
+    "tabBracket": "トーナメント表",
+    "tabTeams": "チーム・Elo（{count}）",
+    "tabMonteCarlo": "1,000回モンテカルロ確率",
+    "bracketHint": "対戦カードのチームをクリックすると勝者を手動固定し、後続ラウンドを再計算します。",
+    "winProbLegend": "右上の% = 上位シードの理論シリーズ勝率",
+    "roundFirst": "1回戦",
+    "roundQuarterfinals": "準々決勝",
+    "roundSemifinals": "準決勝",
+    "roundFinals": "決勝戦",
+    "byeBadge": "不戦勝",
+    "byeAdvanceLabel": "1回戦シード免除",
+    "lockedTag": "固定済み",
+    "lockShort": "固定",
+    "lockWinnerAria": "{team}をシリーズ勝者として固定",
+    "teamsHint": "チーム名とEloレート（目安1200〜1900）を編集すると勝率が即時更新されます。",
+    "reseedByEloButton": "Elo順にシード再配置",
+    "colSeed": "シード",
+    "colTeamName": "チーム名",
+    "colEloRating": "Elo",
+    "colSfPct": "準決勝 %",
+    "colFinalPct": "決勝 %",
+    "colChampionPct": "優勝 %",
+    "colDistribution": "確率分布",
+    "teamNameAria": "第{seed}シードのチーム名",
+    "teamEloAria": "第{seed}シードのEloレート",
+    "teamEloSliderAria": "第{seed}シードのEloスライダー",
+    "mcHeading": "1,000回モンテカルロ優勝確率分布",
+    "mcDescription": "Web Crypto乱数とロジスティックEloモデルで1,000大会分の結果をブラウザ内でローカル集計します。",
+    "mcEmptyPrompt": "下のボタンを押して1,000回実行し、全シードの準決勝・決勝・優勝確率を比較してください。",
+    "exportMcHeader": "プレーオフ予想 — 1,000回モンテカルロ確率レポート",
+    "exportBracketHeader": "プレーオフ予想 — トーナメント結果",
+    "csvRank": "順位",
+    "csvSeed": "シード",
+    "csvTeam": "チーム",
+    "csvElo": "Elo",
+    "csvSfPct": "準決勝 (%)",
+    "csvFinalPct": "決勝 (%)",
+    "csvChampionPct": "優勝 (%)",
+    "csvRound": "ラウンド",
+    "csvHigherSeed": "上位シード",
+    "csvLowerSeed": "下位シード",
+    "csvScore": "シリーズスコア",
+    "csvWinner": "勝者",
+    "csvWinProb": "上位シード勝率",
+    "csvLocked": "固定"
+  }
+}

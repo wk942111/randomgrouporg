@@ -1,0 +1,249 @@
+{
+  "name": "Playoff Simulator",
+  "summary": "Simulate 4, 8, 12, 14, or 16-team sports and esports playoffs with custom Elo ratings, home-court advantage, Bo1–Bo7 series, manual winner locks, and 1,000 Monte Carlo odds.",
+  "seoKeywords": {
+    "primary": "playoff simulator",
+    "secondary": [
+      "playoff bracket simulator",
+      "best of 7 series",
+      "monte carlo playoff odds",
+      "playoff predictor"
+    ]
+  },
+  "meta": {
+    "title": "Playoff Simulator — Best of 7 Series & Bracket Predictor",
+    "description": "Free online playoff simulator for 4 to 16 teams with Elo ratings, best of 7 series, manual winner locks, and 1,000 Monte Carlo playoff odds locally."
+  },
+  "title": "Playoff Simulator",
+  "subtitle": "Model 4 to 16 seeded sports or esports teams across Bo1, Bo3, Bo5, and Bo7 playoff series with Elo win probabilities, home-court advantage, and 1,000 Monte Carlo runs.",
+  "sectionTitles": {
+    "quickFacts": "Playoff Simulator Specifications",
+    "howTo": "How to Run a Playoff Bracket Simulator",
+    "useCases": "Sports, Esports & Monte Carlo Playoff Odds Uses",
+    "faq": "Playoff Simulator Frequently Asked Questions"
+  },
+  "directAnswer": "A playoff simulator models 4, 8, 12, 14, or 16-team postseason brackets across Bo1, Bo3, Bo5, and Bo7 series directly in your browser. Powered by a logistic Elo win-probability model and window.crypto.getRandomValues(), it simulates game-by-game scores, supports manual winner locks, and computes 1,000 Monte Carlo playoff odds locally with zero uploads.",
+  "features": [
+    "Supports 4, 8, 12, 14, and 16 seeded teams with automatic first-round byes for top 4 seeds (12-team) and top 2 seeds (14-team)",
+    "One-click basketball, football, hockey, and esports presets plus custom team names, Elo ratings (1200–1900), and +0 to +100 home-court Elo bonus",
+    "Game-by-game Bo1, Bo3, Bo5, and Bo7 binomial series simulation with alternating home-court patterns and exact analytical pre-series win percentages",
+    "Click any team in any series to manually lock that winner and instantly re-simulate all downstream bracket rounds",
+    "1,000-run Web Crypto Monte Carlo engine outputting Semifinal, Finals, and Championship probability bars with one-click copy, TXT, and CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Bracket Sizes",
+      "value": "4, 8, 12 (4 byes), 14 (2 byes), 16 teams"
+    },
+    {
+      "label": "Series Formats",
+      "value": "Bo1, Bo3, Bo5 & Bo7 · +0 to +100 Home Elo"
+    },
+    {
+      "label": "Simulation Engine",
+      "value": "Logistic Elo + Web Crypto · 1,000× Monte Carlo"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV reports"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Select a sport preset, team count, and series length",
+      "description": "Load the basketball, football, hockey, or esports template, pick 4 to 16 teams, set Bo1–Bo7 series rules, and tune the +0 to +100 home-court Elo bonus."
+    },
+    {
+      "title": "Customize Elo ratings and lock key bracket winners",
+      "description": "Edit any team name or Elo strength in the Teams tab, or click any club in the interactive bracket to lock that series winner and re-simulate later rounds."
+    },
+    {
+      "title": "Run 1,000 Monte Carlo simulations and export results",
+      "description": "Click Run 1,000× Monte Carlo to inspect Semifinal, Finals, and Championship probabilities across every seed, then copy or download TXT and CSV reports."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Playoff bracket simulator for 4 to 16 seeded teams",
+      "description": "Generate realistic single-elimination or multi-game postseason trees with automatic first-round byes for 12-team and 14-team league formats."
+    },
+    {
+      "title": "Best of 7 series & Bo1/Bo3/Bo5 format testing",
+      "description": "Switch the exact same rosters between single-game knockouts and seven-game series to observe how extra games shield stronger seeds from upsets."
+    },
+    {
+      "title": "Monte Carlo playoff odds for 1,000 simulated seasons",
+      "description": "Quantify each team's Semifinal, Finals, and title probabilities with visual probability bars before entering office bracket pools or league previews."
+    },
+    {
+      "title": "Interactive playoff predictor with manual winner locks",
+      "description": "Lock real-world first-round results or hypothetical Cinderella upsets and instantly recalculate every remaining matchup and championship path."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this playoff simulator calculate series win probabilities?",
+      "answer": "Every game win probability comes from the logistic Elo equation P(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400)), where H is the home-court Elo bonus. Dynamic programming aggregates all winning game sequences for Bo1, Bo3, Bo5, or Bo7 series."
+    },
+    {
+      "question": "How do first-round byes work in 12-team and 14-team brackets?",
+      "answer": "Standard seeded trees automatically grant first-round byes to the highest seeds. In a 12-team bracket seeds #1 through #4 skip directly to the Quarterfinals, while in a 14-team bracket seeds #1 and #2 earn first-round byes."
+    },
+    {
+      "question": "Why does a best of 7 series favor higher-Elo teams more than Bo1?",
+      "answer": "Longer series reduce single-game variance through binomial probability amplification. A 60% single-game favorite advances 60.0% of the time in Bo1, 64.8% in Bo3, 68.3% in Bo5, and 71.0% in Bo7."
+    },
+    {
+      "question": "How do manual winner locks affect downstream rounds?",
+      "answer": "Clicking any team inside a series card locks that club as the series winner, preserves earlier rounds and sibling matchups, and re-simulates only downstream rounds with Web Crypto randomness."
+    },
+    {
+      "question": "How fast and accurate are the 1,000 Monte Carlo playoff odds?",
+      "answer": "Precomputing exact pairwise series probabilities allows 1,000 full bracket iterations to complete in milliseconds using window.crypto.getRandomValues(), giving a typical sampling margin of roughly plus or minus 1.5 percentage points."
+    },
+    {
+      "question": "Are my custom team names or Elo ratings uploaded to any server?",
+      "answer": "All Elo win-probability math, Web Crypto random draws, 1,000 Monte Carlo runs, and TXT or CSV exports execute 100% inside your local browser memory with zero server uploads or tracking."
+    }
+  ],
+  "guide": {
+    "title": "Best of 7 Series Amplification & Elo Playoff Reference",
+    "intro": "This playoff simulator combines a logistic Elo model with binomial game-by-game simulation and Web Crypto entropy. Review how series length amplifies favorite advancement odds below.",
+    "seriesTableTitle": "Bo1 Knockout vs. Bo3, Bo5 & Bo7 Series Favorite Amplification Table",
+    "colFormat": "Series Format",
+    "colProb60": "60% Game Favorite",
+    "colProb65": "65% Game Favorite",
+    "colUpset": "Upset Variance Profile",
+    "colLeagues": "Typical Leagues",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1 (Single Game)",
+        "upset": "Maximum upset volatility; one hot shooting night or turnover decides everything",
+        "leagues": "Pro gridiron playoffs, college knockout tournaments, play-in games"
+      },
+      "bo3": {
+        "name": "Bo3 (First to 2)",
+        "upset": "Moderate upset chance; underdog needs two wins in three games",
+        "leagues": "Wild-card baseball rounds, esports group deciders, tennis sets"
+      },
+      "bo5": {
+        "name": "Bo5 (First to 3)",
+        "upset": "Noticeable favorite edge; tactical adjustments reward deeper rosters",
+        "leagues": "Division baseball series, major esports playoffs, volleyball matches"
+      },
+      "bo7": {
+        "name": "Bo7 (First to 4)",
+        "upset": "Strong convergence toward Elo favorite; 65% favorite wins 4 of 5 series",
+        "leagues": "Pro basketball & ice hockey playoffs, championship finals"
+      }
+    },
+    "compareTitle": "Single-Game Elimination (Bo1) vs. Best-of-7 Series (Bo7) Comparison",
+    "compareIntro": "Choosing between Bo1 knockouts and Bo7 series dramatically shifts championship predictability and upset frequency.",
+    "compareColFactor": "Comparison Factor",
+    "compareColBo1": "Single-Game Knockout (Bo1)",
+    "compareColBo7": "Best-of-7 Series (Bo7)",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "Upset Frequency",
+        "bo1": "High variance; a 35% underdog advances 35.0% of the time",
+        "bo7": "Compressed variance; the same 35% underdog advances only 20.0% of the time"
+      },
+      "convergence": {
+        "label": "Mathematical Behavior",
+        "bo1": "Single Bernoulli trial with maximum outcome spread",
+        "bo7": "Cumulative binomial tail converges steadily toward the higher-Elo club"
+      },
+      "homeCourt": {
+        "label": "Home-Court Structure",
+        "bo1": "100% of action at higher seed's venue or neutral site",
+        "bo7": "2-2-1-1-1 alternating home split gives higher seed Game 7 at home"
+      },
+      "bestFor": {
+        "label": "Ideal Design Goal",
+        "bo1": "High-drama brackets, weekend events, and surprise Cinderella runs",
+        "bo7": "Identifying the true strongest roster across a full postseason"
+      }
+    },
+    "engineTitle": "Logistic Elo & Binomial Series Engine",
+    "engineBody": "Each game applies the 400-point logistic Elo curve with alternating home-court bonuses (+0 to +100 Elo) and draws independent outcomes via 53-bit Web Crypto uniform floats.",
+    "privacyTitle": "Web Crypto Randomness & Zero-Upload Boundary",
+    "privacyBody": "Single brackets, manual lock recalculations, 1,000 Monte Carlo iterations, and TXT/CSV downloads rely solely on window.crypto.getRandomValues() in browser memory with zero server uploads.",
+    "relatedToolsPrompt": "Explore related tournament brackets and sports simulators:",
+    "linkWorldCupSimulator": "World Cup Simulator",
+    "linkBracketGenerator": "Tournament Bracket Generator",
+    "linkDoubleElimination": "Double Elimination Bracket",
+    "linkNbaDraftSimulator": "NBA Draft Lottery Simulator"
+  },
+  "ui": {
+    "templateLabel": "League template",
+    "templateBasketball": "Basketball (16 · Bo7)",
+    "templateFootball": "Football (14 · Bo1)",
+    "templateHockey": "Ice Hockey (16 · Bo7)",
+    "templateEsports": "Esports (8 · Bo5)",
+    "teamCountLabel": "Seeded teams",
+    "byeNote12": "Seeds #1–#4 receive automatic first-round byes.",
+    "byeNote14": "Seeds #1–#2 receive automatic first-round byes.",
+    "seriesFormatLabel": "Series format",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "Home advantage",
+    "simulateButton": "Simulate Playoffs",
+    "monteCarloButton": "Run 1,000× Monte Carlo",
+    "mcRerunButton": "Re-run 1,000× Monte Carlo",
+    "clearLocksButton": "Clear Locks ({count})",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "championLabel": "Simulated Champion",
+    "runnerUpLabel": "Runner-Up",
+    "finalsScoreLabel": "Finals",
+    "tabBracket": "Playoff Bracket",
+    "tabTeams": "Teams & Elo ({count})",
+    "tabMonteCarlo": "1,000× Monte Carlo Odds",
+    "bracketHint": "Click any team inside a series card to manually lock that winner and re-simulate downstream rounds.",
+    "winProbLegend": "Top % = higher seed series win probability",
+    "roundFirst": "First Round",
+    "roundQuarterfinals": "Quarterfinals",
+    "roundSemifinals": "Semifinals",
+    "roundFinals": "Championship Finals",
+    "byeBadge": "BYE",
+    "byeAdvanceLabel": "First-round bye",
+    "lockedTag": "Locked",
+    "lockShort": "LOCK",
+    "lockWinnerAria": "Lock {team} as series winner",
+    "teamsHint": "Customize any team name and Elo rating (1200–1900 typical range). Changes update probabilities immediately.",
+    "reseedByEloButton": "Re-seed by Elo",
+    "colSeed": "Seed",
+    "colTeamName": "Team",
+    "colEloRating": "Elo",
+    "colSfPct": "Semifinals %",
+    "colFinalPct": "Finals %",
+    "colChampionPct": "Champion %",
+    "colDistribution": "Probability Distribution",
+    "teamNameAria": "Team name for seed {seed}",
+    "teamEloAria": "Elo rating for seed {seed}",
+    "teamEloSliderAria": "Elo slider for seed {seed}",
+    "mcHeading": "1,000-Run Monte Carlo Championship Odds",
+    "mcDescription": "Runs 1,000 full playoff brackets locally using Web Crypto and the logistic Elo series model.",
+    "mcEmptyPrompt": "Click below to simulate 1,000 complete playoffs and compare Semifinals, Finals, and Championship odds for every seeded team.",
+    "exportMcHeader": "Playoff Simulator — 1,000× Monte Carlo Odds",
+    "exportBracketHeader": "Playoff Simulator — Bracket Results",
+    "csvRank": "Rank",
+    "csvSeed": "Seed",
+    "csvTeam": "Team",
+    "csvElo": "Elo",
+    "csvSfPct": "Semifinals (%)",
+    "csvFinalPct": "Finals (%)",
+    "csvChampionPct": "Champion (%)",
+    "csvRound": "Round",
+    "csvHigherSeed": "Higher Seed",
+    "csvLowerSeed": "Lower Seed",
+    "csvScore": "Series Score",
+    "csvWinner": "Winner",
+    "csvWinProb": "Higher Seed Prob",
+    "csvLocked": "Locked"
+  }
+}

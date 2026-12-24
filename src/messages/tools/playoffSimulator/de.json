@@ -1,0 +1,249 @@
+{
+  "name": "Playoff-Rechner",
+  "summary": "Simuliere Sport- und Esports-Playoffs für 4, 8, 12, 14 oder 16 Teams mit Elo-Wertungen, Heimvorteil, Bo1- bis Bo7-Serien, manueller Sieger-Fixierung und 1.000 Monte-Carlo-Titelchancen.",
+  "seoKeywords": {
+    "primary": "playoff-rechner",
+    "secondary": [
+      "playoff-baum simulieren",
+      "best-of-7-serie",
+      "monte-carlo-titelchancen",
+      "playoff-prognose"
+    ]
+  },
+  "meta": {
+    "title": "Playoff-Rechner — Best-of-7-Serie & Playoff-Prognose",
+    "description": "Kostenloser Playoff-Rechner für 4 bis 16 Teams mit Elo-Wert, Best-of-7-Serie, Heimvorteil, Sieger-Fixierung und 1.000 Monte-Carlo-Titelchancen im Browser."
+  },
+  "title": "Playoff-Rechner",
+  "subtitle": "Berechne K.-o.-Bäume für 4 bis 16 gesetzte Teams im Bo1-, Bo3-, Bo5- oder Bo7-Format mit Elo-Stärke, Heimvorteil und 1.000 Monte-Carlo-Läufen direkt im Browser.",
+  "sectionTitles": {
+    "quickFacts": "Playoff-Rechner Spezifikationen",
+    "howTo": "So kannst du den Playoff-Baum simulieren",
+    "useCases": "Sport, Esports & Monte-Carlo-Titelchancen im Einsatz",
+    "faq": "Playoff-Rechner Häufig gestellte Fragen"
+  },
+  "directAnswer": "Ein Playoff-Rechner modelliert K.-o.-Turniere für 4, 8, 12, 14 oder 16 Teams über Bo1-, Bo3-, Bo5- und Bo7-Serien direkt im Browser. Mit logistischem Elo-Modell und window.crypto.getRandomValues() berechnet er Einzelspiele, unterstützt manuelle Sieger-Fixierungen und ermittelt 1.000 Monte-Carlo-Titelchancen lokal ohne Server-Upload.",
+  "features": [
+    "Unterstützt 4, 8, 12, 14 und 16 gesetzte Teams mit automatischen Freilosen (Bye) für Top-4-Seeds (12 Teams) und Top-2-Seeds (14 Teams)",
+    "Fertige Vorlagen für Basketball, Football, Eishockey und Esports plus freie Eingabe von Teamnamen, Elo-Werten (1200–1900) und +0 bis +100 Heim-Elo",
+    "Einzelspiel-Simulation nach Binomialmodell für Bo1, Bo3, Bo5 und Bo7 mit alternierendem Heimrecht (2-2-1-1-1) und exakter Serien-Siegwahrscheinlichkeit",
+    "Klick auf jedes Team fixiert den Seriensieger manuell und berechnet ausschließlich alle nachfolgenden Runden sofort neu",
+    "1.000 lokale Web-Crypto-Monte-Carlo-Durchläufe mit Balkendiagrammen für Halbfinale, Finale und Titel sowie TXT- und CSV-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Turniergrößen",
+      "value": "4, 8, 12 (4 Freilose), 14 (2 Freilose), 16 Teams"
+    },
+    {
+      "label": "Serienformate",
+      "value": "Bo1, Bo3, Bo5 & Bo7 · +0 bis +100 Heim-Elo"
+    },
+    {
+      "label": "Rechenmotor",
+      "value": "Logistisches Elo + Web Crypto · 1.000× Monte Carlo"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100 % lokal im Browser · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Liga-Vorlage, Teamanzahl und Serienlänge wählen",
+      "description": "Lade Basketball, Football, Eishockey oder Esports per Klick, wähle 4 bis 16 Teams, stelle Bo1–Bo7 ein und justiere den Heimvorteil zwischen +0 und +100 Elo."
+    },
+    {
+      "title": "Elo-Werte anpassen und Schlüsselsieger fixieren",
+      "description": "Bearbeite Teamnamen oder Elo-Stärken im Teams-Tab oder klicke im Baum auf einen Club, um diesen Seriensieger festzulegen und Folgerunden neu zu simulieren."
+    },
+    {
+      "title": "1.000 Monte-Carlo-Läufe starten und exportieren",
+      "description": "Starte 1.000× Monte Carlo für Halbfinal-, Final- und Titelwahrscheinlichkeiten aller Seeds und lade die Übersicht als TXT oder CSV herunter."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Playoff-Baum simulieren für 4 bis 16 gesetzte Teams",
+      "description": "Erstelle ausgewogene Turnierbäume mit automatischen Erstrunden-Freilosen für 12er- und 14er-Ligen ohne manuelle Paarungslisten."
+    },
+    {
+      "title": "Best-of-7-Serie gegen K.-o.-Einzelspiel vergleichen",
+      "description": "Wechsle denselben Kader zwischen Bo1, Bo3, Bo5 und Bo7, um messbar zu sehen, wie zusätzliche Partien Favoriten vor Überraschungen schützen."
+    },
+    {
+      "title": "Monte-Carlo-Titelchancen aus 1.000 Saisons",
+      "description": "Quantifiziere realistische Halbfinal-, Final- und Meisterchancen mit Balkendiagrammen für Tippspiele, Saisonvorschauen oder Liga-Analysen."
+    },
+    {
+      "title": "Interaktive Playoff-Prognose mit manueller Fixierung",
+      "description": "Sperre bereits feststehende Erstrunden-Sieger oder hypothetische Außenseiter-Siege und prüfe sofort den veränderten Weg ins Finale."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet dieser Playoff-Rechner die Serien-Siegwahrscheinlichkeiten?",
+      "answer": "Jede Einzelpartie nutzt die logistische Elo-Formel P(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400)) mit Heimbonus H. Dynamische Programmierung summiert alle Gewinnpfade einer Bo1-, Bo3-, Bo5- oder Bo7-Serie exakt auf."
+    },
+    {
+      "question": "Wie funktionieren Freilose (Byes) bei 12 und 14 Teams?",
+      "answer": "Ausgewogene Setzbäume vergeben Erstrunden-Freilose automatisch an die höchsten Seeds. Bei 12 Teams überspringen Seeds #1 bis #4 die erste Runde, bei 14 Teams erhalten Seeds #1 und #2 ein Freilos."
+    },
+    {
+      "question": "Warum begünstigt eine Best-of-7-Serie höhere Elo-Teams stärker als Bo1?",
+      "answer": "Längere Serien dämpfen die Einzelspiel-Varianz durch binomiale Verstärkung. Ein 60-%-Einzelspielfavorit setzt sich im Bo1 zu 60,0 %, im Bo3 zu 64,8 %, im Bo5 zu 68,3 % und im Bo7 zu 71,0 % durch."
+    },
+    {
+      "question": "Wie wirken sich manuell fixierte Sieger auf spätere Runden aus?",
+      "answer": "Ein Klick auf ein Team sperrt diesen Sieger für die Serie, bewahrt frühere Runden sowie parallele Paarungen unverändert und simuliert nur abhängige Folgerunden mit Web-Crypto-Zufall neu."
+    },
+    {
+      "question": "Wie schnell und genau sind 1.000 Monte-Carlo-Durchläufe?",
+      "answer": "Durch vorberechnete paarweise Serienwahrscheinlichkeiten laufen 1.000 vollständige Turniere per window.crypto.getRandomValues() in wenigen Millisekunden durch, bei einer typischen Stichprobenschwankung von rund ±1,5 Prozentpunkten."
+    },
+    {
+      "question": "Werden meine Teamnamen oder Elo-Werte an einen Server übertragen?",
+      "answer": "Sämtliche Elo-Berechnungen, Web-Crypto-Ziehungen, 1.000 Monte-Carlo-Läufe sowie TXT- und CSV-Exporte erfolgen zu 100 % im lokalen Arbeitsspeicher deines Browsers ohne jeglichen Server-Upload."
+    }
+  ],
+  "guide": {
+    "title": "Best-of-7-Serie Verstärkungseffekt & Elo-Playoff-Referenz",
+    "intro": "Dieser Playoff-Rechner verbindet das logistische Elo-Modell mit binomialer Einzelspiel-Simulation und Web-Crypto-Entropie. Vergleiche unten den Effekt längerer Serien auf Favoritenquoten.",
+    "seriesTableTitle": "Favoriten-Verstärkung: Bo1-K.-o. vs. Bo3-, Bo5- und Bo7-Serien",
+    "colFormat": "Serienformat",
+    "colProb60": "60-%-Einzelspiel-Favorit",
+    "colProb65": "65-%-Einzelspiel-Favorit",
+    "colUpset": "Überraschungsprofil",
+    "colLeagues": "Typische Ligen",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1 (Einzelspiel)",
+        "upset": "Höchste Varianz; ein starker Tag oder einzelner Fehler entscheidet alles",
+        "leagues": "Football-Playoffs, College-K.-o.-Turniere, Play-in-Spiele"
+      },
+      "bo3": {
+        "name": "Bo3 (2 Siege)",
+        "upset": "Moderates Upset-Risiko; Außenseiter braucht zwei Siege aus drei Spielen",
+        "leagues": "Baseball-Wildcard, Esports-Entscheidungsrunden, Tennis"
+      },
+      "bo5": {
+        "name": "Bo5 (3 Siege)",
+        "upset": "Klarer Favoritenvorteil; taktische Anpassungen belohnen tiefe Kader",
+        "leagues": "Baseball-Division-Serien, große Esports-Playoffs, Volleyball"
+      },
+      "bo7": {
+        "name": "Bo7 (4 Siege)",
+        "upset": "Starke Konvergenz zum Elo-Favoriten; 65-%-Favorit gewinnt 4 von 5 Serien",
+        "leagues": "Profi-Basketball, Eishockey-Playoffs und Finalserien"
+      }
+    },
+    "compareTitle": "Einzelspiel-K.-o. (Bo1) vs. Best-of-7-Serie (Bo7) im Vergleich",
+    "compareIntro": "Die Wahl zwischen Bo1 und Bo7 verändert Titel-Vorhersagbarkeit und Überraschungsquote grundlegend.",
+    "compareColFactor": "Vergleichskriterium",
+    "compareColBo1": "Einzelspiel-K.-o. (Bo1)",
+    "compareColBo7": "Best-of-7-Serie (Bo7)",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "Überraschungsquote",
+        "bo1": "Hohe Varianz; ein 35-%-Außenseiter kommt in 35,0 % der Fälle weiter",
+        "bo7": "Komprimierte Varianz; derselbe 35-%-Außenseiter schafft nur noch 20,0 %"
+      },
+      "convergence": {
+        "label": "Mathematisches Verhalten",
+        "bo1": "Einzelner Bernoulli-Versuch mit maximaler Ergebnisstreuung",
+        "bo7": "Kumulierte Binomialverteilung konvergiert stetig zum stärkeren Elo-Team"
+      },
+      "homeCourt": {
+        "label": "Heimrecht-Verteilung",
+        "bo1": "100 % beim höheren Seed oder auf neutralem Platz",
+        "bo7": "2-2-1-1-1-Wechsel sichert dem höheren Seed ein mögliches Spiel 7 daheim"
+      },
+      "bestFor": {
+        "label": "Ideales Turnierziel",
+        "bo1": "Maximale Dramatik, Wochenend-Events und Außenseiter-Märchen",
+        "bo7": "Verlässliche Ermittlung des stärksten Gesamtkaders der Saison"
+      }
+    },
+    "engineTitle": "Logistisches Elo & Binomial-Serienmodell",
+    "engineBody": "Jede Partie wendet die 400-Punkte-Elo-Kurve mit wechselndem Heimbonus (+0 bis +100 Elo) an und zieht unabhängige Ausgänge über 53-Bit-Web-Crypto-Gleitkommazahlen.",
+    "privacyTitle": "Web-Crypto-Zufall & Zero-Upload-Grenze",
+    "privacyBody": "Einzelbäume, manuelle Fixierungen, 1.000 Monte-Carlo-Läufe sowie TXT-/CSV-Downloads laufen ausschließlich über window.crypto.getRandomValues() im Browser-Speicher ohne Daten-Upload.",
+    "relatedToolsPrompt": "Entdecke weitere Turnierbaum- und Sport-Simulatoren:",
+    "linkWorldCupSimulator": "WM-Simulator",
+    "linkBracketGenerator": "Turnierbaum-Generator",
+    "linkDoubleElimination": "Double-Elimination-Turnierbaum",
+    "linkNbaDraftSimulator": "NBA-Draft-Lotterie-Simulator"
+  },
+  "ui": {
+    "templateLabel": "Liga-Vorlage",
+    "templateBasketball": "Basketball (16 · Bo7)",
+    "templateFootball": "Football (14 · Bo1)",
+    "templateHockey": "Eishockey (16 · Bo7)",
+    "templateEsports": "Esports (8 · Bo5)",
+    "teamCountLabel": "Gesetzte Teams",
+    "byeNote12": "Seeds #1–#4 erhalten ein automatisches Erstrunden-Freilos (Bye).",
+    "byeNote14": "Seeds #1–#2 erhalten ein automatisches Erstrunden-Freilos (Bye).",
+    "seriesFormatLabel": "Serienformat",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "Heimvorteil",
+    "simulateButton": "Playoffs simulieren",
+    "monteCarloButton": "1.000× Monte Carlo starten",
+    "mcRerunButton": "1.000× erneut starten",
+    "clearLocksButton": "Fixierungen lösen ({count})",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "championLabel": "Simulierter Meister",
+    "runnerUpLabel": "Finalist",
+    "finalsScoreLabel": "Finale",
+    "tabBracket": "Playoff-Baum",
+    "tabTeams": "Teams & Elo ({count})",
+    "tabMonteCarlo": "1.000× Monte-Carlo-Quoten",
+    "bracketHint": "Klicke auf ein Team in einer Serie, um den Sieger manuell zu fixieren und Folgerunden neu zu berechnen.",
+    "winProbLegend": "% oben = theoretische Serien-Siegchance des höheren Seeds",
+    "roundFirst": "Erste Runde",
+    "roundQuarterfinals": "Viertelfinale",
+    "roundSemifinals": "Halbfinale",
+    "roundFinals": "Finale",
+    "byeBadge": "BYE",
+    "byeAdvanceLabel": "Erstrunden-Freilos",
+    "lockedTag": "Fixiert",
+    "lockShort": "FIX",
+    "lockWinnerAria": "{team} als Seriensieger fixieren",
+    "teamsHint": "Passe Teamnamen und Elo-Werte (üblich 1200–1900) an. Quoten aktualisieren sich sofort.",
+    "reseedByEloButton": "Nach Elo neu setzen",
+    "colSeed": "Seed",
+    "colTeamName": "Team",
+    "colEloRating": "Elo",
+    "colSfPct": "Halbfinale %",
+    "colFinalPct": "Finale %",
+    "colChampionPct": "Titel %",
+    "colDistribution": "Wahrscheinlichkeitsverteilung",
+    "teamNameAria": "Teamname für Seed {seed}",
+    "teamEloAria": "Elo-Wert für Seed {seed}",
+    "teamEloSliderAria": "Elo-Regler für Seed {seed}",
+    "mcHeading": "1.000-Läufe Monte-Carlo-Titelchancen",
+    "mcDescription": "Simuliert 1.000 komplette Playoff-Bäume lokal per Web Crypto und logistischem Elo-Modell.",
+    "mcEmptyPrompt": "Klicke unten, um 1.000 vollständige Playoffs zu simulieren und Halbfinal-, Final- sowie Titelchancen aller Teams zu vergleichen.",
+    "exportMcHeader": "Playoff-Rechner — 1.000× Monte-Carlo-Quoten",
+    "exportBracketHeader": "Playoff-Rechner — Turnierbaum-Ergebnis",
+    "csvRank": "Rang",
+    "csvSeed": "Seed",
+    "csvTeam": "Team",
+    "csvElo": "Elo",
+    "csvSfPct": "Halbfinale (%)",
+    "csvFinalPct": "Finale (%)",
+    "csvChampionPct": "Titel (%)",
+    "csvRound": "Runde",
+    "csvHigherSeed": "Höherer Seed",
+    "csvLowerSeed": "Niedrigerer Seed",
+    "csvScore": "Serienstand",
+    "csvWinner": "Sieger",
+    "csvWinProb": "Chance Höherer Seed",
+    "csvLocked": "Fixiert"
+  }
+}

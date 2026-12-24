@@ -1,0 +1,249 @@
+{
+  "name": "Symulator Play-off",
+  "summary": "Symuluj fazę play-off dla 4, 8, 12, 14 lub 16 drużyn sportowych i esportowych z rankingiem Elo, atutem własnego boiska, seriami Bo1–Bo7, ręcznym blokowaniem zwycięzców i 1000 symulacjami Monte Carlo.",
+  "seoKeywords": {
+    "primary": "symulator play-off",
+    "secondary": [
+      "drabinka play-off",
+      "seria do 4 wygranych",
+      "szanse monte carlo",
+      "prognoza play-off"
+    ]
+  },
+  "meta": {
+    "title": "Symulator Play-off — Drabinka i Seria do 4 Wygranych",
+    "description": "Darmowy symulator play-off dla 4 do 16 drużyn z rankingiem Elo, serią do 4 wygranych, blokadą zwycięzców i 1000 symulacjami szanse Monte Carlo lokalnie."
+  },
+  "title": "Symulator Play-off",
+  "subtitle": "Modeluj drabinki dla 4 do 16 rozstawionych drużyn w formatach Bo1, Bo3, Bo5 i Bo7 z modelem Elo, bonusem gospodarza i 1000 lokalnych symulacji Monte Carlo.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja Narzędzia Symulator Play-off",
+    "howTo": "Jak Uruchomić Drabinkę Play-off",
+    "useCases": "Sport, Esport i Szanse Monte Carlo w Praktyce",
+    "faq": "Symulator Play-off — Najczęstsze Pytania"
+  },
+  "directAnswer": "Symulator play-off modeluje drabinki pucharowe dla 4, 8, 12, 14 lub 16 drużyn w formatach Bo1, Bo3, Bo5 i Bo7 bezpośrednio w przeglądarce. Wykorzystując logistyczny model Elo i window.crypto.getRandomValues(), symuluje wynik mecz po meczu, umożliwia ręczne blokowanie zwycięzców i liczy 1000 prób Monte Carlo lokalnie bez przesyłania danych.",
+  "features": [
+    "Obsługa 4, 8, 12, 14 i 16 rozstawionych drużyn z automatycznym wolnym losem (Bye) w 1. rundzie dla top 4 (12 drużyn) i top 2 (14 drużyn)",
+    "Gotowe szablony koszykówki, futbolu amerykańskiego, hokeja i esportu z edycją nazw, Elo (1200–1900) oraz premią gospodarza +0 do +100 Elo",
+    "Dwumianowa symulacja mecz po meczu dla Bo1, Bo3, Bo5 i Bo7 z naprzemiennym boiskiem (2-2-1-1-1) oraz dokładnym prawdopodobieństwem awansu",
+    "Kliknięcie dowolnej drużyny ręcznie blokuje zwycięzcę serii i natychmiast przelicza kolejne rundy drabinki",
+    "Lokalny silnik 1000 uruchomień Monte Carlo z wykresami szans na półfinał, finał i mistrzostwo oraz eksportem TXT i CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rozmiary Drabinki",
+      "value": "4, 8, 12 (4 wolne losy), 14 (2 wolne losy), 16 drużyn"
+    },
+    {
+      "label": "Formaty Serii",
+      "value": "Bo1, Bo3, Bo5 i Bo7 · +0 do +100 Elo u siebie"
+    },
+    {
+      "label": "Silnik Symulacji",
+      "value": "Logistyczne Elo + Web Crypto · 1000× Monte Carlo"
+    },
+    {
+      "label": "Prywatność i Eksport",
+      "value": "100% lokalnie w przeglądarce · TXT i CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz szablon ligi, liczbę drużyn i format serii",
+      "description": "Załaduj koszykówkę, futbol, hokej lub esport, wybierz od 4 do 16 zespołów, ustaw Bo1–Bo7 oraz dopasuj premię gospodarza od +0 do +100 Elo."
+    },
+    {
+      "title": "Dostosuj ranking Elo i zablokuj kluczowych zwycięzców",
+      "description": "Zmień nazwy i siłę Elo w zakładce Drużyny lub kliknij dowolny zespół na drabince, aby utrwalić wynik serii i zasymulować dalsze etapy."
+    },
+    {
+      "title": "Uruchom 1000 prób Monte Carlo i wyeksportuj raport",
+      "description": "Kliknij Uruchom 1000× Monte Carlo, aby porównać szanse półfinału, finału i tytułu na paskach procentowych, a potem skopiuj lub zapisz TXT i CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Zrównoważona drabinka play-off dla 4 do 16 drużyn",
+      "description": "Generuj klasyczne drzewa rozstawień z automatycznymi wolnymi losami w pierwszej rundzie dla turniejów 12- i 14-zespołowych."
+    },
+    {
+      "title": "Testy seria do 4 wygranych kontra jeden mecz (Bo1)",
+      "description": "Przełączaj tę samą tabelę Elo między Bo1, Bo3, Bo5 i Bo7, aby zmierzyć, jak dłuższe serie chronią faworytów przed sensacjami."
+    },
+    {
+      "title": "Szanse Monte Carlo na podstawie 1000 sezonów",
+      "description": "Oszacuj prawdopodobieństwo półfinału, finału i mistrzostwa przed ligowymi typerami, zapowiedziami sezonu lub analizą turnieju."
+    },
+    {
+      "title": "Interaktywna prognoza play-off z blokadą wyników",
+      "description": "Zablokuj prawdziwe rozstrzygnięcia pierwszej rundy lub hipotetyczną niespodziankę i natychmiast zobacz nową ścieżkę do pucharu."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak ten symulator play-off oblicza prawdopodobieństwo wygrania serii?",
+      "answer": "Szansa w pojedynczym meczu pochodzi ze wzoru logistycznego Elo P(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400)), gdzie H to bonus gospodarza. Programowanie dynamiczne sumuje wszystkie zwycięskie sekwencje w Bo1, Bo3, Bo5 lub Bo7."
+    },
+    {
+      "question": "Jak działają wolne losy (Bye) w drabinkach 12- i 14-drużynowych?",
+      "answer": "Standardowe drzewo rozstawień automatycznie przyznaje wolny los najwyżej rozstawionym zespołom. Przy 12 drużynach rozstawieni #1–#4 trafiają prosto do ćwierćfinału, a przy 14 drużynach wolny los mają #1 i #2."
+    },
+    {
+      "question": "Dlaczego seria do 4 wygranych (Bo7) mocniej faworyzuje wyższe Elo niż Bo1?",
+      "answer": "Dłuższe serie redukują losowość pojedynczego spotkania dzięki wzmocnieniu dwumianowemu. Faworyt 60% na mecz awansuje w 60,0% przypadków w Bo1, 64,8% w Bo3, 68,3% w Bo5 i 71,0% w Bo7."
+    },
+    {
+      "question": "Jak ręczna blokada zwycięzcy wpływa na dalsze rundy?",
+      "answer": "Kliknięcie drużyny w karcie serii blokuje jej awans, zachowuje wcześniejsze rundy oraz równoległe pary bez zmian i ponownie symuluje wyłącznie kolejne etapy z użyciem Web Crypto."
+    },
+    {
+      "question": "Jak szybkie i dokładne jest 1000 symulacji Monte Carlo?",
+      "answer": "Wstępne wyliczenie macierzy prawdopodobieństw par pozwala wykonać 1000 pełnych turniejów w kilka milisekund za pomocą window.crypto.getRandomValues(), z typowym błędem próby około ±1,5 punktu procentowego."
+    },
+    {
+      "question": "Czy moje nazwy drużyn lub punkty Elo trafiają na serwer?",
+      "answer": "Wszystkie obliczenia Elo, losowania Web Crypto, 1000 iteracji Monte Carlo oraz eksporty TXT i CSV działają w 100% lokalnie w pamięci przeglądarki bez przesyłania danych na serwer."
+    }
+  ],
+  "guide": {
+    "title": "Wzmocnienie Serii do 4 Wygranych i Referencja Elo",
+    "intro": "Narzędzie łączy logistyczny model Elo, dwumianową symulację mecz po meczu i entropię Web Crypto. Sprawdź poniżej, jak długość serii wzmacnia przewagę faworyta.",
+    "seriesTableTitle": "Tabela Wzmocnienia Faworyta: Bo1 vs. Bo3, Bo5 i Bo7",
+    "colFormat": "Format Serii",
+    "colProb60": "Faworyt 60%/Mecz",
+    "colProb65": "Faworyt 65%/Mecz",
+    "colUpset": "Profil Niespodzianek",
+    "colLeagues": "Typowe Ligi",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1 (Jeden Mecz)",
+        "upset": "Maksymalna zmienność; jeden słabszy dzień lub błąd kończy sezon",
+        "leagues": "Futbol amerykański, turnieje akademickie, baraże play-in"
+      },
+      "bo3": {
+        "name": "Bo3 (Do 2 Wygranych)",
+        "upset": "Umiarkowana szansa sensacji; słabszy zespół musi wygrać 2 z 3 meczów",
+        "leagues": "Rundy dzikich kart baseballu, decydujące mecze esportowe, tenis"
+      },
+      "bo5": {
+        "name": "Bo5 (Do 3 Wygranych)",
+        "upset": "Wyraźna przewaga faworyta; taktyka i szeroka kadra zyskują na znaczeniu",
+        "leagues": "Serie dywizji baseballu, główne play-offy esportowe, siatkówka"
+      },
+      "bo7": {
+        "name": "Bo7 (Do 4 Wygranych)",
+        "upset": "Silna zbieżność do wyższego Elo; faworyt 65% wygrywa 4 na 5 serii",
+        "leagues": "Zawodowa koszykówka, hokej na lodzie oraz wielkie finały"
+      }
+    },
+    "compareTitle": "Pojedynczy Mecz (Bo1) vs. Seria do 4 Wygranych (Bo7)",
+    "compareIntro": "Wybór między Bo1 a Bo7 radykalnie zmienia częstość niespodzianek oraz przewidywalność zdobywcy tytułu.",
+    "compareColFactor": "Kryterium Porównania",
+    "compareColBo1": "Jeden Mecz (Bo1)",
+    "compareColBo7": "Seria Bo7 (Do 4 Wygranych)",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "Częstość Sensacji",
+        "bo1": "Wysoka wariancja; zespół z szansą 35% awansuje dokładnie w 35,0% gier",
+        "bo7": "Stłumiona wariancja; ten sam zespół 35% awansuje tylko w 20,0% serii"
+      },
+      "convergence": {
+        "label": "Zachowanie Matematyczne",
+        "bo1": "Pojedyncza próba Bernoulliego o maksymalnym rozrzucie wyników",
+        "bo7": "Skumulowany rozkład dwumianowy konsekwentnie zbiega do silniejszej drużyny"
+      },
+      "homeCourt": {
+        "label": "Układ Gospodarza",
+        "bo1": "100% gry u wyżej rozstawionego zespołu lub na obiekcie neutralnym",
+        "bo7": "Naprzemienny układ 2-2-1-1-1 daje wyższemu rozstawieniu ewentualny Mecz 7 u siebie"
+      },
+      "bestFor": {
+        "label": "Cel Projektu Turnieju",
+        "bo1": "Wielkie emocje, weekendowe rozgrywki i historie czarnych koni",
+        "bo7": "Rzetelne wyłonienie obiektywnie najsilniejszej drużyny całego sezonu"
+      }
+    },
+    "engineTitle": "Silnik Logistycznego Elo i Serii Dwumianowej",
+    "engineBody": "Każde spotkanie stosuje 400-punktową krzywą logistyczną Elo z naprzemiennym bonusem gospodarza (+0 do +100 Elo) oraz niezależne losowanie 53-bitowym floatem Web Crypto.",
+    "privacyTitle": "Losowość Web Crypto i Granica Zero-Upload",
+    "privacyBody": "Pojedyncze drabinki, ręczne blokady, 1000 iteracji Monte Carlo oraz pliki TXT i CSV działają wyłącznie na window.crypto.getRandomValues() w pamięci przeglądarki bez wysyłania danych.",
+    "relatedToolsPrompt": "Poznaj powiązane generatory drabinek i symulatory sportowe:",
+    "linkWorldCupSimulator": "Symulator Mistrzostw Świata",
+    "linkBracketGenerator": "Generator Drabinki Turniejowej",
+    "linkDoubleElimination": "Drabinka Podwójnej Eliminacji",
+    "linkNbaDraftSimulator": "Symulator Loterii NBA Draft"
+  },
+  "ui": {
+    "templateLabel": "Szablon ligi",
+    "templateBasketball": "Koszykówka (16 · Bo7)",
+    "templateFootball": "Futbol Amerykański (14 · Bo1)",
+    "templateHockey": "Hokej na Lodzie (16 · Bo7)",
+    "templateEsports": "Esport (8 · Bo5)",
+    "teamCountLabel": "Rozstawione drużyny",
+    "byeNote12": "Rozstawieni #1–#4 otrzymują automatyczny wolny los w 1. rundzie.",
+    "byeNote14": "Rozstawieni #1–#2 otrzymują automatyczny wolny los w 1. rundzie.",
+    "seriesFormatLabel": "Format serii",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "Atut gospodarza",
+    "simulateButton": "Symuluj Play-off",
+    "monteCarloButton": "Uruchom 1000× Monte Carlo",
+    "mcRerunButton": "Uruchom ponownie 1000×",
+    "clearLocksButton": "Usuń blokady ({count})",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "championLabel": "Symulowany Mistrz",
+    "runnerUpLabel": "Finalista",
+    "finalsScoreLabel": "Finał",
+    "tabBracket": "Drabinka Play-off",
+    "tabTeams": "Drużyny i Elo ({count})",
+    "tabMonteCarlo": "1000× Szanse Monte Carlo",
+    "bracketHint": "Kliknij dowolny zespół na karcie serii, aby zablokować zwycięzcę i ponownie zasymulować kolejne rundy.",
+    "winProbLegend": "% na górze = teoretyczna szansa wyższego rozstawienia",
+    "roundFirst": "Pierwsza Runda",
+    "roundQuarterfinals": "Ćwierćfinały",
+    "roundSemifinals": "Półfinały",
+    "roundFinals": "Wielki Finał",
+    "byeBadge": "BYE",
+    "byeAdvanceLabel": "Wolny los w 1. rundzie",
+    "lockedTag": "Zablokowano",
+    "lockShort": "LOCK",
+    "lockWinnerAria": "Zablokuj {team} jako zwycięzcę serii",
+    "teamsHint": "Dostosuj nazwy drużyn i punkty Elo (zwykle 1200–1900). Szanse aktualizują się natychmiast.",
+    "reseedByEloButton": "Rozstaw według Elo",
+    "colSeed": "Nr",
+    "colTeamName": "Drużyna",
+    "colEloRating": "Elo",
+    "colSfPct": "Półfinał %",
+    "colFinalPct": "Finał %",
+    "colChampionPct": "Mistrz %",
+    "colDistribution": "Rozkład Szans",
+    "teamNameAria": "Nazwa drużyny z rozstawieniem {seed}",
+    "teamEloAria": "Ranking Elo drużyny nr {seed}",
+    "teamEloSliderAria": "Suwak Elo drużyny nr {seed}",
+    "mcHeading": "Szanse na Tytuł z 1000 Symulacji Monte Carlo",
+    "mcDescription": "Wykonuje 1000 pełnych drabinek lokalnie z użyciem Web Crypto i logistycznego modelu Elo.",
+    "mcEmptyPrompt": "Kliknij poniżej, aby zasymulować 1000 pełnych faz play-off i porównać szanse na półfinał, finał oraz tytuł dla każdej drużyny.",
+    "exportMcHeader": "Symulator Play-off — 1000× Monte Carlo",
+    "exportBracketHeader": "Symulator Play-off — Wyniki Drabinki",
+    "csvRank": "Pozycja",
+    "csvSeed": "Rozstawienie",
+    "csvTeam": "Drużyna",
+    "csvElo": "Elo",
+    "csvSfPct": "Półfinał (%)",
+    "csvFinalPct": "Finał (%)",
+    "csvChampionPct": "Mistrz (%)",
+    "csvRound": "Runda",
+    "csvHigherSeed": "Wyższe Rozstawienie",
+    "csvLowerSeed": "Niższe Rozstawienie",
+    "csvScore": "Wynik Serii",
+    "csvWinner": "Zwycięzca",
+    "csvWinProb": "Szansa Wyższego Rozst.",
+    "csvLocked": "Zablokowano"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "name": "Slutspelssimulator",
+  "summary": "Simulera sport- och esportslutspel för 4, 8, 12, 14 eller 16 lag med egna Elo-poäng, hemmaplansfördel, Bo1–Bo7-serier, manuell vinnarlåsning och 1 000 Monte Carlo vinstchanser.",
+  "seoKeywords": {
+    "primary": "slutspelssimulator",
+    "secondary": [
+      "slutspelsträd",
+      "bäst av 7-serie",
+      "monte carlo vinstchanser",
+      "slutspelets tippning"
+    ]
+  },
+  "meta": {
+    "title": "Slutspelssimulator — Bäst av 7-Serie & Slutspelsträd",
+    "description": "Gratis slutspelssimulator för 4 till 16 lag med Elo-rating, bäst av 7-serie, manuell vinnarlåsning och 1 000 Monte Carlo vinstchanser direkt i webbläsaren."
+  },
+  "title": "Slutspelssimulator",
+  "subtitle": "Bygg och simulera slutspel för 4 till 16 seedade lag i Bo1, Bo3, Bo5 och Bo7 med Elo-sannolikheter, hemmaplansbonus och 1 000 lokala Monte Carlo-körningar.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för Slutspelssimulator",
+    "howTo": "Så Simulerar Du Ditt Slutspelsträd",
+    "useCases": "Sport, Esport och Monte Carlo Vinstchanser",
+    "faq": "Vanliga Frågor om Slutspelssimulator"
+  },
+  "directAnswer": "En slutspelssimulator modellerar utslagsträd för 4, 8, 12, 14 eller 16 lag över Bo1-, Bo3-, Bo5- och Bo7-serier direkt i webbläsaren. Med logistisk Elo-modell och window.crypto.getRandomValues() simuleras match för match, med manuell låsning av seriematchvinnare och 1 000 lokala Monte Carlo-körningar utan serveruppladdning.",
+  "features": [
+    "Stöd för 4, 8, 12, 14 och 16 seedade lag med automatisk friomgång (Bye) i runda 1 för topp 4 (12 lag) och topp 2 (14 lag)",
+    "Färdiga mallar för basket, amerikansk fotboll, ishockey och esport samt fri redigering av lagnamn, Elo (1200–1900) och +0 till +100 hemma-Elo",
+    "Binomial match-för-match-simulering i Bo1, Bo3, Bo5 och Bo7 med växlande hemmaplan (2-2-1-1-1) och exakt analytisk seriechans",
+    "Klicka på valfritt lag i en matchserie för att låsa vinnaren manuellt och direkt simulera om efterföljande rundor",
+    "1 000 lokala Web Crypto Monte Carlo-körningar med staplar för semifinal, final och guld samt kopiering och TXT/CSV-export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Trädstorlekar",
+      "value": "4, 8, 12 (4 Byes), 14 (2 Byes), 16 lag"
+    },
+    {
+      "label": "Serieformat",
+      "value": "Bo1, Bo3, Bo5 & Bo7 · +0 till +100 hemma-Elo"
+    },
+    {
+      "label": "Simuleringsmotor",
+      "value": "Logistisk Elo + Web Crypto · 1 000× Monte Carlo"
+    },
+    {
+      "label": "Integritet & Export",
+      "value": "100 % lokalt i webbläsaren · TXT & CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj ligamall, antal lag och serieformat",
+      "description": "Ladda basket, amerikansk fotboll, ishockey eller esport, välj 4 till 16 lag, ställ in Bo1–Bo7 och justera hemmaplansfördelen mellan +0 och +100 Elo."
+    },
+    {
+      "title": "Anpassa Elo-poäng och lås nyckelvinnare",
+      "description": "Ändra lagnamn eller Elo-styrka under fliken Lag, eller klicka på ett lag i slutspelsträdet för att låsa matchseriens vinnare och räkna om resten."
+    },
+    {
+      "title": "Kör 1 000 Monte Carlo-simuleringar och exportera",
+      "description": "Tryck på Kör 1 000× Monte Carlo för att jämföra semifinal-, final- och mästerskapschanser per seed, och exportera sedan till TXT eller CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Seedat slutspelsträd för 4 till 16 lag med friomgångar",
+      "description": "Skapa balanserade slutspelsscheman där topp 4 i 12-lagsserier och topp 2 i 14-lagsserier automatiskt står över första omgången."
+    },
+    {
+      "title": "Jämför bäst av 7-serie mot enkel utslagsmatch (Bo1)",
+      "description": "Växla samma laguppställning och Elo mellan Bo1, Bo3, Bo5 och Bo7 för att se hur fler matcher skyddar favoriter mot skrällar."
+    },
+    {
+      "title": "Monte Carlo vinstchanser över 1 000 simulerade säsonger",
+      "description": "Kvantifiera varje lags sannolikhet för semifinal, final och SM- eller ligaguld med tydliga staplar inför slutspelet."
+    },
+    {
+      "title": "Interaktiv slutspelets tippning med manuell vinnarlåsning",
+      "description": "Lås redan avgjorda kvartsfinaler eller tänkbara skrällar och se omedelbart hur hela vägen till finalen ritas om."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur räknar denna slutspelssimulator ut varje matchseries vinstchans?",
+      "answer": "Varje enskild match beräknas med den logistiska Elo-formeln P(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400)) där H är hemmaplansbonusen. Dynamisk programmering summerar alla vinnande sekvenser i Bo1, Bo3, Bo5 eller Bo7."
+    },
+    {
+      "question": "Hur fungerar friomgångar (Byes) i träd med 12 och 14 lag?",
+      "answer": "Balanserade seedningsträd ger automatiskt friomgång i runda 1 till de högst seedade lagen. Vid 12 lag går seed #1–#4 direkt till kvartsfinal, och vid 14 lag står seed #1 och #2 över."
+    },
+    {
+      "question": "Varför gynnar en bäst av 7-serie högre rankade lag mer än Bo1?",
+      "answer": "Längre serier dämpar enkelmatchernas slump genom binomial förstärkning. En favorit med 60 % chans per match går vidare 60,0 % i Bo1, 64,8 % i Bo3, 68,3 % i Bo5 och 71,0 % i Bo7."
+    },
+    {
+      "question": "Vad händer med senare rundor när jag låser en vinnare manuellt?",
+      "answer": "Ett klick på ett lag låser det som vinnare i serien, behåller tidigare rundor och parallella möten oförändrade, och simulerar bara om efterföljande omgångar med Web Crypto-slump."
+    },
+    {
+      "question": "Hur snabba och exakta är 1 000 Monte Carlo-simuleringar?",
+      "answer": "Förberäknade parvisa seriesannolikheter gör att 1 000 kompletta slutspel körs på några millisekunder via window.crypto.getRandomValues(), med en typisk urvalsmarginal kring ±1,5 procentenheter."
+    },
+    {
+      "question": "Skickas mina egna lagnamn eller Elo-värden till någon server?",
+      "answer": "Alla Elo-beräkningar, Web Crypto-dragningar, 1 000 Monte Carlo-körningar samt TXT- och CSV-exporter sker till 100 % lokalt i webbläsarens minne utan någon serveruppladdning."
+    }
+  ],
+  "guide": {
+    "title": "Bäst av 7-Serie Förstärkning & Elo-Referens för Slutspel",
+    "intro": "Denna slutspelssimulator kombinerar logistisk Elo-modell, binomial match-för-match-simulering och Web Crypto-entropi. Nedan ser du hur serielängd förstärker favoritens fördel.",
+    "seriesTableTitle": "Förstärkningstabell för Favoriter: Bo1 vs. Bo3, Bo5 & Bo7",
+    "colFormat": "Serieformat",
+    "colProb60": "60 % Matchfavorit",
+    "colProb65": "65 % Matchfavorit",
+    "colUpset": "Skrällprofil",
+    "colLeagues": "Typiska Ligor",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1 (En Match)",
+        "upset": "Maximal varians; en het kväll eller ett misstag avgör allt",
+        "leagues": "Amerikansk fotboll, universitetsmästerskap, play-in"
+      },
+      "bo3": {
+        "name": "Bo3 (Först till 2)",
+        "upset": "Måttlig skrällrisk; underdog måste vinna två av tre matcher",
+        "leagues": "Baseboll wild card, avgörande esportmatcher, tennis"
+      },
+      "bo5": {
+        "name": "Bo5 (Först till 3)",
+        "upset": "Tydlig favoritfördel; taktiska justeringar och bred trupp belönas",
+        "leagues": "Baseboll divisionsserier, stora esportslutspel, volleyboll"
+      },
+      "bo7": {
+        "name": "Bo7 (Först till 4)",
+        "upset": "Stark konvergens mot högre Elo; 65 %-favorit vinner 4 av 5 serier",
+        "leagues": "Proffsbasket, ishockeyslutspel och mästerskapsfinaler"
+      }
+    },
+    "compareTitle": "Enkel Utslagsmatch (Bo1) vs. Bäst av 7-Serie (Bo7)",
+    "compareIntro": "Valet mellan Bo1 och Bo7 styr kraftigt hur ofta skrällar inträffar och hur pålitligt det starkaste laget tar guldet.",
+    "compareColFactor": "Jämförelsefaktor",
+    "compareColBo1": "Enkel Utslagsmatch (Bo1)",
+    "compareColBo7": "Bäst av 7-Serie (Bo7)",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "Skrällfrekvens",
+        "bo1": "Hög varians; en 35 %-underdog går vidare exakt 35,0 % av gångerna",
+        "bo7": "Komprimerad varians; samma 35 %-underdog går bara vidare 20,0 %"
+      },
+      "convergence": {
+        "label": "Matematiskt Beteende",
+        "bo1": "Ett enskilt Bernoulliförsök med maximal utfallsspridning",
+        "bo7": "Kumulativ binomial svans konvergerar stadigt mot laget med högre Elo"
+      },
+      "homeCourt": {
+        "label": "Hemmaplansstruktur",
+        "bo1": "100 % hos högst seedat lag eller på neutral arena",
+        "bo7": "Växlande 2-2-1-1-1 ger högre seed en eventuell match 7 på hemmaplan"
+      },
+      "bestFor": {
+        "label": "Idealt Turneringssyfte",
+        "bo1": "Hög dramatik, helgturneringar och oväntade skrällresor",
+        "bo7": "Att med hög säkerhet kora säsongens starkaste lag"
+      }
+    },
+    "engineTitle": "Logistisk Elo & Binomial Seriemotor",
+    "engineBody": "Varje match använder 400-punkters logistisk Elo-kurva med växlande hemmaplansbonus (+0 till +100 Elo) och oberoende 53-bitars Web Crypto-slumptal.",
+    "privacyTitle": "Web Crypto-Slump & Zero-Upload Integritetsgräns",
+    "privacyBody": "Enskilda träd, manuella låsningar, 1 000 Monte Carlo-iterationer och TXT/CSV-nedladdningar använder uteslutande window.crypto.getRandomValues() lokalt utan uppladdning.",
+    "relatedToolsPrompt": "Utforska relaterade slutspelsträd och sportsimulatorer:",
+    "linkWorldCupSimulator": "VM-Simulator",
+    "linkBracketGenerator": "Turneringsträd Generator",
+    "linkDoubleElimination": "Dubbel Eliminering Generator",
+    "linkNbaDraftSimulator": "NBA Draft Lotteri Simulator"
+  },
+  "ui": {
+    "templateLabel": "Ligamall",
+    "templateBasketball": "Basket (16 · Bo7)",
+    "templateFootball": "Amerikansk Fotboll (14 · Bo1)",
+    "templateHockey": "Ishockey (16 · Bo7)",
+    "templateEsports": "Esport (8 · Bo5)",
+    "teamCountLabel": "Seedade lag",
+    "byeNote12": "Seed #1–#4 får automatisk friomgång i runda 1 (Bye).",
+    "byeNote14": "Seed #1–#2 får automatisk friomgång i runda 1 (Bye).",
+    "seriesFormatLabel": "Serieformat",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "Hemmaplansfördel",
+    "simulateButton": "Simulera Slutspel",
+    "monteCarloButton": "Kör 1 000× Monte Carlo",
+    "mcRerunButton": "Kör 1 000× igen",
+    "clearLocksButton": "Rensa lås ({count})",
+    "copyButton": "Kopiera",
+    "copied": "Kopierad!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "championLabel": "Simulerad Mästare",
+    "runnerUpLabel": "Finalist",
+    "finalsScoreLabel": "Final",
+    "tabBracket": "Slutspelsträd",
+    "tabTeams": "Lag & Elo ({count})",
+    "tabMonteCarlo": "1 000× Monte Carlo Odds",
+    "bracketHint": "Klicka på ett lag i ett matchkort för att låsa vinnaren manuellt och simulera om följande rundor.",
+    "winProbLegend": "% överst = högre seeds teoretiska seriesannolikhet",
+    "roundFirst": "Första Omgången",
+    "roundQuarterfinals": "Kvartsfinaler",
+    "roundSemifinals": "Semifinaler",
+    "roundFinals": "Final",
+    "byeBadge": "BYE",
+    "byeAdvanceLabel": "Friomgång runda 1",
+    "lockedTag": "Låst",
+    "lockShort": "LÅS",
+    "lockWinnerAria": "Lås {team} som seriematchvinnare",
+    "teamsHint": "Anpassa lagnamn och Elo-poäng (vanligtvis 1200–1900). Sannolikheterna uppdateras direkt.",
+    "reseedByEloButton": "Seeda om efter Elo",
+    "colSeed": "Seed",
+    "colTeamName": "Lag",
+    "colEloRating": "Elo",
+    "colSfPct": "Semifinal %",
+    "colFinalPct": "Final %",
+    "colChampionPct": "Mästare %",
+    "colDistribution": "Sannolikhetsfördelning",
+    "teamNameAria": "Lagnamn för seed {seed}",
+    "teamEloAria": "Elo-rating för seed {seed}",
+    "teamEloSliderAria": "Elo-reglage för seed {seed}",
+    "mcHeading": "1 000-Körningars Monte Carlo Mästarchanser",
+    "mcDescription": "Simulerar 1 000 fullständiga slutspel lokalt med Web Crypto och den logistiska Elo-modellen.",
+    "mcEmptyPrompt": "Klicka nedan för att simulera 1 000 kompletta slutspel och jämföra chansen för semifinal, final och guld för varje lag.",
+    "exportMcHeader": "Slutspelssimulator — 1 000× Monte Carlo",
+    "exportBracketHeader": "Slutspelssimulator — Trädresultat",
+    "csvRank": "Plats",
+    "csvSeed": "Seed",
+    "csvTeam": "Lag",
+    "csvElo": "Elo",
+    "csvSfPct": "Semifinal (%)",
+    "csvFinalPct": "Final (%)",
+    "csvChampionPct": "Mästare (%)",
+    "csvRound": "Omgång",
+    "csvHigherSeed": "Högre Seed",
+    "csvLowerSeed": "Lägre Seed",
+    "csvScore": "Serieresultat",
+    "csvWinner": "Vinnare",
+    "csvWinProb": "Chans Högre Seed",
+    "csvLocked": "Låst"
+  }
+}

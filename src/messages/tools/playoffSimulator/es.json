@@ -1,0 +1,249 @@
+{
+  "name": "Simulador de Playoffs",
+  "summary": "Simula playoffs de 4, 8, 12, 14 o 16 equipos con puntuaciones Elo personalizadas, ventaja de localía, series Bo1 a Bo7, bloqueo manual de ganadores y 1.000 probabilidades Monte Carlo.",
+  "seoKeywords": {
+    "primary": "simulador de playoffs",
+    "secondary": [
+      "cuadro de playoffs",
+      "serie al mejor de 7",
+      "probabilidades monte carlo",
+      "pronóstico de playoffs"
+    ]
+  },
+  "meta": {
+    "title": "Simulador de Playoffs — Serie al Mejor de 7 y Cuadro Elo",
+    "description": "Simulador de playoffs gratis para 4 a 16 equipos con Elo, serie al mejor de 7, bloqueo manual de ganadores y 1.000 probabilidades Monte Carlo en tu navegador."
+  },
+  "title": "Simulador de Playoffs",
+  "subtitle": "Modela cuadros eliminatorios de 4 a 16 equipos en deportes o esports con series Bo1, Bo3, Bo5 y Bo7, modelo Elo, localía y 1.000 simulaciones Monte Carlo locales.",
+  "sectionTitles": {
+    "quickFacts": "Especificaciones del Simulador de Playoffs",
+    "howTo": "Cómo Usar el Cuadro de Playoffs",
+    "useCases": "Usos en Deportes, Esports y Probabilidades Monte Carlo",
+    "faq": "Preguntas Frecuentes sobre el Simulador de Playoffs"
+  },
+  "directAnswer": "Un simulador de playoffs modela cuadros de 4, 8, 12, 14 o 16 equipos en series Bo1, Bo3, Bo5 y Bo7 directamente en tu navegador. Mediante un modelo logístico Elo y window.crypto.getRandomValues(), simula marcadores partido a partido, permite bloquear ganadores manualmente y ejecuta 1.000 pruebas Monte Carlo localmente sin subir datos.",
+  "features": [
+    "Compatible con 4, 8, 12, 14 y 16 cabezas de serie con descansos automáticos (Bye) en 1.ª ronda para los 4 mejores (12 equipos) y 2 mejores (14 equipos)",
+    "Plantillas rápidas de baloncesto, fútbol americano, hockey y esports con nombres editables, Elo (1200–1900) y bono local de +0 a +100 Elo",
+    "Simulación binomial partido a partido en Bo1, Bo3, Bo5 y Bo7 con localía alternada (2-2-1-1-1) y probabilidad analítica exacta por eliminatoria",
+    "Haz clic en cualquier equipo de una serie para fijar manualmente al ganador y recalcular al instante las rondas posteriores",
+    "Motor Monte Carlo de 1.000 ejecuciones locales con barras de semifinal, final y campeón, más copia rápida y exportación a TXT y CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tamaños de Cuadro",
+      "value": "4, 8, 12 (4 Byes), 14 (2 Byes), 16 equipos"
+    },
+    {
+      "label": "Formatos de Serie",
+      "value": "Bo1, Bo3, Bo5 y Bo7 · +0 a +100 Elo local"
+    },
+    {
+      "label": "Motor Estadístico",
+      "value": "Elo Logístico + Web Crypto · 1.000× Monte Carlo"
+    },
+    {
+      "label": "Privacidad y Exportación",
+      "value": "100% local en navegador · TXT y CSV"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Elige plantilla, equipos y formato",
+      "description": "Carga baloncesto, fútbol, hockey o esports, elige 4 a 16 equipos, Bo1–Bo7 y ventaja local de +0 a +100 Elo."
+    },
+    {
+      "title": "Ajusta Elo y bloquea ganadores",
+      "description": "Edita nombres o ratings Elo en Equipos, o haz clic en cualquier club del cuadro para fijar al ganador y ressimular."
+    },
+    {
+      "title": "Ejecuta 1.000 Monte Carlo y exporta",
+      "description": "Pulsa 1.000× Monte Carlo para ver probabilidades de semifinal, final y título y descarga tu informe TXT o CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Cuadro de playoffs con cabezas de serie de 4 a 16 equipos",
+      "description": "Genera llaves equilibradas con descansos automáticos en primera ronda para torneos de 12 y 14 equipos."
+    },
+    {
+      "title": "Comparativa de serie al mejor de 7 frente a Bo1",
+      "description": "Alterna los mismos equipos entre Bo1, Bo3, Bo5 y Bo7 para ver cómo las series largas reducen sorpresas."
+    },
+    {
+      "title": "Probabilidades Monte Carlo en 1.000 postemporadas",
+      "description": "Mide con barras visuales las opciones de semifinal, final y campeonato antes de quinielas o previas."
+    },
+    {
+      "title": "Pronóstico de playoffs interactivo con bloqueos manuales",
+      "description": "Fija resultados reales o sorpresas hipotéticas de primera ronda y recalcula al instante la ruta al título."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Cómo calcula este simulador de playoffs la probabilidad de cada serie?",
+      "answer": "Cada partido usa P(A) = 1 / (1 + 10^(-(Elo_A + H - Elo_B)/400)), donde H es el bono local. La programación dinámica suma las secuencias ganadoras en Bo1–Bo7."
+    },
+    {
+      "question": "¿Cómo funcionan los descansos (Bye) en cuadros de 12 y 14 equipos?",
+      "answer": "El árbol balanceado da descanso automático a los mejores sembrados: #1–#4 en 12 equipos y #1–#2 en 14 equipos."
+    },
+    {
+      "question": "¿Por qué una serie al mejor de 7 favorece al favorito más que Bo1?",
+      "answer": "Las series largas reducen la varianza por amplificación binomial: un favorito de 60% avanza 60,0% en Bo1, 64,8% en Bo3, 68,3% en Bo5 y 71,0% en Bo7."
+    },
+    {
+      "question": "¿Qué ocurre con las rondas siguientes al bloquear un ganador?",
+      "answer": "Hacer clic en un equipo lo fija como ganador, conserva las rondas previas y paralelas intactas, y ressimula solo las fases posteriores con Web Crypto."
+    },
+    {
+      "question": "¿Qué tan rápidas y precisas son las 1.000 simulaciones Monte Carlo?",
+      "answer": "La matriz precalculada ejecuta 1.000 torneos en milisegundos con window.crypto.getRandomValues(), con un margen típico de ±1,5 puntos porcentuales."
+    },
+    {
+      "question": "¿Se suben mis nombres de equipos o Elo a algún servidor?",
+      "answer": "Todos los cálculos Elo, sorteos Web Crypto, 1.000 pruebas Monte Carlo y descargas TXT/CSV corren 100% en tu navegador sin enviar datos."
+    }
+  ],
+  "guide": {
+    "title": "Amplificación en Serie al Mejor de 7 y Referencia Elo de Playoffs",
+    "intro": "Esta herramienta une el modelo logístico Elo, la simulación binomial partido a partido y la entropía Web Crypto. Analiza abajo cómo la longitud de serie multiplica la ventaja del favorito.",
+    "seriesTableTitle": "Tabla de Amplificación del Favorito: Bo1 vs. Bo3, Bo5 y Bo7",
+    "colFormat": "Formato de Serie",
+    "colProb60": "Favorito 60%/Juego",
+    "colProb65": "Favorito 65%/Juego",
+    "colUpset": "Perfil de Sorpresas",
+    "colLeagues": "Ligas Típicas",
+    "seriesRows": {
+      "bo1": {
+        "name": "Bo1 (Partido Único)",
+        "upset": "Volatilidad máxima; una mala noche o un error aislado decide la eliminación",
+        "leagues": "Fútbol americano, torneos universitarios, partidos play-in"
+      },
+      "bo3": {
+        "name": "Bo3 (Mejor de 3)",
+        "upset": "Margen moderado de sorpresa; el rival inferior necesita ganar dos de tres",
+        "leagues": "Comodines de béisbol, cruces decisivos de esports, tenis"
+      },
+      "bo5": {
+        "name": "Bo5 (Mejor de 5)",
+        "upset": "Ventaja notable del favorito; los ajustes tácticos premian plantillas profundas",
+        "leagues": "Series divisionales de béisbol, grandes playoffs de esports, voleibol"
+      },
+      "bo7": {
+        "name": "Bo7 (Mejor de 7)",
+        "upset": "Fuerte convergencia al mayor Elo; un favorito de 65% gana 4 de cada 5 series",
+        "leagues": "Baloncesto profesional, hockey sobre hielo y grandes finales"
+      }
+    },
+    "compareTitle": "Eliminación a Partido Único (Bo1) vs. Serie al Mejor de 7 (Bo7)",
+    "compareIntro": "Elegir entre Bo1 y Bo7 cambia radicalmente la previsibilidad del campeón y la frecuencia de sorpresas en cualquier torneo.",
+    "compareColFactor": "Factor de Comparación",
+    "compareColBo1": "Partido Único (Bo1)",
+    "compareColBo7": "Serie al Mejor de 7 (Bo7)",
+    "compareRows": {
+      "upsetVariance": {
+        "label": "Frecuencia de Sorpresas",
+        "bo1": "Varianza alta; un equipo inferior de 35% avanza exactamente el 35,0% de las veces",
+        "bo7": "Varianza reducida; ese mismo equipo de 35% baja a solo 20,0% de avance"
+      },
+      "convergence": {
+        "label": "Comportamiento Matemático",
+        "bo1": "Ensayo único de Bernoulli con máxima dispersión de resultados",
+        "bo7": "La cola binomial acumulada converge firmemente hacia el club con mayor Elo"
+      },
+      "homeCourt": {
+        "label": "Estructura de Localía",
+        "bo1": "100% del duelo en sede del mejor sembrado o cancha neutral",
+        "bo7": "Esquema alterno 2-2-1-1-1 que otorga un eventual Juego 7 en casa al mejor sembrado"
+      },
+      "bestFor": {
+        "label": "Objetivo de Diseño",
+        "bo1": "Máximo dramatismo, torneos de fin de semana e historias inesperadas",
+        "bo7": "Coronación fiable del equipo objetivamente más sólido de la temporada"
+      }
+    },
+    "engineTitle": "Motor Logístico Elo y Serie Binomial",
+    "engineBody": "Cada encuentro aplica la curva logística Elo de 400 puntos con bonos alternos de localía (+0 a +100 Elo) y extrae resultados independientes mediante flotantes Web Crypto de 53 bits.",
+    "privacyTitle": "Aleatoriedad Web Crypto y Privacidad sin Cargas",
+    "privacyBody": "Cuadros individuales, bloqueos manuales, 1.000 iteraciones Monte Carlo y descargas TXT/CSV operan exclusivamente con window.crypto.getRandomValues() en tu navegador sin subir datos.",
+    "relatedToolsPrompt": "Explora otras herramientas de cuadros y simuladores deportivos:",
+    "linkWorldCupSimulator": "Simulador del Mundial",
+    "linkBracketGenerator": "Generador de Cuadros de Torneo",
+    "linkDoubleElimination": "Cuadro de Doble Eliminación",
+    "linkNbaDraftSimulator": "Simulador de Lotería del Draft NBA"
+  },
+  "ui": {
+    "templateLabel": "Plantilla de liga",
+    "templateBasketball": "Baloncesto (16 · Bo7)",
+    "templateFootball": "Fútbol Americano (14 · Bo1)",
+    "templateHockey": "Hockey sobre Hielo (16 · Bo7)",
+    "templateEsports": "Esports (8 · Bo5)",
+    "teamCountLabel": "Equipos sembrados",
+    "byeNote12": "Los sembrados #1 a #4 reciben descanso automático en 1.ª ronda.",
+    "byeNote14": "Los sembrados #1 y #2 reciben descanso automático en 1.ª ronda.",
+    "seriesFormatLabel": "Formato de serie",
+    "formatBo1": "Bo1",
+    "formatBo3": "Bo3",
+    "formatBo5": "Bo5",
+    "formatBo7": "Bo7",
+    "homeAdvantageLabel": "Ventaja local",
+    "simulateButton": "Simular Playoffs",
+    "monteCarloButton": "Ejecutar 1.000× Monte Carlo",
+    "mcRerunButton": "Reejecutar 1.000×",
+    "clearLocksButton": "Quitar Bloqueos ({count})",
+    "copyButton": "Copiar",
+    "copied": "¡Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "championLabel": "Campeón Simulado",
+    "runnerUpLabel": "Subcampeón",
+    "finalsScoreLabel": "Final",
+    "tabBracket": "Cuadro de Playoffs",
+    "tabTeams": "Equipos y Elo ({count})",
+    "tabMonteCarlo": "1.000× Odds Monte Carlo",
+    "bracketHint": "Haz clic en cualquier equipo dentro de una serie para fijar al ganador y ressimular rondas posteriores.",
+    "winProbLegend": "% superior = probabilidad teórica del mejor sembrado",
+    "roundFirst": "Primera Ronda",
+    "roundQuarterfinals": "Cuartos de Final",
+    "roundSemifinals": "Semifinales",
+    "roundFinals": "Final del Campeonato",
+    "byeBadge": "BYE",
+    "byeAdvanceLabel": "Descanso en 1.ª ronda",
+    "lockedTag": "Bloqueado",
+    "lockShort": "FIJO",
+    "lockWinnerAria": "Fijar a {team} como ganador de la serie",
+    "teamsHint": "Personaliza nombres y puntaje Elo (rango habitual 1200–1900). Los cambios actualizan las probabilidades al instante.",
+    "reseedByEloButton": "Reordenar por Elo",
+    "colSeed": "Semilla",
+    "colTeamName": "Equipo",
+    "colEloRating": "Elo",
+    "colSfPct": "Semifinal %",
+    "colFinalPct": "Final %",
+    "colChampionPct": "Campeón %",
+    "colDistribution": "Distribución",
+    "teamNameAria": "Nombre del equipo sembrado {seed}",
+    "teamEloAria": "Puntuación Elo del sembrado {seed}",
+    "teamEloSliderAria": "Control Elo del sembrado {seed}",
+    "mcHeading": "Probabilidades de Título en 1.000 Simulaciones Monte Carlo",
+    "mcDescription": "Ejecuta 1.000 cuadros completos en local con Web Crypto y el modelo logístico Elo.",
+    "mcEmptyPrompt": "Pulsa abajo para simular 1.000 playoffs completos y comparar probabilidades de semifinal, final y campeonato de cada equipo.",
+    "exportMcHeader": "Simulador de Playoffs — 1.000× Monte Carlo",
+    "exportBracketHeader": "Simulador de Playoffs — Resultados del Cuadro",
+    "csvRank": "Puesto",
+    "csvSeed": "Semilla",
+    "csvTeam": "Equipo",
+    "csvElo": "Elo",
+    "csvSfPct": "Semifinal (%)",
+    "csvFinalPct": "Final (%)",
+    "csvChampionPct": "Campeón (%)",
+    "csvRound": "Ronda",
+    "csvHigherSeed": "Mejor Sembrado",
+    "csvLowerSeed": "Menor Sembrado",
+    "csvScore": "Marcador",
+    "csvWinner": "Ganador",
+    "csvWinProb": "Prob. Mejor Sembrado",
+    "csvLocked": "Bloqueado"
+  }
+}
