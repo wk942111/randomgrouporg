@@ -1,0 +1,245 @@
+{
+  "name": "Symulator Paczek",
+  "summary": "Symuluj otwieranie wirtualnych paczek kart fantasy z własnymi szansami trafienia, krzywą soft pity, licznikiem hard pity, gwarancją 10 losowań i przedziałem ufności 95%.",
+  "seoKeywords": {
+    "primary": "symulator paczek",
+    "secondary": [
+      "kalkulator pity",
+      "szansa na kartę",
+      "krzywa soft pity",
+      "rozkład prawdopodobieństwa"
+    ]
+  },
+  "meta": {
+    "title": "Symulator Paczek — Szansa na Kartę i Kalkulator Pity",
+    "description": "Darmowy symulator paczek kart z własnymi szansami, krzywą soft pity i licznikiem hard pity. Porównaj wyniki lokalnie z teorią i przedziałem ufności 95% online."
+  },
+  "title": "Symulator Paczek",
+  "subtitle": "Ustaw własne prawdopodobieństwa rzadkości, reguły soft i hard pity oraz gwarancję co 10 otwarć, aby testować losowania kart fantasy na tle dokładnej teorii statystycznej.",
+  "sectionTitles": {
+    "quickFacts": "Parametry Symulatora Paczek",
+    "howTo": "Jak Skonfigurować Szansę na Kartę i Pity",
+    "useCases": "Zastosowania Kalkulatora Pity i Rozkładu Prawdopodobieństwa",
+    "faq": "Najczęstsze Pytania o Symulator Paczek"
+  },
+  "directAnswer": "Symulator paczek modeluje otwieranie wirtualnych kart fantasy lokalnie w przeglądarce za pomocą Web Crypto, edytowalnych szans trafienia oraz liczników soft i hard pity. Dla bazowego 1,0% szansy na Legendarną z soft pity od losowania 65 i hard pity w 80 porównuje wyniki z oczekiwaną średnią i przedziałem ufności 95%.",
+  "features": [
+    "W 100% wirtualna pula 12 oryginalnych kart fantasy w stopniach Zwykła, Rzadka, Epicka i Legendarna bez prawdziwych pieniędzy i hazardu",
+    "Swobodna edycja bazowych szans rzadkości z automatycznym dopełnianiem do 100,00% oraz trzy gotowe profile statystyczne",
+    "Przełącznik gwarancji Epickiej+ co 10 losowań, próg hard pity i liniowa krzywa soft pity z podglądem wykresu SVG na żywo",
+    "Natychmiastowe otwarcia 1x, 10x i 100x oparte na 53-bitowym window.crypto.getRandomValues() z kodeksem kolekcji 12 kart",
+    "Bieżące porównanie obserwacji z teorią, 95% przedział ufności Wilsona oraz lokalny eksport danych do CSV i TXT"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tryby Otwierania",
+      "value": "Serie 1x, 10x i 100x paczek"
+    },
+    {
+      "label": "Domyślne Pity",
+      "value": "Soft od 65 (+6%) · Hard na 80"
+    },
+    {
+      "label": "Silnik Losowy",
+      "value": "53-bit Web Crypto CDF + łańcuch Markowa"
+    },
+    {
+      "label": "Koszt i Prywatność",
+      "value": "100% wirtualnie lokalnie · CSV i TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Wybierz gotowy profil lub ustaw cztery progi rzadkości",
+      "description": "Skorzystaj z profilu Standardowe Pity, Czysty Bernoulli lub Kolekcjoner albo wpisz własne wartości dla Legendarnej, Epickiej i Rzadkiej, a Zwykła wyrówna sumę do 100%."
+    },
+    {
+      "title": "Włącz krzywą soft pity, hard pity i gwarancję 10 otwarć",
+      "description": "Aktywuj regułę Epicka+ w 10 losowaniach, wybierz limit hard pity od 10 do 200 oraz próg startowy soft pity, obserwując przebieg krzywej na żywo."
+    },
+    {
+      "title": "Otwieraj paczki i porównuj statystyki z teorią",
+      "description": "Uruchamiaj losowania 1x, 10x lub 100x, odblokuj kodeks 12 kart, sprawdź 95% przedział ufności i pobierz raport w formacie CSV lub TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Testowanie szansy na kartę w grach niezależnych",
+      "description": "Projektanci sprawdzają tabele łupów w setkach wirtualnych losowań przed premierą, aby ocenić proporcje między czterema klasami rzadkości."
+    },
+    {
+      "title": "Kalkulator pity do wyważania systemów losowania",
+      "description": "Porównaj dokładnie, jak limit 80 otwarć i rampa od 65 obniżają oczekiwaną liczbę losowań ze 100,00 do 49,89 bez zmiany bazowej stawki 1,0%."
+    },
+    {
+      "title": "Rozkład prawdopodobieństwa na lekcjach matematyki",
+      "description": "Nauczyciele omawiają rozkład geometryczny, wariancję dwumianową i prawo wielkich liczb, zestawiając serie 10 paczek z próbami po 500 losowań."
+    },
+    {
+      "title": "Analiza krzywej soft pity i redukcji wariancji",
+      "description": "Uczniowie widzą na liczbach, jak rosnąca krzywa zmniejsza odchylenie standardowe z 99,50 do 23,49 losowań i usuwa nieskończone serie pecha."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jak symulator paczek wylicza efektywną oczekiwaną liczbę otwarć?",
+      "answer": "Efektywna wartość oczekiwana powstaje przez dokładne rozwiązanie skończonego łańcucha Markowa opisanego licznikiem pity. Suma iloczynów k i prawdopodobieństwa pierwszego trafienia Legendarnej dokładnie w losowaniu k daje E[T], a odwrotność 1 / E[T] to skonsolidowana szansa."
+    },
+    {
+      "question": "Czym różni się krzywa soft pity od licznika hard pity?",
+      "answer": "Licznik hard pity wymusza 100% szansy na kartę Legendarną dopiero przy sztywnym limicie, na przykład na 80. losowaniu, natomiast krzywa soft pity podnosi prawdopodobieństwo wcześniej, jak +6% na losowanie od 65., wygładzając rozkład wyników."
+    },
+    {
+      "question": "Jak gwarancja 10 losowań zmienia szansę na kartę w długim okresie?",
+      "answer": "Gwarancja 10 losowań podnosi dziesiąty kolejny wynik Zwykły lub Rzadki do Epickiej przy niezmienionej szansie na Legendarną. W długiej serii lekko zwiększa to udział kart Epickich i proporcjonalnie zmniejsza Zwykłe oraz Rzadkie."
+    },
+    {
+      "question": "Dlaczego rozkład prawdopodobieństwa z małej próby odbiega od teorii?",
+      "answer": "Naturalna wariancja losowa sprawia, że krótkie serie po 10 lub 100 paczek wyraźnie wahają się wokół wartości oczekiwanej. Wraz ze wzrostem liczby losowań 95% przedział ufności Wilsona zawęża się, a wyniki zbliżają do teorii."
+    },
+    {
+      "question": "Czy ten kalkulator pity używa prawdziwych pieniędzy lub grafik z prawami autorskimi?",
+      "answer": "To edukacyjne narzędzie probabilistyczne korzysta wyłącznie z 12 autorskich wirtualnych kart fantasy bez żadnych płatności, hazardu ani grafik firm trzecich. Każde otwarcie służy wyłącznie nauce statystyki."
+    },
+    {
+      "question": "W jaki sposób generowane są losowania i czy dane trafiają na serwer?",
+      "answer": "Każde otwarcie pobiera 53 bity entropii z window.crypto.getRandomValues(), stosuje dyskretną inwersję dystrybuanty i aktualizuje stan pity całkowicie w pamięci przeglądarki bez przesyłania jakichkolwiek danych do sieci."
+    }
+  ],
+  "guide": {
+    "title": "Przewodnik: Szansa na Kartę, Krzywa Soft Pity i Wartość Oczekiwana",
+    "intro": "Rzetelna ocena szansy na kartę wymaga rozróżnienia między bazowym procentem a efektywną stopą wynikającą z liczników pity. Poniższe tabele zestawiają dokładne wartości oczekiwane dla niezależnych prób Bernoulliego oraz modeli z gwarancją.",
+    "oddsTableTitle": "Porównanie Teoretyczne: Losowania Bez Pity vs. Soft i Hard Pity",
+    "colMechanic": "Mechanika Losowania",
+    "colBaseRate": "Bazowa Legendarna",
+    "colPityTrigger": "Próg Pity",
+    "colExpectedPulls": "Oczekiwane Losowania (Efektywnie)",
+    "colWorstCase": "Odchylenie i Górny Limit",
+    "mechanics": {
+      "bernoulli": "Czysty Niezależny Bernoulli (Bez Pity)",
+      "hardOnly": "Tylko Licznik Hard Pity",
+      "softHard": "Krzywa Soft Pity + Hard Pity (Domyślne)",
+      "generous": "Model Kolekcjonerski z Wysoką Szansą"
+    },
+    "compareTitle": "Niezależne Próby Bernoulliego vs. Systemy Soft i Hard Pity",
+    "compareIntro": "Wybór między bezpamięciowym losowaniem a licznikami stanu radykalnie zmienia rozrzut wyników, mimo że oba systemy startują dokładnie z tej samej bazy 1,0%.",
+    "compareColDimension": "Wymiar Matematyczny",
+    "compareColBernoulli": "Niezależny Bernoulli (Bez Pity)",
+    "compareColPity": "System Soft Pity + Hard Pity",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Oczekiwany Koszt",
+        "bernoulli": "Wynosi średnią geometryczną 1 / p (100,00 losowań dla 1,0%) i nie maleje po nietrafionych próbach.",
+        "pity": "Spada do 49,89 losowań (efektywnie 2,00%) dzięki soft pity od 65 (+6%/los) i hard pity na 80."
+      },
+      "variance": {
+        "label": "Wariancja i Ryzyko Ogona",
+        "bernoulli": "Duży rozrzut (SD 99,50) bez górnej granicy; 1% serii nadal przekracza 459 losowań bez trafienia.",
+        "pity": "Zwarty rozrzut (SD 23,49) ze sztywnym sufitem 80 losowań eliminującym skrajne passy pecha."
+      },
+      "fairness": {
+        "label": "Odczuwalna Uczciwość",
+        "bernoulli": "Prosta zasada bez pamięci, ale długie puste serie wydają się surowe i nieprzewidywalne.",
+        "pity": "Widoczny postęp i gwarantowany limit zapewniają przejrzystość przy zachowaniu wczesnych trafień."
+      }
+    },
+    "algorithmTitle": "Dyskretna Inwersja CDF i Silnik Pity Markowa",
+    "algorithmBody": "Każde losowanie wyznacza bieżący stan pity, buduje 53-bitową liczbę równomierną z przedziału [0, 1) i wykonuje dyskretną inwersję dystrybuanty. Średnie teoretyczne i 95% przedziały Wilsona wynikają wprost z dokładnej funkcji przeżycia.",
+    "privacyTitle": "Lokalny CSPRNG w Przeglądarce i Zero Wysyłania",
+    "privacyBody": "Wszystkie otwarcia korzystają z window.crypto.getRandomValues() bezpośrednio w przeglądarce bez zapytań do serwera, bez wysyłania danych, bez prawdziwych pieniędzy i z w 100% oryginalnymi wirtualnymi kartami do nauki statystyki.",
+    "relatedToolsPrompt": "Poznaj powiązane narzędzia rachunku prawdopodobieństwa i kart:",
+    "linkProbability": "Kalkulator Prawdopodobieństwa",
+    "linkBinomial": "Kalkulator Rozkładu Dwumianowego",
+    "linkHypergeometric": "Kalkulator Rozkładu Hipergeometrycznego",
+    "linkRandomCard": "Generator Losowych Kart"
+  },
+  "ui": {
+    "virtualDisclaimer": "W 100% wirtualny symulator prawdopodobieństwa oryginalnych kart fantasy — zero prawdziwych pieniędzy, zero hazardu, wyłącznie lokalne obliczenia.",
+    "presetsHeading": "Profile Symulacji",
+    "presets": {
+      "standard": "Standardowe Pity (1% / 65–80)",
+      "bernoulli": "Bez Pity (1% Czyste)",
+      "generous": "Kolekcjoner (3% / 36–50)"
+    },
+    "ratesHeading": "Bazowe Szanse Rzadkości",
+    "commonAutoHint": "Szansa karty Zwykłej dopasowuje się automatycznie, aby suma czterech progów zawsze wynosiła 100,00%.",
+    "pityHeading": "Reguły Pity i Gwarancji",
+    "tenPullGuaranteeLabel": "Gwarancja Epickiej+ co 10 Losowań",
+    "tenPullGuaranteeHint": "Zapewnia co najmniej kartę Epicką po 9 kolejnych otwarciach Zwykłych lub Rzadkich.",
+    "hardPityLabel": "Licznik Hard Pity",
+    "hardPityHint": "Wymusza 100% szansy na Legendarną w progu limitu, jeśli wcześniej nie wypadła.",
+    "hardPityThresholdLabel": "Limit hard pity (losowania)",
+    "softPityLabel": "Rosnąca Krzywa Soft Pity",
+    "softPityHint": "Dodaje dodatkową szansę na Legendarną w każdym kolejnym losowaniu od progu startu.",
+    "softPityStartLabel": "Start soft pity (losowanie)",
+    "softPityStepLabel": "Wzrost na losowanie (%)",
+    "pityCurveTitle": "Krzywa Szansy na Legendarną",
+    "pityCurveAria": "Wykres liniowy szansy trafienia Legendarnej karty według licznika pity",
+    "nextPullRateShort": "Nast.: {rate}",
+    "open1Button": "Otwórz 1 Paczkę",
+    "open10Button": "Otwórz 10 Paczek",
+    "open100Button": "Symuluj 100",
+    "resetButton": "Resetuj",
+    "statTotalPulls": "Wszystkie Losowania",
+    "statLegPity": "Pity Legendarnej",
+    "statNextLegRate": "Nast. Legendarna",
+    "statEpicPity": "Licznik 10x",
+    "pityStatusBase": "Aktywna bazowa szansa",
+    "pityStatusSoft": "Aktywny wzrost soft pity",
+    "pityStatusHard": "Następne losowanie gwarantuje Legendarną!",
+    "stageHeading": "Ostatnie Otwarcie",
+    "stageBatchHint": "Wyświetlono {count} losowań",
+    "stageBatch100Hint": "Zasymulowano 100 · {shown} najlepszych kart",
+    "emptyStage": "Wybierz profil lub dostosuj reguły pity po lewej, a następnie kliknij Otwórz 1, Otwórz 10 lub Symuluj 100.",
+    "badgeNew": "NOWA",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Wyniki vs. Teoria i 95% PU",
+    "metricExpectedPulls": "Teoria E[T] (Efekt.)",
+    "metricStdDev": "Teoria SD (Losowania)",
+    "metricObservedAvg": "Śr. Losowań / Legend.",
+    "colRarity": "Rzadkość",
+    "colEffectiveTheory": "Efektywna Teoria",
+    "colObserved": "Zaobserwowane",
+    "colExpectedCount": "Oczekiwane",
+    "colCi95": "95% PU Wilsona",
+    "ciFootnote": "Zielone przedziały obejmują efektywną stopę teoretyczną; uruchom 100+ losowań, aby zobaczyć działanie prawa wielkich liczb.",
+    "codexHeading": "Kodeks Oryginalnych Kart Fantasy",
+    "codexLocked": "Nieodkryta",
+    "copyButton": "Kopiuj",
+    "copied": "Skopiowano!",
+    "exportTxt": "Eksportuj TXT",
+    "exportCsv": "Eksportuj CSV",
+    "txtSummaryHeader": "Symulacja Paczek — {pulls} losowań · Kodeks {collected}/{totalCards}",
+    "txtConfigLine": "Bazowe szanse: Legendarna {leg}% · Epicka {epic}% · Rzadka {rare}% · Zwykła {common}%",
+    "csvRarity": "Rzadkość",
+    "csvBaseRate": "Bazowa Szansa (%)",
+    "csvEffectiveRate": "Efektywna Teoria (%)",
+    "csvObservedCount": "Zaobserwowane",
+    "csvObservedRate": "Wynik (%)",
+    "csvExpectedCount": "Oczekiwane",
+    "csvCiLow": "95% PU Dół (%)",
+    "csvCiHigh": "95% PU Góra (%)",
+    "rarity": {
+      "legendary": "Legendarna",
+      "epic": "Epicka",
+      "rare": "Rzadka",
+      "common": "Zwykła"
+    },
+    "cards": {
+      "starforgedDragon": "Gwiezdny Smok",
+      "dawnlightPhoenix": "Feniks Świtu",
+      "chronicleSovereign": "Władca Kronik",
+      "stormweaverKnight": "Rycerz Burzy",
+      "frostspireMage": "Mag Iglicy Mrozu",
+      "shadowveilRanger": "Zwiadowca Cienia",
+      "emeraldGuardian": "Szmaragdowy Strażnik",
+      "sunbladePaladin": "Paladyn Ostrza Słońca",
+      "cinderAlchemist": "Alchemik Żaru",
+      "oakwoodScout": "Tropiciel Dębiny",
+      "stonewallSquire": "Giermek Murów",
+      "brookstoneHerbalist": "Zielarz znad Potoku"
+    }
+  }
+}

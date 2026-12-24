@@ -1,0 +1,245 @@
+{
+  "name": "Simulador de Pacotes",
+  "summary": "Simule aberturas de cartas virtuais de fantasia com taxas de drop ajustáveis, curva soft pity, contador hard pity, garantia de 10 giros e intervalos de confiança de 95%.",
+  "seoKeywords": {
+    "primary": "simulador de pacotes",
+    "secondary": [
+      "calculadora de pity",
+      "taxa de drop",
+      "curva soft pity",
+      "probabilidade de cartas"
+    ]
+  },
+  "meta": {
+    "title": "Simulador de Pacotes — Probabilidade de Cartas e Pity",
+    "description": "Simulador de pacotes gratuito com taxa de drop ajustável, curva soft pity e hard pity. Compare resultados com a teoria e intervalo de 95% no navegador."
+  },
+  "title": "Simulador de Pacotes",
+  "subtitle": "Configure taxas virtuais de raridade, regras de soft e hard pity e garantia de 10 pacotes para testar sorteios de cartas de fantasia e comparar resultados com a teoria.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Simulador de Pacotes",
+    "howTo": "Como Configurar a Taxa de Drop e o Pity",
+    "useCases": "Usos da Calculadora de Pity e Probabilidade de Cartas",
+    "faq": "Perguntas Frequentes sobre o Simulador de Pacotes"
+  },
+  "directAnswer": "Um simulador de pacotes modela aberturas virtuais de cartas de fantasia localmente no navegador com Web Crypto, taxas editáveis e contadores de soft ou hard pity. Partindo de 1,0% lendário base com soft pity no giro 65 e hard pity em 80, compara resultados reais com a expectativa teórica e intervalos de confiança de 95%.",
+  "features": [
+    "Coleção 100% virtual de 12 cartas originais de fantasia nos níveis Comum, Raro, Épico e Lendário, sem dinheiro real nem apostas",
+    "Controle personalizado das taxas de raridade com normalização automática para 100,00% e 3 modelos prontos de estudo",
+    "Garantia de Épico+ a cada 10 aberturas, contador de hard pity configurável e rampa linear de soft pity com gráfico SVG ao vivo",
+    "Simulações instantâneas de 1x, 10x e 100x usando window.crypto.getRandomValues() de 53 bits com álbum de coleção",
+    "Comparação em tempo real entre taxa observada, expectativa teórica, intervalo de confiança de Wilson de 95% e exportação CSV/TXT"
+  ],
+  "quickFacts": [
+    {
+      "label": "Modos de Abertura",
+      "value": "Lotes de 1x, 10x e 100x pacotes"
+    },
+    {
+      "label": "Pity Padrão",
+      "value": "Soft em 65 (+6%) · Hard em 80"
+    },
+    {
+      "label": "Motor Aleatório",
+      "value": "Web Crypto 53 bits + cadeia de Markov"
+    },
+    {
+      "label": "Custo e Privacidade",
+      "value": "100% virtual e local · CSV e TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Escolha um modelo ou ajuste as quatro taxas",
+      "description": "Use Pity Padrão, Bernoulli Puro ou Colecionador, ou informe taxas de Lendário, Épico e Raro enquanto Comum completa 100%."
+    },
+    {
+      "title": "Ative a curva de soft pity, hard pity e garantia de 10x",
+      "description": "Habilite Épico+ em 10 giros, defina o teto hard pity entre 10 e 200 e acompanhe o gráfico de chance ao vivo."
+    },
+    {
+      "title": "Abra pacotes e compare o resultado com a teoria",
+      "description": "Execute lotes de 1, 10 ou 100 giros para completar o códice de 12 cartas, confira o intervalo de 95% e baixe CSV ou TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Análise de probabilidade de cartas em jogos indie",
+      "description": "Designers simulam centenas de aberturas virtuais para equilibrar frequências comuns, raras, épicas e lendárias antes do lançamento."
+    },
+    {
+      "title": "Calculadora de pity para modelagem de banners",
+      "description": "Meça como um teto em 80 ou rampa em 65 reduz a média esperada de 100,00 para 49,89 giros sem mudar a taxa base."
+    },
+    {
+      "title": "Experimentos de taxa de drop em aulas de estatística",
+      "description": "Professores mostram distribuições geométricas, variância binomial e a Lei dos Grandes Números comparando 10 giros com 500."
+    },
+    {
+      "title": "Estudo da curva soft pity e redução de variância",
+      "description": "Estudantes observam como a rampa crescente reduz o desvio padrão de 99,50 para 23,49 giros e corta sequências extremas."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como este simulador de pacotes calcula a média efetiva de aberturas?",
+      "answer": "A média efetiva resulta da cadeia de Markov finita do contador de pity. Somar k vezes a chance de obter Lendário no giro k gera E[T], e 1 / E[T] fornece a taxa consolidada."
+    },
+    {
+      "question": "Qual é a diferença entre a curva soft pity e o contador hard pity?",
+      "answer": "O hard pity força 100% Lendário num limite fixo como o giro 80, enquanto a curva soft pity eleva a chance antes do teto, como +6% por giro a partir do 65."
+    },
+    {
+      "question": "Como a garantia de 10 giros altera a probabilidade de cartas?",
+      "answer": "A garantia de 10 giros promove a décima tentativa seguida sem Épico ou Lendário para Épico sem tocar na taxa Lendária, elevando levemente a fatia Épica no longo prazo."
+    },
+    {
+      "question": "Por que a taxa de drop simulada diverge da teoria em poucas aberturas?",
+      "answer": "A variância amostral faz séries de 10 ou 100 pacotes oscilarem em torno da média teórica. Com centenas de giros o intervalo de Wilson de 95% estreita e converge."
+    },
+    {
+      "question": "Esta calculadora de pity envolve dinheiro real ou arte com direitos autorais?",
+      "answer": "As 12 cartas originais virtuais de fantasia funcionam sem dinheiro real, sem apostas e sem artes de terceiros; cada abertura serve somente para estudo probabilístico."
+    },
+    {
+      "question": "Como os sorteios aleatórios são gerados e meus dados são enviados?",
+      "answer": "Cada abertura lê 53 bits de window.crypto.getRandomValues(), executa inversão discreta acumulada e atualiza o pity na memória local do navegador sem enviar dados a servidores."
+    }
+  ],
+  "guide": {
+    "title": "Guia de Probabilidade de Cartas, Curva Soft Pity e Expectativa",
+    "intro": "Entender a probabilidade de cartas exige distinguir a taxa base anunciada da taxa consolidada gerada pelos contadores de pity. As tabelas a seguir comparam expectativas matemáticas exatas entre sorteios Bernoulli independentes e modelos com limite garantido.",
+    "oddsTableTitle": "Comparação Teórica: Sorteios Sem Pity vs. Soft e Hard Pity",
+    "colMechanic": "Mecânica de Abertura",
+    "colBaseRate": "Lendário Base",
+    "colPityTrigger": "Limiar de Pity",
+    "colExpectedPulls": "Média Esperada (Taxa Efetiva)",
+    "colWorstCase": "Desvio Padrão e Limite Máximo",
+    "mechanics": {
+      "bernoulli": "Bernoulli Independente Puro (Sem Pity)",
+      "hardOnly": "Apenas Contador Hard Pity",
+      "softHard": "Curva Soft Pity + Hard Pity (Padrão)",
+      "generous": "Modelo Colecionador de Alta Taxa"
+    },
+    "compareTitle": "Sorteios Bernoulli Independentes vs. Sistemas de Soft e Hard Pity",
+    "compareIntro": "Escolher entre tentativas independentes sem memória e contadores com estado muda drasticamente a dispersão dos resultados mesmo quando ambos começam na mesma taxa base de 1,0%.",
+    "compareColDimension": "Dimensão Matemática",
+    "compareColBernoulli": "Bernoulli Independente (Sem Pity)",
+    "compareColPity": "Sistema Soft Pity + Hard Pity",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Custo Esperado",
+        "bernoulli": "Segue a média geométrica 1 / p (100,00 giros a 1,0%), sem melhorar após tentativas sem sucesso.",
+        "pity": "Cai para 49,89 aberturas (2,00% efetivo) combinando soft pity no giro 65 com teto hard pity em 80."
+      },
+      "variance": {
+        "label": "Variância e Cauda Longa",
+        "bernoulli": "Alta dispersão (DP 99,50) e cauda infinita; 1% das sequências ultrapassam 459 aberturas sem Lendário.",
+        "pity": "Dispersão compacta (DP 23,49) com teto rígido em 80 giros, eliminando sequências extremas de azar."
+      },
+      "fairness": {
+        "label": "Justiça Percebida",
+        "bernoulli": "Matemática simples sem estado, porém longas secas geram frustração e imprevisibilidade elevada.",
+        "pity": "Progresso visível e limite máximo previsível preservam surpresas antecipadas com proteção garantida."
+      }
+    },
+    "algorithmTitle": "Inversão Discreta de CDF e Motor de Pity de Markov",
+    "algorithmBody": "Cada abertura avalia o estado atual de pity, gera um valor uniforme de 53 bits em [0, 1) e aplica inversão discreta acumulada. Médias teóricas e intervalos de confiança de Wilson de 95% são calculados diretamente pela função de sobrevivência exata.",
+    "privacyTitle": "CSPRNG Local no Navegador e Fronteira Sem Envio",
+    "privacyBody": "Todos os sorteios utilizam window.crypto.getRandomValues() localmente no seu navegador, sem chamadas de servidor, sem upload de dados, sem transações financeiras e com cartas virtuais 100% originais para fins educativos.",
+    "relatedToolsPrompt": "Explore ferramentas relacionadas de probabilidade e cartas aleatórias:",
+    "linkProbability": "Calculadora de Probabilidade",
+    "linkBinomial": "Calculadora de Distribuição Binomial",
+    "linkHypergeometric": "Calculadora Hipergeométrica",
+    "linkRandomCard": "Gerador de Cartas Aleatórias"
+  },
+  "ui": {
+    "virtualDisclaimer": "Simulador 100% virtual de cartas originais de fantasia — sem compras reais, sem apostas e com cálculo probabilístico totalmente local no navegador.",
+    "presetsHeading": "Modelos Prontos",
+    "presets": {
+      "standard": "Pity Padrão (1% / 65–80)",
+      "bernoulli": "Sem Pity (1% Puro)",
+      "generous": "Colecionador (3% / 36–50)"
+    },
+    "ratesHeading": "Taxas Base de Raridade",
+    "commonAutoHint": "A taxa Comum ajusta-se automaticamente para que as quatro raridades somem sempre 100,00%.",
+    "pityHeading": "Regras de Pity e Garantia",
+    "tenPullGuaranteeLabel": "Garantia Épico+ em 10 Giros",
+    "tenPullGuaranteeHint": "Garante ao menos uma carta Épica se 9 aberturas seguidas trouxerem apenas Comum ou Raro.",
+    "hardPityLabel": "Contador de Hard Pity",
+    "hardPityHint": "Força 100% de chance Lendária ao atingir o limite se nenhuma aparecer antes.",
+    "hardPityThresholdLabel": "Limite de hard pity (giros)",
+    "softPityLabel": "Curva Crescente de Soft Pity",
+    "softPityHint": "Soma chance extra de Lendário a cada giro a partir do limiar inicial.",
+    "softPityStartLabel": "Giro inicial do soft pity",
+    "softPityStepLabel": "Aumento por giro (%)",
+    "pityCurveTitle": "Curva Lendária por Giro",
+    "pityCurveAria": "Gráfico de linha da probabilidade Lendária por giro ao longo do contador de pity",
+    "nextPullRateShort": "Próx.: {rate}",
+    "open1Button": "Abrir 1 Pacote",
+    "open10Button": "Abrir 10 Pacotes",
+    "open100Button": "Simular 100",
+    "resetButton": "Reiniciar",
+    "statTotalPulls": "Total de Giros",
+    "statLegPity": "Pity Lendário",
+    "statNextLegRate": "Próx. Lendário",
+    "statEpicPity": "Contador 10x",
+    "pityStatusBase": "Taxa base ativa",
+    "pityStatusSoft": "Rampa de soft pity ativa",
+    "pityStatusHard": "Próximo giro com Lendário garantido!",
+    "stageHeading": "Última Abertura",
+    "stageBatchHint": "Exibindo {count} giros",
+    "stageBatch100Hint": "100 simulados · {shown} destaques principais",
+    "emptyStage": "Escolha um modelo ou personalize as regras de pity à esquerda e clique em Abrir 1, Abrir 10 ou Simular 100.",
+    "badgeNew": "NOVA",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Observado vs. Teoria e IC 95%",
+    "metricExpectedPulls": "Teoria E[T] (Taxa Ef.)",
+    "metricStdDev": "Desvio Padrão Teórico",
+    "metricObservedAvg": "Média Obs. / Lendário",
+    "colRarity": "Raridade",
+    "colEffectiveTheory": "Teoria Efetiva",
+    "colObserved": "Observado",
+    "colExpectedCount": "Esperado",
+    "colCi95": "IC Wilson 95%",
+    "ciFootnote": "Intervalos verdes contêm a taxa teórica efetiva; simule 100+ giros para ver a Lei dos Grandes Números estreitar a faixa de 95%.",
+    "codexHeading": "Códice de Cartas Originais de Fantasia",
+    "codexLocked": "Não descoberta",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "txtSummaryHeader": "Simulação de Pacotes — {pulls} giros totais · Códice {collected}/{totalCards}",
+    "txtConfigLine": "Taxas base: Lendário {leg}% · Épico {epic}% · Raro {rare}% · Comum {common}%",
+    "csvRarity": "Raridade",
+    "csvBaseRate": "Taxa Base (%)",
+    "csvEffectiveRate": "Teoria Efetiva (%)",
+    "csvObservedCount": "Observado",
+    "csvObservedRate": "Taxa Observada (%)",
+    "csvExpectedCount": "Esperado",
+    "csvCiLow": "IC 95% Mín (%)",
+    "csvCiHigh": "IC 95% Máx (%)",
+    "rarity": {
+      "legendary": "Lendário",
+      "epic": "Épico",
+      "rare": "Raro",
+      "common": "Comum"
+    },
+    "cards": {
+      "starforgedDragon": "Dragão Forjado nas Estrelas",
+      "dawnlightPhoenix": "Fênix da Alvorada",
+      "chronicleSovereign": "Soberano das Crônicas",
+      "stormweaverKnight": "Cavaleiro Tecelão de Raios",
+      "frostspireMage": "Mago da Torre Gélida",
+      "shadowveilRanger": "Patrulheiro do Véu Sombrio",
+      "emeraldGuardian": "Guardião Esmeralda",
+      "sunbladePaladin": "Paladino Lâmina Solar",
+      "cinderAlchemist": "Alquimista das Brasas",
+      "oakwoodScout": "Batedor do Carvalho",
+      "stonewallSquire": "Escudeiro da Muralha",
+      "brookstoneHerbalist": "Herbalista do Riacho"
+    }
+  }
+}

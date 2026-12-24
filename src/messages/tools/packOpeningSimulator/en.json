@@ -1,0 +1,245 @@
+{
+  "name": "Pack Opening Simulator",
+  "summary": "Simulate virtual fantasy card pack drops with customizable rarity rates, soft and hard pity curves, 10-pull guarantees, and 95% confidence interval analytics.",
+  "seoKeywords": {
+    "primary": "pack opening simulator",
+    "secondary": [
+      "pity system calculator",
+      "drop rate simulator",
+      "card pack odds",
+      "soft pity curve"
+    ]
+  },
+  "meta": {
+    "title": "Pack Opening Simulator — Card Pack Odds & Pity Curve",
+    "description": "Free pack opening simulator with custom rarity tiers, soft pity curve, and hard pity counter. Test card pack odds and 95% confidence intervals locally online."
+  },
+  "title": "Pack Opening Simulator",
+  "subtitle": "Configure virtual rarity drop rates, soft and hard pity rules, and 10-pull guarantees to simulate fantasy card packs and compare observed pulls against exact probability theory.",
+  "sectionTitles": {
+    "quickFacts": "Pack Opening Simulator Specifications",
+    "howTo": "How to Configure This Drop Rate Simulator",
+    "useCases": "Card Pack Odds & Pity System Calculator Uses",
+    "faq": "Pack Opening Simulator Frequently Asked Questions"
+  },
+  "directAnswer": "A pack opening simulator models virtual fantasy card pulls using browser-local Web Crypto randomness, configurable drop rates, and soft or hard pity counters. Starting from a 1.0% base legendary rate with soft pity at pull 65 and hard pity at 80, this tool compares simulated pulls against exact theoretical expectations and 95% confidence intervals.",
+  "features": [
+    "100% virtual original fantasy card pool across Common, Rare, Epic, and Legendary tiers with zero real-money transactions",
+    "Custom drop-rate sliders and presets with automatic 100% normalization plus 10-pull Epic-or-higher guarantee toggle",
+    "Configurable soft pity linear ramp and hard pity counter with a live SVG probability curve preview",
+    "Instant 1x, 10x, and 100x pack simulation powered by 53-bit window.crypto.getRandomValues() randomness",
+    "Real-time observed vs. theoretical rate comparison with 95% Wilson confidence intervals, collection codex, and CSV/TXT export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Batch Modes",
+      "value": "1x, 10x, and 100x pulls"
+    },
+    {
+      "label": "Default Pity",
+      "value": "Soft at 65 (+6%) · Hard at 80"
+    },
+    {
+      "label": "Random Engine",
+      "value": "53-bit Web Crypto CDF + Markov pity"
+    },
+    {
+      "label": "Cost & Privacy",
+      "value": "100% virtual & browser-local · CSV/TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose a preset or set custom rarity percentages",
+      "description": "Start with the Standard Pity, Pure Bernoulli, or High-Rate Collector preset, or enter your own Legendary, Epic, and Rare rates while Common adjusts automatically to 100%."
+    },
+    {
+      "title": "Configure soft pity, hard pity, and 10-pull guarantees",
+      "description": "Toggle the 10-pull Epic+ rule, set a hard pity cap between 10 and 200 pulls, and enable a linear soft pity ramp while inspecting the live probability curve."
+    },
+    {
+      "title": "Open packs and compare observed vs. expected odds",
+      "description": "Run 1x, 10x, or 100x pulls to unlock the 12-card fantasy codex, check whether observed rates fall inside the 95% confidence interval, and export CSV or TXT reports."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Card pack odds testing for indie games",
+      "description": "Game designers test loot table balance across hundreds of simulated draws to confirm how common, rare, epic, and legendary frequencies behave before launch."
+    },
+    {
+      "title": "Pity system calculator for banner modeling",
+      "description": "Compare how adding a hard cap at pull 80 or a linear boost at pull 65 shifts consolidated expected pulls from 100.0 down to 49.89 without altering the base rate."
+    },
+    {
+      "title": "Drop rate simulator for probability classrooms",
+      "description": "Teachers demonstrate geometric distributions, binomial variance, and the Law of Large Numbers by contrasting 10-pull streaks against 500-pull sessions."
+    },
+    {
+      "title": "Soft pity curve study & variance analysis",
+      "description": "Students visualize how an increasing probability ramp compresses standard deviation from 99.50 pulls down to 23.49 pulls and eliminates unbounded bad-luck tails."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a pack opening simulator compute effective expected pulls?",
+      "answer": "Effective expected pulls come from evaluating the finite absorbing Markov chain defined by the pity counter. Summing k times the probability of hitting a Legendary on exact pull k yields E[T], and taking 1 divided by E[T] gives the consolidated rate."
+    },
+    {
+      "question": "What is the difference between a soft pity curve and a hard pity counter?",
+      "answer": "A hard pity counter forces a 100% Legendary hit on a fixed pull limit such as pull 80, whereas a soft pity curve begins raising the single-pull probability earlier, such as +6% per pull from pull 65 onward, smoothing outcomes before the cap."
+    },
+    {
+      "question": "How does the 10-pull Epic guarantee change card pack odds?",
+      "answer": "Enabling the 10-pull guarantee upgrades the 10th consecutive Common or Rare pull into an Epic while preserving Legendary probability. Over many trials, this renewal cap raises the effective Epic share slightly and trims Common and Rare shares proportionally."
+    },
+    {
+      "question": "Why do simulated drop rates diverge from theoretical odds on small batches?",
+      "answer": "Random sampling variance causes short runs of 10 or 100 pulls to fluctuate naturally around theoretical expectations. As total pulls grow, the 95% Wilson confidence interval narrows and observed frequencies converge toward the theoretical rate."
+    },
+    {
+      "question": "Does this drop rate simulator involve real money or copyrighted cards?",
+      "answer": "This educational probability tool runs strictly with 12 original virtual fantasy cards and zero real-money purchases, wagers, or third-party artwork. Every draw exists solely to illustrate mathematical distributions and pity state machines."
+    },
+    {
+      "question": "How are random pulls generated and is simulation data uploaded?",
+      "answer": "Every pull reads 53 bits of entropy from window.crypto.getRandomValues(), maps it through discrete cumulative probability inversion, and updates the pity state machine entirely in browser memory with zero server uploads."
+    }
+  ],
+  "guide": {
+    "title": "Card Pack Odds, Soft Pity Curve & Expectation Reference",
+    "intro": "Understanding card pack odds requires separating the headline base rate from the consolidated rate produced by pity counters. The tables below compare exact mathematical expectations across independent Bernoulli draws and bounded pity models.",
+    "oddsTableTitle": "Independent Draws vs. Soft & Hard Pity Expectation Comparison",
+    "colMechanic": "Pull Mechanic",
+    "colBaseRate": "Base Legendary",
+    "colPityTrigger": "Pity Threshold",
+    "colExpectedPulls": "Expected Pulls (Eff. Rate)",
+    "colWorstCase": "SD & Worst-Case Bound",
+    "mechanics": {
+      "bernoulli": "Pure Independent Bernoulli (No Pity)",
+      "hardOnly": "Hard Pity Counter Only",
+      "softHard": "Soft Pity Ramp + Hard Pity (Default)",
+      "generous": "High-Rate Collector Model"
+    },
+    "compareTitle": "Independent Bernoulli Draws vs. Soft/Hard Pity Systems",
+    "compareIntro": "Choosing between memoryless random draws and state-tracked pity counters dramatically changes player variance even when both start at the exact same 1.0% base rate.",
+    "compareColDimension": "Mathematical Dimension",
+    "compareColBernoulli": "Independent Bernoulli (No Pity)",
+    "compareColPity": "Soft Pity + Hard Pity System",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Expected Cost",
+        "bernoulli": "Follows the geometric mean 1 / p (100.0 pulls at 1.0% base rate), never improving after misses.",
+        "pity": "Drops sharply to 49.89 pulls (2.00% effective rate) with soft pity at 65 and hard pity at 80."
+      },
+      "variance": {
+        "label": "Variance & Tail Risk",
+        "bernoulli": "High spread (SD 99.50) with an unbounded unlucky tail; 1% of runs still exceed 459 pulls.",
+        "pity": "Compact spread (SD 23.49) with a strict finite ceiling at 80 pulls, eliminating extreme droughts."
+      },
+      "fairness": {
+        "label": "Perceived Fairness",
+        "bernoulli": "Simple memoryless math, yet long dry streaks feel punishing and unpredictable.",
+        "pity": "Predictable worst-case ceiling keeps outcomes transparent while preserving early surprise hits."
+      }
+    },
+    "algorithmTitle": "Discrete CDF Inversion & Markov Pity Engine",
+    "algorithmBody": "Each simulated pull evaluates the active pity state, constructs a 53-bit uniform value in [0, 1), and applies discrete cumulative probability inversion. Expected pulls and 95% Wilson confidence intervals are computed directly from exact survival probabilities.",
+    "privacyTitle": "Browser-Local CSPRNG & Zero-Upload Boundary",
+    "privacyBody": "All card draws use window.crypto.getRandomValues() directly inside your browser with zero backend calls, zero data uploads, zero real-money transactions, and 100% original virtual fantasy cards for educational exploration.",
+    "relatedToolsPrompt": "Explore related probability and random card tools:",
+    "linkProbability": "Probability Calculator",
+    "linkBinomial": "Binomial Distribution Calculator",
+    "linkHypergeometric": "Hypergeometric Calculator",
+    "linkRandomCard": "Random Card Generator"
+  },
+  "ui": {
+    "virtualDisclaimer": "100% virtual original fantasy card probability simulator — zero real-money purchases, zero gambling, and browser-local math only.",
+    "presetsHeading": "Simulation Presets",
+    "presets": {
+      "standard": "Standard Pity (1% / 65–80)",
+      "bernoulli": "No Pity (1% Pure)",
+      "generous": "Collector (3% / 36–50)"
+    },
+    "ratesHeading": "Base Rarity Drop Rates",
+    "commonAutoHint": "Common rate adjusts automatically so all four rarity tiers always total 100.00%.",
+    "pityHeading": "Pity & Guarantee Rules",
+    "tenPullGuaranteeLabel": "10-Pull Epic+ Guarantee",
+    "tenPullGuaranteeHint": "Guarantees at least an Epic card if 9 consecutive pulls yield only Common or Rare.",
+    "hardPityLabel": "Hard Pity Counter",
+    "hardPityHint": "Forces a 100% Legendary hit on the threshold pull if none appeared earlier.",
+    "hardPityThresholdLabel": "Hard pity threshold (pulls)",
+    "softPityLabel": "Soft Pity Increasing Curve",
+    "softPityHint": "Adds extra Legendary probability on every pull starting from the soft pity threshold.",
+    "softPityStartLabel": "Soft pity start pull",
+    "softPityStepLabel": "Rate boost per pull (%)",
+    "pityCurveTitle": "Single-Pull Legendary Curve",
+    "pityCurveAria": "Line chart showing single-pull Legendary probability across the pity counter",
+    "nextPullRateShort": "Next: {rate}",
+    "open1Button": "Open 1 Pack",
+    "open10Button": "Open 10 Packs",
+    "open100Button": "Simulate 100",
+    "resetButton": "Reset",
+    "statTotalPulls": "Total Pulls",
+    "statLegPity": "Legendary Pity",
+    "statNextLegRate": "Next Legendary",
+    "statEpicPity": "10-Pull Counter",
+    "pityStatusBase": "Base drop rate active",
+    "pityStatusSoft": "Soft pity ramp active",
+    "pityStatusHard": "Next pull guaranteed Legendary!",
+    "stageHeading": "Latest Pack Reveal",
+    "stageBatchHint": "Showing {count} pulls",
+    "stageBatch100Hint": "100 simulated · top {shown} highlights",
+    "emptyStage": "Choose a preset or customize your pity rules, then click Open 1 Pack, Open 10 Packs, or Simulate 100 to inspect drops.",
+    "badgeNew": "NEW",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Observed vs. Theoretical & 95% CI",
+    "metricExpectedPulls": "Theory E[T] (Eff. Rate)",
+    "metricStdDev": "Theory Std Dev (Pulls)",
+    "metricObservedAvg": "Observed Pulls / Leg.",
+    "colRarity": "Rarity",
+    "colEffectiveTheory": "Effective Theory",
+    "colObserved": "Observed",
+    "colExpectedCount": "Expected",
+    "colCi95": "95% Wilson CI",
+    "ciFootnote": "Green intervals contain the theoretical effective rate; run 100+ pulls to watch the Law of Large Numbers narrow the 95% confidence band.",
+    "codexHeading": "Original Fantasy Card Codex",
+    "codexLocked": "Undiscovered",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "txtSummaryHeader": "Pack Opening Simulation — {pulls} total pulls · Codex {collected}/{totalCards}",
+    "txtConfigLine": "Base rates: Legendary {leg}% · Epic {epic}% · Rare {rare}% · Common {common}%",
+    "csvRarity": "Rarity",
+    "csvBaseRate": "Base Rate (%)",
+    "csvEffectiveRate": "Effective Theory (%)",
+    "csvObservedCount": "Observed Count",
+    "csvObservedRate": "Observed Rate (%)",
+    "csvExpectedCount": "Expected Count",
+    "csvCiLow": "95% CI Low (%)",
+    "csvCiHigh": "95% CI High (%)",
+    "rarity": {
+      "legendary": "Legendary",
+      "epic": "Epic",
+      "rare": "Rare",
+      "common": "Common"
+    },
+    "cards": {
+      "starforgedDragon": "Starforged Dragon",
+      "dawnlightPhoenix": "Dawnlight Phoenix",
+      "chronicleSovereign": "Chronicle Sovereign",
+      "stormweaverKnight": "Stormweaver Knight",
+      "frostspireMage": "Frostspire Mage",
+      "shadowveilRanger": "Shadowveil Ranger",
+      "emeraldGuardian": "Emerald Guardian",
+      "sunbladePaladin": "Sunblade Paladin",
+      "cinderAlchemist": "Cinder Alchemist",
+      "oakwoodScout": "Oakwood Scout",
+      "stonewallSquire": "Stonewall Squire",
+      "brookstoneHerbalist": "Brookstone Herbalist"
+    }
+  }
+}

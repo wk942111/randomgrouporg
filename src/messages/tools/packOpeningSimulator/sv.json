@@ -1,0 +1,245 @@
+{
+  "name": "Kortpaket Simulator",
+  "summary": "Simulera virtuella fantasy-kortpaket med egna chanser, soft pity kurva, hard pity räknare, 10-dragningsgaranti och 95 % konfidensintervall lokalt i webbläsaren.",
+  "seoKeywords": {
+    "primary": "kortpaket simulator",
+    "secondary": [
+      "pity kalkylator",
+      "utfallssimulator",
+      "soft pity kurva",
+      "kortpaket sannolikhet"
+    ]
+  },
+  "meta": {
+    "title": "Kortpaket Simulator — Kortpaket Sannolikhet & Pity",
+    "description": "Gratis kortpaket simulator med anpassade chanser, soft pity kurva och hard pity räknare. Jämför dragningar lokalt med teori och 95 % konfidensintervall nu."
+  },
+  "title": "Kortpaket Simulator",
+  "subtitle": "Ställ in virtuella sällsynthetsnivåer, soft- och hard-pity-regler samt 10-dragningsgaranti för att simulera fantasykort och jämföra utfallet direkt mot exakt sannolikhetsteori.",
+  "sectionTitles": {
+    "quickFacts": "Kortpaket Simulator Specifikationer",
+    "howTo": "Så Konfigurerar Du Denna Utfallssimulator",
+    "useCases": "Användning för Pity Kalkylator & Kortpaket Sannolikhet",
+    "faq": "Vanliga Frågor om Kortpaket Simulator"
+  },
+  "directAnswer": "En kortpaket simulator modellerar virtuella dragningar av fantasykort lokalt i webbläsaren med Web Crypto-slump, anpassningsbara chanser och soft- eller hard-pity-räknare. Med 1,0 % baschans för Legendarisk, soft pity vid dragning 65 och hard pity vid 80 jämför verktyget simuleringar med exakta väntevärden och 95 % konfidensintervall.",
+  "features": [
+    "100 % virtuell samling med 12 egna fantasykort i Vanlig, Sällsynt, Episk och Legendarisk utan riktiga pengar eller spel om pengar",
+    "Anpassningsbara baschanser som automatiskt normaliseras till 100,00 % samt tre färdiga sannolikhetsprofiler",
+    "Valbar Episk+-garanti varje tionde dragning, justerbart hard-pity-tak och linjär soft pity kurva med live SVG-diagram",
+    "Direkta 1x-, 10x- och 100x-simuleringar drivna av 53-bitars window.crypto.getRandomValues() med komplett samlingskodex",
+    "Realtidsjämförelse mellan observerad andel, effektiv teori, 95 % Wilson-intervall samt lokal export till CSV och TXT"
+  ],
+  "quickFacts": [
+    {
+      "label": "Simuleringslägen",
+      "value": "1x, 10x och 100x paket per klick"
+    },
+    {
+      "label": "Standard-pity",
+      "value": "Soft vid 65 (+6 %) · Hard vid 80"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "53-bit Web Crypto CDF + Markovkedja"
+    },
+    {
+      "label": "Kostnad & Integritet",
+      "value": "100 % virtuell & lokal · CSV/TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj en förinställning eller ange egna procentsatser",
+      "description": "Börja med Standard-pity, Ren Bernoulli eller Samlare, eller fyll i egna procent för Legendarisk, Episk och Sällsynt medan Vanlig automatiskt summerar till 100 %."
+    },
+    {
+      "title": "Ställ in soft pity kurva, hard pity och 10-dragningsgaranti",
+      "description": "Aktivera regeln för Episk+ på 10 dragningar, ange hard-pity-gräns mellan 10 och 200 och följ hur den linjära kurvan förändras i diagrammet."
+    },
+    {
+      "title": "Öppna paket och jämför utfallet med teorin",
+      "description": "Kör 1, 10 eller 100 dragningar för att fylla kodexen med 12 kort, kontrollera 95 %-intervallet och exportera rapporter i CSV eller TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Testa kortpaket sannolikhet för indiespel och brädspel",
+      "description": "Spelutvecklare simulerar hundratals virtuella paket före lansering för att granska balansen mellan vanliga, sällsynta, episka och legendariska kort."
+    },
+    {
+      "title": "Pity kalkylator för rättvis balansering av droppnivåer",
+      "description": "Jämför exakt hur ett tak vid 80 dragningar eller en ramp från 65 sänker väntevärdet från 100,00 till 49,89 dragningar utan att ändra baschansen."
+    },
+    {
+      "title": "Utfallssimulator för undervisning i sannolikhetslära",
+      "description": "Lärare illustrerar geometrisk fördelning, binomial varians och de stora talens lag genom att ställa 10 dragningar mot sessioner på 500 dragningar."
+    },
+    {
+      "title": "Visualisera soft pity kurva och variansminskning",
+      "description": "Studenter ser tydligt hur en stigande sannolikhetskurva krymper standardavvikelsen från 99,50 ner till 23,49 dragningar och eliminerar oändliga oturssviter."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur beräknar en kortpaket simulator effektivt väntevärde?",
+      "answer": "Det effektiva väntevärdet beräknas exakt från den ändliga Markovkedja som pity-räknaren bildar. Summan av k gånger sannolikheten att få första Legendariska exakt på dragning k ger E[T], och 1 delat med E[T] är den samlade effektiva chansen."
+    },
+    {
+      "question": "Vad är skillnaden mellan soft pity kurva och hard pity räknare?",
+      "answer": "En hard pity räknare tvingar fram 100 % chans för Legendarisk vid en fast gräns som dragning 80, medan en soft pity kurva höjer chansen stegvis redan tidigare, exempelvis +6 % per dragning från 65, för en jämnare fördelning."
+    },
+    {
+      "question": "Hur påverkar 10-dragningsgarantin kortpaket sannolikhet på sikt?",
+      "answer": "Garantin var tionde dragning uppgraderar den tionde raka Vanliga eller Sällsynta dragningen till Episk medan den Legendariska chansen behålls oförändrad. Över många paket ökar Episk något medan Vanlig och Sällsynt minskar proportionellt."
+    },
+    {
+      "question": "Varför avviker en utfallssimulator från teorin vid få dragningar?",
+      "answer": "Slumpmässig urvalsvarians gör att korta serier på 10 eller 100 dragningar naturligt svänger kring väntevärdet. När antalet paket växer smalnar 95 % Wilson-intervallet av och utfallet närmar sig den teoretiska nivån."
+    },
+    {
+      "question": "Innehåller denna pity kalkylator riktiga pengar eller upphovsrättsskyddade kort?",
+      "answer": "Detta utbildningsverktyg använder uteslutande 12 egna virtuella fantasykort utan riktiga köp, utan vadslagning och utan bilder från tredje part. Varje öppning finns enbart för att demonstrera matematiska sannolikhetsmodeller."
+    },
+    {
+      "question": "Hur skapas slumpmässiga dragningar och laddas data upp?",
+      "answer": "Varje dragning läser 53 bitar entropi från window.crypto.getRandomValues(), tillämpar diskret kumulativ inversion och uppdaterar pity-tillståndet helt lokalt i webbläsarens minne utan någon serveruppladdning."
+    }
+  ],
+  "guide": {
+    "title": "Referens för Kortpaket Sannolikhet, Soft Pity Kurva & Väntevärde",
+    "intro": "Att förstå kortpaket sannolikhet kräver att man skiljer mellan den angivna baschansen och den sammanvägda effektiva chansen från pity-räknare. Tabellerna nedan jämför exakta väntevärden mellan oberoende Bernoulli-försök och begränsade pity-modeller.",
+    "oddsTableTitle": "Teoretisk Jämförelse: Utan Pity vs. Soft och Hard Pity",
+    "colMechanic": "Dragningsmekanik",
+    "colBaseRate": "Bas Legendarisk",
+    "colPityTrigger": "Pity-gräns",
+    "colExpectedPulls": "Väntevärde (Effektiv Chans)",
+    "colWorstCase": "SD & Övre Gräns",
+    "mechanics": {
+      "bernoulli": "Ren Oberoende Bernoulli (Utan Pity)",
+      "hardOnly": "Endast Hard Pity Räknare",
+      "softHard": "Soft Pity Kurva + Hard Pity (Standard)",
+      "generous": "Samlarmodell med Hög Chans"
+    },
+    "compareTitle": "Oberoende Bernoulli-dragningar vs. Soft- och Hard-Pity-system",
+    "compareIntro": "Valet mellan minneslösa dragningar och tillståndsbaserade pity-räknare förändrar spridningen dramatiskt även när båda systemen startar på exakt samma baschans 1,0 %.",
+    "compareColDimension": "Matematisk Dimension",
+    "compareColBernoulli": "Oberoende Bernoulli (Utan Pity)",
+    "compareColPity": "Soft Pity + Hard Pity System",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Förväntad Kostnad",
+        "bernoulli": "Följer det geometriska medelvärdet 1 / p (100,00 dragningar vid 1,0 %) utan ökning efter missar.",
+        "pity": "Sjunker till 49,89 dragningar (2,00 % effektivt) med soft pity från 65 (+6 %/drag) och hard pity vid 80."
+      },
+      "variance": {
+        "label": "Varians & Svansrisk",
+        "bernoulli": "Stor spridning (SD 99,50) och obegränsad oturssvans; 1 % av serierna överstiger 459 dragningar.",
+        "pity": "Kompakt spridning (SD 23,49) med hårt tak vid 80 dragningar som tar bort extrema sviter."
+      },
+      "fairness": {
+        "label": "Upplevd Rättvisa",
+        "bernoulli": "Enkel minneslös matematik, men långa tomma serier känns oförutsägbara och hårda.",
+        "pity": "Synlig framstegsmätare och garanterat tak skapar tydlighet samtidigt som tidiga träffar kvarstår."
+      }
+    },
+    "algorithmTitle": "Diskret CDF-inversion & Markov Pity-motor",
+    "algorithmBody": "Varje simulerad dragning läser av det aktiva pity-läget, genererar ett 53-bitars likformigt tal i [0, 1) och använder diskret kumulativ inversion. Väntevärden och 95 % Wilson-intervall beräknas direkt ur exakta överlevnadssannolikheter.",
+    "privacyTitle": "Lokal Webbläsar-CSPRNG & Noll Uppladdning",
+    "privacyBody": "Alla dragningar anropar window.crypto.getRandomValues() lokalt i webbläsaren utan serveranrop, utan datauppladdning, utan riktiga pengar och med 100 % egna virtuella fantasykort för pedagogisk utforskning.",
+    "relatedToolsPrompt": "Utforska relaterade verktyg för sannolikhet och slumpkort:",
+    "linkProbability": "Sannolikhetskalkylator",
+    "linkBinomial": "Binomialfördelning Kalkylator",
+    "linkHypergeometric": "Hypergeometrisk Kalkylator",
+    "linkRandomCard": "Slumpkort Generator"
+  },
+  "ui": {
+    "virtualDisclaimer": "100 % virtuell sannolikhetssimulator med egna fantasykort — inga riktiga pengar, inget spel om pengar och helt lokal matematik i webbläsaren.",
+    "presetsHeading": "Förinställningar",
+    "presets": {
+      "standard": "Standard-pity (1 % / 65–80)",
+      "bernoulli": "Utan pity (1 % Ren)",
+      "generous": "Samlare (3 % / 36–50)"
+    },
+    "ratesHeading": "Baschanser per Sällsynthet",
+    "commonAutoHint": "Vanlig justeras automatiskt så att alla fyra nivåer alltid summerar till exakt 100,00 %.",
+    "pityHeading": "Pity- & Garantiregler",
+    "tenPullGuaranteeLabel": "10-dragnings Episk+-garanti",
+    "tenPullGuaranteeHint": "Garanterar minst ett Episkt kort efter 9 raka dragningar av Vanlig eller Sällsynt.",
+    "hardPityLabel": "Hard Pity Räknare",
+    "hardPityHint": "Ger 100 % Legendarisk vid gränsvärdet om ingen träff skett tidigare.",
+    "hardPityThresholdLabel": "Hard pity gräns (dragningar)",
+    "softPityLabel": "Stigande Soft Pity Kurva",
+    "softPityHint": "Lägger till extra Legendarisk chans på varje dragning från startgränsen.",
+    "softPityStartLabel": "Soft pity startdragning",
+    "softPityStepLabel": "Ökning per dragning (%)",
+    "pityCurveTitle": "Legendarisk Chanskurva",
+    "pityCurveAria": "Linjediagram över Legendarisk sannolikhet per dragning längs pity-räknaren",
+    "nextPullRateShort": "Nästa: {rate}",
+    "open1Button": "Öppna 1 Paket",
+    "open10Button": "Öppna 10 Paket",
+    "open100Button": "Simulera 100",
+    "resetButton": "Återställ",
+    "statTotalPulls": "Totalt Dragningar",
+    "statLegPity": "Legendarisk Pity",
+    "statNextLegRate": "Nästa Legendarisk",
+    "statEpicPity": "10x-räknare",
+    "pityStatusBase": "Baschans aktiv",
+    "pityStatusSoft": "Soft pity ökning aktiv",
+    "pityStatusHard": "Nästa dragning garanterar Legendarisk!",
+    "stageHeading": "Senaste Öppning",
+    "stageBatchHint": "Visar {count} dragningar",
+    "stageBatch100Hint": "100 simulerade · topp {shown} höjdpunkter",
+    "emptyStage": "Välj en förinställning eller anpassa pity-reglerna till vänster och klicka Öppna 1, Öppna 10 eller Simulera 100.",
+    "badgeNew": "NY",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Observerat vs. Teori & 95 % KI",
+    "metricExpectedPulls": "Teori E[T] (Eff. Chans)",
+    "metricStdDev": "Teori SD (Dragningar)",
+    "metricObservedAvg": "Obs. Drag / Legendarisk",
+    "colRarity": "Sällsynthet",
+    "colEffectiveTheory": "Effektiv Teori",
+    "colObserved": "Observerat",
+    "colExpectedCount": "Förväntat",
+    "colCi95": "95 % Wilson-KI",
+    "ciFootnote": "Gröna intervall täcker den effektiva teoretiska nivån; simulera 100+ paket för att se de stora talens lag smalna av bandet.",
+    "codexHeading": "Samlingskodex för Fantasykort",
+    "codexLocked": "Oupptäckt",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "txtSummaryHeader": "Kortpaket Simulering — {pulls} dragningar totalt · Kodex {collected}/{totalCards}",
+    "txtConfigLine": "Baschanser: Legendarisk {leg}% · Episk {epic}% · Sällsynt {rare}% · Vanlig {common}%",
+    "csvRarity": "Sällsynthet",
+    "csvBaseRate": "Baschans (%)",
+    "csvEffectiveRate": "Effektiv Teori (%)",
+    "csvObservedCount": "Observerat",
+    "csvObservedRate": "Observerad Chans (%)",
+    "csvExpectedCount": "Förväntat",
+    "csvCiLow": "95 % KI Låg (%)",
+    "csvCiHigh": "95 % KI Hög (%)",
+    "rarity": {
+      "legendary": "Legendarisk",
+      "epic": "Episk",
+      "rare": "Sällsynt",
+      "common": "Vanlig"
+    },
+    "cards": {
+      "starforgedDragon": "Stjärnsmidd Drake",
+      "dawnlightPhoenix": "Gryningsfenix",
+      "chronicleSovereign": "Krönikehärskare",
+      "stormweaverKnight": "Stormvävarriddare",
+      "frostspireMage": "Frostspirans Magiker",
+      "shadowveilRanger": "Skuggslöjans Spejare",
+      "emeraldGuardian": "Smaragdväktare",
+      "sunbladePaladin": "Solklingans Paladin",
+      "cinderAlchemist": "Glödalkemist",
+      "oakwoodScout": "Ekskogens Spejare",
+      "stonewallSquire": "Stenmurens Väpnare",
+      "brookstoneHerbalist": "Bäckstenens Örtkännare"
+    }
+  }
+}

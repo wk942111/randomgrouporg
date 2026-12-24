@@ -1,0 +1,245 @@
+{
+  "name": "Simulateur de Boosters",
+  "summary": "Simulez l'ouverture de boosters virtuels de cartes fantasy avec taux de drop réglables, courbe soft pity, compteur hard pity, garantie 10 tirages et intervalles de confiance à 95 %.",
+  "seoKeywords": {
+    "primary": "simulateur de boosters",
+    "secondary": [
+      "calculateur de pity",
+      "taux de drop",
+      "courbe soft pity",
+      "probabilité de cartes"
+    ]
+  },
+  "meta": {
+    "title": "Simulateur de Boosters — Probabilité de Cartes & Pity",
+    "description": "Simulateur de boosters gratuit avec taux de drop réglable, courbe soft pity et compteur hard pity. Comparez vos tirages à la théorie et l'intervalle 95 %."
+  },
+  "title": "Simulateur de Boosters",
+  "subtitle": "Paramétrez vos taux de rareté virtuels, vos règles de soft et hard pity et la garantie 10 tirages pour simuler des cartes fantasy et comparer les résultats à la théorie.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Simulateur de Boosters",
+    "howTo": "Comment Configurer le Taux de Drop et le Pity",
+    "useCases": "Usages du Calculateur de Pity et Probabilité de Cartes",
+    "faq": "Questions Fréquentes sur le Simulateur de Boosters"
+  },
+  "directAnswer": "Un simulateur de boosters modélise des tirages virtuels de cartes fantasy localement dans le navigateur via Web Crypto, des taux personnalisés et des compteurs de soft ou hard pity. À partir d'un taux légendaire de 1,0 % avec soft pity au 65e tirage et hard pity au 80e, il compare vos essais aux espérances exactes et intervalles à 95 %.",
+  "features": [
+    "Pool 100 % virtuel de 12 cartes fantasy originales en Commun, Rare, Épique et Légendaire, sans argent réel ni jeu d'argent",
+    "Réglage libre des taux de drop avec normalisation automatique à 100,00 % et trois préréglages pédagogiques",
+    "Garantie Épique+ tous les 10 tirages, plafond hard pity ajustable et rampe linéaire soft pity avec courbe SVG en direct",
+    "Ouvertures instantanées 1x, 10x et 100x générées par window.crypto.getRandomValues() sur 53 bits avec codex de collection",
+    "Comparaison temps réel entre taux observé, espérance théorique, intervalle de confiance de Wilson à 95 % et export CSV/TXT"
+  ],
+  "quickFacts": [
+    {
+      "label": "Modes de Tirage",
+      "value": "Lots de 1x, 10x et 100x boosters"
+    },
+    {
+      "label": "Pity par Défaut",
+      "value": "Soft à 65 (+6 %) · Hard à 80"
+    },
+    {
+      "label": "Moteur Aléatoire",
+      "value": "Web Crypto 53 bits + chaîne de Markov"
+    },
+    {
+      "label": "Coût & Confidentialité",
+      "value": "100 % virtuel et local · CSV et TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez un préréglage ou ajustez les quatre raretés",
+      "description": "Utilisez Pity Standard, Bernoulli Pur ou Collectionneur, ou saisissez vos taux Légendaire, Épique et Rare tandis que Commun complète à 100 %."
+    },
+    {
+      "title": "Paramétrez soft pity, hard pity et garantie 10 tirages",
+      "description": "Activez la règle Épique+ sur 10 essais, réglez le plafond hard pity entre 10 et 200 et suivez la courbe en direct."
+    },
+    {
+      "title": "Ouvrez des boosters et vérifiez l'intervalle de confiance",
+      "description": "Lancez 1, 10 ou 100 tirages pour compléter le codex de 12 cartes, vérifiez l'intervalle 95 % et exportez en CSV ou TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Test de probabilité de cartes pour jeux indépendants",
+      "description": "Les créateurs testent leurs tables de butin sur des centaines de tirages virtuels afin d'équilibrer les raretés avant sortie."
+    },
+    {
+      "title": "Calculateur de pity pour modéliser des bannières",
+      "description": "Mesurez comment un plafond à 80 ou une rampe dès 65 abaisse l'espérance de 100,00 à 49,89 essais sans changer le taux base."
+    },
+    {
+      "title": "Expériences de taux de drop en cours de probabilités",
+      "description": "Les enseignants illustrent loi géométrique, variance binomiale et loi des grands nombres en comparant 10 tirages à 500 essais."
+    },
+    {
+      "title": "Étude de la courbe soft pity et réduction de variance",
+      "description": "Les étudiants observent comment une hausse progressive réduit l'écart-type de 99,50 à 23,49 tirages et supprime les longues séries vides."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce simulateur de boosters calcule-t-il l'espérance effective ?",
+      "answer": "L'espérance effective provient de la chaîne de Markov finie du compteur de pity. La somme de k fois la probabilité d'obtenir une Légendaire au rang k donne E[T], et 1 / E[T] donne le taux consolidé."
+    },
+    {
+      "question": "Quelle est la différence entre la courbe soft pity et le compteur hard pity ?",
+      "answer": "Le compteur hard pity impose 100 % Légendaire au plafond fixé comme le 80e tirage, alors que la courbe soft pity hausse la chance plus tôt, par exemple +6 % par tirage dès le 65e."
+    },
+    {
+      "question": "Comment la garantie 10 tirages modifie-t-elle la probabilité de cartes ?",
+      "answer": "La garantie 10 tirages convertit le dixième essai sans Épique ni Légendaire en Épique tout en gardant la chance Légendaire intacte, haussant légèrement la part Épique sur le long terme."
+    },
+    {
+      "question": "Pourquoi le taux de drop simulé s'écarte-t-il de la théorie sur peu d'essais ?",
+      "answer": "La variance d'échantillonnage crée des écarts naturels sur 10 ou 100 boosters. Avec des centaines d'essais, l'intervalle de Wilson à 95 % se resserre et les fréquences convergent."
+    },
+    {
+      "question": "Ce calculateur de pity implique-t-il de l'argent réel ou des visuels sous licence ?",
+      "answer": "Les 12 cartes fantasy virtuelles originales fonctionnent sans aucun achat réel, sans pari et sans visuel tiers protégé ; chaque ouverture sert uniquement à explorer les probabilités."
+    },
+    {
+      "question": "Comment sont générés les tirages et mes données sont-elles transmises ?",
+      "answer": "Chaque tirage lit 53 bits depuis window.crypto.getRandomValues(), applique une inversion discrète cumulée et met à jour le pity localement dans votre navigateur sans envoi serveur."
+    }
+  ],
+  "guide": {
+    "title": "Référence : Probabilité de Cartes, Courbe Soft Pity & Espérance",
+    "intro": "Analyser la probabilité de cartes suppose de distinguer le taux de base annoncé du taux consolidé produit par les compteurs de pity. Les tableaux ci-dessous comparent les espérances exactes entre tirages de Bernoulli indépendants et modèles plafonnés.",
+    "oddsTableTitle": "Comparatif Théorique : Tirages Sans Pity vs Soft et Hard Pity",
+    "colMechanic": "Mécanique de Tirage",
+    "colBaseRate": "Légendaire Base",
+    "colPityTrigger": "Seuil de Pity",
+    "colExpectedPulls": "Tirages Attendus (Taux Eff.)",
+    "colWorstCase": "Écart-Type & Plafond",
+    "mechanics": {
+      "bernoulli": "Bernoulli Indépendant Pur (Sans Pity)",
+      "hardOnly": "Compteur Hard Pity Uniquement",
+      "softHard": "Courbe Soft Pity + Hard Pity (Défaut)",
+      "generous": "Modèle Collectionneur Taux Élevé"
+    },
+    "compareTitle": "Tirages Bernoulli Indépendants vs Systèmes Soft et Hard Pity",
+    "compareIntro": "Choisir entre des essais sans mémoire et des compteurs à états modifie fortement la dispersion des résultats même lorsque les deux démarrent exactement au même taux de base de 1,0 %.",
+    "compareColDimension": "Dimension Mathématique",
+    "compareColBernoulli": "Bernoulli Indépendant (Sans Pity)",
+    "compareColPity": "Système Soft Pity + Hard Pity",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Coût Attendu",
+        "bernoulli": "Suit la moyenne géométrique 1 / p (100,00 tirages à 1,0 %) sans jamais s'améliorer après les échecs.",
+        "pity": "Tombe à 49,89 tirages (2,00 % effectif) grâce au soft pity dès 65 (+6 %/tirage) et au plafond à 80."
+      },
+      "variance": {
+        "label": "Variance & Risque de Queue",
+        "bernoulli": "Forte dispersion (ET 99,50) et queue illimitée ; 1 % des séries dépassent encore 459 tirages.",
+        "pity": "Dispersion compacte (ET 23,49) avec plafond strict à 80 tirages, éliminant les séries extrêmes."
+      },
+      "fairness": {
+        "label": "Équité Perçue",
+        "bernoulli": "Règle simple sans mémoire, mais les longues séries vides paraissent imprévisibles et punitives.",
+        "pity": "La progression visible et le plafond garanti assurent la transparence tout en gardant les tirages précoces."
+      }
+    },
+    "algorithmTitle": "Inversion Discrète CDF & Moteur Pity de Markov",
+    "algorithmBody": "Chaque tirage évalue l'état du compteur de pity, génère un flottant uniforme de 53 bits dans [0, 1) et applique l'inversion discrète cumulée. Les espérances exactes et intervalles de Wilson à 95 % proviennent directement de la fonction de survie.",
+    "privacyTitle": "CSPRNG Local Navigateur & Frontière Zéro Envoi",
+    "privacyBody": "Tous les tirages emploient window.crypto.getRandomValues() directement dans votre navigateur sans requête serveur, sans téléversement, sans transaction financière et avec des cartes virtuelles 100 % originales à visée éducative.",
+    "relatedToolsPrompt": "Explorez d'autres outils de probabilités et de tirage de cartes :",
+    "linkProbability": "Calculateur de Probabilité",
+    "linkBinomial": "Calculateur Loi Binomiale",
+    "linkHypergeometric": "Calculateur Loi Hypergéométrique",
+    "linkRandomCard": "Générateur de Cartes Aléatoires"
+  },
+  "ui": {
+    "virtualDisclaimer": "Simulateur 100 % virtuel de cartes fantasy originales — zéro argent réel, zéro jeu d'argent et calculs probabilistes entièrement locaux.",
+    "presetsHeading": "Préréglages de Simulation",
+    "presets": {
+      "standard": "Pity Standard (1 % / 65–80)",
+      "bernoulli": "Sans Pity (1 % Pur)",
+      "generous": "Collectionneur (3 % / 36–50)"
+    },
+    "ratesHeading": "Taux de Base par Rareté",
+    "commonAutoHint": "Le taux Commun s'ajuste automatiquement afin que les quatre raretés totalisent toujours 100,00 %.",
+    "pityHeading": "Règles de Pity & Garantie",
+    "tenPullGuaranteeLabel": "Garantie Épique+ en 10 Tirages",
+    "tenPullGuaranteeHint": "Garantit au moins une carte Épique après 9 tirages consécutifs en Commun ou Rare.",
+    "hardPityLabel": "Compteur Hard Pity",
+    "hardPityHint": "Force 100 % de chance Légendaire au seuil fixé si aucune n'est apparue avant.",
+    "hardPityThresholdLabel": "Plafond hard pity (tirages)",
+    "softPityLabel": "Courbe Croissante Soft Pity",
+    "softPityHint": "Ajoute de la probabilité Légendaire à chaque tirage à partir du seuil initial.",
+    "softPityStartLabel": "Seuil de départ soft pity",
+    "softPityStepLabel": "Hausse par tirage (%)",
+    "pityCurveTitle": "Courbe Légendaire par Tirage",
+    "pityCurveAria": "Graphique linéaire montrant la probabilité Légendaire selon le compteur de pity",
+    "nextPullRateShort": "Suiv. : {rate}",
+    "open1Button": "Ouvrir 1 Booster",
+    "open10Button": "Ouvrir 10 Boosters",
+    "open100Button": "Simuler 100",
+    "resetButton": "Réinitialiser",
+    "statTotalPulls": "Tirages Totaux",
+    "statLegPity": "Pity Légendaire",
+    "statNextLegRate": "Proch. Légendaire",
+    "statEpicPity": "Compteur 10x",
+    "pityStatusBase": "Taux de base actif",
+    "pityStatusSoft": "Rampe soft pity active",
+    "pityStatusHard": "Prochain tirage Légendaire garanti !",
+    "stageHeading": "Dernière Ouverture",
+    "stageBatchHint": "Affichage de {count} tirages",
+    "stageBatch100Hint": "100 simulés · {shown} meilleures cartes",
+    "emptyStage": "Choisissez un préréglage ou réglez vos paramètres de pity puis cliquez sur Ouvrir 1, Ouvrir 10 ou Simuler 100.",
+    "badgeNew": "NOUV.",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Observé vs Théorie & IC 95 %",
+    "metricExpectedPulls": "Théorie E[T] (Taux Eff.)",
+    "metricStdDev": "Écart-Type Théorique",
+    "metricObservedAvg": "Moy. Obs. / Légendaire",
+    "colRarity": "Rareté",
+    "colEffectiveTheory": "Théorie Effective",
+    "colObserved": "Observé",
+    "colExpectedCount": "Attendu",
+    "colCi95": "IC Wilson 95 %",
+    "ciFootnote": "Les intervalles verts contiennent le taux théorique effectif ; simulez 100+ boosters pour voir la loi des grands nombres resserrer la bande à 95 %.",
+    "codexHeading": "Codex de Cartes Fantasy Originales",
+    "codexLocked": "Non découverte",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "txtSummaryHeader": "Simulation de Boosters — {pulls} tirages totaux · Codex {collected}/{totalCards}",
+    "txtConfigLine": "Taux de base : Légendaire {leg} % · Épique {epic} % · Rare {rare} % · Commun {common} %",
+    "csvRarity": "Rareté",
+    "csvBaseRate": "Taux de Base (%)",
+    "csvEffectiveRate": "Théorie Effective (%)",
+    "csvObservedCount": "Observé",
+    "csvObservedRate": "Taux Observé (%)",
+    "csvExpectedCount": "Attendu",
+    "csvCiLow": "IC 95 % Bas (%)",
+    "csvCiHigh": "IC 95 % Haut (%)",
+    "rarity": {
+      "legendary": "Légendaire",
+      "epic": "Épique",
+      "rare": "Rare",
+      "common": "Commun"
+    },
+    "cards": {
+      "starforgedDragon": "Dragon Forgé d'Étoiles",
+      "dawnlightPhoenix": "Phénix de l'Aube",
+      "chronicleSovereign": "Souverain des Chroniques",
+      "stormweaverKnight": "Chevalier Tisse-Orage",
+      "frostspireMage": "Mage de la Flèche de Givre",
+      "shadowveilRanger": "Rôdeur du Voile d'Ombre",
+      "emeraldGuardian": "Gardien Émeraude",
+      "sunbladePaladin": "Paladin Lame-Soleil",
+      "cinderAlchemist": "Alchimiste des Braises",
+      "oakwoodScout": "Éclaireur du Chêne",
+      "stonewallSquire": "Écuyer du Rempart",
+      "brookstoneHerbalist": "Herboriste du Ruisseau"
+    }
+  }
+}

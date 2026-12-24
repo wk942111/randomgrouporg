@@ -1,0 +1,245 @@
+{
+  "name": "Kartenpack Simulator",
+  "summary": "Simuliere virtuelle Fantasy-Kartenpacks mit einstellbaren Drop-Raten, Soft- und Hard-Pity-Kurven, 10er-Garantie sowie 95-%-Konfidenzintervallen lokal im Browser.",
+  "seoKeywords": {
+    "primary": "Kartenpack Simulator",
+    "secondary": [
+      "Pity Rechner",
+      "Drop-Rate Simulation",
+      "Soft-Pity-Kurve",
+      "Kartenpack Chancen"
+    ]
+  },
+  "meta": {
+    "title": "Kartenpack Simulator — Kartenpack Chancen & Pity Rechner",
+    "description": "Kostenloser Kartenpack Simulator mit eigener Drop-Rate Simulation, Soft-Pity-Kurve und Hard-Pity-Zähler. Vergleiche Ergebnisse lokal mit 95-%-Intervall."
+  },
+  "title": "Kartenpack Simulator",
+  "subtitle": "Konfiguriere virtuelle Seltenheitsraten, Soft- und Hard-Pity-Regeln sowie 10er-Garantien, um Fantasy-Kartenpacks zu öffnen und Messwerte direkt mit der Wahrscheinlichkeitstheorie zu vergleichen.",
+  "sectionTitles": {
+    "quickFacts": "Kartenpack Simulator Eckdaten",
+    "howTo": "So richtest du deine Drop-Rate Simulation ein",
+    "useCases": "Anwendungen für Pity Rechner & Kartenpack Chancen",
+    "faq": "Häufige Fragen zum Kartenpack Simulator"
+  },
+  "directAnswer": "Ein Kartenpack Simulator modelliert virtuelle Fantasy-Kartenziehungen lokal im Browser per Web Crypto Zufall, anpassbaren Drop-Raten sowie Soft- und Hard-Pity-Zählern. Ausgehend von 1,0 % Basis-Legendär-Rate mit Soft Pity ab Zug 65 und Hard Pity bei 80 vergleicht das Tool simulierte Ziehungen mit exakten Erwartungswerten und 95-%-Konfidenzintervallen.",
+  "features": [
+    "100 % virtueller Original-Kartenpool aus 12 Fantasy-Karten in Gewöhnlich, Selten, Episch und Legendär ohne Echtgeld oder Drittanbieter-Grafiken",
+    "Frei anpassbare Basis-Drop-Raten mit automatischer Normierung auf 100,00 % sowie drei vorbereitete Wahrscheinlichkeitsmodelle",
+    "Zuschaltbare 10er-Episch+-Garantie, Hard-Pity-Obergrenze und lineare Soft-Pity-Steigung mit interaktiver SVG-Kurvenvorschau",
+    "Sofortige 1x-, 10x- und 100x-Ziehungen über 53-Bit-Zufall aus window.crypto.getRandomValues() samt Sammelkodex",
+    "Live-Abgleich von beobachteter Quote, effektiver Theorie, 95-%-Wilson-Konfidenzintervall sowie CSV- und TXT-Export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ziehungsmodi",
+      "value": "1x-, 10x- und 100x-Packs"
+    },
+    {
+      "label": "Standard-Pity",
+      "value": "Soft ab 65 (+6 %) · Hard bei 80"
+    },
+    {
+      "label": "Zufalls-Engine",
+      "value": "53-Bit Web Crypto CDF + Markov-Pity"
+    },
+    {
+      "label": "Kosten & Datenschutz",
+      "value": "100 % virtuell & lokal · CSV/TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Preset wählen oder eigene Seltenheitsraten festlegen",
+      "description": "Starte mit Standard-Pity, Reinem Bernoulli oder Sammler-Modell oder gib eigene Werte für Legendär, Episch und Selten ein; Gewöhnlich gleicht automatisch auf 100 % aus."
+    },
+    {
+      "title": "Soft-Pity-Kurve, Hard-Pity und 10er-Garantie einstellen",
+      "description": "Aktiviere die 10er-Episch+-Regel, wähle eine Hard-Pity-Grenze zwischen 10 und 200 Zügen und verfolge die lineare Soft-Pity-Steigung direkt in der Kurvengrafik."
+    },
+    {
+      "title": "Packs öffnen und Messwerte gegen die Theorie prüfen",
+      "description": "Führe 1x-, 10x- oder 100x-Ziehungen aus, vervollständige den 12-Karten-Kodex, prüfe das 95-%-Konfidenzintervall und exportiere CSV- oder TXT-Berichte."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Kartenpack Chancen für Indie- und Brettspiele testen",
+      "description": "Spieldesigner prüfen Beutetabellen über Hunderte virtuelle Ziehungen hinweg, um das Gleichgewicht aller vier Seltenheitsstufen vor dem Release abzusichern."
+    },
+    {
+      "title": "Pity Rechner für faires Banner-Balancing",
+      "description": "Vergleiche exakt, wie eine Hard-Pity-Grenze bei 80 oder eine Soft-Pity-Rampe ab 65 den Erwartungswert von 100,00 auf 49,89 Züge halbiert."
+    },
+    {
+      "title": "Drop-Rate Simulation im Stochastik-Unterricht",
+      "description": "Lehrkräfte veranschaulichen geometrische Verteilungen, Binomialvarianz und das Gesetz der großen Zahlen anhand von 10er- versus 500er-Versuchsreihen."
+    },
+    {
+      "title": "Soft-Pity-Kurve und Varianzreduktion visualisieren",
+      "description": "Studierende sehen unmittelbar, wie eine ansteigende Wahrscheinlichkeitsrampe die Standardabweichung von 99,50 auf 23,49 Züge reduziert."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Wie berechnet der Kartenpack Simulator den effektiven Erwartungswert?",
+      "answer": "Der effektive Erwartungswert entsteht durch die exakte Auswertung der endlichen Markov-Kette des Pity-Zählers. Die Summe aus k mal der Ersttreffer-Wahrscheinlichkeit im Zug k liefert E[T], und der Kehrwert 1 / E[T] ergibt die effektive Gesamtrate."
+    },
+    {
+      "question": "Worin liegt der Unterschied zwischen Soft-Pity-Kurve und Hard-Pity-Zähler?",
+      "answer": "Ein Hard-Pity-Zähler erzwingt erst am festen Limit wie Zug 80 eine 100-%-Legendär-Ziehung, während eine Soft-Pity-Kurve die Einzelzug-Chance bereits früher anhebt, etwa um +6 % pro Zug ab Zug 65, sodass Treffer sanfter vor dem Limit verteilt sind."
+    },
+    {
+      "question": "Wie verändert die 10er-Episch-Garantie die gesamten Kartenpack Chancen?",
+      "answer": "Die 10er-Garantie wertet den zehnten aufeinanderfolgenden Gewöhnlich- oder Selten-Zug auf Episch auf und lässt die Legendär-Chance unverändert. Langfristig steigt dadurch der effektive Episch-Anteil leicht, während Gewöhnlich und Selten proportional sinken."
+    },
+    {
+      "question": "Warum weicht eine Drop-Rate Simulation bei kleinen Stichproben von der Theorie ab?",
+      "answer": "Natürliche Zufallsstreuung sorgt dafür, dass kurze Serien von 10 oder 100 Packs spürbar um den theoretischen Mittelwert schwanken. Mit steigender Zugzahl verengt sich das 95-%-Wilson-Konfidenzintervall und die Messwerte konvergieren."
+    },
+    {
+      "question": "Beinhaltet dieser Pity Rechner echtes Geld oder geschützte Kartengrafiken?",
+      "answer": "Dieses Lernwerkzeug arbeitet ausschließlich mit 12 eigenen virtuellen Fantasy-Karten ohne Echtgeldkäufe, Glücksspielanreize oder fremde Markenbilder. Jede Ziehung dient rein der mathematischen Veranschaulichung."
+    },
+    {
+      "question": "Wie werden Zufallszüge erzeugt und bleiben alle Daten lokal?",
+      "answer": "Jeder Zug bezieht 53 Bit Entropie direkt aus window.crypto.getRandomValues(), wendet diskrete kumulative Inversionsziehung an und führt die Pity-Zustandsmaschine vollständig lokal im Browser-Speicher ohne Server-Upload aus."
+    }
+  ],
+  "guide": {
+    "title": "Referenz für Kartenpack Chancen, Soft-Pity-Kurve & Erwartungswert",
+    "intro": "Um Kartenpack Chancen korrekt einzuordnen, muss man zwischen der Basisrate und der durch Pity-Zähler erhöhten Effektivrate unterscheiden. Die folgenden Tabellen vergleichen exakte Erwartungswerte unabhängiger Bernoulli-Ziehungen mit begrenzten Pity-Modellen.",
+    "oddsTableTitle": "Theoretischer Vergleich: Unabhängige Ziehungen vs. Soft- & Hard-Pity",
+    "colMechanic": "Ziehungsmechanik",
+    "colBaseRate": "Basis-Legendär",
+    "colPityTrigger": "Pity-Schwelle",
+    "colExpectedPulls": "Erwartete Züge (Effektivrate)",
+    "colWorstCase": "Standardabweichung & Obergrenze",
+    "mechanics": {
+      "bernoulli": "Reiner Bernoulli-Versuch (Ohne Pity)",
+      "hardOnly": "Nur Hard-Pity-Zähler",
+      "softHard": "Soft-Pity-Rampe + Hard-Pity (Standard)",
+      "generous": "Sammler-Modell mit hoher Rate"
+    },
+    "compareTitle": "Unabhängige Bernoulli-Ziehungen vs. Soft-/Hard-Pity-Systeme",
+    "compareIntro": "Die Wahl zwischen gedächtnislosen Einzelziehungen und zustandsbasierten Pity-Zählern verändert die Ergebnisstreuung erheblich, selbst bei identischer Basisrate von 1,0 %.",
+    "compareColDimension": "Mathematische Dimension",
+    "compareColBernoulli": "Unabhängiger Bernoulli (Ohne Pity)",
+    "compareColPity": "Soft-Pity + Hard-Pity-System",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Erwarteter Aufwand",
+        "bernoulli": "Folgt dem geometrischen Mittel 1 / p (100,00 Züge bei 1,0 %), ohne Verbesserung nach Fehlversuchen.",
+        "pity": "Sinkt auf 49,89 Züge (2,00 % effektiv) bei Soft Pity ab 65 (+6 %/Zug) und Hard Pity bei 80."
+      },
+      "variance": {
+        "label": "Varianz & Extremrisiko",
+        "bernoulli": "Hohe Streuung (SD 99,50) ohne Obergrenze; 1 % der Läufe überschreiten selbst 459 Züge.",
+        "pity": "Kompakte Streuung (SD 23,49) mit strikter Obergrenze bei 80 Zügen ohne extreme Pechsträhnen."
+      },
+      "fairness": {
+        "label": "Wahrgenommene Fairness",
+        "bernoulli": "Einfache gedächtnislose Regel, doch lange Durststrecken wirken willkürlich und frustrierend.",
+        "pity": "Sichtbarer Fortschritt und garantierte Obergrenze schaffen Planbarkeit bei frühen Überraschungstreffern."
+      }
+    },
+    "algorithmTitle": "Diskrete CDF-Inversion & Markov-Pity-Engine",
+    "algorithmBody": "Jeder simulierte Zug wertet den aktuellen Pity-Zustand aus, erzeugt einen 53-Bit-Gleichverteilungswert in [0, 1) und invertiert die diskrete Verteilungsfunktion. Erwartungswerte und 95-%-Wilson-Intervalle folgen exakt aus den Überlebenswahrscheinlichkeiten.",
+    "privacyTitle": "Browser-lokaler CSPRNG & Zero-Upload-Grenze",
+    "privacyBody": "Alle Ziehungen nutzen window.crypto.getRandomValues() direkt im Browser ohne Serveranfragen, ohne Datenübertragung, ohne Echtgeld und mit 100 % originalen virtuellen Fantasy-Karten zu Bildungszwecken.",
+    "relatedToolsPrompt": "Entdecke verwandte Wahrscheinlichkeits- und Kartentools:",
+    "linkProbability": "Wahrscheinlichkeitsrechner",
+    "linkBinomial": "Binomialverteilung Rechner",
+    "linkHypergeometric": "Hypergeometrische Verteilung Rechner",
+    "linkRandomCard": "Zufallskarten-Generator"
+  },
+  "ui": {
+    "virtualDisclaimer": "100 % virtueller Original-Fantasy-Karten-Wahrscheinlichkeitssimulator — kein Echtgeld, kein Glücksspiel, reine lokale Browser-Mathematik.",
+    "presetsHeading": "Simulations-Presets",
+    "presets": {
+      "standard": "Standard-Pity (1 % / 65–80)",
+      "bernoulli": "Ohne Pity (1 % Rein)",
+      "generous": "Sammler (3 % / 36–50)"
+    },
+    "ratesHeading": "Basis-Seltenheitsraten",
+    "commonAutoHint": "Gewöhnlich passt sich automatisch an, sodass alle vier Stufen zusammen stets 100,00 % ergeben.",
+    "pityHeading": "Pity- & Garantieregeln",
+    "tenPullGuaranteeLabel": "10er-Episch+-Garantie",
+    "tenPullGuaranteeHint": "Garantiert mindestens eine Episch-Karte nach 9 Zügen mit nur Gewöhnlich oder Selten.",
+    "hardPityLabel": "Hard-Pity-Zähler",
+    "hardPityHint": "Erzwingt 100 % Legendär-Chance am Schwellenwert, falls zuvor kein Treffer fiel.",
+    "hardPityThresholdLabel": "Hard-Pity-Grenze (Züge)",
+    "softPityLabel": "Steigende Soft-Pity-Kurve",
+    "softPityHint": "Erhöht ab dem Startzug die Legendär-Chance pro weiterem Zug linear.",
+    "softPityStartLabel": "Soft-Pity-Startzug",
+    "softPityStepLabel": "Anstieg pro Zug (%)",
+    "pityCurveTitle": "Legendär-Kurve pro Einzelzug",
+    "pityCurveAria": "Liniendiagramm der Legendär-Wahrscheinlichkeit in Abhängigkeit vom Pity-Zähler",
+    "nextPullRateShort": "Nächster: {rate}",
+    "open1Button": "1 Pack öffnen",
+    "open10Button": "10 Packs öffnen",
+    "open100Button": "100 simulieren",
+    "resetButton": "Zurücksetzen",
+    "statTotalPulls": "Züge gesamt",
+    "statLegPity": "Legendär-Pity",
+    "statNextLegRate": "Nächste Legendär",
+    "statEpicPity": "10er-Zähler",
+    "pityStatusBase": "Basisrate aktiv",
+    "pityStatusSoft": "Soft-Pity-Anstieg aktiv",
+    "pityStatusHard": "Nächster Zug garantiert Legendär!",
+    "stageHeading": "Letzte Pack-Ausbeute",
+    "stageBatchHint": "Zeigt {count} Züge",
+    "stageBatch100Hint": "100 simuliert · Top-{shown}-Highlights",
+    "emptyStage": "Wähle links ein Preset oder passe die Pity-Regeln an und klicke auf 1 Pack, 10 Packs oder 100 simulieren.",
+    "badgeNew": "NEU",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Beobachtet vs. Theorie & 95-%-KI",
+    "metricExpectedPulls": "Theorie E[T] (Eff. Rate)",
+    "metricStdDev": "Theorie-SD (Züge)",
+    "metricObservedAvg": "Beob. Züge / Legendär",
+    "colRarity": "Seltenheit",
+    "colEffectiveTheory": "Effektive Theorie",
+    "colObserved": "Beobachtet",
+    "colExpectedCount": "Erwartet",
+    "colCi95": "95-%-Wilson-KI",
+    "ciFootnote": "Grüne Intervalle enthalten die theoretische Effektivrate; simuliere 100+ Züge, um die Verengung durch das Gesetz der großen Zahlen zu beobachten.",
+    "codexHeading": "Original-Fantasy-Kartenkodex",
+    "codexLocked": "Unentdeckt",
+    "copyButton": "Kopieren",
+    "copied": "Kopiert!",
+    "exportTxt": "TXT exportieren",
+    "exportCsv": "CSV exportieren",
+    "txtSummaryHeader": "Kartenpack-Simulation — {pulls} Züge gesamt · Kodex {collected}/{totalCards}",
+    "txtConfigLine": "Basisraten: Legendär {leg} % · Episch {epic} % · Selten {rare} % · Gewöhnlich {common} %",
+    "csvRarity": "Seltenheit",
+    "csvBaseRate": "Basisrate (%)",
+    "csvEffectiveRate": "Effektive Theorie (%)",
+    "csvObservedCount": "Beobachtet",
+    "csvObservedRate": "Beob. Rate (%)",
+    "csvExpectedCount": "Erwartet",
+    "csvCiLow": "95 %-KI Unten (%)",
+    "csvCiHigh": "95 %-KI Oben (%)",
+    "rarity": {
+      "legendary": "Legendär",
+      "epic": "Episch",
+      "rare": "Selten",
+      "common": "Gewöhnlich"
+    },
+    "cards": {
+      "starforgedDragon": "Sternengeschmiedeter Drache",
+      "dawnlightPhoenix": "Morgenlicht-Phönix",
+      "chronicleSovereign": "Chronik-Souverän",
+      "stormweaverKnight": "Sturmweber-Ritter",
+      "frostspireMage": "Frostturm-Magier",
+      "shadowveilRanger": "Schattenschleier-Waldläufer",
+      "emeraldGuardian": "Smaragdwächter",
+      "sunbladePaladin": "Sonnenklingen-Paladin",
+      "cinderAlchemist": "Glut-Alchemist",
+      "oakwoodScout": "Eichenwald-Späher",
+      "stonewallSquire": "Steinwall-Knappe",
+      "brookstoneHerbalist": "Bachstein-Kräuterkundler"
+    }
+  }
+}

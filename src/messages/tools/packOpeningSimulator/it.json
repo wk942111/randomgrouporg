@@ -1,0 +1,245 @@
+{
+  "name": "Simulatore di Pacchetti",
+  "summary": "Simula aperture virtuali di carte fantasy con tasso di drop personalizzabile, curva soft pity, contatore hard pity, garanzia ogni 10 estrazioni e intervallo di confidenza al 95%.",
+  "seoKeywords": {
+    "primary": "simulatore di pacchetti",
+    "secondary": [
+      "calcolatore pity",
+      "tasso di drop",
+      "curva soft pity",
+      "probabilità carte"
+    ]
+  },
+  "meta": {
+    "title": "Simulatore di Pacchetti — Probabilità Carte e Pity",
+    "description": "Simulatore di pacchetti gratuito con tasso di drop personalizzabile, curva soft pity e hard pity. Confronta estrazioni con la teoria e intervallo 95% locale."
+  },
+  "title": "Simulatore di Pacchetti",
+  "subtitle": "Imposta percentuali virtuali di rarità, regole di soft e hard pity e garanzia ogni 10 pacchetti per simulare carte fantasy e confrontare i risultati con la teoria.",
+  "sectionTitles": {
+    "quickFacts": "Specifiche del Simulatore di Pacchetti",
+    "howTo": "Come Configurare Tasso di Drop e Regole Pity",
+    "useCases": "Usi del Calcolatore Pity e Probabilità Carte",
+    "faq": "Domande Frequenti sul Simulatore di Pacchetti"
+  },
+  "directAnswer": "Un simulatore di pacchetti modella estrazioni virtuali di carte fantasy localmente nel browser tramite Web Crypto, tassi personalizzati e contatori di soft o hard pity. Partendo da un 1,0% Leggendario base con soft pity al tiro 65 e hard pity a 80, confronta le uscite con le aspettative esatte e intervalli al 95%.",
+  "features": [
+    "Set 100% virtuale di 12 carte fantasy originali nelle rarità Comune, Rara, Epica e Leggendaria, senza denaro reale né scommesse",
+    "Modifica libera delle percentuali base con normalizzazione automatica al 100,00% e tre modelli preimpostati per lo studio",
+    "Garanzia Epica+ ogni 10 estrazioni, soglia hard pity regolabile e rampa lineare soft pity con grafico SVG dal vivo",
+    "Simulazioni istantanee 1x, 10x e 100x basate su window.crypto.getRandomValues() a 53 bit con registro di collezione",
+    "Confronto in tempo reale tra frequenza osservata, teoria effettiva, intervallo di Wilson al 95% ed esportazione CSV/TXT"
+  ],
+  "quickFacts": [
+    {
+      "label": "Modalità di Apertura",
+      "value": "Lotti da 1x, 10x e 100x pacchetti"
+    },
+    {
+      "label": "Pity Predefinito",
+      "value": "Soft a 65 (+6%) · Hard a 80"
+    },
+    {
+      "label": "Motore Casuale",
+      "value": "Web Crypto 53 bit + catena di Markov"
+    },
+    {
+      "label": "Costo e Privacy",
+      "value": "100% virtuale e locale · CSV e TXT"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Scegli un profilo o imposta le quattro rarità",
+      "description": "Inizia da Pity Standard, Bernoulli Puro o Collezionista, oppure digita le percentuali di Leggendaria, Epica e Rara mentre Comune si bilancia automaticamente al 100%."
+    },
+    {
+      "title": "Regola curva soft pity, hard pity e garanzia 10x",
+      "description": "Attiva la regola Epica+ in 10 aperture, imposta un limite hard pity tra 10 e 200 estrazioni e osserva la curva di probabilità aggiornarsi in tempo reale."
+    },
+    {
+      "title": "Apri i pacchetti e verifica l'intervallo al 95%",
+      "description": "Esegui serie da 1, 10 o 100 estrazioni per completare il codice di 12 carte, confronta i tassi osservati con la teoria e scarica report CSV o TXT."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Analisi di probabilità carte per giochi indipendenti",
+      "description": "Gli sviluppatori verificano l'equilibrio delle tabelle di bottino su centinaia di estrazioni virtuali per controllare le frequenze prima del rilascio."
+    },
+    {
+      "title": "Calcolatore pity per bilanciare sistemi a soglia",
+      "description": "Misura con precisione come un tetto a 80 estrazioni o una rampa da 65 riduca la media attesa da 100,00 a 49,89 pacchetti mantenendo il tasso base."
+    },
+    {
+      "title": "Esperimenti sul tasso di drop in classe di statistica",
+      "description": "Gli insegnanti mostrano distribuzioni geometriche, varianza binomiale e legge dei grandi numeri confrontando serie di 10 aperture con sessioni da 500."
+    },
+    {
+      "title": "Studio della curva soft pity e controllo della varianza",
+      "description": "Gli studenti osservano come una rampa progressiva comprima la deviazione standard da 99,50 a 23,49 estrazioni eliminando lunghe code sfortunate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Come calcola questo simulatore di pacchetti le estrazioni attese effettive?",
+      "answer": "Le estrazioni attese effettive derivano dalla valutazione esatta della catena di Markov finita definita dal contatore pity. Sommando k per la probabilità di trovare la prima Leggendaria esattamente al tiro k si ottiene E[T], e 1 diviso E[T] fornisce il tasso consolidato."
+    },
+    {
+      "question": "Qual è la differenza tra la curva soft pity e il contatore hard pity?",
+      "answer": "Il contatore hard pity impone una probabilità Leggendaria del 100% a una soglia fissa come il tiro 80, mentre la curva soft pity aumenta progressivamente la probabilità prima del limite, ad esempio +6% per estrazione dal tiro 65."
+    },
+    {
+      "question": "Come modifica la garanzia 10x le probabilità carte complessive?",
+      "answer": "La garanzia ogni 10 estrazioni promuove il decimo risultato consecutivo Comune o Raro a Epico preservando intatta la quota Leggendaria. Nel lungo periodo il peso effettivo di Epica sale leggermente mentre Comune e Rara calano in proporzione."
+    },
+    {
+      "question": "Perché il tasso di drop simulato si discosta dalla teoria su pochi pacchetti?",
+      "answer": "La varianza campionaria fa oscillare naturalmente le serie brevi da 10 o 100 pacchetti attorno al valore atteso. Al crescere del numero di estrazioni l'intervallo di confidenza di Wilson al 95% si restringe e i dati convergono."
+    },
+    {
+      "question": "Questo calcolatore pity prevede denaro reale o immagini coperte da copyright?",
+      "answer": "Le 12 carte fantasy virtuali originali funzionano esclusivamente a scopo didattico senza acquisti reali, senza scommesse e senza illustrazioni di terze parti. Ogni apertura serve solo a studiare le leggi della probabilità."
+    },
+    {
+      "question": "Come vengono generate le estrazioni e i dati vengono inviati a server esterni?",
+      "answer": "Ogni apertura legge 53 bit di entropia da window.crypto.getRandomValues(), applica l'inversione discreta della distribuzione cumulata e aggiorna lo stato pity interamente nella memoria del browser senza alcun caricamento esterno."
+    }
+  ],
+  "guide": {
+    "title": "Guida a Probabilità Carte, Curva Soft Pity e Aspettativa Teorica",
+    "intro": "Valutare correttamente le probabilità carte significa separare il tasso base dichiarato dal tasso consolidato generato dai contatori pity. Le tabelle seguenti confrontano aspettative esatte tra prove di Bernoulli indipendenti e modelli con tetto garantito.",
+    "oddsTableTitle": "Confronto Teorico: Estrazioni Senza Pity vs. Soft e Hard Pity",
+    "colMechanic": "Meccanica di Estrazione",
+    "colBaseRate": "Leggendaria Base",
+    "colPityTrigger": "Soglia Pity",
+    "colExpectedPulls": "Estrazioni Attese (Tasso Eff.)",
+    "colWorstCase": "DS e Limite Massimo",
+    "mechanics": {
+      "bernoulli": "Bernoulli Indipendente Puro (Senza Pity)",
+      "hardOnly": "Solo Contatore Hard Pity",
+      "softHard": "Curva Soft Pity + Hard Pity (Predefinito)",
+      "generous": "Modello Collezionista ad Alto Tasso"
+    },
+    "compareTitle": "Prove di Bernoulli Indipendenti vs. Sistemi Soft e Hard Pity",
+    "compareIntro": "Scegliere tra tentativi indipendenti privi di memoria e contatori con stato cambia radicalmente la dispersione dei risultati anche partendo dallo stesso identico tasso base dell'1,0%.",
+    "compareColDimension": "Dimensione Matematica",
+    "compareColBernoulli": "Bernoulli Indipendente (Senza Pity)",
+    "compareColPity": "Sistema Soft Pity + Hard Pity",
+    "compareRows": {
+      "expectedCost": {
+        "label": "Costo Atteso",
+        "bernoulli": "Segue la media geometrica 1 / p (100,00 estrazioni all'1,0%) senza migliorare dopo i tentativi a vuoto.",
+        "pity": "Scende a 49,89 estrazioni (2,00% effettivo) con soft pity da 65 (+6%/tiro) e tetto hard pity a 80."
+      },
+      "variance": {
+        "label": "Varianza e Rischio di Coda",
+        "bernoulli": "Ampia dispersione (DS 99,50) e coda illimitata; l'1% delle serie supera ancora 459 estrazioni.",
+        "pity": "Dispersione compatta (DS 23,49) con tetto rigoroso a 80 estrazioni che elimina le serie estreme."
+      },
+      "fairness": {
+        "label": "Equità Percepita",
+        "bernoulli": "Regola semplice senza memoria, ma lunghe sequenze vuote risultano imprevedibili e punitive.",
+        "pity": "Progresso visibile e limite garantito offrono trasparenza preservando comunque le sorprese anticipate."
+      }
+    },
+    "algorithmTitle": "Inversione Discreta CDF e Motore Pity di Markov",
+    "algorithmBody": "Ogni estrazione valuta lo stato pity corrente, costruisce un valore uniforme a 53 bit in [0, 1) e applica l'inversione discreta della distribuzione cumulata. Medie esatte e intervalli di Wilson al 95% derivano direttamente dalla funzione di sopravvivenza.",
+    "privacyTitle": "CSPRNG Locale nel Browser e Confine Zero Upload",
+    "privacyBody": "Tutte le estrazioni usano window.crypto.getRandomValues() nel browser senza richieste server, senza invio di dati, senza transazioni reali e con carte fantasy virtuali 100% originali a scopo educativo.",
+    "relatedToolsPrompt": "Esplora altri strumenti di probabilità e carte casuali:",
+    "linkProbability": "Calcolatore di Probabilità",
+    "linkBinomial": "Calcolatore Distribuzione Binomiale",
+    "linkHypergeometric": "Calcolatore Ipergeometrico",
+    "linkRandomCard": "Generatore di Carte Casuali"
+  },
+  "ui": {
+    "virtualDisclaimer": "Simulatore 100% virtuale di carte fantasy originali — zero denaro reale, zero gioco d'azzardo e calcolo probabilistico interamente locale.",
+    "presetsHeading": "Profili di Simulazione",
+    "presets": {
+      "standard": "Pity Standard (1% / 65–80)",
+      "bernoulli": "Senza Pity (1% Puro)",
+      "generous": "Collezionista (3% / 36–50)"
+    },
+    "ratesHeading": "Tassi Base di Rarità",
+    "commonAutoHint": "La quota Comune si adatta automaticamente affinché le quattro rarità sommino sempre 100,00%.",
+    "pityHeading": "Regole di Pity e Garanzia",
+    "tenPullGuaranteeLabel": "Garanzia Epica+ ogni 10 Estrazioni",
+    "tenPullGuaranteeHint": "Garantisce almeno una carta Epica dopo 9 uscite consecutive Comuni o Rare.",
+    "hardPityLabel": "Contatore Hard Pity",
+    "hardPityHint": "Forza il 100% di probabilità Leggendaria al limite se nessuna è uscita prima.",
+    "hardPityThresholdLabel": "Limite hard pity (estrazioni)",
+    "softPityLabel": "Curva Crescente Soft Pity",
+    "softPityHint": "Aggiunge probabilità Leggendaria extra a ogni estrazione dalla soglia iniziale.",
+    "softPityStartLabel": "Inizio soft pity (estrazione)",
+    "softPityStepLabel": "Incremento per tiro (%)",
+    "pityCurveTitle": "Curva Leggendaria per Tiro",
+    "pityCurveAria": "Grafico a linee della probabilità Leggendaria lungo il contatore pity",
+    "nextPullRateShort": "Pross.: {rate}",
+    "open1Button": "Apri 1 Pacchetto",
+    "open10Button": "Apri 10 Pacchetti",
+    "open100Button": "Simula 100",
+    "resetButton": "Azzera",
+    "statTotalPulls": "Estrazioni Totali",
+    "statLegPity": "Pity Leggendaria",
+    "statNextLegRate": "Pross. Leggendaria",
+    "statEpicPity": "Contatore 10x",
+    "pityStatusBase": "Tasso base attivo",
+    "pityStatusSoft": "Rampa soft pity attiva",
+    "pityStatusHard": "Prossima estrazione Leggendaria garantita!",
+    "stageHeading": "Ultima Apertura",
+    "stageBatchHint": "Visualizzate {count} estrazioni",
+    "stageBatch100Hint": "100 simulate · {shown} carte in evidenza",
+    "emptyStage": "Scegli un profilo o personalizza le regole pity a sinistra, poi clicca Apri 1, Apri 10 o Simula 100.",
+    "badgeNew": "NUOVA",
+    "badgeHardPity": "HARD",
+    "badgeSoftPity": "SOFT",
+    "badgeTenGuarantee": "10×",
+    "analyticsHeading": "Osservato vs. Teoria e IC 95%",
+    "metricExpectedPulls": "Teoria E[T] (Tasso Eff.)",
+    "metricStdDev": "DS Teorica (Tiri)",
+    "metricObservedAvg": "Media Oss. / Leggend.",
+    "colRarity": "Rarità",
+    "colEffectiveTheory": "Teoria Effettiva",
+    "colObserved": "Osservato",
+    "colExpectedCount": "Atteso",
+    "colCi95": "IC Wilson 95%",
+    "ciFootnote": "Gli intervalli verdi includono il tasso teorico effettivo; simula 100+ pacchetti per vedere la legge dei grandi numeri restringere la fascia.",
+    "codexHeading": "Codice di Carte Fantasy Originali",
+    "codexLocked": "Non scoperta",
+    "copyButton": "Copia",
+    "copied": "Copiato!",
+    "exportTxt": "Esporta TXT",
+    "exportCsv": "Esporta CSV",
+    "txtSummaryHeader": "Simulazione Pacchetti — {pulls} estrazioni totali · Codice {collected}/{totalCards}",
+    "txtConfigLine": "Tassi base: Leggendaria {leg}% · Epica {epic}% · Rara {rare}% · Comune {common}%",
+    "csvRarity": "Rarità",
+    "csvBaseRate": "Tasso Base (%)",
+    "csvEffectiveRate": "Teoria Effettiva (%)",
+    "csvObservedCount": "Osservato",
+    "csvObservedRate": "Tasso Osservato (%)",
+    "csvExpectedCount": "Atteso",
+    "csvCiLow": "IC 95% Min (%)",
+    "csvCiHigh": "IC 95% Max (%)",
+    "rarity": {
+      "legendary": "Leggendaria",
+      "epic": "Epica",
+      "rare": "Rara",
+      "common": "Comune"
+    },
+    "cards": {
+      "starforgedDragon": "Drago Forgiastelle",
+      "dawnlightPhoenix": "Fenice dell'Alba",
+      "chronicleSovereign": "Sovrano delle Cronache",
+      "stormweaverKnight": "Cavaliere Tessitempesta",
+      "frostspireMage": "Mago della Guglia Gelida",
+      "shadowveilRanger": "Esploratore del Velo Ombra",
+      "emeraldGuardian": "Guardiano Smeraldo",
+      "sunbladePaladin": "Paladino Lama Solare",
+      "cinderAlchemist": "Alchimista delle Braci",
+      "oakwoodScout": "Vedetta della Quercia",
+      "stonewallSquire": "Scudiero del Bastione",
+      "brookstoneHerbalist": "Erborista del Ruscello"
+    }
+  }
+}
