@@ -245,7 +245,19 @@ export type ToolIconName =
   | 'mailPin'
   | 'europeMap'
   | 'storyScroll'
-  | 'ladder';
+  | 'ladder'
+  | 'pianoScale'
+  | 'scienceFlask'
+  | 'fantasyMap'
+  | 'boosterPack'
+  | 'mysteryBulb'
+  | 'chefQuiz'
+  | 'usCapitol'
+  | 'musicNote'
+  | 'dogQuiz'
+  | 'playoffBracket'
+  | 'soccerJersey'
+  | 'letterTile';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -2004,6 +2016,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'classroom',
     icon: 'ladder',
     related: ['hangmanGameOnline', 'wordScrambleGenerator', 'fiveLetterWord', 'spellingTestGenerator'],
+  },
+  {
+    id: 'randomScaleGenerator',
+    slug: 'random-scale-generator',
+    category: 'random',
+    icon: 'pianoScale',
+    related: ['randomNoteGenerator', 'randomChordGenerator', 'chordProgressionGenerator', 'melodyGenerator'],
+  },
+  {
+    id: 'scienceTrivia',
+    slug: 'science-trivia',
+    category: 'classroom',
+    icon: 'scienceFlask',
+    related: ['planetQuiz', 'elementGenerator', 'triviaGenerator', 'animalTrivia'],
+  },
+  {
+    id: 'fantasyMapMaker',
+    slug: 'fantasy-map-maker',
+    category: 'games',
+    icon: 'fantasyMap',
+    related: ['dndMapGenerator', 'kingdomNameGenerator', 'mazeGenerator', 'dndEncounterGenerator'],
+  },
+  {
+    id: 'packOpeningSimulator',
+    slug: 'pack-opening-simulator',
+    category: 'games',
+    icon: 'boosterPack',
+    related: ['probabilityCalculator', 'binomialDistributionCalculator', 'hypergeometricCalculator', 'cardGenerator'],
+  },
+  {
+    id: 'lateralThinkingPuzzles',
+    slug: 'lateral-thinking-puzzles',
+    category: 'games',
+    icon: 'mysteryBulb',
+    related: ['riddleGenerator', 'twoTruthsAndALie', 'charadesGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'foodTrivia',
+    slug: 'food-trivia',
+    category: 'games',
+    icon: 'chefQuiz',
+    related: ['foodGenerator', 'randomMealGenerator', 'randomFruitGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'usCapitalsQuiz',
+    slug: 'us-capitals-quiz',
+    category: 'classroom',
+    icon: 'usCapitol',
+    related: ['stateGenerator', 'worldMapQuiz', 'geographyTrivia', 'historyTrivia'],
+  },
+  {
+    id: 'randomNoteGenerator',
+    slug: 'random-note-generator',
+    category: 'random',
+    icon: 'musicNote',
+    related: ['randomScaleGenerator', 'randomChordGenerator', 'melodyGenerator', 'rhythmGenerator'],
+  },
+  {
+    id: 'dogBreedQuiz',
+    slug: 'dog-breed-quiz',
+    category: 'classroom',
+    icon: 'dogQuiz',
+    related: ['randomDogBreedGenerator', 'animalTrivia', 'animalGenerator', 'triviaGenerator'],
+  },
+  {
+    id: 'playoffSimulator',
+    slug: 'playoff-simulator',
+    category: 'grouping',
+    icon: 'playoffBracket',
+    related: ['worldCupSimulator', 'bracketGenerator', 'doubleEliminationBracket', 'nbaDraftSimulator'],
+  },
+  {
+    id: 'randomSoccerPlayer',
+    slug: 'random-soccer-player',
+    category: 'games',
+    icon: 'soccerJersey',
+    related: ['soccerTeamGenerator', 'worldCupSimulator', 'randomNbaPlayerGenerator', 'randomNflPlayerGenerator'],
+  },
+  {
+    id: 'letterTiles',
+    slug: 'letter-tiles',
+    category: 'classroom',
+    icon: 'letterTile',
+    related: ['letterGenerator', 'wordScrambleGenerator', 'phonicsFlashcards', 'wordLadder'],
   },
 ];
 
