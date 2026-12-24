@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { shuffle } from '@/utils/random';
 import {
   buildChoiceOptions,
+  buildDeterministicChoiceOptions,
   buildQuizDeck,
   formatElapsedSeconds,
   isTypingAnswerCorrect,
@@ -35,7 +36,8 @@ export function UsCapitalsQuiz() {
   const [region, setRegion] = useState<UsRegion>('all');
   const [deckPreset, setDeckPreset] = useState<DeckPreset>('10');
 
-  // Deterministic initial deck for SSR hydration safety; shuffled in useEffect on mount
+  // Deterministic initial deck & options for SSR hydration safety; shuffled in useEffect on mount
+  const [hydrated, setHydrated] = useState<boolean>(false);
   const [deck, setDeck] = useState<UsStateCapital[]>(() => US_CAPITALS.slice(0, 10));
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [records, setRecords] = useState<QuizRecord[]>([]);
@@ -67,6 +69,7 @@ export function UsCapitalsQuiz() {
 
   // Randomize initial 10-card deck on mount
   useEffect(() => {
+    setHydrated(true);
     setDeck(buildQuizDeck('all', '10'));
   }, []);
 
@@ -85,11 +88,12 @@ export function UsCapitalsQuiz() {
 
   const currentItem = !finished && currentIndex < deck.length ? deck[currentIndex] : null;
 
-  // Deterministic choice order per question once currentItem changes
+  // Deterministic choices before hydration; randomized once mounted on client
   const choiceOptions = useMemo<UsStateCapital[]>(() => {
     if (!currentItem || answerMode !== 'multipleChoice') return [];
+    if (!hydrated) return buildDeterministicChoiceOptions(currentItem);
     return buildChoiceOptions(currentItem);
-  }, [currentItem, answerMode]);
+  }, [currentItem, answerMode, hydrated]);
 
   // Focus typing input when moving to a new typing question
   useEffect(() => {

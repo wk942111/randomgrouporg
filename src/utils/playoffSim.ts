@@ -375,6 +375,58 @@ function getRoundKeys(bracketSize: 4 | 8 | 16): RoundKey[] {
   return ['firstRound', 'quarterfinals', 'semifinals', 'finals'];
 }
 
+function simulateSeriesDeterministic(
+  teamA: PlayoffTeam,
+  teamB: PlayoffTeam,
+  seriesFormat: SeriesFormat,
+  homeAdvantage: number,
+  forcedWinnerId: string | null,
+  seriesWinProbA: number
+): { winsA: number; winsB: number; winnerId: string; games: GameOutcome[] } {
+  const winsNeeded = Math.floor(seriesFormat / 2) + 1;
+  const pattern = HOME_PATTERNS[seriesFormat];
+  const aIsHigherSeed = teamA.seed <= teamB.seed;
+  const winnerIsA = forcedWinnerId
+    ? forcedWinnerId === teamA.id
+    : seriesWinProbA >= 0.5;
+  const winnerId = winnerIsA ? teamA.id : teamB.id;
+  const winProb = winnerIsA ? seriesWinProbA : 1 - seriesWinProbA;
+  const loserWins =
+    winsNeeded > 1
+      ? Math.max(0, Math.min(winsNeeded - 1, Math.round((1 - winProb) * seriesFormat)))
+      : 0;
+  const winsA = winnerIsA ? winsNeeded : loserWins;
+  const winsB = winnerIsA ? loserWins : winsNeeded;
+  const totalGames = winsA + winsB;
+  const games: GameOutcome[] = [];
+  let remWinner = winsNeeded;
+  let remLoser = loserWins;
+  for (let g = 0; g < totalGames; g++) {
+    const higherSeedHosts = pattern[g];
+    const aHosts = aIsHigherSeed ? higherSeedHosts : !higherSeedHosts;
+    const pA = singleGameWinProb(teamA.elo, teamB.elo, aHosts ? homeAdvantage : -homeAdvantage);
+    let winnerTakesGame: boolean;
+    if (g === totalGames - 1) {
+      winnerTakesGame = true;
+    } else if (remWinner === 1) {
+      winnerTakesGame = false;
+    } else if (remLoser === 0) {
+      winnerTakesGame = true;
+    } else {
+      winnerTakesGame = g % 2 === 0;
+    }
+    if (winnerTakesGame) remWinner--;
+    else remLoser--;
+    games.push({
+      gameNumber: g + 1,
+      homeTeamId: aHosts ? teamA.id : teamB.id,
+      winnerId: winnerTakesGame ? winnerId : winnerIsA ? teamB.id : teamA.id,
+      homeWinProb: aHosts ? pA : 1 - pA,
+    });
+  }
+  return { winsA, winsB, winnerId, games };
+}
+
 export function simulatePlayoffBracket(
   teams: readonly PlayoffTeam[],
   teamCount: TeamCount,
@@ -383,7 +435,8 @@ export function simulatePlayoffBracket(
   lockedWinners: Record<string, string> = {},
   previousRounds?: readonly BracketRound[],
   preserveBeforeRound?: number,
-  changedMatchId?: string
+  changedMatchId?: string,
+  deterministic = false
 ): PlayoffState {
   const activeTeams = teams.slice(0, teamCount).map((t, idx) => ({
     ...t,
@@ -498,7 +551,16 @@ export function simulatePlayoffBracket(
         continue;
       }
 
-      const sim = simulateSeries(teamA, teamB, seriesFormat, homeAdvantage, lockedWinnerId);
+      const sim = deterministic
+        ? simulateSeriesDeterministic(
+            teamA,
+            teamB,
+            seriesFormat,
+            homeAdvantage,
+            lockedWinnerId,
+            seriesWinProbA
+          )
+        : simulateSeries(teamA, teamB, seriesFormat, homeAdvantage, lockedWinnerId);
       matches.push({
         id,
         roundIndex: r,

@@ -505,6 +505,20 @@ export function buildQuizDeck(region: UsRegion, preset: DeckPreset): UsStateCapi
 }
 
 /**
+ * Deterministic 4-option fallback used only during SSR / initial hydration render.
+ */
+export function buildDeterministicChoiceOptions(target: UsStateCapital): UsStateCapital[] {
+  const sameRegion = US_CAPITALS.filter(
+    (item) => item.abbr !== target.abbr && item.region === target.region
+  );
+  const otherRegions = US_CAPITALS.filter(
+    (item) => item.abbr !== target.abbr && item.region !== target.region
+  );
+  const distractors = [...sameRegion, ...otherRegions].slice(0, 3);
+  return [target, ...distractors].sort((a, b) => a.abbr.localeCompare(b.abbr));
+}
+
+/**
  * Construct 4 multiple-choice options, prioritizing high-discrimination distractors
  * from the same geographic region before falling back to other regions.
  */

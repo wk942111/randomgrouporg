@@ -33,7 +33,17 @@ const TEMPLATES_ORDER: readonly TemplateId[] = ['basketball', 'football', 'hocke
 function buildInitialState(): PlayoffState {
   const preset = TEMPLATE_DEFAULT_FORMAT.basketball;
   const teams = createTeamsFromTemplate('basketball', preset.teamCount);
-  return simulatePlayoffBracket(teams, preset.teamCount, preset.format, preset.homeAdvantage);
+  return simulatePlayoffBracket(
+    teams,
+    preset.teamCount,
+    preset.format,
+    preset.homeAdvantage,
+    {},
+    undefined,
+    undefined,
+    undefined,
+    true
+  );
 }
 
 const INITIAL_STATE: PlayoffState = buildInitialState();
