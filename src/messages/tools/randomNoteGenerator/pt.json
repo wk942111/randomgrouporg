@@ -1,0 +1,238 @@
+{
+  "name": "Gerador de Notas Musicais",
+  "summary": "Gere notas musicais aleatórias sem viés em partitura SVG e braço de guitarra ou baixo de 12 casas com áudio Web Audio A4=440Hz e avanço automático por BPM.",
+  "seoKeywords": {
+    "primary": "gerador de notas",
+    "secondary": [
+      "leitura à primeira vista",
+      "braço da guitarra",
+      "treinamento auditivo",
+      "notas musicais aleatórias"
+    ]
+  },
+  "meta": {
+    "title": "Gerador de Notas — Leitura à Primeira Vista e Guitarra",
+    "description": "Gerador de notas online grátis para leitura à primeira vista e braço da guitarra. Pauta SVG, 12 casas, áudio A4=440Hz e troca automática em 40–180 BPM."
+  },
+  "title": "Gerador de Notas Musicais",
+  "subtitle": "Treine leitura de partitura, memorização no braço da guitarra ou baixo e percepção auditiva com pauta SVG, 12 casas iluminadas, referência A4=440Hz e troca automática por BPM.",
+  "sectionTitles": {
+    "quickFacts": "Especificações do Gerador de Notas",
+    "howTo": "Como Praticar Leitura à Primeira Vista",
+    "useCases": "Uso no Braço da Guitarra e Estudo Musical",
+    "faq": "Perguntas sobre Notas Musicais Aleatórias"
+  },
+  "directAnswer": "Um gerador de notas sorteia alturas musicais sem viés entre notas naturais, sustenidos, bemóis ou todos os 12 semitons de C1 a C6 usando Web Crypto local. Cada sorteio exibe pauta SVG em clave de sol, fá ou grande pauta, destaca 12 casas no braço e reproduz A4=440Hz com avanço de 40 a 180 BPM.",
+  "features": [
+    "Filtro flexível de notas naturais (C–B), sustenidos, bemóis ou todos os 12 semitons cromáticos com enarmonia de C1 a C6",
+    "Partitura SVG responsiva em Clave de Sol, Clave de Fá ou Grande Pauta com linhas suplementares e acidentes automáticos",
+    "Mapa interativo de 12 casas para guitarra padrão de 6 cordas e baixo de 4 cordas destacando posições exatas ou de classe",
+    "Síntese em tempo real via Web Audio API afinada em temperamento igual (A4 = 440 Hz) pela fórmula f = 440 × 2^((n − 69) / 12)",
+    "Avanço mãos-livres de 40 a 180 BPM (a cada 1, 2 ou 4 tempos), bloqueio de repetição adjacente e exportação de 1–16 notas em TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "Extensão e Claves",
+      "value": "C1–C6 · Sol, Fá e Grande Pauta"
+    },
+    {
+      "label": "Braço e Sequência",
+      "value": "12 casas Guitarra/Baixo · 1 a 16 notas"
+    },
+    {
+      "label": "Afinação e Metrônomo",
+      "value": "A4 = 440 Hz · 40–180 BPM (1/2/4 tempos)"
+    },
+    {
+      "label": "Aleatoriedade e Privacidade",
+      "value": "Web Crypto + Web Audio · 0 envios"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Defina acidentes, clave e oitavas",
+      "description": "Escolha um perfil de instrumento ou selecione naturais, sustenidos, bemóis ou 12 semitons. Ajuste clave de sol, fá ou grande pauta em C3–C5 ou C3–C6."
+    },
+    {
+      "title": "Sorteie 1 nota ou sequência de 1–16 notas",
+      "description": "Gere 1 nota para cartões rápidos ou até 16 notas para leitura contínua. O bloqueio de repetição adjacente garante troca constante de posição."
+    },
+    {
+      "title": "Ative o BPM mãos-livres ou exporte",
+      "description": "Inicie o metrônomo de 40–180 BPM a cada 1, 2 ou 4 tempos, ouça o tom 440Hz ou baixe a sequência em TXT e CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Rotina diária de leitura à primeira vista",
+      "description": "Ative a Grande Pauta de C3 a C6 com 8 ou 16 notas para reconhecer linhas suplementares e acidentes sem decorar padrões."
+    },
+    {
+      "title": "Estudo do braço da guitarra em 12 casas",
+      "description": "Use 60 BPM a cada 4 tempos para localizar cada nota nas cordas 1–6 sem tirar as mãos do braço."
+    },
+    {
+      "title": "Prática de treinamento auditivo e solfejo",
+      "description": "Ouça o tom em temperamento igual antes de ver a partitura para refinar afinação e solfejo fixo."
+    },
+    {
+      "title": "Aulas com notas musicais aleatórias",
+      "description": "Projete sequências imparciais sem repetições seguidas e baixe planilhas CSV com códigos MIDI e frequências em Hertz."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como este gerador de notas garante sorteios sem viés?",
+      "answer": "O gerador de notas lista as alturas MIDI válidas para sua oitava e acidentes e sorteia cada índice com window.crypto.getRandomValues(). Sem repetição adjacente, a nota MIDI anterior é excluída."
+    },
+    {
+      "question": "Como a frequência de treinamento auditivo é calculada?",
+      "answer": "Cada tom aplica a fórmula do temperamento igual f = 440 × 2^((n − 69) / 12) Hz, onde n é MIDI e A4 equivale a MIDI 69 (440,00 Hz), sintetizado localmente via Web Audio API."
+    },
+    {
+      "question": "O mapa do braço da guitarra serve para baixo de 4 cordas?",
+      "answer": "O diagrama de 12 casas alterna guitarra de 6 cordas (E2–E4) e baixo de 4 cordas (E1–G2). Oitavas exatas usam pontos azuis sólidos e o restante contornos de mesma classe."
+    },
+    {
+      "question": "Quais claves apoiam a leitura à primeira vista em SVG?",
+      "answer": "A pauta SVG renderiza Clave de Sol, Clave de Fá e Grande Pauta, enviando C4 e agudas acima e B3 ou graves abaixo com linhas suplementares."
+    },
+    {
+      "question": "Como funciona a troca automática por BPM?",
+      "answer": "O temporizador mãos-livres (40–180 BPM) sorteia uma nova nota a cada 1, 2 ou 4 tempos com indicadores visuais e clique opcional de metrônomo."
+    },
+    {
+      "question": "Este sorteador de notas musicais aleatórias envia dados?",
+      "answer": "Todo o sorteio criptográfico, desenho SVG, síntese Web Audio e exportação TXT/CSV roda 100% no navegador sem envio a servidores."
+    }
+  ],
+  "guide": {
+    "title": "Referência de Leitura à Primeira Vista e Extensões por Instrumento",
+    "intro": "Treinar notas isoladas em ordem imprevisível desenvolve reflexos de leitura e localização no braço muito mais rápido do que repetir escalas lineares. Consulte a tabela abaixo para ajustar clave, acidentes e andamento.",
+    "matrixTitle": "4 Modos de Prática com Notas Aleatórias e Configuração de Extensão",
+    "colMode": "Modo de Prática",
+    "colRangeClef": "Extensão e Clave",
+    "colAccidentals": "Configuração de Acidentes",
+    "colTempo": "Andamento Sugerido",
+    "colSkill": "Habilidade Principal",
+    "rows": {
+      "piano": {
+        "mode": "Leitura em Grande Pauta no Piano",
+        "clef": "Grande Pauta (Sol + Fá)",
+        "accidentals": "Naturais primeiro, depois Sustenidos e Bemóis",
+        "skill": "Decodificação de linhas suplementares e transição no Dó central"
+      },
+      "guitar": {
+        "mode": "Localização nas 12 Casas da Guitarra",
+        "clef": "Clave de Sol · Braço 6 Cordas",
+        "accidentals": "Naturais primeiro, depois 12 Semitons",
+        "skill": "Encontrar todas as oitavas nas cordas 1–6 dentro do tempo"
+      },
+      "bass": {
+        "mode": "Clave de Fá e Registro Grave no Baixo",
+        "clef": "Clave de Fá · Braço 4 Cordas",
+        "accidentals": "Naturais + Bemóis (B♭, E♭, A♭)",
+        "skill": "Fluência em clave de fá e precisão de fundamentais no groove"
+      },
+      "ear": {
+        "mode": "Percepção Auditiva, Cordas e Sopros",
+        "clef": "Clave de Sol ou Clave de Fá",
+        "accidentals": "Todos os 12 Semitons + Enarmonia",
+        "skill": "Afinação vocal/instrumental e domínio de grafias enarmônicas"
+      }
+    },
+    "compareTitle": "Notas Naturais Rápidas vs. Progressão Cromática com Enarmonia",
+    "compareIntro": "Iniciantes no piano, guitarra e instrumentos de orquestra avançam mais depressa quando separam a memorização pura das notas naturais (C–B) da leitura de acidentes enarmônicos (como C♯ e D♭).",
+    "compareColDimension": "Critério de Treino",
+    "compareColNatural": "Apenas Notas Naturais (C–B)",
+    "compareColEnharmonic": "Cromático com Enarmonia (12 Semitons + C♯/D♭)",
+    "compareRows": {
+      "focus": {
+        "label": "Objetivo Principal",
+        "natural": "Memorização veloz dos pontos de referência em teclas brancas e cordas",
+        "enharmonic": "Leitura fluente de armaduras de clave e reconhecimento imediato de acidentes"
+      },
+      "accidentals": {
+        "label": "Carga Cognitiva",
+        "natural": "7 notas por oitava; ideal para reflexo rápido entre 80 e 120 BPM",
+        "enharmonic": "12 semitons com dupla grafia sustenido/bemol; melhor em 45–75 BPM"
+      },
+      "progression": {
+        "label": "Roteiro Recomendado",
+        "natural": "Domine C–B em uma corda ou clave única antes de liberar acidentes",
+        "enharmonic": "Pratique sustenidos em cordas, bemóis em sopros e depois misture os 12"
+      }
+    },
+    "tuningTitle": "Fórmula MIDI 12-TET e Amostragem Imparcial",
+    "tuningBody": "Cada nota corresponde a um inteiro MIDI com frequência exata em temperamento igual baseada em A4 = 440 Hz. O sorteio usa window.crypto.getRandomValues() com filtro opcional contra repetições consecutivas.",
+    "privacyTitle": "Áudio 100% Local no Navegador e Privacidade Zero-Upload",
+    "privacyBody": "Tanto a síntese via Web Audio API quanto a renderização da pauta e do braço neste gerador de notas ocorrem exclusivamente na memória local, sem microfone, cadastro ou envio a servidores.",
+    "relatedToolsPrompt": "Continue sua rotina diária de teoria musical com ferramentas complementares:",
+    "linkScaleGenerator": "Gerador de Escalas Aleatórias",
+    "linkChordGenerator": "Gerador de Acordes Aleatórios",
+    "linkMelodyGenerator": "Gerador de Melodias",
+    "linkRhythmGenerator": "Gerador de Ritmos"
+  },
+  "ui": {
+    "presetsLabel": "Perfis de instrumento",
+    "presetPiano": "Piano (C3–C6)",
+    "presetGuitar": "Guitarra (C3–C5)",
+    "presetBass": "Baixo (C2–C4)",
+    "presetEar": "Ouvido (C4–C6)",
+    "accidentalLabel": "Conjunto de notas e acidentes",
+    "accNatural": "Naturais (C–B)",
+    "accSharps": "Sustenidos (♯)",
+    "accFlats": "Bemóis (♭)",
+    "accAll": "Todos os 12 (♯/♭)",
+    "clefLabel": "Clave da pauta",
+    "clefTreble": "Sol",
+    "clefBass": "Fá",
+    "clefGrand": "Grande Pauta",
+    "octaveRangeLabel": "Faixa de oitavas",
+    "poolCount": "{count} notas",
+    "minOctaveLabel": "Oitava mínima (C)",
+    "maxOctaveLabel": "Oitava máxima (C)",
+    "sequenceCountLabel": "Tamanho da sequência",
+    "sequenceCountHint": "Gere 1 nota para flashcards ou 2–16 notas para uma tira de leitura.",
+    "autoAdvanceHeading": "Avanço automático por BPM",
+    "bpmLabel": "Andamento",
+    "beatsPerNoteLabel": "Trocar nota a cada",
+    "beat1": "1 tempo",
+    "beat2": "2 tempos",
+    "beat4": "4 tempos",
+    "noRepeatLabel": "Sem repetição seguida",
+    "soundLabel": "Tocar tom de referência",
+    "clickLabel": "Clique do metrônomo",
+    "generateButton": "Gerar Nota Aleatória",
+    "generateSequenceButton": "Gerar {count} Notas",
+    "startAutoButton": "Iniciar Auto ({bpm} BPM)",
+    "stopAutoButton": "Parar Auto",
+    "activeNoteLabel": "Nota atual",
+    "playToneButton": "Ouvir Tom 440Hz",
+    "statFrequency": "Frequência",
+    "statMidi": "Número MIDI",
+    "statSolfege": "Solfejo Fixo",
+    "staffHeading": "Pauta Musical SVG",
+    "staffClickHint": "Clique em qualquer nota para ouvir e ver no braço",
+    "staffAriaLabel": "Pauta musical exibindo {note}",
+    "sequenceHeading": "Sequência de leitura ({count} notas)",
+    "fretboardHeading": "Posições nas 12 Casas",
+    "instrumentGuitar": "Guitarra (6 cordas)",
+    "instrumentBass": "Baixo (4 cordas)",
+    "fretboardAriaLabel": "Posições nas 12 casas para {note}",
+    "fretExactLegend": "Marcadores sólidos indicam {count} posição(ões) na oitava exata entre as casas 0 e 12.",
+    "fretPitchClassLegend": "A oitava exata está fora das casas 0–12; círculos vazados mostram a classe {pitch}.",
+    "tuningFooter": "Afinação padrão A4 = 440 Hz · 12-TET · Web Crypto local",
+    "copyButton": "Copiar",
+    "copied": "Copiado!",
+    "exportTxt": "Exportar TXT",
+    "exportCsv": "Exportar CSV",
+    "exportHeader": "Sequência de Notas Aleatórias ({count} notas · Faixa {range} · A4=440Hz)",
+    "csvStep": "Passo",
+    "csvNote": "Nota",
+    "csvEnharmonic": "Enarmonia",
+    "csvSolfege": "Solfejo",
+    "csvMidi": "MIDI",
+    "csvFrequency": "Frequência (Hz)"
+  }
+}

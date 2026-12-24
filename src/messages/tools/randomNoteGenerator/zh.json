@@ -1,0 +1,238 @@
+{
+  "name": "随机音符生成器",
+  "summary": "免费在线随机音符生成器，支持高音/低音/大谱表 SVG 五线谱、12 品吉他与贝斯指板高亮、A4=440Hz Web Audio 实时发声与 BPM 节拍自动换音。",
+  "seoKeywords": {
+    "primary": "随机音符生成器",
+    "secondary": [
+      "五线谱视奏练习",
+      "吉他指板认音",
+      "练耳听音训练",
+      "节拍自动换音"
+    ]
+  },
+  "meta": {
+    "title": "随机音符生成器 — 五线谱视奏练习与吉他指板认音",
+    "description": "免费在线随机音符生成器，专为五线谱视奏练习与吉他指板认音设计。支持大谱表加线渲染、12品指板高亮、A4=440Hz实时发声与40–180 BPM定时切音。"
+  },
+  "title": "随机音符生成器",
+  "subtitle": "专为乐器视奏、吉他与贝斯指板认音及听音训练打造，同步呈现高/低音与大谱表 SVG 五线谱、12 品指板高亮、A4=440Hz 实时基准音高及解放双手的 BPM 自动换音。",
+  "sectionTitles": {
+    "quickFacts": "随机音符生成器核心规格",
+    "howTo": "如何自定义五线谱视奏练习",
+    "useCases": "吉他指板认音与多乐器典型场景",
+    "faq": "练耳听音训练与常见问题"
+  },
+  "directAnswer": "随机音符生成器基于浏览器本地 Web Crypto 安全随机源，可在自然音、升号、降号或全部 12 半音与 C1–C6 八度内无偏抽取单音或 1–16 音序列。工具同步渲染高音、低音与大谱表 SVG 五线谱及 12 品吉他/贝斯指板，内置 A4=440Hz 十二平均律发声与 40–180 BPM 节拍自动换音，全程零上传。",
+  "features": [
+    "灵活定制音域池：支持仅自然音（C–B）、含升号、含降号或全 12 半音（附等音对照），八度覆盖 C1–C6",
+    "清晰矢量 SVG 五线谱：自由切换高音谱号、低音谱号与大谱表，自动精准绘制上下加线与升降号",
+    "12 品吉他与贝斯指板图：自动高亮标准 6 弦吉他或 4 弦贝斯上 0–12 品的精确八度或同音名品位",
+    "Web Audio API 实时基准音高：严格按十二平均律公式 f = 440 × 2^((n − 69) / 12) 在本地合成 A4=440Hz 标准音",
+    "免手操 BPM 自动换音（40–180 BPM，每 1/2/4 拍切换）、防相邻重复音开关与 1–16 音 TXT/CSV 一键导出"
+  ],
+  "quickFacts": [
+    {
+      "label": "音域与谱号",
+      "value": "C1–C6 · 高音 / 低音 / 大谱表"
+    },
+    {
+      "label": "指板与序列长度",
+      "value": "12 品吉他/贝斯 · 一次 1–16 音"
+    },
+    {
+      "label": "基准音高与节拍",
+      "value": "A4 = 440Hz · 40–180 BPM 自动换音"
+    },
+    {
+      "label": "随机源与隐私边界",
+      "value": "Web Crypto + Web Audio · 零上传"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "选择升降号、谱号与八度",
+      "description": "点击乐器预设或选择自然音、升号、降号或全 12 半音，切换高音、低音或大谱表并设定 C3–C5、C3–C6 等音域。"
+    },
+    {
+      "title": "生成单音或 1–16 音视奏条",
+      "description": "单音适合闪卡速测，调至 2–16 音可生成完整视奏条；开启防相邻重复音可避免连出同音。"
+    },
+    {
+      "title": "开启 BPM 定时或导出练习单",
+      "description": "设定 40–180 BPM 每 1/2/4 拍自动换音解放双手，点击试听 440Hz 标准音或导出 TXT、CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "钢琴与管弦乐五线谱视奏练习",
+      "description": "选大谱表与 C3–C6 生成 8 或 16 音序列，强化加线与升降号瞬时识读，告别机械背谱。"
+    },
+    {
+      "title": "12 品吉他指板认音速记",
+      "description": "开启 60 BPM 每 4 拍换音，双手不离琴颈在 1–6 弦 0–12 品找音并即时核对高亮品位。"
+    },
+    {
+      "title": "A4=440Hz 练耳听音训练与模唱",
+      "description": "先听十二平均律基准音再核对五线谱与固定调唱名，有效提升声乐与弦乐音准。"
+    },
+    {
+      "title": "音乐课堂节拍自动换音带练",
+      "description": "教师可大屏投影免手操节拍换音带练，或导出含 MIDI 编号与赫兹频率的 CSV 作业表。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "随机音符生成器如何保证抽音无偏且不相邻重复？",
+      "answer": "算法会按所选八度与升降号构造 MIDI 候选池，再调用浏览器 window.crypto.getRandomValues() 无偏抽样；开启防重复时会剔除上一音的 MIDI 编号。"
+    },
+    {
+      "question": "练耳听音训练的音高频率如何计算？",
+      "answer": "每个音符严格遵循十二平均律公式 f = 440 × 2^((n − 69) / 12) Hz，其中 A4 对应 MIDI 69（440.00 Hz），由 Web Audio API 本地合成。"
+    },
+    {
+      "question": "吉他指板认音视图支持 4 弦贝斯吗？",
+      "answer": "12 品指板支持在 6 弦吉他（E2–E4）与 4 弦贝斯（E1–G2）间一键切换，精确八度标实心蓝点，超范围以空心圆提示同音名。"
+    },
+    {
+      "question": "五线谱视奏练习支持哪些谱号与加线？",
+      "answer": "SVG 五线谱支持高音、低音与大谱表；大谱表自动将 C4 及以上归入高音、B3 及以下归入低音，动态绘制加线与升降号。"
+    },
+    {
+      "question": "节拍自动换音在练琴时如何运作？",
+      "answer": "节拍自动换音内置 40–180 BPM 定时器，按每 1/2/4 拍自动切音并配节拍指示灯与可选提示音，全程解放双手。"
+    },
+    {
+      "question": "发声或导出练习序列会上传数据吗？",
+      "answer": "随机抽音、SVG 渲染、Web Audio 合成与 TXT/CSV 导出均 100% 运行于本地浏览器内存，无需麦克风且零上传。"
+    }
+  ],
+  "guide": {
+    "title": "五线谱视奏练习与乐器音域配置参考",
+    "intro": "相比反复按顺序爬音阶，打乱顺序的随机单音练习能更高效地建立指板条件反射与五线谱瞬时识读能力。以下对照表汇总了 4 类常见乐器的推荐音域、谱号与换音节奏。",
+    "matrixTitle": "4 种乐器随机单音视奏练习模式与音域配置对照表",
+    "colMode": "练习模式",
+    "colRangeClef": "推荐音域 / 谱号",
+    "colAccidentals": "升降号设置",
+    "colTempo": "建议换音节奏",
+    "colSkill": "核心提升能力",
+    "rows": {
+      "piano": {
+        "mode": "钢琴大谱表双手视奏",
+        "clef": "大谱表（高音 + 低音）",
+        "accidentals": "先纯自然音，后全 12 半音",
+        "skill": "高低音谱表加线速读与中央 C 跨手衔接"
+      },
+      "guitar": {
+        "mode": "吉他 12 品指板认音",
+        "clef": "高音谱号 · 6 弦指板",
+        "accidentals": "先纯自然音，后升号与全半音",
+        "skill": "全指板 1–6 弦同名八度瞬时定位反应"
+      },
+      "bass": {
+        "mode": "贝斯低音谱号与根音律动",
+        "clef": "低音谱号 · 4 弦指板",
+        "accidentals": "自然音 + 降号（B♭、E♭、A♭）",
+        "skill": "低音谱表识读流畅度与稳定拍点根音落指"
+      },
+      "ear": {
+        "mode": "管弦乐与听音模唱训练",
+        "clef": "高音或低音谱号",
+        "accidentals": "全 12 半音 + 等音变化音",
+        "skill": "精准音高模唱、管弦音准校正与等音辨识"
+      }
+    },
+    "compareTitle": "纯自然音指板速认 vs. 含等音变化音五线谱视奏进阶对比",
+    "compareIntro": "钢琴、吉他与管弦乐初学者将“纯自然音极速认音”与“含 C♯/D♭ 等音变化音视奏”分阶段拆开练习，往往比一开始直接混练效率更高。",
+    "compareColDimension": "对比维度",
+    "compareColNatural": "纯自然音快速反应训练（C–B）",
+    "compareColEnharmonic": "含等音变化音视奏训练（全 12 半音 + C♯/D♭）",
+    "compareRows": {
+      "focus": {
+        "label": "核心训练目标",
+        "natural": "建立白键与指板自然音地标的肌肉记忆和零延迟定位",
+        "enharmonic": "适应多调号乐谱中的临时升降号与同音异名转换"
+      },
+      "accidentals": {
+        "label": "信息负荷与节奏",
+        "natural": "每八度仅 7 个音级，适合 80–120 BPM 高速拉练反应速度",
+        "enharmonic": "含 12 个半音与双等音拼写，建议 45–75 BPM 稳准识读"
+      },
+      "progression": {
+        "label": "推荐进阶路线",
+        "natural": "先单弦或单谱表通关 C–B，再扩展至跨八度多弦定位",
+        "enharmonic": "吉他弦乐先练升号，管乐爵士先练降号，最后切全 12 半音"
+      }
+    },
+    "tuningTitle": "十二平均律 MIDI 公式与无偏抽样算法",
+    "tuningBody": "系统将每个音符映射为唯一 MIDI 整数编号，按 A4=440Hz 十二平均律公式实时求解频率，并通过浏览器 window.crypto.getRandomValues() 执行无偏防相邻重复随机抽样。",
+    "privacyTitle": "浏览器本地发声与零上传隐私边界",
+    "privacyBody": "本随机音符生成器的所有随机抽取、五线谱与指板绘制及 Web Audio 合成器发声均严格运行于本地浏览器内存，无需登录账号，100% 零上传。",
+    "relatedToolsPrompt": "搭配以下音乐训练工具完善每日基本功计划：",
+    "linkScaleGenerator": "随机音阶生成器",
+    "linkChordGenerator": "随机和弦生成器",
+    "linkMelodyGenerator": "随机旋律生成器",
+    "linkRhythmGenerator": "随机节奏生成器"
+  },
+  "ui": {
+    "presetsLabel": "乐器快捷预设",
+    "presetPiano": "钢琴（C3–C6）",
+    "presetGuitar": "吉他（C3–C5）",
+    "presetBass": "贝斯（C2–C4）",
+    "presetEar": "听音（C4–C6）",
+    "accidentalLabel": "音池与升降号设置",
+    "accNatural": "仅自然音（C–B）",
+    "accSharps": "含升号（♯）",
+    "accFlats": "含降号（♭）",
+    "accAll": "全 12 半音（♯/♭）",
+    "clefLabel": "五线谱谱号",
+    "clefTreble": "高音谱号",
+    "clefBass": "低音谱号",
+    "clefGrand": "大谱表",
+    "octaveRangeLabel": "八度范围",
+    "poolCount": "共 {count} 音",
+    "minOctaveLabel": "最低八度（C）",
+    "maxOctaveLabel": "最高八度（C）",
+    "sequenceCountLabel": "单次生成音数",
+    "sequenceCountHint": "设 1 音做单音闪卡，或设 2–16 音生成连续视奏练习条。",
+    "autoAdvanceHeading": "BPM 节拍自动换音（免手操）",
+    "bpmLabel": "节拍速度",
+    "beatsPerNoteLabel": "自动换音间隔",
+    "beat1": "每 1 拍",
+    "beat2": "每 2 拍",
+    "beat4": "每 4 拍",
+    "noRepeatLabel": "防相邻重复音",
+    "soundLabel": "自动播放基准音",
+    "clickLabel": "节拍器提示音",
+    "generateButton": "生成随机音符",
+    "generateSequenceButton": "生成 {count} 音练习序列",
+    "startAutoButton": "开启自动换音（{bpm} BPM）",
+    "stopAutoButton": "停止自动换音",
+    "activeNoteLabel": "当前目标音符",
+    "playToneButton": "试听 440Hz 标准音",
+    "statFrequency": "精确频率",
+    "statMidi": "MIDI 编号",
+    "statSolfege": "固定调唱名",
+    "staffHeading": "SVG 五线谱视图",
+    "staffClickHint": "点击谱面任意音符可发声并联动指板",
+    "staffAriaLabel": "显示音符 {note} 的五线谱",
+    "sequenceHeading": "视奏练习序列（共 {count} 音）",
+    "fretboardHeading": "12 品指板品位高亮",
+    "instrumentGuitar": "6 弦吉他",
+    "instrumentBass": "4 弦贝斯",
+    "fretboardAriaLabel": "音符 {note} 的 12 品指板位置",
+    "fretExactLegend": "实心蓝点标出 0–12 品内 {count} 处精确同八度品位。",
+    "fretPitchClassLegend": "当前八度超出 0–12 品范围，空心圆圈提示所有同音名 {pitch} 品位。",
+    "tuningFooter": "国际标准音 A4 = 440 Hz · 十二平均律 · Web Crypto 本地生成",
+    "copyButton": "复制序列",
+    "copied": "已复制！",
+    "exportTxt": "导出 TXT",
+    "exportCsv": "导出 CSV",
+    "exportHeader": "随机音符视奏序列（共 {count} 音 · 音域 {range} · A4=440Hz）",
+    "csvStep": "序号",
+    "csvNote": "音名",
+    "csvEnharmonic": "等音名",
+    "csvSolfege": "唱名",
+    "csvMidi": "MIDI",
+    "csvFrequency": "频率 (Hz)"
+  }
+}

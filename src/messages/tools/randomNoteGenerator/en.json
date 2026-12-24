@@ -1,0 +1,238 @@
+{
+  "name": "Random Note Generator",
+  "summary": "Generate unbiased random musical notes on an SVG staff and 12-fret guitar or bass fretboard with Web Audio A4=440Hz pitch playback and BPM auto-advance.",
+  "seoKeywords": {
+    "primary": "random note generator",
+    "secondary": [
+      "sight reading practice",
+      "guitar fretboard trainer",
+      "musical note randomizer",
+      "ear training pitch"
+    ]
+  },
+  "meta": {
+    "title": "Random Note Generator — Staff, Fretboard & Sight Reading",
+    "description": "Free random note generator for sight reading practice and guitar fretboard trainer drills. View SVG staff, 12-fret neck, A4=440Hz audio, and BPM auto-switch."
+  },
+  "title": "Random Note Generator",
+  "subtitle": "Practice sight-reading, fretboard note recall, and ear training with an SVG music staff, 12-fret guitar and bass neck, Web Audio 440Hz reference tone, and hands-free BPM auto-advance.",
+  "sectionTitles": {
+    "quickFacts": "Random Note Generator Specifications",
+    "howTo": "How to Customize Sight Reading Practice",
+    "useCases": "Guitar Fretboard Trainer & Music Study Uses",
+    "faq": "Musical Note Randomizer Frequently Asked Questions"
+  },
+  "directAnswer": "A random note generator selects unbiased musical pitches across natural notes, sharps, flats, or all 12 chromatic tones using browser-local Web Crypto randomness. Each draw displays an SVG treble, bass, or grand staff, highlights 12-fret guitar or bass positions, and plays an exact A4=440Hz reference pitch with hands-free 40 to 180 BPM auto-advance.",
+  "features": [
+    "Flexible pitch pool supporting natural notes only (C–B), sharps, flats, or all 12 chromatic tones with enharmonic equivalents across C1–C6",
+    "Responsive SVG music staff supporting Treble, Bass, and Grand Staff clefs with automatic ledger lines and accidental rendering",
+    "Interactive 12-fret standard 6-string guitar and 4-string bass fretboard highlighting exact-octave or pitch-class note positions",
+    "Real-time Web Audio API reference tone tuned to 12-tone equal temperament (A4 = 440 Hz) using f = 440 × 2^((n − 69) / 12)",
+    "Hands-free metronome auto-advance (40–180 BPM, every 1, 2, or 4 beats), no-adjacent-repeat filter, and 1–16 note sequence copy or TXT/CSV export"
+  ],
+  "quickFacts": [
+    {
+      "label": "Pitch Range & Clefs",
+      "value": "C1–C6 · Treble, Bass & Grand Staff"
+    },
+    {
+      "label": "Fretboard & Sequence",
+      "value": "12-fret Guitar/Bass · 1 to 16 notes"
+    },
+    {
+      "label": "Tuning & Auto-Switch",
+      "value": "A4 = 440 Hz · 40–180 BPM (1/2/4 beats)"
+    },
+    {
+      "label": "Randomness & Privacy",
+      "value": "Web Crypto + Web Audio · 0 uploads"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose accidentals, clef, and octave range",
+      "description": "Pick an instrument preset or select natural notes, sharps, flats, or all 12 tones. Set Treble, Bass, or Grand Staff and choose an octave span like C3–C5 or C3–C6."
+    },
+    {
+      "title": "Draw a single note or a 1–16 note drill",
+      "description": "Generate 1 note for flashcards or up to 16 notes for sight-reading strips. Keep No Adjacent Repeats enabled so consecutive notes always force a position change."
+    },
+    {
+      "title": "Enable BPM auto-advance or export your drill",
+      "description": "Start 40–180 BPM auto-advance to switch notes every 1, 2, or 4 beats hands-free, play the 440Hz reference tone, or export the sequence as TXT and CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daily piano and orchestral sight reading practice",
+      "description": "Use Grand Staff across C3–C6 with 8- or 16-note strips so pianists, violinists, and wind players build fast ledger-line and accidental recognition."
+    },
+    {
+      "title": "Hands-free guitar fretboard trainer across 12 frets",
+      "description": "Set 60 BPM every 4 beats to locate every target pitch on strings 1–6 without lifting a hand off the neck."
+    },
+    {
+      "title": "Active ear training pitch matching and solfège",
+      "description": "Play the equal-temperament reference tone before checking the staff to sharpen vocal or string intonation and fixed-Do solfège."
+    },
+    {
+      "title": "Classroom drills with a musical note randomizer",
+      "description": "Project unbiased sequences in class, block consecutive repeats, and export CSV sheets with MIDI numbers and Hertz values."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does this random note generator pick notes without bias?",
+      "answer": "This random note generator builds the exact list of eligible MIDI pitches in your selected octave and accidental filter, then draws each index using window.crypto.getRandomValues() with rejection sampling. When No Adjacent Repeats is enabled, the previous MIDI pitch is excluded before the next draw."
+    },
+    {
+      "question": "How is the ear training pitch frequency calculated for each note?",
+      "answer": "Every synthesized note uses the standard 12-tone equal temperament formula f = 440 × 2^((n − 69) / 12) Hz, where n is the MIDI note number and MIDI 69 equals concert A4 at 440.00 Hz. The browser Web Audio API oscillator plays the exact pitch locally."
+    },
+    {
+      "question": "Can I use the guitar fretboard trainer for 4-string bass too?",
+      "answer": "The built-in 12-fret neck switches between standard 6-string guitar tuning (E2–A2–D3–G3–B3–E4) and standard 4-string bass tuning (E1–A1–D2–G2). Exact-octave fret positions appear as solid markers, while out-of-octave pitches fall back to outlined pitch-class indicators."
+    },
+    {
+      "question": "What clef modes support sight reading practice on the SVG staff?",
+      "answer": "The SVG staff renders Treble clef (G-clef), Bass clef (F-clef), and a connected Grand Staff that automatically routes C4 and higher to the treble staff and B3 and lower to the bass staff, complete with dynamic ledger lines and sharp or flat symbols."
+    },
+    {
+      "question": "How does hands-free BPM auto-advance work during instrument drills?",
+      "answer": "Hands-free auto-advance runs an adjustable 40–180 BPM timer that automatically draws a fresh random note every 1, 2, or 4 beats, accompanied by visual beat dots and an optional woodblock click so musicians never have to touch the screen."
+    },
+    {
+      "question": "Does this musical note randomizer upload my practice settings or audio?",
+      "answer": "All random note sampling, SVG staff rendering, fretboard mapping, Web Audio tone synthesis, and TXT or CSV exports execute 100% locally inside your web browser. Zero audio signals or practice settings are transmitted to external servers."
+    }
+  ],
+  "guide": {
+    "title": "Sight Reading Practice & Instrument Range Reference",
+    "intro": "Structured random note drills build faster fretboard recall and staff decoding than repeating linear scales. Use this reference table to pair the right clef, accidental filter, and tempo with your instrument.",
+    "matrixTitle": "4 Instrument Sight-Reading Modes & Range Configuration",
+    "colMode": "Practice Mode",
+    "colRangeClef": "Range & Clef",
+    "colAccidentals": "Accidental Setting",
+    "colTempo": "Suggested Tempo",
+    "colSkill": "Core Skill Built",
+    "rows": {
+      "piano": {
+        "mode": "Piano Grand Staff Sight-Reading",
+        "clef": "Grand Staff (Treble + Bass)",
+        "accidentals": "Naturals first, then Sharps & Flats",
+        "skill": "Two-hand ledger-line decoding and instant middle-C crossover"
+      },
+      "guitar": {
+        "mode": "Guitar 12-Fret Board Recall",
+        "clef": "Treble Clef · 6-String Neck",
+        "accidentals": "Naturals first, then All 12 Chromatic",
+        "skill": "Locating every octave position across strings 1–6 under tempo"
+      },
+      "bass": {
+        "mode": "Bass Clef Low-Register Drill",
+        "clef": "Bass Clef · 4-String Neck",
+        "accidentals": "Naturals + Flats (B♭, E♭, A♭)",
+        "skill": "Low-ledger bass clef fluency and root-note groove anchoring"
+      },
+      "ear": {
+        "mode": "Ear Training & Orchestral Strings/Winds",
+        "clef": "Treble or Bass Clef",
+        "accidentals": "All 12 Chromatic + Enharmonics",
+        "skill": "Pitch matching, intonation accuracy, and enharmonic spelling"
+      }
+    },
+    "compareTitle": "Natural Notes Only vs. Enharmonic Chromatic Progression",
+    "compareIntro": "Beginners progress fastest by separating raw note-name recall on natural keys from enharmonic accidental reading (such as C♯ vs. D♭) on the five-line staff.",
+    "compareColDimension": "Training Dimension",
+    "compareColNatural": "Natural Notes Only (C–B)",
+    "compareColEnharmonic": "Enharmonic Chromatic (All 12 + C♯/D♭)",
+    "compareRows": {
+      "focus": {
+        "label": "Primary Goal",
+        "natural": "High-speed fretboard landmark memorization and white-key reflex",
+        "enharmonic": "Fluent key-signature transfer and instant sharp/flat recognition"
+      },
+      "accidentals": {
+        "label": "Cognitive Load",
+        "natural": "7 pitch classes per octave; ideal for 80–120 BPM speed drills",
+        "enharmonic": "12 pitch classes with dual sharp/flat spellings; best at 45–75 BPM"
+      },
+      "progression": {
+        "label": "Instrument Roadmap",
+        "natural": "Master C–B on one string or single clef before adding accidentals",
+        "enharmonic": "Add sharps for guitar/strings, flats for winds/brass, then mix all 12"
+      }
+    },
+    "tuningTitle": "12-TET MIDI Formula & Unbiased Sampling",
+    "tuningBody": "Every note maps to an integer MIDI pitch and computes its exact 12-tone equal temperament frequency around A4 = 440 Hz. Unbiased draws use window.crypto.getRandomValues() with optional adjacent-repeat exclusion.",
+    "privacyTitle": "100% Browser-Local Audio & Zero-Upload Privacy",
+    "privacyBody": "Both pitch synthesis via the Web Audio API and staff/fretboard rendering run strictly inside browser memory. No microphone access, account sign-in, or server upload is ever required.",
+    "relatedToolsPrompt": "Continue building your daily music theory routine:",
+    "linkScaleGenerator": "Random Scale Generator",
+    "linkChordGenerator": "Random Chord Generator",
+    "linkMelodyGenerator": "Melody Generator",
+    "linkRhythmGenerator": "Rhythm Generator"
+  },
+  "ui": {
+    "presetsLabel": "Instrument presets",
+    "presetPiano": "Piano (C3–C6)",
+    "presetGuitar": "Guitar (C3–C5)",
+    "presetBass": "Bass (C2–C4)",
+    "presetEar": "Ear Training (C4–C6)",
+    "accidentalLabel": "Note pool & accidentals",
+    "accNatural": "Naturals (C–B)",
+    "accSharps": "Sharps (♯)",
+    "accFlats": "Flats (♭)",
+    "accAll": "All 12 (♯/♭)",
+    "clefLabel": "Staff clef",
+    "clefTreble": "Treble",
+    "clefBass": "Bass",
+    "clefGrand": "Grand Staff",
+    "octaveRangeLabel": "Octave range",
+    "poolCount": "{count} notes",
+    "minOctaveLabel": "Min octave (C)",
+    "maxOctaveLabel": "Max octave (C)",
+    "sequenceCountLabel": "Sequence length",
+    "sequenceCountHint": "Generate 1 note for flashcards or 2–16 notes for a sight-reading strip.",
+    "autoAdvanceHeading": "Hands-free BPM auto-advance",
+    "bpmLabel": "Tempo",
+    "beatsPerNoteLabel": "Switch note every",
+    "beat1": "1 beat",
+    "beat2": "2 beats",
+    "beat4": "4 beats",
+    "noRepeatLabel": "No adjacent repeats",
+    "soundLabel": "Play reference tone",
+    "clickLabel": "Metronome click",
+    "generateButton": "Generate Random Note",
+    "generateSequenceButton": "Generate {count} Notes",
+    "startAutoButton": "Start Auto ({bpm} BPM)",
+    "stopAutoButton": "Stop Auto",
+    "activeNoteLabel": "Current note",
+    "playToneButton": "Play 440Hz Pitch",
+    "statFrequency": "Frequency",
+    "statMidi": "MIDI Pitch",
+    "statSolfege": "Fixed-Do Solfège",
+    "staffHeading": "Music Staff",
+    "staffClickHint": "Click any note to hear it and inspect frets",
+    "staffAriaLabel": "Musical staff displaying {note}",
+    "sequenceHeading": "Sight-reading sequence ({count} notes)",
+    "fretboardHeading": "12-Fret Neck Positions",
+    "instrumentGuitar": "Guitar (6-str)",
+    "instrumentBass": "Bass (4-str)",
+    "fretboardAriaLabel": "12-fret fretboard positions for {note}",
+    "fretExactLegend": "Solid markers show {count} exact-octave position(s) across frets 0–12.",
+    "fretPitchClassLegend": "Exact octave is outside frets 0–12; outlined markers show pitch class {pitch}.",
+    "tuningFooter": "Concert pitch A4 = 440 Hz · 12-TET · Web Crypto",
+    "copyButton": "Copy",
+    "copied": "Copied!",
+    "exportTxt": "Export TXT",
+    "exportCsv": "Export CSV",
+    "exportHeader": "Random Note Sequence ({count} notes · Range {range} · A4=440Hz)",
+    "csvStep": "Step",
+    "csvNote": "Note",
+    "csvEnharmonic": "Enharmonic",
+    "csvSolfege": "Solfege",
+    "csvMidi": "MIDI",
+    "csvFrequency": "Frequency (Hz)"
+  }
+}

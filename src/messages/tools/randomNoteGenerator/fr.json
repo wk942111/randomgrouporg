@@ -1,0 +1,238 @@
+{
+  "name": "Générateur de Notes Musicales",
+  "summary": "Générez des notes musicales aléatoires sans biais sur portée SVG et manche 12 cases de guitare ou basse avec audio Web Audio A4=440Hz et changement automatique au BPM.",
+  "seoKeywords": {
+    "primary": "générateur de notes",
+    "secondary": [
+      "lecture à vue",
+      "manche de guitare",
+      "formation auditive",
+      "notes musicales aléatoires"
+    ]
+  },
+  "meta": {
+    "title": "Générateur de Notes — Lecture à Vue & Manche de Guitare",
+    "description": "Générateur de notes gratuit pour lecture à vue et manche de guitare. Portée SVG, 12 cases, son A4=440Hz et changement automatique en tempo 40–180 BPM."
+  },
+  "title": "Générateur de Notes Musicales",
+  "subtitle": "Travaillez le déchiffrage, le repérage sur le manche de guitare ou basse et l'oreille musicale avec portée SVG, 12 cases éclairées, référence A4=440Hz et défilement BPM mains libres.",
+  "sectionTitles": {
+    "quickFacts": "Spécifications du Générateur de Notes",
+    "howTo": "Comment Pratiquer la Lecture à Vue",
+    "useCases": "Manche de Guitare & Usages Musicaux",
+    "faq": "Questions sur les Notes Musicales Aléatoires"
+  },
+  "directAnswer": "Un générateur de notes tire des hauteurs musicales sans biais parmi les notes naturelles, dièses, bémols ou les 12 demi-tons de C1 à C6 via Web Crypto local. Chaque tirage affiche une portée SVG en clé de sol, fa ou double portée, éclaire 12 cases et joue A4=440Hz avec défilement de 40 à 180 BPM.",
+  "features": [
+    "Filtre précis entre notes naturelles (C–B), dièses, bémols ou 12 demi-tons chromatiques avec équivalents enharmoniques de C1 à C6",
+    "Portée musicale SVG nette en Clé de Sol, Clé de Fa ou Double Portée avec lignes supplémentaires et altérations automatiques",
+    "Manche interactif de 12 cases pour guitare standard 6 cordes et basse 4 cordes signalant l'octave exacte ou la classe de hauteur",
+    "Synthèse sonore temps réel par Web Audio API en tempérament égal (A4 = 440 Hz) selon f = 440 × 2^((n − 69) / 12)",
+    "Défilement mains libres de 40 à 180 BPM (tous les 1, 2 ou 4 temps), blocage des doublons contigus et export TXT/CSV de 1 à 16 notes"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tessiture & Clés",
+      "value": "C1–C6 · Sol, Fa & Double Portée"
+    },
+    {
+      "label": "Manche & Séquence",
+      "value": "12 cases Guitare/Basse · 1 à 16 notes"
+    },
+    {
+      "label": "Diapason & Tempo",
+      "value": "A4 = 440 Hz · 40–180 BPM (1/2/4 temps)"
+    },
+    {
+      "label": "Aléa & Confidentialité",
+      "value": "Web Crypto + Web Audio · 0 envoi"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choisissez altérations, clé et octaves",
+      "description": "Prenez un profil d'instrument ou filtrez naturelles, dièses, bémols ou 12 demi-tons. Réglez clé de sol, fa ou double portée sur C3–C5 ou C3–C6."
+    },
+    {
+      "title": "Tirez 1 note ou une bande de 1–16 notes",
+      "description": "Générez 1 note éclair ou jusqu'à 16 notes pour déchiffrer en continu. L'option anti-répétition impose un changement de position à chaque pas."
+    },
+    {
+      "title": "Lancez le BPM mains libres ou exportez",
+      "description": "Activez le minuteur 40–180 BPM tous les 1, 2 ou 4 temps, écoutez le diapason 440Hz ou téléchargez votre série en TXT et CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Pratique quotidienne de lecture à vue au piano",
+      "description": "Utilisez la Double Portée sur C3–C6 avec 8 ou 16 notes pour décoder lignes supplémentaires et altérations sans mémoriser."
+    },
+    {
+      "title": "Repérage sur le manche de guitare en 12 cases",
+      "description": "Réglez 60 BPM tous les 4 temps pour trouver chaque note des cordes 1 à 6 sans quitter le manche des mains."
+    },
+    {
+      "title": "Séances de formation auditive et solfège",
+      "description": "Écoutez le son tempéré avant de vérifier le nom sur la portée pour affiner justesse vocale et solfège fixe."
+    },
+    {
+      "title": "Cours avec notes musicales aléatoires",
+      "description": "Projetez des séquences impartiales sans doublons contigus et exportez des feuilles CSV avec codes MIDI et fréquences en Hertz."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment ce générateur de notes assure-t-il un tirage sans biais ?",
+      "answer": "Le générateur de notes liste les hauteurs MIDI valides pour vos octaves et altérations puis tire chaque indice via window.crypto.getRandomValues(). L'option anti-répétition exclut la note MIDI précédente."
+    },
+    {
+      "question": "Comment la fréquence de formation auditive est-elle calculée ?",
+      "answer": "Chaque note utilise la formule du tempérament égal f = 440 × 2^((n − 69) / 12) Hz, où n est le numéro MIDI et A4 vaut MIDI 69 à 440,00 Hz, synthétisé localement par Web Audio API."
+    },
+    {
+      "question": "Le manche de guitare fonctionne-t-il aussi pour basse 4 cordes ?",
+      "answer": "Le diagramme 12 cases bascule entre guitare 6 cordes (E2–E4) et basse 4 cordes (E1–G2). Les octaves exactes apparaissent en points bleus pleins et les autres en cercles évidés."
+    },
+    {
+      "question": "Quelles clés soutiennent la lecture à vue en SVG ?",
+      "answer": "La portée SVG affiche Clé de Sol, Clé de Fa et Double Portée, routant C4 et plus aigu en haut et B3 ou plus grave en bas avec lignes supplémentaires."
+    },
+    {
+      "question": "Comment fonctionne le défilement au BPM mains libres ?",
+      "answer": "Le métronome de 40 à 180 BPM tire automatiquement une nouvelle note tous les 1, 2 ou 4 temps avec repères visuels et clic optionnel."
+    },
+    {
+      "question": "Cet outil de notes musicales aléatoires envoie-t-il mes données ?",
+      "answer": "Tout le tirage cryptographique, le tracé SVG, la synthèse Web Audio et les exports TXT/CSV tournent à 100 % localement dans le navigateur sans envoi serveur."
+    }
+  ],
+  "guide": {
+    "title": "Référence de Lecture à Vue et Tessitures par Instrument",
+    "intro": "Travailler des notes isolées dans un ordre imprévisible accélère le repérage sur le manche et le déchiffrage bien plus vite que les gammes linéaires. Adaptez clé, altérations et tempo grâce à ce tableau.",
+    "matrixTitle": "4 Modes de Déchiffrage Aléatoire et Configuration de Tessiture",
+    "colMode": "Mode de Pratique",
+    "colRangeClef": "Tessiture & Clé",
+    "colAccidentals": "Réglage des Altérations",
+    "colTempo": "Tempo Conseillé",
+    "colSkill": "Compétence Clé",
+    "rows": {
+      "piano": {
+        "mode": "Déchiffrage Piano sur Double Portée",
+        "clef": "Double Portée (Sol + Fa)",
+        "accidentals": "Naturelles d'abord, puis Dièses et Bémols",
+        "skill": "Lecture rapide des lignes supplémentaires et passage du Do central"
+      },
+      "guitar": {
+        "mode": "Repérage 12 Cases à la Guitare",
+        "clef": "Clé de Sol · Manche 6 Cordes",
+        "accidentals": "Naturelles d'abord, puis 12 Demi-tons",
+        "skill": "Trouver chaque octave sur les cordes 1 à 6 dans le tempo"
+      },
+      "bass": {
+        "mode": "Clé de Fa et Registre Grave à la Basse",
+        "clef": "Clé de Fa · Manche 4 Cordes",
+        "accidentals": "Naturelles + Bémols (B♭, E♭, A♭)",
+        "skill": "Aisance en clé de fa et ancrage rythmique des fondamentales"
+      },
+      "ear": {
+        "mode": "Oreille Musicale, Cordes et Vents",
+        "clef": "Clé de Sol ou Clé de Fa",
+        "accidentals": "12 Demi-tons + Enharmonies",
+        "skill": "Justesse d'intonation et maîtrise des graphies enharmoniques"
+      }
+    },
+    "compareTitle": "Notes Naturelles Rapides vs Progression Chromatique Enharmonique",
+    "compareIntro": "Les débutants au piano, à la guitare ou à l'orchestre progressent plus vite en séparant le réflexe pur sur les notes naturelles (C–B) du déchiffrage des altérations enharmoniques comme C♯ et D♭.",
+    "compareColDimension": "Axe d'Apprentissage",
+    "compareColNatural": "Notes Naturelles Uniquement (C–B)",
+    "compareColEnharmonic": "Chromatique Enharmonique (12 Tons + C♯/D♭)",
+    "compareRows": {
+      "focus": {
+        "label": "Objectif Principal",
+        "natural": "Mémorisation éclair des repères sur touches blanches et cordes",
+        "enharmonic": "Passage fluide des armures et reconnaissance instantanée dièse/bémol"
+      },
+      "accidentals": {
+        "label": "Charge Cognitive",
+        "natural": "7 notes par octave ; idéal pour des réflexes rapides à 80–120 BPM",
+        "enharmonic": "12 demi-tons à double écriture ; plus efficace entre 45 et 75 BPM"
+      },
+      "progression": {
+        "label": "Parcours Conseillé",
+        "natural": "Maîtrisez C–B sur une corde ou une clé avant d'ajouter les altérations",
+        "enharmonic": "Dièses pour guitare/cordes, bémols pour vents, puis mélange complet"
+      }
+    },
+    "tuningTitle": "Formule MIDI 12-TET et Tirage Non Biaisé",
+    "tuningBody": "Chaque note correspond à un entier MIDI dont la fréquence suit exactement le tempérament égal A4 = 440 Hz. Les tirages utilisent window.crypto.getRandomValues() avec exclusion optionnelle des doublons voisins.",
+    "privacyTitle": "Audio 100 % Local et Confidentialité Zéro-Envoi",
+    "privacyBody": "La synthèse sonore via Web Audio API ainsi que le rendu de portée et de manche dans ce générateur de notes tournent strictement en mémoire locale, sans micro, compte ni transfert serveur.",
+    "relatedToolsPrompt": "Poursuivez votre routine quotidienne de théorie musicale :",
+    "linkScaleGenerator": "Générateur de Gammes Aléatoires",
+    "linkChordGenerator": "Générateur d'Accords Aléatoires",
+    "linkMelodyGenerator": "Générateur de Mélodies",
+    "linkRhythmGenerator": "Générateur de Rythmes"
+  },
+  "ui": {
+    "presetsLabel": "Préréglages d'instrument",
+    "presetPiano": "Piano (C3–C6)",
+    "presetGuitar": "Guitare (C3–C5)",
+    "presetBass": "Basse (C2–C4)",
+    "presetEar": "Oreille (C4–C6)",
+    "accidentalLabel": "Ensemble de notes et altérations",
+    "accNatural": "Naturelles (C–B)",
+    "accSharps": "Dièses (♯)",
+    "accFlats": "Bémols (♭)",
+    "accAll": "Tous les 12 (♯/♭)",
+    "clefLabel": "Clé de la portée",
+    "clefTreble": "Sol",
+    "clefBass": "Fa",
+    "clefGrand": "Double Portée",
+    "octaveRangeLabel": "Plage d'octaves",
+    "poolCount": "{count} notes",
+    "minOctaveLabel": "Octave min (C)",
+    "maxOctaveLabel": "Octave max (C)",
+    "sequenceCountLabel": "Longueur de séquence",
+    "sequenceCountHint": "1 note pour des cartes éclair ou 2–16 notes pour une bande de lecture.",
+    "autoAdvanceHeading": "Défilement automatique au BPM",
+    "bpmLabel": "Tempo",
+    "beatsPerNoteLabel": "Changer de note chaque",
+    "beat1": "1 temps",
+    "beat2": "2 temps",
+    "beat4": "4 temps",
+    "noRepeatLabel": "Sans répétition contiguë",
+    "soundLabel": "Jouer le son de référence",
+    "clickLabel": "Clic métronome",
+    "generateButton": "Générer une Note",
+    "generateSequenceButton": "Générer {count} Notes",
+    "startAutoButton": "Lancer Auto ({bpm} BPM)",
+    "stopAutoButton": "Arrêter Auto",
+    "activeNoteLabel": "Note active",
+    "playToneButton": "Écouter 440Hz",
+    "statFrequency": "Fréquence",
+    "statMidi": "Note MIDI",
+    "statSolfege": "Solfège Fixe",
+    "staffHeading": "Portée Musicale SVG",
+    "staffClickHint": "Cliquez une note pour l'écouter et voir les cases",
+    "staffAriaLabel": "Portée musicale affichant {note}",
+    "sequenceHeading": "Séquence de lecture ({count} notes)",
+    "fretboardHeading": "Positions sur 12 Cases",
+    "instrumentGuitar": "Guitare (6 cordes)",
+    "instrumentBass": "Basse (4 cordes)",
+    "fretboardAriaLabel": "Positions sur 12 cases pour {note}",
+    "fretExactLegend": "Les pastilles pleines montrent {count} position(s) d'octave exacte sur les cases 0 à 12.",
+    "fretPitchClassLegend": "L'octave exacte dépasse les cases 0–12 ; les cercles indiquent la classe {pitch}.",
+    "tuningFooter": "Diapason A4 = 440 Hz · 12-TET · Web Crypto local",
+    "copyButton": "Copier",
+    "copied": "Copié !",
+    "exportTxt": "Exporter TXT",
+    "exportCsv": "Exporter CSV",
+    "exportHeader": "Séquence de Notes Aléatoires ({count} notes · Plage {range} · A4=440Hz)",
+    "csvStep": "Étape",
+    "csvNote": "Note",
+    "csvEnharmonic": "Enharmonie",
+    "csvSolfege": "Solfège",
+    "csvMidi": "MIDI",
+    "csvFrequency": "Fréquence (Hz)"
+  }
+}

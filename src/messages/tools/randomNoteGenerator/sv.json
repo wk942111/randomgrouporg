@@ -1,0 +1,238 @@
+{
+  "name": "Slumpa Musiknoter Generator",
+  "summary": "Slumpa musiknoter utan bias med SVG-notsystem, 12-bands gitarr- och basgreppbräda, Web Audio A4=440Hz referenston och handsfree BPM-växling.",
+  "seoKeywords": {
+    "primary": "slumpa musiknoter",
+    "secondary": [
+      "notläsning träning",
+      "gitarrgreppbräda noter",
+      "gehörsträning online",
+      "automatiskt tempo"
+    ]
+  },
+  "meta": {
+    "title": "Slumpa Musiknoter — Notläsning Träning & Greppbräda",
+    "description": "Gratis verktyg för att slumpa musiknoter till notläsning träning och gitarrgreppbräda noter. SVG-notsystem, 12 band, A4=440Hz ljud och 40–180 BPM."
+  },
+  "title": "Slumpa Musiknoter Generator",
+  "subtitle": "Öva notläsning, hitta toner på gitarr- eller basgreppbrädan och träna gehöret med SVG-notsystem, 12 band, A4=440Hz referenston och handsfree BPM-byte.",
+  "sectionTitles": {
+    "quickFacts": "Specifikationer för att Slumpa Musiknoter",
+    "howTo": "Så Anpassar du Notläsning Träning",
+    "useCases": "Gitarrgreppbräda Noter & Musikövningar",
+    "faq": "Vanliga Frågor om Gehörsträning Online"
+  },
+  "directAnswer": "Slumpa musiknoter väljer opartiska tonhöjder bland stamtoner, kors, b-förtecken eller alla 12 kromatiska toner mellan C1 och C6 via lokal Web Crypto. Varje dragning visar G-, F- eller dubbelt notsystem i SVG, markerar 12 band och spelar A4=440Hz i 40 till 180 BPM.",
+  "features": [
+    "Flexibel tonpool med endast stamtoner (C–B), kors, b-förtecken eller alla 12 kromatiska toner med enharmoniska namn mellan C1 och C6",
+    "Skarpt SVG-notsystem för G-klav, F-klav och dubbelt pianosystem med automatiska hjälplinjer och förtecken",
+    "Interaktiv 12-bands greppbräda för 6-strängad gitarr och 4-strängad elbas med exakt oktav- och tonklassmarkering",
+    "Realtidston via Web Audio API i liksvävande temperatur (A4 = 440 Hz) enligt f = 440 × 2^((n − 69) / 12)",
+    "Handsfree automatiskt tempo (40–180 BPM, varje 1, 2 eller 4 slag), skydd mot direkta upprepningar samt TXT/CSV-export av 1–16 noter"
+  ],
+  "quickFacts": [
+    {
+      "label": "Omfång & Klaver",
+      "value": "C1–C6 · G-klav, F-klav & Dubbelsystem"
+    },
+    {
+      "label": "Greppbräda & Sekvens",
+      "value": "12 band Gitarr/Bas · 1 till 16 noter"
+    },
+    {
+      "label": "Stämning & Auto-Tempo",
+      "value": "A4 = 440 Hz · 40–180 BPM (1/2/4 slag)"
+    },
+    {
+      "label": "Slump & Integritet",
+      "value": "Web Crypto + Web Audio · 0 uppladdningar"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Välj förtecken, klav och oktavomfång",
+      "description": "Välj en instrumentförinställning eller filtrera på stamtoner, kors, b-förtecken eller alla 12 halvtoner. Växla mellan G-klav, F-klav eller pianosystem och ställ in omfång som C3–C5 eller C3–C6."
+    },
+    {
+      "title": "Dra en enskild ton eller en sekvens med 1–16 noter",
+      "description": "Använd 1 not för snabba övningskort eller upp till 16 noter för en sammanhängande läsrad. Låt skyddet mot intilliggande upprepningar vara på så att varje ny ton kräver lägesbyte."
+    },
+    {
+      "title": "Starta BPM-växling eller exportera övningen",
+      "description": "Aktivera handsfree-timern på 40–180 BPM för byte varje 1, 2 eller 4 slag medan båda händerna stannar på instrumentet, lyssna på 440Hz-tonen eller spara som TXT och CSV."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Daglig notläsning träning för piano och orkester",
+      "description": "Välj dubbelsystem över C3–C6 och generera 8- eller 16-noters rader så att pianister, stråkar och blåsare tolkar hjälplinjer och förtecken utan att memorera mönster."
+    },
+    {
+      "title": "Handsfree övning på gitarrgreppbräda noter över 12 band",
+      "description": "Ställ in 60 BPM med byte var fjärde takt så hittar du varje målton på strängarna 1 till 6 utan att släppa halsen och kan direkt kontrollera positionen."
+    },
+    {
+      "title": "Effektiv gehörsträning online med exakt A4=440Hz-ton",
+      "description": "Lyssna på den syntetiserade referenstonen innan du tittar på notnamnet för att stärka intonation, fast solfège och säker tonhöjdsuppfattning."
+    },
+    {
+      "title": "Musiklektioner i grupp med automatiskt tempo",
+      "description": "Musiklärare kan projicera opartiska notsekvenser, stänga av upprepningar i rad och exportera CSV-blad med MIDI-nummer och exakta Hertz-frekvenser till prov."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hur säkerställer verktyget att slumpa musiknoter sker utan bias?",
+      "answer": "Slumpa musiknoter bygger den exakta listan av giltiga MIDI-toner för ditt oktav- och förteckenfilter och drar varje index med window.crypto.getRandomValues() via förkastningsurval. Med upprepningsskyddet på utesluts föregående MIDI-ton inför nästa dragning."
+    },
+    {
+      "question": "Hur beräknas frekvensen vid gehörsträning online?",
+      "answer": "Varje uppspelad ton följer standardformeln för tolvtonig liksvävande temperatur f = 440 × 2^((n − 69) / 12) Hz, där n är MIDI-numret och kammarton A4 motsvarar MIDI 69 vid 440,00 Hz. Web Audio API skapar ljudet lokalt i webbläsaren."
+    },
+    {
+      "question": "Fungerar vyn för gitarrgreppbräda noter även för 4-strängad bas?",
+      "answer": "Den inbyggda 12-bands greppbrädan växlar direkt mellan 6-strängad standardgitarr (E2–A2–D3–G3–B3–E4) och 4-strängad bas (E1–A1–D2–G2). Exakta oktaver visas som fyllda blå punkter, medan toner utanför band 0–12 markeras som konturringar."
+    },
+    {
+      "question": "Vilka klaver stöder notläsning träning på SVG-notsystemet?",
+      "answer": "SVG-notsystemet ritar G-klav, F-klav och ett sammanlänkat pianosystem som automatiskt placerar C4 och högre i diskanten samt B3 och lägre i basen, komplett med dynamiska hjälplinjer och förtecken."
+    },
+    {
+      "question": "Hur fungerar automatiskt tempo under instrumentalövning?",
+      "answer": "Läget med automatiskt tempo använder en justerbar 40–180 BPM timer som drar en ny ton varje 1, 2 eller 4 slag, med visuella taktpunkter och valfritt metronomklick så du slipper röra skärmen."
+    },
+    {
+      "question": "Skickas mina övningsinställningar eller ljud till någon server?",
+      "answer": "All kryptografisk dragning, SVG-ritning av noter och greppbräda, Web Audio-syntes samt TXT- och CSV-export körs 100 % lokalt i webbläsarens minne utan mikrofonåtkomst eller serveruppladdning."
+    }
+  ],
+  "guide": {
+    "title": "Referensguide för Notläsning Träning & Instrumentomfång",
+    "intro": "Att öva enskilda toner i oförutsägbar ordning bygger greppbrädesreflex och bladspelets hastighet mycket snabbare än linjära skalor. Använd tabellen nedan för klav, förtecken och tempo.",
+    "matrixTitle": "4 Övningslägen för Slumpade Noter & Rekommenderade Omfång",
+    "colMode": "Övningsläge",
+    "colRangeClef": "Omfång & Klav",
+    "colAccidentals": "Förtecken",
+    "colTempo": "Föreslaget Tempo",
+    "colSkill": "Kärnfärdighet",
+    "rows": {
+      "piano": {
+        "mode": "Pianots Dubbelsystem — Bladspel",
+        "clef": "Pianosystem (G + F-klav)",
+        "accidentals": "Stamtoner först, sedan kors & b",
+        "skill": "Tvåhandsläsning av hjälplinjer och smidig övergång vid C4"
+      },
+      "guitar": {
+        "mode": "Gitarr 12-Bands Greppbräda",
+        "clef": "G-klav · 6-strängad hals",
+        "accidentals": "Stamtoner först, sedan alla 12",
+        "skill": "Hitta varje oktavläge över strängarna 1–6 i jämnt tempo"
+      },
+      "bass": {
+        "mode": "F-klav & Lågt Basregister",
+        "clef": "F-klav · 4-strängad hals",
+        "accidentals": "Stamtoner + b-förtecken (B♭, E♭, A♭)",
+        "skill": "Säker F-klavsläsning och stabila grundtoner i groovet"
+      },
+      "ear": {
+        "mode": "Gehör, Stråkar & Blåsinstrument",
+        "clef": "G-klav eller F-klav",
+        "accidentals": "Alla 12 halvtoner + enharmonik",
+        "skill": "Ren intonation, träffsäker pitch och enharmonisk stavning"
+      }
+    },
+    "compareTitle": "Snabba Stamtoner vs. Kromatisk Enharmonisk Progression",
+    "compareIntro": "Nybörjare på piano, gitarr och orkesterinstrument utvecklas snabbare när snabb igenkänning av stamtoner (C–B) separeras från enharmonisk notläsning som C♯ och D♭.",
+    "compareColDimension": "Jämförelsefaktor",
+    "compareColNatural": "Endast Stamtoner (C–B)",
+    "compareColEnharmonic": "Kromatiskt Enharmoniskt (12 toner + C♯/D♭)",
+    "compareRows": {
+      "focus": {
+        "label": "Huvudmål",
+        "natural": "Snabbt muskelminne för vita tangenter och landmärken på halsen",
+        "enharmonic": "Smidig tonartsövergång och direkt igenkänning av kors/b"
+      },
+      "accidentals": {
+        "label": "Kognitiv Belastning",
+        "natural": "7 tonklasser per oktav; perfekt för snabbhetsövning i 80–120 BPM",
+        "enharmonic": "12 halvtoner med dubbel stavning; bäst i 45–75 BPM"
+      },
+      "progression": {
+        "label": "Rekommenderad Stegring",
+        "natural": "Behärska C–B på en sträng eller en klav innan förtecken läggs till",
+        "enharmonic": "Kors för gitarr/stråk, b-förtecken för blås, sedan alla 12"
+      }
+    },
+    "tuningTitle": "12-TET MIDI-Formel & Opartiskt Slumpurval",
+    "tuningBody": "Varje ton kopplas till ett heltal i MIDI och beräknar exakt frekvens utifrån A4 = 440 Hz. Att slumpa musiknoter sker via window.crypto.getRandomValues() med valfritt upprepningsskydd.",
+    "privacyTitle": "100 % Lokalt Webbläsarljud & Zero-Upload Integritet",
+    "privacyBody": "Både ljudsyntes via Web Audio API och ritning av notsystem och greppbräda körs strikt lokalt i webbläsarens minne. Varken mikrofon, konto eller serveruppladdning behövs någonsin.",
+    "relatedToolsPrompt": "Fortsätt bygga din dagliga musikteorirutin med relaterade verktyg:",
+    "linkScaleGenerator": "Slumpa Skala Generator",
+    "linkChordGenerator": "Slumpa Ackord Generator",
+    "linkMelodyGenerator": "Melodigenerator",
+    "linkRhythmGenerator": "Rytmgenerator"
+  },
+  "ui": {
+    "presetsLabel": "Instrumentförinställningar",
+    "presetPiano": "Piano (C3–C6)",
+    "presetGuitar": "Gitarr (C3–C5)",
+    "presetBass": "Bas (C2–C4)",
+    "presetEar": "Gehör (C4–C6)",
+    "accidentalLabel": "Tonpool & förtecken",
+    "accNatural": "Stamtoner (C–B)",
+    "accSharps": "Kors (♯)",
+    "accFlats": "B-förtecken (♭)",
+    "accAll": "Alla 12 (♯/♭)",
+    "clefLabel": "Notklav",
+    "clefTreble": "G-klav",
+    "clefBass": "F-klav",
+    "clefGrand": "Dubbelsystem",
+    "octaveRangeLabel": "Oktavomfång",
+    "poolCount": "{count} noter",
+    "minOctaveLabel": "Min oktav (C)",
+    "maxOctaveLabel": "Max oktav (C)",
+    "sequenceCountLabel": "Sekvenslängd",
+    "sequenceCountHint": "1 not för övningskort eller 2–16 noter för en läsrad.",
+    "autoAdvanceHeading": "Handsfree BPM-växling",
+    "bpmLabel": "Tempo",
+    "beatsPerNoteLabel": "Byt not varje",
+    "beat1": "1 slag",
+    "beat2": "2 slag",
+    "beat4": "4 slag",
+    "noRepeatLabel": "Inga direkta upprepningar",
+    "soundLabel": "Spela referenston",
+    "clickLabel": "Metronomklick",
+    "generateButton": "Slumpa En Not",
+    "generateSequenceButton": "Slumpa {count} Noter",
+    "startAutoButton": "Starta Auto ({bpm} BPM)",
+    "stopAutoButton": "Stoppa Auto",
+    "activeNoteLabel": "Aktuell not",
+    "playToneButton": "Spela 440Hz Ton",
+    "statFrequency": "Frekvens",
+    "statMidi": "MIDI-nummer",
+    "statSolfege": "Fast Solfège",
+    "staffHeading": "SVG-Notsystem",
+    "staffClickHint": "Klicka på en not för att lyssna och se greppbrädan",
+    "staffAriaLabel": "Notsystem som visar {note}",
+    "sequenceHeading": "Notläsningssekvens ({count} noter)",
+    "fretboardHeading": "12-Bands Positioner",
+    "instrumentGuitar": "Gitarr (6 strängar)",
+    "instrumentBass": "Bas (4 strängar)",
+    "fretboardAriaLabel": "12-bands positioner för {note}",
+    "fretExactLegend": "Fyllda markörer visar {count} exakt(a) oktavläge(n) på band 0–12.",
+    "fretPitchClassLegend": "Exakt oktav ligger utanför band 0–12; konturringar visar tonklass {pitch}.",
+    "tuningFooter": "Kammarton A4 = 440 Hz · 12-TET · Lokal Web Crypto",
+    "copyButton": "Kopiera",
+    "copied": "Kopierat!",
+    "exportTxt": "Exportera TXT",
+    "exportCsv": "Exportera CSV",
+    "exportHeader": "Slumpad Notsekvens ({count} noter · Omfång {range} · A4=440Hz)",
+    "csvStep": "Steg",
+    "csvNote": "Not",
+    "csvEnharmonic": "Enharmonik",
+    "csvSolfege": "Solfège",
+    "csvMidi": "MIDI",
+    "csvFrequency": "Frekvens (Hz)"
+  }
+}
