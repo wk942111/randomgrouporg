@@ -1,70 +1,164 @@
 {
   "name": "Chọn đội NBA ngẫu nhiên",
-  "summary": "Quay ngẫu nhiên một đội NBA trong số 30 đội, có bộ lọc theo Miền Đông/Miền Tây và bảng đấu.",
+  "summary": "Quay chọn 1 đến 30 đội NBA kèm bộ lọc miền Đông/Tây, khu vực, chế độ không lặp lại và thuật toán Web Crypto tại trình duyệt.",
+  "seoKeywords": {
+    "primary": "chọn đội NBA",
+    "secondary": [
+      "vòng quay đội NBA",
+      "lọc miền NBA",
+      "chọn đội NBA 2K",
+      "đội bóng rổ ngẫu nhiên"
+    ]
+  },
   "meta": {
-    "title": "Chọn đội NBA ngẫu nhiên – Vòng quay đủ 30 đội",
-    "description": "Dùng công cụ chọn đội NBA ngẫu nhiên để bốc từ cả 30 đội NBA. Lọc theo Miền Đông, Miền Tây và bảng đấu, bốc nhiều đội cùng lúc mà không bị trùng lặp."
+    "title": "Chọn đội NBA ngẫu nhiên – Vòng quay đội NBA đủ 30 đội",
+    "description": "Công cụ chọn đội NBA và vòng quay đội NBA miễn phí đủ 30 đội. Hỗ trợ lọc miền NBA, quay nhiều đội không trùng bằng Web Crypto và xuất tệp CSV cục bộ."
   },
   "title": "Chọn đội NBA ngẫu nhiên",
-  "subtitle": "Quay vòng quay đội NBA và dừng ở bất kỳ đội nào trong 30 đội, từ Celtics đến Lakers. Thu hẹp theo một miền hoặc bảng đấu, bốc nhiều đội cùng lúc và xem lại lịch sử các lượt chọn gần đây.",
+  "subtitle": "Quay chọn trong 30 đội NBA miền Đông và Tây, lọc theo 6 khu vực, bốc nhiều đội không trùng và lưu lịch sử cục bộ.",
+  "sectionTitles": {
+    "quickFacts": "Thông số nhanh bộ công cụ 30 đội NBA",
+    "howTo": "Cách quay vòng quay đội NBA trong 3 bước",
+    "useCases": "Tình huống dùng NBA 2K và xem giải đấu",
+    "faq": "Câu hỏi thường gặp khi chọn đội NBA"
+  },
+  "directAnswer": "Công cụ chọn đội NBA rút đều 1 đến 30 đội từ toàn bộ 30 câu lạc bộ NBA thuộc 2 miền và 6 khu vực bằng thuật toán Fisher–Yates Web Crypto ngay tại trình duyệt. Lọc 15 đội mỗi miền hoặc khu vực 5 đội, tắt lặp lại và xuất TXT/CSV ngoại tuyến.",
+  "features": [
+    "Đầy đủ danh sách 30 đội NBA hiện hành chia thành 2 miền (Đông, Tây) và 6 khu vực 5 đội với tỷ lệ mặc định 1/30 (3,33%)",
+    "Bộ lọc đa chọn theo miền và khu vực tự động đồng bộ danh sách khu vực hợp lệ cùng tổng số đội còn trong nhóm",
+    "Thuật toán xáo trộn Fisher–Yates không thiên lệch chạy trên window.crypto.getRandomValues() cho xác suất chuẩn 1/N",
+    "Cho phép rút 1 đến 30 đội duy nhất trong một lần quay và tùy chọn không lặp lại các đội đã trúng ở lượt trước",
+    "Lưu lịch sử 10 lượt gần nhất, sao chép nhanh và xuất tệp TXT/CSV hoàn toàn cục bộ không gửi dữ liệu lên máy chủ"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tổng số đội",
+      "value": "30 đội NBA (2 miền · 6 khu vực)"
+    },
+    {
+      "label": "Số lượng mỗi lượt",
+      "value": "1 đến 30 đội không trùng lặp"
+    },
+    {
+      "label": "Thuật toán ngẫu nhiên",
+      "value": "Web Crypto Fisher–Yates (tỷ lệ 1/N)"
+    },
+    {
+      "label": "Quyền riêng tư & Xuất tệp",
+      "value": "100% cục bộ trình duyệt · TXT & CSV"
+    }
+  ],
   "howTo": [
     {
-      "title": "Thiết lập bộ lọc",
-      "description": "Mặc định, mọi đội NBA đều được tính. Chọn Miền Đông hoặc Miền Tây để chia đôi giải, rồi chọn các bảng như Đại Tây Dương, Thái Bình Dương hay Tây Nam. Chỉ các bảng thuộc miền đã chọn mới được hiển thị."
+      "title": "Chọn bộ lọc miền và khu vực",
+      "description": "Mặc định gồm cả 30 đội NBA. Chọn Miền Đông hoặc Miền Tây còn 15 đội và lọc thêm 6 khu vực tùy ý."
     },
     {
-      "title": "Chọn số lượng đội",
-      "description": "Cần một đội cho save 2K hay tám đội cho một nhánh đấu? Đặt số lượng, và mọi đội trong cùng một lượt bốc đều khác nhau."
+      "title": "Đặt số đội cần rút và quy tắc không trùng",
+      "description": "Chọn 1 đội cho kèo đơn hoặc tối đa 30 đội riêng biệt. Bật “Không lặp lại các đội đã chọn trước đó” để loại đội cũ."
     },
     {
-      "title": "Xem kết quả, quay tiếp và xuất",
-      "description": "Nhấn “Chọn đội ngẫu nhiên” để xem vòng quay nhanh. Nhấn “Quay tiếp” để bốc lượt mới, xem 10 lượt chọn gần nhất bên dưới kết quả, rồi sao chép hoặc tải danh sách về."
+      "title": "Quay số, xem lịch sử và xuất danh sách",
+      "description": "Nhấn “Chọn đội ngẫu nhiên” để quay, dùng “Quay tiếp” cho lượt sau, xem 10 lượt gần nhất và xuất TXT hoặc CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Save MyNBA và MyGM trong NBA 2K",
-      "description": "Để số phận chọn franchise bạn tiếp quản trong NBA 2K, hoặc giới hạn vòng quay trong một bảng đấu cho thử thách tái thiết."
+      "title": "Chọn đội NBA 2K cho MyNBA và MyGM",
+      "description": "Quay ngẫu nhiên câu lạc bộ để tái thiết trong NBA 2K hoặc giới hạn một khu vực 5 đội cho thử thách cùng bảng."
     },
     {
-      "title": "Fantasy bóng rổ và trò chơi nhánh đấu",
-      "description": "Chia đội NBA ngẫu nhiên cho các thành viên để xếp thứ tự draft, lấp đầy bảng dự đoán playoff hoặc chơi thử thách vui “đội bạn thắng, bạn chọn món tối”."
+      "title": "Đội bóng rổ ngẫu nhiên cho fantasy và nhánh đấu",
+      "description": "Chia đội NBA không trùng cho bạn bè xếp thứ tự draft fantasy, lập nhánh 8 đội hoặc chơi dự đoán playoff."
     },
     {
-      "title": "Tiệc xem bóng và trận giao hữu",
-      "description": "Phát cho mọi người một đội ngẫu nhiên trong buổi xem playoff, hoặc đặt tên các đội trong trận bóng rổ giao hữu theo những đội bạn bốc được."
+      "title": "Lọc miền NBA cho buổi xem playoff và bóng rổ phủi",
+      "description": "Phân nhóm cổ vũ theo miền Đông và Tây trong đêm playoff hoặc đặt tên đội bóng phủi theo kết quả quay."
     },
     {
-      "title": "Đố vui bóng rổ cho trẻ em",
-      "description": "Bốc một đội và đố các em về thành phố, miền hoặc tên viết tắt của đội, cho đến khi các em thuộc lòng cả 30 đội NBA."
+      "title": "Vòng quay đội NBA cho đố vui bóng rổ",
+      "description": "Bật không lặp lại để rút lần lượt 30 câu lạc bộ, đố tên thành phố, mã viết tắt và khu vực thi đấu."
     }
   ],
   "faq": [
     {
-      "question": "Công cụ có thể chọn từ bao nhiêu đội NBA?",
-      "answer": "Toàn bộ 30 đội NBA hiện tại: 15 đội ở Miền Đông và 15 đội ở Miền Tây, chia thành sáu bảng đấu, mỗi bảng năm đội."
+      "question": "Công cụ chọn đội NBA bao gồm tổng cộng bao nhiêu đội?",
+      "answer": "Bao gồm đủ 30 đội NBA hiện hành: 15 đội Miền Đông và 15 đội Miền Tây chia đều vào 6 khu vực 5 đội."
     },
     {
-      "question": "Vòng quay đội NBA là gì?",
-      "answer": "Đó là một vòng quay dừng ở một đội ngẫu nhiên. Công cụ này hoạt động tương tự với hiệu ứng quay ngắn, nhưng còn có thể bốc nhiều đội cùng lúc và lọc vòng quay theo miền hoặc bảng đấu."
+      "question": "Vòng quay đội NBA khác gì so với bánh xe quay thông thường?",
+      "answer": "Vòng quay đội NBA giữ hiệu ứng quay công bằng 1/N kèm bộ lọc miền, khu vực và rút đồng thời tới 30 đội không trùng."
     },
     {
-      "question": "Tôi có thể tránh bốc trúng lại cùng một đội không?",
-      "answer": "Có. Một lượt bốc không bao giờ có đội trùng lặp, và nếu bạn đánh dấu “Không lặp lại các đội đã chọn trước đó”, các đội đã bốc sẽ được bỏ qua cho đến khi bạn nhấn “Đặt lại”."
+      "question": "Khi dùng lọc miền NBA làm sao để tránh quay trùng đội?",
+      "answer": "Một lượt rút nhiều đội không bao giờ trùng, còn mục “Không lặp lại các đội đã chọn trước đó” sẽ bỏ qua đội cũ tới khi bấm “Đặt lại”."
     },
     {
-      "question": "Các đội được chọn như thế nào?",
-      "answer": "Danh sách được xáo trộn bằng thuật toán Fisher–Yates không thiên lệch, chạy bằng bộ tạo số ngẫu nhiên an toàn của trình duyệt. Mọi đội bạn chưa lọc bỏ đều có cơ hội ngang nhau."
+      "question": "Thuật toán nào đảm bảo công bằng cho mỗi đội bóng rổ ngẫu nhiên?",
+      "answer": "Mỗi lượt chạy xáo trộn Fisher–Yates với window.crypto.getRandomValues(), bảo đảm tỷ lệ chuẩn 3,33% (1/30), 6,67% (1/15) hoặc 20,00% (1/5)."
     },
     {
-      "question": "Công cụ này có liên kết với NBA không?",
-      "answer": "Không. Đây là công cụ miễn phí độc lập, không liên kết với NBA hay bất kỳ đội NBA nào, cũng không được họ xác nhận hoặc tài trợ. Tên đội chỉ hiển thị dưới dạng văn bản thuần, không có logo."
+      "question": "Tiện ích chọn NBA 2K này có liên kết với NBA không?",
+      "answer": "Random Group là tiện ích miễn phí độc lập, không liên kết hay được NBA tài trợ; tên đội chỉ hiển thị văn bản thuần không có logo."
     },
     {
-      "question": "Tại sao hiệu ứng quay không chạy?",
-      "answer": "Nếu thiết bị của bạn bật chế độ giảm chuyển động, kết quả sẽ hiện ngay mà không có vòng quay. Kết quả vẫn ngẫu nhiên như nhau, và không có gì được tải lên."
+      "question": "Kết quả quay và lịch sử có bị tải lên máy chủ không?",
+      "answer": "Mọi bước lọc, xáo trộn Web Crypto, lịch sử 10 lượt và xuất TXT/CSV chạy 100% cục bộ trong trình duyệt, không tải lên máy chủ."
     }
   ],
+  "guide": {
+    "title": "Cấu trúc 30 đội NBA và bảng so sánh chế độ lọc",
+    "intro": "Xem danh sách 2 miền và 6 khu vực của giải, so sánh xác suất theo chế độ lọc và cơ chế Web Crypto cục bộ.",
+    "divisionTableTitle": "Danh sách đầy đủ 30 đội NBA theo miền và khu vực",
+    "colConference": "Miền",
+    "colDivision": "Khu vực",
+    "colCount": "Số đội (Tỷ lệ)",
+    "colTeams": "Câu lạc bộ (Mã)",
+    "totalLabel": "Toàn giải NBA (2 miền · 6 khu vực)",
+    "totalNotes": "29 đội Hoa Kỳ · 1 đội Canada (Toronto Raptors) · xác suất đều 1/30 = 3,33% mỗi đội",
+    "modeCompareTitle": "So sánh các chế độ lọc và rút nhiều đội NBA",
+    "modeCompareIntro": "Chọn bộ lọc miền, khu vực và số lượng đội phù hợp với thể thức giải đấu của bạn.",
+    "modeColMode": "Chế độ lọc / rút",
+    "modeColPool": "Nhóm đội hợp lệ",
+    "modeColOdds": "Tỷ lệ mỗi đội",
+    "modeColBestFor": "Phù hợp nhất cho",
+    "modeRows": {
+      "fullLeague": {
+        "mode": "Toàn giải (Mặc định)",
+        "pool": "Cả 30 đội",
+        "odds": "1 / 30 (3.33%)",
+        "bestFor": "Save NBA 2K MyNBA, tái thiết đội và tiệc xem playoff"
+      },
+      "conference": {
+        "mode": "Một miền (Đông hoặc Tây)",
+        "pool": "15 đội",
+        "odds": "1 / 15 (6.67%)",
+        "bestFor": "Mô phỏng chung kết và kèo giao lưu Đông – Tây"
+      },
+      "division": {
+        "mode": "Một khu vực đơn lẻ",
+        "pool": "5 đội",
+        "odds": "1 / 5 (20.00%)",
+        "bestFor": "Thử thách cùng khu vực và rút nhanh 5 đội"
+      },
+      "noRepeatMulti": {
+        "mode": "Rút nhiều đội / Không lặp lại",
+        "pool": "2–30 đội duy nhất",
+        "odds": "1 / số đội còn lại",
+        "bestFor": "Nhánh đấu, giải fantasy và đố vui 30 đội"
+      }
+    },
+    "algorithmTitle": "Xáo trộn Fisher–Yates không thiên lệch với Web Crypto",
+    "algorithmBody": "Mỗi lượt xáo trộn N đội hợp lệ bằng Fisher–Yates từ window.crypto.getRandomValues(). Mọi 435 cặp đấu C(30,2) và 225 cặp Đông-Tây đều đồng xác suất.",
+    "privacyTitle": "Chạy 100% cục bộ trình duyệt và ranh giới độc lập",
+    "privacyBody": "Bộ lọc, xáo trộn mật mã, lịch sử 10 lượt và xuất TXT/CSV chạy hoàn toàn trong trình duyệt, không gửi dữ liệu lên máy chủ và không dùng logo NBA.",
+    "relatedToolsPrompt": "Cần chọn cầu thủ NBA, các giải thể thao khác hay tạo nhánh đấu loại trực tiếp?",
+    "linkNbaPlayer": "Chọn cầu thủ NBA ngẫu nhiên",
+    "linkNflTeams": "Chọn đội NFL ngẫu nhiên",
+    "linkMlbTeams": "Chọn đội MLB ngẫu nhiên",
+    "linkNhlTeams": "Chọn đội NHL ngẫu nhiên",
+    "linkBracket": "Tạo nhánh đấu giải"
+  },
   "ui": {
     "conferenceLabel": "Miền",
     "divisionLabel": "Bảng đấu",
