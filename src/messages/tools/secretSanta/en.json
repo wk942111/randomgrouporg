@@ -1,70 +1,148 @@
 {
   "name": "Secret Santa Generator",
-  "summary": "Draw Secret Santa names online, add exclusions for couples and send everyone a private reveal link.",
+  "summary": "Draw anonymous 1-to-1 Secret Santa matches with couple exclusions, budget cards, and zero-upload #reveal= private links—no sign-up or email required.",
+  "seoKeywords": {
+    "primary": "secret santa generator",
+    "secondary": [
+      "secret santa exclusions",
+      "private reveal link",
+      "office secret santa",
+      "no email secret santa"
+    ]
+  },
   "meta": {
-    "title": "Secret Santa Generator | Free Online Name Draw",
-    "description": "Draw Secret Santa names online for free. Add exclusions for couples, set a budget and send everyone a private reveal link. No sign-up and no emails needed."
+    "title": "Secret Santa Generator — Draw Names with Exclusions",
+    "description": "Free Secret Santa generator with couple exclusions and private reveal links. Set a gift budget and draw anonymous 1-to-1 matches locally in your browser."
   },
   "title": "Secret Santa Generator",
-  "subtitle": "Enter everyone's names, add any exclusions and draw. Each person gets a private link that shows only who they are buying a gift for, so even the organizer can join in.",
+  "subtitle": "Draw anonymous 1-to-1 holiday gift matches with one-way or two-way exclusions and share private #reveal= links so even the organizer can join without spoilers.",
+  "sectionTitles": {
+    "quickFacts": "Secret Santa Generator Specifications",
+    "howTo": "How to Run a No Email Secret Santa Draw",
+    "useCases": "Popular Office Secret Santa & Holiday Uses",
+    "faq": "Secret Santa Exclusions & Privacy FAQ"
+  },
+  "directAnswer": "A Secret Santa generator assigns anonymous 1-to-1 gift matches for 3 or more participants using Web Crypto derangement shuffling (up to 2,000 rejection-sampling attempts) and Kuhn bipartite matching. Add one-way or two-way exclusions, attach a budget and date, and share private #reveal= hash links with 0 emails or server uploads.",
+  "features": [
+    "Anonymous 1-to-1 directed derangement solver guaranteeing zero self-draws for 3+ participants",
+    "One-way and two-way exclusion rules for couples, siblings, roommates, or previous-year matches",
+    "Web Crypto Fisher–Yates rejection sampling (2,000 attempts) with randomized Kuhn bipartite fallback",
+    "Individual base64url #reveal= URL hash links stripped before analytics so organizers avoid spoilers",
+    "Optional gift budget, exchange date, and note on every reveal card plus TXT/CSV spoiler backup"
+  ],
+  "quickFacts": [
+    {
+      "label": "Minimum Group",
+      "value": "3 unique participants (auto-deduplicated)"
+    },
+    {
+      "label": "Matching Solver",
+      "value": "2,000 Web Crypto shuffles + Kuhn bipartite"
+    },
+    {
+      "label": "Exclusion Rules",
+      "value": "Unlimited one-way & two-way constraints"
+    },
+    {
+      "label": "Link Privacy",
+      "value": "#reveal= URL hash · 0 emails · 0 server uploads"
+    }
+  ],
   "howTo": [
     {
-      "title": "Add the participants",
-      "description": "Enter one name per line, at least three people. If some people should not draw each other, such as couples or siblings, add an exclusion and tick “Both ways”."
+      "title": "Add 3+ participants and set exclusions",
+      "description": "Enter one name per line—duplicates merge automatically. Add any exclusion rules and tick “Both ways” so couples, siblings, or last year’s pairs cannot draw each other."
     },
     {
-      "title": "Set the details and draw",
-      "description": "Optionally add a budget, the exchange date and a note, then press “Draw Names”. Nobody draws themselves and every exclusion is respected."
+      "title": "Attach gift details and draw names",
+      "description": "Optionally add a budget, exchange date, and note shown on every card, then press “Draw Names” to run the constrained derangement solver locally."
     },
     {
-      "title": "Send the private links",
-      "description": "Copy each person's link and send it to them in a private message, or use “Copy all (name: link)”. When they open it, they press “Reveal” and see only their own match."
+      "title": "Send private reveal links without spoilers",
+      "description": "Use “Copy all (name: link)” or copy each link individually and message every guest privately. Each person taps “Reveal” to see only their own recipient."
     }
   ],
   "useCases": [
     {
-      "title": "Family Christmas",
-      "description": "Organize a family gift exchange, keep partners and siblings from drawing each other and share the budget with everyone in one go."
+      "title": "Family Christmas with Secret Santa exclusions",
+      "description": "Prevent spouses, partners, and siblings from drawing each other while displaying one shared spending cap and exchange date on every card."
     },
     {
-      "title": "Office gift exchange",
-      "description": "Run a workplace Secret Santa for a team or the whole office without collecting emails or asking anyone to sign up."
+      "title": "Office Secret Santa for hybrid and remote teams",
+      "description": "Coordinate a workplace holiday gift draw across Slack, Teams, or chat without collecting personal emails or forcing coworkers to register accounts."
     },
     {
-      "title": "Friends and remote groups",
-      "description": "Draw names for a group of friends who live in different places and send each reveal link through your usual chat app."
+      "title": "No email Secret Santa for friend groups",
+      "description": "Send each friend a private reveal link over WhatsApp, iMessage, or Discord so distributed groups keep every recipient secret until gift day."
     },
     {
-      "title": "Classrooms and clubs",
-      "description": "Set up a holiday gift swap for a class, sports team or club, with a small budget and the exchange date shown on every card."
+      "title": "Clubs, classrooms, and recurring annual swaps",
+      "description": "Block last year’s pairings with one-way exclusion rules, set a modest budget, and keep a hidden spoiler backup only if a non-playing host needs it."
     }
   ],
   "faq": [
     {
-      "question": "How does the Secret Santa generator work?",
-      "answer": "Enter the names, add any exclusions and press “Draw Names”. The tool shuffles everyone with your browser's secure random number generator until every person has someone to buy for, nobody has drawn themselves and all of your exclusions are respected."
+      "question": "How does a Secret Santa generator enforce zero self-draws and exclusions?",
+      "answer": "Every draw first tries up to 2,000 Web Crypto Fisher–Yates shuffles via rejection sampling so all valid constrained derangements are equally likely. If dense rules resist random shuffling, a randomized Kuhn bipartite perfect-matching solver finds a valid assignment or proves none exists."
     },
     {
-      "question": "How do the private reveal links work?",
-      "answer": "Each link contains one person's name, their match and the gift details, stored in the part of the address after the # sign. Browsers never send that part to a server, so the draw is not uploaded or stored anywhere, and we cannot see who drew whom."
+      "question": "How does each private reveal link protect anonymity without a server?",
+      "answer": "Every private reveal link stores one giver, their recipient, and optional budget details inside the #reveal= URL fragment encoded with base64url. Browsers never send URL fragments to web servers, and an inline script strips the hash from the address bar before analytics run."
     },
     {
-      "question": "Can the organizer see who drew whom?",
-      "answer": "Only if they look. The links are encoded, not encrypted, so anyone who opens a link can see that match. As the organizer, send each link privately to its owner and don't open other people's links. The “Show all pairings” section is hidden by default and is only needed if you are not taking part."
+      "question": "Can the organizer join the draw without seeing who drew whom?",
+      "answer": "Organizers can participate fully as long as they do not open other guests’ links or expand “Show all pairings (spoilers!)”. Because #reveal= links are base64url-encoded rather than encrypted, keeping each link private to its owner preserves the surprise."
     },
     {
-      "question": "Can I stop couples or family members drawing each other?",
-      "answer": "Yes. Under exclusions, choose a person and someone they can't draw, then press “Add rule”. Tick “Both ways” so neither person can draw the other. You can add as many rules as you like and remove them at any time."
+      "question": "How do Secret Santa exclusions work for couples or impossible rule sets?",
+      "answer": "Choose a giver and blocked recipient, tick “Both ways” for mutual exclusions, and click “Add rule”. When over-constrained rules leave someone with no allowed recipient or giver, the solver names that exact person so you know which rule to remove."
     },
     {
-      "question": "What if the draw is not possible?",
-      "answer": "With too many exclusions there may be no valid way to match everyone. The tool tells you, and if one person has no one left to draw, it names them so you know which rule to remove."
+      "question": "Why choose a no email Secret Santa over a White Elephant gift exchange?",
+      "answer": "A Secret Santa draw assigns each person one secret recipient ahead of time so gifts can be tailored to wishlists with zero stealing. For live party unwrapping with steal caps and turn order #1 to #N, use the Gift Exchange Generator instead."
     },
     {
-      "question": "Do participants need an account or an email address?",
-      "answer": "No. Nobody needs to sign up or share an email address. Send each link however you like, for example by text message, chat or email, and participants simply open it in their browser."
+      "question": "Are participant lists or draw assignments ever uploaded to a server?",
+      "answer": "All name deduplication, derangement solving, #reveal= link encoding, and TXT or CSV exports run 100% locally in your browser. Your draft setup may stay in localStorage for convenience, while pairings are never transmitted to any server."
     }
   ],
+  "guide": {
+    "title": "Secret Santa vs. White Elephant & Derangement Guide",
+    "intro": "Unlike live stealing games or two-person buddy lists, an anonymous 1-to-1 holiday draw requires a constrained directed derangement plus spoiler-free link sharing.",
+    "compareTableTitle": "Choosing Between Secret Santa, Gift Exchange & Random Pairs",
+    "colFormat": "Format",
+    "colMatching": "Matching Structure",
+    "colPrivacy": "Exclusions & Privacy",
+    "colBestFor": "Best Scenario",
+    "formats": {
+      "secretSanta": {
+        "name": "Secret Santa (This Tool)",
+        "matching": "Anonymous 1-to-1 directed derangement (A → B → C → A)",
+        "privacy": "One-way/two-way exclusions + #reveal= hash links",
+        "bestFor": "Personalized Christmas, family & office gift swaps (3+)"
+      },
+      "giftExchange": {
+        "name": "White Elephant / Yankee Swap",
+        "matching": "Public turn order #1 to #N with gift stealing caps",
+        "privacy": "Shared party screen & live turn checklist",
+        "bestFor": "Funny or surprise wrapped-gift parties (6–24)"
+      },
+      "randomPairs": {
+        "name": "Random Pair Generator",
+        "matching": "Symmetric 2-person pairs (A ↔ B) or two-list match",
+        "privacy": "Public pairs with trio/solo odd handling & CSV",
+        "bestFor": "Classroom partners, coffee chats & 1v1 matchups"
+      }
+    },
+    "algoTitle": "Derangement Math (!n) & Constrained Bipartite Solver",
+    "algoBody": "Without exclusions, the number of valid draws with zero self-matches equals the subfactorial !n ≈ n!/e. Our Secret Santa generator runs up to 2,000 Web Crypto Fisher–Yates rejection-sampling attempts first for uniform odds, then falls back to randomized Kuhn bipartite matching to guarantee a solution whenever one exists.",
+    "privacyTitle": "Zero-Upload #reveal= URL Hash Privacy Boundary",
+    "privacyBody": "URL fragments after # never travel in HTTP requests to servers, and our inline privateHash script removes #reveal= from the address bar before analytics execute. Note that base64url is encoding rather than encryption—send each link privately and avoid opening other guests’ links.",
+    "relatedToolsPrompt": "Running a White Elephant steal game, 2-person pairing, or single-winner raffle?",
+    "linkGiftExchange": "Gift Exchange Generator",
+    "linkPairGenerator": "Random Pair Generator",
+    "linkNamePicker": "Random Name Picker"
+  },
   "ui": {
     "participantsLabel": "Participants",
     "placeholder": "Enter one name per line",

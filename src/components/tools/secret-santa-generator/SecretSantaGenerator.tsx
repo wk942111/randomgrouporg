@@ -512,26 +512,36 @@ export function SecretSantaGenerator() {
                       }}
                     />
                   </div>
-                  <table className="w-full table-fixed text-sm">
-                    <thead>
-                      <tr className="text-left text-xs uppercase tracking-wide text-neutral-500">
-                        <th className="py-2 pr-2 font-semibold">{t('tableGiver')}</th>
-                        <th className="w-8" aria-hidden="true" />
-                        <th className="py-2 pl-2 font-semibold">{t('tableReceiver')}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-100">
-                      {draw.assignments.map(({ giver, receiver }) => (
-                        <tr key={giver}>
-                          <td className="py-2 pr-2 text-neutral-900 break-words">{giver}</td>
-                          <td className="text-center text-neutral-400" aria-hidden="true">
-                            →
-                          </td>
-                          <td className="py-2 pl-2 text-neutral-900 break-words">{receiver}</td>
+                  <div className="overflow-x-auto">
+                    <table className="w-full table-fixed text-sm">
+                      <thead>
+                        <tr className="text-start text-xs uppercase tracking-wide text-neutral-500">
+                          <th scope="col" className="py-2 pe-2 text-start font-semibold">
+                            {t('tableGiver')}
+                          </th>
+                          <th scope="col" className="w-8" aria-hidden="true" />
+                          <th scope="col" className="py-2 ps-2 text-start font-semibold">
+                            {t('tableReceiver')}
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-100">
+                        {draw.assignments.map(({ giver, receiver }) => (
+                          <tr key={giver}>
+                            <td dir="auto" className="py-2 pe-2 text-start text-neutral-900 break-words">
+                              {giver}
+                            </td>
+                            <td className="text-center text-neutral-400" aria-hidden="true">
+                              <span className="inline-block rtl:rotate-180">→</span>
+                            </td>
+                            <td dir="auto" className="py-2 ps-2 text-start text-neutral-900 break-words">
+                              {receiver}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </details>
 

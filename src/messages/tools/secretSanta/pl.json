@@ -1,70 +1,148 @@
 {
   "name": "Losowanie prezentów (Secret Santa)",
-  "summary": "Losuj osoby do świątecznej wymiany prezentów online, wykluczaj pary i wyślij każdemu prywatny link z wynikiem.",
-  "meta": {
-    "title": "Losowanie prezentów online | Mikołajki i Secret Santa",
-    "description": "Darmowe losowanie prezentów online na mikołajki i Secret Santa. Wyklucz pary, ustal budżet i wyślij każdemu prywatny link z wylosowaną osobą. Bez rejestracji."
+  "summary": "Darmowe losowanie mikołajkowe 1 do 1 z wykluczeniami par, budżetem i tajnymi linkami #reveal= bez rejestracji, bez e-maila i w 100% lokalnie.",
+  "seoKeywords": {
+    "primary": "losowanie mikołajkowe",
+    "secondary": [
+      "losowanie z wykluczeniami",
+      "tajny link odkrycia",
+      "losowanie bez maila",
+      "mikołajki w pracy"
+    ]
   },
-  "title": "Losowanie prezentów online (Secret Santa)",
-  "subtitle": "Wpisz imiona wszystkich, w razie potrzeby dodaj wykluczenia i losuj. Każdy dostaje prywatny link, który pokazuje tylko osobę, dla której kupuje prezent, więc organizator też może brać udział.",
+  "meta": {
+    "title": "Losowanie mikołajkowe — Wykluczenia par i tajny link",
+    "description": "Darmowe losowanie mikołajkowe (Secret Santa) z wykluczeniami par i tajnym linkiem dla każdego. Ustal budżet i losuj 100% lokalnie bez podawania maila."
+  },
+  "title": "Losowanie mikołajkowe online (Secret Santa)",
+  "subtitle": "Wpisz imiona, dodaj wykluczenia dla par lub rodzeństwa i wylosuj anonimowe pary 1 do 1. Każdy dostaje własny link #reveal=, więc organizator też może grać bez spoilerów.",
+  "sectionTitles": {
+    "quickFacts": "Specyfikacja narzędzia losowanie mikołajkowe",
+    "howTo": "Jak zrobić losowanie bez maila w 3 krokach",
+    "useCases": "Mikołajki w pracy, rodzinie i wśród znajomych",
+    "faq": "Najczęstsze pytania o losowanie z wykluczeniami"
+  },
+  "directAnswer": "Losowanie mikołajkowe online przydziela anonimowe pary prezentowe 1 do 1 dla 3 lub więcej osób za pomocą tasowania nieporządkowego Web Crypto (do 2 000 prób odrzucania) oraz skojarzenia dwudzielnego Kuhna. Obsługuje jedno- i dwustronne wykluczenia, budżet, datę i prywatne linki #reveal= przy 0 e-mailach i 0 wysyłkach.",
+  "features": [
+    "Skierowany nieporządek 1 do 1 gwarantujący zero samolosowań od 3 uczestników wzwyż",
+    "Nieograniczone wykluczenia jedno- lub obustronne dla par, rodzeństwa i zeszłorocznych losowań",
+    "Próbkowanie z odrzuceniem Fisher–Yates Web Crypto (2 000 prób) z zapasowym algorytmem Kuhna",
+    "Indywidualne linki #reveal= w base64url usuwane z paska adresu przed skryptami analitycznymi",
+    "Opcjonalny budżet, data i notatka na każdej karcie oraz domyślnie ukryta tabela wszystkich par"
+  ],
+  "quickFacts": [
+    {
+      "label": "Minimum uczestników",
+      "value": "3 unikalne imiona (duplikaty scalane)"
+    },
+    {
+      "label": "Algorytm losowania",
+      "value": "2 000 tasowań Web Crypto + skojarzenie Kuhna"
+    },
+    {
+      "label": "Wykluczenia",
+      "value": "Nielimitowane reguły 1- i 2-stronne"
+    },
+    {
+      "label": "Prywatność linku",
+      "value": "Hash #reveal= · 0 maili · 0 wysyłek"
+    }
+  ],
   "howTo": [
     {
-      "title": "Dodaj uczestników",
-      "description": "Jedno imię w wierszu, co najmniej trzy osoby. Jeśli ktoś nie powinien wylosować się nawzajem, np. pary lub rodzeństwo, dodaj wykluczenie i zaznacz „W obie strony”."
+      "title": "Wpisz 3+ imiona i ustaw wykluczenia",
+      "description": "Podaj jedno imię w wierszu (powtórzenia łączą się automatycznie). Aby pary lub rodzeństwo nie wylosowały się nawzajem, zaznacz „W obie strony” i kliknij „Dodaj regułę”."
     },
     {
-      "title": "Uzupełnij szczegóły i losuj",
-      "description": "Opcjonalnie podaj budżet, datę wymiany i notatkę, a potem kliknij „Losuj”. Nikt nie wylosuje siebie, a wszystkie wykluczenia zostaną zachowane."
+      "title": "Dodaj szczegóły prezentu i wylosuj",
+      "description": "Opcjonalnie wpisz budżet, datę wręczenia i notatkę widoczną na każdej karcie, po czym kliknij „Losuj”, aby lokalnie wyznaczyć dopasowania."
     },
     {
-      "title": "Wyślij prywatne linki",
-      "description": "Skopiuj link każdej osoby i wyślij go w prywatnej wiadomości albo użyj „Kopiuj wszystko (imię: link)”. Po otwarciu uczestnik klika „Odkryj” i widzi tylko swój wynik."
+      "title": "Wyślij tajne linki bez spoilerów",
+      "description": "Użyj „Kopiuj wszystko (imię: link)” lub skopiuj linki osobno i wyślij prywatnie na komunikatorze. Po kliknięciu „Odkryj” każdy widzi wyłącznie swoją osobę."
     }
   ],
   "useCases": [
     {
-      "title": "Święta w rodzinie",
-      "description": "Zorganizuj rodzinną wymianę prezentów, nie dopuść, by małżonkowie czy rodzeństwo wylosowali siebie nawzajem, i przekaż wszystkim budżet za jednym razem."
+      "title": "Rodzinne święta i losowanie z wykluczeniami",
+      "description": "Zablokuj wzajemne losowanie małżonków i rodzeństwa oraz przekaż jeden wspólny limit kwoty i termin spotkania na wszystkich kartach."
     },
     {
-      "title": "Mikołajki w pracy",
-      "description": "Przeprowadź firmowe mikołajki dla zespołu lub całego biura bez zbierania adresów e-mail i bez rejestracji."
+      "title": "Mikołajki w pracy dla zespołów stacjonarnych i zdalnych",
+      "description": "Zorganizuj firmową wymianę na Slacku, Teamsach czy WhatsAppie bez zbierania adresów e-mail i zakładania kont."
     },
     {
-      "title": "Znajomi i grupy na odległość",
-      "description": "Losuj ze znajomymi z różnych miast i wysyłaj każdy link przez swój ulubiony komunikator."
+      "title": "Losowanie bez maila w gronie znajomych",
+      "description": "Wyślij każdemu znajomemu tajny link w codziennym komunikatorze, utrzymując niespodziankę aż do dnia wręczenia prezentów."
     },
     {
-      "title": "Klasy i kluby",
-      "description": "Zorganizuj mikołajki dla klasy, drużyny lub klubu, z budżetem i datą widocznymi na każdej karcie."
+      "title": "Klasy, koła zainteresowań i blokada zeszłego roku",
+      "description": "Regułami jednostronnymi wyklucz pary z ubiegłego roku, a ukrytą tabelę otwieraj tylko wtedy, gdy prowadzący sam nie losuje."
     }
   ],
   "faq": [
     {
-      "question": "Jak działa losowanie prezentów online?",
-      "answer": "Wpisz imiona, dodaj wykluczenia i kliknij „Losuj”. Narzędzie miesza wszystkich za pomocą bezpiecznego generatora liczb losowych przeglądarki, aż każdy ma komu kupić prezent, nikt nie wylosował siebie, a wszystkie wykluczenia są spełnione."
+      "question": "Jak losowanie mikołajkowe gwarantuje brak samolosowań i przestrzeganie wykluczeń?",
+      "answer": "Mechanizm najpierw wykonuje do 2 000 tasowań Fisher–Yates przez crypto.getRandomValues() z odrzucaniem, zapewniając równe szanse wszystkim poprawnym układom. Przy gęstych wykluczeniach losowy algorytm dwudzielny Kuhna znajduje poprawne skojarzenie lub wykazuje brak rozwiązania."
     },
     {
-      "question": "Jak działają prywatne linki?",
-      "answer": "Każdy link zawiera imię jednej osoby, osobę, którą wylosowała, i szczegóły wymiany, zapisane w części adresu po znaku #. Przeglądarki nigdy nie wysyłają tej części na serwer, więc wyniki losowania nie są nigdzie wysyłane ani zapisywane, a my nie widzimy, kto kogo wylosował."
+      "question": "Jak tajny link odkrycia chroni anonimowość bez serwera?",
+      "answer": "Każdy link zapisuje darczyńcę, obdarowanego oraz szczegóły budżetu w kodowaniu base64url za fragmentem #reveal= w adresie. Przeglądarki nigdy nie wysyłają fragmentu po # na serwer, a skrypt usuwa go z paska przed analityką."
     },
     {
-      "question": "Czy organizator widzi, kto kogo wylosował?",
-      "answer": "Tylko jeśli zajrzy. Linki są zakodowane, a nie zaszyfrowane, więc każdy, kto otworzy link, zobaczy jego wynik. Jako organizator wyślij każdy link prywatnie do właściciela i nie otwieraj cudzych linków. Sekcja „Pokaż wszystkie pary” jest domyślnie zwinięta i potrzebna tylko wtedy, gdy sam nie bierzesz udziału."
+      "question": "Czy organizator może wziąć udział w losowaniu bez poznania wyników innych?",
+      "answer": "Organizator gra bez spoilerów, dopóki nie otwiera cudzych linków ani zwiniętej sekcji „Pokaż wszystkie pary (spoiler!)”. Ponieważ #reveal= to kodowanie, a nie szyfrowanie, prywatne wysyłanie linków chroni niespodziankę."
     },
     {
-      "question": "Czy mogę sprawić, by pary lub członkowie rodziny nie wylosowali siebie nawzajem?",
-      "answer": "Tak. W wykluczeniach wybierz osobę i kogo nie może wylosować, a potem kliknij „Dodaj regułę”. Zaznacz „W obie strony”, aby żadna z nich nie wylosowała drugiej. Możesz dodać dowolnie wiele reguł i w każdej chwili je usunąć."
+      "question": "Co dzieje się podczas losowania z wykluczeniami przy zbyt wielu regułach?",
+      "answer": "Gdy wykluczenia sprawią, że jedna osoba nie ma nikogo do wylosowania lub nikt nie może wylosować jej, narzędzie wskaże to konkretne imię, ułatwiając usunięcie konfliktowej reguły."
     },
     {
-      "question": "Co, jeśli losowanie jest niemożliwe?",
-      "answer": "Przy zbyt wielu wykluczeniach może nie istnieć żaden poprawny przydział. Narzędzie o tym poinformuje, a jeśli ktoś nie ma już kogo wylosować, poda jego imię, żebyś wiedział, którą regułę usunąć."
+      "question": "Czym losowanie mikołajkowe różni się od gry w podbieranie prezentów (White Elephant)?",
+      "answer": "Secret Santa wyznacza z wyprzedzeniem jednego tajnego adresata, by kupić spersonalizowany prezent bez podbierania. Do zabawy na żywo z kolejnością #1–#N i limitem przejęć użyj Generatora Losowania Kolejności Prezentów."
     },
     {
-      "question": "Czy uczestnicy potrzebują konta lub adresu e-mail?",
-      "answer": "Nie. Nikt nie musi się rejestrować ani podawać adresu e-mail. Wyślij linki w dowolny sposób, np. przez Messengera, SMS lub e-mail, a uczestnicy po prostu otworzą je w przeglądarce."
+      "question": "Czy w losowaniu bez maila imiona albo wyniki trafiają na serwer?",
+      "answer": "Całe scalanie duplikatów, wyznaczanie nieporządków, kodowanie #reveal= i eksport TXT/CSV działają w 100% lokalnie w pamięci przeglądarki. Tylko szkic listy zostaje w localStorage urządzenia; pary nigdy nie są wysyłane."
     }
   ],
+  "guide": {
+    "title": "Losowanie mikołajkowe vs White Elephant vs Losowanie par",
+    "intro": "Wybór formatu zależy od stylu spotkania: spersonalizowane prezenty 1 do 1 wymagają skierowanego nieporządku i prywatnych linków zamiast jawnej kolejki.",
+    "compareTableTitle": "Porównanie formatów wymiany prezentów i parowania",
+    "colFormat": "Format",
+    "colMatching": "Struktura przydziału",
+    "colPrivacy": "Wykluczenia i prywatność",
+    "colBestFor": "Najlepsze zastosowanie",
+    "formats": {
+      "secretSanta": {
+        "name": "Losowanie mikołajkowe (To narzędzie)",
+        "matching": "Anonimowy nieporządek 1 do 1 (A → B → C → A)",
+        "privacy": "Wykluczenia 1-/2-stronne + linki #reveal=",
+        "bestFor": "Spersonalizowane prezenty rodzinne i firmowe (3+)"
+      },
+      "giftExchange": {
+        "name": "Kolejność Prezentów / White Elephant",
+        "matching": "Jawna kolejność #1–#N z limitem podbierania",
+        "privacy": "Wspólny ekran z odkrywaniem kart i listą tur",
+        "bestFor": "Zabawne imprezy z losowymi paczkami (6–24)"
+      },
+      "randomPairs": {
+        "name": "Losowanie par",
+        "matching": "Symetryczne dwójki (A ↔ B) lub dwie listy",
+        "privacy": "Jawna lista par z opcją trójki i CSV",
+        "bestFor": "Klasa, spotkania 1:1 i gry deblowe"
+      }
+    },
+    "algoTitle": "Liczba nieporządków (!n) i skojarzenie dwudzielne Kuhna",
+    "algoBody": "Bez wykluczeń liczba poprawnych losowań bez samolosowań wynosi !n ≈ n!/e. Silnik wykonuje do 2 000 prób Fisher–Yates Web Crypto dla równego rozkładu, a przy gęstych ograniczeniach przełącza się na losowe skojarzenie Kuhna.",
+    "privacyTitle": "Granica prywatności Zero-Upload dla fragmentu #reveal=",
+    "privacyBody": "Fragmenty URL po znaku # nigdy nie są przesyłane w żądaniach HTTP na serwer, a skrypt privateHash usuwa #reveal= z paska natychmiast po otwarciu. Pamiętaj, że base64url to kodowanie, nie szyfrowanie — wysyłaj każdy link osobno.",
+    "relatedToolsPrompt": "Organizujesz zabawę z podbieraniem prezentów, zwykłe pary albo losowanie jednego imienia?",
+    "linkGiftExchange": "Generator Losowania Kolejności Prezentów",
+    "linkPairGenerator": "Losowanie par",
+    "linkNamePicker": "Losowanie imion"
+  },
   "ui": {
     "participantsLabel": "Uczestnicy",
     "placeholder": "Wpisz jedno imię w wierszu",
