@@ -1,0 +1,519 @@
+{
+  "name": "隨機穿搭產生器",
+  "summary": "依季節、場合、風格與配色法則生成 5 層完整穿搭方案，內建真實十六進位色塊、單品鎖定重抽、60-30-10 配色解析條與一週膠囊衣櫥清單。",
+  "seoKeywords": {
+    "primary": "隨機穿搭產生器",
+    "secondary": [
+      "一週膠囊衣櫥規劃",
+      "每日穿搭靈感",
+      "今天穿什麼抽籤",
+      "衣服配色指南"
+    ]
+  },
+  "meta": {
+    "title": "隨機穿搭產生器 — 一週膠囊衣櫥規劃與5層配色工具",
+    "description": "免費線上隨機穿搭產生器，依季節與場合生成5層穿搭，提供真實色塊、單品鎖定、60-30-10配色解析與一週膠囊衣櫥規劃，瀏覽器本地運作零上傳。"
+  },
+  "title": "隨機穿搭產生器",
+  "subtitle": "依季節、場合、風格與配色策略生成 5 層完整穿搭組合，支援單槽鎖定、60-30-10 色彩和諧度即時校驗及一週膠囊衣櫥匯出。",
+  "sectionTitles": {
+    "quickFacts": "一週膠囊衣櫥規劃與 5 層穿搭規格",
+    "howTo": "如何 3 步打造科學衣服配色指南",
+    "useCases": "熱門每日穿搭靈感與今天穿什麼抽籤場景",
+    "faq": "常見問題解答"
+  },
+  "directAnswer": "隨機穿搭產生器採用瀏覽器本地 Web Crypto 條件約束抽樣，依季節、場合、風格與色彩策略一鍵生成上衣、下身、外套、鞋履與配件 5 層完整穿搭。每件單品附帶十六進位色塊與材質剪裁說明，支援單品鎖定重抽、60-30-10 配色解析與 7 天膠囊衣櫥匯出，全程離線運作零資料上傳。",
+  "features": [
+    "5 層服裝結構（上衣、下身/連身裙、外套、鞋履、配件），附十六進位色塊、布料描述與風格標籤",
+    "多維篩選：4 季、5 大場合（通勤、休閒、運動、正式、約會）、5 種風格及 3 種配色策略",
+    "單槽鎖定（Slot Lock）：鎖定核心單品，重抽其餘層時自動維持色彩協調",
+    "即時 60-30-10 配色解析條，呈現中性打底、主色與點綴色面積比例",
+    "內建 7 天膠囊衣櫥規劃表，本地自動儲存並支援複製或匯出 TXT/CSV"
+  ],
+  "quickFacts": [
+    {
+      "label": "穿搭層級",
+      "value": "5 層完整單品 + 真實十六進位色塊"
+    },
+    {
+      "label": "篩選維度",
+      "value": "4 季 · 5 場合 · 5 風格 · 3 配色法則"
+    },
+    {
+      "label": "配色校驗",
+      "value": "即時 60-30-10 視覺比例條"
+    },
+    {
+      "label": "日程與隱私",
+      "value": "7 天膠囊衣櫥 · 100% 本地零上傳"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "選擇季節、場合、風格與配色策略",
+      "description": "選定季節、場合、風格與配色法則（中性+點綴、同色系漸層或互補撞色），鎖定合適單品池。"
+    },
+    {
+      "title": "一鍵生成並鎖定心儀單品",
+      "description": "點擊「生成新穿搭」執行 Web Crypto 抽樣。鎖定核心單品後，可僅重抽其餘未鎖定槽位。"
+    },
+    {
+      "title": "核對 60-30-10 比例並存入一週清單",
+      "description": "確認配色解析條後將組合存入週一至週日膠囊衣櫥，一鍵複製或匯出 TXT/CSV。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "早起通勤今天穿什麼抽籤決策",
+      "description": "選定通勤與當季氣候，鎖定西裝或長褲，幾秒輪換協調內搭、鞋履與配件。"
+    },
+    {
+      "title": "出差旅行的一週膠囊衣櫥規劃",
+      "description": "生成 7 套共用中性打底色的日常穿搭排入週一至週日，匯出 CSV 打包清單。"
+    },
+    {
+      "title": "插畫與角色設定的每日穿搭靈感",
+      "description": "畫師與作者結合街頭、復古、機能標籤與精確色碼，快速構思角色服裝。"
+    },
+    {
+      "title": "衣櫥煥新與科學衣服配色指南實驗",
+      "description": "切換同色系、中性+跳色與互補撞色，用 60-30-10 比例條預演新配色。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "隨機穿搭產生器如何保證抽出的顏色不違和？",
+      "answer": "隨機穿搭產生器離線維護含色系與色相標註的色卡，先依配色策略與已鎖單品動態賦權，再以 window.crypto.getRandomValues() 抽樣。"
+    },
+    {
+      "question": "在今天穿什麼抽籤中，單槽鎖定有什麼用？",
+      "answer": "單槽鎖定可固定已有衣物及色碼，後續生成僅重抽未鎖槽位，並以該色碼為配色錨點。"
+    },
+    {
+      "question": "60-30-10 衣服配色指南解析條如何計算？",
+      "answer": "60-30-10 解析條依據 5 層單品的視覺面積權重，歸類基底中性色、次主色與點綴色佔比。"
+    },
+    {
+      "question": "如何用一週膠囊衣櫥規劃儲存和匯出穿搭？",
+      "answer": "一週膠囊衣櫥規劃將 5 層穿搭存入本地 localStorage，並支援一鍵複製或匯出 TXT、CSV 檔案。"
+    },
+    {
+      "question": "創作者如何取得每日穿搭靈感與色碼？",
+      "answer": "每張單品卡均標註真實十六進位色碼與布料描述，可直接複製用於插畫配色或造型參考。"
+    },
+    {
+      "question": "儲存的衣櫥清單會上傳至伺服器嗎？",
+      "answer": "所有篩選、Web Crypto 抽樣、配色計算、本地存檔與 TXT/CSV 匯出均在瀏覽器完成，零資料上傳。"
+    }
+  ],
+  "guide": {
+    "title": "穿搭色彩比例與 5 層單品結構深度參考",
+    "intro": "本隨機穿搭產生器將 50 款離線單品與 60-30-10 色彩權重結合，以下速查表整理 5 大場合與 3 類配色法則。",
+    "occasionTableTitle": "5 大常見穿搭場合色彩比例與核心單品結構表",
+    "colOccasion": "場合",
+    "colColorRatio": "主色與點綴比例",
+    "colCorePieces": "核心上/下身",
+    "colFootwearAcc": "鞋履與配件",
+    "colLayering": "季節疊穿",
+    "occasions": {
+      "work": {
+        "name": "職場通勤",
+        "ratio": "60% 中性 / 30% 主色 / 10% 點綴",
+        "corePieces": "牛津襯衫或高領針織 + 打褶西褲或卡其褲",
+        "footwearAcc": "樂福鞋或皮革板鞋 + 托特包或腕錶",
+        "layering": "春秋西裝外套，冬季外疊羊毛大衣"
+      },
+      "casual": {
+        "name": "日常休閒",
+        "ratio": "60% 中性 / 30% 丹寧大地 / 10% 亮色",
+        "corePieces": "重磅 T 恤或亞麻襯衫 + 直筒牛仔或亞麻短褲",
+        "footwearAcc": "復古跑鞋或沙漠靴 + 斜背包或棒球帽",
+        "layering": "微涼搭牛仔夾克或工裝襯衫，室內配開襟衫"
+      },
+      "athleisure": {
+        "name": "運動機能",
+        "ratio": "70% 中性 / 20% 機能色 / 10% 活力點綴",
+        "corePieces": "機能半高領或帽 T + 縮口褲或工裝褲",
+        "footwearAcc": "越野機能跑鞋 + 防水斜背胸包",
+        "layering": "風雨配三層衝鋒殼，寒冬換羽絨衣"
+      },
+      "formal": {
+        "name": "正式宴會",
+        "ratio": "70% 深中性 / 20% 淺色 / 10% 珠寶色",
+        "corePieces": "真絲襯衫 + 羊毛西褲或緞面洋裝",
+        "footwearAcc": "素面德比鞋或平底鞋 + 絲巾或編織皮帶",
+        "layering": "修身西裝外披過膝精裁羊毛大衣"
+      },
+      "dateNight": {
+        "name": "浪漫約會",
+        "ratio": "60% 沉穩基底 / 30% 質感 / 10% 亮點",
+        "corePieces": "美麗諾高領或絲綢 + 緞面裙、燈芯絨或深色原牛",
+        "footwearAcc": "切爾西靴或樂福鞋 + 皮質斜背包與絲巾",
+        "layering": "綁帶風衣或短版飛行員夾克優化比例"
+      }
+    },
+    "harmonyCompareTitle": "同色系漸層、中性+跳色與互補撞色對比",
+    "harmonyCompareIntro": "依日常通勤與創意造型需求選擇最契合的配色法則。",
+    "ruleColFactor": "維度",
+    "ruleColMonochrome": "同色系漸層",
+    "ruleColNeutralAccent": "中性色 + 跳色",
+    "ruleColComplementary": "互補撞色",
+    "ruleRows": {
+      "principle": {
+        "label": "原理",
+        "monochrome": "同色系淺中深明度階梯營造高級層次",
+        "neutralAccent": "大面積中性打底配合單件小面積點綴色",
+        "complementary": "色輪對面互補色配中性鞋褲收束平衡"
+      },
+      "dailyFit": {
+        "label": "日常通勤",
+        "monochrome": "高 — 顯高俐落且不易出錯",
+        "neutralAccent": "最高 — 通勤、差旅與膠囊衣櫥最穩妥",
+        "complementary": "中等 — 降低飽和度（藏青配赤陶）更實穿"
+      },
+      "creativeFit": {
+        "label": "創意造型",
+        "monochrome": "異材質混搭（羊毛、丹寧、緞面）質感出眾",
+        "neutralAccent": "乾淨基底凸顯包袋、絲巾或鞋履焦點",
+        "complementary": "最高 — 街頭風、音樂節與角色設定最吸睛"
+      },
+      "riskControl": {
+        "label": "平衡要點",
+        "monochrome": "拉開肌理與明暗色差避免扁平",
+        "neutralAccent": "跳色控制在 1–2 個小面積槽位",
+        "complementary": "至少留 2 個中性色槽位緩衝撞色衝擊"
+      }
+    },
+    "algorithmTitle": "離線單品庫與 Web Crypto 條件約束抽樣",
+    "algorithmBody": "本工具離線維護依季節、場合與風格標註的服裝單品庫與色彩和諧權重規則，先繼承已鎖定槽位的色相錨點，再透過 window.crypto.getRandomValues() 執行無偏條件約束抽樣。",
+    "ratioBaseLabel": "中性打底",
+    "ratioSecondaryLabel": "主色層次",
+    "ratioAccentLabel": "點綴提亮",
+    "privacyTitle": "純瀏覽器本地零上傳隱私邊界",
+    "privacyBody": "從多維篩選、色塊配對到一週膠囊衣櫥 localStorage 存檔與 TXT/CSV 匯出，全部運算均在你的本地瀏覽器完成，絕不向任何外部伺服器傳送個人衣櫥資料。",
+    "relatedToolsPrompt": "繼續探索配色與創意靈感相關工具：",
+    "linkColorPalette": "隨機配色方案產生器",
+    "linkColorGenerator": "隨機顏色產生器",
+    "linkDrawingGenerator": "隨機繪畫題目產生器"
+  },
+  "ui": {
+    "seasonLabel": "季節",
+    "occasionLabel": "場合",
+    "styleLabel": "風格",
+    "colorStrategyLabel": "色彩策略",
+    "seasons": {
+      "all": "全季",
+      "spring": "春季",
+      "summer": "夏季",
+      "autumn": "秋季",
+      "winter": "冬季"
+    },
+    "occasions": {
+      "any": "任意場合",
+      "work": "通勤",
+      "casual": "休閒",
+      "athleisure": "運動機能",
+      "formal": "正式",
+      "dateNight": "約會"
+    },
+    "styles": {
+      "any": "任意風格",
+      "minimalist": "極簡",
+      "streetwear": "街頭",
+      "vintage": "復古",
+      "preppy": "學院",
+      "techwear": "機能"
+    },
+    "strategies": {
+      "neutralAccent": "中性+點綴",
+      "monochrome": "同色系漸層",
+      "complementary": "撞色活力"
+    },
+    "slots": {
+      "top": "上衣",
+      "bottom": "下身 / 連身裙",
+      "outerwear": "外套",
+      "footwear": "鞋履",
+      "accessories": "配件"
+    },
+    "days": {
+      "mon": "週一",
+      "tue": "週二",
+      "wed": "週三",
+      "thu": "週四",
+      "fri": "週五",
+      "sat": "週六",
+      "sun": "週日"
+    },
+    "generateButton": "生成新穿搭",
+    "generateUnlockedButton": "生成（重抽 {count} 項未鎖）",
+    "copyOutfitButton": "複製整套穿搭",
+    "copied": "已複製！",
+    "unlockAllButton": "全部解鎖（{count}）",
+    "resultsTitle": "5 層穿搭推薦方案",
+    "samplePresetHint": "目前為預設範例方案——點擊「生成新穿搭」立即執行 Web Crypto 色彩協調抽樣。",
+    "generatedMeta": "第 {count} 次生成 · {season} · {occasion}",
+    "lockLabel": "鎖定",
+    "lockedLabel": "已鎖",
+    "lockSlotAria": "鎖定{slot}",
+    "unlockSlotAria": "解鎖{slot}",
+    "rerollSlotButton": "單獨重抽",
+    "harmonyTitle": "60-30-10 色彩協調解析條",
+    "harmonyBarAria": "穿搭 60-30-10 色彩面積比例條",
+    "harmonyRoles": {
+      "base": "基底色",
+      "secondary": "主色",
+      "accent": "點綴色"
+    },
+    "harmonyRatings": {
+      "balanced603010": "經典 60-30-10 平衡",
+      "monochromeFlow": "同色系高級漸層",
+      "contrastPop": "活力撞色對比",
+      "neutralClean": "極簡純淨中性"
+    },
+    "harmonyTips": {
+      "balanced603010": "大面積中性打底穩住氣場，小面積點綴色精準提亮整體造型。",
+      "monochromeFlow": "同色系不同明度層次銜接自然，輕鬆營造俐落顯高輪廓。",
+      "contrastPop": "互補色相注入活力張力，搭配中性基礎件保持日常實穿度。",
+      "neutralClean": "全套中性色優雅耐看；如需更吸睛，可單獨重抽配件加入跳色。"
+    },
+    "capsuleTitle": "一週膠囊衣櫥清單（7-Day Planner）",
+    "capsuleSubtitle": "已本地規劃 {saved} / 7 天穿搭日程。",
+    "selectDayLabel": "選擇星期",
+    "addToCapsuleButton": "加入該日日程",
+    "savedToDayNotice": "已存入{day}！",
+    "emptyDayLabel": "待安排",
+    "loadDayButton": "回顯預覽",
+    "saveHereButton": "+ 存入當天",
+    "removeDayAria": "移除{day}穿搭",
+    "copyCapsuleButton": "複製一週清單",
+    "exportTxt": "匯出 TXT",
+    "exportCsv": "匯出 CSV",
+    "clearCapsuleButton": "清空本週",
+    "exportOutfitHeader": "穿搭方案（{season} · {occasion} · {style} · {strategy}）",
+    "csvDay": "星期",
+    "csvSeason": "季節",
+    "csvOccasion": "場合",
+    "csvStrategy": "色彩策略",
+    "colors": {
+      "ivory": "象牙白",
+      "charcoal": "炭黑",
+      "slate": "石板灰",
+      "oatmeal": "燕麥色",
+      "navy": "藏青",
+      "denim": "靛藍丹寧",
+      "mistBlue": "霧霾藍",
+      "cobalt": "鈷藍",
+      "camel": "駝色",
+      "espresso": "義式深棕",
+      "sand": "暖沙色",
+      "olive": "橄欖綠",
+      "sage": "鼠尾草綠",
+      "terracotta": "赤陶磚紅",
+      "ochre": "暖赭黃",
+      "burgundy": "勃艮第紅"
+    },
+    "items": {
+      "oxfordShirt": {
+        "name": "牛津紡扣領襯衫",
+        "detail": "挺括精梳純棉肌理，寬鬆俐落領型百搭通勤與學院風"
+      },
+      "heavyweightTee": {
+        "name": "重磅落肩純棉 T 恤",
+        "detail": "280g 有機棉針織布料，微廓形落肩剪裁有骨感"
+      },
+      "merinoTurtleneck": {
+        "name": "精紡美麗諾高領針織",
+        "detail": "細膩親膚羊毛細針織，貼身疊穿西裝或大衣不臃腫"
+      },
+      "linenCampShirt": {
+        "name": "古巴領水洗亞麻襯衫",
+        "detail": "透氣清涼水洗亞麻，微敞翻領自帶鬆弛度假感"
+      },
+      "cableKnitSweater": {
+        "name": "麻花絞花圓領毛衣",
+        "detail": "立體絞花中厚羊毛混紡，羅紋收口兼具保暖與復古氣質"
+      },
+      "silkBlouse": {
+        "name": "垂感真絲縐紗襯衫",
+        "detail": "柔霧霧面垂墜質地，暗門襟設計凸顯優雅職場氣場"
+      },
+      "boxyHoodie": {
+        "name": "重磅毛圈廓形連帽帽 T",
+        "detail": "雙層立體帽型與微短下擺剪裁，街頭層次感突出"
+      },
+      "techMockNeck": {
+        "name": "速乾機能半高領上衣",
+        "detail": "吸濕排汗四面彈尼龍，無感平縫工藝貼合運動場景"
+      },
+      "stripedBretonTop": {
+        "name": "法式條紋船領上衣",
+        "detail": "中厚密織純棉條紋針織，七分袖剪裁清爽經典"
+      },
+      "ribbedTank": {
+        "name": "修身坑條羅紋背心",
+        "detail": "彈性 2x2 純棉羅紋針織，盛夏單穿或春夏內搭皆宜"
+      },
+      "pleatedTrousers": {
+        "name": "單褶高腰精裁西褲",
+        "detail": "垂順羊毛混紡布料，俐落錐形褲腿修飾身形線條"
+      },
+      "straightSelvedgeJeans": {
+        "name": "直筒赤耳原色牛仔褲",
+        "detail": "13 盎司挺括純棉丹寧，經典中腰直筒版型耐穿百搭"
+      },
+      "tailoredChinos": {
+        "name": "精裁斜紋卡其長褲",
+        "detail": "微彈磨毛棉斜紋布，全天候通勤與休閒無縫銜接"
+      },
+      "cargoParachutePants": {
+        "name": "防撕裂機能降落傘工裝褲",
+        "detail": "輕質錦棉防撕裂布料，膝部立體打褶方便活動"
+      },
+      "satinMidiDress": {
+        "name": "斜裁霧面緞面中長洋裝",
+        "detail": "柔滑垂墜及踝廓形，單穿或外搭西裝皆具精緻質感"
+      },
+      "techJoggerPants": {
+        "name": "防潑水錐形機能縮口褲",
+        "detail": "四面彈防潑水機能梭織，配隱形拉鍊收納袋"
+      },
+      "corduroyWidePants": {
+        "name": "粗坑條燈芯絨寬褲",
+        "detail": "厚實柔軟純棉燈芯絨，為秋冬造型注入復古肌理感"
+      },
+      "linenTailoredShorts": {
+        "name": "打褶精裁亞麻短褲",
+        "detail": "透氣棉麻交織布料，膝上精裁打褶版型俐落顯瘦"
+      },
+      "wrapMidiSkirt": {
+        "name": "A 字綁帶裹身半裙",
+        "detail": "挺括棉麻斜紋布，可調節腰帶凸顯輕盈比例"
+      },
+      "woolSuitTrousers": {
+        "name": "精紡羊毛正裝西褲",
+        "detail": "清晰中縫燙線與細膩精紡羊毛，呈現高階正裝垂感"
+      },
+      "structuredBlazer": {
+        "name": "單排扣挺括精裁西裝",
+        "detail": "微墊肩建築感廓形，透氣羊毛混紡四季可疊穿"
+      },
+      "classicTrenchCoat": {
+        "name": "綁帶華達呢經典風衣",
+        "detail": "防風防潑水棉質華達呢，配防雨覆片與可調腰帶"
+      },
+      "woolOvercoat": {
+        "name": "雙面呢過膝羊毛大衣",
+        "detail": "精裁長款大衣結構，兼顧寒冬保暖與大氣垂直線條"
+      },
+      "shellTechnicalJacket": {
+        "name": "三層壓膠防風衝鋒外殼",
+        "detail": "全壓膠防風防水機能尼龍，配立體防風連帽"
+      },
+      "denimTruckerJacket": {
+        "name": "復古水洗牛仔夾克",
+        "detail": "挺括水洗斜紋丹寧，胸前雙翻蓋口袋俐落減齡"
+      },
+      "overshirtShacket": {
+        "name": "斜紋工裝襯衫式外套",
+        "detail": "中厚磨毛帆布剪裁，輕鬆外搭 T 恤或針織衫過渡換季"
+      },
+      "croppedBomber": {
+        "name": "霧面尼龍短版飛行員夾克",
+        "detail": "羅紋立領與袖口收邊，配實用袖袋拉高腰線"
+      },
+      "quiltedPuffer": {
+        "name": "霧面絎縫輕羽絨外套",
+        "detail": "高蓬鬆分格充絨結構，防風高領輕鬆應對寒冬通勤"
+      },
+      "knitCardigan": {
+        "name": "寬鬆 V 領美麗諾開襟衫",
+        "detail": "輕盈透氣羊毛針織，適合春夏冷氣房與春秋疊穿"
+      },
+      "linenOvershirt": {
+        "name": "無裡襯亞麻工裝夾克",
+        "detail": "透氣疏織亞麻質地，適配夏日傍晚與輕商務防曬"
+      },
+      "pennyLoafers": {
+        "name": "復古小牛皮便士樂福鞋",
+        "detail": "拋光小牛皮鞋面配低跟疊層皮底，兼具優雅與鬆弛"
+      },
+      "minimalLeatherSneakers": {
+        "name": "極簡低筒頭層皮板鞋",
+        "detail": "純色乾淨橡膠杯底與細膩全粒面牛皮，百搭無壓力"
+      },
+      "chelseaBoots": {
+        "name": "俐落皮革切爾西短靴",
+        "detail": "兩側彈力鬆緊拼接與防滑鋸齒底，修飾腳踝線條"
+      },
+      "retroRunners": {
+        "name": "麂皮網面復古慢跑鞋",
+        "detail": "輕質緩震泡棉中底搭配拼接麂皮，兼具舒適與街頭感"
+      },
+      "trailTechSneakers": {
+        "name": "強抓地越野機能跑鞋",
+        "detail": "快速抽繩鞋帶與防撕裂鞋面，通勤與輕戶外無縫切換"
+      },
+      "oxfordDerbies": {
+        "name": "素面縫線正裝德比鞋",
+        "detail": "細膩沿條縫線工藝與修長楦型，適配商務與宴會禮服"
+      },
+      "suedeDesertBoots": {
+        "name": "生膠底麂皮沙漠短靴",
+        "detail": "柔軟無裡襯翻毛皮與經典兩孔鞋帶，復古溫潤"
+      },
+      "leatherSandals": {
+        "name": "人體工學皮革繫帶涼鞋",
+        "detail": "貼合足弓麂皮鞋床配霧面柔韌牛皮綁帶，清爽透氣"
+      },
+      "chunkySoleBoots": {
+        "name": "厚齒底綁帶工裝靴",
+        "detail": "防潑水荔枝紋皮革配硬朗齒輪大底，增強秋冬份量感"
+      },
+      "slingbackFlats": {
+        "name": "尖頭後空皮革平底鞋",
+        "detail": "精緻低粗跟與纖細踝帶，輕盈點亮西裝與洋裝造型"
+      },
+      "leatherCrossbody": {
+        "name": "極簡荔枝紋皮革斜背包",
+        "detail": "挺括包身配拉絲金屬件，輕巧收納手機與隨身小物"
+      },
+      "minimalAnalogWatch": {
+        "name": "纖薄錶盤極簡石英腕錶",
+        "detail": "拉絲精鋼錶殼搭縫線皮帶，低調提升職場細節質感"
+      },
+      "silkNeckScarf": {
+        "name": "印花真絲斜紋小方巾",
+        "detail": "手工捲邊真絲質地，精準擔任 10% 點綴色提亮利器"
+      },
+      "structuredTote": {
+        "name": "挺括通勤帆布拼皮托特包",
+        "detail": "自立包底可納筆記型電腦，兼顧容量與乾淨輪廓"
+      },
+      "techSlingPack": {
+        "name": "防潑水防撕裂機能胸包",
+        "detail": "人體工學快拆肩帶配霧面防水拉鍊，俐落便攜"
+      },
+      "acetateSunglasses": {
+        "name": "經典板材太陽眼鏡",
+        "detail": "UV400 防曬染色鏡片搭配輕質醋酸纖維鏡框"
+      },
+      "cashmereScarf": {
+        "name": "拉絨羊絨羊毛圍巾",
+        "detail": "柔軟流蘇織法保暖親膚，為冬裝注入溫柔色彩層次"
+      },
+      "baseballCap": {
+        "name": "軟頂水洗斜紋棒球帽",
+        "detail": "自然弧形帽簷與霧面金屬調節扣，修飾臉型顯鬆弛"
+      },
+      "ribbedBeanie": {
+        "name": "羅紋美麗諾羊毛瓜皮毛帽",
+        "detail": "貼合翻邊漁夫針織，保暖防風且具街頭復古韻味"
+      },
+      "wovenLeatherBelt": {
+        "name": "全粒面手工編織皮帶",
+        "detail": "精緻編織肌理配拉絲金屬扣，輕鬆收束腰線比例"
+      }
+    }
+  }
+}

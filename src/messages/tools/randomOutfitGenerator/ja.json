@@ -1,0 +1,519 @@
+{
+  "name": "ランダムコーデ生成",
+  "summary": "季節・シーン・テイスト・配色ルールから5層コーデを自動生成。HEX色見本、スロット固定、60-30-10配色バー、7日間カプセルワードローブ計画に対応。",
+  "seoKeywords": {
+    "primary": "ランダムコーデ生成",
+    "secondary": [
+      "カプセルワードローブ計画",
+      "今日の服装アイデア",
+      "服の配色コーディネート",
+      "着回しコーデ抽選"
+    ]
+  },
+  "meta": {
+    "title": "ランダムコーデ生成 — 5層配色＆カプセルワードローブ計画",
+    "description": "無料のランダムコーデ生成で季節・シーン別の5層コーデを作成。HEX色見本、アイテム固定、60-30-10配色分析、7日間のカプセルワードローブ計画をローカル実行。"
+  },
+  "title": "ランダムコーデ生成",
+  "subtitle": "季節・シーン・スタイル・配色戦略に応じてHEXカラー見本付きの5層コーデを生成し、1週間のカプセルワードローブを計画できます。",
+  "sectionTitles": {
+    "quickFacts": "カプセルワードローブ計画・5層コーデ仕様",
+    "howTo": "服の配色コーディネートを3ステップで作成",
+    "useCases": "今日の服装アイデアと着回しコーデ抽選の活用例",
+    "faq": "よくある質問"
+  },
+  "directAnswer": "ランダムコーデ生成はブラウザ内Web Crypto条件付きサンプリングで、トップス・ボトムス・アウター・シューズ・小物の5層コーデを一括作成します。季節・シーン絞り込み、単一スロット固定、60-30-10配色診断、7日間カプセルワードローブのTXT/CSV出力までサーバー送信ゼロで完結します。",
+  "features": [
+    "トップス・ボトムス・アウター・シューズ・小物の5層構成にHEX色見本・素材解説・スタイルタグを付与",
+    "4季節、5シーン（通勤・カジュアル・アスレジャー・フォーマル・デート）、5テイスト、3配色戦略で柔軟に絞り込み",
+    "単一スロット固定で1着を軸に残りの未固定層だけを配色調和を保ちながら再抽選",
+    "60-30-10配色バランスバーでベース・主色・アクセント色の面積比を可視化",
+    "月〜日の7日間カプセルワードローブ計画をローカル保存しコピーやTXT/CSV出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "コーデ構成",
+      "value": "5層アイテム + HEXカラー見本"
+    },
+    {
+      "label": "絞り込み条件",
+      "value": "4季節 · 5シーン · 5テイスト · 3配色"
+    },
+    {
+      "label": "配色チェック",
+      "value": "リアルタイム 60-30-10 比率バー"
+    },
+    {
+      "label": "計画＆プライバシー",
+      "value": "7日間計画 · 100% ローカル処理"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "季節・シーン・スタイル・配色戦略を選択",
+      "description": "季節とTPO、スタイルを選び、ニュートラル＋差し色・同系色・補色から配色ルールを指定します。"
+    },
+    {
+      "title": "コーデ生成と単一スロット固定",
+      "description": "生成ボタンでWeb Cryptoサンプリングを実行。残したい1着をロックすれば未固定層だけ色調和を保ち再抽選できます。"
+    },
+    {
+      "title": "60-30-10確認と7日間計画への保存",
+      "description": "配色バランスを確認し月〜日の計画枠へ登録。コピーやTXT/CSV形式で書き出せます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "忙しい朝の今日の服装アイデア決め",
+      "description": "通勤と季節を選びジャケットやパンツを固定するだけで、合うインナー・靴・バッグを数秒で提案します。"
+    },
+    {
+      "title": "旅行準備の7日間カプセルワードローブ計画",
+      "description": "ベースカラーを揃えた7日分の着回しを曜日別に保存し、CSVリストとして出力できます。"
+    },
+    {
+      "title": "創作キャラ向け着回しコーデ抽選",
+      "description": "ストリート・ヴィンテージ等のタグとHEXコードで衣装案を素早く設計できます。"
+    },
+    {
+      "title": "手持ち服で試す服の配色コーディネート",
+      "description": "3種の配色モードを切り替え60-30-10バーで新しい色合わせを事前に検証できます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "ランダムコーデ生成はどうやって色の調和を保ちますか？",
+      "answer": "ランダムコーデ生成は色見本の色相と明度を基に配色戦略と固定アイテム色を重み付けし、window.crypto.getRandomValues() で抽出します。"
+    },
+    {
+      "question": "着回しコーデ抽選での単一スロット固定の利点は？",
+      "answer": "単一スロット固定は選んだ1着とHEX色を維持したまま未固定層だけを再抽選し、手持ち服に合う着回しを提案します。"
+    },
+    {
+      "question": "60-30-10の服の配色コーディネートバーは何を計算しますか？",
+      "answer": "60-30-10バーは5層の視覚面積比を集計し、ベース色・サブ色・差し色の割合と調和ヒントを表示します。"
+    },
+    {
+      "question": "カプセルワードローブ計画の7日分は保存や出力ができますか？",
+      "answer": "7日間カプセルワードローブ計画はブラウザのlocalStorageに保存され、全文コピーやTXT・CSVダウンロードに対応します。"
+    },
+    {
+      "question": "今日の服装アイデアのHEXコードはデザイン用途に使えますか？",
+      "answer": "各カードの正確なHEXコードと素材解説はイラスト配色やムードボード作成にそのまま活用できます。"
+    },
+    {
+      "question": "保存した計画や条件はサーバーへ送信されますか？",
+      "answer": "アイテム抽出、Web Cryptoサンプリング、60-30-10計算、localStorage保存、TXT/CSV出力はすべてブラウザ内完結で外部送信ゼロです。"
+    }
+  ],
+  "guide": {
+    "title": "シーン別配色比率と5層構成リファレンス",
+    "intro": "ランダムコーデ生成は50点の季節別カタログと配色調和アルゴリズムを統合しています。主要5シーンと3大配色ルールを比較できます。",
+    "occasionTableTitle": "主要5シーンの推奨配色比率と5層構成表",
+    "colOccasion": "シーン",
+    "colColorRatio": "推奨配色比率",
+    "colCorePieces": "主軸トップス＆ボトムス",
+    "colFootwearAcc": "靴＆小物",
+    "colLayering": "重ね着指針",
+    "occasions": {
+      "work": {
+        "name": "通勤",
+        "ratio": "60% ニュートラル / 30% 主色 / 10% 差し色",
+        "corePieces": "オックスフォードシャツ＋プリーツパンツまたはチノ",
+        "footwearAcc": "ローファーや革スニーカー＋トート・時計",
+        "layering": "春秋はブレザー、冬はウールコート"
+      },
+      "casual": {
+        "name": "カジュアル",
+        "ratio": "60% ニュートラル / 30% デニム・アース / 10% 差し色",
+        "corePieces": "厚手Tシャツやリネンシャツ＋ストレートデニム",
+        "footwearAcc": "レトロスニーカーやブーツ＋ショルダー・キャップ",
+        "layering": "デニムジャケットやカーディガン"
+      },
+      "athleisure": {
+        "name": "アスレジャー",
+        "ratio": "70% ニュートラル / 20% 機能色 / 10% ブライト",
+        "corePieces": "テックモックネックやフーディ＋ジョガーやカーゴ",
+        "footwearAcc": "トレイルスニーカー＋撥水スリングパック",
+        "layering": "雨天は3層シェル、冬はダウンパファー"
+      },
+      "formal": {
+        "name": "フォーマル",
+        "ratio": "70% ダーク / 20% 明色 / 10% ジュエル",
+        "corePieces": "シルクブラウス＋スラックスまたはサテンドレス",
+        "footwearAcc": "ダービーやフラット＋シルクスカーフ・ベルト",
+        "layering": "ブレザーにロングウールコートを羽織る"
+      },
+      "dateNight": {
+        "name": "デート",
+        "ratio": "60% 深みベース / 30% 素材感 / 10% 差し色",
+        "corePieces": "メリノタートル＋サテンドレスや濃色デニム",
+        "footwearAcc": "チェルシーブーツ＋レザーバッグ・スカーフ",
+        "layering": "トレンチやクロップドボンバーで比率調整"
+      }
+    },
+    "harmonyCompareTitle": "同系色・ニュートラル＋差し色・補色コントラスト比較",
+    "harmonyCompareIntro": "日常の使いやすさと表現力に応じて配色法則を選べます。",
+    "ruleColFactor": "比較項目",
+    "ruleColMonochrome": "同系色グラデ",
+    "ruleColNeutralAccent": "ニュートラル＋差し色",
+    "ruleColComplementary": "補色コントラスト",
+    "ruleRows": {
+      "principle": {
+        "label": "配色原理",
+        "monochrome": "同一色相の明・中・暗を重ねて統一感を演出",
+        "neutralAccent": "無彩色ベースを軸に1箇所の差し色で引き締める",
+        "complementary": "反対色同士を対比させ無彩色の靴やパンツで調和"
+      },
+      "dailyFit": {
+        "label": "通勤適性",
+        "monochrome": "高い — 縦長ラインで洗練された印象",
+        "neutralAccent": "最高 — オフィス・旅行・カプセルに最適",
+        "complementary": "中 — ネイビー×テラコッタなど低彩度が実用的"
+      },
+      "creativeFit": {
+        "label": "表現力",
+        "monochrome": "ウール・デニム・サテン等の異素材ミックスで際立つ",
+        "neutralAccent": "バッグや靴など主役を引き立てるクリーンな土台",
+        "complementary": "最高 — ストリートやキャラデザに強い視覚効果"
+      },
+      "riskControl": {
+        "label": "コツ",
+        "monochrome": "明度差と質感差を付けて単調さを防ぐ",
+        "neutralAccent": "差し色は小物など約10%に抑える",
+        "complementary": "最低2スロットを無彩色で整える"
+      }
+    },
+    "algorithmTitle": "条件付きサンプリングと60-30-10配色重み",
+    "algorithmBody": "季節・シーン・スタイル別のオフライン服飾データから、固定スロットの色相と配色重みを加味し window.crypto.getRandomValues() で抽出します。",
+    "ratioBaseLabel": "ベース色",
+    "ratioSecondaryLabel": "主色トーン",
+    "ratioAccentLabel": "差し色",
+    "privacyTitle": "完全ブラウザローカル設計",
+    "privacyBody": "コーデ抽出、HEX照合、7日間計画のlocalStorage保存、TXT/CSV出力はブラウザ内で完結し、外部へ送信されません。",
+    "relatedToolsPrompt": "関連する配色・クリエイティブツールも活用できます：",
+    "linkColorPalette": "ランダムカラーパレット生成",
+    "linkColorGenerator": "ランダムカラー生成",
+    "linkDrawingGenerator": "ランダムお絵描きお題生成"
+  },
+  "ui": {
+    "seasonLabel": "季節",
+    "occasionLabel": "シーン",
+    "styleLabel": "スタイル",
+    "colorStrategyLabel": "配色戦略",
+    "seasons": {
+      "all": "オールシーズン",
+      "spring": "春",
+      "summer": "夏",
+      "autumn": "秋",
+      "winter": "冬"
+    },
+    "occasions": {
+      "any": "指定なし",
+      "work": "通勤",
+      "casual": "カジュアル",
+      "athleisure": "アスレジャー",
+      "formal": "フォーマル",
+      "dateNight": "デート"
+    },
+    "styles": {
+      "any": "指定なし",
+      "minimalist": "ミニマル",
+      "streetwear": "ストリート",
+      "vintage": "ヴィンテージ",
+      "preppy": "プレッピー",
+      "techwear": "テックウェア"
+    },
+    "strategies": {
+      "neutralAccent": "ニュートラル＋差し色",
+      "monochrome": "同系色グラデーション",
+      "complementary": "補色コントラスト"
+    },
+    "slots": {
+      "top": "トップス",
+      "bottom": "ボトムス / ワンピ",
+      "outerwear": "アウター",
+      "footwear": "シューズ",
+      "accessories": "小物・アクセ"
+    },
+    "days": {
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    },
+    "generateButton": "新しいコーデを生成",
+    "generateUnlockedButton": "生成（未固定 {count} 点）",
+    "copyOutfitButton": "コーデをコピー",
+    "copied": "コピーしました！",
+    "unlockAllButton": "すべて解除（{count}）",
+    "resultsTitle": "5層コーディネート提案",
+    "samplePresetHint": "初期サンプルです。「新しいコーデを生成」を押すとWeb Crypto配色サンプリングを実行します。",
+    "generatedMeta": "{count}回目 · {season} · {occasion}",
+    "lockLabel": "固定",
+    "lockedLabel": "固定中",
+    "lockSlotAria": "{slot}を固定",
+    "unlockSlotAria": "{slot}の固定を解除",
+    "rerollSlotButton": "個別再抽選",
+    "harmonyTitle": "60-30-10 配色バランス解析",
+    "harmonyBarAria": "コーデの60-30-10配色比率バー",
+    "harmonyRoles": {
+      "base": "ベース",
+      "secondary": "サブ色",
+      "accent": "差し色"
+    },
+    "harmonyRatings": {
+      "balanced603010": "理想的な60-30-10バランス",
+      "monochromeFlow": "洗練された同系色トーン",
+      "contrastPop": "鮮やかなコントラスト",
+      "neutralClean": "クリーンなニュートラル"
+    },
+    "harmonyTips": {
+      "balanced603010": "ニュートラルな土台に一点の差し色が映え、安定感と華やかさを両立しています。",
+      "monochromeFlow": "同系色の明度グラデーションでまとまりがあり、すっきりした印象に仕上がります。",
+      "contrastPop": "補色のコントラストが映えつつ、ニュートラル要素が日常での着やすさを支えます。",
+      "neutralClean": "全体をニュートラルで統一した上品な配色です。アクセントが欲しい場合は小物を再抽選してください。"
+    },
+    "capsuleTitle": "7日間カプセルワードローブ計画",
+    "capsuleSubtitle": "ブラウザに {saved} / 7 日分を保存済みです。",
+    "selectDayLabel": "曜日を選択",
+    "addToCapsuleButton": "この曜日に保存",
+    "savedToDayNotice": "{day}曜日に保存！",
+    "emptyDayLabel": "未登録",
+    "loadDayButton": "プレビュー",
+    "saveHereButton": "+ ここに保存",
+    "removeDayAria": "{day}曜日のコーデを削除",
+    "copyCapsuleButton": "7日分をコピー",
+    "exportTxt": "TXT出力",
+    "exportCsv": "CSV出力",
+    "clearCapsuleButton": "1週間をクリア",
+    "exportOutfitHeader": "コーデ（{season} · {occasion} · {style} · {strategy}）",
+    "csvDay": "曜日",
+    "csvSeason": "季節",
+    "csvOccasion": "シーン",
+    "csvStrategy": "配色戦略",
+    "colors": {
+      "ivory": "アイボリー",
+      "charcoal": "チャコール",
+      "slate": "スレートグレー",
+      "oatmeal": "オートミール",
+      "navy": "ネイビー",
+      "denim": "インディゴデニム",
+      "mistBlue": "ミストブルー",
+      "cobalt": "コバルト",
+      "camel": "キャメル",
+      "espresso": "エスプレッソ",
+      "sand": "ウォームサンド",
+      "olive": "オリーブ",
+      "sage": "セージグリーン",
+      "terracotta": "テラコッタ",
+      "ochre": "オーカーゴールド",
+      "burgundy": "バーガンディ"
+    },
+    "items": {
+      "oxfordShirt": {
+        "name": "オックスフォードボタンダウンシャツ",
+        "detail": "ハリのあるコームドコットンと程よく余裕のある襟元"
+      },
+      "heavyweightTee": {
+        "name": "ヘビーウェイトボックスTシャツ",
+        "detail": "280gオーガニックコットン天竺のドロップショルダー設計"
+      },
+      "merinoTurtleneck": {
+        "name": "ファインメリノタートルネック",
+        "detail": "通気性と保温性を備えた薄手ウールで重ね着に最適"
+      },
+      "linenCampShirt": {
+        "name": "リネンオープンカラーシャツ",
+        "detail": "涼やかな洗いざらしリネンと抜け感のある開襟デザイン"
+      },
+      "cableKnitSweater": {
+        "name": "ケーブルニットクルーネック",
+        "detail": "立体的な編み柄のミドルゲージウール混セーター"
+      },
+      "silkBlouse": {
+        "name": "シルククレープブラウス",
+        "detail": "マットな落ち感と比翼仕立ての上品なフロント"
+      },
+      "boxyHoodie": {
+        "name": "フレンチテリーボックスフーディ",
+        "detail": "立ち上がりの良い二重フードと短め丈のストリートバランス"
+      },
+      "techMockNeck": {
+        "name": "パフォーマンスモックネック",
+        "detail": "吸汗速乾ストレッチナイロンとフラットロック縫製"
+      },
+      "stripedBretonTop": {
+        "name": "ブルトンボーダーボートネック",
+        "detail": "中肉コットン天竺と軽快な七分袖の定番マリンデザイン"
+      },
+      "ribbedTank": {
+        "name": "リブ編みコットンのタンクトップ",
+        "detail": "フィット感の良い2x2リブで夏の一枚着にもインナーにも対応"
+      },
+      "pleatedTrousers": {
+        "name": "ワンタックテーパードトラウザー",
+        "detail": "ハイウエストのウール混素材が綺麗な縦ラインを形成"
+      },
+      "straightSelvedgeJeans": {
+        "name": "ストレートセルビッジデニム",
+        "detail": "13オンスの本格綿デニムを用いた王道ミドルライズ"
+      },
+      "tailoredChinos": {
+        "name": "テーラードコットンチノ",
+        "detail": "微ストレッチの起毛ツイルでオンオフ問わず快適"
+      },
+      "cargoParachutePants": {
+        "name": "リップストップカーゴパラシュートパンツ",
+        "detail": "軽量ナイロン綿混と膝タック仕様の立体シルエット"
+      },
+      "satinMidiDress": {
+        "name": "バイアスカットサテンミディドレス",
+        "detail": "しなやかな落ち感でジャケットとの重ね着にも好相性"
+      },
+      "techJoggerPants": {
+        "name": "テーパードテックジョガー",
+        "detail": "撥水4WAYストレッチ生地とジップポケットを装備"
+      },
+      "corduroyWidePants": {
+        "name": "太畝コーデュロイワイドパンツ",
+        "detail": "温かみのある綿コーデュロイで秋冬の素材感を強調"
+      },
+      "linenTailoredShorts": {
+        "name": "テーラードリネンショーツ",
+        "detail": "通気性の高い麻綿ツイルの品良いタック入りショート丈"
+      },
+      "wrapMidiSkirt": {
+        "name": "Aラインラップミディスカート",
+        "detail": "ハリのある綿麻ツイルとウエストリボンで美しい広がり"
+      },
+      "woolSuitTrousers": {
+        "name": "センタープレスウールスラックス",
+        "detail": "滑らかな梳毛ウールと端正なプレスライン"
+      },
+      "structuredBlazer": {
+        "name": "シングルテーラードブレザー",
+        "detail": "自然な肩パッド入りで通年羽織れるウール混スーツ地"
+      },
+      "classicTrenchCoat": {
+        "name": "ベルテッドギャバジントレンチコート",
+        "detail": "撥水コットンギャバジンにストームフラップを備えた名品"
+      },
+      "woolOvercoat": {
+        "name": "ダブルフェイスウールオーバーコート",
+        "detail": "膝下丈の端正な仕立てで冬のレイヤードを格上げ"
+      },
+      "shellTechnicalJacket": {
+        "name": "3レイヤーウェザーシェルジャケット",
+        "detail": "シームテープ仕様の防風防水ナイロンとフード設計"
+      },
+      "denimTruckerJacket": {
+        "name": "ヴィンテージデニムトラッカー",
+        "detail": "ウォッシュ加工コットンツイルと胸フラップポケット"
+      },
+      "overshirtShacket": {
+        "name": "ツイルユーティリティオーバーシャツ",
+        "detail": "中厚起毛キャンバスでTシャツやニットの上に羽織りやすい"
+      },
+      "croppedBomber": {
+        "name": "マットナイロンクロップドボンバー",
+        "detail": "リブ襟と袖ユーティリティポケットで軽快な丈感"
+      },
+      "quiltedPuffer": {
+        "name": "マットキルティングダウンパファー",
+        "detail": "軽量断熱中綿と防風ハイネックで真冬に対応"
+      },
+      "knitCardigan": {
+        "name": "リラックスメリノカーディガン",
+        "detail": "季節の変わり目に重宝するVネックのボタンニット"
+      },
+      "linenOvershirt": {
+        "name": "アンラインドリネンチョアジャケット",
+        "detail": "涼やかな平織りリネンで夏の夕方や冷房対策に最適"
+      },
+      "pennyLoafers": {
+        "name": "レザーペニーローファー",
+        "detail": "艶やかなカーフスキンと低めのスタックドレザーソール"
+      },
+      "minimalLeatherSneakers": {
+        "name": "ミニマルローカットレザースニーカー",
+        "detail": "クリーンなカップソールと滑らかなフルグレインレザー"
+      },
+      "chelseaBoots": {
+        "name": "スリークレザーチェルシーブーツ",
+        "detail": "サイドゴア仕様とスマートな防滑ラグソール"
+      },
+      "retroRunners": {
+        "name": "スエード＆メッシュレトロランナー",
+        "detail": "軽量クッションソールとヴィンテージ風パネル切替"
+      },
+      "trailTechSneakers": {
+        "name": "グリップソールトレイルテックスニーカー",
+        "detail": "クイックレースとリップストップアッパーで機動力抜群"
+      },
+      "oxfordDerbies": {
+        "name": "プレーントゥレザーダービー",
+        "detail": "端正なウェルト製法でフォーマルな装いに調和"
+      },
+      "suedeDesertBoots": {
+        "name": "クレープソールスエードデザートブーツ",
+        "detail": "柔らかな一枚革スエードと2アイレットの温かみある佇まい"
+      },
+      "leatherSandals": {
+        "name": "ストラッピーレザーフットベッドサンダル",
+        "detail": "足裏に沿うスエードインソールとマットな革ストラップ"
+      },
+      "chunkySoleBoots": {
+        "name": "ラグソールレースアップブーツ",
+        "detail": "撥水シボ革と重厚なトレッドソールで秋冬の足元を強化"
+      },
+      "slingbackFlats": {
+        "name": "ポインテッドレザースリングバック",
+        "detail": "安定感のあるローヒールと華奢なストラップで洗練見え"
+      },
+      "leatherCrossbody": {
+        "name": "ミニマルレザークロスボディバッグ",
+        "detail": "型崩れしにくいシボ革と艶消しメタルパーツ"
+      },
+      "minimalAnalogWatch": {
+        "name": "スリムダイヤルアナログウォッチ",
+        "detail": "ヘアライン仕上げケースとステッチ入りレザーベルト"
+      },
+      "silkNeckScarf": {
+        "name": "プリントシルクツイルスカーフ",
+        "detail": "手巻き縁仕上げで10%の差し色アクセントに最適"
+      },
+      "structuredTote": {
+        "name": "ストラクチャードワークトート",
+        "detail": "自立するキャンバス×レザートリムで通勤必需品を収納"
+      },
+      "techSlingPack": {
+        "name": "撥水リップストップスリングパック",
+        "detail": "クイックリリースバックルと止水風マットジッパー"
+      },
+      "acetateSunglasses": {
+        "name": "クラシックアセテートサングラス",
+        "detail": "軽量アセテートフレームとUV400ティントレンズ"
+      },
+      "cashmereScarf": {
+        "name": "起毛カシミヤウールマフラー",
+        "detail": "柔らかなフリンジ仕上げで防寒と上品な奥行きをプラス"
+      },
+      "baseballCap": {
+        "name": "アンストラクチャードツイルキャップ",
+        "detail": "自然なカーブツバとマットバックルでこなれ感を演出"
+      },
+      "ribbedBeanie": {
+        "name": "リブ編みメリノワッチビーニー",
+        "detail": "保温性の高いメリノウールの折り返しフィッシャーマンニット"
+      },
+      "wovenLeatherBelt": {
+        "name": "編み込みフルグレインレザーベルト",
+        "detail": "繊細なメッシュ組織と艶消しバックルで腰元を引き締め"
+      }
+    }
+  }
+}
