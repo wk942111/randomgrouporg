@@ -2,11 +2,11 @@
   "name": "Lancia Dadi Online",
   "summary": "Lancia dadi virtuali online: d4, d6, d8, d10, d12, d20 e d100, fino a 12 alla volta, con modificatore e vantaggio di D&D.",
   "meta": {
-    "title": "Lancia Dadi Online – Dado Virtuale (D&D d20, d6 e altri)",
-    "description": "Lancia dadi online gratis: da 1 a 12 dadi insieme, d4, d6, d8, d10, d12, d20 e d100. Aggiungi un modificatore e tira il d20 con vantaggio o svantaggio in D&D."
+    "title": "Lancia Dadi Online – Dadi Virtuali e Poliedrici",
+    "description": "Usa questo strumento lancia dadi online da d4 a d100: tira da 1 a 12 dadi virtuali con tabella dei dadi poliedrici, cronologia e modalità D&D."
   },
   "title": "Lancia Dadi Online",
-  "subtitle": "Tira un dado online con un clic. Scegli d4, d6, d8, d10, d12, d20 o d100, lancia fino a 12 dadi insieme, aggiungi un modificatore e usa vantaggio o svantaggio in D&D.",
+  "subtitle": "Tira da 1 a 12 dadi virtuali in un clic. Scegli d4, d6, d8, d10, d12, d20 o d100, aggiungi un modificatore da -50 a +50 e usa vantaggio o svantaggio sul d20.",
   "howTo": [
     {
       "title": "Scegli i dadi",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "Cosa significano d4, d6, d20 e gli altri nomi dei dadi?",
-      "answer": "Il numero dopo la «d» indica quante facce ha il dado: un d6 è il classico dado a sei facce, un d20 ha 20 facce e un d100 dà un numero da 1 a 100. «2d6» significa lanciare due dadi a sei facce e sommarli."
+      "question": "Cosa indicano d4, d6, d20 e i nomi dei dadi poliedrici?",
+      "answer": "Nella notazione dei dadi poliedrici il numero dopo la “d” indica le facce: d6 ha 6 facce (16,67% ciascuna), d20 ne ha 20 (5%) e d100 estrae da 1 a 100 (1%). “2d6” significa tirare due dadi a sei facce e sommarli."
     },
     {
-      "question": "Come funzionano vantaggio e svantaggio?",
-      "answer": "Nella 5ª edizione di Dungeons & Dragons, con vantaggio tiri due d20 e tieni il risultato più alto; con svantaggio, il più basso. Scegli un solo d20 e la modalità di lancio per tirare così."
+      "question": "Come funzionano vantaggio d20 e svantaggio in D&D?",
+      "answer": "In D&D 5e il vantaggio d20 tira due d20 e tiene il risultato più alto (media da 10,50 a 13,83), mentre lo svantaggio tiene il più basso (media 7,18). Imposta 1 d20 per attivare la modalità."
     },
     {
-      "question": "Cos'è un 20 naturale o un 1 naturale?",
-      "answer": "Un 20 naturale è quando il d20 mostra 20 prima di aggiungere qualsiasi modificatore. In molti giochi è un colpo critico. Un 1 naturale è il risultato più basso possibile e spesso un fallimento automatico. Lo strumento li evidenzia entrambi."
+      "question": "Cos’è un 20 naturale o un 1 naturale nei dadi virtuali?",
+      "answer": "Un 20 naturale si verifica quando il d20 mostra 20 prima di qualsiasi bonus (5% normale, 9,75% con vantaggio) ed è spesso colpo critico. Un 1 naturale è il minimo e spesso fallimento critico; entrambi vengono evidenziati."
     },
     {
-      "question": "Come aggiungo un modificatore?",
-      "answer": "Inserisci nel campo «Modificatore» un numero tra -50 e +50. Viene sommato una sola volta al totale, quindi 2d6+3 significa lanciare due dadi a sei facce e aggiungere 3 alla somma."
+      "question": "Come si applica un modificatore dadi al risultato?",
+      "answer": "Imposta un numero intero tra -50 e +50 nel campo “Modificatore” per aggiungerlo una sola volta alla somma. Ad esempio, 2d6+3 tira due dadi a sei facce e somma 3 al totale."
     },
     {
-      "question": "Questi dadi online sono equi?",
-      "answer": "Sì. Ogni dado usa il generatore di numeri casuali sicuro del tuo browser, senza distorsioni, quindi ogni faccia ha esattamente la stessa probabilità. Il risultato è deciso al clic e l'animazione è solo scenica."
+      "question": "Questo simulatore lancia dadi è davvero equo e imparziale?",
+      "answer": "Ogni dado viene estratto in modo indipendente con Web Crypto (crypto.getRandomValues) e campionamento per rifiuto, eliminando il bias di modulo e garantendo esattamente 1/n per faccia. Il risultato è fissato al clic."
     },
     {
-      "question": "Vengono caricati dei dati?",
-      "answer": "No. Tutti i lanci avvengono nel tuo browser e nulla viene inviato a un server. Gli ultimi lanci spariscono quando chiudi o ricarichi la pagina."
+      "question": "I miei tiri di dadi virtuali vengono caricati su un server?",
+      "answer": "Nessun dato viene inviato online perché tutti i calcoli avvengono localmente nel tuo browser. La cronologia degli ultimi 10 tiri si cancella automaticamente alla chiusura o al ricaricamento."
     }
   ],
   "d20": {
     "name": "Dado d20",
-    "title": "Tira un d20 Online",
-    "subtitle": "Tira un d20 online con un clic. Aggiungi il tuo modificatore, tira con vantaggio o svantaggio e riconosci subito un 20 o un 1 naturale.",
-    "metaTitle": "Tira un d20 Online | Dado a 20 Facce Virtuale",
-    "metaDescription": "Tira un d20 online gratis: dado a 20 facce con un clic, modificatore, vantaggio o svantaggio per D&D e 20 e 1 naturali messi subito in evidenza.",
+    "title": "Dado d20 Online (20 Facce)",
+    "subtitle": "Tira un dado a 20 facce (1–20) in un clic. Aggiungi modificatori da -50 a +50, attiva vantaggio o svantaggio e consulta le probabilità esatte per CD.",
+    "metaTitle": "Dado d20 Online | Tira un d20 con Vantaggio e CD",
+    "metaDescription": "Usa questo dado d20 online gratis per tirare un dado a 20 facce con vantaggio d20 o svantaggio, modificatori, cronologia e tabella di probabilità CD.",
+    "seoKeywords": {
+      "primary": "dado d20",
+      "secondary": [
+        "dado a 20 facce",
+        "vantaggio d20",
+        "probabilità 20 naturale",
+        "tabella CD"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Dati del Dado a 20 Facce e Vantaggio",
+      "howTo": "Come Usare il Dado d20 Online",
+      "useCases": "Usi GDR per il Dado a 20 Facce",
+      "faq": "Domande Frequenti su Vantaggio e d20"
+    },
+    "directAnswer": "Il dado d20 estrae un intero uniforme da 1 a 20 dove ogni faccia ha esattamente 1/20 (5%) di probabilità e media 10,50. Tirare due d20 con vantaggio porta la media a 13,83 e il 20 naturale al 9,75%, mentre con svantaggio scende a 7,18 e 0,25%.",
+    "features": [
+      "Dado a 20 facce (1d20) preselezionato con Web Crypto senza distorsioni",
+      "Modalità Normale, Vantaggio (2d20 più alto) e Svantaggio (2d20 più basso)",
+      "Modificatore da -50 a +50 ed evidenziazione automatica di 20 naturale e 1 naturale",
+      "Tabella esatta delle probabilità CD/CA tra Normale, Vantaggio e Svantaggio",
+      "Cronologia ultimi 10 tiri con copia rapida ed esecuzione 100% locale nel browser"
+    ],
+    "quickFacts": [
+      {
+        "label": "Intervallo facce",
+        "value": "1 a 20 (5% per faccia)"
+      },
+      {
+        "label": "Media e dev. std.",
+        "value": "Media 10,50 · σ = 5,77"
+      },
+      {
+        "label": "Con vantaggio",
+        "value": "Media 13,83 · 20 nat. 9,75%"
+      },
+      {
+        "label": "Con svantaggio",
+        "value": "Media 7,18 · 1 nat. 9,75%"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Clicca subito su “Lancia i dadi”",
+        "description": "Un dado a 20 facce (1d20) è già selezionato. Clicca “Lancia i dadi” per vedere subito la faccia estratta, il totale e gli avvisi di critico."
+      },
+      {
+        "title": "Imposta modificatore o modalità",
+        "description": "Lascia la quantità su 1, regola “Modificatore” da -50 a +50 e scegli tra “Normale”, “Vantaggio” o “Svantaggio”."
+      },
+      {
+        "title": "Controlla la cronologia o copia",
+        "description": "Gli ultimi 10 tiri restano sullo schermo con entrambi i dadi in vantaggio/svantaggio. Clicca “Copia risultato” o “Reimposta”."
+      }
+    ],
     "faq": [
       {
-        "question": "Qual è la probabilità di fare un 20 naturale?",
-        "answer": "Con un solo tiro di un d20 equilibrato è di 1 su 20, cioè il 5%. Con vantaggio tiri due dadi e tieni il più alto, quindi sale al 9,75%. Con svantaggio scende allo 0,25%."
+        "question": "Qual è la probabilità 20 naturale su un dado d20 equo?",
+        "answer": "Un dado a 20 facce equo ha esattamente 1/20 (5,00%) di probabilità di fare 20 naturale. Con vantaggio sale a 39/400 (9,75%) e con svantaggio scende a 1/400 (0,25%)."
       },
       {
-        "question": "Qual è la media di un d20?",
-        "answer": "La media di un singolo d20 è 10,5. Con vantaggio è circa 13,8 e con svantaggio circa 7,2."
+        "question": "Quanto migliora una prova il vantaggio d20?",
+        "answer": "Il vantaggio d20 aumenta la media da 10,50 a 13,825 (+3,325). Su un bersaglio centrale come CD 11, il successo sale dal 50,00% al 75,00%, un incremento di +25 punti pari a +5."
       },
       {
-        "question": "Come si tira un d20 con vantaggio?",
-        "answer": "Lascia il numero di dadi a 1, scegli “Vantaggio” come modalità di lancio e clicca su “Lancia i dadi”. Lo strumento tira due d20, tiene il più alto e aggiunge il modificatore una sola volta. “Svantaggio” funziona allo stesso modo, ma tiene il più basso."
+        "question": "Come si calcolano le probabilità nella tabella CD?",
+        "answer": "Su 400 coppie ordinate per ottenere almeno k: Normale = (21 − k)/20, Vantaggio = 1 − ((k − 1)/20)² e Svantaggio = ((21 − k)/20)². Ogni +1 di bonus aggiunge un 5% esatto."
       },
       {
-        "question": "Questo d20 virtuale è equo?",
-        "answer": "Sì. Ogni tiro usa il generatore di numeri casuali sicuro del browser, quindi ogni numero da 1 a 20 ha la stessa probabilità. Tutto avviene sul tuo dispositivo e non viene caricato nulla."
+        "question": "Qual è la media e la deviazione standard di un dado a 20 facce?",
+        "answer": "Un dado a 20 facce ha una media esatta di 10,50 e una deviazione standard di 5,77 in distribuzione uniforme piatta, risultando più imprevedibile rispetto a una campana 3d6."
+      },
+      {
+        "question": "Quali giochi di ruolo usano il dado d20 come base?",
+        "answer": "Dungeons & Dragons 5e, Pathfinder, Starfinder e Mutants & Masterminds usano il dado a 20 facce per attacchi, iniziativa, prove di abilità e tiri salvezza."
+      },
+      {
+        "question": "Questo simulatore di dado d20 è equo e privato?",
+        "answer": "Ogni tiro usa la Web Crypto API del browser (crypto.getRandomValues) con campionamento per rifiuto, garantendo esattamente il 5% per faccia. Tutto gira in locale senza invii."
       }
-    ]
+    ],
+    "guide": {
+      "title": "Tabella Probabilità d20: Normale, Vantaggio e Svantaggio",
+      "intro": "Un singolo dado d20 assegna il 5% uniforme da 1 a 20, mentre vantaggio (maggiore di 2d20) e svantaggio (minore di 2d20) modificano nettamente il successo per ogni CD.",
+      "statNormalLabel": "Media normale",
+      "statNormalDetail": "5% uniforme per faccia (1–20)",
+      "statAdvLabel": "Media con vantaggio",
+      "statAdvDetail": "Esatto 13,825 (+3,325)",
+      "statDisLabel": "Media con svantaggio",
+      "statDisDetail": "Esatto 7,175 (−3,325)",
+      "statCritLabel": "20 nat. (Norm / Vant)",
+      "statCritDetail": "1/20 normale · 39/400 vant.",
+      "dcTableTitle": "Probabilità Esatta di Raggiungere una CD / CA",
+      "colTarget": "Bersaglio",
+      "colNormal": "Normale (1d20)",
+      "colAdvantage": "Vantaggio",
+      "colDisadvantage": "Svantaggio",
+      "colAdvGain": "Guadagno vant.",
+      "dcNote": "Formule esatte su 400 coppie: Normale = (21 − k)/20, Vantaggio = 1 − ((k − 1)/20)², Svantaggio = ((21 − k)/20)². Il guadagno massimo (+25,00%) si ottiene con bersaglio ≥ 11.",
+      "compareTitle": "Confronto d20 vs 3d6 vs d100 nei GDR",
+      "colSystem": "Sistema",
+      "colRangeSteps": "Intervallo e distribuzione",
+      "colMeanSpread": "Media (±DS)",
+      "colBestFor": "Ideale per",
+      "compareD20Steps": "1–20 uniforme (passi del 5%)",
+      "compareD20Use": "D&D 5e, Pathfinder, azioni eroiche e variabili",
+      "compare3d6Steps": "3–18 campana simmetrica",
+      "compare3d6Use": "GURPS, Hero System, prove regolari e prevedibili",
+      "compareD100Steps": "1–100 uniforme (passi dell’1%)",
+      "compareD100Use": "Il Richiamo di Cthulhu, Warhammer, percentuali fini",
+      "privacyTitle": "Campionamento Web Crypto senza Bias e Zero Upload",
+      "privacyBody": "Sia i tiri normali che vantaggio e svantaggio utilizzano crypto.getRandomValues con campionamento per rifiuto garantendo 1/20 esatto. Tutto rimane nel browser senza invii a server.",
+      "relatedLinksLabel": "Strumenti correlati di GDR e dadi",
+      "linkDndDice": "Simulatore Dadi D&D (d4–d100)",
+      "linkD100": "Dado d100 Percentile (1–100)",
+      "linkDndStat": "Generatore Statistiche D&D (4d6)",
+      "linkDiceRoller": "Tutti i Dadi Virtuali"
+    }
   },
   "twoDice": {
     "name": "Lancia 2 Dadi",
     "title": "Lancia 2 Dadi Online (2d6)",
-    "subtitle": "Lancia due dadi a 6 facce (2d6) online con un clic. Vedi ogni dado, la somma da 2 a 12, la cronologia recente e la tabella esatta delle probabilità 2d6.",
-    "metaTitle": "Lancia 2 Dadi Online | Simulatore Gratuito di 2d6",
-    "metaDescription": "Lancia 2 dadi a 6 facce (2d6) online gratis. Somma immediata da 2 a 12, cronologia, modificatore opzionale e tabella completa delle probabilità 2d6.",
+    "subtitle": "Tira due dadi a 6 facce (2d6) in un clic. Visualizza ogni faccia, la somma da 2 a 12, modificatore opzionale, cronologia e la tabella esatta delle 36 combinazioni.",
+    "metaTitle": "Lancia 2 Dadi Online (2d6) | Tabella Probabilità 2d6",
+    "metaDescription": "Usa lo strumento lancia 2 dadi (2d6) gratis: somma immediata da 2 a 12, cronologia, modificatore e tabella esatta di probabilità 2d6 e doppi.",
+    "seoKeywords": {
+      "primary": "lancia 2 dadi",
+      "secondary": [
+        "probabilità 2d6",
+        "fare doppio",
+        "due dadi a 6 facce",
+        "somma 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Dati Chiave 2d6 e 36 Combinazioni",
+      "howTo": "Come Usare Lancia 2 Dadi Online",
+      "useCases": "Giochi da Tavolo Popolari con 2d6",
+      "faq": "Domande Frequenti su Probabilità 2d6"
+    },
+    "directAnswer": "Con lancia 2 dadi a 6 facce (2d6) si ottengono 6² = 36 coppie ordinate equiprobabili la cui somma varia da 2 a 12 in distribuzione triangolare simmetrica. Media e picco sono esattamente 7 (6/36 = 16,67%), gli estremi 2 e 12 escono 1/36 (2,78%) e i doppi 6/36 (16,67%).",
+    "features": [
+      "Preimpostato su due dadi a 6 facce (2d6) con Web Crypto senza bias",
+      "Mostra ogni singola faccia, somma da 2 a 12 e modificatore opzionale da -50 a +50",
+      "Conserva gli ultimi 10 tiri sullo schermo con copia rapida in notazione standard",
+      "Include la tabella completa delle 36 combinazioni con frazioni e percentuali esatte",
+      "Confronta 2d6, 1d12 e 3d6 localmente nel browser senza caricare alcun dato"
+    ],
+    "quickFacts": [
+      {
+        "label": "Risultati totali",
+        "value": "36 (6² coppie ordinate)"
+      },
+      {
+        "label": "Somma più frequente",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Media e dev. std.",
+        "value": "Media 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Prob. di doppi",
+        "value": "6/36 (16,67% · 1 su 6)"
+      }
+    ],
     "howTo": [
       {
         "title": "Clicca subito su “Lancia i dadi”",
-        "description": "Due classici dadi a 6 facce (2d6) sono già pronti. Clicca su “Lancia i dadi” per vederli rotolare e leggere entrambi i risultati e la somma."
+        "description": "Due dadi standard a 6 facce (2d6) sono già selezionati. Clicca “Lancia i dadi” per vedere entrambe le facce e la somma da 2 a 12."
       },
       {
         "title": "Aggiungi un modificatore se serve",
-        "description": "Ti serve 2d6+3 per un gioco di ruolo? Imposta il campo “Modificatore” tra -50 e +50, oppure cambia numero e tipo di dadi in qualsiasi momento."
+        "description": "Ti serve 2d6+3 per PbtA, Traveller o danni da spadone? Imposta “Modificatore” tra -50 e +50 oppure cambia tipo e numero di dadi."
       },
       {
-        "title": "Controlla la cronologia o copia il risultato",
-        "description": "Gli ultimi 10 lanci restano elencati sullo schermo. Clicca su “Copia risultato” per incollarlo in chat o su “Reimposta” per ripartire da 2d6."
+        "title": "Controlla la cronologia o copia",
+        "description": "Gli ultimi 10 tiri rimangono visibili. Clicca “Copia risultato” per incollare in chat o “Reimposta” per tornare a 2d6."
       }
     ],
     "faq": [
       {
-        "question": "Perché il 7 è la somma più frequente lanciando 2 dadi?",
-        "answer": "Due dadi a 6 facce generano 36 combinazioni equiprobabili (6 × 6). Sei di queste danno somma 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), con una probabilità di 6/36 (16,67%), superiore a ogni altro totale."
+        "question": "Perché nella probabilità 2d6 la somma 7 è la più frequente?",
+        "answer": "Due dadi a sei facce creano 36 coppie equiprobabili e 6 di queste danno somma 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), pari esattamente a 6/36 (16,67%) contro 5/36 (13,89%) di 6 e 8."
       },
       {
-        "question": "Qual è la probabilità di fare un doppio con 2 dadi?",
-        "answer": "Ci sono 6 doppi (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) su 36 esiti possibili, quindi la probabilità di un qualsiasi doppio è 6/36, cioè 1 su 6 (16,67%). Un doppio specifico come 1+1 o 6+6 ha 1/36 (2,78%)."
+        "question": "Qual è la probabilità di fare doppio con 2d6?",
+        "answer": "Esistono 6 combinazioni di doppi (1+1 fino a 6+6) su 36 esiti, dando esattamente 6/36 = 1/6 (16,67%). Un doppio preciso come 1+1 o 6+6 ha probabilità 1/36 (2,78%)."
       },
       {
-        "question": "Qual è la media della somma di 2d6?",
-        "answer": "La media di un dado a 6 facce è 3,5, quindi la somma media di due dadi è esattamente 7. La distribuzione è simmetrica attorno al 7, seguita da 6 e 8 con 5/36 (13,89%) ciascuno."
+        "question": "Qual è la media e la dispersione di due dadi a 6 facce?",
+        "answer": "Ogni dado a 6 facce ha media 3,50, quindi due dadi a 6 facce hanno media esatta 7,00 e deviazione standard 2,42. Le somme da 5 a 9 coprono 24/36 (66,67%) dei tiri."
       },
       {
-        "question": "Quali giochi usano 2 dadi a 6 facce?",
-        "answer": "Il lancio 2d6 è usato in Monopoly, Catan, Backgammon, Craps e nei giochi di ruolo da tavolo come Powered by the Apocalypse (PbtA), Traveller e i danni dello spadone in D&D."
+        "question": "Perché i giochi preferiscono lancia 2 dadi (2d6) rispetto a 1d12?",
+        "answer": "Mentre 1d12 assegna un 8,33% uniforme a ogni numero da 1 a 12, 2d6 concentra i risultati intorno a 6, 7 e 8 rendendo rari 2 e 12, fondamentale per Catan e Monopoly."
       },
       {
-        "question": "Questo simulatore di 2 dadi è equo e privato?",
-        "answer": "Sì. Entrambi i dadi vengono estratti in modo indipendente dal generatore casuale sicuro del browser senza distorsioni, dando esattamente 1/36 a ciascuna delle 36 coppie. Tutto avviene sul tuo dispositivo senza caricare dati."
+        "question": "Quali giochi usano due dadi a 6 facce?",
+        "answer": "Monopoly, Catan, Backgammon, Craps, Shut the Box e giochi di ruolo come Powered by the Apocalypse (PbtA), Traveller e i danni dello spadone in D&D usano 2d6."
+      },
+      {
+        "question": "Questo simulatore lancia 2 dadi è equo e privato?",
+        "answer": "Entrambi i dadi vengono estratti in modo indipendente tramite Web Crypto (crypto.getRandomValues) con campionamento per rifiuto, garantendo 1/36 esatto per coppia. Tutto gira in locale."
       }
     ],
     "odds": {
-      "title": "Tabella delle probabilità di 2 dadi (2d6)",
-      "intro": "Ogni dado ha 6 facce equiprobabili per un totale di 36 combinazioni. Le somme vicine al 7 escono molto più spesso degli estremi come 2 o 12.",
-      "statMostCommonLabel": "Somma più comune",
+      "title": "Tabella Probabilità 2d6 e Confronto",
+      "intro": "Ogni dado ha 6 facce equiprobabili per 36 combinazioni ordinate da 2 a 12. Le somme vicine a 7 escono sei volte più spesso di 2 o 12.",
+      "statMostCommonLabel": "Totale più comune",
       "statMostCommonDetail": "{ways} modi ({percent})",
-      "statDoublesLabel": "Probabilità di doppio",
-      "statDoublesDetail": "{ways} coppie (da 1+1 a 6+6)",
+      "statDoublesLabel": "Probabilità doppi",
+      "statDoublesDetail": "{ways} coppie (1+1 a 6+6)",
       "statOutcomesLabel": "Esiti totali",
-      "statOutcomesDetail": "6 × 6 coppie equiprobabili",
+      "statOutcomesDetail": "6 × 6 coppie uguali",
       "colTotal": "Somma",
       "colWays": "Modi",
       "colProbability": "Probabilità",
       "colCombinations": "Combinazioni",
-      "doublesNote": "I doppi (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) si verificano in 6 lanci su 36 ({percent}), cioè 1 su 6."
+      "doublesNote": "I doppi (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) escono in 6 tiri su 36 ({percent}), cioè 1 su 6.",
+      "compareTitle": "Confronto 2d6 vs 1d12 vs 3d6",
+      "colPool": "Tiro",
+      "colOutcomes": "Esiti (Intervallo)",
+      "colMeanSpread": "Media (±DS)",
+      "colPeak": "Somma picco",
+      "colBestFor": "Ideale per",
+      "compare2d6Use": "Monopoly, Catan, Craps, Backgammon, PbtA",
+      "compare1d12Use": "Ascia bipenne, dadi del barbaro, 1–12 uniforme",
+      "compare3d6Use": "GURPS, Sic Bo, statistiche classiche a campana",
+      "privacyTitle": "Campionamento Indipendente Web Crypto e Privacy Locale",
+      "privacyBody": "Entrambi i dadi vengono generati separatamente tramite crypto.getRandomValues con campionamento per rifiuto senza bias di modulo. Tutti i risultati restano nel browser senza invii.",
+      "relatedLinksLabel": "Strumenti correlati di dadi",
+      "linkThreeDice": "Lancia 3 Dadi (Curva 3d6)",
+      "linkDiceRoller": "Tutti i Dadi Virtuali (d4–d100)",
+      "linkDndDice": "Dadi D&D (d20, 4d6 e altro)"
     }
   },
   "ui": {
@@ -188,9 +348,9 @@
     "name": "Lancia 3 Dadi",
     "title": "Lancia 3 Dadi Online (3d6)",
     "subtitle": "Lancia tre dadi a 6 facce (3d6) in un clic. Visualizza ogni dado, la somma da 3 a 18, la cronologia, il modificatore opzionale e la tabella esatta delle 216 combinazioni con curva a campana.",
-    "metaTitle": "Lancia 3 Dadi Online (3d6) | Simulatore Gratis e Probabilità",
-    "metaDescription": "Lancia 3 dadi a 6 facce (3d6) gratis online. Somma immediata 3–18, modificatore, cronologia e tabella esatta delle 216 combinazioni 3d6 con curva a campana.",
-    "directAnswer": "Lanciare tre dadi equi a 6 facce (3d6) produce 6³ = 216 esiti equiprobabili con somma da 3 a 18 lungo una curva a campana simmetrica. La media esatta è 10,5, le somme più frequenti sono 10 e 11 con 27/216 (12,50%) ciascuna, gli estremi 3 e 18 valgono 1/216 (0,46%) e un tris 6/216 (2,78%).",
+    "metaTitle": "Lancia 3 Dadi Online (3d6) | Probabilità 3d6 e Campana",
+    "metaDescription": "Usa lo strumento lancia 3 dadi (3d6) online gratis: somma da 3 a 18, modificatore, cronologia e tabella esatta di probabilità 3d6 su 216 combinazioni.",
+    "directAnswer": "Con lancia 3 dadi a 6 facce (3d6) si ottengono 6³ = 216 risultati equiprobabili con somme da 3 a 18 lungo una curva a campana simmetrica. La media esatta è 10,50, i picchi sono 10 e 11 (27/216 = 12,50% ciascuno), gli estremi 3 e 18 escono allo 0,46% e i tris al 2,78%.",
     "features": [
       "Preimpostato su 3 dadi a 6 facce (3d6) con lancio imparziale in un clic tramite Web Crypto",
       "Mostra ciascuna faccia, la somma 3–18 e un modificatore opzionale da -50 a +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "Quante combinazioni esistono lanciando 3 dadi (3d6)?",
+        "question": "Come funziona la probabilità 3d6 sui 216 risultati?",
         "answer": "Tre dadi equi a 6 facce producono esattamente 6 × 6 × 6 = 216 risultati ordinati equiprobabili, con somme da 3 (1+1+1) a 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 e 11 sono a pari merito le più frequenti con 27 combinazioni su 216 ciascuna (esattamente 12,50%, ovvero 1 su 8). Insieme, le somme da 9 a 12 coprono 104/216 (48,15%) dei lanci."
       },
       {
-        "question": "Qual è la probabilità di fare tris (tre uguali) con 3 dadi?",
+        "question": "Qual è la probabilità di tris con tre dadi a 6 facce?",
         "answer": "Esistono 6 tris (da 1-1-1 a 6-6-6) su 216 esiti, quindi la probabilità esatta è 6/216 = 1/36 (2,78%). Un tris specifico come 6-6-6 ha una probabilità di 1/216 (0,46%)."
       },
       {
-        "question": "Qual è la media di 3d6 e perché forma una curva a campana?",
+        "question": "Perché 3d6 ha media 10,5 e disegna una curva a campana?",
         "answer": "Un d6 ha media 3,5, quindi 3d6 ha media esatta 10,5. Poiché i valori centrali possono formarsi in molti più modi (27 per 10 o 11 contro 1 per 3 o 18), la distribuzione genera una curva a campana simmetrica."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "GURPS, Hero System, la creazione delle caratteristiche in D&D classico, Sic Bo, Cee-lo e molti giochi da tavolo e di ruolo utilizzano tiri 3d6."
       },
       {
-        "question": "Questo simulatore di 3 dadi è equo e privato?",
+        "question": "Questo simulatore lancia 3 dadi è equo e privato?",
         "answer": "Sì. Ogni dado è estratto in modo indipendente tramite l’API crittografica Web Crypto del browser senza bias di modulo, assicurando esattamente 1/216 per combinazione. Nessun dato viene caricato."
       }
     ],
     "odds": {
-      "title": "Tabella Probabilità e Curva a Campana di 3 Dadi (3d6)",
+      "title": "Tabella Probabilità 3d6 e Curva a Campana",
       "intro": "Tre dadi a 6 facce generano 6³ = 216 esiti equiprobabili con somma da 3 a 18, disegnando una curva a campana simmetrica con picco su 10 e 11.",
       "statMostCommonLabel": "Somme più comuni",
       "statMostCommonDetail": "{ways} ciascuna ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Altri lanciatori di dadi",
       "linkTwoDice": "Lancia 2 Dadi (2d6) e Tabella 36 Esiti",
       "linkDndDice": "Dadi D&D (4d6 scarta il più basso, d20 e altro)"
+    },
+    "seoKeywords": {
+      "primary": "lancia 3 dadi",
+      "secondary": [
+        "probabilità 3d6",
+        "curva a campana",
+        "probabilità di tris",
+        "tre dadi a 6 facce"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Dati Chiave 3d6 e 216 Combinazioni",
+      "howTo": "Come Usare Lancia 3 Dadi Online",
+      "useCases": "Giochi Popolari con 3d6",
+      "faq": "Domande Frequenti su Probabilità 3d6"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "Lancia 5 Dadi (5d6 e Yahtzee)",
       "linkDiceRoller": "Lancia Dadi Completo (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "lancia dadi",
+    "secondary": [
+      "dadi virtuali",
+      "dadi poliedrici",
+      "vantaggio d20",
+      "modificatore dadi"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Specifiche Lancia Dadi e Probabilità Poliedriche",
+    "howTo": "Come Usare i Dadi Virtuali Poliedrici",
+    "useCases": "Usi Comuni dei Dadi Virtuali",
+    "faq": "Domande Frequenti su Lancia Dadi Online"
+  },
+  "directAnswer": "Lancia dadi online simula tutti i 7 dadi poliedrici standard (d4, d6, d8, d10, d12, d20 e d100), tirando da 1 a 12 dadi alla volta con modificatori da -50 a +50. Grazie a Web Crypto senza distorsioni, ogni faccia ha probabilità esatta 1/n, dal 25% sul d4 all’1% sul d100.",
+  "features": [
+    "Supporta tutti i 7 dadi poliedrici standard (d4, d6, d8, d10, d12, d20, d100) da 1 a 12 per tiro",
+    "Modificatore da -50 a +50, vantaggio/svantaggio su singolo d20 e avvisi per 20 o 1 naturale",
+    "Campionamento per rifiuto con Web Crypto (crypto.getRandomValues) per probabilità esatte 1/n",
+    "Salva gli ultimi 10 tiri con copia in un clic in notazione standard (es. 2d6+3 = 11)",
+    "Funziona 100% localmente nel browser senza inviare dati a server e ottimizzato per smartphone"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tipi di dado",
+      "value": "7 poliedrici (d4–d100)"
+    },
+    {
+      "label": "Dadi per tiro",
+      "value": "1 a 12 dadi indipendenti"
+    },
+    {
+      "label": "Modificatore",
+      "value": "-50 a +50 (aggiunto una volta)"
+    },
+    {
+      "label": "Motore casuale",
+      "value": "Web Crypto (bias 0%)"
+    }
+  ],
+  "guide": {
+    "title": "Tabella Probabilità Dadi Poliedrici e Guida",
+    "intro": "Ogni dado poliedrico standard segue una distribuzione uniforme su tutte le facce. Confronta medie esatte, deviazioni standard e probabilità per faccia dal d4 al d100.",
+    "statTypesLabel": "Tipi poliedrici",
+    "statTypesDetail": "7 dadi standard da tavolo",
+    "statPoolLabel": "Dadi per tiro",
+    "statPoolDetail": "1–12 dadi insieme",
+    "statModifierLabel": "Modificatore",
+    "statModifierDetail": "Applicato una volta al totale",
+    "statModesLabel": "Modalità d20",
+    "statModesDetail": "Tieni il più alto o basso",
+    "tableTitle": "Riferimento Dadi Poliedrici Standard (d4 a d100)",
+    "colDie": "Dado",
+    "colRange": "Intervallo",
+    "colSingleFace": "Prob. 1 faccia",
+    "colMean": "Media",
+    "colStdDev": "Dev. std.",
+    "colCommonUse": "Giochi e usi comuni",
+    "uses": {
+      "d4": "Danni di pugnale, pozioni curative, armi leggere",
+      "d6": "Giochi da tavolo (Monopoly, Catan, Yahtzee), danni",
+      "d8": "Spada lunga, stocco, dadi vita del chierico",
+      "d10": "Armi pesanti, decine/unità percentili, WoD",
+      "d12": "Ascia bipenne, dadi del barbaro, 12 mesi",
+      "d20": "Attacchi, tiri salvezza e prove in D&D e Pathfinder",
+      "d100": "Il Richiamo di Cthulhu, tabelle bottino e magia selvaggia"
+    },
+    "compareTitle": "Dadi Virtuali vs Dadi D&D vs Generatore di Numeri",
+    "colTool": "Strumento",
+    "colDiceRange": "Dadi / Intervallo",
+    "colModes": "Funzioni chiave",
+    "colBestFor": "Ideale per",
+    "compareDiceLabel": "Dadi Virtuali",
+    "compareDiceModes": "1–12 dadi, modificatore -50/+50, vantaggio/svantaggio d20",
+    "compareDiceUse": "Giochi da tavolo, tiri rapidi, lezioni di probabilità",
+    "compareDndLabel": "Dadi D&D",
+    "compareDndModes": "Pool misti, 4d6 scarta il più basso, preset GDR",
+    "compareDndUse": "Campagne GDR, statistiche personaggio, danni multipli",
+    "compareRngLabel": "Generatore di Numeri",
+    "compareRngModes": "Interi min–max personalizzati, estrazioni senza duplicati",
+    "compareRngUse": "Sorteggi, intervalli liberi (es. 1–500) non da dado",
+    "privacyTitle": "Campionamento Web Crypto Uniforme e Privacy Locale",
+    "privacyBody": "Ogni tiro utilizza crypto.getRandomValues con campionamento per rifiuto al posto di Math.random, garantendo 1/n esatto da d4 a d100. Tutto gira localmente nel browser senza invii a server.",
+    "relatedLinksLabel": "Strumenti correlati di dadi e casualità",
+    "linkD20": "Dado d20 (Vantaggio e tabella CD)",
+    "linkTwoDice": "2d6 (Tabella delle 36 combinazioni)",
+    "linkDndDice": "Simulatore Dadi D&D (4d6 e GDR)",
+    "linkRng": "Generatore di Numeri Casuali"
   }
 }

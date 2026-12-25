@@ -2,11 +2,11 @@
   "name": "Lanzar Dados Online",
   "summary": "Lanza dados virtuales online: d4, d6, d8, d10, d12, d20 y d100, hasta 12 a la vez, con modificador y ventaja de D&D.",
   "meta": {
-    "title": "Lanzar Dados Online – Dados Virtuales (D&D d20, d6 y más)",
-    "description": "Lanza dados online gratis: de 1 a 12 dados a la vez, d4, d6, d8, d10, d12, d20 y d100. Suma un modificador y tira el d20 con ventaja o desventaja para D&D."
+    "title": "Lanzar Dados Online – Dados Virtuales y Poliédricos",
+    "description": "Usa esta herramienta para lanzar dados online del d4 al d100: tira 1 a 12 dados virtuales con tabla de probabilidades de dados poliédricos y modo D&D."
   },
   "title": "Lanzar Dados Online",
-  "subtitle": "Tira un dado online con un solo clic. Elige d4, d6, d8, d10, d12, d20 o d100, lanza hasta 12 dados a la vez, añade un modificador y usa ventaja o desventaja en D&D.",
+  "subtitle": "Tira entre 1 y 12 dados virtuales en un clic. Elige d4, d6, d8, d10, d12, d20 o d100, añade un modificador de -50 a +50 y activa ventaja o desventaja en d20.",
   "howTo": [
     {
       "title": "Elige tus dados",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "¿Qué significan d4, d6, d20 y los demás nombres de dados?",
-      "answer": "El número después de la «d» indica cuántas caras tiene el dado: un d6 es un dado normal de seis caras, un d20 tiene 20 caras y un d100 da un número del 1 al 100. «2d6» significa lanzar dos dados de seis caras y sumarlos."
+      "question": "¿Qué significan d4, d6, d20 y los nombres de los dados poliédricos?",
+      "answer": "En la notación de dados poliédricos, el número tras la “d” indica cuántas caras tiene el dado: d6 tiene 6 caras (16,67% cada una), d20 tiene 20 (5%) y d100 abarca del 1 al 100 (1%). “2d6” significa tirar dos dados de seis caras y sumar ambos."
     },
     {
-      "question": "¿Cómo funcionan la ventaja y la desventaja?",
-      "answer": "En la 5.ª edición de Dungeons & Dragons, con ventaja tiras dos d20 y te quedas con el resultado más alto; con desventaja, con el más bajo. Elige un solo d20 y el modo de tirada para lanzar así."
+      "question": "¿Cómo funcionan la ventaja d20 y la desventaja en D&D?",
+      "answer": "En D&D 5e, la ventaja d20 tira dos dados de 20 caras y conserva el resultado mayor (elevando la media de 10,50 a 13,83), mientras la desventaja conserva el menor (media 7,18). Selecciona un solo d20 para elegir el modo."
     },
     {
-      "question": "¿Qué es un 20 natural o un 1 natural?",
-      "answer": "Un 20 natural es cuando el propio d20 muestra un 20 antes de sumar ningún modificador. En muchos juegos es un golpe crítico. Un 1 natural es la tirada más baja posible y suele ser un fallo automático. La herramienta resalta ambos."
+      "question": "¿Qué es un 20 natural o un 1 natural en dados virtuales?",
+      "answer": "Un 20 natural ocurre cuando el d20 muestra 20 antes de sumar bonificadores (5% normal, 9,75% con ventaja) y suele indicar golpe crítico. Un 1 natural es el mínimo y suele ser fallo automático; ambos se resaltan en pantalla."
     },
     {
-      "question": "¿Cómo añado un modificador?",
-      "answer": "Escribe en el campo «Modificador» un número entre -50 y +50. Se suma una sola vez al total, así que 2d6+3 significa lanzar dos dados de seis caras y sumar 3 al resultado."
+      "question": "¿Cómo se aplica un modificador de dados a la tirada?",
+      "answer": "Introduce cualquier entero entre -50 y +50 en “Modificador” y el simulador lo suma una sola vez al total. Por ejemplo, 2d6+3 tira dos dados de seis caras y añade 3 al resultado combinado."
     },
     {
-      "question": "¿Son justos estos dados online?",
-      "answer": "Sí. Cada dado usa el generador de números aleatorios seguro de tu navegador sin sesgo, así que todas las caras tienen exactamente la misma probabilidad. El resultado se decide al pulsar y la animación es solo visual."
+      "question": "¿Es justo y sin sesgo este simulador para lanzar dados?",
+      "answer": "Cada dado se genera de forma independiente mediante Web Crypto (crypto.getRandomValues) con muestreo por rechazo, eliminando el sesgo de módulo para garantizar 1/n exacto en cada cara. El resultado se fija al hacer clic."
     },
     {
-      "question": "¿Se sube algún dato?",
-      "answer": "No. Todas las tiradas se hacen en tu navegador y no se envía nada a ningún servidor. Tus últimas tiradas desaparecen al cerrar o recargar la página."
+      "question": "¿Se suben o guardan en un servidor mis tiradas de dados virtuales?",
+      "answer": "Ningún dato sale de tu dispositivo porque todo el cálculo ocurre localmente en tu navegador. El historial de las últimas 10 tiradas se borra automáticamente al cerrar o recargar la página."
     }
   ],
   "d20": {
     "name": "Dado d20",
-    "title": "Tirar un d20 Online",
-    "subtitle": "Tira un d20 online con un clic. Suma tu modificador, tira con ventaja o desventaja y ve al instante si sale un 20 o un 1 natural.",
-    "metaTitle": "Tirar d20 Online | Dado de 20 Caras Virtual",
-    "metaDescription": "Tira un d20 online gratis. Lanza el dado de 20 caras con un clic, suma un modificador, usa ventaja o desventaja en D&D y detecta al momento un 20 natural.",
-    "faq": [
+    "title": "Dado d20 Online (20 Caras)",
+    "subtitle": "Tira un dado de 20 caras (1–20) en un clic. Añade modificadores de -50 a +50, activa ventaja o desventaja para D&D y consulta probabilidades exactas por CD.",
+    "metaTitle": "Dado d20 Online | Tirar d20 con Ventaja y Tabla CD",
+    "metaDescription": "Usa este dado d20 online gratis para tirar un dado de 20 caras con ventaja d20 o desventaja, modificadores, historial y tabla exacta de probabilidad CD.",
+    "seoKeywords": {
+      "primary": "dado d20",
+      "secondary": [
+        "dado de 20 caras",
+        "ventaja d20",
+        "probabilidad 20 natural",
+        "tabla CD"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Datos del Dado de 20 Caras y Ventaja",
+      "howTo": "Cómo Usar el Dado d20 Online",
+      "useCases": "Usos de Rol para el Dado de 20 Caras",
+      "faq": "Preguntas Frecuentes sobre Ventaja y d20"
+    },
+    "directAnswer": "El dado d20 genera un número entero uniforme del 1 al 20 donde cada cara tiene exactamente 1/20 (5%) de probabilidad y una media de 10,50. Tirar dos d20 con ventaja eleva la media a 13,83 y el 20 natural al 9,75%, mientras con desventaja baja a 7,18 y 0,25%.",
+    "features": [
+      "Dado de 20 caras (1d20) preseleccionado con muestreo Web Crypto sin sesgo",
+      "Modos Normal, Ventaja (2d20 mayor) y Desventaja (2d20 menor) en un clic",
+      "Modificador de -50 a +50 y alertas automáticas para 20 natural y 1 natural",
+      "Tabla exacta de probabilidades CD/CA comparando Normal, Ventaja y Desventaja",
+      "Historial de últimas 10 tiradas con copia rápida y ejecución 100% local"
+    ],
+    "quickFacts": [
       {
-        "question": "¿Qué probabilidad hay de sacar un 20 natural?",
-        "answer": "En una tirada de un d20 equilibrado es de 1 entre 20, es decir, un 5 %. Con ventaja tiras dos dados y te quedas con el más alto, y sube al 9,75 %. Con desventaja baja al 0,25 %."
+        "label": "Rango de caras",
+        "value": "1 a 20 (5% por cara)"
       },
       {
-        "question": "¿Cuál es la media de un d20?",
-        "answer": "La media de un solo d20 es 10,5. Con ventaja es de unos 13,8 y con desventaja, de unos 7,2."
+        "label": "Media y desv. est.",
+        "value": "Media 10,50 · σ = 5,77"
       },
       {
-        "question": "¿Cómo tiro un d20 con ventaja?",
-        "answer": "Deja el número de dados en 1, elige «Ventaja» como modo de tirada y pulsa «Lanzar dados». La herramienta tira dos d20, conserva el más alto y suma el modificador una sola vez. «Desventaja» funciona igual, pero conserva el más bajo."
+        "label": "Con ventaja",
+        "value": "Media 13,83 · 20 nat. 9,75%"
       },
       {
-        "question": "¿Es justo este d20 virtual?",
-        "answer": "Sí. Cada tirada usa el generador de números aleatorios seguro del navegador, así que todos los números del 1 al 20 tienen la misma probabilidad. Todo ocurre en tu dispositivo y no se sube nada."
+        "label": "Con desventaja",
+        "value": "Media 7,18 · 1 nat. 9,75%"
       }
-    ]
-  },
-  "twoDice": {
-    "name": "Tirar 2 Dados",
-    "title": "Tirar 2 Dados Online (2d6)",
-    "subtitle": "Tira dos dados de 6 caras (2d6) online con un clic. Mira cada dado, su suma de 2 a 12, el historial reciente y la tabla exacta de probabilidades de 2d6.",
-    "metaTitle": "Tirar 2 Dados Online | Simulador Gratis de 2d6",
-    "metaDescription": "Tira 2 dados de 6 caras (2d6) online gratis. Suma al instante de 2 a 12, historial de tiradas, modificador opcional y tabla completa de probabilidades 2d6.",
+    ],
     "howTo": [
       {
-        "title": "Pulsa “Lanzar dados” al instante",
-        "description": "Dos dados clásicos de 6 caras (2d6) ya vienen seleccionados. Pulsa “Lanzar dados” para que rueden y ver cada cara junto con la suma total."
+        "title": "Haz clic en “Lanzar dados” al instante",
+        "description": "El dado de 20 caras (1d20) viene preseleccionado. Pulsa “Lanzar dados” para ver el resultado natural, el total final y los avisos de crítico."
+      },
+      {
+        "title": "Añade modificador o modo de tirada",
+        "description": "Mantén la cantidad en 1, ajusta “Modificador” de -50 a +50 y elige entre “Normal”, “Ventaja” o “Desventaja”."
+      },
+      {
+        "title": "Revisa el historial o copia la notación",
+        "description": "Las últimas 10 tiradas quedan visibles con ambos dados en ventaja/desventaja. Pulsa “Copiar resultado” o “Reiniciar”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "¿Cuál es la probabilidad 20 natural en un dado d20 justo?",
+        "answer": "Un dado de 20 caras justo tiene exactamente 1/20 (5,00%) de probabilidad de sacar 20 natural. Con ventaja sube a 39/400 (9,75%) y con desventaja cae a 1/400 (0,25%)."
+      },
+      {
+        "question": "¿Cuánto mejora una prueba usar ventaja d20?",
+        "answer": "La ventaja d20 eleva el promedio de 10,50 a 13,825 (+3,325). En un objetivo medio como CD 11, el éxito pasa de 50,00% a 75,00%, un salto de +25 puntos equivalente a un bonificador +5."
+      },
+      {
+        "question": "¿Cómo se calculan las probabilidades en la tabla CD?",
+        "answer": "Para sacar al menos k en 400 pares ordenados: Normal = (21 − k)/20, Ventaja = 1 − ((k − 1)/20)² y Desventaja = ((21 − k)/20)². Cada +1 de modificador añade un 5% exacto."
+      },
+      {
+        "question": "¿Cuál es el promedio y desviación estándar de un dado de 20 caras?",
+        "answer": "Un dado de 20 caras tiene una media exacta de 10,50 y desviación estándar de 5,77 en distribución uniforme plana, ofreciendo resultados más variables que una curva 3d6."
+      },
+      {
+        "question": "¿Qué juegos de rol utilizan el dado d20 como base?",
+        "answer": "Dungeons & Dragons 5e, Pathfinder, Starfinder y Mutants & Masterminds emplean el dado de 20 caras para ataques, iniciativa, pruebas de característica y tiradas de salvación."
+      },
+      {
+        "question": "¿Es justo y privado este simulador de dado d20?",
+        "answer": "Cada tirada llama a la API Web Crypto del navegador (crypto.getRandomValues) con muestreo por rechazo, asegurando exactamente 5% por cara. Todo se ejecuta localmente sin subir datos."
+      }
+    ],
+    "guide": {
+      "title": "Tabla de Probabilidades d20: Normal, Ventaja y Desventaja",
+      "intro": "Un solo dado d20 ofrece 5% uniforme del 1 al 20, mientras que ventaja (mayor de 2d20) y desventaja (menor de 2d20) modifican notablemente el éxito según la CD.",
+      "statNormalLabel": "Media normal",
+      "statNormalDetail": "5% uniforme por cara (1–20)",
+      "statAdvLabel": "Media con ventaja",
+      "statAdvDetail": "Exacto 13,825 (+3,325)",
+      "statDisLabel": "Media con desventaja",
+      "statDisDetail": "Exacto 7,175 (−3,325)",
+      "statCritLabel": "20 natural (Norm / Vent)",
+      "statCritDetail": "1/20 normal · 39/400 vent.",
+      "dcTableTitle": "Probabilidad Exacta de Alcanzar una CD / CA",
+      "colTarget": "Objetivo",
+      "colNormal": "Normal (1d20)",
+      "colAdvantage": "Ventaja",
+      "colDisadvantage": "Desventaja",
+      "colAdvGain": "Mejora vent.",
+      "dcNote": "Fórmulas exactas sobre 400 pares: Normal = (21 − k)/20, Ventaja = 1 − ((k − 1)/20)², Desventaja = ((21 − k)/20)². La mayor ganancia (+25,00%) ocurre en objetivo ≥ 11.",
+      "compareTitle": "Comparativa d20 vs 3d6 vs d100 en Juegos de Rol",
+      "colSystem": "Sistema",
+      "colRangeSteps": "Rango y distribución",
+      "colMeanSpread": "Media (±DE)",
+      "colBestFor": "Ideal para",
+      "compareD20Steps": "1–20 uniforme (pasos de 5%)",
+      "compareD20Use": "D&D 5e, Pathfinder, combates heroicos y dinámicos",
+      "compare3d6Steps": "3–18 campana simétrica",
+      "compare3d6Use": "GURPS, Hero System, pruebas estables y predecibles",
+      "compareD100Steps": "1–100 uniforme (pasos de 1%)",
+      "compareD100Use": "La Llamada de Cthulhu, Warhammer, porcentajes finos",
+      "privacyTitle": "Muestreo Web Crypto sin Sesgo y Cero Envíos",
+      "privacyBody": "Tanto las tiradas simples como ventaja y desventaja usan crypto.getRandomValues con muestreo por rechazo para garantizar 1/20 exacto. El historial permanece en tu navegador sin subir datos.",
+      "relatedLinksLabel": "Herramientas relacionadas de rol y dados",
+      "linkDndDice": "Tirador de Dados D&D (d4–d100)",
+      "linkD100": "Dado d100 Percentil (1–100)",
+      "linkDndStat": "Generador de Atributos D&D (4d6)",
+      "linkDiceRoller": "Todos los Dados Virtuales"
+    }
+  },
+  "twoDice": {
+    "name": "Lanzar 2 Dados",
+    "title": "Lanzar 2 Dados Online (2d6)",
+    "subtitle": "Tira dos dados de 6 caras (2d6) en un clic. Consulta cada cara, su suma de 2 a 12, modificador opcional, historial y la tabla exacta de 36 resultados.",
+    "metaTitle": "Lanzar 2 Dados Online (2d6) | Tabla de Probabilidad 2d6",
+    "metaDescription": "Usa esta herramienta para lanzar 2 dados (2d6) gratis: suma instantánea de 2 a 12, historial, modificador y tabla exacta de probabilidad 2d6 y dobles.",
+    "seoKeywords": {
+      "primary": "lanzar 2 dados",
+      "secondary": [
+        "probabilidad 2d6",
+        "sacar dobles",
+        "dos dados de 6 caras",
+        "suma 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Datos Clave de 2d6 y 36 Combinaciones",
+      "howTo": "Cómo Usar el Simulador para Lanzar 2 Dados",
+      "useCases": "Juegos de Mesa Populares con 2d6",
+      "faq": "Preguntas Frecuentes sobre Probabilidad 2d6"
+    },
+    "directAnswer": "Al lanzar 2 dados de 6 caras (2d6) se obtienen 6² = 36 pares ordenados equiprobables cuya suma va de 2 a 12 en distribución triangular simétrica. La media y el total más común son exactamente 7 (6/36 = 16,67%), los extremos 2 y 12 salen 1/36 (2,78%) y los dobles 6/36 (16,67%).",
+    "features": [
+      "Configurado con dos dados de 6 caras (2d6) impulsados por Web Crypto sin sesgo",
+      "Muestra cada cara individual, la suma de 2 a 12 y modificador opcional de -50 a +50",
+      "Mantiene el historial de las últimas 10 tiradas con copia en notación estándar",
+      "Incluye la tabla completa de 36 combinaciones con fracciones y porcentajes exactos",
+      "Compara 2d6, 1d12 y 3d6 directamente en tu navegador sin subir datos"
+    ],
+    "quickFacts": [
+      {
+        "label": "Resultados posibles",
+        "value": "36 (6² pares ordenados)"
+      },
+      {
+        "label": "Suma más común",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Media y desv. est.",
+        "value": "Media 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Prob. de dobles",
+        "value": "6/36 (16,67% · 1 de 6)"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Pulsa “Lanzar dados” de inmediato",
+        "description": "Dos dados estándar de 6 caras (2d6) ya están seleccionados. Haz clic en “Lanzar dados” para ver ambas caras y su suma del 2 al 12."
       },
       {
         "title": "Añade un modificador si lo necesitas",
-        "description": "¿Necesitas 2d6+3 para rol o una regla especial? Ajusta el campo “Modificador” entre -50 y +50, o cambia el número o tipo de dados cuando quieras."
+        "description": "Para PbtA, Traveller o daño 2d6+3, ajusta “Modificador” entre -50 y +50 o cambia el número y tipo de dados cuando quieras."
       },
       {
         "title": "Consulta el historial o copia el resultado",
-        "description": "Tus últimas 10 tiradas se guardan en pantalla. Pulsa “Copiar resultado” para compartirlo en un chat o “Reiniciar” para volver a 2d6."
+        "description": "Las últimas 10 tiradas quedan en pantalla. Pulsa “Copiar resultado” para compartir en chat o “Reiniciar” para volver a 2d6."
       }
     ],
     "faq": [
       {
-        "question": "¿Por qué el 7 es la suma más común al tirar 2 dados?",
-        "answer": "Dos dados de 6 caras generan 36 combinaciones igualmente probables (6 × 6). Seis de ellas suman 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), lo que da una probabilidad de 6/36 (16,67%), superior a cualquier otra suma."
+        "question": "¿Por qué en probabilidad 2d6 la suma 7 es la más frecuente?",
+        "answer": "Dos dados de seis caras generan 36 pares ordenados igualmente probables, y 6 de ellos dan suma 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), lo que otorga exactamente 6/36 (16,67%) frente a 5/36 (13,89%) de 6 y 8."
       },
       {
-        "question": "¿Cuál es la probabilidad de sacar dobles con 2 dados?",
-        "answer": "Hay 6 formas de sacar dobles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) entre 36 resultados posibles, así que la probabilidad de cualquier doble es 6/36, es decir, 1 de cada 6 (16,67%). Un doble concreto como 1+1 o 6+6 tiene 1/36 (2,78%)."
+        "question": "¿Qué probabilidad hay de sacar dobles con 2d6?",
+        "answer": "Existen 6 combinaciones de dobles (1+1 a 6+6) entre 36 resultados posibles, dando exactamente 6/36 = 1/6 (16,67%). Un doble concreto como 1+1 o 6+6 tiene probabilidad 1/36 (2,78%)."
       },
       {
-        "question": "¿Cuál es el promedio de sumar 2d6?",
-        "answer": "La media de un dado de 6 caras es 3,5, por lo que la suma promedio de dos dados es exactamente 7. Las probabilidades son simétricas alrededor del 7, seguidas por el 6 y el 8 con 5/36 (13,89%) cada uno."
+        "question": "¿Cuál es el promedio y dispersión de dos dados de 6 caras?",
+        "answer": "Cada dado de 6 caras promedia 3,50, por lo que dos dados de 6 caras promedian exactamente 7,00 con desviación estándar de 2,42. Las sumas de 5 a 9 concentran 24/36 (66,67%) de las tiradas."
       },
       {
-        "question": "¿Qué juegos utilizan 2 dados de 6 caras?",
-        "answer": "Tirar 2d6 es habitual en Monopoly, Catán, Backgammon, Craps, Parchís con dos dados y juegos de rol como Powered by the Apocalypse (PbtA), Traveller o el daño de espadón en D&D."
+        "question": "¿Por qué los juegos prefieren lanzar 2 dados (2d6) en lugar de 1d12?",
+        "answer": "Mientras 1d12 reparte un 8,33% plano a cada número del 1 al 12, 2d6 concentra las tiradas en 6, 7 y 8 y hace raros el 2 y el 12, clave para equilibrar juegos como Catán o Monopoly."
       },
       {
-        "question": "¿Es justo y privado este simulador de 2 dados?",
-        "answer": "Sí. Cada dado usa de forma independiente el generador aleatorio seguro de tu navegador, sin sesgos, por lo que cada una de las 36 parejas tiene exactamente 1/36 de probabilidad. Todo ocurre en tu dispositivo y no se sube ningún dato."
+        "question": "¿Qué juegos utilizan dos dados de 6 caras?",
+        "answer": "Monopoly, Catán, Backgammon, Craps, Shut the Box y sistemas de rol como Powered by the Apocalypse (PbtA), Traveller y el daño de mandoble en D&D usan 2d6."
+      },
+      {
+        "question": "¿Es justo y privado este simulador para lanzar 2 dados?",
+        "answer": "Ambos dados se sortean por separado mediante Web Crypto (crypto.getRandomValues) con muestreo por rechazo, asegurando 1/36 exacto por pareja. Todo funciona en local sin subir datos."
       }
     ],
     "odds": {
-      "title": "Tabla de probabilidades de 2 dados (2d6)",
-      "intro": "Cada dado tiene 6 caras igual de probables, formando 36 combinaciones. Las sumas cercanas al 7 salen mucho más a menudo que los extremos como 2 o 12.",
-      "statMostCommonLabel": "Suma más común",
+      "title": "Tabla de Probabilidades 2d6 y Comparativa",
+      "intro": "Cada dado tiene 6 caras equiprobables, formando 36 combinaciones ordenadas del 2 al 12. Las sumas cercanas al 7 salen seis veces más a menudo que el 2 o el 12.",
+      "statMostCommonLabel": "Total más común",
       "statMostCommonDetail": "{ways} formas ({percent})",
-      "statDoublesLabel": "Probabilidad de dobles",
+      "statDoublesLabel": "Prob. de dobles",
       "statDoublesDetail": "{ways} pares (1+1 a 6+6)",
-      "statOutcomesLabel": "Resultados posibles",
-      "statOutcomesDetail": "6 × 6 pares equiprobables",
+      "statOutcomesLabel": "Resultados totales",
+      "statOutcomesDetail": "6 × 6 pares iguales",
       "colTotal": "Suma",
       "colWays": "Formas",
       "colProbability": "Probabilidad",
       "colCombinations": "Combinaciones",
-      "doublesNote": "Los dobles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) aparecen en 6 de cada 36 tiradas ({percent}), o 1 de cada 6."
+      "doublesNote": "Los dobles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) ocurren en 6 de 36 tiradas ({percent}), es decir, 1 de cada 6.",
+      "compareTitle": "Comparativa 2d6 vs 1d12 vs 3d6",
+      "colPool": "Tirada",
+      "colOutcomes": "Resultados (Rango)",
+      "colMeanSpread": "Media (±DE)",
+      "colPeak": "Suma pico",
+      "colBestFor": "Ideal para",
+      "compare2d6Use": "Monopoly, Catán, Craps, Backgammon, PbtA",
+      "compare1d12Use": "Gran hacha, dados de bárbaro, 1–12 uniforme",
+      "compare3d6Use": "GURPS, Sic Bo, atributos clásicos en campana",
+      "privacyTitle": "Muestreo Independiente Web Crypto y Privacidad Local",
+      "privacyBody": "Cada dado se obtiene de forma independiente con crypto.getRandomValues y muestreo por rechazo sin sesgo de módulo. Todas las tiradas permanecen en tu navegador sin enviarse a servidores.",
+      "relatedLinksLabel": "Herramientas relacionadas de dados",
+      "linkThreeDice": "Lanzar 3 Dados (Curva 3d6)",
+      "linkDiceRoller": "Todos los Dados Virtuales (d4–d100)",
+      "linkDndDice": "Dados D&D (d20, 4d6 y más)"
     }
   },
   "ui": {
@@ -188,9 +348,9 @@
     "name": "Lanzar 3 Dados",
     "title": "Lanzar 3 Dados Online (3d6)",
     "subtitle": "Lanza tres dados de 6 caras (3d6) online en un clic. Mira cada cara, su suma de 3 a 18, historial, modificador opcional y la tabla exacta de 216 combinaciones con campana de probabilidad.",
-    "metaTitle": "Lanzar 3 Dados Online (3d6) | Simulador Gratis y Probabilidades",
-    "metaDescription": "Lanza 3 dados de 6 caras (3d6) online gratis. Suma instantánea de 3 a 18, modificador, historial y tabla exacta de 216 resultados con curva de campana.",
-    "directAnswer": "Lanzar tres dados justos de 6 caras (3d6) produce 6³ = 216 resultados equiprobables que suman de 3 a 18 en una curva de campana simétrica. El promedio exacto es 10,5, las sumas más frecuentes son 10 y 11 con 27/216 (12,50%) cada una, los extremos 3 y 18 tienen 1/216 (0,46%) y los tríos 6/216 (2,78%).",
+    "metaTitle": "Lanzar 3 Dados Online (3d6) | Probabilidad 3d6 y Curva",
+    "metaDescription": "Usa esta herramienta para lanzar 3 dados (3d6) online gratis: suma de 3 a 18, modificador, historial y tabla exacta de probabilidad 3d6 con 216 resultados.",
+    "directAnswer": "Al lanzar 3 dados de 6 caras (3d6) se generan 6³ = 216 resultados equiprobables que suman de 3 a 18 en una curva de campana simétrica. La media exacta es 10,50, los picos son 10 y 11 (27/216 = 12,50% cada uno), los extremos 3 y 18 salen 0,46% y los triples 2,78%.",
     "features": [
       "Preconfigurado con 3 dados de 6 caras (3d6) y lanzamiento sin sesgo mediante Web Crypto",
       "Muestra cada dado individual, la suma de 3 a 18 y un modificador opcional de -50 a +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "¿Cuántos resultados posibles existen al lanzar 3 dados (3d6)?",
+        "question": "¿Cómo se distribuye la probabilidad 3d6 en 216 resultados?",
         "answer": "Tres dados justos de 6 caras generan exactamente 6 × 6 × 6 = 216 resultados ordenados equiprobables, con sumas desde 3 (1+1+1) hasta 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 y 11 empatan como las sumas más comunes con 27 combinaciones de 216 cada una (exactamente 12,50%, o 1 de cada 8). En conjunto, las sumas del 9 al 12 abarcan 104/216 (48,15%) de todas las tiradas."
       },
       {
-        "question": "¿Cuál es la probabilidad de sacar trío (tres iguales) con 3 dados?",
+        "question": "¿Cuál es la probabilidad de triples con tres dados de 6 caras?",
         "answer": "Hay 6 tríos (1-1-1 hasta 6-6-6) entre 216 resultados, lo que equivale exactamente a 6/216 = 1/36 (2,78%). Un trío concreto como 6-6-6 tiene una probabilidad de 1/216 (0,46%)."
       },
       {
-        "question": "¿Cuál es la media de 3d6 y por qué forma una curva de campana?",
+        "question": "¿Por qué 3d6 promedia 10,5 y forma una curva de campana?",
         "answer": "Un d6 promedia 3,5, por lo que 3d6 promedia exactamente 10,5. Al existir muchas más combinaciones para los valores centrales (27 para 10 u 11 frente a 1 para 3 o 18), la suma de tres dados independientes genera una curva de campana simétrica."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "GURPS, Hero System, características en D&D clásico, Sic Bo, Cee-lo y numerosos juegos de mesa y rol emplean tiradas de 3d6."
       },
       {
-        "question": "¿Es justo y privado este simulador de 3 dados?",
+        "question": "¿Es justo y privado este simulador para lanzar 3 dados?",
         "answer": "Sí. Cada dado se genera de manera independiente con el generador criptográfico Web Crypto del navegador sin sesgo de módulo, dando exactamente 1/216 a cada combinación. Todo se procesa localmente sin subir datos."
       }
     ],
     "odds": {
-      "title": "Tabla de Probabilidades y Curva de Campana de 3 Dados (3d6)",
+      "title": "Tabla de Probabilidades 3d6 y Curva de Campana",
       "intro": "Tres dados de 6 caras producen 6³ = 216 resultados equiprobables con suma de 3 a 18, trazando una curva de campana simétrica centrada en 10 y 11.",
       "statMostCommonLabel": "Sumas más comunes",
       "statMostCommonDetail": "{ways} cada una ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Otros lanzadores de dados",
       "linkTwoDice": "Lanzar 2 Dados (2d6) y Tabla de 36 Resultados",
       "linkDndDice": "Dados de D&D (4d6 descartar menor, d20 y más)"
+    },
+    "seoKeywords": {
+      "primary": "lanzar 3 dados",
+      "secondary": [
+        "probabilidad 3d6",
+        "curva de campana",
+        "probabilidad de triples",
+        "tres dados de 6 caras"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Datos Clave de 3d6 y 216 Combinaciones",
+      "howTo": "Cómo Usar el Simulador para Lanzar 3 Dados",
+      "useCases": "Juegos Populares con 3d6",
+      "faq": "Preguntas Frecuentes sobre Probabilidad 3d6"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "Lanzar 5 Dados (5d6 y Yahtzee)",
       "linkDiceRoller": "Lanzador Completo (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "lanzar dados",
+    "secondary": [
+      "dados virtuales",
+      "dados poliédricos",
+      "ventaja d20",
+      "modificador de dados"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Especificaciones para Lanzar Dados y Probabilidades",
+    "howTo": "Cómo Usar los Dados Virtuales Poliédricos",
+    "useCases": "Usos Comunes de los Dados Virtuales",
+    "faq": "Preguntas Frecuentes sobre Lanzar Dados"
+  },
+  "directAnswer": "Lanzar dados online con este simulador cubre los 7 dados poliédricos estándar (d4, d6, d8, d10, d12, d20 y d100), tirando de 1 a 12 dados a la vez con modificadores de -50 a +50. Gracias a Web Crypto sin sesgo, cada cara tiene exactamente 1/n de probabilidad, desde 25% en d4 hasta 1% en d100.",
+  "features": [
+    "Incluye los 7 dados poliédricos estándar (d4, d6, d8, d10, d12, d20, d100) de 1 a 12 por tirada",
+    "Modificador integrado de -50 a +50, modo ventaja/desventaja en d20 y avisos de 20 o 1 natural",
+    "Muestreo por rechazo con Web Crypto (crypto.getRandomValues) para probabilidades exactas de 1/n",
+    "Guarda las últimas 10 tiradas con copia en un clic en notación estándar (por ejemplo, 2d6+3 = 11)",
+    "Ejecución 100% local en tu navegador sin subir datos y diseño adaptable para pantallas móviles"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tipos de dado",
+      "value": "7 poliédricos (d4–d100)"
+    },
+    {
+      "label": "Dados por tirada",
+      "value": "1 a 12 dados independientes"
+    },
+    {
+      "label": "Modificador",
+      "value": "-50 a +50 (sumado una vez)"
+    },
+    {
+      "label": "Motor aleatorio",
+      "value": "Web Crypto (sesgo 0%)"
+    }
+  ],
+  "guide": {
+    "title": "Tabla de Probabilidades de Dados Poliédricos y Guía",
+    "intro": "Cada dado poliédrico estándar sigue una distribución uniforme plana en todas sus caras. Consulta esta tabla para comparar medias exactas, desviaciones estándar y probabilidad por cara de d4 a d100.",
+    "statTypesLabel": "Tipos poliédricos",
+    "statTypesDetail": "7 dados estándar de mesa",
+    "statPoolLabel": "Dados por tirada",
+    "statPoolDetail": "1–12 dados a la vez",
+    "statModifierLabel": "Modificador",
+    "statModifierDetail": "Aplicado una vez al total",
+    "statModesLabel": "Modos de d20",
+    "statModesDetail": "Conservar mayor o menor",
+    "tableTitle": "Referencia de Dados Poliédricos Estándar (d4 a d100)",
+    "colDie": "Dado",
+    "colRange": "Rango",
+    "colSingleFace": "Prob. 1 cara",
+    "colMean": "Media",
+    "colStdDev": "Desv. est.",
+    "colCommonUse": "Juegos y usos frecuentes",
+    "uses": {
+      "d4": "Daño de daga, pociones de curación, armas ligeras",
+      "d6": "Juegos de mesa (Monopoly, Catán, Yahtzee), daño base",
+      "d8": "Espada larga, estoque, dados de golpe de clérigo",
+      "d10": "Armas pesadas, decenas/unidades percentiles, WoD",
+      "d12": "Gran hacha, dados de bárbaro, sorteos de 12 meses",
+      "d20": "Ataques, salvaciones y pruebas de D&D y Pathfinder",
+      "d100": "La Llamada de Cthulhu, tablas de botín y magia salvaje"
+    },
+    "compareTitle": "Dados Virtuales vs Dados D&D vs Generador de Números",
+    "colTool": "Herramienta",
+    "colDiceRange": "Dados / Rango",
+    "colModes": "Funciones clave",
+    "colBestFor": "Ideal para",
+    "compareDiceLabel": "Dados Virtuales",
+    "compareDiceModes": "1–12 dados, modificador -50/+50, ventaja/desventaja d20",
+    "compareDiceUse": "Juegos de mesa, tiradas rápidas, clases de probabilidad",
+    "compareDndLabel": "Dados D&D",
+    "compareDndModes": "Grupos mixtos, 4d6 descartar menor, ajustes de rol",
+    "compareDndUse": "Campañas de rol, atributos de personaje, daño complejo",
+    "compareRngLabel": "Generador de Números",
+    "compareRngModes": "Enteros mín–máx personalizados, lotes sin repetidos",
+    "compareRngUse": "Sorteos, rangos a medida (p. ej. 1–500) fuera de dados",
+    "privacyTitle": "Muestreo Web Crypto Uniforme y Privacidad Local",
+    "privacyBody": "Cada tirada usa crypto.getRandomValues con muestreo por rechazo en lugar de Math.random, asegurando probabilidades exactas 1/n de d4 a d100. Todo corre localmente en tu navegador sin enviar datos.",
+    "relatedLinksLabel": "Herramientas relacionadas de dados y azar",
+    "linkD20": "Dado d20 (Ventaja y tabla de CD)",
+    "linkTwoDice": "2d6 (Tabla de 36 combinaciones)",
+    "linkDndDice": "Tirador de Dados D&D (4d6 y rol)",
+    "linkRng": "Generador de Números Aleatorios"
   }
 }

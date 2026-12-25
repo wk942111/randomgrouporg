@@ -125,40 +125,42 @@ export async function ThreeDiceOdds({ locale }: { locale: string }) {
         <h3 dir="auto" className="text-sm font-semibold text-neutral-800 mb-3 break-words">
           {t('curveTitle')}
         </h3>
-        <div
-          dir="ltr"
-          role="img"
-          aria-label={t('curveTitle')}
-          className="grid gap-1 sm:gap-1.5 items-end h-32 pt-4"
-          style={{ gridTemplateColumns: 'repeat(16, minmax(0, 1fr))' }}
-        >
-          {THREE_DICE_ROWS.map((row) => {
-            const isPeak = row.ways === PEAK_WAYS;
-            const heightPercent = Math.max(4, Math.round((row.ways / PEAK_WAYS) * 100));
-            return (
-              <div
-                key={row.total}
-                className="flex flex-col items-center justify-end h-full min-w-0"
-                title={`${row.total}: ${row.ways}/216 (${formatPercent(locale, row.ways)})`}
-              >
-                <div className="w-full flex-1 flex items-end justify-center">
-                  <div
-                    className={`w-full max-w-[22px] rounded-t ${
-                      isPeak ? 'bg-primary-600' : 'bg-primary-400/80'
-                    }`}
-                    style={{ height: `${heightPercent}%` }}
-                  />
-                </div>
-                <span
-                  className={`mt-1 text-[10px] sm:text-xs tabular-nums leading-none ${
-                    isPeak ? 'font-bold text-primary-700' : 'text-neutral-600'
-                  }`}
+        <div className="overflow-x-auto pb-1">
+          <div
+            dir="ltr"
+            role="img"
+            aria-label={t('curveTitle')}
+            className="grid gap-1 sm:gap-1.5 items-end h-32 pt-4 min-w-[300px]"
+            style={{ gridTemplateColumns: 'repeat(16, minmax(0, 1fr))' }}
+          >
+            {THREE_DICE_ROWS.map((row) => {
+              const isPeak = row.ways === PEAK_WAYS;
+              const heightPercent = Math.max(4, Math.round((row.ways / PEAK_WAYS) * 100));
+              return (
+                <div
+                  key={row.total}
+                  className="flex flex-col items-center justify-end h-full min-w-0"
+                  title={`${row.total}: ${row.ways}/216 (${formatPercent(locale, row.ways)})`}
                 >
-                  {row.total}
-                </span>
-              </div>
-            );
-          })}
+                  <div className="w-full flex-1 flex items-end justify-center">
+                    <div
+                      className={`w-full max-w-[22px] rounded-t ${
+                        isPeak ? 'bg-primary-600' : 'bg-primary-400/80'
+                      }`}
+                      style={{ height: `${heightPercent}%` }}
+                    />
+                  </div>
+                  <span
+                    className={`mt-1 text-[10px] sm:text-xs tabular-nums leading-none ${
+                      isPeak ? 'font-bold text-primary-700' : 'text-neutral-600'
+                    }`}
+                  >
+                    {row.total}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 

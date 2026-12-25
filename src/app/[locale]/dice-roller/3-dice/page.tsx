@@ -40,6 +40,7 @@ export default async function ThreeDiceRollerPage({ params: { locale } }: Props)
         features: t.raw('features'),
         howTo: t.raw('howTo'),
         faq: t.raw('faq'),
+        sectionTitles: t.raw('sectionTitles'),
       }}
       reference={<ThreeDiceOdds locale={locale} />}
     >

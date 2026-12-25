@@ -20,7 +20,7 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
   });
 }
 
-/** 骰子工具的 2 颗骰子（2d6）子页面：默认选中 2 颗 d6，并提供 2d6 概率分布表 */
+/** 骰子工具的 2 颗骰子（2d6）子页面：默认选中 2 颗 d6，并提供 2d6 概率分布表与选型对比 */
 export default async function TwoDiceRollerPage({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.twoDice` });
@@ -35,8 +35,12 @@ export default async function TwoDiceRollerPage({ params: { locale } }: Props) {
         title: t('title'),
         subtitle: t('subtitle'),
         description: t('metaDescription'),
+        directAnswer: t('directAnswer'),
+        quickFacts: t.raw('quickFacts'),
+        features: t.raw('features'),
         howTo: t.raw('howTo'),
         faq: t.raw('faq'),
+        sectionTitles: t.raw('sectionTitles'),
       }}
       reference={<TwoDiceOdds locale={locale} />}
     >

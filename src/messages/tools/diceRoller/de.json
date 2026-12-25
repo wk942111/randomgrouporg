@@ -2,11 +2,11 @@
   "name": "Würfel Online",
   "summary": "Online würfeln mit virtuellen Würfeln: W4, W6, W8, W10, W12, W20 und W100, bis zu 12 auf einmal, mit Modifikator und D&D-Vorteil.",
   "meta": {
-    "title": "Würfel Online – Virtuell würfeln (W6, W20, D&D)",
-    "description": "Kostenlos online würfeln: 1 bis 12 Würfel auf einmal, W4, W6, W8, W10, W12, W20 und W100. Mit Modifikator, D&D-Vorteil und -Nachteil und kritischen Treffern."
+    "title": "Würfel Online – Kostenlose Virtuelle & Polyedrische Würfel",
+    "description": "Mit Würfel Online wirfst du 1 bis 12 virtuelle Würfel von W4 bis W100 mit Wahrscheinlichkeitstabelle für polyedrische Würfel, Verlauf und D&D-Modus."
   },
   "title": "Würfel Online",
-  "subtitle": "Mit einem Klick online würfeln. Wähle W4, W6, W8, W10, W12, W20 oder W100, wirf bis zu 12 Würfel gleichzeitig, rechne einen Modifikator hinzu und nutze Vorteil oder Nachteil bei D&D.",
+  "subtitle": "Wirf 1 bis 12 virtuelle Würfel mit einem Klick. Wähle d4, d6, d8, d10, d12, d20 oder d100, füge einen Modifikator von -50 bis +50 hinzu und nutze Vorteil oder Nachteil.",
   "howTo": [
     {
       "title": "Würfel auswählen",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "Was bedeuten W4, W6, W20 und die anderen Würfelnamen?",
-      "answer": "Die Zahl nach dem „W“ (englisch „d“ für dice) gibt an, wie viele Seiten der Würfel hat: Ein W6 ist der normale sechsseitige Würfel, ein W20 hat 20 Seiten und ein W100 liefert eine Zahl von 1 bis 100. „2d6“ bedeutet, zwei sechsseitige Würfel zu werfen und zu addieren."
+      "question": "Was bedeuten d4, d6, d20 und polyedrische Würfel-Bezeichnungen?",
+      "answer": "In der Würfelnotation nennt die Zahl nach dem „d“ die Seitenzahl: d6 ist ein sechsseitiger Würfel (16,67% je Seite), d20 hat 20 Seiten (5%) und d100 liefert 1 bis 100 (1%). „2d6“ bedeutet zwei Sechsseiter zu werfen und zu addieren."
     },
     {
-      "question": "Wie funktionieren Vorteil und Nachteil?",
-      "answer": "In Dungeons & Dragons 5. Edition wirfst du bei Vorteil zwei W20 und nimmst das höhere Ergebnis, bei Nachteil das niedrigere. Wähle einen einzelnen W20 und den Wurfmodus, um so zu würfeln."
+      "question": "Wie funktionieren d20 Vorteil und Nachteil in D&D?",
+      "answer": "Bei d20 Vorteil in D&D 5e werden zwei 20-seitige Würfel geworfen und der höhere zählt (Mittelwert steigt von 10,50 auf 13,83); bei Nachteil zählt der niedrigere (Mittelwert 7,18). Wähle 1 d20, um den Modus einzuschalten."
     },
     {
-      "question": "Was ist eine natürliche 20 oder eine natürliche 1?",
-      "answer": "Eine natürliche 20 bedeutet, dass der W20 selbst eine 20 zeigt, bevor ein Modifikator hinzukommt. In vielen Spielen ist das ein kritischer Treffer. Eine natürliche 1 ist der niedrigste Wurf und oft ein automatischer Fehlschlag. Beides wird hervorgehoben."
+      "question": "Was ist eine natürliche 20 oder natürliche 1 bei virtuelle Würfel?",
+      "answer": "Eine natürliche 20 entsteht, wenn der unmodifizierte d20 genau 20 zeigt (5% normal, 9,75% mit Vorteil) und gilt oft als kritischer Treffer. Eine natürliche 1 ist der niedrigste Wert; beide werden automatisch hervorgehoben."
     },
     {
-      "question": "Wie füge ich einen Modifikator hinzu?",
-      "answer": "Trage im Feld „Modifikator“ eine Zahl zwischen -50 und +50 ein. Sie wird einmal zur Summe addiert: 2d6+3 heißt also, zwei sechsseitige Würfel zu werfen und 3 zur Augensumme zu zählen."
+      "question": "Wie füge ich einen Würfel Modifikator hinzu?",
+      "answer": "Trage im Feld „Modifikator“ eine ganze Zahl zwischen -50 und +50 ein, damit der Wert einmal zur Augensumme addiert wird. Bei 2d6+3 werden zwei Sechsseiter summiert und anschließend 3 addiert."
     },
     {
-      "question": "Ist dieser Online-Würfel fair?",
-      "answer": "Ja. Jeder Würfel nutzt den sicheren Zufallszahlengenerator deines Browsers ohne Verzerrung, daher hat jede Seite genau dieselbe Chance. Das Ergebnis steht beim Klick fest, die Animation dient nur der Optik."
+      "question": "Ist Würfel Online wirklich fair und unverzerrt?",
+      "answer": "Jeder einzelne Würfel nutzt die Browser-API Web Crypto (crypto.getRandomValues) mit Verwerfungssampling statt Math.random, sodass jede Seite exakt 1/n Chance hat. Das Ergebnis steht bereits beim Klick fest."
     },
     {
-      "question": "Werden Daten hochgeladen?",
-      "answer": "Nein. Alle Würfe finden lokal in deinem Browser statt, nichts wird an einen Server gesendet. Die letzten Würfe verschwinden, wenn du die Seite schließt oder neu lädst."
+      "question": "Werden meine Würfe an einen Server übertragen?",
+      "answer": "Alle Berechnungen und die letzten 10 Würfe laufen vollständig lokal in deinem Browser ohne Server-Upload. Beim Schließen oder Neuladen der Seite wird der temporäre Verlauf automatisch geleert."
     }
   ],
   "d20": {
-    "name": "W20 Würfel",
-    "title": "W20 Würfel Online (d20)",
-    "subtitle": "Würfle mit einem Klick einen W20. Rechne deinen Modifikator hinzu, würfle mit Vorteil oder Nachteil und erkenne eine natürliche 20 oder 1 sofort.",
-    "metaTitle": "W20 Würfel Online | 20-seitigen d20 würfeln",
-    "metaDescription": "Kostenloser W20-Würfel online: 20-seitigen Würfel mit einem Klick werfen, Modifikator addieren, Vorteil oder Nachteil für D&D nutzen und jede 20 sofort sehen.",
-    "faq": [
+    "name": "d20 Würfel",
+    "title": "d20 Würfel Online (20-Seiter)",
+    "subtitle": "Wirf einen 20-seitigen Würfel (1–20) mit einem Klick. Nutze Modifikatoren von -50 bis +50, D&D-Vorteil oder Nachteil und die exakte SG-Erfolgswahrscheinlichkeitstabelle.",
+    "metaTitle": "d20 Würfel Online | 20-Seitiger Würfel mit Vorteil",
+    "metaDescription": "Kostenloser d20 Würfel online: wirf einen 20-seitigen Würfel mit d20 Vorteil oder Nachteil, Modifikator, Verlauf und exakter SG-Erfolgswahrscheinlichkeit.",
+    "seoKeywords": {
+      "primary": "d20 würfel",
+      "secondary": [
+        "20-seitiger würfel",
+        "d20 vorteil",
+        "natürliche 20",
+        "sg tabelle"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "20-Seitiger Würfel Daten & Vorteilsmathematik",
+      "howTo": "So nutzt du den d20 Würfel Online",
+      "useCases": "Typische Rollenspiel-Proben für den 20-Seiter",
+      "faq": "Häufige Fragen zu d20 Vorteil & Chancen"
+    },
+    "directAnswer": "Der d20 Würfel liefert eine gleichverteilte Ganzzahl von 1 bis 20 mit exakt 1/20 (5%) Wahrscheinlichkeit pro Seite und einem Mittelwert von 10,50. Mit Vorteil aus zwei d20 steigt der Schnitt auf 13,83 und die Chance auf eine natürliche 20 auf 9,75%, bei Nachteil sinkt beides auf 7,18 und 0,25%.",
+    "features": [
+      "Ein 20-seitiger Würfel (1d20) vorkonfiguriert mit unverzerrtem Browser-Web-Crypto",
+      "Ein-Klick-Wechsel zwischen Normal, Vorteil (höherer von 2d20) und Nachteil (tieferer)",
+      "Modifikator von -50 bis +50 plus automatische Markierung für natürliche 20 und 1",
+      "Exakte SG-/RK-Wahrscheinlichkeitstabelle für Normal, Vorteil und Nachteil",
+      "Verlauf der letzten 10 Würfe mit Schnellkopie, 100% lokal im Browser ohne Upload"
+    ],
+    "quickFacts": [
       {
-        "question": "Wie wahrscheinlich ist eine natürliche 20?",
-        "answer": "Bei einem Wurf mit einem fairen W20 liegt die Chance bei 1 zu 20, also 5 %. Mit Vorteil würfelst du zwei Würfel und behältst den höheren, dann sind es 9,75 %. Mit Nachteil sinkt die Chance auf 0,25 %."
+        "label": "Zahlenbereich",
+        "value": "1 bis 20 (5% je Seite)"
       },
       {
-        "question": "Was ist der Durchschnitt eines W20?",
-        "answer": "Der Durchschnitt eines einzelnen W20 ist 10,5. Mit Vorteil sind es etwa 13,8, mit Nachteil etwa 7,2."
+        "label": "Normal-Schnitt & SD",
+        "value": "Mittel 10,50 · σ = 5,77"
       },
       {
-        "question": "Wie würfle ich einen W20 mit Vorteil?",
-        "answer": "Lass die Anzahl der Würfel auf 1, wähle als Wurfmodus „Vorteil“ und klicke auf „Würfeln“. Das Tool wirft zwei W20, behält den höheren und addiert den Modifikator einmal. „Nachteil“ funktioniert genauso, behält aber den niedrigeren Wurf."
+        "label": "Mit Vorteil",
+        "value": "Mittel 13,83 · Nat. 20: 9,75%"
       },
       {
-        "question": "Ist dieser virtuelle W20 fair?",
-        "answer": "Ja. Jeder Wurf nutzt den sicheren Zufallsgenerator deines Browsers, daher ist jede Zahl von 1 bis 20 gleich wahrscheinlich. Gewürfelt wird auf deinem Gerät, es wird nichts hochgeladen."
+        "label": "Mit Nachteil",
+        "value": "Mittel 7,18 · Nat. 1: 9,75%"
       }
-    ]
-  },
-  "twoDice": {
-    "name": "2 Würfel werfen",
-    "title": "2 Würfel online werfen (2W6 / 2d6)",
-    "subtitle": "Wirf zwei sechsseitige Würfel (2W6) mit einem Klick online. Sieh beide Augenzahlen, die Summe von 2 bis 12, deinen Verlauf und die exakte 2W6-Wahrscheinlichkeitstabelle.",
-    "metaTitle": "2 Würfel online werfen | Kostenloser 2W6-Würfelsimulator",
-    "metaDescription": "2 sechsseitige Würfel (2W6 / 2d6) kostenlos online werfen: sofortige Augensumme von 2 bis 12, Wurfverlauf, Modifikator und vollständige 2W6-Wahrscheinlichkeiten.",
+    ],
     "howTo": [
       {
         "title": "Direkt auf „Würfeln“ klicken",
-        "description": "Zwei klassische sechsseitige Würfel (2W6) sind bereits voreingestellt. Klicke auf „Würfeln“, um beide Würfel rollen zu lassen und beide Augen samt Summe zu sehen."
+        "description": "Ein 20-seitiger Würfel (1d20) ist bereits gewählt. Klicke auf „Würfeln“, um Rohwert, Endsumme sowie kritische Treffer sofort zu sehen."
       },
       {
-        "title": "Bei Bedarf einen Modifikator setzen",
-        "description": "Brauchst du 2W6+3 für ein Pen-&-Paper-Rollenspiel? Stelle das Feld „Modifikator“ zwischen -50 und +50 ein oder ändere Anzahl und Würfelart jederzeit."
+        "title": "Modifikator oder Modus wählen",
+        "description": "Belasse die Anzahl auf 1, stelle „Modifikator“ zwischen -50 und +50 ein und wähle „Normal“, „Vorteil“ oder „Nachteil“."
       },
       {
-        "title": "Verlauf prüfen oder Ergebnis teilen",
-        "description": "Die letzten 10 Würfe bleiben sichtbar. Mit „Ergebnis kopieren“ teilst du den Wurf im Chat, mit „Zurücksetzen“ startest du wieder mit 2W6."
+        "title": "Verlauf prüfen oder kopieren",
+        "description": "Die letzten 10 Würfe inklusive beider d20 bei Vorteil/Nachteil bleiben sichtbar. Nutze „Ergebnis kopieren“ oder „Zurücksetzen“."
       }
     ],
     "faq": [
       {
-        "question": "Warum ist 7 die häufigste Summe bei 2 Würfeln?",
-        "answer": "Zwei sechsseitige Würfel ergeben 36 gleich wahrscheinliche Kombinationen (6 × 6). Sechs davon ergeben die Summe 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) – das sind 6/36 (16,67 %) und damit mehr als bei jeder anderen Zahl."
+        "question": "Wie hoch ist die Chance auf eine natürliche 20 beim d20 Würfel?",
+        "answer": "Ein fairer 20-seitiger Würfel zeigt mit exakt 1/20 (5,00%) eine natürliche 20. Mit Vorteil steigt die Chance auf 39/400 (9,75%), während sie mit Nachteil auf 1/400 (0,25%) fällt."
       },
       {
-        "question": "Wie hoch ist die Wahrscheinlichkeit für einen Pasch mit 2 Würfeln?",
-        "answer": "Es gibt 6 Pasch-Kombinationen (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) von 36 möglichen Ergebnissen. Die Chance auf irgendeinen Pasch liegt also bei 6/36 bzw. 1 zu 6 (16,67 %). Ein bestimmter Pasch wie 1+1 oder 6+6 hat 1/36 (2,78 %)."
+        "question": "Wie stark verbessert d20 Vorteil eine Probe?",
+        "answer": "Der d20 Vorteil hebt den Erwartungswert von 10,50 auf exakt 13,825 (+3,325). Bei einem mittleren Ziel wie SG 11 steigt der Erfolg von 50,00% auf 75,00% – ein Plus von 25 Prozentpunkten wie +5 Bonus."
       },
       {
-        "question": "Was ist der Durchschnittswert von 2W6?",
-        "answer": "Ein einzelner sechsseitiger Würfel hat den Erwartungswert 3,5; zwei Würfel zusammen ergeben im Schnitt genau 7. Die Verteilung ist symmetrisch um 7, gefolgt von 6 und 8 mit je 5/36 (13,89 %)."
+        "question": "Wie berechnen sich die Werte in der SG Tabelle?",
+        "answer": "Über 400 geordnete Paare gilt für mindestens k: Normal = (21 − k)/20, Vorteil = 1 − ((k − 1)/20)² und Nachteil = ((21 − k)/20)². Jeder +1-Modifikator bringt genau +5% Chance."
       },
       {
-        "question": "Welche Spiele nutzen 2 sechsseitige Würfel?",
-        "answer": "2W6 werden unter anderem in Monopoly, Die Siedler von Catan, Backgammon, Craps, Shut the Box sowie in Rollenspielen wie Powered by the Apocalypse (PbtA), Traveller oder für Zweihänder-Schaden in D&D verwendet."
+        "question": "Was sind Mittelwert und Standardabweichung beim 20-seitiger Würfel?",
+        "answer": "Ein 20-seitiger Würfel hat den exakten Mittelwert 10,50 und eine Standardabweichung von 5,77 bei flacher Gleichverteilung, was dramatischere Ausschläge liefert als eine 3d6-Kurve."
       },
       {
-        "question": "Sind die 2 Online-Würfel fair und privat?",
-        "answer": "Ja. Beide Würfel werden unabhängig über den kryptografisch sicheren Zufallsgenerator deines Browsers bestimmt, sodass jede der 36 Kombinationen exakt 1/36 Chance hat. Alles läuft lokal im Browser, ohne Daten hochzuladen."
+        "question": "Welche Rollenspiele setzen auf den d20 Würfel?",
+        "answer": "Dungeons & Dragons (5e), Pathfinder, Starfinder und Mutants & Masterminds nutzen den 20-Seiter als Hauptmechanik für Angriffe, Initiative, Rettungswürfe und Fertigkeitsproben."
+      },
+      {
+        "question": "Ist dieser virtuelle 20-Seiter fair und datenschutzsicher?",
+        "answer": "Jeder Wurf nutzt die Web-Crypto-API (crypto.getRandomValues) mit Verwerfungssampling, sodass jede Zahl von 1 bis 20 exakt 5% Chance hat. Alles läuft lokal ohne Datenübertragung."
+      }
+    ],
+    "guide": {
+      "title": "d20 Wahrscheinlichkeitstabelle: Normal, Vorteil & Nachteil",
+      "intro": "Dieser d20 Würfel vergibt je 5% Gleichverteilung auf 1 bis 20, während Vorteil (höherer von 2d20) und Nachteil (niedrigerer von 2d20) die Erfolgschancen je SG stark verschieben.",
+      "statNormalLabel": "Normal-Schnitt",
+      "statNormalDetail": "Exakt 5% je Seite (1–20)",
+      "statAdvLabel": "Vorteil-Schnitt",
+      "statAdvDetail": "Exakt 13,825 (+3,325)",
+      "statDisLabel": "Nachteil-Schnitt",
+      "statDisDetail": "Exakt 7,175 (−3,325)",
+      "statCritLabel": "Nat. 20 (Norm / Vort)",
+      "statCritDetail": "1/20 normal · 39/400 Vort.",
+      "dcTableTitle": "Exakte Erfolgswahrscheinlichkeit je Zielwert (SG / RK)",
+      "colTarget": "Ziel (d20)",
+      "colNormal": "Normal (1d20)",
+      "colAdvantage": "Vorteil",
+      "colDisadvantage": "Nachteil",
+      "colAdvGain": "Vorteil-Plus",
+      "dcNote": "Exakte Formeln über 400 Paare: Normal = (21 − k)/20, Vorteil = 1 − ((k − 1)/20)², Nachteil = ((21 − k)/20)². Den größten Sprung (+25,00%) bringt Vorteil bei Ziel ≥ 11.",
+      "compareTitle": "d20 vs 3d6 vs d100 Rollenspiel-Systeme im Vergleich",
+      "colSystem": "System",
+      "colRangeSteps": "Bereich & Verteilung",
+      "colMeanSpread": "Mittel (±SD)",
+      "colBestFor": "Ideal für",
+      "compareD20Steps": "1–20 gleichverteilt (5%-Schritte)",
+      "compareD20Use": "D&D 5e, Pathfinder, heroische Proben mit Spannung",
+      "compare3d6Steps": "3–18 symmetrische Glockenkurve",
+      "compare3d6Use": "GURPS, Hero System, konstante Fertigkeitsproben",
+      "compareD100Steps": "1–100 gleichverteilt (1%-Schritte)",
+      "compareD100Use": "Call of Cthulhu, Warhammer, feine Prozentproben",
+      "privacyTitle": "Unverzerrtes Web-Crypto-Sampling & Null-Upload",
+      "privacyBody": "Einzelwürfe wie auch Vorteil/Nachteil nutzen crypto.getRandomValues mit Verwerfungssampling für exakte 1/20-Chancen. Alle Ergebnisse bleiben lokal im Browser ohne Server-Upload.",
+      "relatedLinksLabel": "Verwandte RPG- & Würfeltools",
+      "linkDndDice": "D&D-Würfeltool (d4–d100)",
+      "linkD100": "d100 Prozentwürfel (1–100)",
+      "linkDndStat": "D&D-Attributwürfler (4d6)",
+      "linkDiceRoller": "Alle virtuellen Würfel"
+    }
+  },
+  "twoDice": {
+    "name": "2 Würfel werfen",
+    "title": "2 Würfel werfen Online (2d6)",
+    "subtitle": "Wirf zwei sechsseitige Würfel (2d6) mit einem Klick. Sieh beide Augenzahlen, die Summe von 2 bis 12, Modifikator, Verlauf und die exakte 36-Kombinationen-Tabelle.",
+    "metaTitle": "2 Würfel werfen Online (2d6) | 2W6 Wahrscheinlichkeit",
+    "metaDescription": "Kostenlos 2 Würfel werfen (2d6 / 2W6): sofortige Summe von 2 bis 12, Verlauf, Modifikator und vollständige Tabelle zur 2W6 Wahrscheinlichkeit und Pasch.",
+    "seoKeywords": {
+      "primary": "2 würfel werfen",
+      "secondary": [
+        "2w6 wahrscheinlichkeit",
+        "pasch chance",
+        "zwei sechsseitige würfel",
+        "summe 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "2W6 Kerndaten & 36 Kombinationen im Überblick",
+      "howTo": "So funktioniert 2 Würfel werfen Online",
+      "useCases": "Beliebte Brettspiele mit 2W6",
+      "faq": "Häufige Fragen zur 2W6 Wahrscheinlichkeit"
+    },
+    "directAnswer": "Wer 2 Würfel werfen möchte (2d6), erhält 6² = 36 gleichwahrscheinliche geordnete Paare mit Summen von 2 bis 12 in symmetrischer Dreiecksverteilung. Mittelwert und häufigste Summe liegen exakt bei 7 (6/36 = 16,67%), Extreme 2 und 12 bei je 1/36 (2,78%) und ein Pasch bei 6/36 (16,67%).",
+    "features": [
+      "Zwei sechsseitige Würfel (2d6) vorab gewählt mit unverzerrtem Browser-Web-Crypto",
+      "Zeigt beide Einzelergebnisse, Summe von 2 bis 12 sowie optionalen -50 bis +50 Modifikator",
+      "Speichert die letzten 10 Würfe mit Ein-Klick-Kopie in Standardnotation",
+      "Vollständige 36-Kombinationen-Tabelle mit exakten Brüchen und Prozentwerten",
+      "Vergleicht 2d6, 1d12 und 3d6 direkt lokal im Browser ohne Datenübertragung"
+    ],
+    "quickFacts": [
+      {
+        "label": "Mögliche Ergebnisse",
+        "value": "36 (6² geordnete Paare)"
+      },
+      {
+        "label": "Häufigste Summe",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Mittelwert & SD",
+        "value": "Mittel 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Pasch-Chance",
+        "value": "6/36 (16,67% · 1 zu 6)"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Direkt auf „Würfeln“ klicken",
+        "description": "Zwei sechsseitige Standardwürfel (2d6) sind voreingestellt. Ein Klick auf „Würfeln“ zeigt sofort beide Augen und die Summe von 2 bis 12."
+      },
+      {
+        "title": "Optional einen Modifikator setzen",
+        "description": "Für PbtA, Traveller oder 2d6+3 Schaden einfach „Modifikator“ zwischen -50 und +50 wählen oder Anzahl und Würfelart anpassen."
+      },
+      {
+        "title": "Verlauf ansehen oder Ergebnis kopieren",
+        "description": "Die letzten 10 Würfe bleiben sichtbar. Klicke „Ergebnis kopieren“ für den Chat oder „Zurücksetzen“ für die 2d6-Standardansicht."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Warum ist bei der 2W6 Wahrscheinlichkeit die Summe 7 am häufigsten?",
+        "answer": "Zwei sechsseitige Würfel bilden 36 gleichwahrscheinliche Paare, und 6 davon ergeben Summe 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1). Mit exakt 6/36 (16,67%) liegt 7 klar vor 6 und 8 (je 13,89%)."
+      },
+      {
+        "question": "Wie hoch ist die Pasch Chance bei zwei Sechsseitern (2W6)?",
+        "answer": "Unter 36 Ergebnissen gibt es 6 Pasch-Paare (1+1 bis 6+6), was exakt 6/36 = 1/6 (16,67%) entspricht. Ein bestimmter Pasch wie 1+1 oder 6+6 tritt mit 1/36 (2,78%) auf."
+      },
+      {
+        "question": "Was sind Mittelwert und Streuung für zwei sechsseitige Würfel?",
+        "answer": "Ein einzelner d6 hat den Mittelwert 3,50, daher kommen zwei sechsseitige Würfel exakt auf 7,00 mit einer Standardabweichung von 2,42. Summen von 5 bis 9 decken 24/36 (66,67%) aller Würfe ab."
+      },
+      {
+        "question": "Warum nutzen Spiele 2 Würfel werfen (2d6) statt 1d12?",
+        "answer": "Während 1d12 jede Zahl 1–12 flach mit 8,33% vergibt, bündelt 2d6 die Ergebnisse um 6, 7 und 8 und hält 2 sowie 12 selten – ideal für Rohstoffbalance in Catan oder Monopoly."
+      },
+      {
+        "question": "Welche Brettspiele verwenden zwei sechsseitige Würfel?",
+        "answer": "Monopoly, Die Siedler von Catan, Backgammon, Craps, Klappbrett (Shut the Box) sowie Rollenspiele wie PbtA, Traveller und Zweihänderschaden in D&D basieren auf 2d6."
+      },
+      {
+        "question": "Ist dieses Online-2W6-Tool fair und lokal geschützt?",
+        "answer": "Beide Würfel werden unabhängig über Web Crypto (crypto.getRandomValues) mit Verwerfungssampling gezogen, sodass jedes der 36 Paare exakt 1/36 Chance hat. Alle Daten bleiben lokal."
       }
     ],
     "odds": {
-      "title": "Wahrscheinlichkeitstabelle für 2 Würfel (2W6)",
-      "intro": "Jeder Würfel hat 6 gleich wahrscheinliche Seiten, zusammen ergeben sich 36 Kombinationen. Summen rund um die 7 fallen deutlich häufiger als 2 oder 12.",
+      "title": "2W6 Wahrscheinlichkeitstabelle & Würfelvergleich",
+      "intro": "Jeder Sechsseiter hat 6 gleichwahrscheinliche Seiten, zusammen ergeben sich 36 geordnete Paare von 2 bis 12. Summen rund um 7 erscheinen sechsmal so oft wie 2 oder 12.",
       "statMostCommonLabel": "Häufigste Summe",
-      "statMostCommonDetail": "{ways} Möglichkeiten ({percent})",
-      "statDoublesLabel": "Chance auf Pasch",
+      "statMostCommonDetail": "{ways} Wege ({percent})",
+      "statDoublesLabel": "Pasch-Chance",
       "statDoublesDetail": "{ways} Paare (1+1 bis 6+6)",
-      "statOutcomesLabel": "Mögliche Ergebnisse",
-      "statOutcomesDetail": "6 × 6 gleiche Chancen",
+      "statOutcomesLabel": "Ergebnisse gesamt",
+      "statOutcomesDetail": "6 × 6 gleichwahrscheinliche Paare",
       "colTotal": "Summe",
       "colWays": "Wege",
       "colProbability": "Wahrscheinlichkeit",
       "colCombinations": "Kombinationen",
-      "doublesNote": "Ein Pasch (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) fällt in 6 von 36 Würfen ({percent}), also bei jedem 6. Wurf."
+      "doublesNote": "Ein Pasch (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) fällt in 6 von 36 Würfen ({percent}), also 1 zu 6.",
+      "compareTitle": "Vergleich: 2d6 vs 1d12 vs 3d6",
+      "colPool": "Würfelpool",
+      "colOutcomes": "Ergebnisse (Bereich)",
+      "colMeanSpread": "Mittel (±SD)",
+      "colPeak": "Spitzenwert",
+      "colBestFor": "Ideal für",
+      "compare2d6Use": "Monopoly, Catan, Craps, Backgammon, PbtA-Proben",
+      "compare1d12Use": "Zweihandaxt, Barbaren-TP, flache 1–12 Ziehung",
+      "compare3d6Use": "GURPS, Sic Bo, klassische RPG-Attribute",
+      "privacyTitle": "Unabhängiges Web-Crypto-Sampling & Datenschutz",
+      "privacyBody": "Beide Würfel werden separat per crypto.getRandomValues mit Verwerfungssampling gezogen, völlig ohne Modulo-Bias. Alle Würfe bleiben lokal im Browser ohne Server-Upload.",
+      "relatedLinksLabel": "Verwandte Würfeltools",
+      "linkThreeDice": "3 Würfel werfen (3d6 Glockenkurve)",
+      "linkDiceRoller": "Alle virtuellen Würfel (d4–d100)",
+      "linkDndDice": "D&D-Würfel (d20, 4d6 & mehr)"
     }
   },
   "ui": {
@@ -186,11 +346,11 @@
   },
   "threeDice": {
     "name": "3 Würfel Simulator",
-    "title": "3 Würfel online werfen (3W6)",
+    "title": "3 Würfel werfen Online (3W6)",
     "subtitle": "Wirf drei 6-seitige Würfel (3W6) mit einem Klick. Zeigt jedes Einzelergebnis, die Summe von 3 bis 18, Verlauf, optionalen Modifikator sowie die exakte 216-Kombinationen-Glockenkurve.",
-    "metaTitle": "3 Würfel online werfen (3W6) | Kostenloser 3W6-Simulator & Tabelle",
-    "metaDescription": "Wirf 3 sechsseitige Würfel (3W6) kostenlos online. Sofortige Summe 3–18, Modifikator, Verlauf sowie exakte 216-Ergebnisse-Wahrscheinlichkeitstabelle und Glockenkurve.",
-    "directAnswer": "Drei faire sechsseitige Würfel (3W6) ergeben 6³ = 216 gleich wahrscheinliche Kombinationen mit Augensummen von 3 bis 18 als symmetrische Glockenkurve. Der exakte Durchschnitt beträgt 10,5, die häufigsten Summen sind 10 und 11 mit je 27/216 (12,50 %), Extreme 3 und 18 liegen bei 1/216 (0,46 %) und ein Dreierpasch bei 6/216 (2,78 %).",
+    "metaTitle": "3 Würfel werfen (3W6) | 3W6 Wahrscheinlichkeit & Kurve",
+    "metaDescription": "Kostenlos 3 Würfel werfen (3W6 / 3d6): sofortige Summe von 3 bis 18, Modifikator, Verlauf und exakte 216-Ergebnisse-Tabelle zur 3W6 Wahrscheinlichkeit.",
+    "directAnswer": "Wer 3 Würfel werfen möchte (3W6), erhält 6³ = 216 gleichwahrscheinliche Ergebnisse von 3 bis 18 entlang einer symmetrischen Glockenkurve. Der exakte Mittelwert liegt bei 10,50, Spitzenwerte sind 10 und 11 (je 27/216 = 12,50%), Extreme 3 und 18 bei 0,46% und Dreierpasch bei 2,78%.",
     "features": [
       "Voreingestellt auf 3 sechsseitige Würfel (3W6) mit unverzerrtem Ein-Klick-Wurf via Web Crypto",
       "Zeigt alle drei Einzelergebnisse, die Summe 3–18 und optionale Modifikatoren von -50 bis +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "Wie viele Kombinationen gibt es bei 3 Würfeln (3W6)?",
+        "question": "Wie verteilt sich die 3W6 Wahrscheinlichkeit über 216 Ergebnisse?",
         "answer": "Drei faire sechsseitige Würfel ergeben exakt 6 × 6 × 6 = 216 gleich wahrscheinliche geordnete Kombinationen mit Augensummen von 3 (1+1+1) bis 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 und 11 teilen sich Platz 1 mit jeweils 27 von 216 Kombinationen (exakt 12,50 % bzw. 1 zu 8). Zusammen machen die Summen 9 bis 12 genau 104/216 (48,15 %) aller Würfe aus."
       },
       {
-        "question": "Wie hoch ist die Wahrscheinlichkeit für einen Dreierpasch bei 3W6?",
+        "question": "Wie hoch ist die Chance auf einen Dreierpasch mit drei sechsseitigen Würfeln?",
         "answer": "Von 216 Ergebnissen sind 6 ein Dreierpasch (1-1-1 bis 6-6-6), also exakt 6/216 = 1/36 (2,78 %). Ein bestimmter Dreierpasch wie 6-6-6 hat eine Chance von 1/216 (0,46 %)."
       },
       {
-        "question": "Was ist der Durchschnitt von 3W6 und warum entsteht eine Glockenkurve?",
+        "question": "Warum bildet 3W6 eine Glockenkurve mit Mittelwert 10,5?",
         "answer": "Ein einzelner W6 hat den Mittelwert 3,5, drei Würfel daher exakt 10,5. Da mittlere Summen auf viel mehr Arten entstehen können (27 Wege für 10 oder 11 gegenüber 1 Weg für 3 oder 18), entsteht eine deutliche symmetrische Glockenkurve."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "3W6 ist der Kernwurf in GURPS, Hero System, klassischen D&D-Attributswürfen, Sic Bo, Cee-lo sowie vielen Brett- und Pen-&-Paper-Rollenspielen."
       },
       {
-        "question": "Ist dieser 3-Würfel-Simulator fair und privat?",
+        "question": "Ist dieses Tool für 3 Würfel werfen fair und lokal geschützt?",
         "answer": "Ja. Jeder Würfel wird unabhängig über die kryptografisch sichere Web Crypto API ohne Modulo-Verzerrung gezogen, sodass jede der 216 Kombinationen exakt 1/216 Chance hat. Alles läuft lokal ohne Datenübertragung."
       }
     ],
     "odds": {
-      "title": "3 Würfel (3W6) Wahrscheinlichkeitstabelle & Glockenkurve",
+      "title": "3W6 Wahrscheinlichkeitstabelle & Glockenkurve",
       "intro": "Drei sechsseitige Würfel erzeugen 6³ = 216 gleich wahrscheinliche Ergebnisse von 3 bis 18 und bilden eine symmetrische Glockenkurve mit Gipfel bei 10 und 11.",
       "statMostCommonLabel": "Häufigste Summen",
       "statMostCommonDetail": "je {ways} ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Weitere Würfel-Tools",
       "linkTwoDice": "2 Würfel (2W6) werfen & 36er-Tabelle",
       "linkDndDice": "D&D Würfel (4W6 niedrigsten streichen, W20 & mehr)"
+    },
+    "seoKeywords": {
+      "primary": "3 würfel werfen",
+      "secondary": [
+        "3w6 wahrscheinlichkeit",
+        "glockenkurve",
+        "dreierpasch",
+        "drei sechsseitige würfel"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "3W6 Kerndaten & 216 Kombinationen",
+      "howTo": "So funktioniert 3 Würfel werfen Online",
+      "useCases": "Beliebte Spiele mit 3W6",
+      "faq": "Häufige Fragen zur 3W6 Wahrscheinlichkeit"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "5 Würfel werfen (5d6 & Kniffel)",
       "linkDiceRoller": "Alle Würfel online (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "würfel online",
+    "secondary": [
+      "virtuelle würfel",
+      "polyedrische würfel",
+      "d20 vorteil",
+      "würfel modifikator"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Würfel Online Spezifikationen im Überblick",
+    "howTo": "So nutzt du virtuelle polyedrische Würfel",
+    "useCases": "Beliebte Einsätze für virtuelle Würfel",
+    "faq": "Häufige Fragen zu Würfel Online"
+  },
+  "directAnswer": "Würfel Online simuliert alle 7 Standard-Arten für polyedrische Würfel (d4, d6, d8, d10, d12, d20 und d100) mit 1 bis 12 Würfeln pro Wurf und Modifikatoren von -50 bis +50. Dank Web Crypto ohne Modulo-Verzerrung hat jede Seite exakt 1/n Wahrscheinlichkeit, von 25% beim d4 bis 1% beim d100.",
+  "features": [
+    "Alle 7 polyedrischen Standardwürfel (d4, d6, d8, d10, d12, d20, d100) von 1 bis 12 Stück je Wurf",
+    "Integrierter Modifikator von -50 bis +50 sowie Vorteil/Nachteil bei 1d20 mit Krit-Anzeige",
+    "Web-Crypto-Zufall (crypto.getRandomValues) mit Verwerfungssampling für exakte 1/n-Chancen",
+    "Speichert die letzten 10 Würfe mit Ein-Klick-Kopie in Standardnotation (z. B. 2d6+3 = 11)",
+    "Läuft 100% lokal im Browser ohne Server-Upload und passt sich sauber an schmale Mobilscreens an"
+  ],
+  "quickFacts": [
+    {
+      "label": "Würfelarten",
+      "value": "7 polyedrische (d4–d100)"
+    },
+    {
+      "label": "Würfel pro Wurf",
+      "value": "1 bis 12 unabhängige Würfel"
+    },
+    {
+      "label": "Modifikator",
+      "value": "-50 bis +50 (einmal addiert)"
+    },
+    {
+      "label": "Zufallsmotor",
+      "value": "Web Crypto (0% Verzerrung)"
+    }
+  ],
+  "guide": {
+    "title": "Polyedrische Würfel Wahrscheinlichkeitstabelle & Vergleich",
+    "intro": "Jeder Standard-Polyederwürfel folgt einer diskreten Gleichverteilung über alle Seiten. Die Tabelle zeigt Erwartungswerte, Standardabweichungen und Einzelseiten-Chancen von d4 bis d100.",
+    "statTypesLabel": "Polyedrische Arten",
+    "statTypesDetail": "7 Standard-Spielwürfel",
+    "statPoolLabel": "Würfel pro Wurf",
+    "statPoolDetail": "1–12 Würfel gleichzeitig",
+    "statModifierLabel": "Modifikator",
+    "statModifierDetail": "Einmal auf die Summe",
+    "statModesLabel": "d20-Modi",
+    "statModesDetail": "Höheren oder tieferen behalten",
+    "tableTitle": "Referenz der 7 Standard-Polyederwürfel (d4 bis d100)",
+    "colDie": "Würfel",
+    "colRange": "Bereich",
+    "colSingleFace": "1-Seite-Chance",
+    "colMean": "Mittelwert",
+    "colStdDev": "Std.-Abw.",
+    "colCommonUse": "Typische Spiele & Nutzung",
+    "uses": {
+      "d4": "Dolchschaden, Heiltränke, leichte RPG-Waffen",
+      "d6": "Brettspiele (Monopoly, Catan, Kniffel), Standardschaden",
+      "d8": "Langschwert, Rapier, Trefferwürfel von Klerikern",
+      "d10": "Schwere Waffen, Prozent-Zehner/Einer, WoD",
+      "d12": "Zweihandaxt, Barbaren-Trefferwürfel, 12 Monate",
+      "d20": "D&D- & Pathfinder-Angriffe, Rettungswürfe, Proben",
+      "d100": "Call of Cthulhu, Fertigkeitsproben & Beutetabellen"
+    },
+    "compareTitle": "Virtuelle Würfel vs D&D-Würfel vs Zufallszahlengenerator",
+    "colTool": "Werkzeug",
+    "colDiceRange": "Würfel / Bereich",
+    "colModes": "Kernfunktionen",
+    "colBestFor": "Am besten geeignet für",
+    "compareDiceLabel": "Virtuelle Würfel",
+    "compareDiceModes": "1–12 Würfel, -50/+50 Modifikator, d20 Vorteil/Nachteil",
+    "compareDiceUse": "Brettspiele, schnelle Tischwürfe, Matheunterricht",
+    "compareDndLabel": "D&D-Würfel",
+    "compareDndModes": "Gemischte Pools, 4d6 niedrigsten streichen, RPG-Presets",
+    "compareDndUse": "Komplette RPG-Kampagnen, Charakterwerte, Schaden",
+    "compareRngLabel": "Zufallszahlengenerator",
+    "compareRngModes": "Freier Min–Max-Bereich, Mehrfachziehung ohne Duplikate",
+    "compareRngUse": "Verlosungen, eigene Bereiche (z. B. 1–500)",
+    "privacyTitle": "Web Crypto Gleichverteilung & Null-Upload-Datenschutz",
+    "privacyBody": "Jeder Wurf ruft crypto.getRandomValues mit Verwerfungssampling auf statt Math.random und garantiert exakte 1/n-Chancen. Alle Ergebnisse bleiben lokal im Browser-Tab ohne Übertragung.",
+    "relatedLinksLabel": "Verwandte Würfel- & Zufallstools",
+    "linkD20": "d20 Würfel (Vorteil & SG-Tabelle)",
+    "linkTwoDice": "2d6 Paar & 36-Ergebnisse-Tabelle",
+    "linkDndDice": "D&D-Würfeltool (4d6 & RPG-Pools)",
+    "linkRng": "Zufallszahlengenerator"
   }
 }

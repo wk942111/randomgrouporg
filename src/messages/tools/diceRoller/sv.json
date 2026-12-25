@@ -2,11 +2,11 @@
   "name": "Kasta Tärning Online",
   "summary": "Kasta virtuella tärningar online: d4, d6, d8, d10, d12, d20 och d100, upp till 12 åt gången, med modifierare och D&D-fördel.",
   "meta": {
-    "title": "Kasta Tärning Online – Virtuell Tärning (D&D d20, d6)",
-    "description": "Kasta tärning online gratis: 1–12 tärningar åt gången, d4, d6, d8, d10, d12, d20 och d100. Lägg till en modifierare och slå d20 med fördel eller nackdel i D&D."
+    "title": "Kasta Tärning Online – Virtuella & Flersidiga Tärningar",
+    "description": "Använd verktyget för att kasta tärning online (d4–d100): slå 1 till 12 virtuella tärningar med tabell för flersidiga tärningar, historik och D&D-läge."
   },
   "title": "Kasta Tärning Online",
-  "subtitle": "Slå en tärning online med ett klick. Välj d4, d6, d8, d10, d12, d20 eller d100, kasta upp till 12 tärningar samtidigt, lägg till en modifierare och använd fördel eller nackdel i D&D.",
+  "subtitle": "Slå 1 till 12 virtuella tärningar med ett klick. Välj d4, d6, d8, d10, d12, d20 eller d100, lägg till en modifierare från -50 till +50 och använd fördel eller nackdel på d20.",
   "howTo": [
     {
       "title": "Välj tärningar",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "Vad betyder d4, d6, d20 och de andra tärningsnamnen?",
-      "answer": "Talet efter ”d” anger hur många sidor tärningen har: en d6 är en vanlig sexsidig tärning, en d20 har 20 sidor och en d100 ger ett tal från 1 till 100. ”2d6” betyder att du slår två sexsidiga tärningar och lägger ihop dem."
+      "question": "Vad betyder d4, d6, d20 och andra flersidiga tärningar?",
+      "answer": "I tärningsnotation anger siffran efter ”d” antalet sidor: en d6 har 6 sidor (16,67% per sida), en d20 har 20 (5%) och en d100 ger 1 till 100 (1%). ”2d6” betyder att slå två sexsidiga tärningar och summera."
     },
     {
-      "question": "Hur fungerar fördel och nackdel?",
-      "answer": "I Dungeons & Dragons 5:e utgåvan slår du två d20 vid fördel och behåller det högsta resultatet, vid nackdel det lägsta. Välj en enda d20 och kastläget för att slå på det sättet."
+      "question": "Hur fungerar d20 fördel och nackdel i D&D?",
+      "answer": "Med d20 fördel i D&D 5e slår du två 20-sidiga tärningar och behåller det högsta resultatet (snitt stiger från 10,50 till 13,83), medan nackdel behåller det lägsta (snitt 7,18). Välj 1 d20 för att byta läge."
     },
     {
-      "question": "Vad är en naturlig 20 eller en naturlig 1?",
-      "answer": "En naturlig 20 är när själva d20-tärningen visar 20 innan någon modifierare läggs till. I många spel är det en kritisk träff. En naturlig 1 är lägsta möjliga slag och ofta en automatisk miss. Verktyget markerar båda."
+      "question": "Vad är en naturlig 20 eller naturlig 1 med virtuella tärningar?",
+      "answer": "En naturlig 20 sker när den omodifierade d20-tärningen visar 20 (5% normalt, 9,75% med fördel), ofta kritisk träff. En naturlig 1 är lägsta möjliga slag; båda markeras automatiskt på skärmen."
     },
     {
-      "question": "Hur lägger jag till en modifierare?",
-      "answer": "Skriv ett tal mellan -50 och +50 i fältet ”Modifierare”. Det läggs till summan en gång, så 2d6+3 betyder att du slår två sexsidiga tärningar och lägger till 3."
+      "question": "Hur lägger jag till en tärning modifierare till summan?",
+      "answer": "Ange ett heltal mellan -50 och +50 i ”Modifierare” så adderas värdet en gång till tärningssumman. Exempelvis slår 2d6+3 två sexsidiga tärningar och lägger till 3 på totalen."
     },
     {
-      "question": "Är den här onlinetärningen rättvis?",
-      "answer": "Ja. Varje tärning använder webbläsarens säkra slumptalsgenerator utan snedvridning, så varje sida har exakt samma chans. Resultatet bestäms när du klickar, och animationen är bara för syns skull."
+      "question": "Är detta onlineverktyg för att kasta tärning rättvist?",
+      "answer": "Varje tärning dras oberoende via webbläsarens Web Crypto API (crypto.getRandomValues) med förkastningssampling, vilket ger exakt 1/n per sida utan modulobias. Resultatet avgörs direkt vid klick."
     },
     {
-      "question": "Laddas någon data upp?",
-      "answer": "Nej. Alla kast sker lokalt i din webbläsare och inget skickas till någon server. Dina senaste kast försvinner när du stänger eller laddar om sidan."
+      "question": "Skickas mina slag med virtuella tärningar till någon server?",
+      "answer": "Ingen data lämnar din enhet eftersom alla beräkningar körs lokalt i webbläsaren. De 10 senaste slagen rensas automatiskt när du stänger eller laddar om sidan."
     }
   ],
   "d20": {
-    "name": "d20-tärning",
-    "title": "Kasta d20 Online (T20)",
-    "subtitle": "Kasta en d20 med ett klick. Lägg till din modifierare, slå med fördel eller nackdel och se direkt om du får en naturlig 20 eller 1.",
-    "metaTitle": "Kasta d20 Online | 20-sidig tärning (T20)",
-    "metaDescription": "Kasta en d20 online gratis: 20-sidig tärning med ett klick, modifierare, fördel eller nackdel för D&D och tydlig markering av naturlig 20 och naturlig 1.",
-    "faq": [
+    "name": "d20 Tärning",
+    "title": "d20 Tärning Online (20-Sidig)",
+    "subtitle": "Slå en 20-sidig tärning (1–20) med ett klick. Lägg till modifierare från -50 till +50, aktivera fördel eller nackdel och se exakta DC-sannolikheter.",
+    "metaTitle": "d20 Tärning Online | 20-Sidig Tärning med Fördel",
+    "metaDescription": "Gratis d20 tärning online: slå en 20-sidig tärning med d20 fördel eller nackdel, modifierare, historik och exakt DC-tabell för D&D och rollspel.",
+    "seoKeywords": {
+      "primary": "d20 tärning",
+      "secondary": [
+        "20-sidig tärning",
+        "d20 fördel",
+        "naturlig 20",
+        "dc tabell"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "20-Sidig Tärning Data & Fördelsmatematik",
+      "howTo": "Så använder du d20 Tärning Online",
+      "useCases": "Populära RPG-slag med 20-Sidig Tärning",
+      "faq": "Vanliga frågor om d20 Fördel & Odds"
+    },
+    "directAnswer": "En d20 tärning drar ett likformigt heltal från 1 till 20 där varje sida har exakt 1/20 (5%) chans och medelvärdet 10,50. Med fördel över två d20 höjs medelvärdet till 13,83 och naturlig 20 till 9,75%, medan nackdel sänker dem till 7,18 och 0,25%.",
+    "features": [
+      "En 20-sidig tärning (1d20) förvald med opartisk Web Crypto i webbläsaren",
+      "Ett klick för Normal, Fördel (högsta av 2d20) och Nackdel (lägsta av 2d20)",
+      "Modifierare från -50 till +50 samt direktmarkering av naturlig 20 och naturlig 1",
+      "Exakt DC/AC-tabell som jämför Normal, Fördel och Nackdel sida vid sida",
+      "Historik för de 10 senaste slagen med kopiering, 100% lokalt utan uppladdning"
+    ],
+    "quickFacts": [
       {
-        "question": "Hur stor är chansen att slå en naturlig 20?",
-        "answer": "Med ett slag på en rättvis d20 är chansen 1 på 20, alltså 5 %. Med fördel slår du två tärningar och behåller den högsta, och då ökar chansen till 9,75 %. Med nackdel sjunker den till 0,25 %."
+        "label": "Utfallsintervall",
+        "value": "1 till 20 (5% per sida)"
       },
       {
-        "question": "Vad är medelvärdet för en d20?",
-        "answer": "Medelvärdet för en d20 är 10,5. Med fördel är det ungefär 13,8 och med nackdel ungefär 7,2."
+        "label": "Normalt snitt & SD",
+        "value": "Medel 10,50 · σ = 5,77"
       },
       {
-        "question": "Hur slår jag en d20 med fördel?",
-        "answer": "Låt antalet tärningar vara 1, välj ”Fördel” som kastläge och klicka på ”Kasta tärning”. Verktyget slår två d20, behåller den högsta och lägger till modifieraren en gång. ”Nackdel” fungerar likadant men behåller den lägsta."
+        "label": "Med fördel",
+        "value": "Medel 13,83 · Nat. 20: 9,75%"
       },
       {
-        "question": "Är den här virtuella d20:an rättvis?",
-        "answer": "Ja. Varje slag använder webbläsarens säkra slumptalsgenerator, så alla tal från 1 till 20 är lika sannolika. Allt sker på din enhet och inget laddas upp."
+        "label": "Med nackdel",
+        "value": "Medel 7,18 · Nat. 1: 9,75%"
       }
-    ]
-  },
-  "twoDice": {
-    "name": "Kasta 2 Tärningar",
-    "title": "Kasta 2 Tärningar Online (2d6)",
-    "subtitle": "Slå två sexsidiga tärningar (2d6) online med ett klick. Se varje tärning, summan från 2 till 12, senaste kast och den exakta sannolikhetstabellen för 2d6.",
-    "metaTitle": "Kasta 2 Tärningar Online | Gratis 2d6 Tärningssimulator",
-    "metaDescription": "Kasta 2 sexsidiga tärningar (2d6) gratis online. Direkt summa från 2 till 12, historik, valfri modifierare och fullständig sannolikhetstabell för brädspel.",
+    ],
     "howTo": [
       {
-        "title": "Klicka direkt på ”Kasta tärning”",
-        "description": "Två vanliga sexsidiga tärningar (2d6) är redan valda. Klicka på ”Kasta tärning” för att rulla båda och se varje tärning samt summan."
+        "title": "Klicka på ”Kasta tärning” direkt",
+        "description": "En 20-sidig tärning (1d20) är förvald. Klicka på ”Kasta tärning” för att se slaget, slutsumman och markeringar för kritiska slag."
+      },
+      {
+        "title": "Ange modifierare eller fördel/nackdel",
+        "description": "Behåll antalet på 1, justera ”Modifierare” mellan -50 och +50 och växla mellan ”Normal”, ”Fördel” eller ”Nackdel”."
+      },
+      {
+        "title": "Granska historik eller kopiera resultat",
+        "description": "De 10 senaste kasten inklusive båda tärningarna vid fördel/nackdel visas. Klicka ”Kopiera resultat” eller ”Återställ”."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Vad är oddsen för en naturlig 20 på en rättvis d20 tärning?",
+        "answer": "En rättvis 20-sidig tärning har exakt 1/20 (5,00%) chans att visa naturlig 20. Med fördel stiger oddsen till 39/400 (9,75%) och med nackdel faller de till 1/400 (0,25%)."
+      },
+      {
+        "question": "Hur mycket förbättrar d20 fördel ett färdighetsslag?",
+        "answer": "D20 fördel lyfter medelvärdet från 10,50 till exakt 13,825 (+3,325). Vid ett mittmål som DC 11 ökar chansen från 50,00% till 75,00%, en +25 procentenheters ökning likvärdig med +5."
+      },
+      {
+        "question": "Hur räknas sannolikheterna ut i denna DC tabell?",
+        "answer": "Över 400 ordnade par för minst k gäller: Normal = (21 − k)/20, Fördel = 1 − ((k − 1)/20)² och Nackdel = ((21 − k)/20)². Varje +1 i modifierare ger exakt +5% chans."
+      },
+      {
+        "question": "Vad är medelvärde och spridning för en 20-sidig tärning?",
+        "answer": "En 20-sidig tärning har exakt medelvärde 10,50 och standardavvikelse 5,77 med helt platt likformig fördelning, vilket ger större dramatik än en 3d6-klockkurva."
+      },
+      {
+        "question": "Vilka rollspel bygger på en d20 tärning?",
+        "answer": "Dungeons & Dragons 5e, Pathfinder, Starfinder och Drakar och Demoner använder en 20-sidig tärning som kärna för attacker, initiativ, räddningsslag och färdighetsprov."
+      },
+      {
+        "question": "Är denna virtuella 20-sidiga tärning rättvis och privat?",
+        "answer": "Varje slag använder webbläsarens Web Crypto API (crypto.getRandomValues) med förkastningssampling så att 1–20 har exakt 5% chans. Allt sker lokalt utan uppladdning."
+      }
+    ],
+    "guide": {
+      "title": "d20 Sannolikhetstabell: Normal, Fördel & Nackdel",
+      "intro": "Denna d20 tärning ger varje tal 1–20 en rak 5% chans, medan fördel (högsta av 2d20) och nackdel (lägsta av 2d20) tydligt förändrar chansen att nå olika DC-mål.",
+      "statNormalLabel": "Normalt snitt",
+      "statNormalDetail": "5% likformigt per sida (1–20)",
+      "statAdvLabel": "Snitt med fördel",
+      "statAdvDetail": "Exakt 13,825 (+3,325)",
+      "statDisLabel": "Snitt med nackdel",
+      "statDisDetail": "Exakt 7,175 (−3,325)",
+      "statCritLabel": "Nat. 20 (Norm / Förd)",
+      "statCritDetail": "1/20 normal · 39/400 förd.",
+      "dcTableTitle": "Exakt Framgångschans per Målvärde (DC / AC)",
+      "colTarget": "Mål (d20)",
+      "colNormal": "Normal (1d20)",
+      "colAdvantage": "Fördel",
+      "colDisadvantage": "Nackdel",
+      "colAdvGain": "Fördel-vinst",
+      "dcNote": "Exakta formler över 400 par: Normal = (21 − k)/20, Fördel = 1 − ((k − 1)/20)², Nackdel = ((21 − k)/20)². Största vinsten (+25,00%) sker vid mål ≥ 11.",
+      "compareTitle": "d20 vs 3d6 vs d100 Rollspelssystem",
+      "colSystem": "System",
+      "colRangeSteps": "Intervall & fördelning",
+      "colMeanSpread": "Medel (±SD)",
+      "colBestFor": "Bäst för",
+      "compareD20Steps": "1–20 likformig (5%-steg)",
+      "compareD20Use": "D&D 5e, Pathfinder, dramatiska hjälteprov",
+      "compare3d6Steps": "3–18 symmetrisk klockkurva",
+      "compare3d6Use": "GURPS, Hero System, stabila färdighetsslag",
+      "compareD100Steps": "1–100 likformig (1%-steg)",
+      "compareD100Use": "Call of Cthulhu, Warhammer, finkorniga procent",
+      "privacyTitle": "Opartisk Web Crypto Sampling & Noll Uppladdning",
+      "privacyBody": "Både vanliga slag och fördel/nackdel anropar crypto.getRandomValues med förkastningssampling för exakta 1/20-odds. Allt stannar i webbläsaren utan serveröverföring.",
+      "relatedLinksLabel": "Relaterade rollspels- & tärningsverktyg",
+      "linkDndDice": "D&D Tärningskastare (d4–d100)",
+      "linkD100": "d100 Procenttärning (1–100)",
+      "linkDndStat": "D&D Grundegenskaper (4d6)",
+      "linkDiceRoller": "Alla virtuella tärningar"
+    }
+  },
+  "twoDice": {
+    "name": "2 Tärningar",
+    "title": "Kasta 2 Tärningar Online (2d6)",
+    "subtitle": "Slå två sexsidiga tärningar (2d6) med ett klick. Se varje sida, summan från 2 till 12, modifierare, historik och komplett 2d6-sannolikhetstabell med 36 utfall.",
+    "metaTitle": "Kasta 2 Tärningar Online (2d6) | 2d6 Sannolikhet & Odds",
+    "metaDescription": "Slå 2 tärningar (2d6) gratis online: direkt summa från 2 till 12, historik, modifierare och komplett tabell över 2d6 sannolikhet och lika tärningar.",
+    "seoKeywords": {
+      "primary": "2 tärningar",
+      "secondary": [
+        "2d6 sannolikhet",
+        "slå lika",
+        "två sexsidiga tärningar",
+        "summa 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "2d6 Nyckeltal & 36 Kombinationer",
+      "howTo": "Så kastar du 2 Tärningar Online",
+      "useCases": "Populära Brädspel med 2d6",
+      "faq": "Vanliga frågor om 2d6 Sannolikhet"
+    },
+    "directAnswer": "Att slå 2 tärningar med sex sidor (2d6) ger 6² = 36 lika sannolika ordnade par med summor från 2 till 12 i en symmetrisk triangelfördelning. Både medelvärde och vanligaste summa är exakt 7 (6/36 = 16,67%), extremvärdena 2 och 12 inträffar 1/36 (2,78%) och lika par 6/36 (16,67%).",
+    "features": [
+      "Förinställd på två sexsidiga tärningar (2d6) med opartisk Web Crypto i webbläsaren",
+      "Visar varje tärnings öga, summan 2–12 samt valfri modifierare från -50 till +50",
+      "Sparar de 10 senaste slagen med snabbkopiering i standardnotation",
+      "Komplett tabell över alla 36 kombinationer med exakta bråk och procent",
+      "Jämför 2d6, 1d12 och 3d6 direkt lokalt i webbläsaren utan uppladdning"
+    ],
+    "quickFacts": [
+      {
+        "label": "Totalt antal utfall",
+        "value": "36 (6² ordnade par)"
+      },
+      {
+        "label": "Vanligaste summan",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Medelvärde & SD",
+        "value": "Medel 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Chans för lika",
+        "value": "6/36 (16,67% · 1 på 6)"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Klicka på ”Kasta tärning” direkt",
+        "description": "Två sexsidiga standardtärningar (2d6) är redan valda. Klicka på ”Kasta tärning” för att se båda sidorna och summan 2–12."
       },
       {
         "title": "Lägg till modifierare vid behov",
-        "description": "Behöver du 2d6+3 för ett rollspel? Ställ in fältet ”Modifierare” mellan -50 och +50, eller ändra antal och tärningstyp när du vill."
+        "description": "Behöver du 2d6+3 för PbtA, Traveller eller tvåhandssvärd? Ställ in ”Modifierare” från -50 till +50 eller ändra antal och typ."
       },
       {
         "title": "Se historik eller kopiera resultat",
-        "description": "Dina 10 senaste kast sparas på skärmen. Klicka på ”Kopiera resultat” för att dela i en chatt, eller ”Återställ” för att börja om med 2d6."
+        "description": "Dina 10 senaste slag sparas på skärmen. Klicka ”Kopiera resultat” för att dela i chatt eller ”Återställ” för 2d6."
       }
     ],
     "faq": [
       {
-        "question": "Varför är 7 den vanligaste summan med 2 tärningar?",
-        "answer": "Två sexsidiga tärningar ger 36 lika sannolika utfall (6 × 6). Sex av dessa par ger summan 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), vilket ger 7 en chans på 6/36 (16,67 %) – högre än någon annan summa."
+        "question": "Varför är summa 7 vanligast enligt 2d6 sannolikhet?",
+        "answer": "Två sexsidiga tärningar ger 36 lika sannolika par, och 6 av dem ger summa 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), vilket motsvarar exakt 6/36 (16,67%) mot 5/36 (13,89%) för 6 och 8."
       },
       {
-        "question": "Hur stor är chansen att slå lika (par) med 2 tärningar?",
-        "answer": "Det finns 6 lika par (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) av 36 utfall, så sannolikheten för något par är 6/36 eller 1 på 6 (16,67 %). Ett visst par som 1+1 eller 6+6 har chansen 1/36 (2,78 %)."
+        "question": "Vad är chansen att slå lika med 2 tärningar?",
+        "answer": "Det finns 6 lika par (1+1 till 6+6) av 36 utfall, alltså exakt 6/36 = 1/6 (16,67%). Ett specifikt par som 1+1 eller 6+6 har sannolikheten 1/36 (2,78%)."
       },
       {
-        "question": "Vad är medelvärdet för 2d6?",
-        "answer": "Medelvärdet för en sexsidig tärning är 3,5, så medelvärdet av två tärningar är exakt 7. Fördelningen är symmetrisk kring 7, följd av 6 och 8 med 5/36 (13,89 %) vardera."
+        "question": "Vad är medelvärde och spridning för två sexsidiga tärningar?",
+        "answer": "En sexsidig tärning har snittet 3,50, så två sexsidiga tärningar har exakt medelvärde 7,00 och standardavvikelse 2,42. Summorna 5–9 täcker 24/36 (66,67%) av alla slag."
       },
       {
-        "question": "Vilka spel använder 2 sexsidiga tärningar?",
-        "answer": "Två tärningar (2d6) används i Monopol, Catan, Backgammon, Craps, Shut the Box samt i rollspel som Powered by the Apocalypse (PbtA), Traveller och tvåhandssvärd i D&D."
+        "question": "Varför väljer brädspel 2 tärningar (2d6) i stället för 1d12?",
+        "answer": "Medan 1d12 ger platta 8,33% på varje tal 1–12, samlar 2d6 slagen runt 6, 7 och 8 och gör 2 och 12 sällsynta – grundläggande för balansen i Catan och Monopol."
       },
       {
-        "question": "Är den här simulatorn för 2 tärningar rättvis och privat?",
-        "answer": "Ja. Båda tärningarna slås oberoende med webbläsarens säkra slumptalsgenerator utan snedvridning, så vart och ett av de 36 paren har exakt 1/36 chans. Allt sker lokalt på din enhet och inget laddas upp."
+        "question": "Vilka spel använder två sexsidiga tärningar?",
+        "answer": "Monopol, Catan, Backgammon, Craps, Shut the Box och rollspel som Powered by the Apocalypse (PbtA), Traveller och tvåhandssvärd i D&D använder 2d6."
+      },
+      {
+        "question": "Är denna online 2 tärningar simulator rättvis och privat?",
+        "answer": "Båda tärningarna slumpas oberoende via webbläsarens Web Crypto API (crypto.getRandomValues) med förkastningssampling så alla 36 par har exakt 1/36 chans. Allt sker lokalt."
       }
     ],
     "odds": {
-      "title": "Sannolikhetstabell för 2 tärningar (2d6)",
-      "intro": "Varje tärning har 6 lika sannolika sidor, vilket ger 36 kombinationer. Summor nära 7 dyker upp mycket oftare än ytterligheter som 2 eller 12.",
+      "title": "2d6 Sannolikhetstabell & Jämförelse",
+      "intro": "Varje tärning har 6 lika sidor, vilket ger 36 ordnade kombinationer från 2 till 12. Summor nära 7 dyker upp sex gånger så ofta som 2 eller 12.",
       "statMostCommonLabel": "Vanligaste summan",
       "statMostCommonDetail": "{ways} sätt ({percent})",
-      "statDoublesLabel": "Chans för par",
+      "statDoublesLabel": "Chans för lika par",
       "statDoublesDetail": "{ways} par (1+1 till 6+6)",
-      "statOutcomesLabel": "Antal utfall",
+      "statOutcomesLabel": "Totalt utfall",
       "statOutcomesDetail": "6 × 6 lika par",
       "colTotal": "Summa",
       "colWays": "Sätt",
       "colProbability": "Sannolikhet",
       "colCombinations": "Kombinationer",
-      "doublesNote": "Par (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) inträffar i 6 av 36 kast ({percent}), alltså 1 på 6."
+      "doublesNote": "Lika par (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) inträffar i 6 av 36 kast ({percent}), eller 1 på 6.",
+      "compareTitle": "Jämförelse: 2d6 vs 1d12 vs 3d6",
+      "colPool": "Tärningspool",
+      "colOutcomes": "Utfall (Intervall)",
+      "colMeanSpread": "Medel (±SD)",
+      "colPeak": "Toppsumma",
+      "colBestFor": "Bäst för",
+      "compare2d6Use": "Monopol, Catan, Craps, Backgammon, PbtA",
+      "compare1d12Use": "Stridsyxa, barbar-HP, jämn 1–12 dragning",
+      "compare3d6Use": "GURPS, Sic Bo, klassiska RPG-värden",
+      "privacyTitle": "Oberoende Web Crypto Sampling & Lokal Integritet",
+      "privacyBody": "Båda tärningarna dras separat via crypto.getRandomValues med förkastningssampling helt utan modulobias. Alla kast stannar i webbläsaren utan uppladdning.",
+      "relatedLinksLabel": "Relaterade tärningsverktyg",
+      "linkThreeDice": "Kasta 3 Tärningar (3d6 Klockkurva)",
+      "linkDiceRoller": "Alla virtuella tärningar (d4–d100)",
+      "linkDndDice": "D&D Tärningar (d20, 4d6 & mer)"
     }
   },
   "ui": {
@@ -188,9 +348,9 @@
     "name": "Kasta 3 Tärningar",
     "title": "Kasta 3 Tärningar Online (3T6 / 3d6)",
     "subtitle": "Kasta tre 6-sidiga tärningar (3d6) med ett klick. Se varje tärning, summan 3–18, kasthistorik, valfri modifierare samt den exakta 216-kombinationers klockkurvan och sannolikhetstabellen.",
-    "metaTitle": "Kasta 3 Tärningar Online (3d6) | Gratis Simulator & Sannolikheter",
-    "metaDescription": "Kasta 3 sexsidiga tärningar (3d6) gratis online. Direkt summa 3–18, modifierare, historik och exakt 216-utfalls 3d6 sannolikhetstabell med klockkurva.",
-    "directAnswer": "Tre rättvisa sexsidiga tärningar (3d6) ger 6³ = 216 lika sannolika utfall med summor från 3 till 18 i en symmetrisk klockkurva. Exakt medelvärde är 10,5, vanligaste summorna är 10 och 11 med 27/216 (12,50 %) vardera, 3 och 18 har 1/216 (0,46 %) och triss 6/216 (2,78 %).",
+    "metaTitle": "Kasta 3 Tärningar (3d6) | 3d6 Sannolikhet & Klockkurva",
+    "metaDescription": "Kasta 3 tärningar (3d6) gratis online: direkt summa från 3 till 18, modifierare, historik och komplett 216-utfallstabell med 3d6 sannolikhet och klockkurva.",
+    "directAnswer": "Att slå 3 tärningar med sex sidor (3d6) ger 6³ = 216 lika sannolika utfall med summor från 3 till 18 längs en symmetrisk klockkurva. Medelvärdet är exakt 10,50, topparna är 10 och 11 (27/216 = 12,50% vardera), extremvärdena 3 och 18 har 0,46% och triss har 2,78%.",
     "features": [
       "Förinställd på 3 sexsidiga tärningar (3d6) med opartiskt ett-klick-kast via Web Crypto",
       "Visar varje enskild tärning, summan 3–18 och valfri modifierare från -50 till +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "Hur många möjliga utfall finns det med 3 tärningar (3d6)?",
+        "question": "Hur fördelas 3d6 sannolikhet över 216 utfall?",
         "answer": "Tre rättvisa sexsidiga tärningar ger exakt 6 × 6 × 6 = 216 lika sannolika ordnade kombinationer, med summor från 3 (1+1+1) till 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 och 11 delar förstaplatsen med 27 av 216 kombinationer vardera (exakt 12,50 %, alltså 1 på 8). Summorna 9 till 12 står tillsammans för 104/216 (48,15 %) av alla kast."
       },
       {
-        "question": "Vad är sannolikheten för triss (tre lika) på 3d6?",
+        "question": "Vad är triss chans med tre sexsidiga tärningar?",
         "answer": "Det finns 6 triss (1-1-1 till 6-6-6) av 216 utfall, vilket ger exakt 6/216 = 1/36 (2,78 %). En specifik triss som 6-6-6 har chansen 1/216 (0,46 %)."
       },
       {
-        "question": "Vad är medelvärdet för 3d6 och varför blir det en klockkurva?",
+        "question": "Varför bildar 3d6 en klockkurva med medelvärde 10,5?",
         "answer": "En enskild d6 har medelvärdet 3,5, så 3d6 har exakt medelvärde 10,5. Eftersom mittenresultaten kan bildas på långt fler sätt (27 för 10 eller 11 mot 1 för 3 eller 18) bildas en tydlig symmetrisk klockkurva."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "GURPS, Hero System, klassiska D&D-grundegenskaper, Sic Bo, Cee-lo samt många bräd- och rollspel använder 3d6."
       },
       {
-        "question": "Är denna 3-tärningssimulator rättvis och privat?",
+        "question": "Är denna online 3 tärningar simulator rättvis och privat?",
         "answer": "Ja. Varje tärning slås oberoende med webbläsarens kryptografiskt säkra Web Crypto API utan modulo-snedvridning, så alla 216 utfall har exakt 1/216 chans. Inget skickas till någon server."
       }
     ],
     "odds": {
-      "title": "3 Tärningar (3d6) Sannolikhetstabell & Klockkurva",
+      "title": "3d6 Sannolikhetstabell & Klockkurva",
       "intro": "Tre sexsidiga tärningar ger 6³ = 216 lika sannolika utfall med summor 3–18 och bildar en symmetrisk klockkurva med topp vid 10 och 11.",
       "statMostCommonLabel": "Vanligaste summorna",
       "statMostCommonDetail": "{ways} vardera ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Relaterade tärningsverktyg",
       "linkTwoDice": "Kasta 2 Tärningar (2d6) & 36-Utfallstabell",
       "linkDndDice": "D&D Tärningar (4d6 ta bort lägsta, d20 m.m.)"
+    },
+    "seoKeywords": {
+      "primary": "3 tärningar",
+      "secondary": [
+        "3d6 sannolikhet",
+        "klockkurva",
+        "triss chans",
+        "tre sexsidiga tärningar"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "3d6 Nyckeltal & 216 Kombinationer",
+      "howTo": "Så kastar du 3 Tärningar Online",
+      "useCases": "Populära Spel med 3d6",
+      "faq": "Vanliga frågor om 3d6 Sannolikhet"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "5 Tärningar (5d6 & Yatzy)",
       "linkDiceRoller": "Alla Tärningar (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "kasta tärning",
+    "secondary": [
+      "virtuella tärningar",
+      "flersidiga tärningar",
+      "d20 fördel",
+      "tärning modifierare"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Kasta Tärning Specifikationer & Sannolikheter",
+    "howTo": "Så använder du virtuella flersidiga tärningar",
+    "useCases": "Populära användningsområden för virtuella tärningar",
+    "faq": "Vanliga frågor om att Kasta Tärning Online"
+  },
+  "directAnswer": "Att kasta tärning online simulerar alla 7 standardtyper av flersidiga tärningar (d4, d6, d8, d10, d12, d20 och d100), från 1 till 12 samtidigt med modifierare från -50 till +50. Med Web Crypto utan snedvridning har varje sida exakt 1/n sannolikhet, från 25% på d4 till 1% på d100.",
+  "features": [
+    "Stöder alla 7 flersidiga standardtärningar (d4–d100) från 1 till 12 stycken per kast",
+    "Inbyggd modifierare från -50 till +50 samt d20-fördel, nackdel och naturlig 20/1-markering",
+    "Web Crypto (crypto.getRandomValues) med förkastningssampling för exakta 1/n-odds",
+    "Sparar de 10 senaste kasten med snabbkopiering i standardnotation (t.ex. 2d6+3 = 11)",
+    "Körs 100% lokalt i webbläsaren utan serveruppladdning och passar smala mobilskärmar"
+  ],
+  "quickFacts": [
+    {
+      "label": "Tärningstyper",
+      "value": "7 flersidiga (d4–d100)"
+    },
+    {
+      "label": "Antal per kast",
+      "value": "1 till 12 oberoende tärningar"
+    },
+    {
+      "label": "Modifierare",
+      "value": "-50 till +50 (läggs till en gång)"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto (0% bias)"
+    }
+  ],
+  "guide": {
+    "title": "Flersidiga Tärningar Sannolikhetstabell & Guide",
+    "intro": "Varje flersidig standardtärning följer en rak likformig fördelning över alla sidor. Jämför exakta medelvärden, standardavvikelser och sannolikhet per sida från d4 till d100.",
+    "statTypesLabel": "Flersidiga typer",
+    "statTypesDetail": "7 klassiska bordstärningar",
+    "statPoolLabel": "Per kast",
+    "statPoolDetail": "1–12 tärningar samtidigt",
+    "statModifierLabel": "Modifierare",
+    "statModifierDetail": "Läggs till en gång på totalen",
+    "statModesLabel": "Enkel d20-lägen",
+    "statModesDetail": "Behåll högsta eller lägsta",
+    "tableTitle": "Referenstabell för 7 Flersidiga Tärningar (d4–d100)",
+    "colDie": "Tärning",
+    "colRange": "Intervall",
+    "colSingleFace": "Odds 1 sida",
+    "colMean": "Medel",
+    "colStdDev": "Std.avv.",
+    "colCommonUse": "Vanliga spel & användning",
+    "uses": {
+      "d4": "Dolkskada, läkedrycker, lätta RPG-vapen",
+      "d6": "Brädspel (Monopol, Catan, Yatzy), grundskada",
+      "d8": "Långsvärd, värja, prästens livstärningar",
+      "d10": "Tunga vapen, tiotal/ental för procenttärning",
+      "d12": "Stridsyxa, barbarens livspoäng, 12 månader",
+      "d20": "D&D- & Pathfinder-attacker, räddningsslag, färdigheter",
+      "d100": "Call of Cthulhu, procenttester & slumptabeller"
+    },
+    "compareTitle": "Virtuella Tärningar vs D&D-Tärningar vs Slumpgenerator",
+    "colTool": "Verktyg",
+    "colDiceRange": "Tärning / Intervall",
+    "colModes": "Huvudfunktioner",
+    "colBestFor": "Bäst för",
+    "compareDiceLabel": "Virtuella Tärningar",
+    "compareDiceModes": "1–12 tärningar, -50/+50 modifierare, d20 fördel/nackdel",
+    "compareDiceUse": "Brädspel, snabba slag, sannolikhetslektioner",
+    "compareDndLabel": "D&D-Tärningar",
+    "compareDndModes": "Blandade pooler, 4d6 ta bort lägsta, RPG-förval",
+    "compareDndUse": "Fulla rollspelskampanjer, grundegenskaper, skada",
+    "compareRngLabel": "Slumpgenerator för Tal",
+    "compareRngModes": "Valfritt min–max intervall, dragning utan dubbletter",
+    "compareRngUse": "Lotterier, egna intervall (t.ex. 1–500) utan tärning",
+    "privacyTitle": "Web Crypto Likformig Sampling & Lokal Integritet",
+    "privacyBody": "Varje kast anropar crypto.getRandomValues med förkastningssampling i stället för Math.random, vilket garanterar exakta 1/n-odds. Alla resultat stannar lokalt i webbläsaren utan uppladdning.",
+    "relatedLinksLabel": "Relaterade tärnings- & slumpverktyg",
+    "linkD20": "d20 Tärning (Fördel & DC-tabell)",
+    "linkTwoDice": "2d6 Par & 36-utfallstabell",
+    "linkDndDice": "D&D Tärningskastare (4d6 & pooler)",
+    "linkRng": "Slumpgenerator för Tal"
   }
 }

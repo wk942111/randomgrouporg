@@ -2,11 +2,11 @@
   "name": "Lancer de Dés en Ligne",
   "summary": "Lancez des dés virtuels en ligne : d4, d6, d8, d10, d12, d20 et d100, jusqu'à 12 à la fois, avec modificateur et avantage D&D.",
   "meta": {
-    "title": "Lancer de Dés en Ligne – Dé Virtuel (D&D d20, d6…)",
-    "description": "Lancer de dés en ligne gratuit : 1 à 12 dés à la fois, d4, d6, d8, d10, d12, d20 et d100. Ajoutez un modificateur et lancez le d20 avec avantage pour D&D."
+    "title": "Lancer de Dés en Ligne – Dés Virtuels & Polyédriques",
+    "description": "Outil gratuit de lancer de dés en ligne (d4 à d100) : tirez 1 à 12 dés virtuels avec tableau de probabilités des dés polyédriques, historique et mode D&D."
   },
   "title": "Lancer de Dés en Ligne",
-  "subtitle": "Lancez un dé en ligne en un clic. Choisissez d4, d6, d8, d10, d12, d20 ou d100, lancez jusqu'à 12 dés à la fois, ajoutez un modificateur et utilisez l'avantage ou le désavantage à D&D.",
+  "subtitle": "Lancez de 1 à 12 dés virtuels en un clic. Choisissez d4, d6, d8, d10, d12, d20 ou d100, ajoutez un modificateur de -50 à +50 et utilisez avantage ou désavantage au d20.",
   "howTo": [
     {
       "title": "Choisissez vos dés",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "Que signifient d4, d6, d20 et les autres noms de dés ?",
-      "answer": "Le nombre après le « d » indique le nombre de faces du dé : un d6 est le dé classique à six faces, un d20 a 20 faces et un d100 donne un nombre de 1 à 100. « 2d6 » signifie lancer deux dés à six faces et les additionner."
+      "question": "Que signifient d4, d6, d20 et les noms des dés polyédriques ?",
+      "answer": "En notation de dés polyédriques, le nombre après « d » indique le nombre de faces : d6 compte 6 faces (16,67% chacune), d20 en compte 20 (5%) et d100 tire de 1 à 100 (1%). « 2d6 » signifie tirer deux dés à six faces et additionner leurs valeurs."
     },
     {
-      "question": "Comment fonctionnent l'avantage et le désavantage ?",
-      "answer": "Dans Donjons et Dragons 5e édition, avec l'avantage vous lancez deux d20 et gardez le plus haut ; avec le désavantage, le plus bas. Choisissez un seul d20 puis le mode de lancer pour jouer ainsi."
+      "question": "Comment fonctionnent l’avantage d20 et le désavantage dans D&D ?",
+      "answer": "Dans D&D 5e, l’avantage d20 tire deux dés à 20 faces et garde le plus élevé (moyenne portée de 10,50 à 13,83), tandis que le désavantage garde le plus bas (moyenne 7,18). Réglez sur 1 d20 pour activer ce mode."
     },
     {
-      "question": "Qu'est-ce qu'un 20 naturel ou un 1 naturel ?",
-      "answer": "Un 20 naturel, c'est quand le d20 lui-même affiche 20 avant tout modificateur. Dans beaucoup de jeux, c'est un coup critique. Un 1 naturel est le plus petit résultat possible et souvent un échec automatique. L'outil met les deux en évidence."
+      "question": "Qu’est-ce qu’un 20 naturel ou un 1 naturel sur des dés virtuels ?",
+      "answer": "Un 20 naturel survient lorsque le d20 affiche 20 avant tout bonus (5% normal, 9,75% avec avantage), marquant souvent un coup critique. Un 1 naturel est le minimum et signale un échec critique ; les deux sont mis en évidence."
     },
     {
-      "question": "Comment ajouter un modificateur ?",
-      "answer": "Saisissez dans le champ « Modificateur » un nombre entre -50 et +50. Il est ajouté une seule fois au total : 2d6+3 signifie lancer deux dés à six faces et ajouter 3 à leur somme."
+      "question": "Comment ajouter un modificateur de dé à un tirage ?",
+      "answer": "Saisissez un entier entre -50 et +50 dans « Modificateur » : le simulateur l’additionne une seule fois au total. Par exemple, 2d6+3 lance deux dés à six faces et ajoute 3 à leur somme."
     },
     {
-      "question": "Ce lancer de dés en ligne est-il équitable ?",
-      "answer": "Oui. Chaque dé utilise le générateur de nombres aléatoires sécurisé de votre navigateur, sans biais, donc chaque face a exactement la même chance. Le résultat est fixé au moment du clic ; l'animation est purement visuelle."
+      "question": "Ce simulateur de lancer de dés est-il équitable et sans biais ?",
+      "answer": "Chaque dé est tiré indépendamment via Web Crypto (crypto.getRandomValues) avec échantillonnage par rejet, éliminant tout biais de modulo pour assurer 1/n exact sur chaque face. Le résultat est fixé dès le clic."
     },
     {
-      "question": "Des données sont-elles envoyées ?",
-      "answer": "Non. Tous les lancers ont lieu dans votre navigateur et rien n'est envoyé à un serveur. Vos derniers lancers disparaissent quand vous fermez ou rechargez la page."
+      "question": "Mes tirages de dés virtuels sont-ils envoyés vers un serveur ?",
+      "answer": "Aucune donnée ne quitte votre appareil car tous les calculs s’exécutent localement dans le navigateur. L’historique des 10 derniers tirages s’efface automatiquement à la fermeture ou au rechargement."
     }
   ],
   "d20": {
     "name": "Dé d20",
-    "title": "Lancer un d20 en Ligne",
-    "subtitle": "Lancez un d20 en ligne en un clic. Ajoutez votre modificateur, lancez avec avantage ou désavantage et repérez aussitôt un 20 ou un 1 naturel.",
-    "metaTitle": "Lancer un d20 en Ligne | Dé à 20 Faces Virtuel",
-    "metaDescription": "Lancez un d20 en ligne gratuitement : dé à 20 faces en un clic, modificateur, avantage ou désavantage pour D&D, avec les 20 et les 1 naturels mis en évidence.",
+    "title": "Dé d20 en Ligne (20 Faces)",
+    "subtitle": "Lancez un dé à 20 faces (1–20) en un clic. Ajoutez un modificateur de -50 à +50, activez avantage ou désavantage et consultez les chances exactes par DD.",
+    "metaTitle": "Dé d20 en Ligne | Tirer un d20 avec Avantage & DD",
+    "metaDescription": "Utilisez ce dé d20 gratuit en ligne pour lancer un dé à 20 faces avec avantage d20 ou désavantage, modificateurs, historique et tableau de probabilité DD.",
+    "seoKeywords": {
+      "primary": "dé d20",
+      "secondary": [
+        "dé à 20 faces",
+        "avantage d20",
+        "probabilité 20 naturel",
+        "tableau DD"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Données du Dé à 20 Faces et Avantage",
+      "howTo": "Comment Utiliser le Dé d20 en Ligne",
+      "useCases": "Usages JDR pour le Dé à 20 Faces",
+      "faq": "Questions Fréquentes sur Avantage et d20"
+    },
+    "directAnswer": "Le dé d20 tire un entier uniforme de 1 à 20 où chaque face a exactement 1/20 (5%) de chance et une moyenne de 10,50. Lancer deux d20 avec avantage porte la moyenne à 13,83 et le 20 naturel à 9,75%, contre 7,18 et 0,25% avec désavantage.",
+    "features": [
+      "Dé à 20 faces (1d20) présélectionné avec tirage Web Crypto sans biais",
+      "Modes Normal, Avantage (meilleur de 2d20) et Désavantage (plus bas de 2d20)",
+      "Modificateur de -50 à +50 et alertes automatiques pour 20 naturel et 1 naturel",
+      "Tableau exact des chances DD/CA comparant Normal, Avantage et Désavantage",
+      "Historique des 10 derniers tirages avec copie rapide et exécution 100% locale"
+    ],
+    "quickFacts": [
+      {
+        "label": "Plage de faces",
+        "value": "1 à 20 (5% par face)"
+      },
+      {
+        "label": "Moyenne et écart-type",
+        "value": "Moyenne 10,50 · σ = 5,77"
+      },
+      {
+        "label": "Avec avantage",
+        "value": "Moyenne 13,83 · 20 nat. 9,75%"
+      },
+      {
+        "label": "Avec désavantage",
+        "value": "Moyenne 7,18 · 1 nat. 9,75%"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Cliquez sur « Lancer les dés » aussitôt",
+        "description": "Un dé à 20 faces (1d20) est déjà sélectionné. Cliquez sur « Lancer les dés » pour afficher la face tirée, le total final et les alertes critiques."
+      },
+      {
+        "title": "Réglez le modificateur ou le mode",
+        "description": "Gardez la quantité à 1, ajustez « Modificateur » de -50 à +50 et basculez entre « Normal », « Avantage » ou « Désavantage »."
+      },
+      {
+        "title": "Consultez l’historique ou copiez",
+        "description": "Les 10 derniers tirages restent visibles avec les deux dés en avantage/désavantage. Cliquez sur « Copier le résultat » ou « Réinitialiser »."
+      }
+    ],
     "faq": [
       {
-        "question": "Quelle est la probabilité de faire un 20 naturel ?",
-        "answer": "Sur un lancer de d20 équilibré, elle est de 1 sur 20, soit 5 %. Avec l’avantage, vous lancez deux dés et gardez le plus élevé : elle passe à 9,75 %. Avec le désavantage, elle tombe à 0,25 %."
+        "question": "Quelle est la probabilité 20 naturel sur un dé d20 équilibré ?",
+        "answer": "Un dé à 20 faces équilibré offre exactement 1/20 (5,00%) de chance de faire un 20 naturel. Avec avantage la chance grimpe à 39/400 (9,75%) et avec désavantage elle chute à 1/400 (0,25%)."
       },
       {
-        "question": "Quelle est la moyenne d’un d20 ?",
-        "answer": "La moyenne d’un seul d20 est de 10,5. Elle est d’environ 13,8 avec l’avantage et d’environ 7,2 avec le désavantage."
+        "question": "Quel gain apporte l’avantage d20 sur un jet ?",
+        "answer": "L’avantage d20 élève l’espérance de 10,50 à 13,825 (+3,325). Pour un seuil central comme DD 11, la réussite passe de 50,00% à 75,00%, un bond de +25 points équivalent à +5."
       },
       {
-        "question": "Comment lancer un d20 avec avantage ?",
-        "answer": "Laissez le nombre de dés à 1, choisissez « Avantage » comme mode de lancer, puis cliquez sur « Lancer les dés ». L’outil lance deux d20, garde le plus élevé et ajoute le modificateur une seule fois. « Désavantage » fonctionne de la même façon, mais garde le plus bas."
+        "question": "Comment sont calculées les chances du tableau DD ?",
+        "answer": "Sur 400 couples ordonnés pour obtenir au moins k : Normal = (21 − k)/20, Avantage = 1 − ((k − 1)/20)² et Désavantage = ((21 − k)/20)². Chaque +1 de bonus ajoute 5% exacts."
       },
       {
-        "question": "Ce d20 virtuel est-il équitable ?",
-        "answer": "Oui. Chaque lancer utilise le générateur aléatoire sécurisé de votre navigateur : chaque nombre de 1 à 20 a la même probabilité. Tout se passe sur votre appareil et rien n’est envoyé."
+        "question": "Quelle est la moyenne et l’écart-type d’un dé à 20 faces ?",
+        "answer": "Un dé à 20 faces présente une moyenne exacte de 10,50 et un écart-type de 5,77 en loi uniforme plate, produisant des résultats plus imprévisibles qu’une courbe 3d6."
+      },
+      {
+        "question": "Quels jeux de rôle reposent sur le dé d20 ?",
+        "answer": "Donjons & Dragons 5e, Pathfinder, Starfinder et Chroniques Oubliées utilisent le dé à 20 faces pour les attaques, l’initiative, les sauvegardes et les tests de compétence."
+      },
+      {
+        "question": "Ce simulateur de dé d20 est-il équitable et confidentiel ?",
+        "answer": "Chaque tirage s’appuie sur l’API Web Crypto (crypto.getRandomValues) avec échantillonnage par rejet, garantissant 5% exacts par face. Tous les calculs restent locaux sans envoi serveur."
       }
-    ]
+    ],
+    "guide": {
+      "title": "Tableau de Probabilités d20 : Normal, Avantage et Désavantage",
+      "intro": "Un seul dé d20 offre 5% uniformes de 1 à 20, tandis qu’avantage (meilleur de 2d20) et désavantage (plus bas de 2d20) transforment fortement les taux de réussite par DD.",
+      "statNormalLabel": "Moyenne normale",
+      "statNormalDetail": "5% uniforme par face (1–20)",
+      "statAdvLabel": "Moyenne avantage",
+      "statAdvDetail": "Exact 13,825 (+3,325)",
+      "statDisLabel": "Moyenne désavantage",
+      "statDisDetail": "Exact 7,175 (−3,325)",
+      "statCritLabel": "20 nat. (Norm / Av.)",
+      "statCritDetail": "1/20 normal · 39/400 av.",
+      "dcTableTitle": "Probabilité Exacte d’Atteindre un DD / CA",
+      "colTarget": "Seuil",
+      "colNormal": "Normal (1d20)",
+      "colAdvantage": "Avantage",
+      "colDisadvantage": "Désavantage",
+      "colAdvGain": "Gain av.",
+      "dcNote": "Formules exactes sur 400 couples : Normal = (21 − k)/20, Avantage = 1 − ((k − 1)/20)², Désavantage = ((21 − k)/20)². Le gain maximal (+25,00%) a lieu pour un seuil ≥ 11.",
+      "compareTitle": "Comparaison d20 vs 3d6 vs d100 en JDR",
+      "colSystem": "Système",
+      "colRangeSteps": "Plage et distribution",
+      "colMeanSpread": "Moyenne (±ET)",
+      "colBestFor": "Idéal pour",
+      "compareD20Steps": "1–20 uniforme (paliers de 5%)",
+      "compareD20Use": "D&D 5e, Pathfinder, actions héroïques et variées",
+      "compare3d6Steps": "3–18 courbe en cloche symétrique",
+      "compare3d6Use": "GURPS, Hero System, tests réguliers et centrés",
+      "compareD100Steps": "1–100 uniforme (paliers de 1%)",
+      "compareD100Use": "L’Appel de Cthulhu, Warhammer, pourcentages fins",
+      "privacyTitle": "Échantillonnage Web Crypto sans Biais et Zéro Envoi",
+      "privacyBody": "Les tirages simples comme avantage et désavantage utilisent crypto.getRandomValues avec échantillonnage par rejet pour assurer 1/20 exact. Tout reste dans votre navigateur sans suivi serveur.",
+      "relatedLinksLabel": "Outils associés de JDR et dés",
+      "linkDndDice": "Simulateur de Dés D&D (d4–d100)",
+      "linkD100": "Dé d100 Percentile (1–100)",
+      "linkDndStat": "Générateur de Caractéristiques D&D (4d6)",
+      "linkDiceRoller": "Tous les Dés Virtuels"
+    }
   },
   "twoDice": {
     "name": "Lancer 2 Dés",
     "title": "Lancer 2 Dés en Ligne (2d6)",
-    "subtitle": "Lancez deux dés à 6 faces (2d6) en ligne en un clic. Voyez chaque dé, la somme de 2 à 12, l’historique récent et le tableau exact des probabilités 2d6.",
-    "metaTitle": "Lancer 2 Dés en Ligne | Simulateur Gratuit de 2d6",
-    "metaDescription": "Lancez 2 dés à 6 faces (2d6) gratuitement en ligne. Somme de 2 à 12 instantanée, historique, modificateur et tableau complet des probabilités 2d6.",
+    "subtitle": "Lancez deux dés à 6 faces (2d6) en un clic. Voyez chaque face, leur somme de 2 à 12, le modificateur, l’historique et le tableau exact des 36 issues.",
+    "metaTitle": "Lancer 2 Dés en Ligne (2d6) | Tableau Probabilité 2d6",
+    "metaDescription": "Outil gratuit pour lancer 2 dés (2d6) en ligne : somme instantanée de 2 à 12, historique, modificateur et tableau exact de probabilité 2d6 et doubles.",
+    "seoKeywords": {
+      "primary": "lancer 2 dés",
+      "secondary": [
+        "probabilité 2d6",
+        "faire un double",
+        "deux dés à 6 faces",
+        "somme 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Chiffres Clés du 2d6 et 36 Combinaisons",
+      "howTo": "Comment Utiliser l’Outil pour Lancer 2 Dés",
+      "useCases": "Jeux de Société Populaires avec 2d6",
+      "faq": "Questions Fréquentes sur la Probabilité 2d6"
+    },
+    "directAnswer": "Lancer 2 dés à 6 faces (2d6) produit 6² = 36 couples ordonnés équiprobables dont la somme va de 2 à 12 en distribution triangulaire symétrique. La moyenne et le pic valent exactement 7 (6/36 = 16,67%), les extrêmes 2 et 12 sortent 1/36 (2,78%) et les doubles 6/36 (16,67%).",
+    "features": [
+      "Préréglé sur deux dés à 6 faces (2d6) tirés par Web Crypto sans biais",
+      "Affiche chaque face séparément, la somme de 2 à 12 et un modificateur de -50 à +50",
+      "Conserve les 10 derniers tirages avec copie rapide en notation standard",
+      "Inclut le tableau complet des 36 combinaisons avec fractions et pourcentages exacts",
+      "Compare 2d6, 1d12 et 3d6 localement dans votre navigateur sans envoi serveur"
+    ],
+    "quickFacts": [
+      {
+        "label": "Issues possibles",
+        "value": "36 (6² couples ordonnés)"
+      },
+      {
+        "label": "Somme la plus fréquente",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Moyenne et écart-type",
+        "value": "Moyenne 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Chance de double",
+        "value": "6/36 (16,67% · 1 sur 6)"
+      }
+    ],
     "howTo": [
       {
-        "title": "Cliquez directement sur « Lancer les dés »",
-        "description": "Deux dés classiques à 6 faces (2d6) sont déjà sélectionnés. Cliquez sur « Lancer les dés » pour voir chaque face et leur somme."
+        "title": "Cliquez sur « Lancer les dés » sans attendre",
+        "description": "Deux dés standard à 6 faces (2d6) sont déjà sélectionnés. Cliquez sur « Lancer les dés » pour voir les deux faces et leur somme de 2 à 12."
       },
       {
-        "title": "Ajoutez un modificateur si besoin",
-        "description": "Besoin d’un 2d6+3 pour un jeu de rôle ? Réglez le champ « Modificateur » entre -50 et +50, ou changez le nombre et le type de dés à tout moment."
+        "title": "Ajoutez un modificateur au besoin",
+        "description": "Besoin de 2d6+3 pour PbtA, Traveller ou une épée à deux mains ? Réglez « Modificateur » de -50 à +50 ou changez le type de dé."
       },
       {
-        "title": "Consultez l’historique ou copiez le tirage",
-        "description": "Vos 10 derniers lancers restent affichés. Cliquez sur « Copier le résultat » pour le partager dans un chat ou sur « Réinitialiser » pour repartir sur 2d6."
+        "title": "Consultez l’historique ou copiez",
+        "description": "Vos 10 derniers tirages restent affichés. Cliquez sur « Copier le résultat » pour partager en chat ou « Réinitialiser » pour revenir à 2d6."
       }
     ],
     "faq": [
       {
-        "question": "Pourquoi 7 est-il la somme la plus fréquente avec 2 dés ?",
-        "answer": "Deux dés à 6 faces donnent 36 combinaisons équiprobables (6 × 6). Six d’entre elles font 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), soit une probabilité de 6/36 (16,67 %), la plus élevée de toutes les sommes."
+        "question": "Pourquoi en probabilité 2d6 la somme 7 sort-elle le plus souvent ?",
+        "answer": "Deux dés à six faces forment 36 paires équiprobables et 6 d’entre elles donnent la somme 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), soit exactement 6/36 (16,67%) contre 5/36 (13,89%) pour 6 et 8."
       },
       {
-        "question": "Quelle est la probabilité de faire un double avec 2 dés ?",
-        "answer": "Il existe 6 doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) sur 36 issues possibles, soit une probabilité de 6/36 ou 1 sur 6 (16,67 %). Un double précis comme 1+1 ou 6+6 a 1 chance sur 36 (2,78 %)."
+        "question": "Quelle est la probabilité de faire un double avec 2d6 ?",
+        "answer": "Il existe 6 combinaisons de doubles (1+1 à 6+6) parmi 36 issues, donnant exactement 6/36 = 1/6 (16,67%). Un double précis comme 1+1 ou 6+6 a une probabilité de 1/36 (2,78%)."
       },
       {
-        "question": "Quelle est la moyenne d’un lancer de 2d6 ?",
-        "answer": "La moyenne d’un dé à 6 faces est de 3,5 ; celle de deux dés additionnés est donc exactement 7. La distribution est symétrique autour de 7, avec 6 et 8 juste derrière à 5/36 (13,89 %) chacun."
+        "question": "Quelle est la moyenne et l’étalement de deux dés à 6 faces ?",
+        "answer": "Chaque dé à 6 faces a une moyenne de 3,50, donc deux dés à 6 faces ont une moyenne exacte de 7,00 et un écart-type de 2,42. Les sommes de 5 à 9 couvrent 24/36 (66,67%) des tirages."
       },
       {
-        "question": "Quels jeux utilisent 2 dés à 6 faces ?",
-        "answer": "Les 2d6 sont utilisés dans le Monopoly, Catan, le Backgammon, le Craps, le 421 (variantes) et dans des jeux de rôle comme Powered by the Apocalypse (PbtA), Traveller ou les dégâts d’épée à deux mains à D&D."
+        "question": "Pourquoi les jeux choisissent-ils de lancer 2 dés (2d6) plutôt que 1d12 ?",
+        "answer": "Alors que 1d12 accorde 8,33% uniformes de 1 à 12, 2d6 regroupe les tirages autour de 6, 7 et 8 tout en rendant 2 et 12 rares, idéal pour l’équilibrage de Catane ou du Monopoly."
       },
       {
-        "question": "Ce lanceur de 2 dés est-il équitable et privé ?",
-        "answer": "Oui. Chaque dé utilise indépendamment le générateur aléatoire sécurisé de votre navigateur, sans biais : chacune des 36 paires a exactement 1 chance sur 36. Tout s’exécute localement sans rien envoyer en ligne."
+        "question": "Quels jeux utilisent deux dés à 6 faces ?",
+        "answer": "Monopoly, Catane, Backgammon, Craps, Fermez la boîte et des jeux de rôle comme Powered by the Apocalypse (PbtA), Traveller ou les dégâts d’épée à deux mains dans D&D utilisent 2d6."
+      },
+      {
+        "question": "Cet outil pour lancer 2 dés est-il équitable et privé ?",
+        "answer": "Les deux dés sont tirés séparément via Web Crypto (crypto.getRandomValues) avec échantillonnage par rejet, assurant 1/36 exact par paire. Tout fonctionne localement sans transfert serveur."
       }
     ],
     "odds": {
-      "title": "Tableau des probabilités de 2 dés (2d6)",
-      "intro": "Chaque dé possède 6 faces équiprobables, ce qui produit 36 combinaisons. Les sommes proches de 7 sortent bien plus souvent que les extrêmes 2 ou 12.",
+      "title": "Tableau des Probabilités 2d6 et Comparaison",
+      "intro": "Chaque dé comporte 6 faces équiprobables, soit 36 combinaisons ordonnées de 2 à 12. Les sommes proches de 7 sortent six fois plus souvent que 2 ou 12.",
       "statMostCommonLabel": "Somme la plus fréquente",
       "statMostCommonDetail": "{ways} façons ({percent})",
       "statDoublesLabel": "Chance de double",
       "statDoublesDetail": "{ways} paires (1+1 à 6+6)",
       "statOutcomesLabel": "Total des issues",
-      "statOutcomesDetail": "6 × 6 paires équiprobables",
+      "statOutcomesDetail": "6 × 6 paires égales",
       "colTotal": "Somme",
       "colWays": "Façons",
       "colProbability": "Probabilité",
       "colCombinations": "Combinaisons",
-      "doublesNote": "Les doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) surviennent dans 6 lancers sur 36 ({percent}), soit 1 sur 6."
+      "doublesNote": "Les doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) surviennent dans 6 tirages sur 36 ({percent}), soit 1 sur 6.",
+      "compareTitle": "Comparaison 2d6 vs 1d12 vs 3d6",
+      "colPool": "Tirage",
+      "colOutcomes": "Issues (Plage)",
+      "colMeanSpread": "Moyenne (±ET)",
+      "colPeak": "Somme pic",
+      "colBestFor": "Idéal pour",
+      "compare2d6Use": "Monopoly, Catane, Craps, Backgammon, PbtA",
+      "compare1d12Use": "Grande hache, dés de barbare, 1–12 uniforme",
+      "compare3d6Use": "GURPS, Sic Bo, caractéristiques classiques en cloche",
+      "privacyTitle": "Échantillonnage Indépendant Web Crypto et Confidentialité",
+      "privacyBody": "Les deux dés sont tirés indépendamment via crypto.getRandomValues et échantillonnage par rejet sans biais de modulo. Tous les résultats restent dans votre navigateur sans envoi serveur.",
+      "relatedLinksLabel": "Outils associés de dés",
+      "linkThreeDice": "Lancer 3 Dés (Courbe 3d6)",
+      "linkDiceRoller": "Tous les Dés Virtuels (d4–d100)",
+      "linkDndDice": "Dés D&D (d20, 4d6 et plus)"
     }
   },
   "ui": {
@@ -188,9 +348,9 @@
     "name": "Lancer 3 Dés",
     "title": "Lancer 3 Dés en Ligne (3d6)",
     "subtitle": "Lancez trois dés à 6 faces (3d6) en un clic. Affichez chaque dé, la somme de 3 à 18, l’historique, un modificateur optionnel ainsi que la courbe en cloche et la table exacte des 216 issues.",
-    "metaTitle": "Lancer 3 Dés en Ligne (3d6) | Simulateur Gratuit & Probabilités",
-    "metaDescription": "Lancez 3 dés à 6 faces (3d6) gratuitement en ligne. Total instantané de 3 à 18, modificateur, historique et table exacte des 216 combinaisons avec courbe en cloche.",
-    "directAnswer": "Lancer trois dés équilibrés à 6 faces (3d6) produit 6³ = 216 issues équiprobables dont la somme va de 3 à 18 selon une courbe en cloche symétrique. La moyenne exacte est 10,5, les totaux les plus fréquents sont 10 et 11 à 27/216 (12,50 %) chacun, 3 et 18 valent 1/216 (0,46 %) et un brelan (triple) 6/216 (2,78 %).",
+    "metaTitle": "Lancer 3 Dés en Ligne (3d6) | Probabilité 3d6 & Cloche",
+    "metaDescription": "Outil gratuit pour lancer 3 dés (3d6) en ligne : somme de 3 à 18, modificateur, historique et tableau exact de probabilité 3d6 sur 216 combinaisons.",
+    "directAnswer": "Lancer 3 dés à 6 faces (3d6) engendre 6³ = 216 résultats équiprobables allant de 3 à 18 selon une courbe en cloche symétrique. La moyenne exacte est 10,50, les sommets sont 10 et 11 (27/216 = 12,50% chacun), les extrêmes 3 et 18 sortent à 0,46% et les triples à 2,78%.",
     "features": [
       "Préconfiguré sur 3 dés à 6 faces (3d6) avec lancer impartial en un clic via Web Crypto",
       "Affiche chaque face, la somme 3–18 et un modificateur optionnel de -50 à +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "Combien y a-t-il de combinaisons en lançant 3 dés (3d6) ?",
+        "question": "Comment fonctionne la probabilité 3d6 sur 216 issues ?",
         "answer": "Trois dés équilibrés à 6 faces produisent exactement 6 × 6 × 6 = 216 résultats ordonnés équiprobables, pour une somme allant de 3 (1+1+1) à 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 et 11 arrivent ex æquo en tête avec 27 combinaisons sur 216 chacun (exactement 12,50 %, soit 1 sur 8). Ensemble, les totaux de 9 à 12 représentent 104/216 (48,15 %) des lancers."
       },
       {
-        "question": "Quelle est la probabilité de faire un triple (brelan) avec 3 dés ?",
+        "question": "Quelle est la probabilité de triple avec trois dés à 6 faces ?",
         "answer": "Il existe 6 triples (1-1-1 à 6-6-6) sur 216 issues, soit une probabilité exacte de 6/216 = 1/36 (2,78 %). Un triple précis comme 6-6-6 a une chance de 1/216 (0,46 %)."
       },
       {
-        "question": "Quelle est la moyenne de 3d6 et pourquoi obtient-on une courbe en cloche ?",
+        "question": "Pourquoi 3d6 a-t-il une moyenne de 10,5 en courbe en cloche ?",
         "answer": "La moyenne d’un dé à 6 faces est 3,5, donc celle de 3d6 est exactement 10,5. Les valeurs centrales possédant beaucoup plus de décompositions (27 pour 10 ou 11 contre 1 pour 3 ou 18), la distribution dessine une courbe en cloche symétrique."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "GURPS, Hero System, la création de caractéristiques de D&D classique, le Sic Bo, le 421, le Cee-lo et de nombreux jeux de société et JDR utilisent 3d6."
       },
       {
-        "question": "Ce lanceur de 3 dés est-il équitable et confidentiel ?",
+        "question": "Cet outil pour lancer 3 dés est-il équitable et privé ?",
         "answer": "Oui. Chaque dé est tiré indépendamment avec l’API cryptographique Web Crypto de votre navigateur sans biais de modulo, assurant exactement 1/216 par combinaison. Tout tourne en local sans envoi de données."
       }
     ],
     "odds": {
-      "title": "Table des Probabilités et Courbe en Cloche de 3 Dés (3d6)",
+      "title": "Tableau des Probabilités 3d6 et Courbe en Cloche",
       "intro": "Trois dés à 6 faces donnent 6³ = 216 résultats équiprobables sommant de 3 à 18, formant une courbe en cloche symétrique culminant à 10 et 11.",
       "statMostCommonLabel": "Totaux les plus fréquents",
       "statMostCommonDetail": "{ways} chacun ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Autres lanceurs de dés",
       "linkTwoDice": "Lancer 2 Dés (2d6) & Table des 36 Issues",
       "linkDndDice": "Dés D&D (4d6 garder 3, d20 et plus)"
+    },
+    "seoKeywords": {
+      "primary": "lancer 3 dés",
+      "secondary": [
+        "probabilité 3d6",
+        "courbe en cloche",
+        "probabilité de triple",
+        "trois dés à 6 faces"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Chiffres Clés du 3d6 et 216 Combinaisons",
+      "howTo": "Comment Utiliser l’Outil pour Lancer 3 Dés",
+      "useCases": "Jeux Populaires avec 3d6",
+      "faq": "Questions Fréquentes sur la Probabilité 3d6"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "Lancer 5 Dés (5d6 & Yahtzee)",
       "linkDiceRoller": "Lanceur Complet (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "lancer de dés",
+    "secondary": [
+      "dés virtuels",
+      "dés polyédriques",
+      "avantage d20",
+      "modificateur de dé"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Caractéristiques du Lancer de Dés et Probabilités",
+    "howTo": "Comment Utiliser les Dés Virtuels Polyédriques",
+    "useCases": "Utilisations Courantes des Dés Virtuels",
+    "faq": "Questions Fréquentes sur le Lancer de Dés"
+  },
+  "directAnswer": "Ce simulateur de lancer de dés couvre les 7 dés polyédriques standard (d4, d6, d8, d10, d12, d20 et d100), tirant de 1 à 12 dés à la fois avec un modificateur de -50 à +50. Grâce à Web Crypto sans biais, chaque face a exactement 1/n de chance, de 25% au d4 à 1% au d100.",
+  "features": [
+    "Prend en charge les 7 dés polyédriques (d4, d6, d8, d10, d12, d20, d100), de 1 à 12 par tirage",
+    "Modificateur de -50 à +50, mode avantage/désavantage sur d20 et alertes 20 naturel / 1 naturel",
+    "Échantillonnage par rejet via Web Crypto (crypto.getRandomValues) pour des chances exactes 1/n",
+    "Conserve les 10 derniers tirages avec copie en un clic en notation standard (ex. 2d6+3 = 11)",
+    "Exécution 100% locale dans le navigateur sans aucun envoi serveur et affichage mobile soigné"
+  ],
+  "quickFacts": [
+    {
+      "label": "Types de dés",
+      "value": "7 polyédriques (d4–d100)"
+    },
+    {
+      "label": "Dés par tirage",
+      "value": "1 à 12 dés indépendants"
+    },
+    {
+      "label": "Modificateur",
+      "value": "-50 à +50 (ajouté une fois)"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Web Crypto (biais 0%)"
+    }
+  ],
+  "guide": {
+    "title": "Tableau de Probabilités des Dés Polyédriques et Guide",
+    "intro": "Chaque dé polyédrique standard suit une loi uniforme discrète sur toutes ses faces. Comparez ci-dessous moyennes exactes, écarts-types et probabilités par face du d4 au d100.",
+    "statTypesLabel": "Types polyédriques",
+    "statTypesDetail": "7 dés standard de jeu",
+    "statPoolLabel": "Dés par tirage",
+    "statPoolDetail": "1–12 dés simultanés",
+    "statModifierLabel": "Modificateur",
+    "statModifierDetail": "Appliqué une fois au total",
+    "statModesLabel": "Modes du d20",
+    "statModesDetail": "Garder le plus haut ou bas",
+    "tableTitle": "Référence des Dés Polyédriques Standard (d4 à d100)",
+    "colDie": "Dé",
+    "colRange": "Plage",
+    "colSingleFace": "Prob. 1 face",
+    "colMean": "Moyenne",
+    "colStdDev": "Écart-type",
+    "colCommonUse": "Jeux et usages courants",
+    "uses": {
+      "d4": "Dégâts de dague, potions de soin, armes légères",
+      "d6": "Jeux de société (Monopoly, Catane, Yam’s), dégâts",
+      "d8": "Épée longue, rapière, dés de vie de clerc",
+      "d10": "Armes lourdes, dizaines/unités percentiles, WoD",
+      "d12": "Grande hache, dés de barbare, 12 mois",
+      "d20": "Attaques, jets de sauvegarde et compétences D&D",
+      "d100": "L’Appel de Cthulhu, tables de butin et magie sauvage"
+    },
+    "compareTitle": "Dés Virtuels vs Dés D&D vs Générateur de Nombres",
+    "colTool": "Outil",
+    "colDiceRange": "Dés / Plage",
+    "colModes": "Atouts clés",
+    "colBestFor": "Idéal pour",
+    "compareDiceLabel": "Dés Virtuels",
+    "compareDiceModes": "1–12 dés, modificateur -50/+50, avantage/désavantage d20",
+    "compareDiceUse": "Jeux de société, tirages rapides, cours de probabilités",
+    "compareDndLabel": "Dés D&D",
+    "compareDndModes": "Pools mixtes, 4d6 retirer le plus bas, préréglages JDR",
+    "compareDndUse": "Campagnes de JDR, tirage de caractéristiques, dégâts",
+    "compareRngLabel": "Générateur de Nombres",
+    "compareRngModes": "Entiers min–max personnalisés, lots sans doublon",
+    "compareRngUse": "Tirages au sort, plages libres (ex. 1–500) hors dés",
+    "privacyTitle": "Échantillonnage Web Crypto Uniforme et Confidentialité",
+    "privacyBody": "Chaque tirage appelle crypto.getRandomValues avec échantillonnage par rejet au lieu de Math.random, assurant une loi uniforme exacte 1/n de d4 à d100. Tout tourne en local sans envoi serveur.",
+    "relatedLinksLabel": "Outils associés de dés et hasard",
+    "linkD20": "Dé d20 (Avantage et tableau DD)",
+    "linkTwoDice": "2d6 (Tableau des 36 combinaisons)",
+    "linkDndDice": "Simulateur de Dés D&D (4d6 et JDR)",
+    "linkRng": "Générateur de Nombres Aléatoires"
   }
 }

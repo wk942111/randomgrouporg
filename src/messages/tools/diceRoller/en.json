@@ -2,11 +2,11 @@
   "name": "Dice Roller",
   "summary": "Roll virtual dice online: d4, d6, d8, d10, d12, d20 and d100, up to 12 at once, with modifiers and D&D advantage.",
   "meta": {
-    "title": "Dice Roller – Roll a Dice Online (D&D d20, d6 & More)",
-    "description": "Free online dice roller. Roll one die or up to 12 at once: d4, d6, d8, d10, d12, d20 and d100. Add a modifier and roll d20 with advantage for D&D."
+    "title": "Dice Roller Online – Free Virtual & Polyhedral Dice",
+    "description": "Use this free online dice roller to roll 1 to 12 virtual dice from d4 to d100 with instant totals, roll history, and exact polyhedral dice odds."
   },
-  "title": "Dice Roller",
-  "subtitle": "Roll a dice online in one click. Choose d4, d6, d8, d10, d12, d20 or d100, roll up to 12 dice at once, add a modifier and use advantage or disadvantage for D&D.",
+  "title": "Dice Roller Online",
+  "subtitle": "Roll 1 to 12 virtual dice online in one click. Pick d4, d6, d8, d10, d12, d20, or d100, add a modifier from -50 to +50, and use d20 advantage or disadvantage.",
   "howTo": [
     {
       "title": "Choose your dice",
@@ -41,100 +41,245 @@
   ],
   "faq": [
     {
-      "question": "What do d4, d6, d20 and the other dice names mean?",
-      "answer": "The number after the “d” is how many sides the die has: a d6 is a normal six-sided die, a d20 has 20 sides and a d100 gives a number from 1 to 100. “2d6” means rolling two six-sided dice and adding them up."
+      "question": "What do d4, d6, d20, and other polyhedral dice names mean?",
+      "answer": "Polyhedral dice notation puts the number of sides after the letter “d”: a d6 has 6 sides (1–6), a d20 has 20 sides (1–20), and a d100 rolls 1 to 100. Writing “2d6” means rolling two six-sided dice and summing both faces."
     },
     {
-      "question": "How do advantage and disadvantage work?",
-      "answer": "In Dungeons & Dragons 5th edition, advantage means you roll two d20s and keep the higher result, while disadvantage means you keep the lower one. Pick a single d20 and choose the roll mode to roll this way."
+      "question": "How do d20 advantage and disadvantage work?",
+      "answer": "In D&D 5e, d20 advantage rolls two 20-sided dice and keeps the higher value (raising the mean from 10.50 to 13.83), while disadvantage keeps the lower value (mean 7.18). Select 1 d20 and switch the roll mode to use either rule."
     },
     {
-      "question": "What is a natural 20 or a natural 1?",
-      "answer": "A natural 20 is when the d20 itself shows 20 before any modifier is added. In many games it is a critical hit. A natural 1 is the lowest possible roll and often an automatic miss. The dice roller highlights both."
+      "question": "What is a natural 20 or natural 1 on virtual dice?",
+      "answer": "A natural 20 occurs when an unmodified d20 lands on 20 (5% normal chance, 9.75% with advantage), often triggering a critical hit. A natural 1 is the lowest face and often marks an automatic miss; both are highlighted automatically on screen."
     },
     {
-      "question": "How do I add a modifier?",
-      "answer": "Set the “Modifier” field to a number between -50 and +50. It is added once to the total, so 2d6+3 means rolling two six-sided dice and adding 3 to their sum."
+      "question": "How do I apply a dice modifier to a roll?",
+      "answer": "Set the “Modifier” control to any integer from -50 to +50 so the simulator adds it once to the dice sum. For example, 2d6+3 rolls two six-sided dice and adds 3 to their combined total."
     },
     {
-      "question": "Is this online dice roller fair?",
-      "answer": "Yes. Every die uses your browser's secure random number generator without bias, so each face has exactly the same chance of coming up. The result is decided the moment you click, and the animation is only for show."
+      "question": "Is this online virtual dice tool fair and unbiased?",
+      "answer": "Every die is sampled independently via the browser Web Crypto API (crypto.getRandomValues) with rejection sampling to eliminate modulo skew. Each face has an exact 1/n probability, and outcomes are finalized before the visual tumble animation starts."
     },
     {
-      "question": "Is any data uploaded?",
-      "answer": "No. All rolls happen locally in your browser and nothing is sent to a server. Your recent rolls disappear when you close or reload the page."
+      "question": "Are my virtual dice rolls uploaded or stored on a server?",
+      "answer": "No roll data is ever sent to a server because the generator executes 100% locally in your browser tab. Your last 10 rolls remain in temporary memory and clear automatically when you reload or close the page."
     }
   ],
   "d20": {
     "name": "d20 Dice Roller",
-    "title": "d20 Dice Roller",
-    "subtitle": "Roll a d20 online with one click. Add your modifier, roll with advantage or disadvantage, and see natural 20s and natural 1s at a glance.",
-    "metaTitle": "d20 Dice Roller | Roll a 20-Sided Die Online",
-    "metaDescription": "Free d20 dice roller. Roll a 20-sided die online, add a modifier, use advantage or disadvantage for D&D, and spot natural 20s and natural 1s right away.",
+    "title": "d20 Dice Roller Online",
+    "subtitle": "Roll a 20-sided die (1–20) online in one click. Add modifiers from -50 to +50, toggle advantage or disadvantage, and spot natural 20s and natural 1s immediately.",
+    "metaTitle": "d20 Dice Roller Online | Roll a d20 with Advantage",
+    "metaDescription": "Use this free d20 dice roller to roll a d20 online with d20 advantage or disadvantage, optional modifiers, instant roll history, and exact DC odds.",
+    "seoKeywords": {
+      "primary": "d20 dice roller",
+      "secondary": [
+        "roll a d20",
+        "d20 advantage",
+        "natural 20 odds",
+        "20-sided die"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "20-Sided Die Specs & Advantage Math",
+      "howTo": "How to Use the d20 Dice Roller",
+      "useCases": "Popular Tabletop Uses for a 20-Sided Die",
+      "faq": "d20 Advantage & Probability FAQ"
+    },
+    "directAnswer": "A d20 dice roller draws a uniform integer from 1 to 20 where every face has an exact 1/20 (5%) probability and a mean of 10.50. Rolling two d20s with advantage raises the average to 13.83 and natural 20 odds to 9.75%, while disadvantage lowers the average to 7.18 and natural 20 odds to 0.25%.",
+    "features": [
+      "Pre-loaded single 20-sided die (1d20) powered by unbiased browser Web Crypto",
+      "One-click Normal, Advantage (2d20 keep higher), and Disadvantage (2d20 keep lower) modes",
+      "Supports modifiers from -50 to +50 and highlights Natural 20 and Natural 1 rolls",
+      "Includes an exact DC/AC probability table comparing Normal, Advantage, and Disadvantage",
+      "Runs 100% locally in your browser with last-10 roll history and zero data uploads"
+    ],
+    "quickFacts": [
+      {
+        "label": "Outcome range",
+        "value": "1 to 20 (5% per face)"
+      },
+      {
+        "label": "Normal mean & SD",
+        "value": "10.50 mean · σ = 5.77"
+      },
+      {
+        "label": "Advantage math",
+        "value": "13.83 avg · Nat 20 = 9.75%"
+      },
+      {
+        "label": "Disadvantage math",
+        "value": "7.18 avg · Nat 1 = 9.75%"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Click “Roll Dice” immediately",
+        "description": "A single 20-sided die (1d20) is pre-selected on load. Click “Roll Dice” to roll a d20 right away and see your raw face value plus final total."
+      },
+      {
+        "title": "Set a modifier or Advantage mode",
+        "description": "Enter a modifier from -50 to +50 for attack bonuses or saving throws, and switch between Normal, Advantage, or Disadvantage while keeping dice count at 1."
+      },
+      {
+        "title": "Review history or copy notation",
+        "description": "Your last 10 d20 rolls remain visible on screen, including kept and dropped dice. Click “Copy result” to share in VTT chat or “Reset” to restore 1d20."
+      }
+    ],
     "faq": [
       {
-        "question": "What are the chances of rolling a natural 20?",
-        "answer": "One roll of a fair d20 has a 1 in 20 chance, or 5%. With advantage you roll two dice and keep the higher one, so the chance rises to 9.75%. With disadvantage it drops to 0.25%."
+        "question": "What are the natural 20 odds on a fair d20?",
+        "answer": "A single fair d20 has an exact 1/20 (5.00%) chance of landing on a natural 20. Rolling with advantage checks two independent d20s and raises natural 20 odds to 39/400 (9.75%), whereas disadvantage drops the probability to 1/400 (0.25%)."
       },
       {
-        "question": "What is the average roll on a d20?",
-        "answer": "The average of a single d20 is 10.5. With advantage the average is about 13.8, and with disadvantage it is about 7.2."
+        "question": "How much does d20 advantage improve a check?",
+        "answer": "Rolling with d20 advantage lifts the expected mean from 10.50 to 13.825 (+3.325 average gain). Near middle targets like DC 11, advantage boosts success from 50.00% to 75.00%—a +25 percentage point jump equal to a +5 flat bonus."
       },
       {
-        "question": "How do I roll a d20 with advantage?",
-        "answer": "Keep the number of dice at 1, choose “Advantage” as the roll mode and click “Roll Dice”. The tool rolls two d20s, keeps the higher one and adds your modifier once. “Disadvantage” works the same way but keeps the lower roll."
+        "question": "How do I roll a d20 with advantage or disadvantage here?",
+        "answer": "Keep the dice count at 1, choose “Advantage” or “Disadvantage” under Roll mode, and click “Roll Dice”. Two independent d20s are drawn with the discarded die dimmed, and your modifier is added once."
       },
       {
-        "question": "Is this virtual d20 fair?",
-        "answer": "Yes. Each roll uses your browser's secure random number generator, so every number from 1 to 20 is equally likely. Rolls happen on your device and are not uploaded."
+        "question": "What is the average and standard deviation of a 20-sided die?",
+        "answer": "A standard 20-sided die has an exact arithmetic mean of 10.50 and a standard deviation of 5.77. Because every integer from 1 to 20 is equally likely at 5%, each +1 modifier shifts success odds by exactly 5% until hitting 5% or 95%."
+      },
+      {
+        "question": "Which tabletop games rely on a d20 dice roller?",
+        "answer": "Dungeons & Dragons (5e and classic editions), Pathfinder, Starfinder, Mutants & Masterminds, and Star Wars d20 all use a 20-sided die as their primary resolution mechanic for attack rolls, initiative, ability checks, and saving throws."
+      },
+      {
+        "question": "Is this online 20-sided die fair and browser-local?",
+        "answer": "Every roll draws from the browser Web Crypto API (crypto.getRandomValues) with rejection sampling to eliminate modulo bias, ensuring all 20 faces share an exact 5% probability. All rolls run locally on your device with zero server uploads."
       }
-    ]
+    ],
+    "guide": {
+      "title": "d20 Probability Table: Normal, Advantage & Disadvantage",
+      "intro": "This d20 dice roller gives every face from 1 to 20 a flat 5% chance, while advantage (2d20 keep higher) and disadvantage (2d20 keep lower) dramatically bend target DC success rates.",
+      "statNormalLabel": "Normal mean",
+      "statNormalDetail": "Flat 5% per face (1–20)",
+      "statAdvLabel": "Advantage mean",
+      "statAdvDetail": "Exact 13.825 (+3.325 avg)",
+      "statDisLabel": "Disadvantage mean",
+      "statDisDetail": "Exact 7.175 (−3.325 avg)",
+      "statCritLabel": "Nat 20 (Norm / Adv)",
+      "statCritDetail": "1/20 normal · 39/400 adv",
+      "dcTableTitle": "Target Roll (DC / AC) Exact Success Probability",
+      "colTarget": "Need (d20)",
+      "colNormal": "Normal (1d20)",
+      "colAdvantage": "Advantage",
+      "colDisadvantage": "Disadvantage",
+      "colAdvGain": "Adv Gain",
+      "dcNote": "Exact formulas across 400 ordered pairs: Normal = (21 − k)/20, Advantage = 1 − ((k − 1)/20)², Disadvantage = ((21 − k)/20)². Advantage gives its largest +25.00% boost at target ≥ 11.",
+      "compareTitle": "d20 vs 3d6 vs d100 RPG Systems",
+      "colSystem": "System",
+      "colRangeSteps": "Range & distribution",
+      "colMeanSpread": "Mean (±SD)",
+      "colBestFor": "Best used for",
+      "compareD20Steps": "1–20 flat uniform (5% steps)",
+      "compareD20Use": "D&D 5e, Pathfinder attacks, saves, swingy heroic checks",
+      "compare3d6Steps": "3–18 symmetric bell curve",
+      "compare3d6Use": "GURPS, Hero System, consistent mid-range skill tests",
+      "compareD100Steps": "1–100 flat uniform (1% steps)",
+      "compareD100Use": "Call of Cthulhu, Warhammer RPG, granular percentile checks",
+      "privacyTitle": "Unbiased Web Crypto Sampling & Zero-Upload Privacy",
+      "privacyBody": "Both normal and advantage/disadvantage rolls call crypto.getRandomValues with rejection sampling so every face 1–20 has an exact 1/20 probability. All results stay inside your browser tab with zero server tracking or uploads.",
+      "relatedLinksLabel": "Related tabletop & dice tools",
+      "linkDndDice": "D&D Tabletop Roller (d4–d100)",
+      "linkD100": "d100 Percentile Die (1–100)",
+      "linkDndStat": "D&D Stat Roller (4d6 Drop Lowest)",
+      "linkDiceRoller": "All-in-One Virtual Dice (d4–d100)"
+    }
   },
   "twoDice": {
     "name": "2 Dice Roller",
-    "title": "Roll 2 Dice Online (2d6)",
-    "subtitle": "Roll two 6-sided dice online in one click. See each die, their sum from 2 to 12, recent roll history, and the exact 2d6 probability table.",
-    "metaTitle": "Roll 2 Dice Online | Free 2d6 Virtual Dice Roller",
-    "metaDescription": "Roll 2 six-sided dice (2d6) online for free. Instant total from 2 to 12, roll history, optional modifier, and full 2d6 odds chart for board games.",
+    "title": "2 Dice Roller Online (2d6)",
+    "subtitle": "Roll two 6-sided dice (2d6) online in one click. See each die face, their 2–12 sum, roll history, optional modifier, and the complete 36-outcome 2d6 probability chart.",
+    "metaTitle": "2 Dice Roller Online | Free 2d6 Probability & Odds",
+    "metaDescription": "Use this free 2 dice roller to roll 2 dice (2d6) online with instant 2–12 totals, optional modifiers, roll history, and an exact 2d6 probability chart.",
+    "seoKeywords": {
+      "primary": "2 dice roller",
+      "secondary": [
+        "2d6 probability",
+        "roll 2 dice",
+        "doubles odds",
+        "two 6-sided dice"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "2d6 Specs & 36-Outcome Summary",
+      "howTo": "How to Use the 2 Dice Roller",
+      "useCases": "Popular Board Games for 2d6 Dice",
+      "faq": "2d6 Probability & Doubles FAQ"
+    },
+    "directAnswer": "A 2 dice roller rolls two fair 6-sided dice (2d6) across 6² = 36 equally likely ordered outcomes summing from 2 to 12. The exact average and peak total is 7 at 6/36 (16.67%), extremes 2 and 12 each occur at 1/36 (2.78%), and doubles occur in 6/36 (16.67%) of rolls.",
+    "features": [
+      "Pre-configured for two 6-sided dice (2d6) using unbiased browser Web Crypto",
+      "Displays both individual die faces, 2–12 combined total, and optional -50 to +50 modifier",
+      "Tracks your last 10 rolls on screen with one-click standard dice notation copy",
+      "Includes the full 36-combination 2d6 probability table with exact fractions and percentages",
+      "Compares 2d6, 1d12, and 3d6 distributions locally in your browser with zero data uploads"
+    ],
+    "quickFacts": [
+      {
+        "label": "Total outcomes",
+        "value": "36 (6² ordered pairs)"
+      },
+      {
+        "label": "Most common sum",
+        "value": "7 (6/36 = 16.67%)"
+      },
+      {
+        "label": "Exact mean & SD",
+        "value": "7.00 mean · σ = 2.42"
+      },
+      {
+        "label": "Doubles chance",
+        "value": "6/36 (16.67% · 1 in 6)"
+      }
+    ],
     "howTo": [
       {
         "title": "Click “Roll Dice” right away",
-        "description": "Two standard six-sided dice (2d6) are already selected. Click “Roll Dice” to tumble both dice and see each face along with their combined sum."
+        "description": "Two standard six-sided dice (2d6) are pre-selected on load. Click “Roll Dice” to tumble both dice and view each face alongside their 2–12 sum."
       },
       {
         "title": "Add a modifier if needed",
-        "description": "Need 2d6+3 for a tabletop RPG or house rule? Adjust the “Modifier” field from -50 to +50, or switch the count or die type anytime."
+        "description": "Need 2d6+3 for Powered by the Apocalypse, Traveller, or greatsword damage? Adjust “Modifier” from -50 to +50, or change count and sides anytime."
       },
       {
-        "title": "Check history or copy a roll",
-        "description": "Your last 10 rolls are saved on screen so you can track streaks. Click “Copy result” to share a roll in chat, or “Reset” to start fresh with 2d6."
+        "title": "Check history or copy notation",
+        "description": "Your last 10 rolls stay visible on screen to track streaks. Click “Copy result” to paste into chat, or click “Reset” to restore the default 2d6 setup."
       }
     ],
     "faq": [
       {
-        "question": "Why is 7 the most common total when rolling 2 dice?",
-        "answer": "Two six-sided dice produce 36 equally likely outcomes (6 × 6). Six of those pairs add up to 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), giving 7 a 6/36 (16.67%) chance—more than any other total."
+        "question": "How does 2d6 probability make 7 the most common total?",
+        "answer": "Two fair six-sided dice produce 36 equally likely ordered pairs (6 × 6), and six of them sum to 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1). That gives 7 an exact 6/36 (16.67%) probability—higher than 6 and 8 (5/36 = 13.89% each) or 2 and 12 (1/36 = 2.78%)."
       },
       {
-        "question": "What are the odds of rolling doubles with 2 dice?",
-        "answer": "There are 6 ways to roll doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) out of 36 outcomes, so the probability of rolling any double is 6/36, or 1 in 6 (16.67%). Any specific double such as snake eyes (1+1) or boxcars (6+6) has a 1/36 (2.78%) chance."
+        "question": "What are the doubles odds when you roll 2 dice?",
+        "answer": "Rolling doubles (1+1, 2+2, 3+3, 4+4, 5+5, or 6+6) happens in exactly 6 out of 36 outcomes, giving an exact 6/36 = 1/6 (16.67%) probability. Any specific double such as snake eyes (1+1) or boxcars (6+6) occurs at 1/36 (2.78%)."
       },
       {
-        "question": "What is the average total of 2d6?",
-        "answer": "The average roll of a single six-sided die is 3.5, so the average sum of two six-sided dice is exactly 7. Totals cluster symmetrically around 7, with 6 and 8 next most common at 5/36 (13.89%) each."
+        "question": "What is the average and spread of two 6-sided dice?",
+        "answer": "Each fair 6-sided die averages 3.50, so two 6-sided dice average exactly 7.00 with a standard deviation of 2.42. Sums from 5 through 9 account for 24/36 (66.67%) of all rolls, forming a symmetric triangle distribution."
       },
       {
-        "question": "Which games use 2 six-sided dice?",
-        "answer": "Rolling 2d6 is used in Monopoly, Catan, Backgammon, Craps, Shut the Box, and tabletop RPGs such as Powered by the Apocalypse (PbtA), Traveller, and greatsword damage in D&D."
+        "question": "Why do games use a 2 dice roller (2d6) instead of 1d12?",
+        "answer": "Rolling 2d6 clusters outcomes near 7 (16.67%) while keeping extremes 2 and 12 rare (2.78% each), whereas 1d12 gives every number 1–12 a flat 8.33% chance. Board games like Catan and Monopoly rely on that peak for resource balance."
       },
       {
-        "question": "Is this 2 dice roller fair and private?",
-        "answer": "Yes. Both dice are rolled independently using your browser’s secure random number generator without bias, so every one of the 36 pairs has an equal 1/36 chance. Everything runs locally on your device and nothing is uploaded."
+        "question": "Which tabletop games use two 6-sided dice?",
+        "answer": "Monopoly, Catan, Backgammon, Craps, Shut the Box, Powered by the Apocalypse (PbtA) RPGs, Traveller, and D&D greatsword damage rolls all use 2d6 as their core mechanic."
+      },
+      {
+        "question": "Is this online 2 dice roller fair and private?",
+        "answer": "Both dice are drawn independently via the browser Web Crypto API (crypto.getRandomValues) using unbiased rejection sampling, so every one of the 36 pairs has an exact 1/36 chance. Everything executes locally in your browser with zero server uploads."
       }
     ],
     "odds": {
-      "title": "2 Dice (2d6) Probability Chart",
-      "intro": "Each die has 6 equally likely faces, creating 36 possible combinations. Totals near 7 appear far more often than extreme totals like 2 or 12.",
+      "title": "2 Dice (2d6) Probability Chart & Comparison",
+      "intro": "Each die has 6 equally likely faces, creating 36 ordered combinations from 2 to 12. Totals near 7 appear six times as often as extreme totals like 2 or 12.",
       "statMostCommonLabel": "Most common total",
       "statMostCommonDetail": "{ways} ways ({percent})",
       "statDoublesLabel": "Chance of doubles",
@@ -145,7 +290,22 @@
       "colWays": "Ways",
       "colProbability": "Probability",
       "colCombinations": "Combinations",
-      "doublesNote": "Doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) occur in 6 out of 36 rolls ({percent}), or 1 in 6."
+      "doublesNote": "Doubles (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) occur in 6 out of 36 rolls ({percent}), or 1 in 6.",
+      "compareTitle": "2d6 vs 1d12 vs 3d6 Comparison",
+      "colPool": "Dice pool",
+      "colOutcomes": "Outcomes (Range)",
+      "colMeanSpread": "Mean (±SD)",
+      "colPeak": "Peak sum(s)",
+      "colBestFor": "Best used for",
+      "compare2d6Use": "Monopoly, Catan, Craps, Backgammon, PbtA checks",
+      "compare1d12Use": "Greataxe damage, barbarian hit dice, flat 1–12 draws",
+      "compare3d6Use": "GURPS, Sic Bo, classic RPG stats, sharper bell curve",
+      "privacyTitle": "Independent Web Crypto Sampling & Zero-Upload Privacy",
+      "privacyBody": "Both dice are sampled independently via Web Crypto (crypto.getRandomValues) with unbiased rejection sampling so all 36 pairs share an exact 1/36 probability. All rolls stay locally in your browser with zero uploads.",
+      "relatedLinksLabel": "Related dice rollers",
+      "linkThreeDice": "3 Dice Roller (3d6 Bell Curve)",
+      "linkDiceRoller": "All-in-One Dice Roller (d4–d100)",
+      "linkDndDice": "D&D Dice Roller (d20, 4d6 & More)"
     }
   },
   "ui": {
@@ -186,11 +346,11 @@
   },
   "threeDice": {
     "name": "3 Dice Roller",
-    "title": "Roll 3 Dice Online (3d6)",
+    "title": "3 Dice Roller Online (3d6)",
     "subtitle": "Roll three 6-sided dice online in one click. See each die face, their 3–18 total, roll history, optional modifier, and the exact 216-outcome 3d6 bell curve chart.",
-    "metaTitle": "Roll 3 Dice Online | Free 3d6 Virtual Dice Roller & Odds",
-    "metaDescription": "Roll 3 six-sided dice (3d6) online for free. Instant 3–18 sum, optional modifier, roll history, and exact 216-combination 3d6 probability chart and bell curve.",
-    "directAnswer": "Rolling three fair 6-sided dice (3d6) yields 6³ = 216 equally likely outcomes summing from 3 to 18 along a symmetric bell curve. The exact average is 10.5, the most common totals are 10 and 11 at 27/216 (12.50%) each, extremes 3 and 18 occur at 1/216 (0.46%), and triples appear at 6/216 (2.78%).",
+    "metaTitle": "3 Dice Roller Online | Free 3d6 Probability & Odds",
+    "metaDescription": "Use this free 3 dice roller to roll 3 dice (3d6) online with instant 3–18 totals, optional modifiers, roll history, and an exact 3d6 probability chart.",
+    "directAnswer": "A 3 dice roller rolls three fair 6-sided dice (3d6) across 6³ = 216 equally likely outcomes summing from 3 to 18 along a symmetric bell curve. The exact average is 10.50, peak sums 10 and 11 occur at 27/216 (12.50%) each, extremes 3 and 18 occur at 0.46%, and triples appear at 2.78%.",
     "features": [
       "Pre-configured for 3 six-sided dice (3d6) with instant one-click rolling via Web Crypto",
       "Displays all three individual die faces, combined 3–18 sum, and optional -50 to +50 modifier",
@@ -232,19 +392,19 @@
     ],
     "faq": [
       {
-        "question": "How many total outcomes are there when rolling 3 dice (3d6)?",
+        "question": "How does 3d6 probability work across 216 outcomes?",
         "answer": "Three fair six-sided dice produce exactly 6 × 6 × 6 = 216 equally likely ordered outcomes, creating sums from 3 (1+1+1) to 18 (6+6+6)."
       },
       {
-        "question": "What are the most common totals when rolling 3 dice?",
+        "question": "What are the most common sums when you roll 3 dice?",
         "answer": "10 and 11 tie as the most common 3d6 totals, with 27 combinations out of 216 each (exactly 12.50%, or 1 in 8). Together, totals from 9 to 12 account for 104/216 (48.15%) of all rolls."
       },
       {
-        "question": "What is the probability of rolling triples (three of a kind) on 3d6?",
+        "question": "What are the triples odds on a 3d6 roll?",
         "answer": "There are 6 triples (1-1-1, 2-2-2, 3-3-3, 4-4-4, 5-5-5, 6-6-6) out of 216 outcomes, giving an exact probability of 6/216 = 1/36 (2.78%). Any single specific triple such as 6-6-6 or 1-1-1 has a 1/216 (0.46%) chance."
       },
       {
-        "question": "What is the average sum of 3d6 and why does it form a bell curve?",
+        "question": "Why does 3d6 form a symmetric 3d6 bell curve averaging 10.5?",
         "answer": "Each fair d6 averages 3.5, so 3d6 averages exactly 10.5. Because middle totals can be built in far more ways than extreme totals (27 ways for 10 or 11 vs. 1 way for 3 or 18), summing three independent dice produces a sharp, symmetric bell curve."
       },
       {
@@ -252,8 +412,8 @@
         "answer": "3d6 is the core roll in GURPS, Hero System, classic D&D ability score generation, Dragon Age / Modern AGE, Sic Bo (Tai Sai), Cee-lo, Farkle variants, and many tabletop RPG skill and damage checks."
       },
       {
-        "question": "Is this 3 dice roller truly fair and private?",
-        "answer": "Yes. Each die is rolled independently using your browser’s cryptographically secure Web Crypto generator without modulo bias, so all 216 outcomes have an exact 1/216 chance. Everything runs locally and no data is uploaded."
+        "question": "Is this online 3 dice roller fair and browser-local?",
+        "answer": "Every die in this 3 dice roller is sampled independently via the browser Web Crypto API (crypto.getRandomValues) without modulo bias, so all 216 outcomes have an exact 1/216 chance. Everything runs locally on your device with zero uploads."
       }
     ],
     "odds": {
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Related dice rollers",
       "linkTwoDice": "Roll 2 Dice (2d6) & 36-Outcome Chart",
       "linkDndDice": "D&D Dice Roller (4d6 drop lowest, d20 & more)"
+    },
+    "seoKeywords": {
+      "primary": "3 dice roller",
+      "secondary": [
+        "3d6 probability",
+        "3d6 bell curve",
+        "triples odds",
+        "roll 3 dice"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "3d6 Specs & 216-Outcome Summary",
+      "howTo": "How to Use the 3 Dice Roller",
+      "useCases": "Popular Games for Rolling 3 Dice",
+      "faq": "3d6 Probability & Bell Curve FAQ"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "5 Dice Roller (5d6 & Yahtzee Odds)",
       "linkDiceRoller": "All-in-One Dice Roller (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "dice roller",
+    "secondary": [
+      "virtual dice",
+      "polyhedral dice",
+      "d20 advantage",
+      "dice modifier"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Online Dice Roller Specs at a Glance",
+    "howTo": "How to Use Virtual Polyhedral Dice",
+    "useCases": "Popular Uses for Virtual Dice",
+    "faq": "Dice Roller & Polyhedral Dice FAQ"
+  },
+  "directAnswer": "An online dice roller simulates 7 standard polyhedral dice—d4, d6, d8, d10, d12, d20, and d100—rolling 1 to 12 dice at once with modifiers from -50 to +50. Powered by browser Web Crypto without modulo bias, every face has an exact 1/n probability, from 25% on a d4 to 1% on a d100.",
+  "features": [
+    "Supports all 7 standard polyhedral dice (d4, d6, d8, d10, d12, d20, d100) from 1 to 12 dice per roll",
+    "Built-in modifier from -50 to +50 plus single-d20 advantage, disadvantage, and Natural 20 / 1 badges",
+    "Uses browser Web Crypto (crypto.getRandomValues) with unbiased rejection sampling for exact 1/n odds",
+    "Keeps your last 10 rolls on screen with one-click standard dice notation copy (e.g., 2d6+3 = 11)",
+    "Runs 100% locally inside your browser with zero server uploads and instant mobile support"
+  ],
+  "quickFacts": [
+    {
+      "label": "Dice types",
+      "value": "7 polyhedral (d4–d100)"
+    },
+    {
+      "label": "Dice per roll",
+      "value": "1 to 12 independent dice"
+    },
+    {
+      "label": "Modifier range",
+      "value": "-50 to +50 (added once)"
+    },
+    {
+      "label": "Random engine",
+      "value": "Web Crypto (0% modulo bias)"
+    }
+  ],
+  "guide": {
+    "title": "Polyhedral Dice Probability Table & Tool Guide",
+    "intro": "Every standard polyhedral die generates a flat uniform distribution across its faces. Use this reference table to compare expected averages, standard deviations, and single-face probabilities across all 7 dice types.",
+    "statTypesLabel": "Polyhedral types",
+    "statTypesDetail": "7 standard tabletop dice",
+    "statPoolLabel": "Dice per roll",
+    "statPoolDetail": "1–12 dice rolled together",
+    "statModifierLabel": "Modifier range",
+    "statModifierDetail": "Applied once to total",
+    "statModesLabel": "Single d20 modes",
+    "statModesDetail": "Keep higher or lower",
+    "tableTitle": "Standard Polyhedral Dice Reference (d4 to d100)",
+    "colDie": "Die",
+    "colRange": "Range",
+    "colSingleFace": "1-Face Odds",
+    "colMean": "Mean",
+    "colStdDev": "Std Dev",
+    "colCommonUse": "Common games & uses",
+    "uses": {
+      "d4": "Dagger damage, healing potions, light RPG weapons",
+      "d6": "Board games (Monopoly, Catan, Yahtzee), RPG damage",
+      "d8": "Longsword & rapier damage, cleric hit dice",
+      "d10": "Heavy weapons, percentile tens/units, World of Darkness",
+      "d12": "Greataxe damage, barbarian hit dice, 12-month picks",
+      "d20": "D&D & Pathfinder attacks, saves, and skill checks",
+      "d100": "Call of Cthulhu, BRP skills, wild magic & loot tables"
+    },
+    "compareTitle": "Standard Virtual Dice vs D&D Tabletop Tool vs Number Generator",
+    "colTool": "Tool",
+    "colDiceRange": "Dice / Range",
+    "colModes": "Key features",
+    "colBestFor": "Best used for",
+    "compareDiceLabel": "Virtual Dice",
+    "compareDiceModes": "1–12 dice, -50/+50 modifier, single d20 Adv/Dis",
+    "compareDiceUse": "Board games, quick tabletop rolls, classroom probability",
+    "compareDndLabel": "D&D Tabletop",
+    "compareDndModes": "Multi-die pools, 4d6 drop lowest, RPG presets",
+    "compareDndUse": "Full D&D campaigns, stat generation, complex damage",
+    "compareRngLabel": "Random Number Generator",
+    "compareRngModes": "Custom min–max integers, bulk draws, no duplicates",
+    "compareRngUse": "Raffles, custom ranges (e.g. 1–500), non-dice draws",
+    "privacyTitle": "Web Crypto Uniform Sampling & Zero-Upload Privacy",
+    "privacyBody": "Each die draw uses crypto.getRandomValues with unbiased rejection sampling instead of Math.random, guaranteeing uniform 1/n probabilities across d4 through d100. All rolls and history run locally in your browser with zero server uploads.",
+    "relatedLinksLabel": "Related dice & random tools",
+    "linkD20": "d20 Virtual Die (Advantage & DC Table)",
+    "linkTwoDice": "2d6 Pair & 36-Outcome Chart",
+    "linkDndDice": "D&D 5e Tabletop Roller (4d6 & Pools)",
+    "linkRng": "Random Number Generator"
   }
 }

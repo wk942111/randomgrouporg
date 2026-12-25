@@ -2,11 +2,11 @@
   "name": "Rzut Kostką Online",
   "summary": "Rzucaj wirtualnymi kośćmi online: k4, k6, k8, k10, k12, k20 i k100, do 12 naraz, z modyfikatorem i ułatwieniem z D&D.",
   "meta": {
-    "title": "Rzut Kostką Online – Wirtualna Kostka (D&D k20, k6)",
-    "description": "Darmowy rzut kostką online: od 1 do 12 kości naraz, d4, d6, d8, d10, d12, d20 i d100. Dodaj modyfikator i rzucaj k20 z ułatwieniem lub utrudnieniem w D&D."
+    "title": "Rzut Kostką Online – Wirtualne Kości Wielościenne",
+    "description": "Darmowy symulator rzut kostką online (d4–d100): rzucaj od 1 do 12 wirtualne kości z tabelą szans dla kości wielościenne, historią i trybem D&D."
   },
   "title": "Rzut Kostką Online",
-  "subtitle": "Rzuć kostką online jednym kliknięciem. Wybierz d4, d6, d8, d10, d12, d20 lub d100, rzucaj do 12 kośćmi naraz, dodaj modyfikator i korzystaj z ułatwienia lub utrudnienia w D&D.",
+  "subtitle": "Rzuć od 1 do 12 wirtualnych kości jednym kliknięciem. Wybierz d4, d6, d8, d10, d12, d20 lub d100, dodaj modyfikator od -50 do +50 i użyj ułatwienia lub utrudnienia dla d20.",
   "howTo": [
     {
       "title": "Wybierz kości",
@@ -41,111 +41,271 @@
   ],
   "faq": [
     {
-      "question": "Co oznaczają d4, d6, d20 i inne nazwy kości?",
-      "answer": "Liczba po literze „d” (po polsku często „k”) oznacza liczbę ścianek: d6 to zwykła sześcienna kostka, d20 ma 20 ścianek, a d100 daje liczbę od 1 do 100. „2d6” to rzut dwiema kostkami sześciennymi i zsumowanie wyników."
+      "question": "Co oznaczają d4, d6, d20 i nazwy kości wielościenne?",
+      "answer": "W zapisie kości wielościennych liczba po „d” (lub „k”) oznacza liczbę ścianek: d6 to sześcienna kostka (16,67% na ściankę), d20 ma 20 ścianek (5%), a d100 losuje 1–100 (1%). Zapis „2d6” oznacza rzut dwiema kostkami d6 i zsumowanie oczek."
     },
     {
-      "question": "Jak działa ułatwienie i utrudnienie?",
-      "answer": "W Dungeons & Dragons 5. edycji przy ułatwieniu rzucasz dwiema k20 i bierzesz wyższy wynik, a przy utrudnieniu niższy. Ustaw jedną kość d20 i wybierz tryb rzutu, aby rzucać w ten sposób."
+      "question": "Jak działają ułatwienie k20 i utrudnienie w D&D?",
+      "answer": "W D&D 5e ułatwienie k20 rzuca dwiema kostkami 20-ściennymi i zachowuje wyższy wynik (średnia rośnie z 10,50 do 13,83), a utrudnienie niższy (średnia 7,18). Ustaw 1 kostkę d20, aby wybrać tryb."
     },
     {
-      "question": "Co to jest naturalna 20 i naturalna 1?",
-      "answer": "Naturalna 20 to sytuacja, gdy sama kość k20 pokazuje 20, zanim dodasz modyfikator. W wielu grach oznacza to trafienie krytyczne. Naturalna 1 to najniższy możliwy wynik i często automatyczna porażka. Narzędzie wyróżnia oba przypadki."
+      "question": "Czym jest naturalna 20 lub naturalna 1 na wirtualne kości?",
+      "answer": "Naturalna 20 pojawia się, gdy sama kostka d20 wskaże 20 bez modyfikatora (5% normalnie, 9,75% z ułatwieniem), zwykle jako trafienie krytyczne. Naturalna 1 to najniższy wynik; oba są automatycznie wyróżniane."
     },
     {
-      "question": "Jak dodać modyfikator?",
-      "answer": "Wpisz w polu „Modyfikator” liczbę od -50 do +50. Jest ona dodawana do sumy tylko raz, więc 2d6+3 oznacza rzut dwiema kostkami sześciennymi i dodanie 3 do wyniku."
+      "question": "Jak dodać modyfikator rzutu do wyniku kości?",
+      "answer": "W polu „Modyfikator” wpisz liczbę całkowitą od -50 do +50, która zostanie dodana raz do sumy oczek. Przykładowo 2d6+3 rzuca dwiema kostkami sześciościennymi i dodaje 3 do wyniku."
     },
     {
-      "question": "Czy ten rzut kostką online jest uczciwy?",
-      "answer": "Tak. Każda kość korzysta z bezpiecznego generatora liczb losowych w przeglądarce, bez przekłamań, więc każda ścianka ma dokładnie taką samą szansę. Wynik jest ustalany w chwili kliknięcia, a animacja służy tylko efektowi."
+      "question": "Czy ten symulator rzut kostką online jest uczciwy?",
+      "answer": "Każda kostka losowana jest niezależnie przez Web Crypto (crypto.getRandomValues) z próbkowaniem odrzucającym, co daje każdej ściance dokładnie 1/n szansy. Wynik ustala się w chwili kliknięcia."
     },
     {
-      "question": "Czy jakieś dane są wysyłane?",
-      "answer": "Nie. Wszystkie rzuty odbywają się w Twojej przeglądarce i nic nie trafia na serwer. Ostatnie rzuty znikają po zamknięciu lub odświeżeniu strony."
+      "question": "Czy rzuty wirtualne kości są wysyłane na serwer?",
+      "answer": "Żadne dane nie opuszczają urządzenia, ponieważ całość działa lokalnie w przeglądarce. Historia 10 ostatnich rzutów znika automatycznie po zamknięciu lub odświeżeniu karty."
     }
   ],
   "d20": {
     "name": "Kostka k20",
-    "title": "Rzut Kostką k20 Online (d20)",
-    "subtitle": "Rzuć kością k20 jednym kliknięciem. Dodaj modyfikator, rzucaj z ułatwieniem lub utrudnieniem i od razu zobacz naturalną 20 lub 1.",
-    "metaTitle": "Rzut k20 Online | Kostka 20-ścienna (d20)",
-    "metaDescription": "Darmowy rzut k20 online: kostka 20-ścienna jednym kliknięciem, modyfikator, ułatwienie i utrudnienie w D&D oraz wyróżnione naturalne 20 i 1. Bez rejestracji.",
-    "faq": [
+    "title": "Kostka k20 Online (20-Ścienna)",
+    "subtitle": "Rzuć kością 20-ścienną (1–20) jednym kliknięciem. Dodaj modyfikator od -50 do +50, włącz ułatwienie lub utrudnienie i sprawdź dokładną tabelę szans ST.",
+    "metaTitle": "Kostka k20 Online | Kość 20-Ścienna z Ułatwieniem",
+    "metaDescription": "Darmowa kostka k20 online: rzuć kość 20-ścienną z ułatwienie k20 lub utrudnieniem, modyfikatorem, historią rzutów i dokładną tabelą prawdopodobieństwa ST.",
+    "seoKeywords": {
+      "primary": "kostka k20",
+      "secondary": [
+        "kość 20-ścienna",
+        "ułatwienie k20",
+        "naturalna 20",
+        "tabela st"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Parametry Kości 20-Ściennej i Matematyka Ułatwienia",
+      "howTo": "Jak rzucać k20 Online z Ułatwieniem",
+      "useCases": "Popularne testy RPG dla Kości 20-Ściennej",
+      "faq": "Pytania o Ułatwienie k20 i Prawdopodobieństwo"
+    },
+    "directAnswer": "Kostka k20 losuje równomierną liczbę całkowitą od 1 do 20, gdzie każda ścianka ma dokładnie 1/20 (5%) szansy przy średniej 10,50. Ułatwienie na dwóch k20 podnosi średnią do 13,83, a szansę na naturalną 20 do 9,75%, podczas gdy utrudnienie obniża je do 7,18 i 0,25%.",
+    "features": [
+      "Pojedyncza kość 20-ścienna (1d20) wstępnie wybrana z bezpiecznym Web Crypto",
+      "Przełączanie jednym kliknięciem: Zwykły, Ułatwienie (wyższa z 2k20) i Utrudnienie (niższa)",
+      "Modyfikator od -50 do +50 oraz automatyczne podświetlenie naturalnej 20 i 1",
+      "Dokładna tabela prawdopodobieństwa ST/KP porównująca Zwykły, Ułatwienie i Utrudnienie",
+      "Historia 10 ostatnich rzutów z szybkim kopiowaniem, 100% lokalnie bez wysyłania danych"
+    ],
+    "quickFacts": [
       {
-        "question": "Jaka jest szansa na naturalną 20?",
-        "answer": "Przy jednym rzucie uczciwą k20 szansa wynosi 1 do 20, czyli 5%. Z ułatwieniem rzucasz dwiema kośćmi i zachowujesz wyższy wynik, więc rośnie do 9,75%. Z utrudnieniem spada do 0,25%."
+        "label": "Zakres oczek",
+        "value": "1 do 20 (5% na ściankę)"
       },
       {
-        "question": "Jaka jest średnia z k20?",
-        "answer": "Średnia z jednej k20 to 10,5. Z ułatwieniem wynosi około 13,8, a z utrudnieniem około 7,2."
+        "label": "Zwykła średnia i SD",
+        "value": "Średnia 10,50 · σ = 5,77"
       },
       {
-        "question": "Jak rzucić k20 z ułatwieniem?",
-        "answer": "Zostaw liczbę kości równą 1, wybierz „Ułatwienie” jako tryb rzutu i kliknij „Rzuć kośćmi”. Narzędzie rzuca dwiema k20, zachowuje wyższy wynik i raz dodaje modyfikator. „Utrudnienie” działa tak samo, ale zachowuje niższy wynik."
+        "label": "Z ułatwieniem",
+        "value": "Średnia 13,83 · Nat. 20: 9,75%"
       },
       {
-        "question": "Czy ta wirtualna k20 jest uczciwa?",
-        "answer": "Tak. Każdy rzut korzysta z bezpiecznego generatora liczb losowych przeglądarki, więc każda liczba od 1 do 20 jest tak samo prawdopodobna. Rzuty odbywają się na twoim urządzeniu i nic nie jest wysyłane."
+        "label": "Z utrudnieniem",
+        "value": "Średnia 7,18 · Nat. 1: 9,75%"
       }
-    ]
-  },
-  "twoDice": {
-    "name": "Rzut 2 Kostkami",
-    "title": "Rzut 2 Kostkami Online (2k6 / 2d6)",
-    "subtitle": "Rzuć dwiema sześciennymi kostkami (2k6) online jednym kliknięciem. Zobacz wynik każdej kostki, sumę od 2 do 12, historię rzutów oraz dokładną tabelę prawdopodobieństwa 2k6.",
-    "metaTitle": "Rzut 2 Kostkami Online | Darmowy Symulator 2k6 (2d6)",
-    "metaDescription": "Rzuć 2 kostkami sześciennymi (2k6 / 2d6) online za darmo. Natychmiastowa suma od 2 do 12, historia rzutów, modyfikator i pełna tabela prawdopodobieństw 2k6.",
+    ],
     "howTo": [
       {
         "title": "Kliknij od razu „Rzuć kośćmi”",
-        "description": "Dwie klasyczne kostki sześcienne (2k6) są już wybrane. Kliknij „Rzuć kośćmi”, aby rzucić obiema naraz i zobaczyć wynik każdej kostki oraz sumę."
+        "description": "Jedna kość 20-ścienna (1d20) jest już ustawiona. Kliknij „Rzuć kośćmi”, aby zobaczyć wynik naturalny, sumę końcową oraz oznaczenia krytyków."
       },
       {
-        "title": "Dodaj modyfikator, jeśli trzeba",
-        "description": "Potrzebujesz 2k6+3 w grze RPG? Ustaw pole „Modyfikator” od -50 do +50 albo w każdej chwili zmień liczbę lub rodzaj kości."
+        "title": "Ustaw modyfikator lub tryb rzutu",
+        "description": "Zostaw liczbę kości na 1, dostosuj „Modyfikator” od -50 do +50 i wybierz „Zwykły”, „Ułatwienie” albo „Utrudnienie”."
       },
       {
-        "title": "Sprawdź historię lub skopiuj wynik",
-        "description": "Ostatnie 10 rzutów zapisuje się na ekranie. Kliknij „Kopiuj wynik”, aby wkleić rzut na czat, lub „Resetuj”, by wrócić do domyślnego 2k6."
+        "title": "Sprawdź historię lub skopiuj zapis",
+        "description": "Ostatnie 10 rzutów wraz z odrzuconą kostką pozostaje na ekranie. Kliknij „Kopiuj wynik” lub „Resetuj”."
       }
     ],
     "faq": [
       {
-        "question": "Dlaczego 7 to najczęstsza suma przy rzucie 2 kostkami?",
-        "answer": "Dwie kostki sześcienne dają 36 równie prawdopodobnych kombinacji (6 × 6). Aż 6 z nich daje sumę 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), czyli 6/36 (16,67%) — więcej niż jakakolwiek inna suma."
+        "question": "Jaka jest szansa na naturalna 20 przy rzucie 1k20?",
+        "answer": "Uczciwa kość 20-ścienna daje dokładnie 1/20 (5,00%) szansy na naturalną 20. Z ułatwieniem prawdopodobieństwo rośnie do 39/400 (9,75%), a z utrudnieniem spada do 1/400 (0,25%)."
       },
       {
-        "question": "Jakie jest prawdopodobieństwo wyrzucenia dubletu 2 kostkami?",
-        "answer": "Z 36 możliwych wyników 6 to dublety (1+1, 2+2, 3+3, 4+4, 5+5, 6+6), więc szansa na dowolny dublet wynosi 6/36, czyli 1 na 6 (16,67%). Konkretny dublet, np. 1+1 lub 6+6, ma szansę 1/36 (2,78%)."
+        "question": "Ile dokładnie daje ułatwienie k20 w teście?",
+        "answer": "Ułatwienie k20 zwiększa średnią z 10,50 do dokładnie 13,825 (+3,325). Dla środkowego celu jak ST 11 sukces skacze z 50,00% do 75,00%, czyli o +25 punktów jak premia +5."
       },
       {
-        "question": "Jaka jest średnia suma dla 2k6?",
-        "answer": "Średni wynik jednej kostki k6 to 3,5, dlatego średnia suma dwóch kostek to dokładnie 7. Rozkład jest symetryczny względem 7, a kolejne najczęstsze wyniki to 6 i 8 — po 5/36 (13,89%)."
+        "question": "Jak oblicza się wartości, które pokazuje tabela ST?",
+        "answer": "Dla 400 uporządkowanych par i progu co najmniej k: Zwykły = (21 − k)/20, Ułatwienie = 1 − ((k − 1)/20)² i Utrudnienie = ((21 − k)/20)². Każdy +1 modyfikatora daje równo +5%."
       },
       {
-        "question": "W jakich grach rzuca się 2 kostkami sześciennymi?",
-        "answer": "Rzut 2k6 wykorzystuje się m.in. w Monopoly, Catan, Tryktraku (Backgammon), Craps oraz w grach RPG takich jak Powered by the Apocalypse (PbtA), Traveller czy obrażenia miecza dwuręcznego w D&D."
+        "question": "Jaka jest średnia i odchylenie standardowe dla kość 20-ścienna?",
+        "answer": "Pojedyncza kość 20-ścienna ma dokładną średnią 10,50 i odchylenie standardowe 5,77 w rozkładzie płaskim jednostajnym, co zapewnia większe emocje niż krzywa 3k6."
       },
       {
-        "question": "Czy ten symulator 2 kostek jest uczciwy i prywatny?",
-        "answer": "Tak. Obie kostki są losowane niezależnie bezpiecznym generatorem liczb losowych przeglądarki bez żadnego skrzywienia, więc każda z 36 par ma dokładnie 1/36 szans. Wszystko działa lokalnie i nic nie jest wysyłane."
+        "question": "Jakie systemy RPG opierają się na rzutach k20?",
+        "answer": "Dungeons & Dragons 5e, Pathfinder, Starfinder i Mutants & Masterminds opierają ataki, inicjatywę, testy umiejętności oraz rzuty obronne na kostce 20-ściennej."
+      },
+      {
+        "question": "Czy ta wirtualna kość 20-ścienna jest uczciwa i prywatna?",
+        "answer": "Każdy rzut korzysta z Web Crypto API (crypto.getRandomValues) z próbkowaniem odrzucającym, gwarantując dokładnie 5% na każdą ściankę. Wszystko działa lokalnie bez wysyłania danych."
+      }
+    ],
+    "guide": {
+      "title": "Tabela Prawdopodobieństwa k20: Zwykły, Ułatwienie i Utrudnienie",
+      "intro": "Pojedyncza k20 nadaje każdej liczbie 1–20 płaską szansę 5%, podczas gdy ułatwienie (wyższa z 2k20) i utrudnienie (niższa z 2k20) wyraźnie zmieniają skuteczność wobec progu ST.",
+      "statNormalLabel": "Średnia zwykła",
+      "statNormalDetail": "5% równo na ściankę (1–20)",
+      "statAdvLabel": "Średnia ułatwienie",
+      "statAdvDetail": "Dokładnie 13,825 (+3,325)",
+      "statDisLabel": "Średnia utrudnienie",
+      "statDisDetail": "Dokładnie 7,175 (−3,325)",
+      "statCritLabel": "Nat. 20 (Zwyk. / Ułat.)",
+      "statCritDetail": "1/20 zwykły · 39/400 ułat.",
+      "dcTableTitle": "Dokładna Szansa Osiągnięcia Progu (ST / KP)",
+      "colTarget": "Cel (k20)",
+      "colNormal": "Zwykły (1k20)",
+      "colAdvantage": "Ułatwienie",
+      "colDisadvantage": "Utrudnienie",
+      "colAdvGain": "Zysk ułatw.",
+      "dcNote": "Dokładne wzory dla 400 par: Zwykły = (21 − k)/20, Ułatwienie = 1 − ((k − 1)/20)², Utrudnienie = ((21 − k)/20)². Największy skok (+25,00%) występuje przy celu ≥ 11.",
+      "compareTitle": "Porównanie Systemów RPG: k20 vs 3k6 vs k100",
+      "colSystem": "System",
+      "colRangeSteps": "Zakres i rozkład",
+      "colMeanSpread": "Średnia (±SD)",
+      "colBestFor": "Najlepsze do",
+      "compareD20Steps": "1–20 jednostajny (kroki co 5%)",
+      "compareD20Use": "D&D 5e, Pathfinder, heroiczne i zmienne testy",
+      "compare3d6Steps": "3–18 symetryczna krzywa dzwonowa",
+      "compare3d6Use": "GURPS, Hero System, powtarzalne testy umiejętności",
+      "compareD100Steps": "1–100 jednostajny (kroki co 1%)",
+      "compareD100Use": "Zew Cthulhu, Warhammer, precyzyjne procenty",
+      "privacyTitle": "Bezstronne Próbkowanie Web Crypto i Brak Wysyłania",
+      "privacyBody": "Zarówno pojedyncze rzuty, jak i ułatwienie/utrudnienie używają crypto.getRandomValues z próbkowaniem odrzucającym dla dokładnego 1/20. Wszystko pozostaje lokalnie w przeglądarce.",
+      "relatedLinksLabel": "Powiązane narzędzia RPG i kości",
+      "linkDndDice": "Kości D&D (d4–d100 i presety)",
+      "linkD100": "Kość d100 Procentowa (1–100)",
+      "linkDndStat": "Generator Cech D&D (4d6)",
+      "linkDiceRoller": "Wszystkie wirtualne kości"
+    }
+  },
+  "twoDice": {
+    "name": "2 Kości",
+    "title": "Rzut 2 Kośćmi Online (2k6 / 2d6)",
+    "subtitle": "Rzuć dwiema kośćmi sześciennymi (2k6) jednym kliknięciem. Sprawdź oczka obu kości, sumę 2–12, modyfikator, historię i pełną tabelę 36 kombinacji.",
+    "metaTitle": "Rzut 2 Kości Online (2k6) | Prawdopodobieństwo 2k6",
+    "metaDescription": "Darmowy symulator 2 kości (2k6 / 2d6): natychmiastowa suma od 2 do 12, historia, modyfikator oraz dokładna tabela prawdopodobieństwo 2k6 i dubletów.",
+    "seoKeywords": {
+      "primary": "2 kości",
+      "secondary": [
+        "prawdopodobieństwo 2k6",
+        "dublet szansa",
+        "dwie kości sześcienne",
+        "suma 7"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Kluczowe Dane 2k6 i 36 Kombinacji",
+      "howTo": "Jak używać symulatora 2 Kości Online",
+      "useCases": "Popularne Gry Planszowe z 2k6",
+      "faq": "Pytania o Prawdopodobieństwo 2k6"
+    },
+    "directAnswer": "Rzut 2 kości sześciennych (2k6 / 2d6) tworzy 6² = 36 jednakowo prawdopodobnych par uporządkowanych o sumach od 2 do 12 w symetrycznym rozkładzie trójkątnym. Średnia i najczęstsza suma wynoszą dokładnie 7 (6/36 = 16,67%), skrajne 2 i 12 wypadają 1/36 (2,78%), a dublet 6/36 (16,67%).",
+    "features": [
+      "Domyślnie ustawione dwie kości sześcienne (2k6) losowane bezstronnie przez Web Crypto",
+      "Pokazuje wynik każdej kości, sumę 2–12 oraz opcjonalny modyfikator od -50 do +50",
+      "Zachowuje 10 ostatnich rzutów z kopiowaniem jednym kliknięciem w notacji standardowej",
+      "Pełna tabela 36 kombinacji 2k6 z dokładnymi ułamkami i procentami",
+      "Porównuje rozkłady 2d6, 1d12 i 3d6 lokalnie w przeglądarce bez wysyłania danych"
+    ],
+    "quickFacts": [
+      {
+        "label": "Wszystkie wyniki",
+        "value": "36 (6² par uporządkowanych)"
+      },
+      {
+        "label": "Najczęstsza suma",
+        "value": "7 (6/36 = 16,67%)"
+      },
+      {
+        "label": "Średnia i SD",
+        "value": "Średnia 7,00 · σ = 2,42"
+      },
+      {
+        "label": "Szansa na dublet",
+        "value": "6/36 (16,67% · 1 na 6)"
+      }
+    ],
+    "howTo": [
+      {
+        "title": "Kliknij od razu „Rzuć kośćmi”",
+        "description": "Dwie standardowe kości sześcienne (2k6) są już wybrane. Kliknij „Rzuć kośćmi”, aby zobaczyć obie ścianki i ich sumę 2–12."
+      },
+      {
+        "title": "Dodaj modyfikator w razie potrzeby",
+        "description": "Potrzebujesz 2d6+3 do PbtA, Travellera lub miecza dwuręcznego? Ustaw „Modyfikator” od -50 do +50 albo zmień typ kości."
+      },
+      {
+        "title": "Sprawdź historię lub skopiuj wynik",
+        "description": "Ostatnie 10 rzutów pozostaje widocznych. Kliknij „Kopiuj wynik”, aby wkleić na czat, lub „Resetuj”, by wrócić do 2k6."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Dlaczego w prawdopodobieństwo 2k6 suma 7 wypada najczęściej?",
+        "answer": "Dwie kości sześcienne dają 36 równoprawnych par, z czego aż 6 tworzy sumę 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), dając dokładnie 6/36 (16,67%) wobec 5/36 (13,89%) dla 6 i 8."
+      },
+      {
+        "question": "Jaka jest dublet szansa przy rzucie 2 kości?",
+        "answer": "Wśród 36 wyników znajduje się 6 dubletów (1+1 do 6+6), więc szansa na dowolny dublet wynosi dokładnie 6/36 = 1/6 (16,67%). Konkretny dublet jak 1+1 lub 6+6 ma szansę 1/36 (2,78%)."
+      },
+      {
+        "question": "Jaka jest średnia i rozkład dla dwie kości sześcienne?",
+        "answer": "Jedna kostka d6 ma średnią 3,50, dlatego dwie kości sześcienne mają dokładną średnią 7,00 i odchylenie standardowe 2,42. Sumy od 5 do 9 obejmują 24/36 (66,67%) wszystkich rzutów."
+      },
+      {
+        "question": "Dlaczego gry planszowe wybierają 2 kości (2k6) zamiast 1k12?",
+        "answer": "Podczas gdy 1k12 daje płaskie 8,33% każdej liczbie 1–12, 2k6 skupia wyniki wokół 6, 7 i 8 przy rzadkich 2 i 12, co buduje równowagę zasobów w Catanie i Monopoly."
+      },
+      {
+        "question": "Jakie gry korzystają z dwie kości sześcienne?",
+        "answer": "Monopoly, Catan, Tryktrak (Backgammon), Craps, Shut the Box oraz systemy RPG jak Powered by the Apocalypse (PbtA), Traveller i obrażenia miecza dwuręcznego w D&D używają 2k6."
+      },
+      {
+        "question": "Czy ten symulator 2 kości online jest uczciwy i prywatny?",
+        "answer": "Obie kości losowane są niezależnie przez Web Crypto (crypto.getRandomValues) z próbkowaniem odrzucającym, więc każda z 36 par ma dokładnie 1/36 szansy. Całość działa lokalnie."
       }
     ],
     "odds": {
-      "title": "Tabela prawdopodobieństwa rzutu 2 kostkami (2k6)",
-      "intro": "Każda kostka ma 6 równie prawdopodobnych ścianek, co daje 36 kombinacji. Sumy bliskie 7 wypadają znacznie częściej niż skrajne 2 lub 12.",
+      "title": "Tabela Prawdopodobieństwa 2k6 (2d6) i Porównanie",
+      "intro": "Każda kostka ma 6 równoprawnych ścianek, co daje 36 uporządkowanych kombinacji od 2 do 12. Sumy bliskie 7 pojawiają się sześć razy częściej niż 2 czy 12.",
       "statMostCommonLabel": "Najczęstsza suma",
       "statMostCommonDetail": "{ways} sposobów ({percent})",
       "statDoublesLabel": "Szansa na dublet",
       "statDoublesDetail": "{ways} par (1+1 do 6+6)",
       "statOutcomesLabel": "Wszystkie wyniki",
-      "statOutcomesDetail": "6 × 6 równych par",
+      "statOutcomesDetail": "6 × 6 równoprawnych par",
       "colTotal": "Suma",
       "colWays": "Sposoby",
-      "colProbability": "Prawdopodobieństwo",
+      "colProbability": "Szansa",
       "colCombinations": "Kombinacje",
-      "doublesNote": "Dublety (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) wypadają w 6 na 36 rzutów ({percent}), czyli 1 na 6."
+      "doublesNote": "Dublety (1+1, 2+2, 3+3, 4+4, 5+5, 6+6) wypadają w 6 na 36 rzutów ({percent}), czyli 1 na 6.",
+      "compareTitle": "Porównanie: 2d6 vs 1d12 vs 3d6",
+      "colPool": "Pula kości",
+      "colOutcomes": "Wyniki (Zakres)",
+      "colMeanSpread": "Średnia (±SD)",
+      "colPeak": "Szczyt sumy",
+      "colBestFor": "Najlepsze do",
+      "compare2d6Use": "Monopoly, Catan, Craps, Tryktrak, PbtA",
+      "compare1d12Use": "Topór dwuręczny, PW barbarzyńcy, 1–12 równomierne",
+      "compare3d6Use": "GURPS, Sic Bo, klasyczne cechy RPG w dzwonie",
+      "privacyTitle": "Niezależne Próbkowanie Web Crypto i Prywatność",
+      "privacyBody": "Obie kości generowane są osobno przez crypto.getRandomValues z próbkowaniem odrzucającym bez błędu modulo. Wyniki i historia zostają lokalnie w przeglądarce bez wysyłania.",
+      "relatedLinksLabel": "Powiązane narzędzia kości",
+      "linkThreeDice": "Rzut 3 Kośćmi (Krzywa 3k6)",
+      "linkDiceRoller": "Wszystkie wirtualne kości (d4–d100)",
+      "linkDndDice": "Kości D&D (d20, 4d6 i więcej)"
     }
   },
   "ui": {
@@ -186,11 +346,11 @@
   },
   "threeDice": {
     "name": "Rzut 3 Kośćmi",
-    "title": "Rzuć 3 Kośćmi Online (3k6 / 3d6)",
+    "title": "Rzut 3 Kości Online (3k6 / 3d6)",
     "subtitle": "Rzuć trzema kośćmi 6-ściennymi (3k6) jednym kliknięciem. Zobacz wynik każdej kości, sumę 3–18, historię, opcjonalny modyfikator oraz dokładną tabelę 216 kombinacji z krzywą dzwonową.",
-    "metaTitle": "Rzut 3 Kośćmi Online (3k6 / 3d6) | Darmowy Symulator i Tabela Szans",
-    "metaDescription": "Rzuć 3 kośćmi 6-ściennymi (3k6) za darmo online. Natychmiastowa suma 3–18, modyfikator, historia oraz pełna tabela 216 kombinacji 3k6 i krzywa dzwonowa.",
-    "directAnswer": "Rzut trzema uczciwymi kośćmi 6-ściennymi (3k6 / 3d6) daje 6³ = 216 równie prawdopodobnych wyników o sumie od 3 do 18 układających się w symetryczną krzywą dzwonową. Dokładna średnia wynosi 10,5, najczęstsze sumy to 10 i 11 po 27/216 (12,50%), skrajne 3 i 18 mają po 1/216 (0,46%), a trójka jednakowych oczek 6/216 (2,78%).",
+    "metaTitle": "Rzut 3 Kości Online (3k6) | Prawdopodobieństwo 3k6",
+    "metaDescription": "Darmowy symulator 3 kości (3k6 / 3d6): natychmiastowa suma 3–18, modyfikator, historia i dokładna tabela 216 wyników prawdopodobieństwo 3k6 i krzywa dzwonowa.",
+    "directAnswer": "Rzut 3 kości sześciennych (3k6 / 3d6) daje 6³ = 216 równoprawnych wyników o sumach od 3 do 18 wzdłuż symetrycznej krzywej dzwonowej. Dokładna średnia wynosi 10,50, szczyty to 10 i 11 (po 27/216 = 12,50%), skrajne 3 i 18 mają 0,46%, a trójka 2,78%.",
     "features": [
       "Wstępnie ustawione 3 kości 6-ścienne (3k6) z uczciwym rzutem Web Crypto jednym kliknięciem",
       "Pokazuje każdą kość z osobna, łączną sumę 3–18 oraz opcjonalny modyfikator od -50 do +50",
@@ -232,7 +392,7 @@
     ],
     "faq": [
       {
-        "question": "Ile jest wszystkich możliwych wyników przy rzucie 3 kośćmi (3k6)?",
+        "question": "Jak rozkłada się prawdopodobieństwo 3k6 na 216 wyników?",
         "answer": "Trzy uczciwe kości 6-ścienne dają dokładnie 6 × 6 × 6 = 216 równie prawdopodobnych uporządkowanych kombinacji, tworząc sumy od 3 (1+1+1) do 18 (6+6+6)."
       },
       {
@@ -240,11 +400,11 @@
         "answer": "10 i 11 ex aequo zajmują pierwsze miejsce z 27 kombinacjami na 216 każda (dokładnie 12,50%, czyli 1 na 8). Łącznie sumy od 9 do 12 stanowią 104/216 (48,15%) wszystkich rzutów."
       },
       {
-        "question": "Jakie jest prawdopodobieństwo wyrzucenia trójki jednakowych oczek na 3k6?",
+        "question": "Jaka jest trójka szansa dla trzy kości sześcienne?",
         "answer": "Wśród 216 wyników jest 6 trójek (od 1-1-1 do 6-6-6), co daje dokładne prawdopodobieństwo 6/216 = 1/36 (2,78%). Konkretna trójka, np. 6-6-6, ma szansę 1/216 (0,46%)."
       },
       {
-        "question": "Ile wynosi średnia 3k6 i dlaczego tworzy krzywą dzwonową?",
+        "question": "Dlaczego 3k6 ma średnią 10,5 i tworzy krzywa dzwonowa?",
         "answer": "Średnia jednej kości k6 to 3,5, więc średnia 3k6 wynosi dokładnie 10,5. Ponieważ środkowe sumy można uzyskać na znacznie więcej sposobów (27 dla 10 lub 11 wobec 1 dla 3 lub 18), rozkład tworzy wyraźną symetryczną krzywą dzwonową."
       },
       {
@@ -252,12 +412,12 @@
         "answer": "3k6 to podstawa w GURPS, Hero System, klasycznym losowaniu cech w D&D, Sic Bo, Cee-lo oraz wielu grach planszowych i RPG."
       },
       {
-        "question": "Czy ten symulator 3 kości jest uczciwy i prywatny?",
+        "question": "Czy ten symulator 3 kości online jest uczciwy i prywatny?",
         "answer": "Tak. Każda kość jest losowana niezależnie za pomocą kryptograficznie bezpiecznego Web Crypto API bez obciążenia modulo, dzięki czemu każda z 216 kombinacji ma dokładnie 1/216 szansy. Dane nigdzie nie są wysyłane."
       }
     ],
     "odds": {
-      "title": "Tabela Prawdopodobieństwa i Krzywa Dzwonowa 3 Kości (3k6 / 3d6)",
+      "title": "Tabela Prawdopodobieństwa 3k6 i Krzywa Dzwonowa",
       "intro": "Trzy kości 6-ścienne tworzą 6³ = 216 równie prawdopodobnych wyników o sumie od 3 do 18, układając się w symetryczną krzywą dzwonową ze szczytem w 10 i 11.",
       "statMostCommonLabel": "Najczęstsze sumy",
       "statMostCommonDetail": "po {ways} ({percent})",
@@ -276,6 +436,21 @@
       "relatedLinksLabel": "Powiązane narzędzia do kości",
       "linkTwoDice": "Rzuć 2 Kośćmi (2k6) i Tabela 36 Wyników",
       "linkDndDice": "Kości D&D (4k6 odrzuć najniższą, k20 i więcej)"
+    },
+    "seoKeywords": {
+      "primary": "3 kości",
+      "secondary": [
+        "prawdopodobieństwo 3k6",
+        "krzywa dzwonowa",
+        "trójka szansa",
+        "trzy kości sześcienne"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Kluczowe Dane 3k6 i 216 Kombinacji",
+      "howTo": "Jak używać symulatora 3 Kości Online",
+      "useCases": "Popularne Gry z 3k6",
+      "faq": "Pytania o Prawdopodobieństwo 3k6"
     }
   },
   "fiveDice": {
@@ -701,5 +876,95 @@
       "linkFiveDice": "Rzut 5 Kośćmi (5d6 i Yahtzee)",
       "linkDiceRoller": "Wszystkie Kości (d4–d100)"
     }
+  },
+  "seoKeywords": {
+    "primary": "rzut kostką",
+    "secondary": [
+      "wirtualne kości",
+      "kości wielościenne",
+      "ułatwienie k20",
+      "modyfikator rzutu"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Rzut Kostką Online – Parametry i Szanse",
+    "howTo": "Jak używać wirtualnych kości wielościennych",
+    "useCases": "Popularne zastosowania wirtualnych kości",
+    "faq": "Najczęstsze pytania o Rzut Kostką Online"
+  },
+  "directAnswer": "Symulator rzut kostką online obsługuje 7 standardowych kości wielościennych (d4, d6, d8, d10, d12, d20 i d100), pozwalając rzucić od 1 do 12 kości naraz z modyfikatorem od -50 do +50. Dzięki Web Crypto bez błędu modulo każda ścianka ma dokładnie 1/n szansy, od 25% na d4 do 1% na d100.",
+  "features": [
+    "Obsługuje 7 standardowych kości wielościennych (d4–d100) od 1 do 12 sztuk w jednym rzucie",
+    "Wbudowany modyfikator od -50 do +50 oraz ułatwienie/utrudnienie dla d20 z oznaczeniem 20 i 1",
+    "Próbkowanie odrzucające przez Web Crypto (crypto.getRandomValues) dla dokładnych szans 1/n",
+    "Zapisuje 10 ostatnich rzutów z kopiowaniem jednym kliknięciem w notacji typu 2d6+3 = 11",
+    "Działa w 100% lokalnie w przeglądarce bez wysyłania danych i wygodnie na wąskich ekranach"
+  ],
+  "quickFacts": [
+    {
+      "label": "Rodzaje kości",
+      "value": "7 wielościennych (d4–d100)"
+    },
+    {
+      "label": "Liczba na rzut",
+      "value": "1 do 12 niezależnych kości"
+    },
+    {
+      "label": "Modyfikator",
+      "value": "-50 do +50 (dodany raz)"
+    },
+    {
+      "label": "Silnik losowy",
+      "value": "Web Crypto (0% skrzywienia)"
+    }
+  ],
+  "guide": {
+    "title": "Tabela Prawdopodobieństwa Kości Wielościennych i Poradnik",
+    "intro": "Każda standardowa kość wielościenna ma rozkład jednostajny na wszystkich ściankach. Poniższa tabela zestawia średnie, odchylenia standardowe i prawdopodobieństwo pojedynczej ścianki od d4 do d100.",
+    "statTypesLabel": "Typy wielościenne",
+    "statTypesDetail": "7 standardowych kości RPG",
+    "statPoolLabel": "Kości na rzut",
+    "statPoolDetail": "1–12 kości jednocześnie",
+    "statModifierLabel": "Modyfikator",
+    "statModifierDetail": "Dodawany raz do sumy",
+    "statModesLabel": "Tryby pojedynczej d20",
+    "statModesDetail": "Wyższy lub niższy wynik",
+    "tableTitle": "Zestawienie 7 Standardowych Kości Wielościennych (d4–d100)",
+    "colDie": "Kość",
+    "colRange": "Zakres",
+    "colSingleFace": "Szansa 1 ścianki",
+    "colMean": "Średnia",
+    "colStdDev": "Odch. std.",
+    "colCommonUse": "Typowe gry i zastosowania",
+    "uses": {
+      "d4": "Obrażenia sztyletu, mikstury leczenia, lekka broń",
+      "d6": "Gry planszowe (Monopoly, Catan, Kości), obrażenia",
+      "d8": "Miecz długi, rapier, kości wytrzymałości kapłana",
+      "d10": "Ciężka broń, dziesiątki/jedności procentowe, WoD",
+      "d12": "Topór dwuręczny, kości barbarzyńcy, 12 miesięcy",
+      "d20": "Ataki, rzuty obronne i testy w D&D i Pathfinderze",
+      "d100": "Zew Cthulhu, tabele łupów i dzikiej magii"
+    },
+    "compareTitle": "Wirtualne Kości vs Kości D&D vs Generator Liczb",
+    "colTool": "Narzędzie",
+    "colDiceRange": "Kości / Zakres",
+    "colModes": "Kluczowe funkcje",
+    "colBestFor": "Najlepsze do",
+    "compareDiceLabel": "Wirtualne Kości",
+    "compareDiceModes": "1–12 kości, modyfikator -50/+50, ułatwienie/utrudnienie d20",
+    "compareDiceUse": "Planszówki, szybkie rzuty, lekcje prawdopodobieństwa",
+    "compareDndLabel": "Kości D&D",
+    "compareDndModes": "Mieszane pule, 4d6 odrzuć najniższą, presety RPG",
+    "compareDndUse": "Kampanie RPG, tworzenie statystyk, złożone obrażenia",
+    "compareRngLabel": "Generator Liczb Losowych",
+    "compareRngModes": "Dowolny zakres min–maks, losowanie bez powtórzeń",
+    "compareRngUse": "Loterie, niestandardowe przedziały (np. 1–500)",
+    "privacyTitle": "Równomierne Próbkowanie Web Crypto i Lokalna Prywatność",
+    "privacyBody": "Każdy rzut korzysta z crypto.getRandomValues i próbkowania odrzucającego zamiast Math.random, zapewniając dokładnie 1/n na ściankę. Wyniki i historia zostają lokalnie w przeglądarce bez wysyłania.",
+    "relatedLinksLabel": "Powiązane narzędzia kości i losowania",
+    "linkD20": "Kostka k20 (Ułatwienie i tabela ST)",
+    "linkTwoDice": "2d6 Para i tabela 36 wyników",
+    "linkDndDice": "Kości D&D (4d6 i pule RPG)",
+    "linkRng": "Generator Liczb Losowych"
   }
 }

@@ -3,6 +3,7 @@ import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { DiceRoller } from '@/components/tools/dice-roller/DiceRoller';
+import { DiceRollerGuide } from '@/components/tools/dice-roller/DiceRollerGuide';
 import {
   D100_PATH,
   D20_PATH,
@@ -32,7 +33,7 @@ export default async function DiceRollerPage({ params: { locale } }: Props) {
   const tFiveDice = await getTranslations({ locale, namespace: `tools.${TOOL_ID}.fiveDice` });
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage toolId={TOOL_ID} locale={locale} reference={<DiceRollerGuide locale={locale} />}>
       <DiceRoller />
       {/* 快捷预设子页面入口（保留的 6 组头部骰子预设页） */}
       <div className="mt-4 flex flex-wrap gap-2">
