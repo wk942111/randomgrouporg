@@ -1,0 +1,248 @@
+{
+  "name": "ワイルドマジック表",
+  "summary": "オリジナルSRD互換のd100ワイルドマジック表3種を収録。段階上昇対応のd20サージ判定、直近20回の分類統計、ブラウザ完結のJSON編集・入出力に対応。",
+  "seoKeywords": {
+    "primary": "ワイルドマジック表",
+    "secondary": [
+      "d100暴走魔力ジェネレーター",
+      "d20サージ判定トラッカー",
+      "TRPG魔法暴走ダイス",
+      "カスタムd100テーブル"
+    ]
+  },
+  "meta": {
+    "title": "ワイルドマジック表 — TRPG魔法暴走ダイス & カスタムd100テーブル",
+    "description": "無料のワイルドマジック表。TRPG魔法暴走ダイスとしてオリジナルSRD互換3種、d20サージ判定トラッカー、20回統計とローカルJSON編集が使えます。"
+  },
+  "title": "ワイルドマジック表",
+  "subtitle": "オリジナルd100魔力暴走3セットを公正にロールし、段階上昇d20判定と全100項目のJSON編集をブラウザ内で完結できます。",
+  "sectionTitles": {
+    "quickFacts": "ワイルドマジック表の主要仕様",
+    "howTo": "魔力暴走ロールとカスタマイズ手順",
+    "useCases": "TRPGセッションでの主な活用シーン",
+    "faq": "ワイルドマジック表のよくある質問"
+  },
+  "directAnswer": "ワイルドマジック表は、TRPGの呪文詠唱時に1〜100のパーセンタイルダイスを予測不能な魔力効果へ対応づけるツールです。ブラウザ完結でオリジナルSRD互換100項目セット3種、段階上昇付きd20サージ判定、直近20回統計、JSON編集をWeb Crypto棄却サンプリングと完全ローカル処理で提供します。",
+  "features": [
+    "オリジナルSRD互換1〜100テーブル3種：王道バランス、軽快コメディ、高危険カオス",
+    "1クリックでd100を振り、分類バッジ（強化・演出・環境・危険）と持続時間を即表示",
+    "閾値1〜20対応のd20サージ判定と、未発動ごとに+1上昇し発動で1へ戻る段階上昇モード",
+    "直近20回の暴走ログ、4分類のリアルタイム比率バー、単体・全件コピー機能",
+    "1〜100の検索・絞り込み・インライン編集、localStorage保存、JSON入出力に対応"
+  ],
+  "quickFacts": [
+    {
+      "label": "内蔵テーブル",
+      "value": "オリジナル3種（計300項目）"
+    },
+    {
+      "label": "サージ判定機能",
+      "value": "d20閾値1〜20・段階上昇モード対応"
+    },
+    {
+      "label": "乱数アルゴリズム",
+      "value": "Web Crypto 32bit棄却サンプリング（1/100）"
+    },
+    {
+      "label": "履歴とプライバシー",
+      "value": "直近20件記録・100%ローカル無送信"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "卓の雰囲気に合うd100プリセットを選ぶ",
+      "description": "王道バランス、軽快コメディ、高危険カオスから卓風に合うセットを選び、4分類の比率を確認します。"
+    },
+    {
+      "title": "d100を振るかd20サージ判定を行う",
+      "description": "「d100サージを振る」で即抽選するか「d20サージ判定」で発動を確認。段階上昇オンで未発動ごとに閾値が+1されます。"
+    },
+    {
+      "title": "履歴コピーとカスタムJSON保存",
+      "description": "直近20件のログをオンセチャットへコピーでき、1〜100一覧から個別編集やJSON書き出しも行えます。"
+    }
+  ],
+  "useCases": [
+    {
+      "title": "戦闘テンポを保つTRPG魔法暴走ダイス",
+      "description": "呪文詠唱のたびに紙表をめくらず、1クリックでd100結果・持続時間・分類タグを即処理できます。"
+    },
+    {
+      "title": "GM向けd100暴走魔力ジェネレーター",
+      "description": "呪われた遺跡や次元歪曲エリアごとに3セットを切り替え、キャンペーンに合わせて文面を調整できます。"
+    },
+    {
+      "title": "緊張感を高めるd20サージ判定トラッカー",
+      "description": "段階上昇モードを使えば未発動の蓄積が自動で閾値に加算され、メモ不要で暴走の期待感を演出できます。"
+    },
+    {
+      "title": "JSON入出力で共有できるカスタムd100テーブル",
+      "description": "自作100項目をJSONで書き出せば、共同GMとの共有や別端末での読み込みもローカル完結で行えます。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "このワイルドマジック表はd100とd20の公平性をどう保証していますか？",
+      "answer": "Web Crypto APIのwindow.crypto.getRandomValues()から32ビット暗号論的乱数を取得し、棄却サンプリングで剰余偏りを除去しています。1〜100は厳密に1/100、d20は1/20の確率です。"
+    },
+    {
+      "question": "内蔵されたd100暴走魔力ジェネレーター3種はオリジナルでSRD互換ですか？",
+      "answer": "全300項目は第5版SRD準拠の卓向けに書き下ろした100%オリジナル文章です。市販書の原文を複製せず、分類タグと持続時間を明快に記載しています。"
+    },
+    {
+      "question": "段階上昇付きのd20サージ判定トラッカーはどのように動作しますか？",
+      "answer": "d20サージ判定トラッカーは出目を設定閾値（初期1、5%）と比較します。段階上昇オン時は未発動ごとに最大20まで+1され、発動するとd100を自動実行し閾値を1に戻します。"
+    },
+    {
+      "question": "個別項目の書き換えやカスタムd100テーブルのJSON読み込みはできますか？",
+      "answer": "1〜100一覧を開けば検索・絞り込みしながら各行をその場で編集できます。100項目入りJSONファイルの書き出しやアップロード・貼り付け読み込みにも対応しています。"
+    },
+    {
+      "question": "TRPG魔法暴走ダイスの履歴ログでは何が記録されますか？",
+      "answer": "履歴ログは直近20回のd100出目、連動d20値、使用テーブル、分類バッジ、持続時間を保存し、4分類の比率バーと単体・全件コピーを提供します。"
+    },
+    {
+      "question": "編集したハウスルール表やロール履歴はサーバーに送信されますか？",
+      "answer": "すべてのロール、判定、編集、localStorage保存、JSON書き出しはブラウザ内で完結し、外部サーバーへ一切送信されません。"
+    }
+  ],
+  "guide": {
+    "title": "オリジナルd100効果分布と卓スタイル選定ガイド",
+    "intro": "魔力暴走の許容度は卓ごとに異なります。下記3種の正確な分布と選定比較を参考に最適なプリセットを選んでください。",
+    "distTableTitle": "オリジナルd100テーブル3種の効果分布早見表",
+    "colStyle": "テーブル種別",
+    "colBuff": "強化",
+    "colWhimsy": "演出",
+    "colNeutral": "環境",
+    "colRisk": "危険",
+    "colBestFor": "向いている卓",
+    "tables": {
+      "classic": {
+        "name": "王道バランス（100項目）",
+        "bestFor": "戦術変化と安定進行を両立する標準ファンタジー長期卓"
+      },
+      "whimsical": {
+        "name": "軽快コメディ（100項目）",
+        "bestFor": "明るい単発、酒場シーン、RP重視の和やかな卓"
+      },
+      "chaos": {
+        "name": "高危険カオス（100項目）",
+        "bestFor": "次元裂け目迷宮、ボス戦、熟練者向けサバイバル卓"
+      }
+    },
+    "compareTitle": "王道バランス・軽快コメディ・高危険カオスの比較",
+    "compareIntro": "戦闘バランス、RP演出、初心者へのやさしさの3軸で各セットを比較しましょう。",
+    "compareColFactor": "比較項目",
+    "compareColClassic": "王道バランス",
+    "compareColWhimsical": "軽快コメディ",
+    "compareColChaos": "高危険カオス",
+    "compareRows": {
+      "balance": {
+        "label": "戦闘バランス",
+        "classic": "強化35%・危険20%で戦局にメリハリを与えつつ破綻しにくい",
+        "whimsical": "危険10%と軽微で、本来の遭遇バランスを崩しにくい",
+        "chaos": "危険50%の高変動で1回の暴走が戦況を一変させる"
+      },
+      "roleplay": {
+        "label": "RPのドラマ性",
+        "classic": "演出25%と環境20%が物語を壊さず彩りを添える",
+        "whimsical": "半数（50%）が小道具や愉快な演出で掛け合いが弾む",
+        "chaos": "激しい元素反動が毎回の詠唱に強い緊張感を与える"
+      },
+      "rookieSafety": {
+        "label": "初心者への安心度",
+        "classic": "安心度が高く、低レベル術者が即戦闘不能になりにくい",
+        "whimsical": "最も安心度が高く、初心者やカジュアル卓に最適",
+        "chaos": "安心度は低めのため、レベル5以上の熟練パーティ向け"
+      }
+    },
+    "algorithmTitle": "無偏Web Crypto d100・d20アルゴリズム",
+    "algorithmBody": "window.crypto.getRandomValues()の32ビット整数に対しダイス目の最大倍数を超える値を棄却することで、剰余偏りゼロの均等抽選を実現します。",
+    "privacyTitle": "100%ブラウザ完結・無送信プライバシー",
+    "privacyBody": "編集内容、カスタムJSON、直近20回ログはブラウザメモリと任意のlocalStorageのみに保持され、外部送信や追跡はありません。",
+    "privacyMetricRng": "1項目あたり確率",
+    "privacyMetricUpload": "サーバー送信量",
+    "relatedToolsPrompt": "関連するTRPGツールを組み合わせてGM環境をさらに便利に：",
+    "linkDiceRoller": "D&Dダイスローラー",
+    "linkEncounter": "D&D遭遇ジェネレーター",
+    "linkMagicItem": "魔法アイテム生成",
+    "linkLoot": "D&D戦利品ジェネレーター"
+  },
+  "ui": {
+    "presetHeading": "d100テーブルのプリセット選択",
+    "customEditedBadge": "カスタム編集中",
+    "presets": {
+      "classic": {
+        "name": "王道バランス",
+        "tagline": "強化35%・演出25%・環境20%・危険20% — 標準ファンタジー卓の定番。"
+      },
+      "whimsical": {
+        "name": "軽快コメディ",
+        "tagline": "強化25%・演出50%・環境15%・危険10% — 笑顔あふれるRP重視卓向け。"
+      },
+      "chaos": {
+        "name": "高危険カオス",
+        "tagline": "強化25%・演出10%・環境15%・危険50% — 激しい魔力暴走のハードコア卓。"
+      }
+    },
+    "categories": {
+      "buff": "強化",
+      "whimsy": "演出/コミカル",
+      "neutral": "環境/中立",
+      "risk": "危険/弱体"
+    },
+    "durations": {
+      "instant": "瞬間",
+      "oneRound": "1ラウンド",
+      "oneMinute": "1分間",
+      "tenMinutes": "10分間",
+      "oneHour": "1時間",
+      "untilRest": "大休憩まで"
+    },
+    "rollD100Button": "d100サージを振る",
+    "surgeCheckButton": "d20サージ判定",
+    "thresholdLabel": "d20発動閾値",
+    "resetThresholdButton": "1に戻す",
+    "escalatingLabel": "段階上昇モード",
+    "escalatingHint": "d20未発動のたびに閾値が+1（上限20）され、暴走発動後に1へリセットされます。",
+    "checkTriggered": "サージ発動！d100を自動で振りました。",
+    "checkSafe": "安全通過 — 次回閾値: d20 ≤ {next}",
+    "previewHeading": "#1 項目プレビュー（ロール待機中）",
+    "resultHeading": "発動中のワイルドマジック効果",
+    "copyResultButton": "結果をコピー",
+    "copied": "コピー完了！",
+    "durationPrefix": "持続時間",
+    "readyHint": "「d100サージを振る」で即座に抽選するか、「d20サージ判定」で発動確認から始めましょう。",
+    "historyHeading": "直近のサージ履歴（{count}/20）",
+    "copyAllHistoryButton": "全件コピー",
+    "clearHistoryButton": "履歴クリア",
+    "sessionStatsHeading": "セッション分類統計",
+    "historyEmpty": "まだ履歴がありません。直近20回のd100結果と分類割合がここに表示されます。",
+    "copySingleButton": "コピー",
+    "tableBrowserHeading": "全1〜100一覧：{preset}",
+    "tableBrowserHint": "全100項目の検索・絞り込み・個別編集や、カスタムJSONファイルの入出力が行えます。",
+    "showTableButton": "1〜100一覧を開く・編集",
+    "hideTableButton": "1〜100一覧を閉じる",
+    "exportJsonButton": "JSON書き出し",
+    "importJsonButton": "JSON読み込み",
+    "resetTableButton": "初期状態に戻す",
+    "resetSuccess": "現在のテーブルをオリジナル100項目に復元しました。",
+    "importInstructions": "100項目を含むJSON配列（各要素にtitle・effect・category・durationを指定）をアップロードまたは貼り付けてください。",
+    "uploadJsonFileButton": "JSONファイルを選択",
+    "importTextareaPlaceholder": "100項目のJSON配列、またはentries配列を持つJSONオブジェクトを貼り付け...",
+    "applyImportButton": "カスタム表を適用",
+    "cancelButton": "キャンセル",
+    "importSuccess": "カスタム100項目テーブルを読み込み、ローカルに保存しました。",
+    "importErrorJson": "JSON構文が無効です。カンマ・引用符・括弧を確認してください。",
+    "importErrorFormat": "各要素は空でないtitleとeffect文字列を持つオブジェクトである必要があります。",
+    "importErrorLength": "テーブルにはちょうど100項目（出目1〜100）が必要です。",
+    "searchPlaceholder": "番号・タイトル・効果文で検索...",
+    "filterAll": "すべて",
+    "showingEntriesCount": "{total}件中 {shown}件を表示",
+    "colCategory": "分類と持続",
+    "colEffect": "サージ効果",
+    "colActions": "操作",
+    "editButton": "編集",
+    "saveButton": "保存"
+  }
+}
