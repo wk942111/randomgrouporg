@@ -2,111 +2,176 @@
   "name": "Zufallszahlengenerator",
   "summary": "Ziehe eine oder mehrere Zufallszahlen in einem beliebigen Bereich, mit oder ohne Wiederholung, sortiert oder unsortiert.",
   "meta": {
-    "title": "Zufallszahlengenerator | Zufallszahl 1-100 kostenlos",
-    "description": "Erzeuge Zufallszahlen in jedem Bereich, z. B. 1 bis 10 oder 1 bis 100. Ziehe bis zu 1.000 Zahlen ohne Wiederholung, kopiere oder exportiere sie. Kostenlos."
+    "title": "Zufallszahlengenerator | 1 bis 100 kostenlos ziehen",
+    "description": "Kostenloser Zufallszahlengenerator für jeden eigenen Bereich (-1 Mrd. bis 1 Mrd.). 1–1.000 Zahlen ohne Wiederholung ziehen, sortieren und lokal exportieren."
   },
   "title": "Zufallszahlengenerator",
-  "subtitle": "Ziehe mit einem Klick eine zufällige Zahl zwischen zwei Werten. Erzeuge mehrere Zahlen auf einmal, vermeide Wiederholungen, sortiere das Ergebnis und behalte deine letzten Ziehungen im Verlauf.",
+  "subtitle": "Ziehen Sie unverzerrte Ganzzahlen in jedem eigenen Bereich mit einem Klick. Bis zu 1.000 Zahlen pro Ziehung, ohne Wiederholung, sortierbar und lokal als TXT/CSV exportierbar.",
   "howTo": [
     {
-      "title": "Bereich festlegen",
-      "description": "Gib die kleinste und die größte Zahl ein, zum Beispiel 1 und 100. Negative Zahlen sind ebenfalls möglich. Oder wähle einen beliebten Bereich wie 1–10 oder 1–6 über die Links unter dem Tool."
+      "title": "Eigenen Bereich festlegen",
+      "description": "Geben Sie ganze Zahlen für Minimum und Maximum zwischen -1.000.000.000 und 1.000.000.000 ein, etwa 1 bis 100 oder negative Werte. Für Codes mit führenden Nullen nutzen Sie die 3–8-stelligen Links darunter."
     },
     {
-      "title": "Anzahl wählen",
-      "description": "Ziehe eine einzelne Zahl oder bis zu 1.000 auf einmal. Setze ein Häkchen bei „Wiederholungen erlauben“, wenn dieselbe Zahl mehrfach vorkommen darf, und wähle die Sortierung."
+      "title": "Anzahl, Wiederholung & Sortierung wählen",
+      "description": "Wählen Sie 1 bis 1.000 Zahlen. Lassen Sie „Wiederholungen erlauben“ deaktiviert für Ziehungen ohne Wiederholung und legen Sie bei Bedarf eine Sortierung fest."
     },
     {
-      "title": "Erzeugen und speichern",
-      "description": "Klicke auf „Erzeugen“. Mit „Neu erzeugen“ ziehst du erneut; die letzten 10 Ziehungen bleiben im Verlauf. Kopiere die Zahlen oder exportiere sie als TXT oder CSV."
+      "title": "Erzeugen, kopieren oder exportieren",
+      "description": "Klicken Sie auf „Erzeugen“ für eine lokale Web-Crypto-Ziehung. Prüfen Sie die letzten 10 Ziehungen im Verlauf, kopieren Sie die Liste oder exportieren Sie TXT und CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Tombola, Gewinnspiel und Verlosung",
-      "description": "Nummeriere Lose oder Teilnehmende und ziehe die Gewinner ohne Wiederholung. Ziehe alle auf einmal oder einzeln für mehr Spannung."
+      "title": "Verlosung, Gewinnspiele & Lose",
+      "description": "Nummerieren Sie Lose fortlaufend, geben Sie Ihren eigenen Bereich ein und ziehen Sie Gewinner fair ohne Wiederholung."
     },
     {
-      "title": "Im Unterricht",
-      "description": "Wähle eine Schülerin oder einen Schüler per Nummer aus, bestimme zufällig eine Seite oder Aufgabe oder erstelle schnelle Rechenaufgaben mit Zufallszahlen."
+      "title": "Unterricht & Matheaufgaben",
+      "description": "Wählen Sie Schüler per Klassennummer, bestimmen Sie Aufgaben- oder Seitenzahlen und erzeugen Sie Übungszahlen."
     },
     {
-      "title": "Spiele und Würfeln",
-      "description": "Nutze 1–6 als virtuellen Würfel, 1–4 oder 1–3 für Brett- und Partyspiele oder entscheide, wer anfängt."
+      "title": "Brettspiele & virtueller Würfel",
+      "description": "Nutzen Sie 1 bis 6 als Würfelersatz, losen Sie die Spielreihenfolge aus oder ziehen Sie Rundenwerte."
     },
     {
-      "title": "Stichproben und Entscheidungen",
-      "description": "Wähle zufällige Zeilen für eine Umfrage oder Prüfung aus, vergib zufällige IDs oder entscheide fair zwischen nummerierten Optionen."
+      "title": "Stichproben & neutrale Auswahl",
+      "description": "Ziehen Sie zufällige Zeilen für Umfragen oder Audits, vergeben Sie IDs oder entscheiden Sie neutral zwischen Optionen."
     }
   ],
   "faq": [
     {
-      "question": "Sind die Zahlen wirklich zufällig?",
-      "answer": "Die Zahlen stammen aus dem kryptografisch sicheren Zufallszahlengenerator deines Browsers (Web Crypto), ohne Modulo-Verzerrung. Jede Zahl im Bereich ist also gleich wahrscheinlich. Das eignet sich für Spiele, Unterricht und private Verlosungen."
+      "question": "Sind die gezogenen Zahlen wirklich gleichverteilt und unverzerrt?",
+      "answer": "Jede Ziehung nutzt die kryptografische Web-Crypto-API des Browsers (crypto.getRandomValues) mit 32-Bit-Verwerfungssampling ohne Modulo-Verzerrung. Dadurch hat jede Ganzzahl im Intervall exakt dieselbe Wahrscheinlichkeit."
     },
     {
-      "question": "Wie erzeuge ich Zufallszahlen ohne Wiederholung?",
-      "answer": "Lass „Wiederholungen erlauben“ deaktiviert. Dann kommt jede Zahl im Bereich höchstens einmal vor, wie beim Ziehen von Kugeln aus einem Beutel. Du kannst nicht mehr eindeutige Zahlen ziehen, als der Bereich enthält, etwa 11 verschiedene Zahlen aus 1–10."
+      "question": "Wie ziehe ich Zufallszahlen ohne Wiederholung?",
+      "answer": "Solange „Wiederholungen erlauben“ deaktiviert ist, garantiert der Generator Ergebnisse ohne Wiederholung: bis 10.000 Werte per partiellem Fisher–Yates-Mischen, darüber per Set-Deduplizierung. Die Anzahl darf die Intervallgröße nicht übersteigen."
     },
     {
       "question": "Wie ziehe ich eine Zufallszahl von 1 bis 100?",
-      "answer": "Setze Minimum auf 1 und Maximum auf 100, lass „Anzahl der Zahlen“ auf 1 und klicke auf „Erzeugen“. Alternativ öffnest du die Seite 1–100 über die Links unter dem Tool, dort ist alles schon eingestellt."
+      "answer": "Stellen Sie Minimum auf 1, Maximum auf 100 und Anzahl auf 1 und klicken Sie auf „Erzeugen“, um sofort eine Zahl von 1 bis 100 zu ziehen. Bis zu 100 eindeutige Zahlen oder wiederholte Versuche sind ebenfalls möglich."
     },
     {
-      "question": "Kann ich das Tool für eine Verlosung oder Lotterie nutzen?",
-      "answer": "Ja. Gib jedem Los eine Nummer, stelle den passenden Bereich ein, wähle die Anzahl der Gewinner und lass Wiederholungen ausgeschaltet. Bei offiziellen Lotterien oder Gewinnspielen mit Preisen gelten möglicherweise rechtliche Vorgaben für ein zertifiziertes Ziehungsverfahren."
+      "question": "Eignet sich der eigene Bereich für eine Verlosung?",
+      "answer": "Eine faire Verlosung im eigenen Bereich gelingt, indem jedes Los eine laufende Nummer erhält, Start- und Endnummer eingetragen werden und Wiederholungen ausbleiben. Für behördlich regulierte Lotterien gelten ggf. Zertifizierungspflichten."
     },
     {
-      "question": "Sind negative Zahlen oder sehr große Bereiche möglich?",
-      "answer": "Ja. Minimum und Maximum können beliebige ganze Zahlen zwischen -1.000.000.000 und 1.000.000.000 sein, solange das Minimum kleiner als das Maximum ist."
+      "question": "Wie groß darf ein eigener Bereich inklusive negativer Zahlen sein?",
+      "answer": "Minimum und Maximum akzeptieren beliebige Ganzzahlen zwischen -1.000.000.000 und 1.000.000.000 (Minimum < Maximum) bei bis zu 1.000 gezogenen Zahlen pro Durchlauf."
     },
     {
-      "question": "Werden meine Zahlen gespeichert oder hochgeladen?",
-      "answer": "Nein. Alles läuft lokal in deinem Browser. Es wird nichts an unsere Server gesendet, und der Verlauf verschwindet, wenn du die Seite schließt oder neu lädst."
+      "question": "Werden meine Zahlen oder der Verlauf an Server übertragen?",
+      "answer": "Sämtliche Ziehungen, Sortierungen sowie TXT- und CSV-Exporte laufen zu 100 % lokal im Browser ohne Server-Upload. Der Verlauf der letzten 10 Ziehungen liegt nur im temporären Seitenspeicher."
     }
   ],
   "fourDigit": {
     "name": "4-stellige Zufallszahl",
     "title": "4-stellige Zufallszahl erzeugen",
-    "subtitle": "Erzeuge mit einem Klick eine vierstellige Zufallszahl oder einen Code von 0000 bis 9999. Erlaube führende Nullen oder nicht, vermeide doppelte Ziffern und ziehe bis zu 1.000 Zahlen auf einmal.",
-    "metaTitle": "4-stellige Zufallszahl | Generator für 0000 bis 9999",
-    "metaDescription": "Vierstellige Zufallszahl kostenlos erzeugen: 4-stelliger Code von 0000 bis 9999 oder 1000 bis 9999, auf Wunsch ohne doppelte Ziffern, bis zu 1.000 auf einmal.",
+    "subtitle": "Ziehen Sie 1 bis 1.000 unverzerrte 4-stellige Codes von 0000 bis 9999 oder Ganzzahlen von 1000 bis 9999. Führende Nullen, eindeutige Ziffern, PIN-Filter und TXT/CSV-Export.",
+    "metaTitle": "4-stellige Zufallszahl | Generator 0000 bis 9999",
+    "metaDescription": "Kostenloser Generator für 4-stellige Zufallszahlen (0000 bis 9999) per Web Crypto. Mit führenden Nullen, PIN-Filter ohne leichte Muster und CSV-Export.",
     "howTo": [
       {
-        "title": "Anzahl der Stellen wählen",
-        "description": "4 Stellen sind schon ausgewählt. Wechsle bei Bedarf zu 3, 5 oder 6 Stellen und lege fest, wie viele Zahlen du möchtest, von 1 bis 1.000."
+        "title": "Stellenzahl und Menge wählen",
+        "description": "4 Stellen sind voreingestellt (3, 5 oder 6 Stellen sind per Umschalter wählbar). Legen Sie fest, ob Sie 1 bis 1.000 Codes ziehen möchten."
       },
       {
-        "title": "Regeln festlegen",
-        "description": "Entscheide, ob Zahlen mit 0 beginnen dürfen, ob sich Ziffern wiederholen dürfen und ob leicht zu erratende Zahlen wegfallen sollen."
+        "title": "Führende Nullen und PIN-Filter setzen",
+        "description": "Wählen Sie mit „Führende Nullen erlauben“ zwischen 0000–9999 und 1000–9999, aktivieren Sie eindeutige Ziffern oder schließen Sie leicht zu erratende Muster aus."
       },
       {
-        "title": "Erzeugen und kopieren",
-        "description": "Klicke auf „Erzeugen“. Kopiere die Zahlen oder exportiere sie als TXT oder CSV. Die letzten 10 Ziehungen bleiben im Verlauf, bis du die Seite verlässt."
+        "title": "Erzeugen, kopieren oder exportieren",
+        "description": "Klicken Sie auf „Erzeugen“ für eine lokale Web-Crypto-Ziehung. Kopieren Sie das Ergebnis oder exportieren Sie es als TXT oder CSV."
       }
     ],
     "faq": [
       {
-        "question": "Wie viele vierstellige Zahlen gibt es?",
-        "answer": "Von 0000 bis 9999 sind es 10.000. Ohne führende Nullen, also von 1000 bis 9999, sind es 9.000. Wenn alle vier Ziffern verschieden sein sollen, bleiben 5.040 mit führenden Nullen und 4.536 ohne."
+        "question": "Wie viele Codes gibt es von 0000 bis 9999 gegenüber 1000 bis 9999?",
+        "answer": "Mit führenden Nullen existieren von 0000 bis 9999 genau 10.000 Kombinationen (~13,29 Bit Entropie), ohne führende Nullen von 1000 bis 9999 genau 9.000 (~13,14 Bit). Mit vier unterschiedlichen Ziffern bleiben 5.040 bzw. 4.536 Codes."
       },
       {
-        "question": "Warum beginnen manche Zahlen mit 0?",
-        "answer": "Auch 0427 ist ein gültiger vierstelliger Code, deshalb sind führende Nullen standardmäßig erlaubt. Deaktiviere „Führende Nullen erlauben“, um nur Zahlen von 1000 bis 9999 zu bekommen. Beim Öffnen einer CSV-Datei entfernen Tabellenprogramme die Nullen manchmal; importiere die Spalte als Text, um sie zu behalten."
+        "question": "Wann sollte man führende Nullen aktiv lassen und wie bleiben sie in CSV?",
+        "answer": "Führende Nullen sind für Codes wie 0042 oder 0427 bei PINs, Zahlenschlössern und QA-Strings unverzichtbar. Damit Excel sie in CSV-Dateien nicht abschneidet, öffnen Sie die Datei über den Datenimport und wählen das Spaltenformat Text."
       },
       {
-        "question": "Welche Zahlen gelten als leicht zu erraten?",
-        "answer": "Mit „Leicht zu erratende Zahlen weglassen“ fallen gleiche Ziffern (1111), Reihen (1234, 4321, 7890), wiederholte Muster (1212, 1122), Jahreszahlen von 1900 bis 2099 und die mittlere Spalte des Tastenfelds, 2580 oder 0852, weg. Deinen Geburtstag oder deine Hausnummer kennt das Tool nicht, die musst du selbst vermeiden."
+        "question": "Welche Muster werden bei einer 4-stelligen PIN ausgeschlossen?",
+        "answer": "Der Filter für leicht zu erratende Zahlen entfernt 410 schwache Muster aus den 10.000 Kombinationen (9.590 bleiben): gleiche Ziffern (1111), Reihen (1234, 4321, 7890), Wiederholungen (1212, 1122), Jahre 1900–2099 sowie 2580 und 0852."
       },
       {
-        "question": "Kann ich die Zahl als PIN für Bankkarte oder Handy nutzen?",
-        "answer": "Eine Zufallszahl ist besser als ein Geburtstag oder 1234. Lass leicht zu erratende Zahlen weg, nutze für jede Karte und jedes Gerät eine andere PIN und bewahre sie nicht in Screenshots, Notizen oder der Zwischenablage auf. Beim Handy sind 6 Stellen oder ein längerer Code sicherer als 4."
+        "question": "Ist eine zufällige 4-stellige PIN sicher für Bankkarte oder Smartphone?",
+        "answer": "Eine zufällige 4-stellige PIN schützt weit besser als Geburtsdaten oder 1234 bei gesperrten Fehlversuchen, doch 10.000 Möglichkeiten (~13,29 Bit) sind offline sofort knackbar. Aktivieren Sie den Filter, nutzen Sie jede PIN nur einmal und wählen Sie am Handy 6+ Stellen."
       },
       {
-        "question": "Kann ich viele Zahlen ohne Wiederholung ziehen?",
-        "answer": "Ja, bis zu 1.000 auf einmal. Lass „Wiederholungen erlauben“ deaktiviert, dann kommt in einer Ziehung keine Zahl doppelt vor. Gezogen wird mit dem sicheren Zufallsgenerator deines Browsers, hochgeladen wird nichts."
+        "question": "Wann kollidieren 4-stellige Zahlen und bleiben Ziehungen privat?",
+        "answer": "Bei Ziehung mit Zurücklegen aus 0000–9999 überschreitet die Duplikatwahrscheinlichkeit 50 % bei N = 119 (50,58 %) und im 9.000er-Raum bei N = 112 (50,02 %). Alles läuft lokal über Web Crypto ohne Serverübertragung."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4-stellige Zufallszahl",
+      "secondary": [
+        "0000 bis 9999",
+        "1000 bis 9999",
+        "führende Nullen",
+        "4-stellige PIN"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "4-stellige Zufallszahl: Schlüsselraum & Fakten",
+      "howTo": "So erzeugen Sie eine 4-stellige Zufallszahl",
+      "useCases": "Beliebte Anwendungen für 4-stellige Codes",
+      "faq": "FAQ zu 4-stelligen Codes, Nullen & PIN-Regeln"
+    },
+    "directAnswer": "Ein Generator für eine 4-stellige Zufallszahl erstellt lokal per Web Crypto unverzerrte Codes von 0000 bis 9999 (10.000 Kombinationen, ~13,29 Bit Entropie) oder Ganzzahlen von 1000 bis 9999 (9.000 Werte, ~13,14 Bit). Filtern Sie doppelte Ziffern oder einfache Muster bei bis zu 1.000 Codes ohne Server-Upload.",
+    "features": [
+      "1 bis 1.000 unverzerrte 4-stellige Codes pro Klick lokal über Web Crypto",
+      "Umschaltbar zwischen führenden Nullen (0000–9999, 10.000) und Ganzzahlen (1000–9999, 9.000)",
+      "Filter für eindeutige Ziffern (5.040 / 4.536) und Ausschluss von 410 einfachen Mustern (9.590)",
+      "Duplikatfreie Stapel, Verlauf der letzten 10 Ziehungen, 1-Klick-Kopie sowie TXT/CSV-Export",
+      "Exakte Entropie- und Geburtstagskollisionstabellen mit 100 % lokaler Ausführung"
+    ],
+    "quickFacts": [
+      {
+        "label": "Raum 0000–9999",
+        "value": "10.000 (~13,29 Bit)"
+      },
+      {
+        "label": "Raum 1000–9999",
+        "value": "9.000 (~13,14 Bit)"
+      },
+      {
+        "label": "50 %-Kollisionspunkt",
+        "value": "N = 119 (50,58 %)"
+      },
+      {
+        "label": "Menge & RNG",
+        "value": "1–1.000 · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "4-stelliger Schlüsselraum, PIN-Filter & Kollisionsmathematik",
+      "intro": "Jede Ziehung einer 4-stelligen Zufallszahl nutzt unverzerrtes Web-Crypto-Verwerfungssampling für identische Wahrscheinlichkeit aller gültigen Codes. Unten finden Sie exakte Räume und Kollisionswerte.",
+      "spaceLeadingTitle": "Mit führenden Nullen (0000–9999)",
+      "spaceLeadingDetail": "{count} exakte Kombinationen · ~{bits} Bit Entropie · 50 % Kollision bei N = {threshold}",
+      "spaceStrictTitle": "Strikte 4-stellige Ganzzahlen (1000–9999)",
+      "spaceStrictDetail": "{count} exakte Kombinationen · ~{bits} Bit Entropie · 50 % Kollision bei N = {threshold}",
+      "tableTitle": "Geburtstagskollisions-Wahrscheinlichkeit (mit Zurücklegen)",
+      "tableCaption": "Exakte Wahrscheinlichkeit für mindestens ein Duplikat bei N unabhängigen Ziehungen mit Zurücklegen.",
+      "colDraws": "Ziehungen (N)",
+      "colWithLeading": "0000–9999 (10.000)",
+      "colStrict": "1000–9999 (9.000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "0000–9999, 1000–9999 & Ziffernfilter im Vergleich",
+      "compareLeadingTitle": "Feste Codes & Musterfilter (10.000 / 9.590)",
+      "compareLeadingBody": "Behalten Sie führende Nullen für 4-stellige PINs, Schlösser, Raumcodes und Teststrings wie 0042 bei. Der Musterfilter entfernt 410 vorhersehbare Codes und belässt 9.590.",
+      "compareStrictTitle": "Strikte Ganzzahlen & Eindeutige Ziffern (9.000 / 5.040)",
+      "compareStrictBody": "Deaktivieren Sie führende Nullen für reine Ganzzahlen 1000–9999 (9.000). Ohne doppelte Ziffern schrumpft der Raum auf 5.040 (mit Null) bzw. 4.536 (ohne Null).",
+      "safetyTitle": "Lokaler Web-Crypto-Datenschutz & Sicherheitsgrenze",
+      "safetyBody": "Alle Ziehungen erfolgen zu 100 % lokal über window.crypto.getRandomValues() ohne Uploads oder Logs. Da 10.000 Kombinationen (~13,29 Bit) offline trivial zu prüfen sind, nutzen Sie 4 Ziffern nie als dauerhaftes Passwort.",
+      "linkThreeDigit": "3-stellige Zufallszahl",
+      "linkSixDigit": "6-stelliger Generator",
+      "linkPassword": "Passwort-Generator"
+    }
   },
   "ui": {
     "minLabel": "Minimum",
@@ -158,11 +223,11 @@
   },
   "sixDigit": {
     "name": "6-stelliger Zufallszahlen-Generator",
-    "title": "6-stelliger Zufallszahlen-Generator",
+    "title": "6-stellige Zufallszahl generieren",
     "subtitle": "Erzeuge 1 bis 50 zufällige 6-stellige Zahlen von 000000 bis 999999 oder strikte Ganzzahlen von 100000 bis 999999. Mit Duplikat-Schutz, lesbarer 3+3-Gruppierung, Ein-Klick-Kopie und TXT/CSV-Export.",
-    "metaTitle": "6-stellige Zufallszahl generieren | 000000–999999 Codes",
-    "metaDescription": "Kostenloser 6-stelliger Zufallszahlen-Generator mit Web Crypto. 1–50 Codes (000000–999999 oder 100000–999999), ohne Duplikate, 3+3-Ansicht und exakte Kollisionstabelle.",
-    "directAnswer": "Ein 6-stelliger Zufallszahlen-Generator erzeugt lokal per Web Crypto unverzerrte 6-stellige Codes von 000000 bis 999999 (1.000.000 Kombinationen, ~19,93 Bit Entropie) oder strikte Ganzzahlen von 100000 bis 999999 (900.000 Kombinationen, ~19,78 Bit). Geeignet für kurzlebige OTPs, Losnummern und Testdaten—nicht als dauerhaftes Passwort.",
+    "metaTitle": "6-stellige Zufallszahl | Generator 000000–999999",
+    "metaDescription": "Kostenloser Generator für 6-stellige Zufallszahlen via Web Crypto. 1–50 Codes (000000 bis 999999) mit führenden Nullen, 3+3-Ansicht & Kollisionstabelle.",
+    "directAnswer": "Ein Generator für eine 6-stellige Zufallszahl erzeugt lokal per Web Crypto unverzerrte Codes von 000000 bis 999999 (1.000.000 Kombinationen, ~19,93 Bit Entropie) oder Ganzzahlen von 100000 bis 999999 (900.000 Kombinationen, ~19,78 Bit). Geeignet für kurzlebige 6-stellige OTPs, Lose und Testdaten—nicht als Passwort.",
     "features": [
       "1 bis 50 unverzerrte 6-stellige Zahlen auf einmal per kryptografischer Web Crypto API",
       "Umschaltbar zwischen führenden Nullen (000000–999999, 1.000.000) und strikten Ganzzahlen (100000–999999, 900.000)",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "Wie viele 6-stellige Zahlen gibt es insgesamt?",
+        "question": "Wie viele Zahlen gibt es von 000000 bis 999999 gegenüber 100000 bis 999999?",
         "answer": "Mit führenden Nullen (000000–999999) gibt es exakt 1.000.000 Kombinationen (~19,93 Bit Entropie). Ohne führende Nullen (100000–999999) sind es exakt 900.000 strikte 6-stellige Ganzzahlen (~19,78 Bit)—hundertmal so viele wie bei 4-stelligen Codes."
       },
       {
@@ -212,7 +277,7 @@
         "answer": "Nach dem Geburtstagsparadoxon liegt die exakte Wahrscheinlichkeit für mindestens ein Duplikat beim Ziehen mit Zurücklegen aus 1.000.000 Codes bei 0,49 % für N = 100, 11,73 % für N = 500, 39,33 % für N = 1.000 und überschreitet 50 % bei N = 1.178 (50,02 %). Bei 900.000 Codes wird 50 % bei N = 1.118 (50,05 %) überschritten."
       },
       {
-        "question": "Ist eine 6-stellige Zahl als dauerhaftes Passwort sicher?",
+        "question": "Ist ein 6-stelliger OTP oder Zufallscode als dauerhaftes Passwort sicher?",
         "answer": "Nein. Maximal 19,93 Bit Entropie (1 Million Möglichkeiten) lassen sich offline in Millisekunden durchprobieren. Verwende 6-stellige Codes nur für zeitlich begrenzte Einmalcodes (OTP) mit Fehlversuchslimit, Losnummern oder Testdaten—für Konten nutze ein langes Zufallspasswort."
       },
       {
@@ -224,7 +289,7 @@
         "answer": "Die CSV-Datei speichert Codes wie 004819 vollständig mit führenden Nullen. Öffne die Datei über den Datenimport-Assistenten von Excel oder Google Sheets und stelle den Spaltentyp auf „Text“ um."
       },
       {
-        "question": "Sind die erzeugten 6-stelligen Zahlen wirklich zufällig und privat?",
+        "question": "Sind die erzeugten 6-stelligen Zufallszahlen wirklich zufällig und privat?",
         "answer": "Ja. Jede Ziehung nutzt die kryptografisch sichere Web Crypto API deines Browsers samt Verwerfungssampling ohne Modulo-Verzerrung. Alle Berechnungen laufen lokal auf deinem Gerät; es werden keine Daten hochgeladen."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "6-stellige Zahlen: Kombinationen & Kollisionsmathematik",
-      "intro": "Dank unverzerrter Web-Crypto-Ziehung ist jede 6-stellige Kombination gleich wahrscheinlich. Die folgenden Kennzahlen zeigen exakte Raumgrößen, Entropie und Geburtstagskollisionen beim Ziehen mit Zurücklegen.",
+      "intro": "Mit unverzerrtem Web-Crypto-Sampling hat jede 6-stellige Zufallszahl exakt dieselbe Wahrscheinlichkeit. Nutzen Sie unten die Schlüsselräume und Kollisionswerte für 6-stellige OTPs, Lose oder Testdaten.",
       "spaceLeadingTitle": "Mit führenden Nullen (000000–999999)",
       "spaceLeadingDetail": "Exakt {count} Kombinationen · ~{bits} Bit Entropie · 50 % Kollision ab N = {threshold}",
       "spaceStrictTitle": "Strikte 6-stellige Ganzzahlen (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "Mit rund 19,93 Bit Entropie (1.000.000 Kombinationen) eignen sich 6-stellige Codes ideal für befristete Einmal-Codes (OTP) mit Ratenbegrenzung, Losnummern, Abholcodes und QA-Tests—jedoch niemals als statisches Langzeitpasswort oder Offline-Schlüssel.",
       "linkPassword": "Starkes Langzeitpasswort benötigt? Passwort-Generator öffnen",
       "linkFourDigit": "4-stellige Codes benötigt? 4-stelligen Zahlengenerator öffnen"
+    },
+    "seoKeywords": {
+      "primary": "6-stellige Zufallszahl",
+      "secondary": [
+        "000000 bis 999999",
+        "100000 bis 999999",
+        "führende Nullen",
+        "6-stelliger OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "6-stellige Zufallszahl: Schlüsselraum & Fakten",
+      "howTo": "So erzeugen Sie eine 6-stellige Zufallszahl",
+      "useCases": "Anwendungen für 6-stellige Codes & OTP",
+      "faq": "FAQ zu 6-stelligen Codes, Nullen & Kollisionen"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Alphanumerische Token nötig? Zufallsstring-Generator öffnen",
       "linkUuidGenerator": "122-Bit-IDs benötigt? Zufalls-UUID-Generator öffnen"
     }
+  },
+  "seoKeywords": {
+    "primary": "Zufallszahlengenerator",
+    "secondary": [
+      "1 bis 100",
+      "ohne Wiederholung",
+      "eigener Bereich",
+      "Verlosung"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Zufallszahlengenerator: Spezifikationen",
+    "howTo": "So nutzen Sie den Zufallszahlengenerator",
+    "useCases": "Beliebte Anwendungen für eigenen Bereich & Verlosung",
+    "faq": "Häufige Fragen zu Zufallszahlen & Fairness"
+  },
+  "directAnswer": "Ein Zufallszahlengenerator zieht per lokalem Web-Crypto-Verwerfungsverfahren unverzerrte Ganzzahlen aus jedem eigenen Bereich zwischen -1.000.000.000 und 1.000.000.000 ohne Modulo-Verzerrung. Erzeugen Sie 1 bis 1.000 Zahlen mit oder ohne Wiederholung, sortieren Sie Ergebnisse und exportieren Sie TXT oder CSV ohne Server-Upload.",
+  "features": [
+    "32-Bit-Web-Crypto-Verwerfungssampling (crypto.getRandomValues) ohne Modulo-Verzerrung",
+    "Vollständiger Ganzzahlbereich von -1.000.000.000 bis 1.000.000.000 inklusive negativer Zahlen",
+    "1 bis 1.000 Zahlen pro Ziehung, optional ohne Wiederholung sowie auf- oder absteigend sortiert",
+    "Lokaler Verlauf der letzten 10 Ziehungen, 1-Klick-Kopie sowie TXT- und CSV-Export",
+    "100 % lokale Ausführung im Browser ohne Anmeldung, Tracking oder Datenübertragung"
+  ],
+  "quickFacts": [
+    {
+      "label": "Ganzzahlbereich",
+      "value": "-1.000.000.000 bis 1.000.000.000"
+    },
+    {
+      "label": "Ziehungsmenge",
+      "value": "1 bis 1.000 Zahlen pro Durchlauf"
+    },
+    {
+      "label": "Zufallsverfahren",
+      "value": "Web Crypto · Keine Modulo-Verzerrung"
+    },
+    {
+      "label": "Datenschutz & Export",
+      "value": "100 % lokal · TXT & CSV"
+    }
+  ],
+  "guide": {
+    "title": "Sampling-Modi, Bereichsgrenzen & lokale Privatsphäre",
+    "intro": "Dieser Zufallszahlengenerator zieht über Web Crypto gleichverteilt aus jedem Ganzzahlintervall von -1.000.000.000 bis 1.000.000.000. Vergleichen Sie unten Verfahren und passende Spezialtools.",
+    "tableTitle": "Übersicht der Sampling-Modi & Algorithmen",
+    "tableCaption": "Exakte Ganzzahlgrenzen, Losgrößen und lokal im Browser genutzte Ziehungsverfahren.",
+    "colMode": "Sampling-Modus",
+    "colBounds": "Bereich & Menge",
+    "colAlgorithm": "Verwendeter Algorithmus",
+    "colBestFor": "Am besten für",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Eindeutig (Spanne ≤ 10.000)",
+        "bounds": "≤ 10.000 Werte · 1–1.000",
+        "algorithm": "Partielles Fisher–Yates-Mischen (Web Crypto)",
+        "bestFor": "1–100-Verlosungen, Klassenlisten, Unikate"
+      },
+      "uniqueLarge": {
+        "mode": "Eindeutig (Spanne > 10.000)",
+        "bounds": "-10^9 bis 10^9 · 1–1.000",
+        "algorithm": "32-Bit-Verwerfungssampling + Set",
+        "bestFor": "Große Losmengen, Audit-Stichproben, IDs"
+      },
+      "withRepeats": {
+        "mode": "Mit Wiederholungen",
+        "bounds": "Beliebiges [min, max] · 1–1.000",
+        "algorithm": "Unverzerrtes 32-Bit-Web-Crypto-Sampling",
+        "bestFor": "Virtuelle Würfel (1–6), unabhängige Versuche"
+      },
+      "fixedWidth": {
+        "mode": "Feste Stellenzahl (Codes)",
+        "bounds": "3 bis 8 Stellen (000–99999999)",
+        "algorithm": "Gleichverteiltes Web Crypto mit Null-Padding",
+        "bestFor": "4-stellige PINs, 6-stellige OTPs, QA-Daten"
+      }
+    },
+    "compareTitle": "Eigener Bereich vs. Stellengeneratoren vs. Würfel & Lotto",
+    "compareRangeTitle": "Eigener Bereich",
+    "compareRangeBody": "Wählen Sie den freien Bereich für beliebige Ganzzahlen (1–100, negativ, 1–10.000), optionale Sortierung und bis zu 1.000 Treffer gleichzeitig.",
+    "compareDigitTitle": "Feste Stellen (3–8 Ziffern)",
+    "compareDigitBody": "Wechseln Sie zu 4- oder 6-stelligen Seiten, wenn führende Nullen erhalten bleiben müssen (0042, 081920) oder PIN-Filter und Kollisionstabellen gefragt sind.",
+    "compareGameTitle": "Würfel- & Lottogenerator",
+    "compareGameBody": "Nutzen Sie den Würfel-Simulator für Mehrfachwürfe (2d6, d20) oder den Lottogenerator für getrennte Haupt- und Zusatzzahlen.",
+    "privacyTitle": "Unverzerrtes Web Crypto & Zero-Upload-Datenschutz",
+    "privacyBody": "Jede Ziehung ruft window.crypto.getRandomValues() mit 32-Bit-Verwerfungssampling statt Math.random() auf. Eingaben, Ergebnisse und Verlauf bleiben ausschließlich im Browserspeicher ohne Serverübertragung.",
+    "linkFourDigit": "4-stellige Zufallszahl",
+    "linkSixDigit": "6-stelliger Generator",
+    "linkDice": "Würfel-Simulator",
+    "linkLottery": "Lottozahlen-Generator"
   }
 }

@@ -43,6 +43,7 @@ export default async function SixDigitNumberPage({ params: { locale } }: Props) 
         features: t.raw('features'),
         howTo: t.raw('howTo'),
         faq: t.raw('faq'),
+        sectionTitles: t.raw('sectionTitles'),
       }}
       reference={<SixDigitGuide locale={locale} />}
     >

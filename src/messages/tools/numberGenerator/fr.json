@@ -2,111 +2,176 @@
   "name": "Générateur de Nombres Aléatoires",
   "summary": "Tirez un ou plusieurs nombres aléatoires dans n'importe quel intervalle, avec ou sans doublons, triés ou non.",
   "meta": {
-    "title": "Générateur de Nombres Aléatoires | Nombre entre 1 et 100",
-    "description": "Générez des nombres aléatoires dans n'importe quel intervalle, de 1 à 10 ou de 1 à 100. Tirez jusqu'à 1 000 nombres sans doublons, copiez ou exportez. Gratuit."
+    "title": "Générateur de Nombres Aléatoires | Tirage 1 à 100 Gratuit",
+    "description": "Générateur de nombres aléatoires gratuit pour toute plage personnalisée (-1 Md à 1 Md). Tirez 1 à 1 000 nombres sans doublons, triez et exportez en TXT/CSV."
   },
   "title": "Générateur de Nombres Aléatoires",
-  "subtitle": "Tirez un nombre au hasard entre deux valeurs en un clic. Générez plusieurs nombres à la fois, évitez les doublons, triez le résultat et gardez l'historique de vos derniers tirages.",
+  "subtitle": "Tirez des entiers équiprobables dans toute plage personnalisée en un clic. Générez jusqu’à 1 000 nombres, évitez les doublons, triez et exportez localement.",
   "howTo": [
     {
-      "title": "Définissez l'intervalle",
-      "description": "Saisissez le plus petit et le plus grand nombre, par exemple 1 et 100. Les nombres négatifs fonctionnent aussi. Vous pouvez aussi choisir un intervalle courant comme 1–10 ou 1–6 dans les liens sous l'outil."
+      "title": "Définir votre plage personnalisée",
+      "description": "Saisissez un minimum et un maximum entiers entre -1 000 000 000 et 1 000 000 000, par exemple 1 à 100 ou des valeurs négatives. Pour des codes à zéros initiaux, utilisez les liens 3 à 8 chiffres ci-dessous."
     },
     {
-      "title": "Choisissez combien de nombres",
-      "description": "Tirez un seul nombre ou jusqu'à 1 000 à la fois. Cochez « Autoriser les doublons » si un même nombre peut sortir plusieurs fois, et choisissez l'ordre du résultat."
+      "title": "Choisir quantité, doublons et tri",
+      "description": "Sélectionnez de 1 à 1 000 nombres. Laissez « Autoriser les doublons » décoché pour un tirage sans doublons, puis choisissez l’ordre aléatoire, croissant ou décroissant."
     },
     {
-      "title": "Générez et enregistrez",
-      "description": "Cliquez sur « Générer ». Cliquez sur « Générer à nouveau » pour un nouveau tirage ; les 10 derniers restent dans l'historique. Copiez les nombres ou exportez-les en TXT ou CSV."
+      "title": "Générer, copier ou exporter",
+      "description": "Cliquez sur « Générer » pour tirer localement via Web Crypto. Consultez vos 10 derniers tirages en mémoire, copiez la liste ou exportez en TXT et CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Tombolas, concours et loteries",
-      "description": "Numérotez les billets ou les participants, puis tirez les gagnants sans doublons. Tirez-les tous d'un coup ou un par un pour faire durer le suspense."
+      "title": "Tirage au sort, tombolas et concours",
+      "description": "Numérotez les billets, définissez votre plage personnalisée et désignez des gagnants sans doublons en un clic."
     },
     {
-      "title": "Activités en classe",
-      "description": "Désignez un élève par son numéro, choisissez une page ou une question au hasard, ou créez rapidement des exercices de calcul avec des nombres aléatoires."
+      "title": "Salle de classe et exercices",
+      "description": "Interrogez un élève par numéro de liste, choisissez une page au hasard ou créez des exercices d’entiers."
     },
     {
-      "title": "Jeux et lancers de dé",
-      "description": "Utilisez 1–6 comme dé virtuel, 1–4 ou 1–3 pour les jeux de société et les jeux de soirée, ou décidez qui commence."
+      "title": "Jeux de société et dé virtuel",
+      "description": "Réglez de 1 à 6 comme dé virtuel, décidez qui commence ou animez des manches de jeux de groupe."
     },
     {
-      "title": "Échantillonnage et décisions",
-      "description": "Sélectionnez des lignes au hasard pour une enquête ou un audit, attribuez des identifiants aléatoires ou départagez équitablement des options numérotées."
+      "title": "Échantillonnage et décisions neutres",
+      "description": "Sélectionnez des lignes aléatoires pour un audit, attribuez des identifiants ou tranchez entre options numérotées."
     }
   ],
   "faq": [
     {
-      "question": "Les nombres sont-ils vraiment aléatoires ?",
-      "answer": "Les nombres proviennent du générateur aléatoire cryptographiquement sûr de votre navigateur (Web Crypto), sans biais de modulo : chaque nombre de l'intervalle a exactement la même probabilité. Il convient aux jeux, à la classe et aux tirages informels."
+      "question": "Les nombres tirés sont-ils vraiment aléatoires et équiprobables ?",
+      "answer": "Chaque tirage s’appuie sur l’API cryptographique Web Crypto du navigateur (crypto.getRandomValues) avec échantillonnage par rejet 32 bits sans biais de modulo, assurant une probabilité strictement égale à chaque entier."
     },
     {
       "question": "Comment générer des nombres aléatoires sans doublons ?",
-      "answer": "Laissez « Autoriser les doublons » décoché. Chaque nombre de l'intervalle sortira au plus une fois, comme des boules tirées d'un sac. Vous ne pouvez pas tirer plus de nombres uniques que l'intervalle n'en contient, par exemple 11 nombres uniques entre 1 et 10."
+      "answer": "Décocher « Autoriser les doublons » garantit un lot sans doublons grâce au mélange partiel Fisher–Yates jusqu’à 10 000 valeurs et à la déduplication par Set au-delà. Le nombre demandé ne peut dépasser la taille de l’intervalle."
     },
     {
-      "question": "Comment tirer un nombre au hasard entre 1 et 100 ?",
-      "answer": "Réglez Minimum sur 1 et Maximum sur 100, laissez « Nombre de valeurs » sur 1 et cliquez sur « Générer ». Vous pouvez aussi ouvrir la page 1–100 depuis les liens sous l'outil : elle est déjà configurée."
+      "question": "Comment tirer un nombre aléatoire de 1 à 100 ?",
+      "answer": "Réglez Min sur 1, Max sur 100, laissez la quantité à 1 et cliquez sur « Générer » pour obtenir un entier de 1 à 100 immédiatement. Montez jusqu’à 100 pour un tirage unique ou autorisez les doublons pour des essais indépendants."
     },
     {
-      "question": "Puis-je l'utiliser pour une tombola ou une loterie ?",
-      "answer": "Oui. Attribuez un numéro à chaque billet, réglez l'intervalle, choisissez le nombre de gagnants et laissez les doublons désactivés. Pour les loteries officielles avec des lots, vérifiez la réglementation locale, qui peut imposer une méthode de tirage certifiée."
+      "question": "Puis-je utiliser la plage personnalisée pour un tirage au sort ?",
+      "answer": "Un tirage au sort avec plage personnalisée consiste à numéroter chaque billet de façon continue, saisir le premier et le dernier numéro, choisir le nombre de gagnants et désactiver les doublons. Pour une loterie réglementée, vérifiez la législation locale."
     },
     {
-      "question": "Peut-on générer des nombres négatifs ou de très grands intervalles ?",
-      "answer": "Oui. Minimum et Maximum peuvent être n'importe quels nombres entiers entre -1 000 000 000 et 1 000 000 000, tant que le Minimum est inférieur au Maximum."
+      "question": "Quelle est la plage personnalisée maximale et les négatifs sont-ils pris en charge ?",
+      "answer": "Min et Max acceptent tous les entiers entre -1 000 000 000 et 1 000 000 000 tant que Min est inférieur à Max, avec 1 à 1 000 nombres par lot."
     },
     {
-      "question": "Mes nombres sont-ils enregistrés ou envoyés ?",
-      "answer": "Non. Tout fonctionne localement dans votre navigateur. Rien n'est envoyé à nos serveurs, et l'historique disparaît lorsque vous fermez ou rechargez la page."
+      "question": "Mes nombres ou mon historique sont-ils envoyés à un serveur ?",
+      "answer": "Toute la génération, le tri et l’export TXT ou CSV tournent à 100 % dans votre navigateur sans aucun transfert vers un serveur. L’historique des 10 derniers tirages disparaît au rechargement de la page."
     }
   ],
   "fourDigit": {
     "name": "Générateur de nombres à 4 chiffres",
-    "title": "Générateur de Nombres Aléatoires à 4 Chiffres",
-    "subtitle": "Obtenez en un clic un nombre ou un code aléatoire à 4 chiffres, de 0000 à 9999. Autorisez ou non les zéros au début, évitez les chiffres répétés et tirez jusqu’à 1 000 nombres à la fois.",
-    "metaTitle": "Générateur de Nombres à 4 Chiffres | Code 0000 à 9999",
-    "metaDescription": "Générateur gratuit de nombres aléatoires à 4 chiffres : un code de 0000 à 9999 ou de 1000 à 9999, sans chiffres répétés si vous voulez, jusqu’à 1 000 à la fois.",
+    "title": "Générateur de 4 Chiffres Aléatoires",
+    "subtitle": "Générez de 1 à 1 000 codes impartiaux de 0000 à 9999 ou entiers de 1000 à 9999. Gardez les zéros initiaux, bloquez les chiffres répétés, filtrez les motifs simples et exportez TXT/CSV.",
+    "metaTitle": "4 Chiffres Aléatoires | Générateur 0000 à 9999 Gratuit",
+    "metaDescription": "Générateur gratuit de 4 chiffres aléatoires via Web Crypto. Créez 1–1 000 codes de 0000 à 9999 avec zéros initiaux, filtre PIN facile et export CSV.",
     "howTo": [
       {
-        "title": "Choisissez le nombre de chiffres",
-        "description": "4 chiffres sont déjà sélectionnés. Passez à 3, 5 ou 6 si besoin, puis indiquez combien de nombres vous voulez, de 1 à 1 000."
+        "title": "Choisir la longueur et la quantité",
+        "description": "4 chiffres sont présélectionnés (3, 5 ou 6 chiffres restent accessibles). Indiquez combien de codes générer par lot, de 1 à 1 000."
       },
       {
-        "title": "Fixez les règles",
-        "description": "Décidez si les nombres peuvent commencer par 0, si les chiffres peuvent se répéter et s’il faut écarter les nombres faciles à deviner."
+        "title": "Régler les zéros initiaux et filtres",
+        "description": "Activez ou non les zéros initiaux (0000–9999 vs 1000–9999), exigez quatre chiffres différents ou excluez les suites faciles à deviner."
       },
       {
-        "title": "Générez et copiez",
-        "description": "Cliquez sur « Générer ». Copiez les nombres ou exportez-les en TXT ou CSV. Les 10 derniers tirages restent dans l’historique jusqu’à ce que vous quittiez la page."
+        "title": "Générer, copier ou exporter",
+        "description": "Cliquez sur « Générer » pour tirer via Web Crypto local. Copiez en un clic ou exportez en TXT et CSV ; les 10 derniers tirages restent en mémoire."
       }
     ],
     "faq": [
       {
-        "question": "Combien y a-t-il de nombres à 4 chiffres ?",
-        "answer": "De 0000 à 9999, il y en a 10 000. Sans zéro au début, de 1000 à 9999, il y en a 9 000. Si les quatre chiffres doivent être différents, il en reste 5 040 avec les zéros au début et 4 536 sans."
+        "question": "Combien de codes existent de 0000 à 9999 contre 1000 à 9999 ?",
+        "answer": "On compte exactement 10 000 codes de 0000 à 9999 (~13,29 bits) avec zéros initiaux et 9 000 entiers de 1000 à 9999 (~13,14 bits). Avec quatre chiffres distincts, il reste 5 040 codes avec zéro initial et 4 536 sans."
       },
       {
-        "question": "Pourquoi certains nombres commencent-ils par 0 ?",
-        "answer": "Un code comme 0427 a bien 4 chiffres, c’est pourquoi les zéros au début sont autorisés par défaut. Décochez « Autoriser les zéros au début » pour n’obtenir que des nombres de 1000 à 9999. À l’ouverture d’un CSV, un tableur peut supprimer ces zéros ; importez la colonne comme du texte pour les garder."
+        "question": "Quand garder les zéros initiaux et comment les préserver en CSV ?",
+        "answer": "Les zéros initiaux conservent la largeur fixe de codes comme 0042 ou 0427 pour cadenas, PIN et jeux de tests. Pour éviter qu’Excel ne les supprime en CSV, importez la colonne au format Texte."
       },
       {
-        "question": "Quels nombres sont considérés comme faciles à deviner ?",
-        "answer": "Si « Écarter les nombres faciles à deviner » est coché, l’outil retire les chiffres identiques (1111), les suites (1234, 4321, 7890), les motifs répétés (1212, 1122), les années de 1900 à 2099 et la colonne centrale du clavier, 2580 ou 0852. Il ne connaît ni votre date de naissance ni votre numéro de rue : à vous de les éviter."
+        "question": "Quels motifs évidents sont exclus pour un code PIN 4 chiffres ?",
+        "answer": "Le filtre anti-motifs retire 410 combinaisons prévisibles des 10 000 possibles (9 590 restantes) : chiffres identiques (1111), suites (1234, 4321, 7890), paires répétées (1212, 1122), années 1900–2099 et colonne 2580/0852."
       },
       {
-        "question": "Puis-je m’en servir comme code de carte bancaire ou de téléphone ?",
-        "answer": "Un nombre aléatoire vaut mieux qu’une date de naissance ou que 1234. Écartez les nombres faciles à deviner, prenez un code différent pour chaque carte ou appareil et ne le laissez pas dans une capture d’écran, une note ou le presse-papiers. Sur un téléphone, 6 chiffres ou un code plus long sont plus sûrs que 4."
+        "question": "Un code PIN 4 chiffres aléatoire est-il sûr pour carte ou téléphone ?",
+        "answer": "Un code PIN 4 chiffres aléatoire vaut mieux qu’une date de naissance ou 1234 sur un appareil bloquant les essais, mais 10 000 combinaisons (~13,29 bits) cèdent vite hors ligne. Activez le filtre, ne le réutilisez pas et préférez 6+ chiffres sur mobile."
       },
       {
-        "question": "Puis-je tirer beaucoup de nombres sans doublons ?",
-        "answer": "Oui, jusqu’à 1 000 à la fois. Laissez « Autoriser les doublons » décoché et aucun nombre ne sortira deux fois dans le même tirage. Le tirage utilise le générateur aléatoire sûr de votre navigateur et rien n’est envoyé."
+        "question": "Quand surviennent les collisions et le tirage est-il privé ?",
+        "answer": "Avec remise dans 0000–9999, la probabilité de doublon franchit 50 % à N = 119 (50,58 %) et à N = 112 (50,02 %) dans l’espace de 9 000. Tout s’exécute localement via Web Crypto sans aucun envoi serveur."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4 chiffres aléatoires",
+      "secondary": [
+        "0000 à 9999",
+        "1000 à 9999",
+        "zéros initiaux",
+        "code PIN 4 chiffres"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Espace des Combinaisons à 4 Chiffres",
+      "howTo": "Comment Utiliser le Générateur à 4 Chiffres",
+      "useCases": "Usages Courants des Codes à 4 Chiffres",
+      "faq": "FAQ 4 Chiffres, Zéros Initiaux et Code PIN"
+    },
+    "directAnswer": "Un générateur de 4 chiffres aléatoires produit localement via Web Crypto des codes équiprobables de 0000 à 9999 (10 000 combinaisons, ~13,29 bits d’entropie) ou des entiers stricts de 1000 à 9999 (9 000 valeurs, ~13,14 bits). Filtrez les chiffres répétés ou motifs évidents sur 1 à 1 000 codes sans envoi serveur.",
+    "features": [
+      "Tirez de 1 à 1 000 codes à 4 chiffres impartiaux en un clic via Web Crypto local",
+      "Basculez entre zéros initiaux (0000–9999, 10 000) et entiers stricts (1000–9999, 9 000)",
+      "Filtres intégrés de chiffres distincts (5 040 / 4 536) et exclusion de 410 motifs faciles (9 590)",
+      "Lots sans doublons, historique des 10 derniers tirages, copie rapide et export TXT/CSV",
+      "Tables exactes d’entropie et de collision des anniversaires exécutées 100 % localement"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espace 0000–9999",
+        "value": "10 000 (~13,29 bits)"
+      },
+      {
+        "label": "Espace 1000–9999",
+        "value": "9 000 (~13,14 bits)"
+      },
+      {
+        "label": "Seuil 50 % collision",
+        "value": "N = 119 (50,58 %)"
+      },
+      {
+        "label": "Lot et algorithme",
+        "value": "1–1 000 · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "Espace à 4 Chiffres, Filtres PIN et Probabilités de Collision",
+      "intro": "Chaque tirage utilise l’échantillonnage par rejet Web Crypto afin d’offrir la même probabilité à chaque code valide. Consultez ci-dessous les espaces et collisions.",
+      "spaceLeadingTitle": "Avec zéros initiaux (0000–9999)",
+      "spaceLeadingDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50 % collision à N = {threshold}",
+      "spaceStrictTitle": "Entiers stricts (1000–9999)",
+      "spaceStrictDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50 % collision à N = {threshold}",
+      "tableTitle": "Probabilité de Collision des Anniversaires (Avec Remise)",
+      "tableCaption": "Probabilité exacte d’observer au moins un doublon sur N tirages indépendants avec remise.",
+      "colDraws": "Tirages (N)",
+      "colWithLeading": "0000–9999 (10 000)",
+      "colStrict": "1000–9999 (9 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choisir 0000–9999, 1000–9999 et Filtres de Chiffres",
+      "compareLeadingTitle": "Codes Fixes & Filtre Anti-Motifs (10 000 / 9 590)",
+      "compareLeadingBody": "Gardez les zéros initiaux pour un code PIN 4 chiffres, cadenas, codes d’accès et chaînes QA comme 0042. Le filtre retire 410 motifs faciles et conserve 9 590 codes.",
+      "compareStrictTitle": "Entiers Stricts & Chiffres Distincts (9 000 / 5 040)",
+      "compareStrictBody": "Désactivez les zéros initiaux pour des entiers purs de 1000 à 9999 (9 000). Activer des chiffres distincts ramène l’espace à 5 040 avec zéro initial ou 4 536 sans.",
+      "safetyTitle": "Confidentialité Web Crypto Locale et Limite de Sécurité",
+      "safetyBody": "Toute la génération s’exécute 100 % dans votre navigateur via window.crypto.getRandomValues(), sans transfert ni journalisation. Avec 10 000 combinaisons (~13,29 bits), ne l’utilisez jamais comme mot de passe fixe.",
+      "linkThreeDigit": "Générateur à 3 Chiffres",
+      "linkSixDigit": "Générateur à 6 Chiffres",
+      "linkPassword": "Générateur de Mots de Passe"
+    }
   },
   "ui": {
     "minLabel": "Minimum",
@@ -158,11 +223,11 @@
   },
   "sixDigit": {
     "name": "Générateur de Nombres Aléatoires à 6 Chiffres",
-    "title": "Générateur de Nombres Aléatoires à 6 Chiffres",
+    "title": "Générateur de 6 Chiffres Aléatoires",
     "subtitle": "Générez de 1 à 50 nombres aléatoires à 6 chiffres (000000–999999 avec zéros initiaux ou 100000–999999). Mode sans doublons, affichage groupé 3+3, copie en un clic et export TXT/CSV.",
-    "metaTitle": "Générateur de Nombre à 6 Chiffres | Codes 000000–999999",
-    "metaDescription": "Générateur gratuit de nombres aléatoires à 6 chiffres via Web Crypto. 1 à 50 codes (000000–999999 ou 100000–999999), sans doublons et table exacte de collisions.",
-    "directAnswer": "Un générateur de nombres aléatoires à 6 chiffres crée localement via Web Crypto des codes équiprobables de 000000 à 999999 (1 000 000 combinaisons, ~19,93 bits d’entropie) ou des entiers stricts de 100000 à 999999 (900 000 combinaisons, ~19,78 bits). Idéal pour les codes OTP temporaires, tirages et tests, mais pas pour un mot de passe fixe.",
+    "metaTitle": "6 Chiffres Aléatoires | Générateur 000000–999999",
+    "metaDescription": "Générateur gratuit de 6 chiffres aléatoires via Web Crypto. 1–50 codes (000000 à 999999) avec zéros initiaux, sans doublons et table de collisions.",
+    "directAnswer": "Un générateur de 6 chiffres aléatoires crée localement via Web Crypto des codes équiprobables de 000000 à 999999 (1 000 000 combinaisons, ~19,93 bits d’entropie) ou des entiers stricts de 100000 à 999999 (900 000 combinaisons, ~19,78 bits). Idéal pour code OTP temporaire, tirages et tests—pas pour un mot de passe fixe.",
     "features": [
       "Générez 1 à 50 nombres à 6 chiffres sans biais en un clic via Web Crypto",
       "Basculez entre zéros initiaux (000000–999999, 1 000 000) et entiers stricts (100000–999999, 900 000)",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "Combien existe-t-il de nombres à 6 chiffres ?",
+        "question": "Combien de nombres existent de 000000 à 999999 contre 100000 à 999999 ?",
         "answer": "Avec zéros initiaux (000000–999999), il y a exactement 1 000 000 de combinaisons (~19,93 bits d’entropie). Sans zéros initiaux (100000–999999), il existe exactement 900 000 entiers stricts à 6 chiffres (~19,78 bits), soit 100 fois plus que pour 4 chiffres."
       },
       {
@@ -212,7 +277,7 @@
         "answer": "Selon le paradoxe des anniversaires, pour N tirages indépendants avec remise parmi 1 000 000 codes, la probabilité exacte d’au moins un doublon est de 0,49 % à N = 100, 11,73 % à N = 500, 39,33 % à N = 1 000 et dépasse 50 % à N = 1 178 (50,02 %). Sur 900 000 codes, elle atteint 50,05 % dès N = 1 118."
       },
       {
-        "question": "Un nombre à 6 chiffres convient-il comme mot de passe permanent ?",
+        "question": "Un code OTP à 6 chiffres convient-il comme mot de passe permanent ?",
         "answer": "Non. Avec au plus ~19,93 bits d’entropie (1 million de combinaisons), une attaque hors ligne le casse en quelques millisecondes. Réservez-le aux codes OTP à durée limitée avec blocage d’essais, aux tickets de tombola ou aux données de test ; utilisez un long mot de passe aléatoire pour vos comptes."
       },
       {
@@ -224,7 +289,7 @@
         "answer": "Le fichier CSV contient bien les zéros initiaux (ex. 004819), mais les tableurs convertissent souvent la colonne en nombre. Utilisez l’assistant d’importation de données et choisissez le format Texte pour cette colonne."
       },
       {
-        "question": "Les nombres générés sont-ils vraiment aléatoires et confidentiels ?",
+        "question": "Ces 6 chiffres aléatoires sont-ils vraiment impartiaux et confidentiels ?",
         "answer": "Oui. Chaque tirage utilise l’API cryptographique Web Crypto de votre navigateur avec échantillonnage par rejet sans biais de modulo. Tout s’exécute localement sur votre appareil, sans aucun envoi serveur."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "Combinaisons à 6 Chiffres et Probabilités de Collision",
-      "intro": "Avec un tirage uniforme Web Crypto, chaque nombre à 6 chiffres a la même probabilité. Consultez ci-dessous la taille exacte de l’espace, l’entropie et le risque de collision avec remise.",
+      "intro": "Avec l’échantillonnage Web Crypto sans biais, tous les 6 chiffres aléatoires partagent la même probabilité. Consultez les tailles d’espace et collisions ci-dessous pour vos codes OTP, billets ou tests.",
       "spaceLeadingTitle": "Avec zéros initiaux (000000–999999)",
       "spaceLeadingDetail": "{count} combinaisons exactes · ~{bits} bits d’entropie · 50 % de collision à N = {threshold}",
       "spaceStrictTitle": "Entiers stricts à 6 chiffres (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "Avec ~19,93 bits d’entropie (1 000 000 combinaisons), les codes à 6 chiffres conviennent aux codes à usage unique (OTP) expirant vite et limités en essais, aux billets de loterie et aux tests logiciels—jamais à un mot de passe permanent ou à une clé de chiffrement hors ligne.",
       "linkPassword": "Besoin d’un mot de passe robuste ? Ouvrir le Générateur de Mots de Passe",
       "linkFourDigit": "Besoin de codes à 4 chiffres ? Ouvrir le Générateur à 4 Chiffres"
+    },
+    "seoKeywords": {
+      "primary": "6 chiffres aléatoires",
+      "secondary": [
+        "000000 à 999999",
+        "100000 à 999999",
+        "zéros initiaux",
+        "code OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Espace des Combinaisons de 6 Chiffres Aléatoires",
+      "howTo": "Comment Générer 6 Chiffres Aléatoires",
+      "useCases": "Usages des Codes à 6 Chiffres et OTP",
+      "faq": "FAQ 6 Chiffres, Zéros Initiaux et Code OTP"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Générateur de Chaînes",
       "linkUuidGenerator": "Générateur UUID"
     }
+  },
+  "seoKeywords": {
+    "primary": "générateur de nombres aléatoires",
+    "secondary": [
+      "1 à 100",
+      "sans doublons",
+      "plage personnalisée",
+      "tirage au sort"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Spécifications et Limites du Tirage",
+    "howTo": "Comment Utiliser Ce Générateur de Nombres Aléatoires",
+    "useCases": "Usages de Plage Personnalisée et Tirage au Sort",
+    "faq": "Questions Fréquentes sur les Tirages Aléatoires"
+  },
+  "directAnswer": "Un générateur de nombres aléatoires tire des entiers uniformes dans toute plage personnalisée de -1 000 000 000 à 1 000 000 000 via l’échantillonnage par rejet Web Crypto du navigateur, sans biais de modulo. Tirez 1 à 1 000 nombres avec ou sans doublons, triez et exportez en TXT ou CSV sans envoi serveur.",
+  "features": [
+    "Échantillonnage par rejet Web Crypto 32 bits (crypto.getRandomValues) sans biais de modulo",
+    "Plage entière complète de -1 000 000 000 à 1 000 000 000, nombres négatifs inclus",
+    "Tirage de 1 à 1 000 nombres par lot avec mode sans doublons et tri croissant/décroissant",
+    "Historique local des 10 derniers tirages, copie en un clic et export TXT ou CSV",
+    "Exécution 100 % locale dans le navigateur sans inscription ni téléversement"
+  ],
+  "quickFacts": [
+    {
+      "label": "Bornes entières",
+      "value": "-1 000 000 000 à 1 000 000 000"
+    },
+    {
+      "label": "Capacité par lot",
+      "value": "1 à 1 000 nombres"
+    },
+    {
+      "label": "Moteur aléatoire",
+      "value": "Web Crypto · Sans biais de modulo"
+    },
+    {
+      "label": "Confidentialité & export",
+      "value": "100 % local · TXT & CSV"
+    }
+  ],
+  "guide": {
+    "title": "Modes d’Échantillonnage, Limites et Confidentialité Locale",
+    "intro": "Ce générateur de nombres aléatoires échantillonne uniformément tout intervalle entier de -1 000 000 000 à 1 000 000 000 via Web Crypto. Comparez les modes et outils dédiés ci-dessous.",
+    "tableTitle": "Référence des Modes et Algorithmes d’Échantillonnage",
+    "tableCaption": "Bornes entières exactes, capacité par lot et algorithmes exécutés localement dans le navigateur.",
+    "colMode": "Mode de tirage",
+    "colBounds": "Plage et lot",
+    "colAlgorithm": "Algorithme interne",
+    "colBestFor": "Idéal pour",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Unique (étendue ≤ 10 000)",
+        "bounds": "≤ 10 000 valeurs · 1–1 000",
+        "algorithm": "Fisher–Yates partiel (Web Crypto)",
+        "bestFor": "Tombolas 1–100, listes de classe, uniques"
+      },
+      "uniqueLarge": {
+        "mode": "Unique (étendue > 10 000)",
+        "bounds": "-10^9 à 10^9 · 1–1 000",
+        "algorithm": "Échantillonnage par rejet + Set",
+        "bestFor": "Grands tirages, échantillons d’audit, IDs"
+      },
+      "withRepeats": {
+        "mode": "Avec doublons activés",
+        "bounds": "Tout [min, max] · 1–1 000",
+        "algorithm": "Rejet 32 bits Web Crypto sans biais",
+        "bestFor": "Dé virtuel (1–6), essais indépendants"
+      },
+      "fixedWidth": {
+        "mode": "Codes à chiffres fixes",
+        "bounds": "3 à 8 chiffres (000–99999999)",
+        "algorithm": "Web Crypto uniforme avec zéros initiaux",
+        "bestFor": "PIN à 4 chiffres, OTP à 6 chiffres, tests QA"
+      }
+    },
+    "compareTitle": "Plage Personnalisée vs. Codes Fixes vs. Dés et Loterie",
+    "compareRangeTitle": "Plage Personnalisée",
+    "compareRangeBody": "Choisissez la plage libre pour des bornes arbitraires (1 à 100, négatifs, 1–10 000), un tri optionnel et jusqu’à 1 000 entiers d’un coup.",
+    "compareDigitTitle": "Générateurs à Chiffres Fixes (3–8)",
+    "compareDigitBody": "Passez aux pages 4 ou 6 chiffres pour conserver les zéros initiaux (0042, 081920), filtrer les PIN évidents ou consulter les tables de collision.",
+    "compareGameTitle": "Lanceur de Dés & Loterie",
+    "compareGameBody": "Ouvrez le Lanceur de Dés pour des sommes multi-dés (2d6, d20) ou le Générateur de Loterie pour des boules principales et bonus séparées.",
+    "privacyTitle": "Web Crypto Sans Biais et Confidentialité Zéro-Envoi",
+    "privacyBody": "Chaque tirage appelle window.crypto.getRandomValues() avec rejet 32 bits plutôt que Math.random(). Plages, résultats et historique restent strictement dans la mémoire du navigateur sans envoi serveur.",
+    "linkFourDigit": "Générateur à 4 Chiffres",
+    "linkSixDigit": "Générateur à 6 Chiffres",
+    "linkDice": "Lanceur de Dés",
+    "linkLottery": "Générateur de Loterie"
   }
 }

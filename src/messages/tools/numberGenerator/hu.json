@@ -2,111 +2,176 @@
   "name": "Véletlenszám-generátor",
   "summary": "Sorsolj egy vagy több véletlen számot tetszőleges tartományból, ismétléssel vagy anélkül, rendezve vagy rendezetlenül.",
   "meta": {
-    "title": "Véletlenszám-generátor | Véletlen szám 1-100 ingyen",
-    "description": "Véletlen számok bármilyen tartományban, például 1–10 vagy 1–100 között. Sorsolj akár 1000 számot ismétlés nélkül, másold vagy exportáld. Ingyenes, regisztráció nélkül."
+    "title": "Véletlenszám-generátor | Ingyenes 1 és 100 között",
+    "description": "Ingyenes véletlenszám-generátor bármely egyéni tartományhoz (-1 Mrd–1 Mrd). Húzz 1–1 000 számot ismétlődés nélkül, rendezéssel és helyi TXT/CSV exporttal."
   },
   "title": "Véletlenszám-generátor",
-  "subtitle": "Sorsolj véletlen számot két érték között egyetlen kattintással. Húzz több számot egyszerre, kerüld az ismétlődést, rendezd az eredményt, és nézd meg a legutóbbi sorsolásokat.",
+  "subtitle": "Sorsolj torzításmentes egészeket bármely egyéni tartományban egy kattintással. Akár 1 000 szám egyszerre, ismétlődés nélkül, rendezve és helyben exportálva.",
   "howTo": [
     {
-      "title": "Add meg a tartományt",
-      "description": "Írd be a legkisebb és a legnagyobb számot, például 1-et és 100-at. Negatív számok is használhatók. Vagy válassz egy népszerű tartományt, mint az 1–10 vagy az 1–6, az eszköz alatti linkek közül."
+      "title": "Add meg az egyéni tartományt",
+      "description": "Írj be egész minimumot és maximumot -1 000 000 000 és 1 000 000 000 között (pl. 1 és 100 között vagy negatív számokat). Vezető nullás kódokhoz használd az alábbi 3–8 jegyű linkeket."
     },
     {
-      "title": "Válaszd ki, hány szám legyen",
-      "description": "Sorsolj egyetlen számot vagy egyszerre akár 1000-et. Jelöld be az „Ismétlődés engedélyezése” lehetőséget, ha ugyanaz a szám többször is előfordulhat, és válaszd ki a rendezést."
+      "title": "Válassz darabszámot, ismétlődést és rendezést",
+      "description": "Állíts be 1–1 000 számot. Hagyd üresen az „Ismétlődés engedélyezése” jelölőt ismétlődés nélkül végzett húzáshoz, és válassz tetszőleges sorrendet."
     },
     {
-      "title": "Generálás és mentés",
-      "description": "Kattints a „Generálás” gombra. Az „Újra” gombbal új sorsolást indíthatsz; az utolsó 10 eredmény megmarad az előzményekben. Másold ki a számokat, vagy exportáld TXT vagy CSV fájlba."
+      "title": "Generálás, másolás és export",
+      "description": "Kattints a „Generálás” gombra a helyi Web Crypto húzáshoz. Az utolsó 10 eredmény a memóriában marad, és egy kattintással másolható vagy TXT/CSV-be menthető."
     }
   ],
   "useCases": [
     {
-      "title": "Tombola, nyereményjáték és sorsolás",
-      "description": "Számozd meg a szelvényeket vagy a résztvevőket, majd sorsold ki a nyerteseket ismétlés nélkül. Húzd ki mindet egyszerre, vagy egyenként a nagyobb izgalomért."
+      "title": "Sorsolás, tombola és nyereményjáték",
+      "description": "Számozd meg a szelvényeket, add meg az egyéni tartományt, és húzz nyerteseket ismétlődés nélkül egyetlen kattintással."
     },
     {
-      "title": "Tanórai feladatok",
-      "description": "Válassz diákot a naplósorszáma alapján, sorsolj oldalt vagy kérdést, vagy készíts gyors számolási feladatokat véletlen számokkal."
+      "title": "Tanórai feleltetés és matekgyakorlás",
+      "description": "Válassz diákot névsor-sorszám alapján, sorsolj tankönyvoldalt vagy készíts gyors gyakorló egészeket."
     },
     {
-      "title": "Játékok és dobókocka",
-      "description": "Használd az 1–6-ot virtuális dobókockaként, az 1–4-et vagy 1–3-at társas- és partijátékokhoz, vagy döntsd el, ki kezdjen."
+      "title": "Társasjátékok és virtuális dobókocka",
+      "description": "Használd 1–6 között kocka helyett, döntsd el a kezdőjátékost, vagy pörgesd fel a parti-fordulókat."
     },
     {
-      "title": "Mintavétel és döntések",
-      "description": "Válassz véletlen sorokat felméréshez vagy ellenőrzéshez, ossz ki véletlen azonosítókat, vagy dönts igazságosan számozott lehetőségek között."
+      "title": "Mintavétel és pártatlan választás",
+      "description": "Válassz véletlen sorokat felméréshez vagy audithoz, ossz ki azonosítókat, vagy dönts igazságosan számozott opciók közül."
     }
   ],
   "faq": [
     {
-      "question": "Tényleg véletlenszerűek a számok?",
-      "answer": "A számokat a böngésződ kriptográfiailag biztonságos véletlenszám-generátora (Web Crypto) állítja elő, modulo-torzítás nélkül, így a tartomány minden száma pontosan ugyanakkora eséllyel jön ki. Játékokhoz, tanórákhoz és nem hivatalos sorsolásokhoz ideális."
+      "question": "Valóban egyenletes és torzításmentes a számok eloszlása?",
+      "answer": "Minden húzás a böngésző kriptográfiai Web Crypto API-ját (crypto.getRandomValues) használja 32 bites elutasításos mintavétellel, így kizárja a modulo-torzítást és pontosan azonos esélyt ad minden egész számnak."
     },
     {
-      "question": "Hogyan generálhatok véletlen számokat ismétlés nélkül?",
-      "answer": "Hagyd üresen az „Ismétlődés engedélyezése” jelölőnégyzetet. Így a tartomány minden száma legfeljebb egyszer fordul elő, mintha golyókat húznál egy zsákból. Nem sorsolhatsz több különböző számot, mint amennyi a tartományban van, például 11 különböző számot 1–10 között."
+      "question": "Hogyan generálhatok számokat ismétlődés nélkül?",
+      "answer": "Az „Ismétlődés engedélyezése” kikapcsolva hagyása garantálja a húzást ismétlődés nélkül: 10 000 értékig részleges Fisher–Yates keveréssel, nagyobb tartománynál Set szűréssel. A darabszám nem haladhatja meg a tartomány méretét."
     },
     {
-      "question": "Hogyan sorsolhatok egy számot 1 és 100 között?",
-      "answer": "Állítsd a Minimumot 1-re, a Maximumot 100-ra, hagyd a „Számok darabszáma” értékét 1-en, és kattints a „Generálás” gombra. Az eszköz alatti linkekről a már beállított 1–100 oldalt is megnyithatod."
+      "question": "Hogyan húzzak egy véletlen számot 1 és 100 között?",
+      "answer": "Állítsd a minimumot 1-re, a maximumot 100-ra, a darabszámot 1-re, majd kattints a „Generálás” gombra, és azonnal kapsz egy számot 1 és 100 között. Növeld akár 100-ig egyedi húzáshoz."
     },
     {
-      "question": "Használhatom tombolához vagy lottósorsoláshoz?",
-      "answer": "Igen. Adj minden szelvénynek egy számot, állítsd be a tartományt, válaszd ki a nyertesek számát, és hagyd kikapcsolva az ismétlődést. Hivatalos, nyereménnyel járó sorsolásoknál nézd meg a helyi szabályokat, mert tanúsított sorsolási módszer lehet szükséges."
+      "question": "Használható az egyéni tartomány nyilvános sorsoláshoz?",
+      "answer": "Egyéni tartománnyal a sorsolás egyszerű: számozd meg sorban a jegyeket, add meg az alsó és felső határt, kapcsold ki az ismétlődést és húzd ki a nyerteseket. Szabályozott lottókhoz ellenőrizd a helyi előírásokat."
     },
     {
-      "question": "Generálhatok negatív számokat vagy nagyon nagy tartományt?",
-      "answer": "Igen. A Minimum és a Maximum bármely egész szám lehet -1 000 000 000 és 1 000 000 000 között, ha a Minimum kisebb a Maximumnál."
+      "question": "Mekkora az engedélyezett egyéni tartomány és a negatív korlát?",
+      "answer": "A minimum és maximum bármely egész lehet -1 000 000 000 és 1 000 000 000 között (min < max), tételenként 1–1 000 generált számmal."
     },
     {
-      "question": "Mentésre vagy feltöltésre kerülnek a számaim?",
-      "answer": "Nem. Minden helyben, a böngésződben fut. Semmit sem küldünk a szervereinkre, és az előzmények eltűnnek, amikor bezárod vagy újratöltöd az oldalt."
+      "question": "Feltöltődnek a húzott számok vagy az előzmények szerverre?",
+      "answer": "A teljes generálás, rendezés és TXT/CSV export 100%-ban helyben, a böngésződben fut szerverfeltöltés nélkül. Az utolsó 10 húzás csak az oldal ideiglenes memóriájában él."
     }
   ],
   "fourDigit": {
     "name": "4 jegyű véletlenszám-generátor",
-    "title": "4 jegyű véletlenszám-generátor",
-    "subtitle": "Kérj egy kattintással véletlen négyjegyű számot vagy kódot 0000 és 9999 között. Engedélyezd vagy tiltsd a kezdő nullákat, kerüld az ismétlődő számjegyeket, és sorsolj egyszerre akár 1000 számot.",
-    "metaTitle": "4 jegyű véletlenszám-generátor | Kód 0000–9999 között",
-    "metaDescription": "Ingyenes 4 jegyű véletlenszám-generátor: négyjegyű kód 0000 és 9999 vagy 1000 és 9999 között, kérésre ismétlődő számjegyek nélkül, egyszerre akár 1000 darab.",
+    "title": "4 Jegyű Véletlenszám-Generátor",
+    "subtitle": "Generálj 1–1 000 torzításmentes 4 jegyű kódot 0000–9999 vagy 1000–9999 között. Vezető nullák, ismétlődő számjegyek tiltása, gyenge minták kizárása és TXT/CSV export.",
+    "metaTitle": "4 Jegyű Véletlenszám Generátor | 0000 és 9999 Kódok",
+    "metaDescription": "Ingyenes 4 jegyű véletlenszám generátor Web Crypto alapokon (0000 és 9999). Vezető nullák, 4 jegyű PIN szűrő könnyű minták ellen és helyi CSV export.",
     "howTo": [
       {
-        "title": "Válaszd ki a számjegyek számát",
-        "description": "Alapból 4 számjegy van kiválasztva. Ha kell, válts 3, 5 vagy 6 számjegyre, és add meg, hány számot szeretnél 1 és 1000 között."
+        "title": "Válassz számjegyszámot és mennyiséget",
+        "description": "A 4 jegy alapértelmezett (3, 5 vagy 6 jegyre is átkapcsolhatsz). Állítsd be a darabszámot 1 és 1 000 között."
       },
       {
-        "title": "Állítsd be a szabályokat",
-        "description": "Döntsd el, hogy kezdődhet-e a szám 0-val, ismétlődhetnek-e a számjegyek, és kimaradjanak-e a könnyen kitalálható számok."
+        "title": "Állítsd be a vezető nullákat és PIN-szűrőket",
+        "description": "Kapcsold be vagy ki a vezető nullákat (0000–9999 vs 1000–9999), tiltsd az ismétlődő számjegyeket vagy zárd ki a könnyű mintákat."
       },
       {
-        "title": "Generálás és másolás",
-        "description": "Kattints a „Generálás” gombra. Másold ki a számokat, vagy exportáld őket TXT vagy CSV fájlba. Az utolsó 10 sorsolás az előzményekben marad, amíg el nem hagyod az oldalt."
+        "title": "Generálás, másolás vagy export",
+        "description": "Kattints a „Generálás” gombra a helyi Web Crypto húzáshoz. Másold ki a kódokat vagy exportáld TXT és CSV fájlba."
       }
     ],
     "faq": [
       {
-        "question": "Hány négyjegyű szám van?",
-        "answer": "0000 és 9999 között 10 000. Kezdő nulla nélkül, vagyis 1000 és 9999 között 9000. Ha mind a négy számjegynek különböznie kell, kezdő nullával 5040, anélkül 4536 marad."
+        "question": "Hány kód létezik 0000 és 9999, illetve 1000 és 9999 között?",
+        "answer": "Vezető nullákkal 0000 és 9999 között pontosan 10 000 kód (~13,29 bit), míg 1000 és 9999 között pontosan 9 000 egész (~13,14 bit) létezik. Négy különböző számjegy esetén 5 040 illetve 4 536 marad."
       },
       {
-        "question": "Miért kezdődik néhány szám 0-val?",
-        "answer": "A 0427 is érvényes négyjegyű kód, ezért a kezdő nullák alapból engedélyezettek. Ha csak 1000 és 9999 közötti számokat szeretnél, vedd ki a pipát a „Kezdő nullák engedélyezése” mellől. A táblázatkezelők a CSV megnyitásakor elhagyhatják a nullákat; importáld az oszlopot szövegként, hogy megmaradjanak."
+        "question": "Mikor tartsam meg a vezető nullákat és hogyan maradnak meg CSV-ben?",
+        "answer": "A vezető nullák megtartják a fix szélességű kódokat (0042, 0427) lakatokhoz, PIN-ekhez és QA-tesztekhez. Excelben a CSV-t adatimporttal, Szöveg oszloptípussal nyisd meg."
       },
       {
-        "question": "Mely számok számítanak könnyen kitalálhatónak?",
-        "answer": "Ha a „Könnyen kitalálható számok kihagyása” be van jelölve, kimaradnak az azonos számjegyek (1111), a sorozatok (1234, 4321, 7890), az ismétlődő minták (1212, 1122), az 1900 és 2099 közötti évszámok, valamint a billentyűzet középső oszlopa (2580, 0852). Az eszköz nem ismeri a születésnapodat vagy a házszámodat, ezeket neked kell elkerülnöd."
+        "question": "Milyen gyenge mintákat zár ki a 4 jegyű PIN szűrő?",
+        "answer": "A könnyen kitalálható számok kizárása 410 gyenge mintát távolít el a 10 000 kódból (9 590 marad): azonos jegyek (1111), sorozatok (1234, 4321, 7890), ismételt párok (1212, 1122), 1900–2099 évszámok és a 2580/0852 oszlop."
       },
       {
-        "question": "Használhatom bankkártya vagy telefon PIN-kódjának?",
-        "answer": "Egy véletlen szám jobb, mint egy születésnap vagy az 1234. Hagyd ki a könnyen kitalálható számokat, használj minden kártyához és eszközhöz más PIN-kódot, és ne tárold képernyőképen, jegyzetben vagy a vágólapon. Telefonon a 6 számjegyű vagy hosszabb kód biztonságosabb a 4 számjegyűnél."
+        "question": "Biztonságos egy véletlenszerű 4 jegyű PIN bankkártyához vagy telefonhoz?",
+        "answer": "A véletlen 4 jegyű PIN jobb a születésnapnál vagy az 1234-nél zárolási korláttal védett eszközön, de 10 000 variáció (~13,29 bit) offline azonnal feltörhető. Kapcsold be a szűrőt, ne használd újra, telefonon válassz 6+ jegyet."
       },
       {
-        "question": "Sorsolhatok sok számot ismétlődés nélkül?",
-        "answer": "Igen, egyszerre akár 1000-et. Ha az „Ismétlődés engedélyezése” nincs bejelölve, egy sorsoláson belül egyetlen szám sem jön ki kétszer. A sorsolás a böngésződ biztonságos véletlenszám-generátorát használja, és semmit sem töltünk fel."
+        "question": "Mikor ütköznek a 4 jegyű kódok és privát marad-e minden húzás?",
+        "answer": "Visszatevéssel 0000–9999 között az ütközés esélye N = 119-nél lépi át az 50%-ot (50,58%), a 9 000-es térben pedig N = 112-nél (50,02%). Minden húzás helyben fut Web Cryptóval, feltöltés nélkül."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4 jegyű véletlenszám",
+      "secondary": [
+        "0000 és 9999",
+        "1000 és 9999",
+        "vezető nullák",
+        "4 jegyű PIN"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "4 Jegyű Kódok: Kulcstér és Gyors Adatok",
+      "howTo": "Hogyan Generálj 4 Jegyű Véletlenszámot",
+      "useCases": "4 Jegyű Kódok Népszerű Felhasználásai",
+      "faq": "4 Jegyű Kódok, Vezető Nullák és PIN GYIK"
+    },
+    "directAnswer": "A 4 jegyű véletlenszám generátor helyben, Web Crypto elutasításos mintavétellel készít torzításmentes kódokat 0000 és 9999 között (10 000 variáció, ~13,29 bit entrópia) vagy 1000 és 9999 között (9 000 egész, ~13,14 bit). Szűrd az ismétlődő jegyeket vagy gyenge mintákat akár 1 000 kódig feltöltés nélkül.",
+    "features": [
+      "1–1 000 torzításmentes 4 jegyű kód egyetlen kattintással helyi Web Crypto alapokon",
+      "Váltás a vezető nullák (0000–9999, 10 000) és szigorú egészek (1000–9999, 9 000) között",
+      "Egyedi számjegyek szűrő (5 040 / 4 536) és 410 könnyen kitalálható minta kizárása (9 590)",
+      "Ismétlődésmentes tételek, 10 húzásos előzmény, gyors másolás és TXT/CSV export",
+      "Pontos entrópia- és születésnapi ütközési táblázat 100%-ban helyi futással"
+    ],
+    "quickFacts": [
+      {
+        "label": "0000–9999 kulcstér",
+        "value": "10 000 (~13,29 bit)"
+      },
+      {
+        "label": "1000–9999 kulcstér",
+        "value": "9 000 (~13,14 bit)"
+      },
+      {
+        "label": "50%-os ütközési pont",
+        "value": "N = 119 (50,58%)"
+      },
+      {
+        "label": "Tételméret & RNG",
+        "value": "1–1 000 · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "4 Jegyű Kulcstér, PIN-Szűrők és Ütközési Matematika",
+      "intro": "Minden 4 jegyű véletlenszám húzás torzításmentes Web Crypto elutasításos mintavétellel biztosít egyenlő esélyt minden érvényes kódnak. Alább láthatók a kulcsteperek és ütközési esélyek.",
+      "spaceLeadingTitle": "Vezető nullákkal (0000–9999)",
+      "spaceLeadingDetail": "{count} pontos variáció · ~{bits} bit entrópia · 50% ütközés N = {threshold}-nél",
+      "spaceStrictTitle": "Szigorú 4 jegyű egészek (1000–9999)",
+      "spaceStrictDetail": "{count} pontos variáció · ~{bits} bit entrópia · 50% ütközés N = {threshold}-nél",
+      "tableTitle": "Születésnapi Ütközési Valószínűség (Visszatevéssel)",
+      "tableCaption": "Legalább egy ismétlődés pontos valószínűsége N független visszatevéses húzás során.",
+      "colDraws": "Húzások (N)",
+      "colWithLeading": "0000–9999 (10 000)",
+      "colStrict": "1000–9999 (9 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "0000–9999, 1000–9999 és Számjegy-Szűrők Összehasonlítása",
+      "compareLeadingTitle": "Fix kódok és mintaszűrő (10 000 / 9 590)",
+      "compareLeadingBody": "Tartsd bekapcsolva a vezető nullákat 4 jegyű PIN-hez, számzárhoz, szobakódhoz és QA-tesztekhez (0042). A mintaszűrő 410 gyenge kódot távolít el, 9 590 marad.",
+      "compareStrictTitle": "Szigorú egészek és egyedi jegyek (9 000 / 5 040)",
+      "compareStrictBody": "Kapcsold ki a vezető nullákat tiszta 1000–9999 egészekhez (9 000). Az ismétlődő jegyek tiltása 5 040-re (nullával) vagy 4 536-ra (anélkül) szűkíti a teret.",
+      "safetyTitle": "Helyi Web Crypto Adatvédelem és Biztonsági Határ",
+      "safetyBody": "Minden generálás 100%-ban a böngészőben fut a window.crypto.getRandomValues() révén, szerverfeltöltés és naplózás nélkül. A 10 000 variáció (~13,29 bit) nem véd offline támadás ellen, ezért ne használd állandó jelszónak.",
+      "linkThreeDigit": "3 jegyű véletlenszám",
+      "linkSixDigit": "6 jegyű véletlenszám",
+      "linkPassword": "Jelszó-generátor"
+    }
   },
   "ui": {
     "minLabel": "Minimum",
@@ -160,8 +225,8 @@
     "name": "6 Jegyű Véletlenszám-Generátor",
     "title": "6 Jegyű Véletlenszám-Generátor (000000–999999)",
     "subtitle": "Generálj 1–50 véletlenszerű 6 jegyű számot 000000–999999 vagy szigorú egész számokat 100000–999999 között. Ismétlődés nélkül, 3+3 tagolt nézettel, egykattintásos másolással és TXT/CSV exporttal.",
-    "metaTitle": "6 Jegyű Véletlenszám-Generátor | 000000–999999 Kódok",
-    "metaDescription": "Ingyenes 6 jegyű véletlenszám-generátor Web Crypto alapokon. 1–50 kód (000000–999999 vagy 100000–999999), ismétlődés nélkül, pontos ütközési táblázattal.",
+    "metaTitle": "6 Jegyű Véletlenszám Generátor | 000000–999999",
+    "metaDescription": "Ingyenes 6 jegyű véletlenszám generátor Web Crypto alapokon (000000 és 999999). Vezető nullák, 1–50 kód ismétlődés nélkül és pontos ütközési tábla.",
     "directAnswer": "A 6 jegyű véletlenszám-generátor helyben, Web Crypto segítségével készít torzításmentes kódokat: vezető nullákkal 000000–999999 között pontosan 1 000 000 variáció (~19,93 bit entrópia), szigorú 6 jegyű egészként 100000–999999 között 900 000 variáció (~19,78 bit). Ideális rövid élettartamú OTP-hez, sorsoláshoz és tesztadatokhoz—nem tartós jelszónak.",
     "features": [
       "1–50 torzításmentes 6 jegyű szám generálása egyszerre Web Crypto API-val",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "Hány 6 jegyű szám létezik összesen?",
+        "question": "Hány szám létezik 000000 és 999999, illetve 100000 és 999999 között?",
         "answer": "Vezető nullákkal (000000–999999) pontosan 1 000 000 kombináció létezik (~19,93 bit entrópia). Vezető nullák nélkül (100000–999999) pontosan 900 000 szigorú 6 jegyű egész szám van (~19,78 bit)—százszor annyi, mint a 4 jegyű kódoknál."
       },
       {
@@ -212,7 +277,7 @@
         "answer": "A születésnapi paradoxon alapján 1 000 000 kód közül visszatevéssel húzva a legalább egy ismétlődés pontos valószínűsége N = 100 esetén 0,49%, N = 500 esetén 11,73%, N = 1 000 esetén 39,33%, és N = 1 178-nál lépi át az 50%-ot (50,02%). A 900 000-es térben N = 1 118-nál (50,05%)."
       },
       {
-        "question": "Biztonságos egy 6 jegyű szám tartós jelszónak?",
+        "question": "Biztonságos egy 6 jegyű OTP vagy kód tartós jelszónak?",
         "answer": "Nem. Legfeljebb ~19,93 bit entrópia (1 millió variáció) offline támadással ezredmásodpercek alatt feltörhető. Csak lejáró, próbálkozási korláttal védett OTP-kódhoz, sorsoláshoz vagy teszteléshez használd; állandó fiókokhoz válassz hosszú véletlen jelszót."
       },
       {
@@ -224,7 +289,7 @@
         "answer": "A CSV fájl pontosan tartalmazza a vezető nullákat (pl. 004819), de a táblázatkezelők gyakran számmá alakítják. Használd az Adatimportálás varázslót, és állítsd az oszlop típusát Szöveg értékre."
       },
       {
-        "question": "Valóban véletlenszerűek és privátak a generált számok?",
+        "question": "Valóban egyenletesek és privátak a 6 jegyű véletlenszámok?",
         "answer": "Igen. Minden húzás a böngésző kriptográfiailag biztonságos Web Crypto API-ját használja elutasításos mintavételezéssel, így nincs modulo-torzítás. Minden a saját eszközödön fut, semmi nem kerül szerverre."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "6 Jegyű Kombinációk és Születésnapi Ütközés Matematika",
-      "intro": "Torzításmentes Web Crypto mintavétellel minden 6 jegyű szám azonos eséllyel jelenik meg. Az alábbi táblázat pontos téreméretet, entrópiát és visszatevéses ütközési esélyeket mutat.",
+      "intro": "Torzításmentes Web Crypto mintavétellel minden 6 jegyű kimenet azonos esélyű. Használd az alábbi kulcstér-méreteket és ütközési valószínűségeket 6 jegyű OTP, sorsjegyek vagy tesztadatok tervezéséhez.",
       "spaceLeadingTitle": "Vezető nullákkal (000000–999999)",
       "spaceLeadingDetail": "Pontosan {count} kombináció · ~{bits} bit entrópia · 50% ütközés N = {threshold}-nál",
       "spaceStrictTitle": "Szigorú 6 jegyű egészek (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "Az ~19,93 bit entrópia (1 000 000 kombináció) jól használható lejáró, kísérletkorlátos egyszeri kódokhoz (OTP), tombolaszámokhoz és szoftvertesztekhez—viszont soha ne használd állandó hosszú távú jelszóként vagy offline titkosítási kulcsként.",
       "linkPassword": "Erős állandó jelszóra van szükséged? Véletlen jelszógenerátor megnyitása",
       "linkFourDigit": "4 jegyű kód vagy PIN kell? 4 jegyű számgenerátor megnyitása"
+    },
+    "seoKeywords": {
+      "primary": "6 jegyű véletlenszám",
+      "secondary": [
+        "000000 és 999999",
+        "100000 és 999999",
+        "vezető nullák",
+        "6 jegyű OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "6 Jegyű Kódok: Kulcstér és Gyors Adatok",
+      "howTo": "Hogyan Generálj 6 Jegyű Véletlenszámot",
+      "useCases": "6 Jegyű Kódok és OTP Felhasználásai",
+      "faq": "6 Jegyű Kódok, Vezető Nullák és OTP GYIK"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Alfanumerikus token kell? Véletlen szöveg generátor megnyitása",
       "linkUuidGenerator": "122 bites globális ID kell? Véletlen UUID generátor megnyitása"
     }
+  },
+  "seoKeywords": {
+    "primary": "véletlenszám-generátor",
+    "secondary": [
+      "1 és 100 között",
+      "ismétlődés nélkül",
+      "egyéni tartomány",
+      "sorsolás"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Véletlenszám-generátor specifikációk",
+    "howTo": "A véletlenszám-generátor használata",
+    "useCases": "Népszerű egyéni tartomány és sorsolás alkalmazások",
+    "faq": "Gyakori kérdések a számhúzásról és véletlenszerűségről"
+  },
+  "directAnswer": "A véletlenszám-generátor helyi böngészős Web Crypto elutasításos mintavétellel torzítás nélkül húz egész számokat bármely egyéni tartományból -1 000 000 000 és 1 000 000 000 között. Generálj 1–1 000 számot ismétlődéssel vagy anélkül, rendezz és exportálj TXT/CSV formátumban szerverfeltöltés nélkül.",
+  "features": [
+    "32 bites Web Crypto elutasításos mintavétel (crypto.getRandomValues) modulo-torzítás nélkül",
+    "Teljes egésztartomány -1 000 000 000-tól 1 000 000 000-ig, negatív számokkal együtt",
+    "1–1 000 szám húzása egyszerre ismétlődésmentes móddal és növekvő/csökkenő rendezéssel",
+    "Utolsó 10 húzás helyi előzménye, egykattintásos másolás, TXT és CSV export",
+    "100% böngészőben futó helyi működés regisztráció, nyomkövetés és feltöltés nélkül"
+  ],
+  "quickFacts": [
+    {
+      "label": "Egész határok",
+      "value": "-1 000 000 000 – 1 000 000 000"
+    },
+    {
+      "label": "Tételkapacitás",
+      "value": "1 – 1 000 szám húzásonként"
+    },
+    {
+      "label": "Véletlenmotor",
+      "value": "Web Crypto · Modulo-torzítás nélkül"
+    },
+    {
+      "label": "Adatvédelem & export",
+      "value": "100% helyi · TXT & CSV"
+    }
+  ],
+  "guide": {
+    "title": "Mintavételi módok, tartományhatárok és helyi adatvédelem",
+    "intro": "Ez a véletlenszám-generátor Web Crypto segítségével egyenletesen mintavételez -1 000 000 000 és 1 000 000 000 között. Vesd össze az alábbi módokat és szakosodott eszközöket.",
+    "tableTitle": "Mintavételi módok és algoritmusok összehasonlítása",
+    "tableCaption": "A böngészőben helyben futó pontos határok, tételméretek és keverési algoritmusok.",
+    "colMode": "Mintavételi mód",
+    "colBounds": "Tartomány és tétel",
+    "colAlgorithm": "Alap algoritmus",
+    "colBestFor": "Legjobb cél",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Egyedi (szélesség ≤ 10 000)",
+        "bounds": "≤ 10 000 érték · 1–1 000",
+        "algorithm": "Részleges Fisher–Yates keverés (Web Crypto)",
+        "bestFor": "1–100 sorsolás, osztálynévsor, egyedi listák"
+      },
+      "uniqueLarge": {
+        "mode": "Egyedi (szélesség > 10 000)",
+        "bounds": "-10^9 – 10^9 · 1–1 000",
+        "algorithm": "32 bites elutasításos mintavétel + Set",
+        "bestFor": "Nagy tombolák, audit-minták, azonosítók"
+      },
+      "withRepeats": {
+        "mode": "Ismétlődéssel",
+        "bounds": "Bármely [min, max] · 1–1 000",
+        "algorithm": "Torzításmentes 32 bites Web Crypto",
+        "bestFor": "Virtuális kocka (1–6), független kísérletek"
+      },
+      "fixedWidth": {
+        "mode": "Fix számjegyű kódok",
+        "bounds": "3–8 jegy (000–99999999)",
+        "algorithm": "Vezető nullás egyenletes Web Crypto",
+        "bestFor": "4 jegyű PIN, 6 jegyű OTP, tesztadatok"
+      }
+    },
+    "compareTitle": "Egyéni tartomány vs. Számjegy-generátorok vs. Kocka és Lottó",
+    "compareRangeTitle": "Egyéni tartomány",
+    "compareRangeBody": "Akkor ideális, ha szabad határokra (1–100, negatív értékek, 1–10 000), rendezésre és akár 1 000 eredményre van szükség.",
+    "compareDigitTitle": "Fix számjegyű generátorok (3–8 jegy)",
+    "compareDigitBody": "Válts a 4 vagy 6 jegyű oldalra, ha a vezető nullák fontosak (0042, 081920), vagy PIN-szűrőre és ütközési táblára van szükséged.",
+    "compareGameTitle": "Dobókocka és Lottószámok",
+    "compareGameBody": "Több kocka összegéhez (2d6, d20) használd a Dobókockát, fő- és pótszámos húzáshoz pedig a Lottószám-generátort.",
+    "privacyTitle": "Torzításmentes Web Crypto és nulla feltöltés",
+    "privacyBody": "Minden számot a window.crypto.getRandomValues() állít elő 32 bites elutasításos mintavétellel, Math.random() nélkül. A határok, számok és előzmények kizárólag a böngésző memóriájában maradnak.",
+    "linkFourDigit": "4 jegyű véletlenszám",
+    "linkSixDigit": "6 jegyű véletlenszám",
+    "linkDice": "Dobókocka szimulátor",
+    "linkLottery": "Lottószám-generátor"
   }
 }

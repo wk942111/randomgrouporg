@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { NumberGenerator } from '@/components/tools/random-number-generator/NumberGenerator';
+import { NumberGeneratorGuide } from '@/components/tools/random-number-generator/NumberGeneratorGuide';
 import { buildPageMetadata } from '@/lib/tool-metadata';
 
 const TOOL_ID = 'numberGenerator';
@@ -17,7 +18,11 @@ export default function RandomNumberGeneratorPage({ params: { locale } }: Props)
   unstable_setRequestLocale(locale);
 
   return (
-    <ToolPage toolId={TOOL_ID} locale={locale}>
+    <ToolPage
+      toolId={TOOL_ID}
+      locale={locale}
+      reference={<NumberGeneratorGuide locale={locale} />}
+    >
       <NumberGenerator />
     </ToolPage>
   );

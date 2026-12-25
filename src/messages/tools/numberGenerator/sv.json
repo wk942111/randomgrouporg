@@ -2,111 +2,176 @@
   "name": "Slumpgenerator för Siffror",
   "summary": "Slumpa fram ett eller flera tal i valfritt intervall, med eller utan upprepningar, sorterade eller osorterade.",
   "meta": {
-    "title": "Slumpgenerator för Siffror | Slumpa Tal 1-100 Gratis",
-    "description": "Slumpa fram tal i valfritt intervall, till exempel 1–10 eller 1–100. Dra 1 till 1 000 tal utan dubbletter och kopiera eller exportera dem. Gratis, utan registrering."
+    "title": "Slumpgenerator för Siffror | Slumpa 1 till 100 Gratis",
+    "description": "Gratis slumpgenerator för siffror i valfritt eget intervall (-1 md till 1 md). Dra 1–1 000 tal utan dubbletter, sortera och exportera TXT/CSV lokalt."
   },
   "title": "Slumpgenerator för Siffror",
-  "subtitle": "Slumpa fram ett tal mellan två värden med ett klick. Dra flera tal på en gång, undvik upprepningar, sortera resultatet och se historiken över dina senaste dragningar.",
+  "subtitle": "Slumpa likformiga heltal i valfritt eget intervall med ett klick. Dra upp till 1 000 tal åt gången, undvik dubbletter, sortera och exportera lokalt.",
   "howTo": [
     {
-      "title": "Ange intervallet",
-      "description": "Skriv in det minsta och det största talet, till exempel 1 och 100. Negativa tal fungerar också. Eller välj ett vanligt intervall som 1–10 eller 1–6 bland länkarna under verktyget."
+      "title": "Ange ditt eget intervall",
+      "description": "Skriv heltal för Min och Max mellan -1 000 000 000 och 1 000 000 000, till exempel 1 till 100 eller negativa tal. För koder med inledande nollor, öppna 3–8-siffriga genvägar nedan."
     },
     {
-      "title": "Välj hur många tal",
-      "description": "Dra ett enda tal eller upp till 1 000 på en gång. Kryssa i ”Tillåt dubbletter” om samma tal får komma flera gånger, och välj hur resultatet ska sorteras."
+      "title": "Välj antal, dubbletter och sortering",
+      "description": "Välj 1 till 1 000 tal. Lämna ”Tillåt dubbletter” avmarkerad för dragning utan dubbletter och välj slumpad, stigande eller fallande sortering."
     },
     {
-      "title": "Slumpa och spara",
-      "description": "Klicka på ”Slumpa”. Klicka på ”Slumpa igen” för en ny dragning; de senaste 10 sparas i historiken. Kopiera talen eller exportera dem som TXT eller CSV."
+      "title": "Slumpa, kopiera eller exportera",
+      "description": "Klicka på ”Slumpa” för lokal Web Crypto-dragning. Se de 10 senaste dragningarna i minnet, kopiera listan eller exportera TXT och CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Lotterier, tävlingar och utlottningar",
-      "description": "Numrera lotter eller deltagare och dra vinnarna utan dubbletter. Dra alla på en gång eller en i taget för extra spänning."
+      "title": "Lottning, utlottningar och vinstnummer",
+      "description": "Numrera lotter i följd, ange ditt eget intervall och dra vinnare utan dubbletter—en i taget eller i grupp."
     },
     {
-      "title": "Aktiviteter i klassrummet",
-      "description": "Välj en elev efter nummer, slumpa fram en sida eller fråga, eller skapa snabba matteuppgifter med slumpade tal."
+      "title": "Klassrum och matteövningar",
+      "description": "Välj elever efter klassnummer, dra en slumpmässig övningssida eller skapa snabba heltalsuppgifter."
     },
     {
-      "title": "Spel och tärningsslag",
-      "description": "Använd 1–6 som virtuell tärning, 1–4 eller 1–3 till brädspel och sällskapsspel, eller avgör vem som börjar."
+      "title": "Brädspel och virtuell tärning",
+      "description": "Ställ in 1 till 6 som tärning, lotta turordning eller dra rundnummer i sällskapsspel."
     },
     {
-      "title": "Stickprov och beslut",
-      "description": "Välj slumpmässiga rader för en enkät eller granskning, tilldela slumpade ID:n eller välj rättvist mellan numrerade alternativ."
+      "title": "Urval och opartiska beslut",
+      "description": "Välj slumpade rader för enkäter eller revision, tilldela ID-nummer eller avgör numrerade val rättvist."
     }
   ],
   "faq": [
     {
-      "question": "Är talen verkligen slumpmässiga?",
-      "answer": "Talen kommer från webbläsarens kryptografiskt säkra slumptalsgenerator (Web Crypto), utan modulo-snedvridning, så varje tal i intervallet har exakt samma chans. Verktyget passar för spel, undervisning och informella dragningar."
+      "question": "Är de slumpade talen verkligen likformiga och opartiska?",
+      "answer": "Varje dragning använder webbläsarens kryptografiska Web Crypto API (crypto.getRandomValues) med 32-bitars förkastningssampling för att eliminera modulo-bias, så varje heltal i intervallet har exakt lika stor sannolikhet."
     },
     {
-      "question": "Hur slumpar jag tal utan dubbletter?",
-      "answer": "Lämna ”Tillåt dubbletter” urkryssad. Då förekommer varje tal i intervallet högst en gång, som när man drar kulor ur en påse. Du kan inte dra fler unika tal än intervallet innehåller, till exempel 11 unika tal från 1–10."
+      "question": "Hur slumpas tal utan dubbletter?",
+      "answer": "Att lämna ”Tillåt dubbletter” urkryssad garanterar resultat utan dubbletter med partiell Fisher–Yates-blandning upp till 10 000 värden och Set-deduplicering för större intervall. Antalet kan inte överstiga intervallets storlek."
     },
     {
-      "question": "Hur slumpar jag ett tal mellan 1 och 100?",
-      "answer": "Sätt Minsta till 1 och Största till 100, låt ”Antal tal” vara 1 och klicka på ”Slumpa”. Du kan också öppna sidan 1–100 via länkarna under verktyget, där allt redan är inställt."
+      "question": "Hur drar jag ett slumptal från 1 till 100?",
+      "answer": "Sätt Min till 1, Max till 100 och antal till 1 och klicka på ”Slumpa” för att direkt få ett heltal från 1 till 100. Öka upp till 100 för unika tal eller tillåt dubbletter för oberoende försök."
     },
     {
-      "question": "Kan jag använda det till ett lotteri eller en utlottning?",
-      "answer": "Ja. Ge varje lott ett nummer, ställ in intervallet, välj hur många vinnare du behöver och låt dubbletter vara avstängda. För officiella lotterier med priser kan lokala regler kräva en certifierad dragningsmetod."
+      "question": "Kan jag använda eget intervall för en lottning?",
+      "answer": "En lottning med eget intervall görs genom att numrera alla lotter i följd, skriva in lägsta och högsta nummer, välja antal vinnare och stänga av dubbletter. Kontrollera lokala regler vid tillståndspliktiga lotterier."
     },
     {
-      "question": "Kan jag slumpa negativa tal eller mycket stora intervall?",
-      "answer": "Ja. Minsta och Största kan vara valfria heltal mellan -1 000 000 000 och 1 000 000 000, så länge Minsta är mindre än Största."
+      "question": "Hur stort eget intervall och hur stora negativa tal stöds?",
+      "answer": "Min och Max accepterar valfria heltal mellan -1 000 000 000 och 1 000 000 000 så länge Min är mindre än Max, med 1 till 1 000 tal per dragning."
     },
     {
-      "question": "Sparas eller laddas mina tal upp?",
-      "answer": "Nej. Allt körs lokalt i din webbläsare. Inget skickas till våra servrar, och historiken försvinner när du stänger eller laddar om sidan."
+      "question": "Skickas mina slumpade tal eller min historik till någon server?",
+      "answer": "All generering, sortering och TXT- eller CSV-export körs 100 % lokalt i webbläsaren utan serveruppladdning. De 10 senaste dragningarna ligger bara i tillfälligt sidminne."
     }
   ],
   "fourDigit": {
     "name": "Slumpa 4-siffrigt nummer",
-    "title": "Slumpa ett 4-siffrigt Nummer",
-    "subtitle": "Få ett slumpat fyrsiffrigt nummer eller en kod från 0000 till 9999 med ett klick. Tillåt nollor i början eller inte, undvik upprepade siffror och dra upp till 1 000 nummer åt gången.",
-    "metaTitle": "Slumpa 4-siffrigt Nummer | Fyrsiffrig Kod 0000–9999",
-    "metaDescription": "Slumpa ett 4-siffrigt nummer gratis. Få en fyrsiffrig kod från 0000 till 9999 eller 1000 till 9999, utan upprepade siffror om du vill, upp till 1 000 åt gången.",
+    "title": "4-Siffrigt Slumptal Generator",
+    "subtitle": "Skapa 1 till 1 000 likformiga 4-siffriga koder från 0000 till 9999 eller heltal från 1000 till 9999. Behåll inledande nollor, blockera upprepade siffror och enkla mönster.",
+    "metaTitle": "4-Siffrigt Slumptal | Gratis 0000 till 9999 Generator",
+    "metaDescription": "Gratis generator för 4-siffrigt slumptal med Web Crypto (0000 till 9999). Inledande nollor, PIN-filter mot enkla mönster och lokal CSV-export.",
     "howTo": [
       {
-        "title": "Välj antal siffror",
-        "description": "4 siffror är redan valt. Byt till 3, 5 eller 6 om du behöver och ange hur många nummer du vill ha, från 1 till 1 000."
+        "title": "Välj sifferlängd och antal",
+        "description": "4 siffror är förvalt (du kan även byta till 3, 5 eller 6). Välj mellan 1 och 1 000 koder per dragning."
       },
       {
-        "title": "Ställ in reglerna",
-        "description": "Bestäm om numren får börja med 0, om siffror får upprepas och om nummer som är lätta att gissa ska hoppas över."
+        "title": "Ställ in inledande nollor och PIN-filter",
+        "description": "Slå på eller av inledande nollor (0000–9999 mot 1000–9999), kräv olika siffror eller hoppa över lätta kombinationer."
       },
       {
-        "title": "Slumpa och kopiera",
-        "description": "Klicka på ”Slumpa”. Kopiera numren eller exportera dem som TXT eller CSV. De senaste 10 dragningarna finns kvar i historiken tills du lämnar sidan."
+        "title": "Slumpa, kopiera eller exportera",
+        "description": "Klicka på ”Slumpa” för lokal Web Crypto-sampling. Kopiera med ett klick eller exportera TXT och CSV."
       }
     ],
     "faq": [
       {
-        "question": "Hur många 4-siffriga nummer finns det?",
-        "answer": "Från 0000 till 9999 finns det 10 000. Utan nollor i början, från 1000 till 9999, finns det 9 000. Om alla fyra siffrorna måste vara olika återstår 5 040 med nollor i början och 4 536 utan."
+        "question": "Hur många koder finns från 0000 till 9999 jämfört med 1000 till 9999?",
+        "answer": "Med inledande nollor finns exakt 10 000 koder från 0000 till 9999 (~13,29 bitar), medan 1000 till 9999 ger 9 000 strikta heltal (~13,14 bitar). Med fyra helt olika siffror återstår 5 040 respektive 4 536."
       },
       {
-        "question": "Varför börjar vissa nummer med 0?",
-        "answer": "En kod som 0427 har också 4 siffror, så nollor i början är tillåtna från start. Kryssa ur ”Tillåt nollor i början” för att bara få nummer från 1000 till 9999. Kalkylprogram kan ta bort nollorna när du öppnar en CSV-fil; importera kolumnen som text för att behålla dem."
+        "question": "När bör inledande nollor vara på och hur bevaras de i CSV?",
+        "answer": "Inledande nollor bevarar fasta koder som 0042 och 0427 för lås, PIN-koder och QA-teststrängar. Öppna CSV i Excel via dataimport och välj kolumnformatet Text så att nollorna behålls."
       },
       {
-        "question": "Vilka nummer räknas som lätta att gissa?",
-        "answer": "Med ”Hoppa över nummer som är lätta att gissa” ikryssat tas likadana siffror (1111), följder (1234, 4321, 7890), upprepade mönster (1212, 1122), årtal från 1900 till 2099 och knappsatsens mittkolumn, 2580 eller 0852, bort. Verktyget känner inte till din födelsedag eller ditt husnummer, så dem får du undvika själv."
+        "question": "Vilka förutsägbara mönster hoppas över för en 4-siffrig PIN?",
+        "answer": "Filtret mot lätta tal tar bort 410 svaga mönster av 10 000 möjliga (9 590 kvar): lika siffror (1111), följder (1234, 4321, 7890), upprepade par (1212, 1122), årtal 1900–2099 samt 2580 och 0852."
       },
       {
-        "question": "Kan jag använda numret som PIN-kod till bankkort eller mobil?",
-        "answer": "Ett slumpat nummer är bättre än en födelsedag eller 1234. Hoppa över nummer som är lätta att gissa, ha olika PIN-koder för varje kort och enhet och låt inte koden ligga kvar i en skärmbild, en anteckning eller urklipp. För mobilen är 6 siffror eller en längre kod säkrare än 4."
+        "question": "Är en slumpad 4-siffrig PIN säker för bankkort eller mobil?",
+        "answer": "En slumpad 4-siffrig PIN slår födelsedagar eller 1234 på enheter med försöksgräns, men 10 000 kombinationer (~13,29 bitar) knäcks direkt offline. Aktivera filtret, återanvänd inte koden och välj 6+ siffror i mobilen."
       },
       {
-        "question": "Kan jag dra många nummer utan dubbletter?",
-        "answer": "Ja, upp till 1 000 åt gången. Låt ”Tillåt dubbletter” vara urkryssat så kommer inget nummer två gånger i samma dragning. Dragningen använder webbläsarens säkra slumptalsgenerator och inget laddas upp."
+        "question": "När kolliderar 4-siffriga tal och är dragningarna privata?",
+        "answer": "Med återläggning i 0000–9999 passerar kollisionsrisken 50 % vid N = 119 (50,58 %) och vid N = 112 (50,02 %) i 9 000-rummet. Allt körs 100 % lokalt via Web Crypto utan serveruppladdning."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4-siffrigt slumptal",
+      "secondary": [
+        "0000 till 9999",
+        "1000 till 9999",
+        "inledande nollor",
+        "4-siffrig PIN"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "4-Siffrigt Slumptal: Nyckelrum & Snabbfakta",
+      "howTo": "Så Genererar Du ett 4-Siffrigt Slumptal",
+      "useCases": "Populära Användningar för 4-Siffriga Koder",
+      "faq": "FAQ om 4-Siffriga Koder, Nollor & PIN"
+    },
+    "directAnswer": "En generator för 4-siffrigt slumptal skapar lokalt via Web Crypto likformiga koder från 0000 till 9999 (10 000 kombinationer, ~13,29 bitar entropi) eller strikta heltal från 1000 till 9999 (9 000 värden, ~13,14 bitar). Filtrera upprepade siffror eller enkla mönster på upp till 1 000 koder utan uppladdning.",
+    "features": [
+      "Dra 1 till 1 000 likformiga 4-siffriga koder med ett klick via lokal Web Crypto",
+      "Växla mellan inledande nollor (0000–9999, 10 000) och strikta heltal (1000–9999, 9 000)",
+      "Filter för unika siffror (5 040 / 4 536) samt exkludering av 410 enkla mönster (9 590)",
+      "Dubblettfria omgångar, historik för 10 dragningar, snabbkopiering och TXT/CSV-export",
+      "Exakta entropi- och födelsedagskollisionstabeller med 100 % lokal körning"
+    ],
+    "quickFacts": [
+      {
+        "label": "Utrymme 0000–9999",
+        "value": "10 000 (~13,29 bitar)"
+      },
+      {
+        "label": "Utrymme 1000–9999",
+        "value": "9 000 (~13,14 bitar)"
+      },
+      {
+        "label": "50 % kollisionspunkt",
+        "value": "N = 119 (50,58 %)"
+      },
+      {
+        "label": "Omgång & RNG",
+        "value": "1–1 000 · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "4-Siffrigt Nyckelrum, PIN-Filter & Kollisionsmatematik",
+      "intro": "Varje dragning av ett 4-siffrigt slumptal använder likformig Web Crypto förkastningssampling så alla giltiga koder har identisk chans. Granska nyckelrum och kollisioner nedan.",
+      "spaceLeadingTitle": "Med inledande nollor (0000–9999)",
+      "spaceLeadingDetail": "{count} exakta kombinationer · ~{bits} bitar entropi · 50 % kollision vid N = {threshold}",
+      "spaceStrictTitle": "Strikta 4-siffriga heltal (1000–9999)",
+      "spaceStrictDetail": "{count} exakta kombinationer · ~{bits} bitar entropi · 50 % kollision vid N = {threshold}",
+      "tableTitle": "Födelsedagskollision (Med Återläggning)",
+      "tableCaption": "Exakt sannolikhet för minst en dubblett vid N oberoende dragningar med återläggning.",
+      "colDraws": "Dragningar (N)",
+      "colWithLeading": "0000–9999 (10 000)",
+      "colStrict": "1000–9999 (9 000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Välja 0000–9999, 1000–9999 & Sifferfilter",
+      "compareLeadingTitle": "Fasta Koder & Mönsterfilter (10 000 / 9 590)",
+      "compareLeadingBody": "Behåll inledande nollor för 4-siffrig PIN, kombinationslås, rumskoder och QA-strängar som 0042. Mönsterfiltret rensar bort 410 lätta koder till 9 590.",
+      "compareStrictTitle": "Strikta Heltal & Unika Siffror (9 000 / 5 040)",
+      "compareStrictBody": "Stäng av inledande nollor för rena heltal 1000–9999 (9 000). Utan upprepade siffror krymper rummet till 5 040 med inledande nolla eller 4 536 utan.",
+      "safetyTitle": "Lokal Web Crypto-Integritet & Säkerhetsgräns",
+      "safetyBody": "All generering sker lokalt i webbläsaren via window.crypto.getRandomValues() utan uppladdning eller loggning. Använd aldrig 10 000 kombinationer (~13,29 bitar) som fast kontolösenord.",
+      "linkThreeDigit": "3-Siffrig Generator",
+      "linkSixDigit": "6-Siffrig Generator",
+      "linkPassword": "Lösenordsgenerator"
+    }
   },
   "ui": {
     "minLabel": "Minsta",
@@ -158,11 +223,11 @@
   },
   "sixDigit": {
     "name": "Slumpgenerator för 6-Siffriga Tal",
-    "title": "Slumpgenerator för 6-Siffriga Tal (000000–999999)",
+    "title": "6-Siffrigt Slumptal Generator (000000–999999)",
     "subtitle": "Generera 1 till 50 slumpmässiga 6-siffriga tal från 000000 till 999999 eller strikta heltal från 100000 till 999999. Med dublettskydd, läsbar 3+3-gruppering, ett-klick-kopiering och TXT/CSV-export.",
-    "metaTitle": "6-Siffrig Slumpgenerator | Slumpa Koder 000000–999999",
-    "metaDescription": "Gratis slumpgenerator för 6-siffriga tal med Web Crypto. Generera 1–50 koder (000000–999999 eller 100000–999999) utan dubbletter, med exakt kollisionstabell.",
-    "directAnswer": "En slumpgenerator för 6-siffriga tal skapar lokalt via Web Crypto likformiga 6-siffriga koder från 000000 till 999999 (1 000 000 kombinationer, ~19,93 bitar entropi) eller strikta heltal från 100000 till 999999 (900 000 kombinationer, ~19,78 bitar). Passar för kortlivade OTP-koder, lottnummer och testdata—inte fasta lösenord.",
+    "metaTitle": "6-Siffrigt Slumptal | Gratis 000000–999999 Generator",
+    "metaDescription": "Gratis generator för 6-siffrigt slumptal med Web Crypto (000000 till 999999). Inledande nollor, 1–50 koder utan dubbletter och exakt kollisionstabell.",
+    "directAnswer": "En generator för 6-siffrigt slumptal skapar lokalt via Web Crypto likformiga koder från 000000 till 999999 (1 000 000 kombinationer, ~19,93 bitar entropi) eller strikta heltal från 100000 till 999999 (900 000 kombinationer, ~19,78 bitar). Passar kortlivad 6-siffrig OTP, lottnummer och testdata—inte fasta lösenord.",
     "features": [
       "Generera 1 till 50 opartiska 6-siffriga tal åt gången med Web Crypto",
       "Växla mellan inledande nollor (000000–999999, 1 000 000) och strikta heltal (100000–999999, 900 000)",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "Hur många 6-siffriga tal finns det?",
+        "question": "Hur många tal finns från 000000 till 999999 jämfört med 100000 till 999999?",
         "answer": "Med inledande nollor (000000–999999) finns exakt 1 000 000 kombinationer (~19,93 bitar entropi). Utan inledande nollor (100000–999999) finns exakt 900 000 strikta 6-siffriga heltal (~19,78 bitar)—100 gånger fler än 4-siffriga koder."
       },
       {
@@ -212,7 +277,7 @@
         "answer": "Enligt födelsedagsparadoxen är den exakta sannolikheten för minst en dubblett vid oberoende dragning med återläggning ur 1 000 000 koder 0,49 % vid N = 100, 11,73 % vid N = 500, 39,33 % vid N = 1 000 och passerar 50 % vid N = 1 178 (50,02 %). För 900 000 koder nås 50 % vid N = 1 118 (50,05 %)."
       },
       {
-        "question": "Är ett 6-siffrigt tal säkert som permanent lösenord?",
+        "question": "Är en 6-siffrig OTP eller slumpkod säker som permanent lösenord?",
         "answer": "Nej. Högst ~19,93 bitar entropi (1 miljon kombinationer) kan knäckas offline på millisekunder. Använd 6-siffriga koder enbart för tidsbegränsade engångskoder (OTP) med försöksgräns, lottnummer eller testdata—välj ett långt slumplösenord för fasta konton."
       },
       {
@@ -224,7 +289,7 @@
         "answer": "CSV-filen sparar koder som 004819 ordagrant, men kalkylprogram formaterar ofta kolumnen som tal. Importera CSV-filen via dataimportguiden och välj Text som kolumntyp."
       },
       {
-        "question": "Är talen verkligen slumpmässiga och privata?",
+        "question": "Är varje 6-siffrigt slumptal verkligen likformigt och privat?",
         "answer": "Ja. Varje dragning använder webbläsarens kryptografiskt säkra Web Crypto API med förkastningssampling utan modulo-snedvridning. Allt körs lokalt utan att någon data skickas iväg."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "6-Siffriga Kombinationer & Kollisionsmatematik",
-      "intro": "Med likformig Web Crypto-dragning har varje 6-siffrigt tal exakt samma sannolikhet. Nedan visas exakta utrymmesstorlekar, entropi och kollisionsrisk vid dragning med återläggning.",
+      "intro": "Med likformig Web Crypto-sampling får varje 6-siffrigt slumptal identisk sannolikhet. Använd nyckelrummen och kollisionstabellen nedan när du planerar 6-siffrig OTP, lottnummer eller testdata.",
       "spaceLeadingTitle": "Med inledande nollor (000000–999999)",
       "spaceLeadingDetail": "Exakt {count} kombinationer · ~{bits} bitar entropi · 50 % kollision vid N = {threshold}",
       "spaceStrictTitle": "Strikta 6-siffriga heltal (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "Med ~19,93 bitar entropi (1 000 000 kombinationer) fungerar 6-siffriga koder utmärkt för tidsbegränsade engångskoder (OTP) med försöksgräns, lottnummer och QA-testdata—men använd dem aldrig som långsiktigt statiskt lösenord.",
       "linkPassword": "Behöver du ett starkt lösenord? Öppna Lösenordsgeneratorn",
       "linkFourDigit": "Behöver du 4-siffriga koder? Öppna 4-Siffrig Slumpgenerator"
+    },
+    "seoKeywords": {
+      "primary": "6-siffrigt slumptal",
+      "secondary": [
+        "000000 till 999999",
+        "100000 till 999999",
+        "inledande nollor",
+        "6-siffrig OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "6-Siffrigt Slumptal: Nyckelrum & Snabbfakta",
+      "howTo": "Så Genererar Du ett 6-Siffrigt Slumptal",
+      "useCases": "Användningar för 6-Siffriga Koder & OTP",
+      "faq": "FAQ om 6-Siffriga Koder, Nollor & OTP"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Behöver du alfanumeriska token? Öppna Slumpsträngsgenerator",
       "linkUuidGenerator": "Behöver du 122-bitars globala ID? Öppna UUID-generator"
     }
+  },
+  "seoKeywords": {
+    "primary": "slumpgenerator för siffror",
+    "secondary": [
+      "1 till 100",
+      "utan dubbletter",
+      "eget intervall",
+      "lottning"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Slumpgenerator för Siffror: Specifikationer",
+    "howTo": "Så Använder Du Denna Slumpgenerator för Siffror",
+    "useCases": "Populära Användningar för Eget Intervall & Lottning",
+    "faq": "Vanliga Frågor om Slumptal & Rättvisa Dragningar"
+  },
+  "directAnswer": "En slumpgenerator för siffror drar likformiga heltal i valfritt eget intervall från -1 000 000 000 till 1 000 000 000 lokalt i webbläsaren via Web Crypto förkastningssampling utan modulo-bias. Dra 1 till 1 000 tal med eller utan dubbletter, sortera och exportera TXT eller CSV utan uppladdning.",
+  "features": [
+    "32-bitars Web Crypto förkastningssampling (crypto.getRandomValues) utan modulo-bias",
+    "Fullt heltalsintervall från -1 000 000 000 till 1 000 000 000 inklusive negativa tal",
+    "Dra 1 till 1 000 tal per omgång med valfri dubblettfri dragning och sortering",
+    "Lokal historik över de 10 senaste dragningarna, kopiering med ett klick och TXT/CSV-export",
+    "100 % lokal körning i webbläsaren utan konto, spårning eller serveruppladdning"
+  ],
+  "quickFacts": [
+    {
+      "label": "Heltalsgränser",
+      "value": "-1 000 000 000 till 1 000 000 000"
+    },
+    {
+      "label": "Antal per dragning",
+      "value": "1 till 1 000 tal"
+    },
+    {
+      "label": "Slumpmotor",
+      "value": "Web Crypto · Ingen modulo-bias"
+    },
+    {
+      "label": "Integritet & export",
+      "value": "100 % lokalt · TXT & CSV"
+    }
+  ],
+  "guide": {
+    "title": "Samplingslägen, Intervallgränser & Lokal Integritet",
+    "intro": "Denna slumpgenerator för siffror samplar likformigt ur valfritt heltalsintervall från -1 000 000 000 till 1 000 000 000 via Web Crypto. Jämför lägen och verktyg nedan.",
+    "tableTitle": "Översikt över Samplingslägen & Algoritmer",
+    "tableCaption": "Exakta heltalsgränser, omgångsstorlekar och lokala algoritmer som körs i webbläsaren.",
+    "colMode": "Samplingsläge",
+    "colBounds": "Intervall & antal",
+    "colAlgorithm": "Algoritm",
+    "colBestFor": "Bäst för",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Unik (bredd ≤ 10 000)",
+        "bounds": "≤ 10 000 värden · 1–1 000",
+        "algorithm": "Partiell Fisher–Yates (Web Crypto)",
+        "bestFor": "1–100 lottningar, klasslistor, unika serier"
+      },
+      "uniqueLarge": {
+        "mode": "Unik (bredd > 10 000)",
+        "bounds": "-10^9 till 10^9 · 1–1 000",
+        "algorithm": "32-bitars förkastningssampling + Set",
+        "bestFor": "Stora lotterier, revisionsurval, ID-serier"
+      },
+      "withRepeats": {
+        "mode": "Med dubbletter",
+        "bounds": "Valfritt [min, max] · 1–1 000",
+        "algorithm": "Likformig 32-bitars Web Crypto utan bias",
+        "bestFor": "Virtuell tärning (1–6), oberoende försök"
+      },
+      "fixedWidth": {
+        "mode": "Fast sifferlängd (koder)",
+        "bounds": "3 till 8 siffror (000–99999999)",
+        "algorithm": "Likformig Web Crypto med inledande nollor",
+        "bestFor": "4-siffrig PIN, 6-siffrig OTP, testdata"
+      }
+    },
+    "compareTitle": "Eget Intervall vs. Siffergeneratorer vs. Tärning & Lotto",
+    "compareRangeTitle": "Eget Intervall",
+    "compareRangeBody": "Välj fritt intervall när du behöver valfria gränser (1–100, negativa tal eller 1–10 000), sortering och upp till 1 000 tal åt gången.",
+    "compareDigitTitle": "Fasta Siffergeneratorer (3–8 Siffror)",
+    "compareDigitBody": "Byt till 4- eller 6-siffriga sidor när inledande nollor måste bevaras (0042, 081920) eller när du vill filtrera enkla PIN-koder och se kollisioner.",
+    "compareGameTitle": "Tärning & Lottogenerator",
+    "compareGameBody": "Öppna Tärning för summor av flera tärningar (2d6, d20) eller Lottogeneratorn när huvudbollar och bonusboll dras separat.",
+    "privacyTitle": "Likformig Web Crypto & Noll Uppladdning",
+    "privacyBody": "Varje dragning anropar window.crypto.getRandomValues() med 32-bitars förkastningssampling i stället för Math.random(). Inställningar, resultat och historik stannar helt i webbläsarens minne.",
+    "linkFourDigit": "4-Siffrig Generator",
+    "linkSixDigit": "6-Siffrig Generator",
+    "linkDice": "Kasta Tärning",
+    "linkLottery": "Lottogenerator"
   }
 }

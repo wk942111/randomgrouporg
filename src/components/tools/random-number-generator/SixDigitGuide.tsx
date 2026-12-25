@@ -51,7 +51,7 @@ export async function SixDigitGuide({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'tools.numberGenerator.sixDigit.guide' });
 
   return (
-    <section aria-labelledby="six-digit-guide-heading" className="card p-4 sm:p-6 bg-white mt-8">
+    <section aria-labelledby="six-digit-guide-heading" className="card p-4 sm:p-6 bg-white min-w-0">
       <h2
         id="six-digit-guide-heading"
         dir="auto"

@@ -3,110 +3,175 @@
   "summary": "Sorteie um ou vários números aleatórios em qualquer intervalo, com ou sem repetição, ordenados ou não.",
   "meta": {
     "title": "Gerador de Números Aleatórios | Sorteador de 1 a 100",
-    "description": "Gere números aleatórios em qualquer intervalo, como 1 a 10 ou 1 a 100. Sorteie de 1 a 1.000 números, sem repetição, e copie ou exporte. Grátis, sem cadastro."
+    "description": "Gerador de números aleatórios grátis para qualquer intervalo personalizado (-1B a 1B). Sorteie 1 a 1.000 números sem repetição, ordene e exporte TXT/CSV."
   },
   "title": "Gerador de Números Aleatórios",
-  "subtitle": "Sorteie um número aleatório entre dois valores com um clique. Gere vários números de uma vez, evite repetições, ordene o resultado e veja o histórico dos últimos sorteios.",
+  "subtitle": "Sorteie inteiros imparciais em qualquer intervalo personalizado com um clique. Gere até 1.000 números de uma vez, evite repetições, ordene e exporte localmente.",
   "howTo": [
     {
-      "title": "Defina o intervalo",
-      "description": "Digite o menor e o maior número, por exemplo 1 e 100. Números negativos também funcionam. Ou escolha um intervalo popular, como 1–10 ou 1–6, nos links abaixo da ferramenta."
+      "title": "Defina o intervalo personalizado",
+      "description": "Informe valores inteiros para mínimo e máximo entre -1.000.000.000 e 1.000.000.000, como 1 a 100 ou números negativos. Para códigos com zeros à esquerda, use os atalhos de 3 a 8 dígitos abaixo."
     },
     {
-      "title": "Escolha quantos números",
-      "description": "Sorteie um único número ou até 1.000 de uma vez. Marque “Permitir repetidos” se o mesmo número puder sair mais de uma vez e escolha se quer ordenar o resultado."
+      "title": "Escolha quantidade, repetição e ordem",
+      "description": "Defina de 1 a 1.000 números por lote. Deixe “Permitir repetidos” desmarcado para sortear sem repetição e escolha ordem aleatória, crescente ou decrescente."
     },
     {
-      "title": "Gere e salve",
-      "description": "Clique em “Gerar”. Clique em “Gerar novamente” para um novo sorteio; os últimos 10 ficam no histórico. Copie os números ou exporte como TXT ou CSV."
+      "title": "Gere, copie ou exporte",
+      "description": "Clique em “Gerar” para sortear localmente via Web Crypto. Consulte o histórico das últimas 10 extrações, copie a lista ou exporte em TXT e CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Rifas, sorteios e bingos",
-      "description": "Numere os bilhetes ou participantes e sorteie os ganhadores sem repetição. Sorteie todos de uma vez ou um por um para criar suspense."
+      "title": "Sorteio de números, rifas e brindes",
+      "description": "Numere todos os bilhetes ou participantes em sequência, defina seu intervalo personalizado e sorteie ganhadores sem repetição de uma só vez ou um a um."
     },
     {
-      "title": "Atividades em sala de aula",
-      "description": "Escolha um aluno pelo número da chamada, sorteie uma página ou questão, ou crie exercícios rápidos de matemática com números aleatórios."
+      "title": "Sala de aula e exercícios",
+      "description": "Chame estudantes pelo número da lista de chamada, escolha páginas ou questões aleatórias e crie exercícios rápidos de matemática com inteiros."
     },
     {
-      "title": "Jogos e dados",
-      "description": "Use 1–6 como dado virtual, 1–4 ou 1–3 em jogos de tabuleiro e brincadeiras, ou decida quem começa."
+      "title": "Jogos de tabuleiro e dado virtual",
+      "description": "Use 1 a 6 como dado virtual, decida quem começa ou conduza rodadas em jogos de festa."
     },
     {
-      "title": "Amostragem e decisões",
-      "description": "Selecione linhas aleatórias para uma pesquisa ou auditoria, atribua IDs aleatórios ou escolha com justiça entre opções numeradas."
+      "title": "Amostragem e decisões justas",
+      "description": "Selecione linhas imparciais para auditorias, atribua IDs ou desempate escolhas numeradas com justiça."
     }
   ],
   "faq": [
     {
-      "question": "Os números são realmente aleatórios?",
-      "answer": "Os números vêm do gerador de números aleatórios criptograficamente seguro do seu navegador (Web Crypto), sem viés de módulo, então todos os números do intervalo têm a mesma chance. É adequado para jogos, aulas e sorteios informais."
+      "question": "Os números sorteados são realmente aleatórios e imparciais?",
+      "answer": "Cada extração usa a API criptográfica Web Crypto do navegador (crypto.getRandomValues) com amostragem por rejeição de 32 bits para eliminar viés de módulo, garantindo probabilidade exata e igual para cada inteiro do intervalo."
     },
     {
       "question": "Como gerar números aleatórios sem repetição?",
-      "answer": "Deixe “Permitir repetidos” desmarcado. Assim cada número do intervalo aparece no máximo uma vez, como tirar bolinhas de um saco. Não é possível sortear mais números únicos do que o intervalo contém, por exemplo 11 números únicos de 1 a 10."
+      "answer": "Manter “Permitir repetidos” desmarcado garante resultados sem repetição usando embaralhamento parcial de Fisher–Yates em intervalos de até 10.000 valores ou deduplicação via Set em faixas maiores. A quantidade não pode superar o tamanho do intervalo."
     },
     {
-      "question": "Como sortear um número de 1 a 100?",
-      "answer": "Coloque Mínimo 1 e Máximo 100, deixe “Quantidade de números” em 1 e clique em “Gerar”. Você também pode abrir a página 1–100 nos links abaixo da ferramenta, que já vem configurada."
+      "question": "Como sortear um número aleatório de 1 a 100?",
+      "answer": "Defina Mínimo como 1, Máximo como 100, mantenha a quantidade em 1 e clique em “Gerar” para obter um inteiro de 1 a 100 na hora. Aumente até 100 para sorteios únicos ou ative repetidos para testes independentes."
     },
     {
-      "question": "Posso usar para rifas e sorteios?",
-      "answer": "Sim. Dê um número a cada bilhete, ajuste o intervalo, escolha quantos ganhadores precisa e deixe a repetição desligada. Para loterias e promoções oficiais com prêmios, verifique a legislação local, que pode exigir um método de sorteio certificado."
+      "question": "Posso usar este intervalo personalizado para sorteio de números em rifas?",
+      "answer": "Um sorteio de números em rifas funciona numerando bilhetes em sequência, inserindo o menor e o maior número, definindo quantos ganhadores precisa e mantendo repetições desativadas. Em loterias reguladas, consulte as regras locais."
     },
     {
-      "question": "Posso gerar números negativos ou intervalos muito grandes?",
-      "answer": "Sim. Mínimo e Máximo podem ser quaisquer números inteiros entre -1.000.000.000 e 1.000.000.000, desde que o Mínimo seja menor que o Máximo."
+      "question": "Qual é o maior intervalo personalizado e suporte a negativos?",
+      "answer": "Mínimo e Máximo aceitam quaisquer inteiros entre -1.000.000.000 e 1.000.000.000 desde que o mínimo seja menor que o máximo, gerando de 1 a 1.000 valores por lote."
     },
     {
-      "question": "Os números são salvos ou enviados?",
-      "answer": "Não. Tudo funciona localmente no seu navegador. Nada é enviado aos nossos servidores, e o histórico some quando você fecha ou recarrega a página."
+      "question": "Meus números ou histórico são enviados para algum servidor?",
+      "answer": "Todo o sorteio, ordenação e exportação em TXT ou CSV acontece 100% localmente no navegador com zero envio a servidores. Os últimos 10 resultados ficam apenas na memória temporária da página."
     }
   ],
   "fourDigit": {
     "name": "Gerador de números de 4 dígitos",
-    "title": "Gerador de Números Aleatórios de 4 Dígitos",
-    "subtitle": "Gere um número ou código aleatório de 4 dígitos, de 0000 a 9999, com um clique. Permita ou não zeros à esquerda, evite dígitos repetidos e sorteie até 1.000 números de uma vez.",
-    "metaTitle": "Gerador de Números de 4 Dígitos | Código 0000 a 9999",
-    "metaDescription": "Gerador de números aleatórios de 4 dígitos grátis. Sorteie um código de 0000 a 9999 ou de 1000 a 9999, sem dígitos repetidos se quiser, e até 1.000 de uma vez.",
+    "title": "Gerador de 4 Dígitos Aleatórios",
+    "subtitle": "Crie 1 a 1.000 códigos imparciais de 0000 a 9999 ou inteiros de 1000 a 9999. Mantenha zeros à esquerda, evite dígitos repetidos, bloqueie padrões fáceis e exporte TXT/CSV.",
+    "metaTitle": "4 Dígitos Aleatórios | Gerador de Código 0000 a 9999",
+    "metaDescription": "Gerador grátis de 4 dígitos aleatórios via Web Crypto. Crie 1–1.000 códigos de 0000 a 9999 com zeros à esquerda, filtro de PIN fácil e exportação CSV.",
     "howTo": [
       {
-        "title": "Escolha quantos dígitos",
-        "description": "A opção de 4 dígitos já vem marcada. Mude para 3, 5 ou 6 se precisar de outro tamanho e defina quantos números quer, de 1 a 1.000."
+        "title": "Escolha a quantidade de dígitos e lote",
+        "description": "4 dígitos já vêm selecionados (também é possível alternar para 3, 5 ou 6). Defina de 1 a 1.000 códigos por sorteio."
       },
       {
-        "title": "Defina as regras",
-        "description": "Decida se os números podem começar com 0, se os dígitos podem se repetir e se os números fáceis de adivinhar devem ficar de fora."
+        "title": "Configure zeros à esquerda e filtros",
+        "description": "Ative ou desative zeros à esquerda (0000–9999 vs 1000–9999), bloqueie dígitos repetidos ou exclua sequências fáceis de adivinhar."
       },
       {
-        "title": "Gere e copie",
-        "description": "Clique em “Gerar”. Copie os números ou exporte em TXT ou CSV. Os últimos 10 sorteios ficam no histórico até você sair da página."
+        "title": "Gere, copie ou exporte",
+        "description": "Clique em “Gerar” para sortear via Web Crypto local. Copie com um clique ou exporte em TXT e CSV; o histórico de 10 sorteios fica na memória."
       }
     ],
     "faq": [
       {
-        "question": "Quantos números de 4 dígitos existem?",
-        "answer": "De 0000 a 9999 são 10.000. Sem zeros à esquerda, de 1000 a 9999, são 9.000. Se os quatro dígitos tiverem de ser diferentes, restam 5.040 com zeros à esquerda e 4.536 sem eles."
+        "question": "Quantos códigos existem de 0000 a 9999 versus 1000 a 9999?",
+        "answer": "Existem exatamente 10.000 códigos de 0000 a 9999 (~13,29 bits) com zeros à esquerda, contra 9.000 inteiros de 1000 a 9999 (~13,14 bits). Exigindo quatro dígitos distintos, restam 5.040 com zero inicial e 4.536 sem."
       },
       {
-        "question": "Por que alguns números começam com 0?",
-        "answer": "Um código como 0427 também tem 4 dígitos, por isso os zeros à esquerda são permitidos por padrão. Desmarque “Permitir zeros à esquerda” para receber só números de 1000 a 9999. Ao abrir um CSV, a planilha pode apagar esses zeros; importe a coluna como texto para mantê-los."
+        "question": "Quando manter zeros à esquerda e como preservá-los no CSV?",
+        "answer": "Manter zeros à esquerda garante códigos de largura fixa como 0042 ou 0427 para cadeados, PINs e dados de teste. Como planilhas costumam remover zeros iniciais ao abrir CSV, importe a coluna como Texto."
       },
       {
-        "question": "Quais números são considerados fáceis de adivinhar?",
-        "answer": "Com “Evitar números fáceis de adivinhar” marcado, ficam de fora dígitos iguais (1111), sequências (1234, 4321, 7890), padrões repetidos (1212, 1122), anos de 1900 a 2099 e a coluna central do teclado, 2580 ou 0852. A ferramenta não conhece seu aniversário nem o número da sua casa, então evite-os você mesmo."
+        "question": "Quais padrões são bloqueados para criar um PIN de 4 dígitos?",
+        "answer": "Ativar a exclusão de números fáceis remove 410 padrões previsíveis dos 10.000 possíveis (restam 9.590): dígitos iguais (1111), sequências (1234, 4321, 7890), pares repetidos (1212, 1122), anos 1900–2099 e a coluna central 2580/0852."
       },
       {
-        "question": "Posso usar o número como senha do cartão ou PIN do celular?",
-        "answer": "Um número aleatório é melhor do que um aniversário ou 1234. Evite os fáceis de adivinhar, use um PIN diferente em cada cartão ou aparelho e não o deixe em capturas de tela, anotações ou na área de transferência. No celular, 6 dígitos ou um código mais longo são mais seguros do que 4."
+        "question": "Um PIN de 4 dígitos aleatório é seguro para cartão ou celular?",
+        "answer": "Um PIN de 4 dígitos aleatório supera datas de aniversário ou 1234 em dispositivos com bloqueio de tentativas, mas 10.000 combinações (~13,29 bits) não resistem a ataques offline. Ative o filtro, não reutilize o PIN e prefira 6+ dígitos no celular."
       },
       {
-        "question": "Dá para sortear muitos números sem repetir?",
-        "answer": "Sim, até 1.000 de uma vez. Deixe “Permitir repetidos” desmarcado e nenhum número aparece duas vezes no mesmo sorteio. O sorteio usa o gerador aleatório seguro do navegador e nada é enviado."
+        "question": "Quando ocorrem colisões e o sorteio é privado?",
+        "answer": "Com reposição em 0000–9999, a chance de repetição passa de 50% em N = 119 (50,58%) e em N = 112 (50,02%) no espaço de 9.000. Tudo roda localmente via Web Crypto sem enviar nada a servidores."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4 dígitos aleatórios",
+      "secondary": [
+        "0000 a 9999",
+        "1000 a 9999",
+        "zeros à esquerda",
+        "PIN de 4 dígitos"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Espaço de Combinações de 4 Dígitos",
+      "howTo": "Como Usar o Gerador de 4 Dígitos",
+      "useCases": "Usos Comuns para Códigos de 4 Dígitos",
+      "faq": "FAQ de 4 Dígitos, Zeros à Esquerda e PIN"
+    },
+    "directAnswer": "Um gerador de 4 dígitos aleatórios produz códigos imparciais de 0000 a 9999 (10.000 combinações, ~13,29 bits de entropia) ou inteiros estritos de 1000 a 9999 (9.000 valores, ~13,14 bits) localmente via Web Crypto. Filtre dígitos repetidos ou padrões fáceis e gere até 1.000 códigos sem envios.",
+    "features": [
+      "Gere de 1 a 1.000 códigos de 4 dígitos imparciais localmente via Web Crypto",
+      "Alterne entre zeros à esquerda (0000–9999, 10.000) e inteiros estritos (1000–9999, 9.000)",
+      "Filtros integrados de dígitos únicos (5.040 / 4.536) e exclusão de 410 padrões fáceis (9.590)",
+      "Lotes sem duplicatas, histórico de 10 sorteios, cópia rápida e exportação TXT/CSV",
+      "Tabelas exatas de entropia e colisão do aniversário com execução 100% local"
+    ],
+    "quickFacts": [
+      {
+        "label": "Espaço 0000–9999",
+        "value": "10.000 (~13,29 bits)"
+      },
+      {
+        "label": "Espaço 1000–9999",
+        "value": "9.000 (~13,14 bits)"
+      },
+      {
+        "label": "Ponto de 50% colisão",
+        "value": "N = 119 (50,58%)"
+      },
+      {
+        "label": "Lote e algoritmo",
+        "value": "1–1.000 · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "Espaço de 4 Dígitos, Filtros de PIN e Matemática de Colisões",
+      "intro": "Cada sorteio nesta ferramenta usa amostragem por rejeição Web Crypto para garantir probabilidade idêntica a todos os códigos válidos. Confira os espaços, regras e colisões abaixo.",
+      "spaceLeadingTitle": "Com zeros à esquerda (0000–9999)",
+      "spaceLeadingDetail": "{count} combinações exatas · ~{bits} bits de entropia · 50% colisão em N = {threshold}",
+      "spaceStrictTitle": "Inteiros estritos (1000–9999)",
+      "spaceStrictDetail": "{count} combinações exatas · ~{bits} bits de entropia · 50% colisão em N = {threshold}",
+      "tableTitle": "Probabilidade de Colisão do Aniversário (Com Reposição)",
+      "tableCaption": "Probabilidade exata de pelo menos uma repetição em N extrações independentes com reposição.",
+      "colDraws": "Extrações (N)",
+      "colWithLeading": "0000–9999 (10.000)",
+      "colStrict": "1000–9999 (9.000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Escolhendo 0000–9999, 1000–9999 e Filtros de Dígitos",
+      "compareLeadingTitle": "Códigos Fixos e Filtro Anti-Padrão (10.000 / 9.590)",
+      "compareLeadingBody": "Mantenha zeros à esquerda para PIN de 4 dígitos, cadeados, códigos de sala e strings de teste como 0042. O filtro anti-padrão remove 410 códigos previsíveis, deixando 9.590.",
+      "compareStrictTitle": "Inteiros Estritos e Dígitos Únicos (9.000 / 5.040)",
+      "compareStrictBody": "Desative zeros à esquerda para inteiros puros de 1000 a 9999 (9.000). Ativar dígitos distintos reduz o conjunto para 5.040 com zero inicial ou 4.536 sem.",
+      "safetyTitle": "Privacidade Web Crypto Local e Limite de Segurança",
+      "safetyBody": "Toda a geração roda 100% no navegador via window.crypto.getRandomValues(), sem uploads nem registros. Como 10.000 combinações (~13,29 bits) podem ser testadas offline instantaneamente, nunca use como senha fixa.",
+      "linkThreeDigit": "Gerador de 3 Dígitos",
+      "linkSixDigit": "Gerador de 6 Dígitos",
+      "linkPassword": "Gerador de Senhas"
+    }
   },
   "ui": {
     "minLabel": "Mínimo",
@@ -158,11 +223,11 @@
   },
   "sixDigit": {
     "name": "Gerador de Números Aleatórios de 6 Dígitos",
-    "title": "Gerador de Números Aleatórios de 6 Dígitos",
+    "title": "Gerador de 6 Dígitos Aleatórios",
     "subtitle": "Gere de 1 a 50 números aleatórios de 6 dígitos (000000–999999 com zeros à esquerda ou 100000–999999). Inclui modo sem repetições, exibição agrupada 3+3, cópia em um clique e exportação TXT/CSV.",
-    "metaTitle": "Gerador de Número Aleatório de 6 Dígitos | 000000–999999",
-    "metaDescription": "Gere de 1 a 50 números aleatórios de 6 dígitos grátis com Web Crypto (000000–999999 ou 100000–999999), sem duplicatas, cópia rápida e tabela exata de colisões.",
-    "directAnswer": "Um gerador de números aleatórios de 6 dígitos cria códigos imparciais de 000000 a 999999 (1.000.000 combinações, ~19,93 bits de entropia) ou inteiros estritos de 100000 a 999999 (900.000 combinações, ~19,78 bits) localmente via Web Crypto. Ideal para códigos OTP temporários, rifas e dados de teste—não para senhas fixas.",
+    "metaTitle": "6 Dígitos Aleatórios | Gerador 000000–999999 e OTP",
+    "metaDescription": "Gere 1–50 códigos de 6 dígitos aleatórios grátis via Web Crypto (000000 a 999999) com zeros à esquerda, sem duplicatas e tabela exata de colisões.",
+    "directAnswer": "Um gerador de 6 dígitos aleatórios cria códigos imparciais de 000000 a 999999 (1.000.000 combinações, ~19,93 bits de entropia) ou inteiros estritos de 100000 a 999999 (900.000 combinações, ~19,78 bits) localmente via Web Crypto. Ideal para código OTP temporário, rifas e dados de teste—não para senhas fixas.",
     "features": [
       "Gere de 1 a 50 números de 6 dígitos sem viés de uma só vez via Web Crypto",
       "Alterne entre zeros à esquerda (000000–999999, 1.000.000) e inteiros estritos (100000–999999, 900.000)",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "Quantos números de 6 dígitos existem?",
+        "question": "Quantos números existem de 000000 a 999999 versus 100000 a 999999?",
         "answer": "De 000000 a 999999 existem exatamente 1.000.000 combinações (~19,93 bits de entropia). Sem zeros à esquerda, os inteiros estritos de 100000 a 999999 totalizam exatamente 900.000 combinações (~19,78 bits)—100 vezes mais do que códigos de 4 dígitos."
       },
       {
@@ -212,7 +277,7 @@
         "answer": "Pelo paradoxo do aniversário, ao sortear N códigos independentes com reposição em 1.000.000 possibilidades, a chance exata de ao menos uma repetição é 0,49% em N = 100, 11,73% em N = 500, 39,33% em N = 1.000 e supera 50% em N = 1.178 (50,02%). No espaço de 900.000, supera 50% em N = 1.118 (50,05%)."
       },
       {
-        "question": "Um número de 6 dígitos é seguro como senha permanente?",
+        "question": "Um código OTP de 6 dígitos é seguro como senha permanente?",
         "answer": "Não. Com no máximo ~19,93 bits de entropia (1 milhão de combinações), ataques offline quebram um código de 6 dígitos em milissegundos. Use-o apenas para códigos OTP de curta duração com limite de tentativas, sorteios, senhas de fila ou dados de teste."
       },
       {
@@ -224,7 +289,7 @@
         "answer": "O arquivo CSV grava o código intacto (como 004819), mas planilhas costumam remover zeros iniciais ao interpretar a coluna como número. Importe o CSV pelo assistente de dados e defina a coluna como Texto."
       },
       {
-        "question": "Os números são realmente aleatórios e privados?",
+        "question": "Estes 6 dígitos aleatórios são realmente imparciais e privados?",
         "answer": "Sim. Cada sorteio usa a API Web Crypto do navegador com amostragem por rejeição (sem viés de módulo), dando chance idêntica a todos os valores. Tudo roda localmente no seu dispositivo e nada é enviado ao servidor."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "Combinações de 6 Dígitos e Matemática de Colisão",
-      "intro": "Com amostragem uniforme via Web Crypto, todos os números de 6 dígitos têm a mesma probabilidade. Veja abaixo os tamanhos exatos de espaço, entropia e probabilidades de colisão em sorteios com reposição.",
+      "intro": "Com amostragem imparcial Web Crypto, cada código de 6 dígitos tem igual probabilidade. Consulte os tamanhos de espaço e probabilidades de colisão abaixo para planejar código OTP, bilhetes ou testes.",
       "spaceLeadingTitle": "Com zeros à esquerda (000000–999999)",
       "spaceLeadingDetail": "{count} combinações exatas · ~{bits} bits de entropia · 50% de colisão em N = {threshold}",
       "spaceStrictTitle": "Inteiros estritos de 6 dígitos (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "Com cerca de 19,93 bits de entropia (1.000.000 combinações), códigos de 6 dígitos funcionam muito bem para verificação em duas etapas (OTP) com prazo curto e limite de tentativas, bilhetes de sorteio e testes de software—mas nunca como senha estática de longo prazo.",
       "linkPassword": "Precisa de uma senha forte? Abrir Gerador de Senhas Aleatórias",
       "linkFourDigit": "Precisa de códigos menores? Abrir Gerador de 4 Dígitos"
+    },
+    "seoKeywords": {
+      "primary": "6 dígitos aleatórios",
+      "secondary": [
+        "000000 a 999999",
+        "100000 a 999999",
+        "zeros à esquerda",
+        "código OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "Espaço de Combinações de 6 Dígitos",
+      "howTo": "Como Gerar 6 Dígitos Aleatórios",
+      "useCases": "Usos de Códigos de 6 Dígitos e OTP",
+      "faq": "FAQ de 6 Dígitos, Zeros à Esquerda e OTP"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Precisa de tokens alfanuméricos? Abrir Gerador de Strings Aleatórias",
       "linkUuidGenerator": "Precisa de IDs globais de 122 bits? Abrir Gerador de UUID"
     }
+  },
+  "seoKeywords": {
+    "primary": "gerador de números aleatórios",
+    "secondary": [
+      "1 a 100",
+      "sem repetição",
+      "intervalo personalizado",
+      "sorteio de números"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Especificações e Limites do Sorteador",
+    "howTo": "Como Usar Este Gerador de Números Aleatórios",
+    "useCases": "Usos de Intervalo Personalizado e Sorteio de Números",
+    "faq": "Perguntas Frequentes Sobre Sorteios e Aleatoriedade"
+  },
+  "directAnswer": "Um gerador de números aleatórios escolhe inteiros imparciais em qualquer intervalo personalizado de -1.000.000.000 a 1.000.000.000 usando amostragem por rejeição Web Crypto no navegador, sem viés de módulo. Gere de 1 a 1.000 números com ou sem repetição, ordene resultados e exporte TXT ou CSV sem envios ao servidor.",
+  "features": [
+    "Amostragem Web Crypto de 32 bits (crypto.getRandomValues) sem viés de módulo",
+    "Limites inteiros completos de -1.000.000.000 a 1.000.000.000, incluindo negativos",
+    "Sorteio em lote de 1 a 1.000 números com modo sem repetição e ordenação",
+    "Histórico local dos últimos 10 sorteios, cópia rápida e exportação TXT ou CSV",
+    "Execução 100% local no navegador sem cadastro, rastreamento ou upload"
+  ],
+  "quickFacts": [
+    {
+      "label": "Limites inteiros",
+      "value": "-1.000.000.000 a 1.000.000.000"
+    },
+    {
+      "label": "Capacidade por lote",
+      "value": "1 a 1.000 números"
+    },
+    {
+      "label": "Motor aleatório",
+      "value": "Web Crypto · Sem viés de módulo"
+    },
+    {
+      "label": "Privacidade e saída",
+      "value": "100% local · TXT e CSV"
+    }
+  ],
+  "guide": {
+    "title": "Modos de Amostragem, Limites e Privacidade Local",
+    "intro": "Este gerador de números aleatórios realiza amostragem uniforme entre -1.000.000.000 e 1.000.000.000 via Web Crypto. Compare os modos e escolha a ferramenta ideal abaixo.",
+    "tableTitle": "Referência de Modos e Algoritmos de Amostragem",
+    "tableCaption": "Limites numéricos exatos, capacidade de lote e algoritmos executados localmente no navegador.",
+    "colMode": "Modo de amostragem",
+    "colBounds": "Intervalo e lote",
+    "colAlgorithm": "Algoritmo interno",
+    "colBestFor": "Ideal para",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Único (amplitude ≤ 10.000)",
+        "bounds": "≤ 10.000 valores · 1–1.000",
+        "algorithm": "Fisher–Yates parcial (Web Crypto)",
+        "bestFor": "Rifas 1–100, chamada escolar, listas únicas"
+      },
+      "uniqueLarge": {
+        "mode": "Único (amplitude > 10.000)",
+        "bounds": "-10^9 a 10^9 · 1–1.000",
+        "algorithm": "Amostragem por rejeição + Set",
+        "bestFor": "Grandes rifas, linhas de auditoria, IDs"
+      },
+      "withRepeats": {
+        "mode": "Com repetição ativa",
+        "bounds": "Qualquer [min, max] · 1–1.000",
+        "algorithm": "Rejeição 32 bits Web Crypto sem viés",
+        "bestFor": "Dado virtual (1–6), ensaios independentes"
+      },
+      "fixedWidth": {
+        "mode": "Códigos de dígitos fixos",
+        "bounds": "3 a 8 dígitos (000–99999999)",
+        "algorithm": "Web Crypto uniforme com zeros à esquerda",
+        "bestFor": "PIN de 4 dígitos, OTP de 6 dígitos, testes"
+      }
+    },
+    "compareTitle": "Intervalo Personalizado vs. Geradores de Dígitos vs. Dados e Loteria",
+    "compareRangeTitle": "Intervalo Personalizado",
+    "compareRangeBody": "Ideal para limites livres (como 1 a 100, negativos ou 1–10.000), ordenação crescente/decrescente e até 1.000 resultados de uma só vez.",
+    "compareDigitTitle": "Geradores de Dígitos Fixos (3–8)",
+    "compareDigitBody": "Use as páginas de 4 ou 6 dígitos quando zeros à esquerda precisarem permanecer (0042, 081920) ou para filtrar PINs fáceis e ver colisões.",
+    "compareGameTitle": "Dados e Números de Loteria",
+    "compareGameBody": "Abra o Simulador de Dados para somas de múltiplos dados (2d6, d20) ou o Gerador de Loteria quando há bolas principais e bola extra.",
+    "privacyTitle": "Web Crypto Sem Viés e Privacidade Zero-Upload",
+    "privacyBody": "Cada sorteio usa window.crypto.getRandomValues() com amostragem por rejeição de 32 bits—nunca Math.random(). Intervalos, resultados e histórico permanecem estritamente na memória do navegador.",
+    "linkFourDigit": "Gerador de 4 Dígitos",
+    "linkSixDigit": "Gerador de 6 Dígitos",
+    "linkDice": "Simulador de Dados",
+    "linkLottery": "Gerador de Loteria"
   }
 }

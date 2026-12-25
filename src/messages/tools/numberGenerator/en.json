@@ -2,111 +2,176 @@
   "name": "Random Number Generator",
   "summary": "Pick one or many random numbers in any range, with or without duplicates, sorted or unsorted.",
   "meta": {
-    "title": "Random Number Generator | Free Number Picker 1-100",
-    "description": "Generate random numbers in any range, like 1-10 or 1-100. Pick one or up to 1,000 numbers, with or without duplicates, then copy or export. Free, no sign-up."
+    "title": "Random Number Generator | Free 1 to 100 Picker",
+    "description": "Free random number generator for any custom range from -1B to 1B. Draw 1 to 1,000 numbers with no duplicates, sort results, and export TXT or CSV locally."
   },
   "title": "Random Number Generator",
-  "subtitle": "Pick a random number between any two values in one click. Draw several numbers at once, avoid repeats, sort the results and keep a history of your last draws.",
+  "subtitle": "Pick unbiased integers across any custom range in one click. Draw up to 1,000 numbers at once, prevent duplicates, sort results, and export locally.",
   "howTo": [
     {
-      "title": "Set your range",
-      "description": "Enter the lowest and highest numbers you want, for example 1 and 100. Negative numbers work too. Or pick a popular range such as 1–10 or 1–6 from the links below the tool."
+      "title": "Set your custom range",
+      "description": "Enter whole numbers for Min and Max between -1,000,000,000 and 1,000,000,000, such as 1 to 100 or negative values. For zero-padded codes, open the 3-to-8-digit presets below."
     },
     {
-      "title": "Choose how many numbers",
-      "description": "Pick a single number or up to 1,000 at once. Tick “Allow duplicates” if the same number may come up more than once, and choose whether to sort the results."
+      "title": "Choose quantity, duplicates, and sort",
+      "description": "Pick 1 to 1,000 numbers at once. Keep “Allow duplicates” unchecked for unique results, or tick it for independent trials, and choose random, ascending, or descending order."
     },
     {
-      "title": "Generate and save",
-      "description": "Click “Generate”. Click “Generate Again” for a new draw; your last 10 draws stay in the history. Copy the numbers or export them as TXT or CSV."
+      "title": "Generate, copy, or export",
+      "description": "Click “Generate” to draw locally via Web Crypto. Review your last 10 draws in temporary history, copy the numbers in one click, or export TXT and CSV."
     }
   ],
   "useCases": [
     {
-      "title": "Raffles, giveaways and lotteries",
-      "description": "Number your tickets or entries, then draw winners without duplicates. Draw several winners at once or one at a time for extra suspense."
+      "title": "Raffle draw, giveaways & tickets",
+      "description": "Assign ticket numbers, set your custom range, and pick winners with no duplicates—one at a time or in a single batch."
     },
     {
-      "title": "Classroom activities",
-      "description": "Pick a student by their class number, choose a random page or question, or create quick maths practice problems with random numbers."
+      "title": "Classroom & math activities",
+      "description": "Call students by roster number, pick a random workbook page or question, or create quick integer practice problems."
     },
     {
-      "title": "Games and dice rolls",
-      "description": "Use 1–6 as a virtual die, 1–4 or 1–3 for board games and party games, or decide who goes first when nobody wants to."
+      "title": "Board games & dice substitutes",
+      "description": "Use 1 to 6 as a virtual die, settle turn order, or pick quick random values for party and tabletop games."
     },
     {
-      "title": "Sampling and decisions",
-      "description": "Select random rows for a survey or audit, assign random IDs, or settle a choice between numbered options fairly."
+      "title": "Survey sampling & numbered picks",
+      "description": "Select unbiased rows for an audit, assign random IDs, or settle a choice between numbered options fairly."
     }
   ],
   "faq": [
     {
-      "question": "Are the numbers truly random?",
-      "answer": "The numbers come from your browser's cryptographically secure random number generator (Web Crypto), with no modulo bias, so every number in the range is equally likely. It is suitable for games, classrooms and informal draws."
+      "question": "Are draws unbiased and truly uniform across the range?",
+      "answer": "Every draw runs through your browser’s cryptographically secure Web Crypto API (crypto.getRandomValues) with 32-bit rejection sampling to eliminate modulo bias. Each integer inside the interval carries an exact equal probability."
     },
     {
-      "question": "How do I generate random numbers without duplicates?",
-      "answer": "Leave “Allow duplicates” unticked. Each number in the range can then appear at most once, like drawing balls from a bag. You cannot draw more unique numbers than the range contains, for example 11 unique numbers from 1–10."
+      "question": "How do I generate numbers with no duplicates?",
+      "answer": "Keeping “Allow duplicates” unchecked guarantees no duplicates in a batch by using partial Fisher–Yates shuffling for ranges up to 10,000 and Set deduplication for wider intervals. Your batch size cannot exceed the number of integers in the range."
     },
     {
       "question": "How do I pick a random number from 1 to 100?",
-      "answer": "Set Min to 1 and Max to 100, keep “How many numbers” at 1, and click “Generate”. You can also open the 1–100 page from the quick links below the tool, which is already set up for you."
+      "answer": "Setting Min to 1, Max to 100, and “How many numbers” to 1 draws a single integer from 1 to 100 immediately when you click “Generate”. Increase the count up to 100 for unique draws or allow duplicates for independent trials."
     },
     {
-      "question": "Can I use it for a lottery or raffle draw?",
-      "answer": "Yes. Give each ticket a number, set the range to match, choose how many winners you need and keep duplicates off. For official lotteries with prizes, check your local rules, which may require a certified drawing method."
+      "question": "Can I use this custom range tool for a raffle draw?",
+      "answer": "A custom range raffle draw works by numbering tickets sequentially, entering the lowest and highest ticket numbers, choosing how many winners you need, and keeping duplicates off. For regulated prize lotteries, check local certification rules."
     },
     {
-      "question": "Can I generate negative numbers or very large ranges?",
-      "answer": "Yes. Min and Max can be any whole numbers between -1,000,000,000 and 1,000,000,000, as long as Min is smaller than Max."
+      "question": "What is the maximum custom range and negative limit?",
+      "answer": "Min and Max accept any whole numbers between -1,000,000,000 and 1,000,000,000 as long as Min is strictly smaller than Max, and each batch produces 1 to 1,000 numbers."
     },
     {
-      "question": "Are my numbers saved or uploaded?",
-      "answer": "No. Everything runs locally in your browser. Nothing is sent to our servers, and the draw history disappears when you close or reload the page."
+      "question": "Are generated numbers or draw history ever uploaded?",
+      "answer": "All random number sampling, sorting, and TXT or CSV exports run 100% locally in your browser with zero server uploads. Your last 10 draws remain only in temporary page memory and vanish on reload."
     }
   ],
   "fourDigit": {
     "name": "Random 4-Digit Number Generator",
     "title": "Random 4-Digit Number Generator",
-    "subtitle": "Get a random 4-digit number or code from 0000 to 9999 in one click. Keep or drop leading zeros, avoid repeated digits and draw up to 1,000 numbers at once.",
-    "metaTitle": "Random 4-Digit Number Generator | 0000–9999 Codes",
-    "metaDescription": "Free random 4-digit number generator. Get a 4-digit code from 0000 to 9999 or 1000 to 9999, without repeated digits if you like, and draw up to 1,000 at once.",
+    "subtitle": "Generate 1 to 1,000 unbiased 4-digit codes from 0000 to 9999 or strict integers from 1000 to 9999. Keep leading zeros, block repeated digits, skip easy-to-guess patterns, and export TXT or CSV.",
+    "metaTitle": "4-Digit Number Generator | Free 0000 to 9999 Codes",
+    "metaDescription": "Use this 4-digit number generator to draw 1–1,000 unbiased codes from 0000 to 9999 with leading zeros, unique digits, easy-PIN filtering, and CSV export.",
     "howTo": [
       {
-        "title": "Choose the number of digits",
-        "description": "4 digits are already selected. Switch to 3, 5 or 6 if you need a different length, and set how many numbers you want, from 1 to 1,000."
+        "title": "Select digit length and quantity",
+        "description": "4 digits are preselected (3, 5, and 6 digits are also available in the toggle). Choose how many codes to draw per batch, from 1 up to 1,000."
       },
       {
-        "title": "Set the rules",
-        "description": "Decide whether numbers may start with 0, whether digits may repeat and whether easy-to-guess numbers should be skipped."
+        "title": "Configure leading zeros and PIN filters",
+        "description": "Toggle “Allow leading zeros” for 0000–9999 versus 1000–9999, enable “No repeated digits” for all-distinct digits, or tick “Skip easy-to-guess numbers” to block predictable patterns."
       },
       {
-        "title": "Generate and copy",
-        "description": "Click “Generate”. Copy the numbers or export them as TXT or CSV. Your last 10 draws stay in the history until you leave the page."
+        "title": "Generate, copy, or export",
+        "description": "Click “Generate” to sample locally via Web Crypto. Review the last 10 draws in temporary history, copy codes in one click, or export TXT and CSV."
       }
     ],
     "faq": [
       {
-        "question": "How many 4-digit numbers are there?",
-        "answer": "From 0000 to 9999 there are 10,000. Without leading zeros, from 1000 to 9999, there are 9,000. If all four digits must be different, 5,040 remain with leading zeros and 4,536 without."
+        "question": "How many 4-digit codes exist from 0000 to 9999 versus 1000 to 9999?",
+        "answer": "Exactly 10,000 four-digit codes exist from 0000 to 9999 (~13.29 bits of entropy) when leading zeros are allowed, versus 9,000 strict integers from 1000 to 9999 (~13.14 bits). Requiring all four digits to be distinct leaves 5,040 codes with leading zeros and 4,536 without."
       },
       {
-        "question": "Why do some numbers start with 0?",
-        "answer": "Codes such as 0427 are valid 4-digit codes, so leading zeros are allowed by default. Untick “Allow leading zeros” to get only 1000 to 9999. Spreadsheets may drop the zeros when they open a CSV file; import the column as text to keep them."
+        "question": "When should I keep leading zeros enabled for 4-digit numbers?",
+        "answer": "Leading zeros keep fixed-width codes such as 0042 or 0427 valid for PINs, keypads, locker combos, and CSV strings. Untick “Allow leading zeros” for strict 1000 to 9999 integers, and import CSV columns as Text so spreadsheets preserve zeros."
       },
       {
-        "question": "Which numbers count as easy to guess?",
-        "answer": "With “Skip easy-to-guess numbers” ticked, the tool leaves out identical digits (1111), runs up or down (1234, 4321, 7890), repeated patterns (1212, 1122), years from 1900 to 2099 and the middle column of a keypad, 2580 or 0852. It cannot know your birthday or house number, so avoid those yourself."
+        "question": "Which predictable patterns are excluded for a 4-digit PIN?",
+        "answer": "Ticking “Skip easy-to-guess numbers” removes 410 predictable patterns from the 10,000 space (leaving 9,590 codes): identical digits (1111), sequential runs (1234, 4321, 7890), repeated pairs (1212, 1122), years 1900–2099, and keypad columns 2580 and 0852."
       },
       {
-        "question": "Can I use the number as a PIN for my bank card or phone?",
-        "answer": "A random number is better than a birthday or 1234. Skip easy-to-guess numbers, use a different PIN for each card or device, and do not keep it in a screenshot, a note or the clipboard. For your phone, 6 digits or a longer passcode are safer than 4."
+        "question": "Is a random 4-digit PIN safe for bank cards or phones?",
+        "answer": "A randomly sampled 4-digit PIN beats birthdays or 1234 when paired with rate-limited lockout, yet 10,000 combinations (~13.29 bits) are trivial to brute-force offline. Enable the easy-pattern filter, avoid reuse across devices, and prefer 6+ digits for phones."
       },
       {
-        "question": "Can I draw many numbers without duplicates?",
-        "answer": "Yes, up to 1,000 at once. Leave “Allow duplicates” unticked and no number appears twice in the same draw. The draw uses your browser's secure random number generator, and nothing is uploaded."
+        "question": "When do 4-digit numbers collide, and are my draws private?",
+        "answer": "With replacement in the 0000–9999 space, duplicate chance crosses 50% at N = 119 draws (50.58%) and N = 112 (50.02%) in the 9,000 strict space. Every draw runs 100% locally via Web Crypto with zero server uploads."
       }
-    ]
+    ],
+    "seoKeywords": {
+      "primary": "4-digit number generator",
+      "secondary": [
+        "0000 to 9999",
+        "1000 to 9999",
+        "leading zeros",
+        "4-digit PIN"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "4-Digit Number Keyspace & Quick Facts",
+      "howTo": "How to Use This 4-Digit Number Generator",
+      "useCases": "Popular Uses for 4-Digit Random Numbers",
+      "faq": "4-Digit Codes, PIN Rules & Math FAQ"
+    },
+    "directAnswer": "A 4-digit number generator creates unbiased 4-digit codes from 0000 to 9999 (10,000 combinations, ~13.29 bits of entropy) or strict integers from 1000 to 9999 (9,000 values, ~13.14 bits) locally via Web Crypto. Filter repeated digits or easy patterns and draw 1 to 1,000 codes with zero uploads.",
+    "features": [
+      "Draw 1 to 1,000 unbiased 4-digit codes in one click via browser-local Web Crypto",
+      "Switch between leading zeros (0000–9999, 10,000 codes) and strict integers (1000–9999, 9,000 values)",
+      "Built-in unique-digits filter (5,040 or 4,536 codes) and easy-to-guess pattern exclusion (9,590 codes)",
+      "Optional duplicate-free batches, recent 10-draw history, one-click Copy, TXT, and CSV export",
+      "Exact keyspace, entropy, and birthday collision probability reference tables with zero server uploads"
+    ],
+    "quickFacts": [
+      {
+        "label": "0000–9999 keyspace",
+        "value": "10,000 (~13.29 bits)"
+      },
+      {
+        "label": "1000–9999 keyspace",
+        "value": "9,000 (~13.14 bits)"
+      },
+      {
+        "label": "50% collision point",
+        "value": "N = 119 (50.58%)"
+      },
+      {
+        "label": "Batch size & RNG",
+        "value": "1–1,000 codes · Web Crypto"
+      }
+    ],
+    "guide": {
+      "title": "4-Digit Keyspace, PIN Filters & Birthday Collision Math",
+      "intro": "Every draw in this 4-digit number generator uses unbiased Web Crypto rejection sampling so all eligible codes share identical probability. Review exact keyspace sizes, filter counts, and birthday collision probabilities below.",
+      "spaceLeadingTitle": "With Leading Zeros (0000–9999)",
+      "spaceLeadingDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "spaceStrictTitle": "Strict 4-Digit Integers (1000–9999)",
+      "spaceStrictDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
+      "tableTitle": "Birthday Collision Probability (With Replacement)",
+      "tableCaption": "Exact probability of at least one duplicate across N independent 4-digit draws with replacement.",
+      "colDraws": "Draws (N)",
+      "colWithLeading": "0000–9999 (10,000)",
+      "colStrict": "1000–9999 (9,000)",
+      "thresholdBadge": "≥50%",
+      "compareTitle": "Choosing 0000–9999, 1000–9999 & Unique-Digit Rules",
+      "compareLeadingTitle": "Padded Codes & Easy-Pattern Filter (10,000 / 9,590)",
+      "compareLeadingBody": "Keep leading zeros enabled for 4-digit PINs, luggage locks, room codes, and fixed-width QA strings like 0042. Turning on the easy-to-guess filter removes 410 predictable codes down to 9,590.",
+      "compareStrictTitle": "Strict Integers & Unique Digits (9,000 / 5,040)",
+      "compareStrictBody": "Disable leading zeros for pure 1000–9999 integer ranges (9,000 values). Enable no repeated digits to restrict results to 5,040 codes with leading zeros or 4,536 without.",
+      "safetyTitle": "Local Web Crypto Privacy & 4-Digit Security Boundary",
+      "safetyBody": "All generation executes 100% locally in your browser via window.crypto.getRandomValues() with zero server uploads or logging. Because 10,000 possibilities (~13.29 bits) cannot resist offline guessing, never use a 4-digit code as a static account password.",
+      "linkThreeDigit": "3-Digit Number Generator",
+      "linkSixDigit": "6-Digit Number Generator",
+      "linkPassword": "Random Password Generator"
+    }
   },
   "ui": {
     "minLabel": "Min",
@@ -160,8 +225,8 @@
     "name": "Random 6-Digit Number Generator",
     "title": "Random 6-Digit Number Generator",
     "subtitle": "Generate 1 to 50 random 6-digit numbers from 000000 to 999999 or strict 6-digit integers from 100000 to 999999. Toggle no duplicates, readable 3+3 spacing, one-click copy, and TXT/CSV export.",
-    "metaTitle": "Random 6-Digit Number Generator | 000000–999999 Codes",
-    "metaDescription": "Free random 6-digit number generator using Web Crypto. Generate 1–50 codes (000000–999999 or 100000–999999) without duplicates, with 3+3 readability and collision math.",
+    "metaTitle": "6-Digit Number Generator | Free 000000–999999 Codes",
+    "metaDescription": "Free 6-digit number generator using Web Crypto. Create 1–50 unbiased codes from 000000 to 999999 with leading zeros, 3+3 display, and exact collision math.",
     "directAnswer": "A random 6-digit number generator creates unbiased 6-digit codes from 000000 to 999999 (1,000,000 combinations, ~19.93 bits of entropy) or strict integers from 100000 to 999999 (900,000 combinations, ~19.78 bits) locally via Web Crypto. Use 6-digit codes for short-lived OTPs, raffle numbers, and QA data—not static passwords.",
     "features": [
       "Generate 1 to 50 unbiased 6-digit numbers at once using Web Crypto",
@@ -204,7 +269,7 @@
     ],
     "faq": [
       {
-        "question": "How many 6-digit numbers exist?",
+        "question": "How many 6-digit numbers exist from 000000 to 999999 vs 100000 to 999999?",
         "answer": "There are exactly 1,000,000 six-digit codes from 000000 to 999999 when leading zeros are allowed (about 19.93 bits of entropy). If leading zeros are excluded, strict 6-digit integers from 100000 to 999999 give exactly 900,000 possibilities (about 19.78 bits)—100 times larger than 4-digit codes."
       },
       {
@@ -212,19 +277,19 @@
         "answer": "By the birthday paradox, when drawing independently with replacement from 000000–999999 (1,000,000 codes), the chance of at least one duplicate is 0.49% at 100 draws, 11.73% at 500 draws, 39.33% at 1,000 draws, and crosses 50% at N = 1,178 (50.02%). In the 900,000 space, 50% is reached at N = 1,118 (50.05%)."
       },
       {
-        "question": "Is a 6-digit number safe as a password?",
+        "question": "Is a 6-digit OTP or random code safe as a static password?",
         "answer": "No. A 6-digit code carries at most 19.93 bits of entropy (1,000,000 combinations), which offline hardware can brute-force in milliseconds. It is suitable only for time-limited one-time passcodes (OTP) behind rate limits, raffle tickets, queue codes, or test fixtures—use a long random password for static accounts."
       },
       {
         "question": "What does space-grouped display (482 910) copy to my clipboard?",
-        "answer": "It always copies the plain 6-digit number (482910) with no space. Space grouping is strictly a visual aid so you can read or dictate 6-digit codes without mixing up digits."
+        "answer": "Space-grouped display (482 910) always copies the plain 6-digit number (482910) with no space. Space grouping is strictly a visual aid so you can read or dictate 6-digit codes without mixing up digits."
       },
       {
         "question": "How do I prevent spreadsheets from dropping leading zeros in CSV?",
         "answer": "Codes such as 004819 are exported verbatim in the CSV file, but Excel or Google Sheets may auto-format them as plain numbers and strip leading zeros. Import the CSV using the Data Import wizard and set the column type to Text."
       },
       {
-        "question": "Are the generated 6-digit numbers truly random and private?",
+        "question": "Is this 6-digit number generator truly random and private?",
         "answer": "Yes. Every draw uses your browser’s cryptographically secure Web Crypto API with rejection sampling to eliminate modulo bias, so all 1,000,000 (or 900,000) values have identical probability. Nothing is sent to or stored on a server."
       }
     ],
@@ -256,7 +321,7 @@
     },
     "guide": {
       "title": "6-Digit Number Combinations & Collision Math",
-      "intro": "With unbiased Web Crypto sampling, every 6-digit outcome has an equal chance. Use the exact keyspace sizes and birthday collision probabilities below when planning verification codes, ticket IDs, or test datasets.",
+      "intro": "Every draw from this 6-digit number generator uses unbiased Web Crypto sampling so all outcomes share identical probability. Use the exact keyspace sizes and birthday collision probabilities below when planning verification codes, ticket IDs, or test datasets.",
       "spaceLeadingTitle": "With Leading Zeros (000000–999999)",
       "spaceLeadingDetail": "{count} exact combinations · ~{bits} bits of entropy · 50% collision at N = {threshold}",
       "spaceStrictTitle": "Strict 6-Digit Integers (100000–999999)",
@@ -271,6 +336,21 @@
       "safetyBody": "At ~19.93 bits of entropy (1,000,000 possibilities), 6-digit numbers are well suited for expiring one-time passcodes (OTP) paired with attempt limits, raffle numbers, pickup codes, and software QA. Never rely on a 6-digit number as a static long-term password or offline encryption key.",
       "linkPassword": "Need a strong static password? Open Random Password Generator",
       "linkFourDigit": "Need 4-digit PINs or codes? Open Random 4-Digit Number Generator"
+    },
+    "seoKeywords": {
+      "primary": "6-digit number generator",
+      "secondary": [
+        "000000 to 999999",
+        "100000 to 999999",
+        "leading zeros",
+        "6-digit OTP"
+      ]
+    },
+    "sectionTitles": {
+      "quickFacts": "6-Digit Number Keyspace & Quick Facts",
+      "howTo": "How to Use This 6-Digit Number Generator",
+      "useCases": "Popular Uses for 6-Digit Random Numbers",
+      "faq": "6-Digit Codes, OTP & Collision Math FAQ"
     }
   },
   "threeDigit": {
@@ -678,5 +758,95 @@
       "linkStringGenerator": "Need alphanumeric tokens? Open Random String Generator",
       "linkUuidGenerator": "Need 122-bit global IDs? Open Random UUID Generator"
     }
+  },
+  "seoKeywords": {
+    "primary": "random number generator",
+    "secondary": [
+      "1 to 100",
+      "no duplicates",
+      "custom range",
+      "raffle draw"
+    ]
+  },
+  "sectionTitles": {
+    "quickFacts": "Random Number Generator Specifications",
+    "howTo": "How to Use This Random Number Generator",
+    "useCases": "Popular Custom Range & Raffle Draw Uses",
+    "faq": "Number Picking & Randomness FAQ"
+  },
+  "directAnswer": "A random number generator picks unbiased integers across any custom range from -1,000,000,000 to 1,000,000,000 using browser-local Web Crypto rejection sampling with zero modulo bias. Draw 1 to 1,000 numbers at once with or without duplicates, sort in ascending or descending order, and copy or export TXT and CSV with zero server uploads.",
+  "features": [
+    "Unbiased 32-bit Web Crypto sampling (crypto.getRandomValues) with zero modulo bias",
+    "Full custom integer bounds from -1,000,000,000 to 1,000,000,000 including negative ranges",
+    "Draw 1 to 1,000 numbers per batch with optional no-duplicate mode and sorting",
+    "In-memory history of your last 10 draws plus one-click Copy, TXT, and CSV export",
+    "100% browser-local execution with zero tracking or server uploads"
+  ],
+  "quickFacts": [
+    {
+      "label": "Integer Bounds",
+      "value": "-1,000,000,000 to 1,000,000,000"
+    },
+    {
+      "label": "Batch Capacity",
+      "value": "1 to 1,000 numbers per draw"
+    },
+    {
+      "label": "Sampling Engine",
+      "value": "Web Crypto · Zero modulo bias"
+    },
+    {
+      "label": "Privacy & Export",
+      "value": "100% browser-local · TXT & CSV"
+    }
+  ],
+  "guide": {
+    "title": "Sampling Modes, Range Limits & Privacy Reference",
+    "intro": "This random number generator samples uniformly across any integer interval from -1,000,000,000 to 1,000,000,000 via Web Crypto. Compare sampling algorithms and specialized generators below.",
+    "tableTitle": "Sampling Modes & Algorithm Reference",
+    "tableCaption": "Exact local algorithms, integer limits, and batch handling used inside your browser.",
+    "colMode": "Sampling Mode",
+    "colBounds": "Range & Batch",
+    "colAlgorithm": "Underlying Algorithm",
+    "colBestFor": "Best For",
+    "rows": {
+      "uniqueSmall": {
+        "mode": "Unique draw (span ≤ 10,000)",
+        "bounds": "Span ≤ 10,000 · 1–1,000 picks",
+        "algorithm": "Partial Fisher–Yates shuffle (Web Crypto)",
+        "bestFor": "1 to 100 raffles, class rosters, unique lists"
+      },
+      "uniqueLarge": {
+        "mode": "Unique draw (span > 10,000)",
+        "bounds": "-10^9 to 10^9 · 1–1,000 picks",
+        "algorithm": "32-bit rejection sampling + Set deduplication",
+        "bestFor": "Large ticket pools, audit rows, sample IDs"
+      },
+      "withRepeats": {
+        "mode": "With duplicates enabled",
+        "bounds": "Any [min, max] · 1–1,000 picks",
+        "algorithm": "Unbiased 32-bit Web Crypto rejection sampling",
+        "bestFor": "Virtual dice (1–6), repeated independent trials"
+      },
+      "fixedWidth": {
+        "mode": "Fixed-width digit codes",
+        "bounds": "3 to 8 digits (000–99999999)",
+        "algorithm": "Zero-padded uniform Web Crypto sampling",
+        "bestFor": "4-digit PINs, 6-digit OTPs, ZIP test data"
+      }
+    },
+    "compareTitle": "Custom Range Picker vs. Digit Generators vs. Dice & Lottery",
+    "compareRangeTitle": "Custom Range Picker",
+    "compareRangeBody": "Choose custom ranges when you need arbitrary bounds (such as 1 to 100, negatives, or 1–10,000), optional sorting, and up to 1,000 integers per batch.",
+    "compareDigitTitle": "Fixed-Digit Generators (3–8 Digits)",
+    "compareDigitBody": "Switch to dedicated 4-digit or 6-digit pages when leading zeros must stay intact (0042, 081920) or when you need birthday collision tables and easy-PIN filters.",
+    "compareGameTitle": "Dice Roller & Lottery Draw",
+    "compareGameBody": "Open the Dice Roller for multi-die sums (2d6, d20) or the Lottery Generator when draws split main balls and a separate bonus ball pool.",
+    "privacyTitle": "Unbiased Web Crypto & Zero-Upload Local Privacy",
+    "privacyBody": "Every draw calls window.crypto.getRandomValues() with rejection sampling to eliminate modulo bias—never Math.random(). All inputs, results, and recent draws stay strictly in browser memory with zero server transmission.",
+    "linkFourDigit": "4-Digit Number Generator",
+    "linkSixDigit": "6-Digit Number Generator",
+    "linkDice": "Dice Roller",
+    "linkLottery": "Lottery Number Generator"
   }
 }
