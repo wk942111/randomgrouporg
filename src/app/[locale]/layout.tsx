@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
 import { locales } from '@/i18n/locales';
+import { pickMessages } from '@/i18n/messages';
 import type { Metadata, Viewport } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
@@ -94,6 +95,15 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
     notFound();
   }
 
+  const clientMessages = pickMessages(messages, [
+    'common.nav',
+    'common.toolCategoriesNav',
+    'common.toolCategories',
+    'common.languageSwitcher',
+    'common.alert',
+    'groupGenerator',
+  ]);
+
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
@@ -112,7 +122,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
         )}
       </head>
       <body className={inter.className}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-grow container mx-auto px-4 py-8">
