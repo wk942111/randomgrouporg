@@ -244,12 +244,18 @@ export async function RoundRobinGuide({ locale }: { locale: string }) {
           </table>
         </div>
 
-        <div className="pt-1">
+        <div className="pt-1 flex flex-wrap gap-3">
           <LocalizedLink
             href="/bracket-generator"
             className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-primary-200 bg-primary-50/70 px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-100/70 transition-colors break-words"
           >
             {t('bracketLinkText')}
+          </LocalizedLink>
+          <LocalizedLink
+            href="/random-team-generator"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-100 transition-colors break-words"
+          >
+            {t('teamLinkText')}
           </LocalizedLink>
         </div>
       </div>
