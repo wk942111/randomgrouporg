@@ -44,7 +44,7 @@ export async function MoreToolsStrip({ excludeId }: MoreToolsStripProps) {
       </ul>
       <LocalizedLink
         href="/tools"
-        className="shrink-0 max-w-full whitespace-nowrap text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ml-auto"
+        className="shrink-0 max-w-full whitespace-nowrap text-sm font-semibold text-primary-600 hover:text-primary-700 sm:ms-auto"
       >
         {tCommon('nav.allTools')} →
       </LocalizedLink>

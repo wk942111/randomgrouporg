@@ -2314,7 +2314,7 @@ export function getToolPath(tool: ToolConfig): string {
   return tool.slug ? `/${tool.slug}` : '/';
 }
 
-/** 相关工具：优先用配置的 related，不足时补同分类工具，始终包含首页工具 */
+/** 相关工具：优先用配置的 related，不足时补同分类工具（不强插跨类首页工具） */
 export function getRelatedTools(id: string, limit = 6): ToolConfig[] {
   const current = getToolById(id);
   if (!current) return [];
@@ -2325,9 +2325,39 @@ export function getRelatedTools(id: string, limit = 6): ToolConfig[] {
   };
 
   current.related.forEach((relatedId) => add(getToolById(relatedId)));
-  add(HOME_TOOL);
   ALL_TOOLS.filter((tool) => tool.category === current.category).forEach(add);
   ALL_TOOLS.forEach(add);
+
+  return Array.from(picked.values()).slice(0, limit);
+}
+
+/** 严格同类聚类相关工具（用于工具页底部互链，对标 calculator.net #othercalc） */
+export function getCategoryRelatedTools(id: string, limit = 12): ToolConfig[] {
+  const current = getToolById(id);
+  if (!current) return [];
+
+  const sameCategory = ALL_TOOLS.filter((tool) => tool.category === current.category);
+  const picked = new Map<string, ToolConfig>();
+  const add = (tool: ToolConfig | undefined) => {
+    if (
+      tool &&
+      tool.id !== id &&
+      tool.category === current.category &&
+      !picked.has(tool.id)
+    ) {
+      picked.set(tool.id, tool);
+    }
+  };
+
+  // 1. 先保留人工配置的同分类高相关工具
+  current.related.forEach((relatedId) => add(getToolById(relatedId)));
+
+  // 2. 按当前工具在同分类数组中的位置循环向后补齐，确保同类工具均分站内权重
+  const currentIndex = sameCategory.findIndex((tool) => tool.id === id);
+  const start = currentIndex >= 0 ? currentIndex + 1 : 0;
+  for (let offset = 0; offset < sameCategory.length && picked.size < limit; offset += 1) {
+    add(sameCategory[(start + offset) % sameCategory.length]);
+  }
 
   return Array.from(picked.values()).slice(0, limit);
 }

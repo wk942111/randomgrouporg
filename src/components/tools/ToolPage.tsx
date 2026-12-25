@@ -3,11 +3,14 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
-import { getRelatedTools, getToolById, getToolPath } from '@/config/tools';
+import {
+  TOOL_CATEGORIES,
+  getCategoryRelatedTools,
+  getToolById,
+  getToolPath,
+} from '@/config/tools';
 import { pickMessages } from '@/i18n/messages';
 import { localizedUrl } from '@/lib/site';
-import { ToolCard } from './ToolCard';
-import { MoreToolsStrip } from './MoreToolsStrip';
 
 interface Step {
   title: string;
@@ -32,7 +35,7 @@ export interface SectionTitles {
   faq?: string;
 }
 
-/** 工具的子页面（如随机数预设页 /random-number-generator/1-100）覆盖的标题信息 */
+/** 工具的子页面（如随机数位数预设页 /random-number-generator/4-digit）覆盖的标题信息 */
 export interface ToolPageVariant {
   /** 站内路径，用于结构化数据与面包屑 */
   path: string;
@@ -88,6 +91,7 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
   const t = await getTranslations({ locale, namespace: `tools.${toolId}` });
   const tPage = await getTranslations({ locale, namespace: 'toolPage' });
   const tTools = await getTranslations({ locale, namespace: 'tools' });
+  const tCommon = await getTranslations({ locale, namespace: 'common' });
   const messages = await getMessages({ locale });
 
   const howTo = variant?.howTo ?? (t.raw('howTo') as Step[]);
@@ -111,7 +115,7 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
     : Array.isArray(toolRaw?.features)
       ? (toolRaw.features as string[])
       : undefined;
-  const relatedTools = getRelatedTools(toolId);
+  const relatedTools = getCategoryRelatedTools(toolId, 12);
   const toolUrl = localizedUrl(locale, getToolPath(tool));
   const pageUrl = variant ? localizedUrl(locale, variant.path) : toolUrl;
   const pageName = variant?.name ?? t('name');
@@ -268,7 +272,6 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
           >
             {children}
           </NextIntlClientProvider>
-          <MoreToolsStrip excludeId={toolId} />
         </div>
       </section>
 
@@ -410,22 +413,71 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
         className="py-10"
       />
 
-      {/* Related tools */}
+      {/* Related tools: strict same-category clustering (12 items) + category CTA & 4-category bar */}
       {relatedTools.length > 0 && (
         <section className="section bg-neutral-50">
-          <div className="container">
-            <h2 className="section-title">{tPage('relatedTitle')}</h2>
-            <p className="section-subtitle">{tPage('relatedSubtitle')}</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="container max-w-5xl mx-auto min-w-0">
+            <h2 dir="auto" className="section-title">
+              {tPage('relatedTitle')}
+            </h2>
+            <p dir="auto" className="section-subtitle">
+              {tPage('relatedSubtitle')}
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {relatedTools.map((related) => (
-                <ToolCard
-                  key={related.id}
-                  tool={related}
-                  name={tTools(`${related.id}.name`)}
-                  summary={tTools(`${related.id}.summary`)}
-                  actionLabel={tPage('openTool')}
-                />
+                <li key={related.id} className="min-w-0">
+                  <LocalizedLink
+                    href={getToolPath(related)}
+                    dir="auto"
+                    className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-start text-sm font-medium text-neutral-800 hover:border-primary-400 hover:text-primary-700 transition-colors"
+                  >
+                    <span className="min-w-0 break-words">{tTools(`${related.id}.name`)}</span>
+                    <span aria-hidden="true" className="shrink-0 text-neutral-400 rtl:rotate-180">
+                      →
+                    </span>
+                  </LocalizedLink>
+                </li>
               ))}
+            </ul>
+
+            <div className="mt-6 flex flex-col items-center gap-4 min-w-0">
+              <LocalizedLink
+                href={`/tools#${tool.category}`}
+                dir="auto"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors break-words"
+              >
+                <span>
+                  {tPage('moreCategoryTools', {
+                    category: tCommon(`toolCategories.${tool.category}`),
+                  })}
+                </span>
+                <span aria-hidden="true" className="shrink-0 rtl:rotate-180">
+                  →
+                </span>
+              </LocalizedLink>
+
+              <nav
+                aria-label={tPage('browseCategories')}
+                className="flex flex-wrap justify-center gap-2 min-w-0 max-w-full"
+              >
+                {TOOL_CATEGORIES.map((category) => {
+                  const isCurrent = category === tool.category;
+                  return (
+                    <LocalizedLink
+                      key={category}
+                      href={`/tools#${category}`}
+                      dir="auto"
+                      className={`rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors break-words ${
+                        isCurrent
+                          ? 'border-primary-600 bg-primary-50 text-primary-700'
+                          : 'border-neutral-200 bg-white text-neutral-700 hover:border-primary-400 hover:text-primary-700'
+                      }`}
+                    >
+                      {tCommon(`toolCategories.${category}`)}
+                    </LocalizedLink>
+                  );
+                })}
+              </nav>
             </div>
           </div>
         </section>
