@@ -1,0 +1,237 @@
+{
+  "name": "Classroom Noise Meter",
+  "summary": "Monitor classroom volume locally with bouncing balls, a traffic light, or a thermometer across 4 voice levels—zero audio recording or uploads.",
+  "seoKeywords": {
+    "primary": "classroom noise meter",
+    "secondary": [
+      "bouncing balls noise meter",
+      "voice level monitor",
+      "classroom sound meter",
+      "traffic light noise tracker"
+    ]
+  },
+  "meta": {
+    "title": "Classroom Noise Meter — Visual Voice Level Monitor",
+    "description": "Free classroom noise meter with bouncing balls, signal lamps, and thermometer views across 4 voice levels. Runs 100% locally in your browser—no recording."
+  },
+  "title": "Classroom Noise Meter",
+  "subtitle": "Project live visual sound feedback for students with bouncing balls, a traffic light, or a volume thermometer—processed locally in browser memory with zero audio recording.",
+  "sectionTitles": {
+    "quickFacts": "Classroom Noise Meter Specifications",
+    "howTo": "How to Use the Voice Level Monitor",
+    "useCases": "Classroom Sound Meter & Management Uses",
+    "faq": "Frequently Asked Questions About Classroom Sound Monitoring"
+  },
+  "directAnswer": "A classroom noise meter tracks live room volume locally through the Web Audio API AnalyserNode and maps RMS amplitude onto a 30–100 dB relative scale. Teachers pick from 3 visual themes—bouncing balls, traffic light, or thermometer—and 4 voice levels (0–3) with zero recording or uploads.",
+  "features": [
+    "3 projection-ready visual themes: bouncing balls physics canvas, 3-lamp traffic light, and graduated volume thermometer",
+    "4 classroom voice-level presets (Levels 0–3: Silent Study 45 dB, Whisper Partners 58 dB, Group Work 70 dB, Free Activity 82 dB)",
+    "Real-time Web Audio API RMS sampling with exponential smoothing, adjustable sensitivity offset, and custom alert thresholds",
+    "Built-in Demo Simulator slider using Web Crypto random fluctuation so teachers can preview alerts without a microphone",
+    "Optional gentle bell chime alert, pause button, peak decibel tracking, and quiet streak timer running 100% offline"
+  ],
+  "quickFacts": [
+    {
+      "label": "Visual Themes",
+      "value": "3 modes (Balls, Traffic Light, Thermometer)"
+    },
+    {
+      "label": "Voice Presets",
+      "value": "4 levels (0–3, 30–100 dB relative)"
+    },
+    {
+      "label": "Audio Engine",
+      "value": "Web Audio API RMS + smoothing"
+    },
+    {
+      "label": "Privacy Boundary",
+      "value": "100% browser-local · 0 recordings"
+    }
+  ],
+  "howTo": [
+    {
+      "title": "Choose a visual theme and voice level preset",
+      "description": "Select Bouncing Balls, Traffic Light, or Volume Thermometer for your projector, then click a classroom voice level from Level 0 (Silent Study) to Level 3 (Free Activity) or drag the custom threshold slider."
+    },
+    {
+      "title": "Start microphone monitoring or open Demo Simulator",
+      "description": "Click Start Microphone Monitor and grant browser microphone access, or launch the built-in Demo Simulator to demonstrate quiet, caution, and alert cues before class begins."
+    },
+    {
+      "title": "Calibrate sensitivity and track quiet streaks",
+      "description": "Adjust microphone sensitivity for your room acoustics, toggle the optional gentle bell chime, and celebrate sustained quiet streaks using the live peak and timer stats."
+    }
+  ],
+  "useCases": [
+    {
+      "title": "Elementary self-regulation with a bouncing balls noise meter",
+      "description": "Project animated balls on the whiteboard during reading stations so younger learners immediately notice when voices climb past the dashed ceiling line."
+    },
+    {
+      "title": "Silent testing & study with a voice level monitor",
+      "description": "Lock the preset to Level 0 (45 dB) during independent writing or quizzes so students receive calm visual reminders without verbal interruptions from the teacher."
+    },
+    {
+      "title": "Group workshops using a classroom sound meter",
+      "description": "Switch to Level 2 (70 dB) for science labs, math rotations, and partner discussions while tracking peak volume and cumulative quiet minutes."
+    },
+    {
+      "title": "Cafeteria & library cues with a traffic light noise tracker",
+      "description": "Display the high-contrast green, yellow, and red signal lamps across large halls so every table can read volume status from the back row."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this classroom noise meter record or upload student audio?",
+      "answer": "This browser-based voice level monitor processes microphone frames strictly inside volatile browser RAM via the Web Audio API AnalyserNode and never records, stores, or uploads any audio to a server."
+    },
+    {
+      "question": "How does the classroom sound meter calculate decibel values?",
+      "answer": "The Web Audio API computes root-mean-square (RMS) amplitude from each real-time audio frame, applies exponential smoothing, and maps the result onto a 30–100 dB relative classroom scale adjusted by your sensitivity slider."
+    },
+    {
+      "question": "Why are readings relative decibels rather than certified SPL measurements?",
+      "answer": "Laptop, tablet, and webcam microphones vary widely in hardware gain and room placement, so browser meters provide consistent relative volume feedback for classroom self-regulation rather than laboratory SPL calibration."
+    },
+    {
+      "question": "Can I test the voice level monitor without connecting a microphone?",
+      "answer": "Demo Simulator mode lets teachers preview bouncing balls, traffic light changes, thermometer fills, and the gentle bell chime using a manual slider with local Web Crypto fluctuation—no microphone required."
+    },
+    {
+      "question": "Which theme works best: bouncing balls noise meter or traffic light?",
+      "answer": "Bouncing balls engage early elementary classes with playful motion, while the traffic light noise tracker gives clear green, yellow, and red cues for older grades, libraries, and large rooms."
+    },
+    {
+      "question": "How can I prevent false alerts from air conditioners or hallway footsteps?",
+      "answer": "Lowering the microphone sensitivity offset or raising the custom threshold slider by 5–10 dB compensates for steady room hum so only sustained student chatter triggers the alert."
+    }
+  ],
+  "guide": {
+    "title": "Classroom Voice Levels & Local Audio Processing Guide",
+    "intro": "This classroom noise meter translates real-time microphone energy into clear visual cues aligned with standard K–12 Voice Levels 0–3. Use the tables below to pick thresholds and display styles.",
+    "levelsTableTitle": "Classroom Voice Levels (0–3) Reference & Management Table",
+    "colLevel": "Voice Level",
+    "colActivity": "Typical Classroom Activity",
+    "colDecibels": "Relative Scale",
+    "colColor": "Target Zone",
+    "colCue": "Suggested Teacher Cue",
+    "levels": {
+      "level0": {
+        "name": "Level 0 — Silent Study",
+        "activity": "Independent reading, exams, silent reflection",
+        "color": "Green (Calm)",
+        "cue": "Voices off; eyes on your own work"
+      },
+      "level1": {
+        "name": "Level 1 — Whisper Partners",
+        "activity": "Think-pair-share, peer check-ins, library work",
+        "color": "Sky (Soft)",
+        "cue": "Only your partner next to you should hear you"
+      },
+      "level2": {
+        "name": "Level 2 — Group Work",
+        "activity": "Table discussions, STEM labs, project stations",
+        "color": "Amber (Active)",
+        "cue": "Keep table voices inside your own group"
+      },
+      "level3": {
+        "name": "Level 3 — Free Activity",
+        "activity": "Presentations, indoor games, classroom transitions",
+        "color": "Rose (Ceiling)",
+        "cue": "Use speaker voices and watch the red alert line"
+      }
+    },
+    "compareTitle": "Gamified Visual Feedback vs. Numeric Decibel Meter",
+    "compareIntro": "Choosing the right display helps students self-regulate naturally instead of trying to make the meter spike.",
+    "compareColFactor": "Factor",
+    "compareColVisual": "Visual Feedback (Bouncing Balls / Traffic Light)",
+    "compareColNumeric": "Numeric Decibel Meter Only",
+    "compareRows": {
+      "ageGroup": {
+        "label": "Best Grade Band",
+        "visual": "Kindergarten through Grade 5 and multi-age rooms",
+        "numeric": "Middle school, high school, and quiet study labs"
+      },
+      "regulation": {
+        "label": "Self-Regulation Cue",
+        "visual": "Instant color shifts and motion height communicate status without reading digits",
+        "numeric": "Students track explicit dB targets and quiet-streak goals"
+      },
+      "visibility": {
+        "label": "Back-Row Visibility",
+        "visual": "High contrast across projectors and smartboards from 10+ meters away",
+        "numeric": "Requires larger font sizes or zooming for distant desks"
+      },
+      "classroomTip": {
+        "label": "Practical Tip",
+        "visual": "Demonstrate the alert zone first in Demo mode so students do not test loud yells",
+        "numeric": "Pair numeric targets with a visible countdown timer for transitions"
+      }
+    },
+    "algorithmTitle": "Web Audio API RMS & Smoothing Algorithm",
+    "algorithmBody": "The monitor samples live time-domain PCM frames through MediaDevices and Web Audio API AnalyserNode, computes root-mean-square (RMS) energy in memory, and applies exponential smoothing to prevent jittery spikes. Demo Simulator adds subtle variation using local Web Crypto integers.",
+    "privacyTitle": "Zero-Recording, Zero-Upload Classroom Privacy",
+    "privacyBody": "Audio samples exist only for milliseconds inside browser RAM to compute a single loudness number. Nothing is recorded to disk, stored in cookies, or transmitted over the network, keeping student voices 100% private and offline.",
+    "relatedToolsPrompt": "Pair this monitor with other classroom management tools:",
+    "linkClassroomTimer": "Classroom Timer",
+    "linkSeatingChart": "Seating Chart Generator",
+    "linkNamePicker": "Random Name Picker",
+    "linkTeamGenerator": "Random Team Generator"
+  },
+  "ui": {
+    "privacyBadgeTitle": "100% Browser-Local Audio Processing — Zero Recording or Uploads",
+    "privacyBadgeBody": "Your microphone signal is analyzed live in local browser memory only. Audio is never recorded, saved, or sent to any server.",
+    "modeSectionLabel": "Monitor controls",
+    "startMicButton": "Start Microphone Monitor",
+    "stopMicButton": "Stop Microphone",
+    "demoStartButton": "Demo Simulator",
+    "demoStopButton": "Exit Demo",
+    "pauseButton": "Pause",
+    "resumeButton": "Resume",
+    "resetStatsButton": "Reset Stats",
+    "chimeOnButton": "Bell Chime: On",
+    "chimeOffButton": "Bell Chime: Off",
+    "testChimeButton": "Test Chime",
+    "themeLabel": "Visualization theme",
+    "themeBalls": "Bouncing Balls",
+    "themeTraffic": "Traffic Light",
+    "themeThermometer": "Thermometer",
+    "voiceLevelLabel": "Classroom Voice Levels (0–3)",
+    "presetLevel0Name": "Silent Study",
+    "presetLevel0Hint": "Tests, reading, solo work (~45 dB)",
+    "presetLevel1Name": "Whisper Partners",
+    "presetLevel1Hint": "Quiet partner check-ins (~58 dB)",
+    "presetLevel2Name": "Group Work",
+    "presetLevel2Hint": "Table collaboration & labs (~70 dB)",
+    "presetLevel3Name": "Free Activity",
+    "presetLevel3Hint": "Presentations & transitions (~82 dB)",
+    "thresholdSliderLabel": "Custom Alert Threshold",
+    "sensitivitySliderLabel": "Microphone Sensitivity",
+    "demoSliderLabel": "Simulated Classroom Volume (Demo Mode)",
+    "demoSliderHint": "Drag the slider above or below the threshold to preview bouncing balls, traffic light changes, and gentle chime alerts without a microphone.",
+    "demoBadge": "Demo Simulator",
+    "liveBadge": "Live Mic",
+    "pausedBadge": "Paused",
+    "idleBadge": "Ready",
+    "resultsHeading": "Live Noise Monitor",
+    "statusIdle": "Click Start Microphone Monitor or Demo Simulator to begin",
+    "statusQuiet": "Quiet & On Target",
+    "statusCaution": "Getting Close to Limit",
+    "statusAlert": "Too Loud — Lower Voices",
+    "alertBanner": "Volume exceeded {threshold} dB — time to lower classroom voices!",
+    "statCurrentLabel": "Current Level",
+    "statPeakLabel": "Peak Level",
+    "statQuietTimeLabel": "Quiet Streak",
+    "statAlertsLabel": "Alert Triggers",
+    "thresholdLineLabel": "Limit: {threshold} dB",
+    "idlePrompt": "Microphone access is only requested when you click Start Microphone Monitor.",
+    "trafficRedLabel": "Loud",
+    "trafficYellowLabel": "Caution",
+    "trafficGreenLabel": "Quiet",
+    "errorUnsupported": "This browser does not support Web Audio microphone capture. Use Demo Simulator below to preview all visual themes.",
+    "errorPermissionDenied": "Microphone access was denied. Allow microphone permissions in your browser settings, or try Demo Simulator.",
+    "errorNoMicrophone": "No microphone was detected on this device. Connect a microphone or try Demo Simulator.",
+    "errorGeneric": "Unable to start microphone monitoring right now. Check your device audio settings or try Demo Simulator.",
+    "tryDemoFallback": "Try Demo Simulator"
+  }
+}
