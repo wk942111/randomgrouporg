@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { CoinFlip } from '@/components/tools/flip-a-coin/CoinFlip';
-import { CoinFlipLinks } from '@/components/tools/flip-a-coin/CoinFlipLinks';
 import { buildPageMetadata } from '@/lib/tool-metadata';
 
 const TOOL_ID = 'coinFlip';
@@ -20,8 +19,6 @@ export default function FlipACoinPage({ params: { locale } }: Props) {
   return (
     <ToolPage toolId={TOOL_ID} locale={locale}>
       <CoinFlip />
-      {/* 抛 3 次、抛 100 次子页面入口 */}
-      <CoinFlipLinks locale={locale} />
     </ToolPage>
   );
 }

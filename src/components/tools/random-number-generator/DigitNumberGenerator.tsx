@@ -16,10 +16,9 @@ const ROLL_INTERVAL = 45;
 const ROLL_TICKS = 10;
 const ROLL_MAX_COUNT = 15;
 
-export type DigitLength = 2 | 3 | 5 | 6 | 8;
+export type DigitLength = 3 | 5 | 6 | 8;
 
 export type DigitUiNamespace =
-  | 'tools.numberGenerator.twoDigit.ui'
   | 'tools.numberGenerator.threeDigit.ui'
   | 'tools.numberGenerator.fiveDigit.ui'
   | 'tools.numberGenerator.sixDigit.ui'
@@ -129,14 +128,14 @@ function OptionCheckbox({ label, hint, checked, onChange }: OptionCheckboxProps)
   );
 }
 
-/** 通用 2/3/5/6/8 位安全随机数字生成器：支持前导零、不重复、池容量上限、可选分组显示、单条点击复制与 TXT/CSV 导出 */
+/** 通用 3/5/6/8 位安全随机数字生成器：支持前导零、不重复、池容量上限、可选分组显示、单条点击复制与 TXT/CSV 导出 */
 export function DigitNumberGenerator({
   digits,
   currentPath,
   uiNamespace,
   fileName,
   enableGrouping = false,
-  defaultLeadingZero = digits !== 2,
+  defaultLeadingZero = true,
   maxCount = MAX_COUNT,
 }: DigitNumberGeneratorProps) {
   const t = useTranslations(uiNamespace);

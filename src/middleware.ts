@@ -2,9 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { locales } from './i18n/locales';
 
-const SUNSET_DICE_PRESET_EN_RE = /^\/(?:en\/)?dice-roller\/(?:4d10|2d10|d4|d6)\/?$/;
-const SUNSET_DICE_PRESET_LOCALE_RE =
-  /^\/(zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/dice-roller\/(?:4d10|2d10|d4|d6)\/?$/;
+const SUNSET_REDIRECTS: Array<{ re: RegExp; target: string }> = [
+  {
+    re: /^\/(?:(en|zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/)?dice-roller\/(?:4d10|2d10|d4|d6|6-dice|d12)\/?$/,
+    target: '/dice-roller',
+  },
+  {
+    re: /^\/(?:(en|zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/)?random-number-generator\/(?:1-(?:2|3|4|5|6|8|9|10|12|20|30|50|100|1000|10000)|2-digit)\/?$/,
+    target: '/random-number-generator',
+  },
+  {
+    re: /^\/(?:(en|zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/)?flip-a-coin\/(?:3|5|10|100|1000)-times\/?$/,
+    target: '/flip-a-coin',
+  },
+  {
+    re: /^\/(?:(en|zh|zh-Hant|ko|ja|pt|es|de|fr|vi|ar|hu|nl|pl|it|sv|th)\/)?random-superpower-generator\/?$/,
+    target: '/random-power-generator',
+  },
+];
 
 function getExternalOrigin(request: NextRequest): string {
   const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
@@ -38,17 +53,13 @@ const intlMiddleware = createMiddleware({
 export default function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (SUNSET_DICE_PRESET_EN_RE.test(pathname)) {
-    return NextResponse.redirect(new URL('/dice-roller', getExternalOrigin(request)), 301);
-  }
-
-  const localeMatch = pathname.match(SUNSET_DICE_PRESET_LOCALE_RE);
-  if (localeMatch) {
-    const locale = localeMatch[1];
-    return NextResponse.redirect(
-      new URL(`/${locale}/dice-roller`, getExternalOrigin(request)),
-      301
-    );
+  for (const { re, target } of SUNSET_REDIRECTS) {
+    const match = pathname.match(re);
+    if (match) {
+      const locale = match[1];
+      const destination = locale && locale !== 'en' ? `/${locale}${target}` : target;
+      return NextResponse.redirect(new URL(destination, getExternalOrigin(request)), 301);
+    }
   }
 
   if (pathname.length > 1 && pathname.endsWith('/')) {

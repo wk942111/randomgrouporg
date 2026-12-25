@@ -2199,35 +2199,6 @@ export const TOOLS: ToolConfig[] = [
   },
 ];
 
-/**
- * 随机数生成器的预设范围页，如 /random-number-generator/1-100。
- * 只出现在随机数页面的快捷入口和 sitemap 中，不进导航。
- */
-export const NUMBER_PRESETS: { min: number; max: number }[] = [
-  { min: 1, max: 2 },
-  { min: 1, max: 3 },
-  { min: 1, max: 4 },
-  { min: 1, max: 5 },
-  { min: 1, max: 6 },
-  { min: 1, max: 8 },
-  { min: 1, max: 9 },
-  { min: 1, max: 10 },
-  { min: 1, max: 12 },
-  { min: 1, max: 20 },
-  { min: 1, max: 30 },
-  { min: 1, max: 50 },
-  { min: 1, max: 100 },
-  { min: 1, max: 1000 },
-  { min: 1, max: 10000 },
-];
-
-export function getNumberPresetPath(preset: { min: number; max: number }): string {
-  return `/random-number-generator/${preset.min}-${preset.max}`;
-}
-
-/** 随机数工具的 2 位数子页面（含前导零），从随机数页进入，不进导航 */
-export const TWO_DIGIT_PATH = '/random-number-generator/2-digit';
-
 /** 随机数工具的 3 位数子页面（含前导零），从随机数页进入，不进导航 */
 export const THREE_DIGIT_PATH = '/random-number-generator/3-digit';
 
@@ -2242,9 +2213,6 @@ export const SIX_DIGIT_PATH = '/random-number-generator/6-digit';
 
 /** 随机数工具的 8 位数子页面（含前导零），从随机数页进入，不进导航 */
 export const EIGHT_DIGIT_PATH = '/random-number-generator/8-digit';
-
-/** 骰子工具的 d12（12 面骰）子页面，从骰子页和 DnD 骰子页进入，不进导航 */
-export const D12_PATH = '/dice-roller/d12';
 
 /** 骰子工具的 d20 子页面，从骰子页和 DnD 骰子页进入，不进导航 */
 export const D20_PATH = '/dice-roller/d20';
@@ -2264,34 +2232,19 @@ export const FOUR_DICE_PATH = '/dice-roller/4-dice';
 /** 骰子工具的 5 颗骰子（5d6）子页面，从骰子页进入，不进导航 */
 export const FIVE_DICE_PATH = '/dice-roller/5-dice';
 
-/** 骰子工具的 6 颗骰子（6d6）子页面，从骰子页进入，不进导航 */
-export const SIX_DICE_PATH = '/dice-roller/6-dice';
-
-/** 抛硬币工具的固定次数子页面，从抛硬币页进入，不进导航 */
-export const COIN_FLIP_PRESETS = [3, 5, 10, 100, 1000] as const;
-
-export function getCoinPresetPath(times: number): string {
-  return `/flip-a-coin/${times}-times`;
-}
-
-/** 除工具页外，其他需要注册路由和写入 sitemap 的子页面 */
+/** 除工具页外，其他需要注册路由和写入 sitemap 的子页面（保留的 11 组头部预设页） */
 export const EXTRA_TOOL_PATHS: string[] = [
-  ...NUMBER_PRESETS.map(getNumberPresetPath),
-  TWO_DIGIT_PATH,
   THREE_DIGIT_PATH,
   FOUR_DIGIT_PATH,
   FIVE_DIGIT_PATH,
   SIX_DIGIT_PATH,
   EIGHT_DIGIT_PATH,
-  D12_PATH,
   D20_PATH,
   D100_PATH,
   TWO_DICE_PATH,
   THREE_DICE_PATH,
   FOUR_DICE_PATH,
   FIVE_DICE_PATH,
-  SIX_DICE_PATH,
-  ...COIN_FLIP_PRESETS.map(getCoinPresetPath),
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = ['grouping', 'random', 'classroom', 'games'];

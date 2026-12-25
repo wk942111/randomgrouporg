@@ -211,7 +211,7 @@ export async function OcReferenceGuide({ locale }: { locale: string }) {
         <LocalizedLink href="/random-drawing-generator" className={linkClass}>
           {t('linkDrawingGenerator')}
         </LocalizedLink>
-        <LocalizedLink href="/random-superpower-generator" className={linkClass}>
+        <LocalizedLink href="/random-power-generator" className={linkClass}>
           {t('linkPowerGenerator')}
         </LocalizedLink>
       </div>

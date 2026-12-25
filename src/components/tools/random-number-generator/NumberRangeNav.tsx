@@ -6,11 +6,8 @@ import {
   EIGHT_DIGIT_PATH,
   FIVE_DIGIT_PATH,
   FOUR_DIGIT_PATH,
-  NUMBER_PRESETS,
   SIX_DIGIT_PATH,
   THREE_DIGIT_PATH,
-  TWO_DIGIT_PATH,
-  getNumberPresetPath,
 } from '@/config/tools';
 
 const TOOL_PATH = '/random-number-generator';
@@ -20,15 +17,10 @@ interface NumberRangeNavProps {
   currentPath?: string;
 }
 
-/** 随机数各页面共用的「常用范围」快捷入口：预设范围、2/3/4/5/6/8 位数和自定义范围 */
+/** 随机数各页面共用的「常用位数」快捷入口：保留的 3/4/5/6/8 位数子页面与自定义范围主页面 */
 export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps) {
   const t = useTranslations('tools.numberGenerator.ui');
   const links = [
-    ...NUMBER_PRESETS.map((preset) => ({
-      href: getNumberPresetPath(preset),
-      label: t('presetLink', { min: preset.min, max: preset.max }),
-    })),
-    { href: TWO_DIGIT_PATH, label: t('twoDigitNavLink') },
     { href: THREE_DIGIT_PATH, label: t('threeDigitNavLink') },
     { href: FOUR_DIGIT_PATH, label: t('fourDigit.navLink') },
     { href: FIVE_DIGIT_PATH, label: t('fiveDigitNavLink') },
@@ -39,16 +31,19 @@ export function NumberRangeNav({ currentPath = TOOL_PATH }: NumberRangeNavProps)
 
   return (
     <nav aria-label={t('presetsLabel')} className="mt-8 pt-6 border-t border-neutral-100">
-      <p className="text-sm font-medium text-neutral-700 mb-3">{t('presetsLabel')}</p>
+      <p dir="auto" className="text-sm font-medium text-neutral-700 mb-3">
+        {t('presetsLabel')}
+      </p>
       <ul className="flex flex-wrap gap-2">
         {links.map(({ href, label }) => {
           const isCurrent = href === currentPath;
           return (
-            <li key={href}>
+            <li key={href} className="min-w-0 max-w-full">
               <LocalizedLink
                 href={href}
+                dir="auto"
                 aria-current={isCurrent ? 'page' : undefined}
-                className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                className={`inline-block max-w-full break-words rounded-full border px-4 py-1.5 text-sm transition-colors ${
                   isCurrent
                     ? 'border-primary-600 bg-primary-600 text-white'
                     : 'border-neutral-200 text-neutral-700 hover:border-primary-300 hover:text-primary-700'

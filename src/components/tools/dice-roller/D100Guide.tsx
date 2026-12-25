@@ -318,7 +318,7 @@ export async function D100Guide({ locale }: { locale: string }) {
           {t('linkDndStat')}
         </LocalizedLink>
         <LocalizedLink
-          href="/random-number-generator/1-100"
+          href="/random-number-generator"
           className="inline-block max-w-full break-words rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-neutral-700 transition-colors hover:border-primary-300 hover:text-primary-700"
         >
           {t('linkRng100')}

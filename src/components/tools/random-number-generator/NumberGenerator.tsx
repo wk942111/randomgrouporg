@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { getNumberPresetPath } from '@/config/tools';
 import { NumberStepper } from '../shared/NumberStepper';
 import { OptionToggle } from '../shared/OptionToggle';
 import { ResultToolbar } from '../shared/ResultToolbar';
@@ -47,9 +46,8 @@ function bigNumberClass(value: number): string {
   return 'text-4xl sm:text-5xl';
 }
 
-/** 不传 initialMin / initialMax 时为主页面（默认 1–100）；传入时为对应的预设子页面 */
+/** 随机数生成器主交互组件（默认 1–100，支持自定义任意范围） */
 export function NumberGenerator({ initialMin, initialMax }: NumberGeneratorProps) {
-  const isPresetPage = initialMin !== undefined && initialMax !== undefined;
   const t = useTranslations('tools.numberGenerator.ui');
   const duplicatesId = useId();
   const [min, setMin] = useState(initialMin ?? 1);
@@ -301,11 +299,7 @@ export function NumberGenerator({ initialMin, initialMax }: NumberGeneratorProps
         </div>
       </div>
 
-      <NumberRangeNav
-        currentPath={
-          isPresetPage ? getNumberPresetPath({ min: initialMin, max: initialMax }) : undefined
-        }
-      />
+      <NumberRangeNav />
     </div>
   );
 }
