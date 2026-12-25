@@ -257,7 +257,19 @@ export type ToolIconName =
   | 'dogQuiz'
   | 'playoffBracket'
   | 'soccerJersey'
-  | 'letterTile';
+  | 'letterTile'
+  | 'usHistory'
+  | 'dna'
+  | 'flask'
+  | 'triangleRuler'
+  | 'footballSchedule'
+  | 'runeScript'
+  | 'expectedValue'
+  | 'noiseMeter'
+  | 'greekColumn'
+  | 'outfitHanger'
+  | 'wildMagic'
+  | 'magicWand';
 
 export interface ToolConfig {
   /** 文案命名空间 key，对应 tools.<id> 与 common.toolNames.<id> */
@@ -2100,6 +2112,90 @@ export const TOOLS: ToolConfig[] = [
     category: 'classroom',
     icon: 'letterTile',
     related: ['letterGenerator', 'wordScrambleGenerator', 'phonicsFlashcards', 'wordLadder'],
+  },
+  {
+    id: 'usHistoryQuiz',
+    slug: 'us-history-quiz',
+    category: 'classroom',
+    icon: 'usHistory',
+    related: ['historyTrivia', 'usCapitalsQuiz', 'greekMythologyQuiz', 'triviaGenerator'],
+  },
+  {
+    id: 'biologyQuiz',
+    slug: 'biology-quiz',
+    category: 'classroom',
+    icon: 'dna',
+    related: ['scienceTrivia', 'chemistryQuiz', 'animalTrivia', 'flowerQuiz'],
+  },
+  {
+    id: 'chemistryQuiz',
+    slug: 'chemistry-quiz',
+    category: 'classroom',
+    icon: 'flask',
+    related: ['elementGenerator', 'scienceTrivia', 'biologyQuiz', 'mathProblemGenerator'],
+  },
+  {
+    id: 'geometryQuiz',
+    slug: 'geometry-quiz',
+    category: 'classroom',
+    icon: 'triangleRuler',
+    related: ['randomShapeGenerator', 'mathProblemGenerator', 'fractionProblemGenerator', 'multiplicationGenerator'],
+  },
+  {
+    id: 'fantasyFootballScheduleGenerator',
+    slug: 'fantasy-football-schedule-generator',
+    category: 'grouping',
+    icon: 'footballSchedule',
+    related: ['roundRobinGenerator', 'fantasyTeamName', 'draftOrderGenerator', 'bracketGenerator'],
+  },
+  {
+    id: 'fantasyLanguageGenerator',
+    slug: 'fantasy-language-generator',
+    category: 'games',
+    icon: 'runeScript',
+    related: ['randomLanguageGenerator', 'fakeWordGenerator', 'kingdomNameGenerator', 'fantasyMapMaker', 'dndNameGenerator'],
+  },
+  {
+    id: 'expectedValueCalculator',
+    slug: 'expected-value-calculator',
+    category: 'classroom',
+    icon: 'expectedValue',
+    related: ['probabilityCalculator', 'diceRoller', 'coinFlip', 'weightedPicker'],
+  },
+  {
+    id: 'classroomNoiseMeter',
+    slug: 'classroom-noise-meter',
+    category: 'classroom',
+    icon: 'noiseMeter',
+    related: ['classroomTimer', 'seatingChart', 'namePicker', 'teamGenerator'],
+  },
+  {
+    id: 'greekMythologyQuiz',
+    slug: 'greek-mythology-quiz',
+    category: 'classroom',
+    icon: 'greekColumn',
+    related: ['historyTrivia', 'usHistoryQuiz', 'triviaGenerator', 'planetQuiz'],
+  },
+  {
+    id: 'randomOutfitGenerator',
+    slug: 'random-outfit-generator',
+    category: 'random',
+    icon: 'outfitHanger',
+    related: ['colorPaletteGenerator', 'colorGenerator', 'drawingGenerator'],
+  },
+  {
+    id: 'dndWildMagicTable',
+    slug: 'dnd-wild-magic-table',
+    category: 'games',
+    icon: 'wildMagic',
+    related: ['dndDiceRoller', 'dndEncounterGenerator', 'magicItemGenerator', 'dndLootGenerator'],
+  },
+  {
+    id: 'magicItemGenerator',
+    slug: 'magic-item-generator',
+    category: 'games',
+    icon: 'magicWand',
+    related: ['dndLootGenerator', 'dndShopGenerator', 'dndEncounterGenerator', 'dndCharacterGenerator', 'dndMapGenerator'],
   },
 ];
 

@@ -92,6 +92,7 @@ ALLOWED_PROPER_TOKENS = {
     'nasa', 'iau', 'cvc', 'cvce', 'fifa', 'uefa', 'ioc', 'f1', 'cm', 'ft',
     'elo', 'uk', 'bs7666', 'sql', 'suv', 'ev', 'awd', 'rwd', 'fwd', 'dolch', 'fry',
     'usa', 'hz', 'bo1', 'bo3', 'bo5', 'bo7', 'gk',
+    'dna', 'rna', 'atp', 'ph', 'espn', 'conlang', 'cv', 'ccv', 'db', 'rms', 'osr',
 }
 
 # Generic English SEO words used to detect untranslated Latin keywords
