@@ -143,7 +143,7 @@ export default async function ToolsIndexPage({ params: { locale } }: Props) {
       <NewYearGalleryCard
         locale={locale}
         medium="tools_card"
-        className="container max-w-5xl mx-auto pt-6"
+        className="container max-w-6xl mx-auto pt-4"
       />
 
       {/* Pure-Text HTML Sitemap Directory */}

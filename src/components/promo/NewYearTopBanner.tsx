@@ -39,7 +39,7 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
     return null;
   }
 
-  const { copy, primaryHref, secondaryHref } = getTopBannerLinks(locale);
+  const { copy, videoHref, freeHref } = getTopBannerLinks(locale);
 
   const handleDismiss = () => {
     setDismissed(true);
@@ -54,13 +54,13 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
   return (
     <aside
       aria-label={copy.ariaLabel}
-      className="nye-top-banner relative z-30 h-[78px] md:h-11 w-full overflow-hidden border-b border-amber-400/25 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 text-slate-100 print:hidden"
+      className="nye-top-banner relative z-30 h-[78px] md:h-11 w-full overflow-hidden border-b border-amber-300/25 bg-gradient-to-r from-[#111322] via-[#1f1328] to-[#0e1120] text-slate-100 print:hidden"
     >
       <div className="container relative mx-auto flex h-full items-center justify-center ps-3 pe-10 sm:px-10">
         <div className="flex min-w-0 max-w-full flex-col items-center justify-center gap-1.5 md:flex-row md:gap-3">
           <div className="flex min-w-0 max-w-full items-center gap-2">
             <img
-              src="/promo/ny2027/fireworks.webp"
+              src="/promo/ny2027/video-burning-2026.webp"
               alt=""
               aria-hidden="true"
               width={24}
@@ -69,7 +69,7 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
             />
             <span
               dir="ltr"
-              className="shrink-0 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-200 ring-1 ring-amber-300/35"
+              className="shrink-0 rounded-full border border-rose-400/40 bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-200"
             >
               {copy.badge}
             </span>
@@ -83,22 +83,22 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
 
           <div className="flex shrink-0 items-center gap-2">
             <a
-              href={primaryHref}
+              href={videoHref}
               target="_blank"
               rel="noopener noreferrer"
               dir="auto"
-              className="inline-flex items-center rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-950 shadow-sm transition-colors hover:bg-amber-300 whitespace-nowrap md:px-3 md:text-xs"
+              className="inline-flex items-center rounded-full bg-amber-300 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 shadow-sm transition-colors hover:bg-amber-200 whitespace-nowrap md:px-3 md:text-xs"
             >
-              {copy.primaryCta}
+              {copy.videoCta}
             </a>
             <a
-              href={secondaryHref}
+              href={freeHref}
               target="_blank"
               rel="noopener noreferrer"
               dir="auto"
-              className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap md:px-3 md:text-xs"
+              className="inline-flex items-center rounded-full border border-amber-300/40 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-amber-100 transition-colors hover:bg-white/20 whitespace-nowrap md:px-3 md:text-xs"
             >
-              {copy.secondaryCta}
+              {copy.freeCta}
             </a>
           </div>
         </div>

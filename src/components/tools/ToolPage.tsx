@@ -283,6 +283,12 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
         className="pb-12 sm:pb-16"
       />
 
+      <NewYearContextCard
+        toolId={toolId}
+        locale={locale}
+        childDirected={tool.childDirected}
+      />
+
       {/* GEO 核心规格与结论速览（可选，供用户与 AI 搜索引擎直接摘引） */}
       {hasGeoOverview && (
         <section
@@ -389,12 +395,6 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
           </div>
         </div>
       </section>
-
-      <NewYearContextCard
-        toolId={toolId}
-        locale={locale}
-        childDirected={tool.childDirected}
-      />
 
       {/* FAQ */}
       <section className="section bg-white">

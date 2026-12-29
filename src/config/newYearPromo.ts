@@ -83,7 +83,7 @@ export function isEsOrPtLocale(locale: string): boolean {
   return locale === 'es' || locale === 'pt';
 }
 
-/** 剥离可选语言前缀，返回站内首段路径（如 "would-you-rather-questions-for-kids"、"tools" 或 ""） */
+/** 剥离可选语言前缀，返回站内首段路径 */
 export function extractFirstRouteSegment(pathname: string | null | undefined): string {
   if (!pathname) return '';
   const parts = pathname.split('/').filter(Boolean);
@@ -102,10 +102,10 @@ export function isChildDirectedPathname(pathname: string | null | undefined): bo
 /** 仅在首页、about、legal 等非 ToolPage / 非 /tools 页面显示页脚画廊，避免同页重复出现两张大卡片 */
 export function shouldShowFooterGallery(pathname: string | null | undefined): boolean {
   const firstSegment = extractFirstRouteSegment(pathname);
-  if (!firstSegment) return true; // 首页
-  if (firstSegment === 'tools') return false; // /tools 顶部已有画廊
-  if (CHILD_DIRECTED_SLUGS.has(firstSegment)) return false; // 儿童页零外推
-  if (ALL_TOOL_SLUGS.has(firstSegment)) return false; // 工具页正文已有情境卡
+  if (!firstSegment) return true;
+  if (firstSegment === 'tools') return false;
+  if (CHILD_DIRECTED_SLUGS.has(firstSegment)) return false;
+  if (ALL_TOOL_SLUGS.has(firstSegment)) return false;
   return true;
 }
 
@@ -141,653 +141,483 @@ export function getContextGroupForTool(toolId: string): PromoContextGroup {
   return 'general';
 }
 
+/* -------------------------------------------------------------------------- */
+/* 1. 全站顶部细横幅（AI 爆款短视频为主按钮 + 免费跨年工具为次按钮）               */
+/* -------------------------------------------------------------------------- */
+
 export interface BannerCopy {
   ariaLabel: string;
   badge: string;
   text: string;
-  primaryCta: string;
-  secondaryCta: string;
+  videoCta: string;
+  freeCta: string;
   closeLabel: string;
 }
 
 export const TOP_BANNER_COPY: Record<PromoLocale, BannerCopy> = {
   en: {
-    ariaLabel: 'OurNewYear 2027 New Year promotion',
-    badge: '2027 NYE',
-    text: 'Free interactive NYE games & AI celebration videos',
-    primaryCta: 'Free 2027 Tools',
-    secondaryCta: 'AI NYE Video',
+    ariaLabel: 'OurNewYear 2027 AI Video & Free Tools promotion',
+    badge: '2027 AI VIDEO',
+    text: 'Turn your photo into a viral 2027 TikTok NYE video — or play free NYE tools',
+    videoCta: 'Browse 9 AI Videos',
+    freeCta: 'Free 2027 Tools',
     closeLabel: 'Dismiss New Year banner for 24 hours',
   },
   es: {
-    ariaLabel: 'Promoción de Año Nuevo 2027 en OurNewYear',
-    badge: '2027',
-    text: '12 uvas gratis y videos festivos con IA',
-    primaryCta: '12 Uvas Gratis',
-    secondaryCta: 'Video IA 2027',
+    ariaLabel: 'Promoción de Video IA y Juegos 2027 en OurNewYear',
+    badge: 'VIDEO IA 2027',
+    text: 'Convierte tu foto en un video viral de Año Nuevo 2027 o juega gratis a las 12 uvas',
+    videoCta: 'Ver 9 Videos IA',
+    freeCta: '12 Uvas Gratis',
     closeLabel: 'Ocultar aviso durante 24 horas',
   },
   pt: {
-    ariaLabel: 'Promoção de Ano Novo 2027 no OurNewYear',
-    badge: '2027',
-    text: '12 uvas grátis e vídeos de virada com IA',
-    primaryCta: '12 Uvas Grátis',
-    secondaryCta: 'Vídeo IA 2027',
+    ariaLabel: 'Promoção de Vídeo IA e Jogos 2027 no OurNewYear',
+    badge: 'VÍDEO IA 2027',
+    text: 'Transforme sua foto em vídeo viral de 2027 ou jogue grátis as 12 uvas',
+    videoCta: 'Ver 9 Vídeos IA',
+    freeCta: '12 Uvas Grátis',
     closeLabel: 'Ocultar aviso por 24 horas',
   },
   fr: {
-    ariaLabel: 'Promotion Nouvel An 2027 OurNewYear',
-    badge: '2027',
-    text: 'Jeux festifs gratuits et vidéos de vœux IA',
-    primaryCta: 'Outils 2027 Gratuits',
-    secondaryCta: 'Vidéo IA 2027',
+    ariaLabel: 'Promotion Vidéo IA et Outils Gratuits 2027 OurNewYear',
+    badge: 'VIDÉO IA 2027',
+    text: 'Créez votre vidéo virale du Nouvel An 2027 ou profitez des animations gratuites',
+    videoCta: '9 Modèles Vidéo IA',
+    freeCta: 'Outils 2027 Gratuits',
     closeLabel: 'Masquer la bannière pendant 24 heures',
   },
   de: {
-    ariaLabel: 'Silvester 2027 Aktion auf OurNewYear',
-    badge: '2027',
-    text: 'Gratis-Silvestertools & KI-Neujahrsvideos',
-    primaryCta: 'Gratis 2027-Tools',
-    secondaryCta: 'KI-Neujahrsvideo',
+    ariaLabel: 'Silvester 2027 KI-Video & Gratis-Tools auf OurNewYear',
+    badge: 'KI-VIDEO 2027',
+    text: 'Verwandle dein Foto in ein virales 2027 Silvester-Video oder starte Gratis-Tools',
+    videoCta: '9 KI-Videos ansehen',
+    freeCta: 'Gratis 2027-Tools',
     closeLabel: 'Banner für 24 Stunden ausblenden',
   },
 };
-
-export interface VideoReelAsset {
-  id: 'times-square' | 'burning-2026' | 'champagne';
-  mp4: string;
-  poster: string;
-  label: Record<PromoLocale, string>;
-}
-
-export const AI_VIDEO_REELS: readonly VideoReelAsset[] = [
-  {
-    id: 'times-square',
-    mp4: '/promo/ny2027/video-times-square.mp4',
-    poster: '/promo/ny2027/video-times-square.webp',
-    label: {
-      en: 'Times Square 2027',
-      es: 'Times Square 2027',
-      pt: 'Times Square 2027',
-      fr: 'Times Square 2027',
-      de: 'Times Square 2027',
-    },
-  },
-  {
-    id: 'burning-2026',
-    mp4: '/promo/ny2027/video-burning-2026.mp4',
-    poster: '/promo/ny2027/video-burning-2026.webp',
-    label: {
-      en: 'Burning 2026 → 2027',
-      es: 'Adiós 2026 → 2027',
-      pt: 'Adeus 2026 → 2027',
-      fr: 'Adieu 2026 → 2027',
-      de: 'Tschüss 2026 → 2027',
-    },
-  },
-  {
-    id: 'champagne',
-    mp4: '/promo/ny2027/video-champagne.mp4',
-    poster: '/promo/ny2027/video-champagne.webp',
-    label: {
-      en: 'Champagne Toast',
-      es: 'Brindis 2027',
-      pt: 'Brinde 2027',
-      fr: 'Toast Champagne',
-      de: 'Champagner-Toast',
-    },
-  },
-] as const;
-
-export interface ContextCardCopy {
-  freePill: string;
-  title: string;
-  description: string;
-  sceneCaption: string;
-  primaryCta: string;
-  secondaryCta: string;
-  videoBadge: string;
-  videoTitle: string;
-  videoSubtitle: string;
-}
-
-const CONTEXT_COPY: Record<PromoContextGroup, Record<PromoLocale, ContextCardCopy>> = {
-  bingo: {
-    en: {
-      freePill: '100% Free Interactive Card',
-      title: 'Make Your Free 2027 New Year Bingo Card',
-      description:
-        'Build a custom 2027 goals & party bingo card to share with friends on OurNewYear.com, or turn your photo into an AI New Year video.',
-      sceneCaption: '2027 Bingo Card · Free Interactive',
-      primaryCta: 'Create 2027 Bingo',
-      secondaryCta: 'Make AI NYE Video',
-      videoBadge: 'AI Video · 9 Templates',
-      videoTitle: 'Times Square 2027 & 8 more',
-      videoSubtitle: 'Turn any photo into a 2027 reel',
-    },
-    es: {
-      freePill: 'Cartón Interactivo 100% Gratis',
-      title: 'Crea tu cartón de Bingo 2027 gratis',
-      description:
-        'Diseña tu bingo interactivo de propósitos y fiesta para 2027 en OurNewYear.com, o crea un video de Año Nuevo con IA.',
-      sceneCaption: 'Bingo 2027 · Gratis e Interactivo',
-      primaryCta: 'Crear Bingo 2027',
-      secondaryCta: 'Crear Video IA',
-      videoBadge: 'Video IA · 9 Plantillas',
-      videoTitle: 'Times Square 2027 y 8 más',
-      videoSubtitle: 'Convierte tu foto en un reel 2027',
-    },
-    pt: {
-      freePill: 'Cartela Interativa 100% Grátis',
-      title: 'Crie sua Cartela de Bingo 2027 grátis',
-      description:
-        'Monte um bingo interativo de metas e festa para 2027 no OurNewYear.com ou transforme sua foto em um vídeo de Ano Novo com IA.',
-      sceneCaption: 'Bingo 2027 · Grátis e Interativo',
-      primaryCta: 'Criar Bingo 2027',
-      secondaryCta: 'Fazer Vídeo IA',
-      videoBadge: 'Vídeo IA · 9 Modelos',
-      videoTitle: 'Times Square 2027 e mais 8',
-      videoSubtitle: 'Transforme sua foto em vídeo 2027',
-    },
-    fr: {
-      freePill: 'Carte Interactive 100% Gratuite',
-      title: 'Créez votre carte Bingo 2027 gratuite',
-      description:
-        'Préparez une carte de bingo 2027 interactive à partager sur OurNewYear.com, ou générez une vidéo de Nouvel An par IA.',
-      sceneCaption: 'Bingo 2027 · Gratuit & Interactif',
-      primaryCta: 'Créer mon Bingo 2027',
-      secondaryCta: 'Vidéo IA 2027',
-      videoBadge: 'Vidéo IA · 9 Modèles',
-      videoTitle: 'Times Square 2027 et 8 autres',
-      videoSubtitle: 'Animez votre photo pour 2027',
-    },
-    de: {
-      freePill: '100% Kostenlose Bingokarte',
-      title: 'Kostenlose Silvester-Bingo-Karte 2027',
-      description:
-        'Erstelle deine interaktive 2027-Bingokarte für Freunde auf OurNewYear.com oder gestalte ein KI-Neujahrsvideo.',
-      sceneCaption: '2027 Bingo-Karte · Gratis',
-      primaryCta: '2027 Bingo erstellen',
-      secondaryCta: 'KI-Neujahrsvideo',
-      videoBadge: 'KI-Video · 9 Vorlagen',
-      videoTitle: 'Times Square 2027 & 8 mehr',
-      videoSubtitle: 'Aus deinem Foto wird ein 2027-Clip',
-    },
-  },
-  fortune: {
-    en: {
-      freePill: 'Free New Year Ritual',
-      title: 'Try the 12 Grapes Under the Table 2027 Ritual',
-      description:
-        'Make 12 timed New Year wishes for free on OurNewYear.com, or turn your favorite photo into a viral 2027 AI celebration video.',
-      sceneCaption: '12 Grapes Under the Table · Free',
-      primaryCta: 'Try 12 Grapes Free',
-      secondaryCta: 'Make AI NYE Video',
-      videoBadge: 'AI Video · 9 Templates',
-      videoTitle: 'Burning 2026 → 2027 & 8 more',
-      videoSubtitle: 'Create your 2027 AI video reel',
-    },
-    es: {
-      freePill: 'Ritual de Fin de Año Gratis',
-      title: 'Ritual interactivo de las 12 uvas bajo la mesa',
-      description:
-        'Pide tus 12 deseos de 2027 al ritmo de las campanadas gratis en OurNewYear.com, o crea un video festivo con IA.',
-      sceneCaption: '12 Uvas Bajo la Mesa · Gratis',
-      primaryCta: 'Probar las 12 Uvas',
-      secondaryCta: 'Crear Video IA',
-      videoBadge: 'Video IA · 9 Plantillas',
-      videoTitle: 'Adiós 2026 → 2027 y 8 más',
-      videoSubtitle: 'Crea tu video de Año Nuevo con IA',
-    },
-    pt: {
-      freePill: 'Ritual de Virada Grátis',
-      title: 'Ritual das 12 uvas embaixo da mesa 2027',
-      description:
-        'Faça seus 12 pedidos de Ano Novo grátis no ritmo da virada no OurNewYear.com ou crie um vídeo de 2027 com IA.',
-      sceneCaption: '12 Uvas Embaixo da Mesa · Grátis',
-      primaryCta: 'Fazer as 12 Uvas',
-      secondaryCta: 'Fazer Vídeo IA',
-      videoBadge: 'Vídeo IA · 9 Modelos',
-      videoTitle: 'Adeus 2026 → 2027 e mais 8',
-      videoSubtitle: 'Crie seu vídeo viral de 2027',
-    },
-    fr: {
-      freePill: 'Rituel du Nouvel An Gratuit',
-      title: 'Testez le rituel des 12 raisins sous la table',
-      description:
-        'Faites vos 12 vœux pour 2027 gratuitement sur OurNewYear.com, ou créez une vidéo de vœux avec l’IA.',
-      sceneCaption: '12 Raisins sous la Table · Gratuit',
-      primaryCta: 'Essayer les 12 Raisins',
-      secondaryCta: 'Vidéo IA 2027',
-      videoBadge: 'Vidéo IA · 9 Modèles',
-      videoTitle: 'Adieu 2026 → 2027 et 8 autres',
-      videoSubtitle: 'Créez votre vidéo IA 2027',
-    },
-    de: {
-      freePill: 'Gratis-Silvesterritual',
-      title: '12-Trauben-Ritual für deine 2027-Wünsche',
-      description:
-        'Probiere das kostenlose 12-Trauben-Wunschritual auf OurNewYear.com aus oder erstelle ein KI-Neujahrsvideo.',
-      sceneCaption: '12 Trauben unterm Tisch · Gratis',
-      primaryCta: '12 Trauben starten',
-      secondaryCta: 'KI-Neujahrsvideo',
-      videoBadge: 'KI-Video · 9 Vorlagen',
-      videoTitle: 'Tschüss 2026 → 2027 & 8 mehr',
-      videoSubtitle: 'Erstelle dein KI-Neujahrsvideo',
-    },
-  },
-  party: {
-    en: {
-      freePill: 'Free Live Party Stage',
-      title: 'Hosting a 2027 New Year’s Eve Party?',
-      description:
-        'Launch a free interactive fireworks wishes wall & live countdown on OurNewYear.com, or craft an AI New Year video.',
-      sceneCaption: '2027 Fireworks Wish Wall · Free',
-      primaryCta: 'Launch Free Fireworks',
-      secondaryCta: 'Make AI NYE Video',
-      videoBadge: 'AI Video · 9 Templates',
-      videoTitle: 'Champagne Toast & 8 more',
-      videoSubtitle: 'Turn party photos into a 2027 video',
-    },
-    es: {
-      freePill: 'Fiesta de Nochevieja Gratis',
-      title: '¿Organizas la fiesta de Nochevieja 2027?',
-      description:
-        'Vive gratis las 12 uvas bajo la mesa y los fuegos artificiales con tus invitados en OurNewYear.com, o crea un video con IA.',
-      sceneCaption: '12 Uvas para tu Fiesta · Gratis',
-      primaryCta: 'Jugar 12 Uvas Gratis',
-      secondaryCta: 'Crear Video IA',
-      videoBadge: 'Video IA · 9 Plantillas',
-      videoTitle: 'Brindis 2027 y 8 más',
-      videoSubtitle: 'Convierte fotos de fiesta en video IA',
-    },
-    pt: {
-      freePill: 'Festa da Virada Grátis',
-      title: 'Vai celebrar a virada de 2027 com amigos?',
-      description:
-        'Experimente grátis o ritual das 12 uvas e fogos interativos no OurNewYear.com ou crie um vídeo de Ano Novo com IA.',
-      sceneCaption: '12 Uvas na Virada · Grátis',
-      primaryCta: 'Jogar 12 Uvas Grátis',
-      secondaryCta: 'Fazer Vídeo IA',
-      videoBadge: 'Vídeo IA · 9 Modelos',
-      videoTitle: 'Brinde 2027 e mais 8',
-      videoSubtitle: 'Crie um vídeo da virada com IA',
-    },
-    fr: {
-      freePill: 'Animation Soirée Gratuite',
-      title: 'Une soirée du Nouvel An 2027 en préparation ?',
-      description:
-        'Lancez un mur de feux d’artifice et de vœux gratuit sur OurNewYear.com, ou créez une vidéo 2027 par IA.',
-      sceneCaption: 'Mur de Feux d’Artifice 2027 · Gratuit',
-      primaryCta: 'Feux d’artifice gratuits',
-      secondaryCta: 'Vidéo IA 2027',
-      videoBadge: 'Vidéo IA · 9 Modèles',
-      videoTitle: 'Toast Champagne et 8 autres',
-      videoSubtitle: 'Transformez vos photos en vidéo 2027',
-    },
-    de: {
-      freePill: 'Gratis-Party-Highlight',
-      title: 'Silvesterparty 2027 geplant?',
-      description:
-        'Starte kostenlos virtuelle Feuerwerksgrüße und Countdown auf OurNewYear.com oder erstelle ein KI-Neujahrsvideo.',
-      sceneCaption: '2027 Feuerwerks-Grußwand · Gratis',
-      primaryCta: 'Gratis-Feuerwerk starten',
-      secondaryCta: 'KI-Neujahrsvideo',
-      videoBadge: 'KI-Video · 9 Vorlagen',
-      videoTitle: 'Champagner-Toast & 8 mehr',
-      videoSubtitle: 'Partyfotos als 2027 KI-Video',
-    },
-  },
-  general: {
-    en: {
-      freePill: '100% Free Interactive Stage',
-      title: 'Celebrate 2027 with Free NYE Interactive Tools',
-      description:
-        'Explore the free fireworks wish wall, 2027 Bingo card, 12 grapes ritual & live countdown on OurNewYear.com — plus 9 AI video templates.',
-      sceneCaption: 'Fireworks · Bingo · 12 Grapes · Countdown',
-      primaryCta: 'Open Free 2027 Stage',
-      secondaryCta: 'Make AI NYE Video',
-      videoBadge: 'AI Video · 9 Templates',
-      videoTitle: 'Times Square 2027 & 8 more',
-      videoSubtitle: 'Turn your photo into a 2027 video',
-    },
-    es: {
-      freePill: '100% Gratis · Especial 2027',
-      title: 'Celebra 2027 con las 12 uvas y juegos gratis',
-      description:
-        'Disfruta gratis del ritual de las 12 uvas, muro de fuegos artificiales, Bingo 2027 y cuenta regresiva en OurNewYear.com — o crea un video con IA.',
-      sceneCaption: '12 Uvas · Fuegos · Bingo · Cuenta Regresiva',
-      primaryCta: 'Probar 12 Uvas Gratis',
-      secondaryCta: 'Crear Video IA',
-      videoBadge: 'Video IA · 9 Plantillas',
-      videoTitle: 'Times Square 2027 y 8 más',
-      videoSubtitle: 'Crea tu video viral de Año Nuevo',
-    },
-    pt: {
-      freePill: '100% Grátis · Especial 2027',
-      title: 'Celebre 2027 com as 12 uvas e jogos grátis',
-      description:
-        'Aproveite grátis o ritual das 12 uvas, mural de fogos, Bingo 2027 e contagem regressiva no OurNewYear.com — ou faça um vídeo com IA.',
-      sceneCaption: '12 Uvas · Fogos · Bingo · Contagem',
-      primaryCta: 'Fazer 12 Uvas Grátis',
-      secondaryCta: 'Fazer Vídeo IA',
-      videoBadge: 'Vídeo IA · 9 Modelos',
-      videoTitle: 'Times Square 2027 e mais 8',
-      videoSubtitle: 'Transforme sua foto em vídeo 2027',
-    },
-    fr: {
-      freePill: '100% Gratuit · Spécial 2027',
-      title: 'Fêtez 2027 avec nos animations gratuites',
-      description:
-        'Feux d’artifice interactifs, Bingo 2027, 12 raisins et compte à rebours gratuits sur OurNewYear.com — plus 9 modèles vidéo IA.',
-      sceneCaption: 'Feux · Bingo · 12 Raisins · Compte à rebours',
-      primaryCta: 'Ouvrir les outils 2027',
-      secondaryCta: 'Vidéo IA 2027',
-      videoBadge: 'Vidéo IA · 9 Modèles',
-      videoTitle: 'Times Square 2027 et 8 autres',
-      videoSubtitle: 'Créez votre vidéo 2027 par IA',
-    },
-    de: {
-      freePill: '100% Gratis · Silvester 2027',
-      title: 'Feiere 2027 mit kostenlosen Silvester-Tools',
-      description:
-        'Feuerwerks-Wand, 2027-Bingo, 12-Trauben-Ritual & Live-Countdown kostenlos auf OurNewYear.com — plus 9 KI-Videovorlagen.',
-      sceneCaption: 'Feuerwerk · Bingo · 12 Trauben · Countdown',
-      primaryCta: 'Gratis 2027-Bühne öffnen',
-      secondaryCta: 'KI-Neujahrsvideo',
-      videoBadge: 'KI-Video · 9 Vorlagen',
-      videoTitle: 'Times Square 2027 & 8 mehr',
-      videoSubtitle: 'Dein Foto als KI-Neujahrsvideo',
-    },
-  },
-};
-
-export interface ResolvedContextCard {
-  group: PromoContextGroup;
-  primaryHref: string;
-  secondaryHref: string;
-  sceneImage: string;
-  video: VideoReelAsset;
-  copy: ContextCardCopy;
-}
-
-export function getContextCardSpec(toolId: string, locale: string): ResolvedContextCard {
-  const group = getContextGroupForTool(toolId);
-  const promoLocale = resolvePromoLocale(locale);
-  const esOrPt = isEsOrPtLocale(promoLocale);
-
-  if (group === 'bingo') {
-    return {
-      group,
-      primaryHref: buildOurNewYearUrl({
-        locale,
-        path: '/2027-bingo-card',
-        medium: 'context_card',
-        content: 'bingo_free',
-      }),
-      secondaryHref: buildOurNewYearUrl({
-        locale,
-        path: '/happy-new-year-video',
-        medium: 'context_card',
-        content: 'bingo_video',
-      }),
-      sceneImage: '/promo/ny2027/bingo.webp',
-      video: AI_VIDEO_REELS[0],
-      copy: CONTEXT_COPY.bingo[promoLocale],
-    };
-  }
-
-  if (group === 'fortune') {
-    return {
-      group,
-      primaryHref: buildOurNewYearUrl({
-        locale,
-        path: '/12-grapes-under-the-table',
-        medium: 'context_card',
-        content: 'fortune_grapes',
-      }),
-      secondaryHref: buildOurNewYearUrl({
-        locale,
-        path: '/happy-new-year-video',
-        medium: 'context_card',
-        content: 'fortune_video',
-      }),
-      sceneImage: '/promo/ny2027/grapes.webp',
-      video: AI_VIDEO_REELS[1],
-      copy: CONTEXT_COPY.fortune[promoLocale],
-    };
-  }
-
-  if (group === 'party') {
-    return {
-      group,
-      primaryHref: buildOurNewYearUrl({
-        locale,
-        path: esOrPt ? '/12-grapes-under-the-table' : '/new-year-fireworks',
-        medium: 'context_card',
-        content: 'party_fireworks',
-      }),
-      secondaryHref: buildOurNewYearUrl({
-        locale,
-        path: '/happy-new-year-video',
-        medium: 'context_card',
-        content: 'party_video',
-      }),
-      sceneImage: esOrPt ? '/promo/ny2027/grapes.webp' : '/promo/ny2027/fireworks.webp',
-      video: AI_VIDEO_REELS[2],
-      copy: CONTEXT_COPY.party[promoLocale],
-    };
-  }
-
-  return {
-    group: 'general',
-    primaryHref: buildOurNewYearUrl({
-      locale,
-      path: esOrPt ? '/12-grapes-under-the-table' : '/',
-      medium: 'context_card',
-      content: 'general_free',
-    }),
-    secondaryHref: buildOurNewYearUrl({
-      locale,
-      path: '/happy-new-year-video',
-      medium: 'context_card',
-      content: 'general_video',
-    }),
-    sceneImage: esOrPt ? '/promo/ny2027/grapes.webp' : '/promo/ny2027/fireworks.webp',
-    video: AI_VIDEO_REELS[0],
-    copy: CONTEXT_COPY.general[promoLocale],
-  };
-}
 
 export function getTopBannerLinks(locale: string) {
   const promoLocale = resolvePromoLocale(locale);
   const esOrPt = isEsOrPtLocale(promoLocale);
   return {
     copy: TOP_BANNER_COPY[promoLocale],
-    primaryHref: buildOurNewYearUrl({
-      locale,
-      path: esOrPt ? '/12-grapes-under-the-table' : '/',
-      medium: 'top_banner',
-      content: 'banner_free',
-    }),
-    secondaryHref: buildOurNewYearUrl({
+    videoHref: buildOurNewYearUrl({
       locale,
       path: '/happy-new-year-video',
       medium: 'top_banner',
       content: 'banner_video',
     }),
+    freeHref: buildOurNewYearUrl({
+      locale,
+      path: esOrPt ? '/12-grapes-under-the-table' : '/',
+      medium: 'top_banner',
+      content: 'banner_free',
+    }),
   };
 }
 
-export interface GalleryCopy {
-  badge: string;
+/* -------------------------------------------------------------------------- */
+/* 2. 4 列竖版画报卡片（前 3 张：TikTok 最火 AI 视频动图；第 4 张：对口免费玩法）  */
+/* -------------------------------------------------------------------------- */
+
+export interface ShowcaseVideoCard {
+  id: 'burning-2026' | 'peak-2027' | 'future-self';
+  mp4: string;
+  poster: string;
+  title: string;
+  description: string;
+  cta: string;
+  href: string;
+}
+
+export interface ShowcaseFreeCard {
+  id: 'bingo' | 'grapes' | 'fireworks';
+  image: string;
+  title: string;
+  description: string;
+  cta: string;
+  href: string;
+}
+
+export interface ShowcaseHeaderCopy {
+  studioBadge: string;
   heading: string;
-  exploreAllCta: string;
-  freeSectionLabel: string;
-  videoSectionTitle: string;
-  videoSectionSubtitle: string;
+  subheading: string;
   videoCta: string;
-  tiles: {
-    fireworks: string;
-    grapes: string;
-    bingo: string;
-    countdown: string;
-  };
+  freeCta: string;
+  videoCardBadge: string;
+  freeCardBadge: string;
+  useTemplateCta: string;
+  playFreeCta: string;
 }
 
-export const GALLERY_COPY: Record<PromoLocale, GalleryCopy> = {
+const SHOWCASE_HEADER_COPY: Record<PromoLocale, ShowcaseHeaderCopy> = {
   en: {
-    badge: '2027 New Year Special · OurNewYear.com',
-    heading: 'Free 2027 Interactive NYE Stage & AI Video Studio',
-    exploreAllCta: 'Explore Free 2027 Stage',
-    freeSectionLabel: '4 Free Interactive Playgrounds',
-    videoSectionTitle: 'AI New Year Video Studio (9 Templates)',
-    videoSectionSubtitle: 'Live muted previews — turn photos into 2027 celebration reels',
-    videoCta: 'Create My 2027 AI Video',
-    tiles: {
-      fireworks: 'Fireworks Wish Wall',
-      grapes: '12 Grapes Under the Table',
-      bingo: '2027 Bingo Card',
-      countdown: '2027 Live Countdown',
-    },
+    studioBadge: '2027 NEW YEAR STUDIO · OURNEWYEAR.COM',
+    heading: 'Create Your 2027 AI Video or Try Free NYE Tools',
+    subheading:
+      'Pick from 9 trending TikTok photo-to-video templates or celebrate free with 12 grapes, fireworks & 2027 Bingo.',
+    videoCta: 'Browse 9 AI Templates',
+    freeCta: 'Free 2027 Stage',
+    videoCardBadge: 'AI VIDEO',
+    freeCardBadge: 'FREE',
+    useTemplateCta: 'Use template',
+    playFreeCta: 'Play free',
   },
   es: {
-    badge: 'Especial Año Nuevo 2027 · OurNewYear.com',
-    heading: 'Juegos gratis de Nochevieja 2027 y Estudio de Video IA',
-    exploreAllCta: 'Abrir Juegos 2027 Gratis',
-    freeSectionLabel: '4 Experiencias Interactivas Gratis',
-    videoSectionTitle: 'Videos de Año Nuevo con IA (9 Plantillas)',
-    videoSectionSubtitle: 'Convierte tus fotos en reels festivos de 2027',
-    videoCta: 'Crear mi Video IA 2027',
-    tiles: {
-      fireworks: 'Muro de Fuegos Artificiales',
-      grapes: '12 Uvas Bajo la Mesa',
-      bingo: 'Cartón Bingo 2027',
-      countdown: 'Cuenta Regresiva 2027',
-    },
+    studioBadge: 'ESTUDIO AÑO NUEVO 2027 · OURNEWYEAR.COM',
+    heading: 'Crea tu Video IA 2027 o Disfruta Herramientas Gratis',
+    subheading:
+      'Elige entre 9 plantillas de foto a video virales o celebra gratis con las 12 uvas, fuegos artificiales y Bingo 2027.',
+    videoCta: 'Ver las 9 Plantillas IA',
+    freeCta: 'Escenario 2027 Gratis',
+    videoCardBadge: 'VIDEO IA',
+    freeCardBadge: 'GRATIS',
+    useTemplateCta: 'Usar plantilla',
+    playFreeCta: 'Jugar gratis',
   },
   pt: {
-    badge: 'Especial Ano Novo 2027 · OurNewYear.com',
-    heading: 'Jogos grátis de Virada 2027 e Estúdio de Vídeo IA',
-    exploreAllCta: 'Abrir Jogos 2027 Grátis',
-    freeSectionLabel: '4 Experiências Interativas Grátis',
-    videoSectionTitle: 'Vídeos de Ano Novo com IA (9 Modelos)',
-    videoSectionSubtitle: 'Transforme suas fotos em vídeos virais de 2027',
-    videoCta: 'Criar meu Vídeo IA 2027',
-    tiles: {
-      fireworks: 'Mural de Fogos 2027',
-      grapes: '12 Uvas Embaixo da Mesa',
-      bingo: 'Cartela Bingo 2027',
-      countdown: 'Contagem Regressiva 2027',
-    },
+    studioBadge: 'ESTÚDIO ANO NOVO 2027 · OURNEWYEAR.COM',
+    heading: 'Crie seu Vídeo IA 2027 ou Curta Jogos Grátis',
+    subheading:
+      'Escolha entre 9 modelos virais de foto para vídeo ou celebre grátis com as 12 uvas, fogos e Bingo 2027.',
+    videoCta: 'Ver os 9 Modelos IA',
+    freeCta: 'Palco 2027 Grátis',
+    videoCardBadge: 'VÍDEO IA',
+    freeCardBadge: 'GRÁTIS',
+    useTemplateCta: 'Usar modelo',
+    playFreeCta: 'Jogar grátis',
   },
   fr: {
-    badge: 'Spécial Nouvel An 2027 · OurNewYear.com',
-    heading: 'Animations 2027 gratuites & Studio Vidéo IA',
-    exploreAllCta: 'Ouvrir les Outils 2027',
-    freeSectionLabel: '4 Expériences Interactives Gratuites',
-    videoSectionTitle: 'Studio Vidéo Nouvel An IA (9 Modèles)',
-    videoSectionSubtitle: 'Transformez vos photos en vidéos festives 2027',
-    videoCta: 'Créer ma Vidéo IA 2027',
-    tiles: {
-      fireworks: 'Mur de Feux d’Artifice',
-      grapes: '12 Raisins sous la Table',
-      bingo: 'Carte Bingo 2027',
-      countdown: 'Compte à Rebours 2027',
-    },
+    studioBadge: 'STUDIO NOUVEL AN 2027 · OURNEWYEAR.COM',
+    heading: 'Créez votre Vidéo IA 2027 ou Testez nos Outils Gratuits',
+    subheading:
+      'Choisissez parmi 9 modèles photo-en-vidéo viraux ou fêtez gratuitement avec les 12 raisins, feux d’artifice et Bingo 2027.',
+    videoCta: 'Voir les 9 Modèles IA',
+    freeCta: 'Scène 2027 Gratuite',
+    videoCardBadge: 'VIDÉO IA',
+    freeCardBadge: 'GRATUIT',
+    useTemplateCta: 'Utiliser le modèle',
+    playFreeCta: 'Jouer gratuit',
   },
   de: {
-    badge: 'Silvester-Special 2027 · OurNewYear.com',
-    heading: 'Gratis Silvester-Tools 2027 & KI-Videostudio',
-    exploreAllCta: 'Gratis 2027-Bühne öffnen',
-    freeSectionLabel: '4 Kostenlose Mitmach-Tools',
-    videoSectionTitle: 'KI-Neujahrsvideo-Studio (9 Vorlagen)',
-    videoSectionSubtitle: 'Aus deinen Fotos werden festliche 2027-Clips',
-    videoCta: 'Mein 2027 KI-Video erstellen',
-    tiles: {
-      fireworks: 'Feuerwerks-Grußwand',
-      grapes: '12 Trauben unterm Tisch',
-      bingo: '2027 Bingo-Karte',
-      countdown: '2027 Live-Countdown',
+    studioBadge: 'SILVESTER-STUDIO 2027 · OURNEWYEAR.COM',
+    heading: 'Erstelle dein 2027 KI-Video oder nutze Gratis-Tools',
+    subheading:
+      'Wähle aus 9 viralen Foto-zu-Video-Vorlagen oder feiere kostenlos mit 12 Trauben, Feuerwerk & 2027 Bingo.',
+    videoCta: 'Alle 9 KI-Vorlagen',
+    freeCta: 'Gratis 2027-Bühne',
+    videoCardBadge: 'KI-VIDEO',
+    freeCardBadge: 'GRATIS',
+    useTemplateCta: 'Vorlage nutzen',
+    playFreeCta: 'Gratis starten',
+  },
+};
+
+const VIRAL_VIDEOS_COPY: Record<
+  PromoLocale,
+  readonly {
+    id: 'burning-2026' | 'peak-2027' | 'future-self';
+    mp4: string;
+    poster: string;
+    title: string;
+    description: string;
+  }[]
+> = {
+  en: [
+    {
+      id: 'burning-2026',
+      mp4: '/promo/ny2027/video-burning-2026.mp4',
+      poster: '/promo/ny2027/video-burning-2026.webp',
+      title: 'Burning 2026 → 2027',
+      description: 'Leave 2026 in flames and walk boldly into 2027 from one photo.',
+    },
+    {
+      id: 'peak-2027',
+      mp4: '/promo/ny2027/video-peak-2027.mp4',
+      poster: '/promo/ny2027/video-peak-2027.webp',
+      title: 'Peak 2027 Summit',
+      description: 'Stand on the snowy 2027 mountain peak above the clouds.',
+    },
+    {
+      id: 'future-self',
+      mp4: '/promo/ny2027/video-future-self.mp4',
+      poster: '/promo/ny2027/video-future-self.webp',
+      title: 'Future Self 2027',
+      description: 'Shake hands with your 2027 self in a cinematic New Year reel.',
+    },
+  ],
+  es: [
+    {
+      id: 'burning-2026',
+      mp4: '/promo/ny2027/video-burning-2026.mp4',
+      poster: '/promo/ny2027/video-burning-2026.webp',
+      title: 'Quemando 2026 → 2027',
+      description: 'Despide 2026 entre llamas y entra con fuerza en 2027.',
+    },
+    {
+      id: 'peak-2027',
+      mp4: '/promo/ny2027/video-peak-2027.mp4',
+      poster: '/promo/ny2027/video-peak-2027.webp',
+      title: 'Cumbre 2027',
+      description: 'Sube a la cima nevada de 2027 con solo una foto.',
+    },
+    {
+      id: 'future-self',
+      mp4: '/promo/ny2027/video-future-self.mp4',
+      poster: '/promo/ny2027/video-future-self.webp',
+      title: 'Tu Yo del Futuro 2027',
+      description: 'Choca la mano con tu versión de 2027 en video cinematográfico.',
+    },
+  ],
+  pt: [
+    {
+      id: 'burning-2026',
+      mp4: '/promo/ny2027/video-burning-2026.mp4',
+      poster: '/promo/ny2027/video-burning-2026.webp',
+      title: 'Queimando 2026 → 2027',
+      description: 'Deixe 2026 nas chamas e entre com tudo em 2027.',
+    },
+    {
+      id: 'peak-2027',
+      mp4: '/promo/ny2027/video-peak-2027.mp4',
+      poster: '/promo/ny2027/video-peak-2027.webp',
+      title: 'Topo de 2027',
+      description: 'Chegue ao cume nevado de 2027 com apenas uma foto.',
+    },
+    {
+      id: 'future-self',
+      mp4: '/promo/ny2027/video-future-self.mp4',
+      poster: '/promo/ny2027/video-future-self.webp',
+      title: 'Seu Eu de 2027',
+      description: 'Aperte a mão da sua versão de 2027 em vídeo cinematográfico.',
+    },
+  ],
+  fr: [
+    {
+      id: 'burning-2026',
+      mp4: '/promo/ny2027/video-burning-2026.mp4',
+      poster: '/promo/ny2027/video-burning-2026.webp',
+      title: 'Adieu 2026 → 2027',
+      description: 'Laissez 2026 dans les flammes et entrez fort en 2027.',
+    },
+    {
+      id: 'peak-2027',
+      mp4: '/promo/ny2027/video-peak-2027.mp4',
+      poster: '/promo/ny2027/video-peak-2027.webp',
+      title: 'Sommet 2027',
+      description: 'Grimpez au sommet enneigé de 2027 à partir d’une photo.',
+    },
+    {
+      id: 'future-self',
+      mp4: '/promo/ny2027/video-future-self.mp4',
+      poster: '/promo/ny2027/video-future-self.webp',
+      title: 'Votre Moi de 2027',
+      description: 'Serrez la main de votre futur vous en vidéo cinématographique.',
+    },
+  ],
+  de: [
+    {
+      id: 'burning-2026',
+      mp4: '/promo/ny2027/video-burning-2026.mp4',
+      poster: '/promo/ny2027/video-burning-2026.webp',
+      title: 'Tschüss 2026 → 2027',
+      description: 'Lass 2026 in Flammen hinter dir und starte stark in 2027.',
+    },
+    {
+      id: 'peak-2027',
+      mp4: '/promo/ny2027/video-peak-2027.mp4',
+      poster: '/promo/ny2027/video-peak-2027.webp',
+      title: 'Gipfel 2027',
+      description: 'Stehe mit nur einem Foto auf dem verschneiten 2027-Gipfel.',
+    },
+    {
+      id: 'future-self',
+      mp4: '/promo/ny2027/video-future-self.mp4',
+      poster: '/promo/ny2027/video-future-self.webp',
+      title: 'Dein 2027-Ich',
+      description: 'Gib deinem Zukunfts-Ich 2027 im Filmclip die Hand.',
+    },
+  ],
+};
+
+const FREE_CARD_COPY: Record<
+  'bingo' | 'grapes' | 'fireworks',
+  Record<PromoLocale, { title: string; description: string }>
+> = {
+  bingo: {
+    en: {
+      title: '2027 Bingo Card',
+      description: 'Build & share a free custom 2027 goals and party bingo card.',
+    },
+    es: {
+      title: 'Cartón Bingo 2027',
+      description: 'Crea y comparte gratis tu bingo de propósitos y fiesta 2027.',
+    },
+    pt: {
+      title: 'Cartela Bingo 2027',
+      description: 'Monte e compartilhe grátis sua cartela de metas de 2027.',
+    },
+    fr: {
+      title: 'Carte Bingo 2027',
+      description: 'Créez gratuitement une carte de bingo 2027 à partager.',
+    },
+    de: {
+      title: '2027 Bingo-Karte',
+      description: 'Erstelle kostenlos deine eigene 2027-Bingokarte für Freunde.',
+    },
+  },
+  grapes: {
+    en: {
+      title: '12 Grapes Under the Table',
+      description: 'Make 12 timed New Year wishes for free with live midnight chimes.',
+    },
+    es: {
+      title: '12 Uvas Bajo la Mesa',
+      description: 'Pide tus 12 deseos de Año Nuevo gratis con cuenta regresiva.',
+    },
+    pt: {
+      title: '12 Uvas Embaixo da Mesa',
+      description: 'Faça seus 12 pedidos de Ano Novo grátis no ritmo da virada.',
+    },
+    fr: {
+      title: '12 Raisins sous la Table',
+      description: 'Faites vos 12 vœux 2027 gratuitement au rythme des coups de minuit.',
+    },
+    de: {
+      title: '12 Trauben unterm Tisch',
+      description: 'Wünsche dir kostenlos 12 Dinge für 2027 zum Mitternachts-Countdown.',
+    },
+  },
+  fireworks: {
+    en: {
+      title: '2027 Fireworks Wish Wall',
+      description: 'Launch free interactive New Year fireworks and wishes with friends.',
+    },
+    es: {
+      title: 'Fuegos Artificiales 2027',
+      description: 'Lanza fuegos artificiales interactivos y buenos deseos gratis.',
+    },
+    pt: {
+      title: 'Mural de Fogos 2027',
+      description: 'Dispare fogos interativos e mensagens de Ano Novo grátis.',
+    },
+    fr: {
+      title: 'Feux d’Artifice 2027',
+      description: 'Lancez gratuitement des feux d’artifice et vœux interactifs.',
+    },
+    de: {
+      title: '2027 Feuerwerks-Wand',
+      description: 'Starte kostenlos virtuelle Feuerwerksgrüße zum Jahreswechsel.',
     },
   },
 };
 
-export function getGallerySpec(locale: string, medium: 'tools_card' | 'context_card') {
-  const promoLocale = resolvePromoLocale(locale);
-  const copy = GALLERY_COPY[promoLocale];
-  const freeContent: PromoUtmContent = medium === 'tools_card' ? 'tools_free' : 'general_free';
-  const videoContent: PromoUtmContent = medium === 'tools_card' ? 'tools_video' : 'general_video';
-  const esOrPt = isEsOrPtLocale(promoLocale);
+export interface ResolvedShowcaseSpec {
+  header: ShowcaseHeaderCopy;
+  videoHref: string;
+  freeStageHref: string;
+  videoCards: ShowcaseVideoCard[];
+  freeCard: ShowcaseFreeCard;
+}
 
-  const fireworksTile = {
-    id: 'fireworks',
-    title: copy.tiles.fireworks,
-    image: '/promo/ny2027/fireworks.webp',
-    href: buildOurNewYearUrl({
-      locale,
-      path: '/new-year-fireworks',
-      medium,
-      content: freeContent,
-    }),
+export function getShowcaseSpec(params: {
+  locale: string;
+  medium: 'context_card' | 'tools_card';
+  toolId?: string;
+}): ResolvedShowcaseSpec {
+  const promoLocale = resolvePromoLocale(params.locale);
+  const esOrPt = isEsOrPtLocale(promoLocale);
+  const header = SHOWCASE_HEADER_COPY[promoLocale];
+
+  const group: PromoContextGroup = params.toolId
+    ? getContextGroupForTool(params.toolId)
+    : 'general';
+
+  let videoContent: PromoUtmContent;
+  let freeContent: PromoUtmContent;
+  let freeCardKind: 'bingo' | 'grapes' | 'fireworks';
+  let freePath: string;
+  let stagePath: string;
+
+  if (params.medium === 'tools_card') {
+    videoContent = 'tools_video';
+    freeContent = 'tools_free';
+    freeCardKind = esOrPt ? 'grapes' : 'fireworks';
+    freePath = esOrPt ? '/12-grapes-under-the-table' : '/new-year-fireworks';
+    stagePath = esOrPt ? '/12-grapes-under-the-table' : '/';
+  } else if (group === 'bingo') {
+    videoContent = 'bingo_video';
+    freeContent = 'bingo_free';
+    freeCardKind = 'bingo';
+    freePath = '/2027-bingo-card';
+    stagePath = '/2027-bingo-card';
+  } else if (group === 'fortune') {
+    videoContent = 'fortune_video';
+    freeContent = 'fortune_grapes';
+    freeCardKind = 'grapes';
+    freePath = '/12-grapes-under-the-table';
+    stagePath = '/12-grapes-under-the-table';
+  } else if (group === 'party') {
+    videoContent = 'party_video';
+    freeContent = 'party_fireworks';
+    freeCardKind = esOrPt ? 'grapes' : 'fireworks';
+    freePath = esOrPt ? '/12-grapes-under-the-table' : '/new-year-fireworks';
+    stagePath = freePath;
+  } else {
+    videoContent = 'general_video';
+    freeContent = 'general_free';
+    freeCardKind = esOrPt ? 'grapes' : 'fireworks';
+    freePath = esOrPt ? '/12-grapes-under-the-table' : '/new-year-fireworks';
+    stagePath = esOrPt ? '/12-grapes-under-the-table' : '/';
+  }
+
+  const videoHref = buildOurNewYearUrl({
+    locale: params.locale,
+    path: '/happy-new-year-video',
+    medium: params.medium,
+    content: videoContent,
+  });
+
+  const freeStageHref = buildOurNewYearUrl({
+    locale: params.locale,
+    path: stagePath,
+    medium: params.medium,
+    content: freeContent,
+  });
+
+  const freeCardHref = buildOurNewYearUrl({
+    locale: params.locale,
+    path: freePath,
+    medium: params.medium,
+    content: freeContent,
+  });
+
+  const freeImages: Record<'bingo' | 'grapes' | 'fireworks', string> = {
+    bingo: '/promo/ny2027/bingo.webp',
+    grapes: '/promo/ny2027/grapes.webp',
+    fireworks: '/promo/ny2027/fireworks.webp',
   };
-  const grapesTile = {
-    id: 'grapes',
-    title: copy.tiles.grapes,
-    image: '/promo/ny2027/grapes.webp',
-    href: buildOurNewYearUrl({
-      locale,
-      path: '/12-grapes-under-the-table',
-      medium,
-      content: freeContent,
-    }),
-  };
-  const bingoTile = {
-    id: 'bingo',
-    title: copy.tiles.bingo,
-    image: '/promo/ny2027/bingo.webp',
-    href: buildOurNewYearUrl({
-      locale,
-      path: '/2027-bingo-card',
-      medium,
-      content: freeContent,
-    }),
-  };
-  const countdownTile = {
-    id: 'countdown',
-    title: copy.tiles.countdown,
-    image: '/promo/ny2027/countdown.webp',
-    href: buildOurNewYearUrl({
-      locale,
-      path: '/new-year-countdown',
-      medium,
-      content: freeContent,
-    }),
-  };
+
+  const freeMeta = FREE_CARD_COPY[freeCardKind][promoLocale];
 
   return {
-    promoLocale,
-    copy,
-    stageHref: buildOurNewYearUrl({
-      locale,
-      path: esOrPt ? '/12-grapes-under-the-table' : '/',
-      medium,
-      content: freeContent,
-    }),
-    videoHref: buildOurNewYearUrl({
-      locale,
-      path: '/happy-new-year-video',
-      medium,
-      content: videoContent,
-    }),
-    tiles: esOrPt
-      ? [grapesTile, fireworksTile, bingoTile, countdownTile]
-      : [fireworksTile, grapesTile, bingoTile, countdownTile],
-    reels: AI_VIDEO_REELS.map((reel) => ({
-      id: reel.id,
-      mp4: reel.mp4,
-      poster: reel.poster,
-      label: reel.label[promoLocale],
+    header,
+    videoHref,
+    freeStageHref,
+    videoCards: VIRAL_VIDEOS_COPY[promoLocale].map((item) => ({
+      ...item,
+      cta: header.useTemplateCta,
+      href: videoHref,
     })),
+    freeCard: {
+      id: freeCardKind,
+      image: freeImages[freeCardKind],
+      title: freeMeta.title,
+      description: freeMeta.description,
+      cta: header.playFreeCta,
+      href: freeCardHref,
+    },
   };
 }
