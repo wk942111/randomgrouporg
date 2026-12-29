@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
+import { NewYearContextCard } from '@/components/promo/NewYearContextCard';
 import {
   TOOL_CATEGORIES,
   getCategoryRelatedTools,
@@ -388,6 +389,12 @@ export async function ToolPage({ toolId, locale, variant, reference, children }:
           </div>
         </div>
       </section>
+
+      <NewYearContextCard
+        toolId={toolId}
+        locale={locale}
+        childDirected={tool.childDirected}
+      />
 
       {/* FAQ */}
       <section className="section bg-white">

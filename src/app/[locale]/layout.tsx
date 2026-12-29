@@ -3,6 +3,13 @@ import { NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
+import { NewYearTopBanner } from '@/components/promo/NewYearTopBanner';
+import { NewYearFooterGallery } from '@/components/promo/NewYearFooterGallery';
+import {
+  BANNER_DISMISS_STORAGE_KEY,
+  BANNER_DISMISS_TTL_MS,
+  NEW_YEAR_PROMO_ENABLED,
+} from '@/config/newYearPromo';
 import { locales } from '@/i18n/locales';
 import { pickMessages } from '@/i18n/messages';
 import type { Metadata, Viewport } from 'next';
@@ -108,6 +115,13 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         {ADSENSE_CLIENT && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
+        {NEW_YEAR_PROMO_ENABLED && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var t=Number(localStorage.getItem('${BANNER_DISMISS_STORAGE_KEY}'));if(t&&Date.now()-t<${BANNER_DISMISS_TTL_MS}){document.documentElement.dataset.nyeBannerDismissed='1';}}catch(e){}})();`,
+            }}
+          />
+        )}
         {/* 添加调试信息 */}
         {process.env.NODE_ENV === 'production' && (
           <>
@@ -124,10 +138,12 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
       <body className={inter.className}>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <div className="min-h-screen flex flex-col">
+            <NewYearTopBanner locale={locale} />
             <Header />
             <main className="flex-grow container mx-auto px-4 py-8">
               {children}
             </main>
+            <NewYearFooterGallery locale={locale} />
             <Footer />
           </div>
         </NextIntlClientProvider>

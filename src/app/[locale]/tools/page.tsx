@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { LocalizedLink } from '@/components/common/LocalizedLink';
+import { NewYearGalleryCard } from '@/components/promo/NewYearGalleryCard';
 import { ToolsDirectorySearch } from '@/components/tools/ToolsDirectorySearch';
 import {
   ALL_TOOLS,
@@ -137,6 +138,13 @@ export default async function ToolsIndexPage({ params: { locale } }: Props) {
           />
         </div>
       </section>
+
+      {/* 2027 New Year Visual Spotlight */}
+      <NewYearGalleryCard
+        locale={locale}
+        medium="tools_card"
+        className="container max-w-5xl mx-auto pt-6"
+      />
 
       {/* Pure-Text HTML Sitemap Directory */}
       <div id="tools-directory" className="container max-w-5xl mx-auto py-8 space-y-10 min-w-0">
