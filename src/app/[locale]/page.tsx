@@ -1,6 +1,7 @@
 import { GroupGenerator } from '@/components/generator/GroupGenerator';
 import { useTranslations } from 'next-intl';
 import { MoreToolsStrip } from '@/components/tools/MoreToolsStrip';
+import { NewYearContextCard } from '@/components/promo/NewYearContextCard';
 import type { Metadata } from 'next';
 import { pageAlternates } from '@/lib/site';
 
@@ -9,7 +10,7 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
   return { alternates: pageAlternates(locale, '/') };
 }
 
-export default function Home() {
+export default function Home({ params: { locale } }: { params: { locale: string } }) {
   const t = useTranslations('home');
 
   return (
@@ -41,6 +42,8 @@ export default function Home() {
           <MoreToolsStrip excludeId="groupGenerator" />
         </div>
       </section>
+
+      <NewYearContextCard toolId="groupGenerator" locale={locale} />
 
       {/* Instructions Section */}
       <section className="section bg-white">

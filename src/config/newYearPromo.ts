@@ -14,22 +14,30 @@ export const BANNER_DISMISS_TTL_MS = 24 * 60 * 60 * 1000;
 export type PromoLocale = 'en' | 'es' | 'pt' | 'fr' | 'de';
 export type PromoMedium = 'top_banner' | 'context_card' | 'tools_card';
 export type PromoContextGroup = 'bingo' | 'fortune' | 'party' | 'general';
+export type ViralVideoCardId = 'burning-2026' | 'peak-2027' | 'future-self';
+
+export type PromoVideoBaseContent =
+  | 'bingo_video'
+  | 'fortune_video'
+  | 'party_video'
+  | 'general_video'
+  | 'tools_video';
+
+export type PromoVideoCardUtmSuffix = 'burning' | 'peak' | 'handshake';
 
 export type PromoUtmContent =
   | 'banner_free'
   | 'banner_video'
   | 'bingo_free'
-  | 'bingo_video'
   | 'fortune_grapes'
-  | 'fortune_video'
   | 'party_fireworks'
-  | 'party_video'
   | 'general_free'
-  | 'general_video'
   | 'tools_free'
-  | 'tools_video';
+  | PromoVideoBaseContent
+  | `${PromoVideoBaseContent}_${PromoVideoCardUtmSuffix}`;
 
 const SUPPORTED_PROMO_LOCALES = new Set<PromoLocale>(['en', 'es', 'pt', 'fr', 'de']);
+const HIDDEN_PROMO_LOCALES = new Set<string>(['zh', 'zh-Hant']);
 const ALL_SITE_LOCALES = new Set<string>(Object.keys(locales));
 
 export const CHILD_DIRECTED_SLUGS: ReadonlySet<string> = new Set(
@@ -75,6 +83,10 @@ const PARTY_TOOL_IDS = new Set<string>([
   'scattergoriesListGenerator',
 ]);
 
+export function isPromoHiddenLocale(locale: string): boolean {
+  return HIDDEN_PROMO_LOCALES.has(locale);
+}
+
 export function resolvePromoLocale(locale: string): PromoLocale {
   return SUPPORTED_PROMO_LOCALES.has(locale as PromoLocale) ? (locale as PromoLocale) : 'en';
 }
@@ -99,10 +111,10 @@ export function isChildDirectedPathname(pathname: string | null | undefined): bo
   return firstSegment.length > 0 && CHILD_DIRECTED_SLUGS.has(firstSegment);
 }
 
-/** 仅在首页、about、legal 等非 ToolPage / 非 /tools 页面显示页脚画廊，避免同页重复出现两张大卡片 */
+/** 仅在 about、legal 等非首页 / 非 ToolPage / 非 /tools 页面显示页脚画廊，避免同页重复出现两张大卡片 */
 export function shouldShowFooterGallery(pathname: string | null | undefined): boolean {
   const firstSegment = extractFirstRouteSegment(pathname);
-  if (!firstSegment) return true;
+  if (!firstSegment) return false;
   if (firstSegment === 'tools') return false;
   if (CHILD_DIRECTED_SLUGS.has(firstSegment)) return false;
   if (ALL_TOOL_SLUGS.has(firstSegment)) return false;
@@ -222,7 +234,7 @@ export function getTopBannerLinks(locale: string) {
 /* -------------------------------------------------------------------------- */
 
 export interface ShowcaseVideoCard {
-  id: 'burning-2026' | 'peak-2027' | 'future-self';
+  id: ViralVideoCardId;
   mp4: string;
   poster: string;
   title: string;
@@ -230,6 +242,24 @@ export interface ShowcaseVideoCard {
   cta: string;
   href: string;
 }
+
+const VIRAL_VIDEO_TARGETS: Record<
+  ViralVideoCardId,
+  { path: string; utmSuffix: PromoVideoCardUtmSuffix }
+> = {
+  'burning-2026': {
+    path: '/step-into-2027',
+    utmSuffix: 'burning',
+  },
+  'peak-2027': {
+    path: '/hello-2027-ai',
+    utmSuffix: 'peak',
+  },
+  'future-self': {
+    path: '/2026-vs-2027-handshake',
+    utmSuffix: 'handshake',
+  },
+};
 
 export interface ShowcaseFreeCard {
   id: 'bingo' | 'grapes' | 'fireworks';
@@ -535,7 +565,7 @@ export function getShowcaseSpec(params: {
     ? getContextGroupForTool(params.toolId)
     : 'general';
 
-  let videoContent: PromoUtmContent;
+  let videoContent: PromoVideoBaseContent;
   let freeContent: PromoUtmContent;
   let freeCardKind: 'bingo' | 'grapes' | 'fireworks';
   let freePath: string;
@@ -606,11 +636,19 @@ export function getShowcaseSpec(params: {
     header,
     videoHref,
     freeStageHref,
-    videoCards: VIRAL_VIDEOS_COPY[promoLocale].map((item) => ({
-      ...item,
-      cta: header.useTemplateCta,
-      href: videoHref,
-    })),
+    videoCards: VIRAL_VIDEOS_COPY[promoLocale].map((item) => {
+      const target = VIRAL_VIDEO_TARGETS[item.id];
+      return {
+        ...item,
+        cta: header.useTemplateCta,
+        href: buildOurNewYearUrl({
+          locale: params.locale,
+          path: target.path,
+          medium: params.medium,
+          content: `${videoContent}_${target.utmSuffix}`,
+        }),
+      };
+    }),
     freeCard: {
       id: freeCardKind,
       image: freeImages[freeCardKind],

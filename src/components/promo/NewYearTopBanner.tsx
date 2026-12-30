@@ -8,6 +8,7 @@ import {
   NEW_YEAR_PROMO_ENABLED,
   getTopBannerLinks,
   isChildDirectedPathname,
+  isPromoHiddenLocale,
 } from '@/config/newYearPromo';
 
 interface NewYearTopBannerProps {
@@ -19,6 +20,7 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    if (!NEW_YEAR_PROMO_ENABLED || isPromoHiddenLocale(locale)) return;
     try {
       const raw = window.localStorage.getItem(BANNER_DISMISS_STORAGE_KEY);
       if (!raw) return;
@@ -33,9 +35,14 @@ export function NewYearTopBanner({ locale }: NewYearTopBannerProps) {
     } catch {
       // 隐私模式下 localStorage 不可用时忽略
     }
-  }, []);
+  }, [locale]);
 
-  if (!NEW_YEAR_PROMO_ENABLED || dismissed || isChildDirectedPathname(pathname)) {
+  if (
+    !NEW_YEAR_PROMO_ENABLED ||
+    isPromoHiddenLocale(locale) ||
+    dismissed ||
+    isChildDirectedPathname(pathname)
+  ) {
     return null;
   }
 

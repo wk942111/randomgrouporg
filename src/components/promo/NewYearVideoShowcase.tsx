@@ -2,6 +2,7 @@ import { LazyLoopVideo } from '@/components/promo/LazyLoopVideo';
 import {
   NEW_YEAR_PROMO_ENABLED,
   getShowcaseSpec,
+  isPromoHiddenLocale,
 } from '@/config/newYearPromo';
 
 interface NewYearVideoShowcaseProps {
@@ -22,7 +23,7 @@ export function NewYearVideoShowcase({
   toolId,
   className = '',
 }: NewYearVideoShowcaseProps) {
-  if (!NEW_YEAR_PROMO_ENABLED) {
+  if (!NEW_YEAR_PROMO_ENABLED || isPromoHiddenLocale(locale)) {
     return null;
   }
 

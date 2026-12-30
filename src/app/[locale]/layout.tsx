@@ -9,6 +9,7 @@ import {
   BANNER_DISMISS_STORAGE_KEY,
   BANNER_DISMISS_TTL_MS,
   NEW_YEAR_PROMO_ENABLED,
+  isPromoHiddenLocale,
 } from '@/config/newYearPromo';
 import { locales } from '@/i18n/locales';
 import { pickMessages } from '@/i18n/messages';
@@ -115,7 +116,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         {ADSENSE_CLIENT && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
-        {NEW_YEAR_PROMO_ENABLED && (
+        {NEW_YEAR_PROMO_ENABLED && !isPromoHiddenLocale(locale) && (
           <script
             dangerouslySetInnerHTML={{
               __html: `(function(){try{var t=Number(localStorage.getItem('${BANNER_DISMISS_STORAGE_KEY}'));if(t&&Date.now()-t<${BANNER_DISMISS_TTL_MS}){document.documentElement.dataset.nyeBannerDismissed='1';}}catch(e){}})();`,
